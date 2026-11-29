@@ -1,0 +1,4626 @@
+{
+  "sourceVersion": "My Mini Mart 1.89.5",
+  "sprites": {
+    "popupbackground": {
+      "sourceName": "popupbackground",
+      "sourceFile": "98bd2a142f4844e6e9ee72eef05a69b0",
+      "sourcePathId": 2,
+      "width": 512,
+      "height": 512,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 512.0,
+        "height": 512.0
+      },
+      "file": "pad-sprites/popupbackground.png"
+    },
+    "Tomato Plant": {
+      "sourceName": "Tomato Plant",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": 1399,
+      "width": 206,
+      "height": 205,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "file": "pad-sprites/Tomato Plant.png"
+    },
+    "bg-levelUp": {
+      "sourceName": "bg-levelUp",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": 1403,
+      "width": 261,
+      "height": 261,
+      "border": {
+        "x": 95.0,
+        "y": 95.0,
+        "z": 95.0,
+        "w": 95.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 261.0,
+        "height": 261.0
+      },
+      "file": "pad-sprites/bg-levelUp.png"
+    },
+    "Blender": {
+      "sourceName": "Blender",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": 1305,
+      "width": 195,
+      "height": 197,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "file": "pad-sprites/Blender.png"
+    },
+    "General Shelf": {
+      "sourceName": "General Shelf",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": 1549,
+      "width": 215,
+      "height": 198,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "file": "pad-sprites/General Shelf.png"
+    },
+    "icon-lock": {
+      "sourceName": "icon-lock",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": 1511,
+      "width": 83,
+      "height": 99,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 85.0,
+        "height": 99.0
+      },
+      "file": "pad-sprites/icon-lock.png"
+    },
+    "roundedSquare": {
+      "sourceName": "roundedSquare",
+      "sourceFile": "sharedassets0.assets",
+      "sourcePathId": 84,
+      "width": 256,
+      "height": 256,
+      "border": {
+        "x": 40.0,
+        "y": 40.0,
+        "z": 40.0,
+        "w": 40.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "file": "pad-sprites/roundedSquare.png"
+    },
+    "button-yellow": {
+      "sourceName": "button-yellow",
+      "sourceFile": "a530881ad0c4743fdb61379472473c10",
+      "sourcePathId": 2,
+      "width": 432,
+      "height": 186,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 432.0,
+        "height": 186.0
+      },
+      "file": "pad-sprites/button-yellow.png"
+    },
+    "icon-gem": {
+      "sourceName": "icon-gem",
+      "sourceFile": "f54b1ba2305c6d34e982b5ea7ebb69a2",
+      "sourcePathId": 2,
+      "width": 71,
+      "height": 71,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 96.0,
+        "height": 96.0
+      },
+      "file": "pad-sprites/icon-gem.png"
+    },
+    "cashIcon": {
+      "sourceName": "cashIcon",
+      "sourceFile": "sharedassets0.assets",
+      "sourcePathId": 72,
+      "width": 128,
+      "height": 116,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "file": "pad-sprites/cashIcon.png"
+    },
+    "roundedRectangle": {
+      "sourceName": "roundedRectangle",
+      "sourceFile": "sharedassets0.assets",
+      "sourcePathId": 106,
+      "width": 128,
+      "height": 256,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 256.0
+      },
+      "file": "pad-sprites/roundedRectangle.png"
+    },
+    "storeExpansionIcon": {
+      "sourceName": "storeExpansionIcon",
+      "sourceFile": "6d85fbbdb4770e34b9997f5dd33a83a8",
+      "sourcePathId": 2,
+      "width": 128,
+      "height": 127,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "file": "pad-sprites/storeExpansionIcon.png"
+    },
+    "Map_Blue": {
+      "sourceName": "Map_Blue",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": 1408,
+      "width": 512,
+      "height": 435,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 512.0,
+        "height": 512.0
+      },
+      "file": "pad-sprites/Map_Blue.png"
+    },
+    "plantTomatoIcon": {
+      "sourceName": "plantTomatoIcon",
+      "sourceFile": "f2d4e6b4e52eeb741b7d06ac00ad724b",
+      "sourcePathId": 2,
+      "width": 94,
+      "height": 128,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "file": "pad-sprites/plantTomatoIcon.png"
+    },
+    "Shelver": {
+      "sourceName": "Shelver",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": 1558,
+      "width": 196,
+      "height": 208,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "file": "pad-sprites/Shelver.png"
+    },
+    "Cashier": {
+      "sourceName": "Cashier",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": 1218,
+      "width": 196,
+      "height": 208,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "file": "pad-sprites/Cashier.png"
+    },
+    "Chef": {
+      "sourceName": "Chef",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": 1423,
+      "width": 196,
+      "height": 219,
+      "border": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "file": "pad-sprites/Chef.png"
+    }
+  },
+  "roleIcons": {
+    "shelfSprite": "General Shelf",
+    "tileExpand": "storeExpansionIcon",
+    "workerSprite": "Shelver",
+    "cashierSprite": "Cashier",
+    "chefSprite": "Chef"
+  },
+  "newGroundUI": {
+    "images": [
+      {
+        "section": "newGroundUI",
+        "name": "Image (1)",
+        "path": "/Mat_Activate_Ground_New_UI/Canvas/Image (1)",
+        "goId": 4373,
+        "imageId": 24659,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4373
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 17678
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "popupbackground",
+        "m_Color": {
+          "r": 0.3921568691730499,
+          "g": 0.4470588266849518,
+          "b": 0.7215686440467834,
+          "a": 0.45490196347236633
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": true,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 1.0
+      },
+      {
+        "section": "newGroundUI",
+        "name": "Image",
+        "path": "/Mat_Activate_Ground_New_UI/Canvas/Image",
+        "goId": 5565,
+        "imageId": 25089,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 5565
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 17678
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": -0.5000001192092896,
+            "y": -0.5000001192092896
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "Tomato Plant",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": true,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 1.0
+      },
+      {
+        "section": "newGroundUI",
+        "name": "Image",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/Canvas/Image",
+        "goId": 4728,
+        "imageId": 23082,
+        "active": false,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4728
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 13846
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": null,
+        "m_Color": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.800000011920929
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 1.0
+      },
+      {
+        "section": "newGroundUI",
+        "name": "Image (1)",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/Canvas/Image (1)",
+        "goId": 1905,
+        "imageId": 19455,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 1905
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 13846
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "bg-levelUp",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 1,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 44.9900016784668
+      },
+      {
+        "section": "newGroundUI",
+        "name": "ic",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/Canvas/unlocked/ic",
+        "goId": 2997,
+        "imageId": 18289,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 2997
+          },
+          "m_LocalRotation": {
+            "x": -0.040644850581884384,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 0.999173641204834
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.2200000286102295
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 15410
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 2.740000009536743
+          },
+          "m_SizeDelta": {
+            "x": 4.0,
+            "y": 3.7629001140594482
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "Blender",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": true,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 1.0
+      },
+      {
+        "section": "newGroundUI",
+        "name": "ic_shelf",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/Canvas/unlocked/ic_shelf",
+        "goId": 1827,
+        "imageId": 24531,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 1827
+          },
+          "m_LocalRotation": {
+            "x": -0.040644850581884384,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 0.999173641204834
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.18000006675720215
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 15410
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 2.299999952316284
+          },
+          "m_SizeDelta": {
+            "x": 4.0,
+            "y": 3.7629001140594482
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "General Shelf",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": true,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 1.0
+      },
+      {
+        "section": "newGroundUI",
+        "name": "ic_item",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/Canvas/unlocked/ic_item",
+        "goId": 2388,
+        "imageId": 19488,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 2388
+          },
+          "m_LocalRotation": {
+            "x": -0.040644850581884384,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 0.999173641204834
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.25300002098083496
+          },
+          "m_LocalScale": {
+            "x": 0.5474500060081482,
+            "y": 0.547450065612793,
+            "z": 0.547450065612793
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 15410
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 3.197000026702881
+          },
+          "m_SizeDelta": {
+            "x": 4.0,
+            "y": 3.7629001140594482
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "Tomato Plant",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": true,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 1.0
+      },
+      {
+        "section": "newGroundUI",
+        "name": "Image",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/Canvas/section_locked/Image",
+        "goId": 1745,
+        "imageId": 19519,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 1745
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 13547
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": null,
+        "m_Color": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.2823529541492462
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 1.0
+      },
+      {
+        "section": "newGroundUI",
+        "name": "lock",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/Canvas/section_locked/lock",
+        "goId": 5934,
+        "imageId": 20064,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 5934
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 2.043621063232422,
+            "y": 2.043621063232422,
+            "z": 2.043621063232422
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 13547
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 1.5399999618530273
+          },
+          "m_SizeDelta": {
+            "x": 1.7000000476837158,
+            "y": 1.9800000190734863
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "icon-lock",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 1.0
+      },
+      {
+        "section": "newGroundUI",
+        "name": "VerticalHolder",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/GemPurchaseCanvas/_Funflare_CompletePurchaseWithGemUI/Holder/VerticalHolder",
+        "goId": 3238,
+        "imageId": 18551,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3238
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 14618
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 15406
+            }
+          ],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 16940
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 0.0,
+            "y": -5.300000190734863
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "roundedSquare",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 0.7372549176216125
+        },
+        "m_Type": 1,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 60.0
+      },
+      {
+        "section": "newGroundUI",
+        "name": "Button",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/GemPurchaseCanvas/_Funflare_CompletePurchaseWithGemUI/Holder/VerticalHolder/Button",
+        "goId": 4001,
+        "imageId": 18504,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4001
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -2.3245811462402344e-05
+          },
+          "m_LocalScale": {
+            "x": 1.3535000085830688,
+            "y": 1.3535000085830688,
+            "z": 1.3535000085830688
+          },
+          "m_Children": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 13611
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 17381
+            }
+          ],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 15525
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchorMax": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 5.950002670288086,
+            "y": -3.999934196472168
+          },
+          "m_SizeDelta": {
+            "x": 5.849999904632568,
+            "y": 1.7999999523162842
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "button-yellow",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 1.0
+      },
+      {
+        "section": "newGroundUI",
+        "name": "Image",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/GemPurchaseCanvas/_Funflare_CompletePurchaseWithGemUI/Holder/VerticalHolder/Button/Image",
+        "goId": 5411,
+        "imageId": 25239,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 5411
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.0
+          },
+          "m_LocalScale": {
+            "x": 1.9343247413635254,
+            "y": 1.9343249797821045,
+            "z": 0.7737299799919128
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 15406
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": -1.340000033378601,
+            "y": -0.0
+          },
+          "m_SizeDelta": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "icon-gem",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 50.0
+      }
+    ],
+    "texts": [
+      {
+        "section": "newGroundUI",
+        "name": "txt_item_name",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/Canvas/unlocked/txt_item_name",
+        "goId": 1654,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 1654
+          },
+          "m_LocalRotation": {
+            "x": -0.050844185054302216,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 0.998706579208374
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.15999996662139893
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 15410
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": -0.800000011920929
+          },
+          "m_SizeDelta": {
+            "x": 6.300000190734863,
+            "y": 2.4658000469207764
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "Section\\nGeneral",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.2000000476837158,
+        "m_fontSizeBase": 1.4700000286102295,
+        "m_enableAutoSizing": true,
+        "m_fontSizeMin": 1.0,
+        "m_fontSizeMax": 1.7200000286102295,
+        "m_fontStyle": 0,
+        "m_HorizontalAlignment": 2,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": -34.36000061035156,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      },
+      {
+        "section": "newGroundUI",
+        "name": "txt_price",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/Canvas/unlocked/txt_price",
+        "goId": 3958,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3958
+          },
+          "m_LocalRotation": {
+            "x": -0.13052594661712646,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 0.9914449453353882
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.1099998950958252
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 15410
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": -3.3499999046325684
+          },
+          "m_SizeDelta": {
+            "x": 5.440000057220459,
+            "y": 2.182300090789795
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "<sprite=0> 2000000",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.0499999523162842,
+        "m_fontSizeBase": 1.4700000286102295,
+        "m_enableAutoSizing": true,
+        "m_fontSizeMin": 1.0,
+        "m_fontSizeMax": 1.5,
+        "m_fontStyle": 0,
+        "m_HorizontalAlignment": 2,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": 0.0,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      },
+      {
+        "section": "newGroundUI",
+        "name": "txt_section_locked",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/Canvas/section_locked/txt_section_locked",
+        "goId": 4145,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4145
+          },
+          "m_LocalRotation": {
+            "x": -0.05084419250488281,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 0.9987066388130188
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.009999999776482582
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 13547
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": -2.259999990463257
+          },
+          "m_SizeDelta": {
+            "x": 6.300000190734863,
+            "y": 2.4658000469207764
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "GENERAL\\nLEVEL 2",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.2000000476837158,
+        "m_fontSizeBase": 1.4299999475479126,
+        "m_enableAutoSizing": true,
+        "m_fontSizeMin": 1.0,
+        "m_fontSizeMax": 1.399999976158142,
+        "m_fontStyle": 0,
+        "m_HorizontalAlignment": 2,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": -34.36000061035156,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      },
+      {
+        "section": "newGroundUI",
+        "name": "Text (TMP)",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/GemPurchaseCanvas/_Funflare_CompletePurchaseWithGemUI/Holder/VerticalHolder/Text (TMP)",
+        "goId": 4691,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4691
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.1920928955078125e-05
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 15525
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 1.409999966621399
+          },
+          "m_SizeDelta": {
+            "x": 11.270000457763672,
+            "y": 2.7699999809265137
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "COMPLETE PURCHASE",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.2799999713897705,
+        "m_fontSizeBase": 1.2799999713897705,
+        "m_enableAutoSizing": false,
+        "m_fontSizeMin": 18.0,
+        "m_fontSizeMax": 72.0,
+        "m_fontStyle": 0,
+        "m_HorizontalAlignment": 2,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": 0.0,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      },
+      {
+        "section": "newGroundUI",
+        "name": "Text (TMP)",
+        "path": "/Mat_Activate_Ground_New_UI/MatUnlockZone/GemPurchaseCanvas/_Funflare_CompletePurchaseWithGemUI/Holder/VerticalHolder/Button/Text (TMP)",
+        "goId": 3105,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3105
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 15406
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.4399999976158142,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 2.0,
+            "y": 2.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "15",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.0,
+        "m_fontSizeBase": 1.0,
+        "m_enableAutoSizing": false,
+        "m_fontSizeMin": 18.0,
+        "m_fontSizeMax": 72.0,
+        "m_fontStyle": 0,
+        "m_HorizontalAlignment": 2,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": 0.0,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      }
+    ]
+  },
+  "legacyUI": {
+    "images": [
+      {
+        "section": "legacyUI",
+        "name": "VerticalHolder",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateUI/Holder/VerticalHolder",
+        "goId": 2210,
+        "imageId": 20089,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 2210
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 15508
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 14883
+            }
+          ],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 15627
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 0.0,
+            "y": 1.5
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "roundedSquare",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 0.6980392336845398
+        },
+        "m_Type": 1,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 60.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "Image",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateUI/Holder/VerticalHolder/ImageHolder (1)/Image",
+        "goId": 1859,
+        "imageId": 21275,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 1859
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 2.5,
+            "y": 2.5,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 15508
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": -0.800000011920929
+          },
+          "m_SizeDelta": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "cashIcon",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 50.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "VerticalHolder",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateUI_NEW/Holder/VerticalHolder",
+        "goId": 4456,
+        "imageId": 19014,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4456
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 16003
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 14044
+            }
+          ],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 17873
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 0.0,
+            "y": 0.5
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "roundedSquare",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 0.6980392336845398
+        },
+        "m_Type": 1,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 60.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "Image",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateUI_NEW/Holder/VerticalHolder/HorizontalHolder (1)/_cashHolder/ImageHolder/Image",
+        "goId": 3113,
+        "imageId": 19736,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3113
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 14042
+          },
+          "m_AnchorMin": {
+            "x": 1.0,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": -0.75,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 1.5,
+            "y": 1.5
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "cashIcon",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 1.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "VerticalHolder",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateStoreTileUI/Holder/VerticalHolder",
+        "goId": 3326,
+        "imageId": 19986,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3326
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 14232
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 14225
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 14226
+            }
+          ],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 14228
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "roundedRectangle",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 60.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "Image",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateStoreTileUI/Holder/VerticalHolder/ImageHolder (1)/Image",
+        "goId": 3336,
+        "imageId": 19997,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3336
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 14232
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 4.0,
+            "y": 4.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "storeExpansionIcon",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 50.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "Image",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateStoreTileUI/Holder/VerticalHolder/HorizontalHolder (1)/_cashHolder/ImageHolder/Image",
+        "goId": 3335,
+        "imageId": 19996,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3335
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 14229
+          },
+          "m_AnchorMin": {
+            "x": 1.0,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": -0.75,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 1.5,
+            "y": 1.5
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "cashIcon",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 1.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "VerticalHolder",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/CityUnlockableActivateUI/Holder/VerticalHolder",
+        "goId": 6118,
+        "imageId": 24935,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 6118
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 13590
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 16755
+            }
+          ],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 13719
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 0.0,
+            "y": 1.5
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "roundedSquare",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 0.6980392336845398
+        },
+        "m_Type": 1,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 60.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "Image",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/CityUnlockableActivateUI/Holder/VerticalHolder/ImageHolder (1)/Image",
+        "goId": 5763,
+        "imageId": 24219,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 5763
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 2.5,
+            "y": 2.5,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 13590
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": -0.800000011920929
+          },
+          "m_SizeDelta": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "Map_Blue",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 50.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "VerticalHolder",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateUI_WithItemIcon/Holder/VerticalHolder",
+        "goId": 7568,
+        "imageId": 25117,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 7568
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 17582
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 17579
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 17583
+            }
+          ],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 17585
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "roundedRectangle",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 60.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "Image",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateUI_WithItemIcon/Holder/VerticalHolder/ImageHolder (1)/Image",
+        "goId": 7569,
+        "imageId": 25119,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 7569
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 17582
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 4.0,
+            "y": 4.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "plantTomatoIcon",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 50.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "Image",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateUI_WithItemIcon/Holder/VerticalHolder/HorizontalHolder (1)/_cashHolder/ImageHolder/Image",
+        "goId": 7575,
+        "imageId": 25124,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 7575
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 17587
+          },
+          "m_AnchorMin": {
+            "x": 1.0,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": -0.75,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 1.5,
+            "y": 1.5
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "cashIcon",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 1.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "VerticalHolder",
+        "path": "/WorldCanvasMatActivate/Funflare_CompletePurchaseWithGemUI/Holder/VerticalHolder",
+        "goId": 4695,
+        "imageId": 19176,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4695
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 14792
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 16504
+            }
+          ],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 17730
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 0.0,
+            "y": -5.300000190734863
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "roundedSquare",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 0.7372549176216125
+        },
+        "m_Type": 1,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 60.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "Button",
+        "path": "/WorldCanvasMatActivate/Funflare_CompletePurchaseWithGemUI/Holder/VerticalHolder/Button",
+        "goId": 3823,
+        "imageId": 19131,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3823
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -2.3245811462402344e-05
+          },
+          "m_LocalScale": {
+            "x": 1.3535000085830688,
+            "y": 1.3535000085830688,
+            "z": 1.3535000085830688
+          },
+          "m_Children": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 13132
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 17197
+            }
+          ],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 16348
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchorMax": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 5.950002670288086,
+            "y": -3.999934196472168
+          },
+          "m_SizeDelta": {
+            "x": 5.849999904632568,
+            "y": 1.7999999523162842
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "button-yellow",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 1.0
+      },
+      {
+        "section": "legacyUI",
+        "name": "Image",
+        "path": "/WorldCanvasMatActivate/Funflare_CompletePurchaseWithGemUI/Holder/VerticalHolder/Button/Image",
+        "goId": 5617,
+        "imageId": 24007,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 5617
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.0
+          },
+          "m_LocalScale": {
+            "x": 1.9343247413635254,
+            "y": 1.9343249797821045,
+            "z": 0.7737299799919128
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 16504
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": -1.340000033378601,
+            "y": -0.0
+          },
+          "m_SizeDelta": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "spriteKey": "icon-gem",
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_Type": 0,
+        "m_PreserveAspect": false,
+        "m_FillCenter": true,
+        "m_FillMethod": 4,
+        "m_FillAmount": 1.0,
+        "m_FillClockwise": true,
+        "m_FillOrigin": 0,
+        "m_PixelsPerUnitMultiplier": 50.0
+      }
+    ],
+    "texts": [
+      {
+        "section": "legacyUI",
+        "name": "RequirementText",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateUI/Holder/VerticalHolder/_HorizontalHolder/RequirementText",
+        "goId": 2966,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 2966
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 14883
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchorMax": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 2.5,
+            "y": -1.0
+          },
+          "m_SizeDelta": {
+            "x": 5.0,
+            "y": 2.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "123",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.5,
+        "m_fontSizeBase": 1.0,
+        "m_enableAutoSizing": true,
+        "m_fontSizeMin": 1.0,
+        "m_fontSizeMax": 1.5,
+        "m_fontStyle": 0,
+        "m_HorizontalAlignment": 2,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": 0.0,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      },
+      {
+        "section": "legacyUI",
+        "name": "Text",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateUI_NEW/Holder/VerticalHolder/TextHolder/Text",
+        "goId": 1708,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 1708
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 16003
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": -0.5999999642372131,
+            "y": 1.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "Shelf",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.399999976158142,
+        "m_fontSizeBase": 1.5,
+        "m_enableAutoSizing": true,
+        "m_fontSizeMin": 1.399999976158142,
+        "m_fontSizeMax": 1.5,
+        "m_fontStyle": 0,
+        "m_HorizontalAlignment": 2,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": -10.0,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      },
+      {
+        "section": "legacyUI",
+        "name": "Text",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateUI_NEW/Holder/VerticalHolder/HorizontalHolder (1)/_cashHolder/Text",
+        "goId": 3110,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3110
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 14041
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchorMax": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 3.5999999046325684,
+            "y": -1.0
+          },
+          "m_SizeDelta": {
+            "x": 3.799999713897705,
+            "y": 2.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "1234567",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.149999976158142,
+        "m_fontSizeBase": 1.2000000476837158,
+        "m_enableAutoSizing": true,
+        "m_fontSizeMin": 1.0,
+        "m_fontSizeMax": 1.2999999523162842,
+        "m_fontStyle": 0,
+        "m_HorizontalAlignment": 1,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": 0.0,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      },
+      {
+        "section": "legacyUI",
+        "name": "RequirementText",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateStoreTileUI/Holder/VerticalHolder/TextHolder/RequirementText",
+        "goId": 3328,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3328
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 14225
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": -0.6000000238418579,
+            "y": 1.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "Expand",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.0,
+        "m_fontSizeBase": 1.0,
+        "m_enableAutoSizing": true,
+        "m_fontSizeMin": 1.0,
+        "m_fontSizeMax": 2.0,
+        "m_fontStyle": 16,
+        "m_HorizontalAlignment": 2,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": -30.0,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      },
+      {
+        "section": "legacyUI",
+        "name": "Text",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateStoreTileUI/Holder/VerticalHolder/HorizontalHolder (1)/_cashHolder/Text",
+        "goId": 3331,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3331
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 14223
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchorMax": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 3.9624998569488525,
+            "y": -1.0
+          },
+          "m_SizeDelta": {
+            "x": 3.0749998092651367,
+            "y": 2.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "1234",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.2999999523162842,
+        "m_fontSizeBase": 1.2000000476837158,
+        "m_enableAutoSizing": true,
+        "m_fontSizeMin": 1.0,
+        "m_fontSizeMax": 1.2999999523162842,
+        "m_fontStyle": 0,
+        "m_HorizontalAlignment": 1,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": 0.0,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      },
+      {
+        "section": "legacyUI",
+        "name": "RequirementText",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/CityUnlockableActivateUI/Holder/VerticalHolder/_HorizontalHolder/RequirementText",
+        "goId": 5389,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 5389
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 16755
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchorMax": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 2.5,
+            "y": -1.0
+          },
+          "m_SizeDelta": {
+            "x": 5.0,
+            "y": 2.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "123",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.5,
+        "m_fontSizeBase": 1.0,
+        "m_enableAutoSizing": true,
+        "m_fontSizeMin": 1.0,
+        "m_fontSizeMax": 1.5,
+        "m_fontStyle": 0,
+        "m_HorizontalAlignment": 2,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": 0.0,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      },
+      {
+        "section": "legacyUI",
+        "name": "RequirementText",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateUI_WithItemIcon/Holder/VerticalHolder/TextHolder/RequirementText",
+        "goId": 7565,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 7565
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 17579
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 1.0,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": -0.6000000238418579,
+            "y": 1.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "TOMATO",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.0,
+        "m_fontSizeBase": 1.0,
+        "m_enableAutoSizing": true,
+        "m_fontSizeMin": 1.0,
+        "m_fontSizeMax": 2.0,
+        "m_fontStyle": 16,
+        "m_HorizontalAlignment": 2,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": -30.0,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      },
+      {
+        "section": "legacyUI",
+        "name": "Text",
+        "path": "/WorldCanvasMatActivate/DefaultGroup/MatActivateUI_WithItemIcon/Holder/VerticalHolder/HorizontalHolder (1)/_cashHolder/Text",
+        "goId": 7573,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 7573
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 17578
+          },
+          "m_AnchorMin": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchorMax": {
+            "x": 0.0,
+            "y": 1.0
+          },
+          "m_AnchoredPosition": {
+            "x": 3.9624998569488525,
+            "y": -1.0
+          },
+          "m_SizeDelta": {
+            "x": 3.0749998092651367,
+            "y": 2.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "1234",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.2999999523162842,
+        "m_fontSizeBase": 1.2000000476837158,
+        "m_enableAutoSizing": true,
+        "m_fontSizeMin": 1.0,
+        "m_fontSizeMax": 1.2999999523162842,
+        "m_fontStyle": 0,
+        "m_HorizontalAlignment": 1,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": 0.0,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      },
+      {
+        "section": "legacyUI",
+        "name": "Text (TMP)",
+        "path": "/WorldCanvasMatActivate/Funflare_CompletePurchaseWithGemUI/Holder/VerticalHolder/Text (TMP)",
+        "goId": 3239,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3239
+          },
+          "m_LocalRotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.1920928955078125e-05
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 16348
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.0,
+            "y": 1.409999966621399
+          },
+          "m_SizeDelta": {
+            "x": 11.270000457763672,
+            "y": 2.7699999809265137
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "COMPLETE PURCHASE",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.2799999713897705,
+        "m_fontSizeBase": 1.2799999713897705,
+        "m_enableAutoSizing": false,
+        "m_fontSizeMin": 18.0,
+        "m_fontSizeMax": 72.0,
+        "m_fontStyle": 0,
+        "m_HorizontalAlignment": 2,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": 0.0,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      },
+      {
+        "section": "legacyUI",
+        "name": "Text (TMP)",
+        "path": "/WorldCanvasMatActivate/Funflare_CompletePurchaseWithGemUI/Holder/VerticalHolder/Button/Text (TMP)",
+        "goId": 4488,
+        "active": true,
+        "rect": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4488
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 16504
+          },
+          "m_AnchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "m_AnchoredPosition": {
+            "x": 0.4399999976158142,
+            "y": 0.0
+          },
+          "m_SizeDelta": {
+            "x": 2.0,
+            "y": 2.0
+          },
+          "m_Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "m_Color": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_text": "15",
+        "m_fontAsset": {
+          "m_FileID": 319,
+          "m_PathID": 153
+        },
+        "m_fontColor32": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "m_colorMode": 3,
+        "m_fontColorGradient": {
+          "topLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "topRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomLeft": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "bottomRight": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "m_fontColorGradientPreset": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TextStyleHashCode": -1183493901,
+        "m_overrideHtmlColors": false,
+        "m_faceColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 255
+        },
+        "m_fontSize": 1.0,
+        "m_fontSizeBase": 1.0,
+        "m_enableAutoSizing": false,
+        "m_fontSizeMin": 18.0,
+        "m_fontSizeMax": 72.0,
+        "m_fontStyle": 0,
+        "m_HorizontalAlignment": 2,
+        "m_VerticalAlignment": 512,
+        "m_textAlignment": 65535,
+        "m_characterSpacing": 0.0,
+        "m_wordSpacing": 0.0,
+        "m_lineSpacing": 0.0,
+        "m_lineSpacingMax": 0.0,
+        "m_paragraphSpacing": 0.0,
+        "m_TextWrappingMode": 1,
+        "m_linkedTextComponent": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_isRichText": true,
+        "m_isOrthographic": true,
+        "m_IsTextObjectScaleStatic": false,
+        "m_VertexBufferAutoSizeReduction": false,
+        "m_margin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_isVolumetricText": false,
+        "m_hasFontAssetChanged": false
+      }
+    ]
+  },
+  "timing": {
+    "spawnScaleSeconds": 0.25,
+    "remainingAmountPunchSeconds": 0.15000000596046448,
+    "completionScaleToZeroSeconds": 0.15000000596046448,
+    "cashOldFlightSeconds": 0.3499999940395355,
+    "cashNewJumpSeconds": 0.44999998807907104,
+    "cashNewJumpPower": 8,
+    "cashNewRotationDegrees": 360
+  },
+  "evidence": "Source serialized UI, colors/layout/sprite crops directly decoded; no AI generated or video image assets."
+}

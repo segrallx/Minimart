@@ -12,6 +12,17 @@ export class RenderableFactory {
   product(product: string): Node {
     const assets = this.assets;
 
+    if (assets.productParts[product]) {
+      const node = new Node(product);
+
+      for (const part of assets.productParts[product]) {
+        node.addChild(createShape('mesh', part.mesh, part.material, [0, 0, 0]));
+        node.addChild(createShape('silhouette', part.outline, assets.outlineMat, [0, 0, 0]));
+      }
+
+      return node;
+    }
+
     if (assets.productMeshes[product]) {
       const node = new Node(product);
 
@@ -34,6 +45,10 @@ export class RenderableFactory {
       );
 
       return node;
+    }
+
+    if (assets.datasetRoot !== 'mm') {
+      throw new Error('Missing original product geometry: ' + product);
     }
 
     const round = product === 'tomato' || product === 'egg';

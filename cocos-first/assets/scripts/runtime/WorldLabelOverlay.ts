@@ -1,6 +1,6 @@
 import { Vec3 } from 'cc';
 import type { Camera } from 'cc';
-import { PRODUCTS } from '../Game';
+import { createCustomerBubble, syncCustomerBubble } from './CustomerBubblePresentation';
 
 /** 缓存单个世界锚点的 DOM 与已显示值，避免每帧重建图标。 */
 export interface WorldLabelEntry {
@@ -54,7 +54,7 @@ export function clearWorldLabels(host: WorldLabelHost): void {
   host.labelNodes.clear();
 }
 
-/** 创建可复用的建造或角色气泡结构，保留原资源图标并关闭指针命中。 */
+/** 世界覆盖层只保留建造教程箭头；地贴图文由三维原精灵网格呈现。 */
 export function createWorldLabel(
   host: WorldLabelHost,
   build: boolean,
@@ -95,21 +95,6 @@ export function createWorldLabel(
 
     el.appendChild(arrow);
     entry.arrow = arrow;
-    const card = document.createElement('span');
-
-    card.style.cssText = [
-      'display:flex;flex-direction:column;align-items:center;',
-      'box-sizing:border-box;width:76px;height:76px;justify-content:center;',
-      'border-radius:12px;padding:7px 10px;background:#fff5e4e8;color:#171914;',
-      'text-shadow:none;font:400 24px/1.1 "MiniMart Original",system-ui;',
-      'color:white;-webkit-text-stroke:.8px #222;paint-order:stroke fill',
-    ].join('');
-
-    icon.style.cssText = 'width:42px;height:34px;object-fit:contain';
-    card.appendChild(icon);
-    card.appendChild(text);
-
-    if (id !== 'initial-cash' && !id.startsWith('guide:')) el.appendChild(card);
   } else {
     el.style.cssText += [
       ';background:#fff5e4ed;border-radius:12px;padding:5px 9px;',
@@ -269,12 +254,6 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     const exit = customer.phase === 'exit';
     const queue = customer.phase === 'queue' || customer.phase === 'checkout';
 
-    const price = (customer.basket || []).reduce(
-      /* 按篮中商品真实售价汇总金额，保持显示数据来自经营规则。 */ (sum, product) =>
-        sum + (PRODUCTS[product]?.price || 0),
-      0,
-    );
-
     labels.push({
       x: customer.x,
       z: customer.z,
@@ -293,6 +272,7 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       queue,
       exit,
       angry: customer.angry,
+      neutral: !!customer.demandChanged,
       patience: customer.patienceVisible ? 1 - (customer.patienceProgress || 0) : null,
     });
   }
@@ -411,21 +391,8 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       } else if (label.kind === 'input') {
         entry.el.style.background = '#30342c90';
         entry.tail.hidden = true;
-      } else if (label.build && label.job) {
-        const jobIcon = document.createElement('img');
-
-        jobIcon.alt = '';
-        jobIcon.src = label.jobIcon;
-        jobIcon.style.cssText = 'width:64px;height:64px;object-fit:contain';
-        const title = document.createElement('b');
-
-        title.textContent = label.jobTitle;
-
-        title.style.cssText =
-          'font:900 18px/1 system-ui;color:white;-webkit-text-stroke:.7px #222;margin:3px';
-
-        entry.el.insertBefore(title, entry.el.lastChild);
-        entry.el.insertBefore(jobIcon, title);
+      } else if (!label.build && !label.kind) {
+        createCustomerBubble(entry, host.uiIcons['customer-circle']);
       }
     }
 
@@ -453,8 +420,7 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       const large = !!(label.queue || label.exit);
 
       if (entry.large !== large) {
-        entry.icon.style.width = entry.icon.style.height = large ? '38px' : '28px';
-        entry.el.style.padding = large ? '7px 12px' : '5px 9px';
+        syncCustomerBubble(entry, large);
         entry.large = large;
       }
     }
@@ -466,8 +432,10 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         : label.angry
           ? host.uiIcons.angry
           : label.exit
-            ? host.uiIcons.smile || host.uiIcons.happy
-            : host.uiIcons[label.product] || host.uiIcons.tomato;
+            ? label.neutral
+              ? host.uiIcons.neutral
+              : host.uiIcons.smile || host.uiIcons.happy
+            : host.uiIcons[label.product] || '';
 
     if (entry.src !== src && label.kind !== 'max') {
       entry.icon.src = src || '';

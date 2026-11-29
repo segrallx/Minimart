@@ -1,0 +1,108 @@
+{
+  "source": {
+    "video": "/Users/yikangzhuo/Downloads/mmm-mobile.mp4",
+    "sha256": "09ccdb96c736086d945c0fea66436fa6e4c92b8d5485ad0b2d0fcb25a3b25afb",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "width": 1440,
+          "height": 3128,
+          "r_frame_rate": "30/1",
+          "nb_frames": "35027"
+        }
+      ],
+      "format": {
+        "duration": "1167.570998",
+        "size": "2122241025"
+      }
+    },
+    "apk": "com.KisekiGames.smart 1.89.5",
+    "nativeSha256": "cc1f53c9e3f45c6b7a1b2744fef99b7a86487b451e240f5497438d1fd24a6707"
+  },
+  "frames": [
+    {
+      "sourceSeconds": 4.8,
+      "sourceFrameIndex": 144,
+      "file": "camera/frames/original-004.800.jpg",
+      "sha256": "b4fb848c13393c448a36ccc29249e9d60399375458200bd068349f2ad1ff8774",
+      "width": 1440,
+      "height": 3128
+    },
+    {
+      "sourceSeconds": 6.0,
+      "sourceFrameIndex": 180,
+      "file": "camera/frames/original-006.000.jpg",
+      "sha256": "75180b9e0ee882e6dc0d3d53242b9f2b41b88876a266310cf5e008f6c15b07b0",
+      "width": 1440,
+      "height": 3128
+    },
+    {
+      "sourceSeconds": 7.8,
+      "sourceFrameIndex": 234,
+      "file": "camera/frames/original-007.800.jpg",
+      "sha256": "8cf19f97cb4e4753ef30482c67eaf2a0e945711a37f61364b1c7614aa9ab4132",
+      "width": 1440,
+      "height": 3128
+    }
+  ],
+  "parameters": {
+    "mainOrtho": {
+      "value": 35,
+      "source": "level1:28488 m_Lens.OrthographicSize"
+    },
+    "highlightOrtho": {
+      "value": 25,
+      "source": "level1:28486/28487 m_Lens.OrthographicSize"
+    },
+    "delaySeconds": {
+      "value": 1,
+      "source": "CameraController.TurnOnHighlightCamFor@0x205e1c4 / TurnOnMultipleHighlightCamFor@0x205e5e0"
+    },
+    "focusSecondsPerTarget": {
+      "value": 2,
+      "includesOutboundBlend": true,
+      "source": "level1:28482 highlight_duration overrides constructor fallback1.5"
+    },
+    "blendSeconds": {
+      "value": 0.75,
+      "source": "sharedassets1.assets:17922 first four custom blends"
+    },
+    "outboundCurve": {
+      "style": 2,
+      "name": "EaseIn",
+      "key0OutTangent": 1.399999976158142,
+      "key1InTangent": 0,
+      "polynomial": "-0.6*t^3+0.2*t^2+1.4*t",
+      "source": "CinemachineBlendDefinition.CreateStandardCurves@0x20f0ec8, constantsVA0xbab764; Keyframe.set_outTangent@0x430fd18/set_inTangent@0x430fd08"
+    },
+    "returnCurve": {
+      "style": 1,
+      "name": "EaseInOut",
+      "polynomial": "t*t*(3-2*t)",
+      "source": "CreateStandardCurves calls UnityEngine.AnimationCurve.EaseInOut@0x43106bc"
+    }
+  },
+  "verifiedVideo": {
+    "rangeSeconds": [
+      4.8,
+      7.8
+    ],
+    "fact": "番茄架已建成，镜头转向首番茄建设垫后回到玩家；边界是定点采样范围，不声称逐帧剪辑时刻。",
+    "tutorialMapping": "tomatoShelf -> tomato1",
+    "mappingEvidence": "手机连续画面与TaskController首番茄focusTaskTransform；具体教程触发链未完全还原，沿用原生通用展示时序。",
+    "expansion": "585/675/975s仍显示95未付，1035s仍初始土地，未核到扩地完成展示；尾帧1167.533是外部淘宝广告。"
+  },
+  "intentionalAdaptations": [
+    "保留横屏responsive系数与用户当前zoom，以25/35相对镜头比例展示，而非强制原固定25。",
+    "不复刻原生TakeAwayControlFor的单目标2.5s/双目标4.5s硬锁；主动移动或菜单取消后0.75s平滑归还。",
+    "双指只调整用户zoom并取消移动轴，展示继续且不操作fullscreen。",
+    "新显式展示事件替换未完成序列；已完成/删除目标跳过，不堆积过期pad。"
+  ],
+  "validation": {
+    "tests": "node --test gameplay/test-unlock-camera.mjs gameplay/test-mobile-input.cjs",
+    "passed": 7,
+    "typecheck": "npm run typecheck passed",
+    "browser": "由主线程统一Creator build和手机横屏实测；本代理未操作UI。"
+  }
+}

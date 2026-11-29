@@ -1,0 +1,111 @@
+{
+  "file": "cb34123e69b5c41adb80b604428ad7a2",
+  "pathID": 1,
+  "class": "__Funflare.Scripts.RemoteConfigsSO.RC_MartOrder",
+  "rawSHA256": "b9f22cc8dcf56700526946210f42d5b0affc5c8283f8caf16bb146bc826370cd",
+  "data": {
+    "m_GameObject": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    },
+    "m_Enabled": 1,
+    "m_Script": {
+      "m_FileID": 16777216,
+      "m_PathID": 42278584320
+    },
+    "m_Name": "RC_MartOrders",
+    "isOverrideTestConfig": false,
+    "remoteKey": "rc_mart_order",
+    "useDefaultIfKeyNotPresent": true,
+    "useCachedValueIfPossible": true,
+    "_martOrderList": {
+      "enableBigMarts": true,
+      "martOrders": [
+        {
+          "sceneType": 1,
+          "sceneName": "Store",
+          "bigVersionSceneName": "Big_Store_1",
+          "isBigMartEnabled": true
+        },
+        {
+          "sceneType": 2,
+          "sceneName": "Store_2",
+          "bigVersionSceneName": "Big_Store_2",
+          "isBigMartEnabled": true
+        },
+        {
+          "sceneType": 3,
+          "sceneName": "Store_3",
+          "bigVersionSceneName": "",
+          "isBigMartEnabled": false
+        },
+        {
+          "sceneType": 6,
+          "sceneName": "Store_4",
+          "bigVersionSceneName": "",
+          "isBigMartEnabled": false
+        },
+        {
+          "sceneType": 7,
+          "sceneName": "Store_5",
+          "bigVersionSceneName": "",
+          "isBigMartEnabled": false
+        },
+        {
+          "sceneType": 8,
+          "sceneName": "Store_6",
+          "bigVersionSceneName": "",
+          "isBigMartEnabled": false
+        },
+        {
+          "sceneType": 9,
+          "sceneName": "Store_7",
+          "bigVersionSceneName": "",
+          "isBigMartEnabled": false
+        },
+        {
+          "sceneType": 10,
+          "sceneName": "Store_8",
+          "bigVersionSceneName": "",
+          "isBigMartEnabled": false
+        },
+        {
+          "sceneType": 11,
+          "sceneName": "Store_9",
+          "bigVersionSceneName": "",
+          "isBigMartEnabled": false
+        },
+        {
+          "sceneType": 12,
+          "sceneName": "Store_10",
+          "bigVersionSceneName": "",
+          "isBigMartEnabled": false
+        },
+        {
+          "sceneType": 14,
+          "sceneName": "Store_11",
+          "bigVersionSceneName": "",
+          "isBigMartEnabled": false
+        },
+        {
+          "sceneType": 16,
+          "sceneName": "Store_12",
+          "bigVersionSceneName": "",
+          "isBigMartEnabled": false
+        },
+        {
+          "sceneType": 18,
+          "sceneName": "Store_13",
+          "bigVersionSceneName": "",
+          "isBigMartEnabled": false
+        },
+        {
+          "sceneType": 20,
+          "sceneName": "Store_14",
+          "bigVersionSceneName": "",
+          "isBigMartEnabled": false
+        }
+      ]
+    }
+  }
+}

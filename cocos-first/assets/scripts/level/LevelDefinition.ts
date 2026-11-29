@@ -1,6 +1,18 @@
 import { copy } from '../simulation/SimulationMath.ts';
-import type { Point, Slot, Station } from '../simulation/SimulationTypes.ts';
+import type { Point, ProductCatalog, Slot, Station } from '../simulation/SimulationTypes.ts';
 import { createDefaultLevelDefinition } from './LevelDefaults.ts';
+
+/** 原版大店通过分区中已解锁地块的最大扩张序号控制地贴锁。 */
+export interface SectionGate {
+  sectionId: number;
+  expansionId: number;
+}
+
+export interface SectionTile extends SectionGate {
+  id: string;
+  initiallyUnlocked: boolean;
+  unlockedBy: string[];
+}
 
 export interface UnlockDefinition extends Point {
   id: string;
@@ -8,6 +20,9 @@ export interface UnlockDefinition extends Point {
   cost: number;
   stations: string[];
   requires: string[];
+  /** 激活事件来源为或关系；同时仍须满足 requires 中全部额外门槛。 */
+  requiresAny?: string[];
+  sectionGate?: SectionGate;
   nodeName?: string;
 }
 
@@ -17,10 +32,23 @@ export interface WorkerJobDefinition extends Point {
   role: 'cashier' | 'shelf' | 'feed';
   cost: number;
   requires: string[];
+  /** 任一来源完成即可显露岗位地贴，额外依赖仍由 requires 限制。 */
+  requiresAny?: string[];
+  sectionGate?: SectionGate;
   nodeName?: string;
   spawnPoint?: Point;
   products?: string[];
   stations?: string[];
+  /** 原岗位显式货源；存在时优先于分区限制，允许原版的跨分区供料。 */
+  sourceStations?: string[];
+  /** 原岗位显式目标，优先于 stations 兼容字段及分区回退。 */
+  targetStations?: string[];
+  /** 使用原 Animator 资源决定员工外观，避免从厨师或饲养岗位名称猜模型。 */
+  visualRole?: 'worker1' | 'worker2' | 'worker3' | 'worker4';
+  /** 显式绑定收银台，省略时兼容旧关卡使用岗位标识查找柜台。 */
+  cashierStationId?: string;
+  /** 配置后仅处理本分区的货源和目标；省略时沿用旧关卡全店范围。 */
+  sectionId?: string;
 }
 
 export interface PopulationSlot {
@@ -65,11 +93,54 @@ export interface CameraDefinition {
 }
 
 export type StationDefinition = Station;
+
+/** 按原需求组引用顺序保存的订单；types 使用 APK 商品枚举，不能按组件编号排序。 */
+export interface AuthoredCustomerDemand {
+  id: string | number;
+  types: number[];
+  required: number[];
+}
+
+/** 原版顾客管理器的订单池及索引边界，省略时完整沿用普通店的旧配置。 */
+export interface CustomerDemandDefinition {
+  /** 由实际原生分支决定是否跳过场景内的序列化需求表。 */
+  mode?: 'scripted' | 'procedural';
+  orders: AuthoredCustomerDemand[];
+  productTypes: Record<number, string>;
+  basicDemandUpToIndex?: number;
+  startProceduralFromIndex?: number;
+  startCodeProceduralFromIndex?: number;
+  maxUnachievablePressure?: number;
+}
+
+/** 将原版同一套升级算法绑定到当前店铺的真实设施和激活地贴。 */
+export interface UpgradeDefinition {
+  factories: Array<{ stationId: string; stageId: string }>;
+  workers: string[];
+  playerPrices?: number[];
+}
+
 /** Cocos 列主序世界矩阵：将原版渲染坐标 (x,y,-logicalZ) 转为编辑后的渲染坐标。 */
 export type FacilityTransform = number[];
 
 export interface LevelDefinition {
   id: string;
+  /** 原始模型和交互资源的数据根；旧关省略时继续使用 mm。 */
+  datasetRoot?: string;
+  /** 独立店铺的完整商品目录；省略时保留旧店七种商品与价格。 */
+  productCatalog?: ProductCatalog;
+  customerDemand?: CustomerDemandDefinition;
+  upgradeRules?: UpgradeDefinition;
+  sectionTiles?: SectionTile[];
+  sectionNames?: Record<number, string>;
+  cameraHighlights?: Record<
+    string,
+    Array<{
+      kind: 'pad' | 'worker' | 'facility' | 'landmark';
+      id: string;
+    }>
+  >;
+  cameraLandmarks?: Record<string, Point>;
   playerSpawn: Point;
   initialCash: CashNote[];
   stages: UnlockDefinition[];
@@ -83,6 +154,8 @@ export interface LevelDefinition {
   navigation: NavigationDefinition;
   camera?: CameraDefinition;
   completionStageId?: string;
+  /** 原进度分母包含全部建设和招聘地贴时，完成它们才达成百分之百。 */
+  completionAllPads?: boolean;
   simulation?: Record<string, number | null>;
   /** 解析标记用于避免已解析数据再次传入时重复应用设施变换。 */
   transformsApplied?: boolean;
@@ -224,6 +297,32 @@ function transformStation(
     Math.max(...corners.map(/** 提取纵坐标计算变换后的远边界。 */ (p) => p.z)) -
     Math.min(...corners.map(/** 提取纵坐标计算变换后的近边界。 */ (p) => p.z));
 
+  if (result.navigationObstacles) {
+    result.navigationObstacles = result.navigationObstacles.map(
+      /** 编辑器移动或旋转设施时，分别变换原导航盒，不能把偏移盒扩成设施中心大矩形。 */ (
+        rectangle,
+      ) => {
+        const points = [
+          { x: rectangle.x1, z: rectangle.z1 },
+          { x: rectangle.x1, z: rectangle.z2 },
+          { x: rectangle.x2, z: rectangle.z1 },
+          { x: rectangle.x2, z: rectangle.z2 },
+        ].map(
+          /** 原盒四角在设施增量矩阵中与模型一起移动。 */ (point) =>
+            transformLogicalPoint(matrix, point),
+        );
+
+        return {
+          ...rectangle,
+          x1: Math.min(...points.map(/** 取变换后横轴最小边界。 */ (point) => point.x)),
+          z1: Math.min(...points.map(/** 取变换后纵轴最小边界。 */ (point) => point.z)),
+          x2: Math.max(...points.map(/** 取变换后横轴最大边界。 */ (point) => point.x)),
+          z2: Math.max(...points.map(/** 取变换后纵轴最大边界。 */ (point) => point.z)),
+        };
+      },
+    );
+  }
+
   const step = transformRenderPoint(matrix, [0, 0.18, 0]);
   const origin = transformRenderPoint(matrix, [0, 0, 0]);
 
@@ -297,7 +396,10 @@ export function resolveLevelDefinition(input: LevelDefinitionInput | null = null
     },
   );
 
-  result.completionStageId = supplied.completionStageId ?? defaults.completionStageId ?? 'nextMart';
+  result.completionStageId = supplied.completionAllPads
+    ? supplied.completionStageId
+    : (supplied.completionStageId ?? defaults.completionStageId ?? 'nextMart');
+
   result.transformsApplied = true;
   validateLevelDefinition(result);
 
@@ -306,6 +408,89 @@ export function resolveLevelDefinition(input: LevelDefinitionInput | null = null
 
 /** 拒绝重复标识、无效边界与费用、缺失依赖及循环解锁链，保证编辑关卡可运行。 */
 export function validateLevelDefinition(level: LevelDefinition): void {
+  const demand = level.customerDemand;
+
+  if (demand) {
+    if (!demand.orders.length) throw new Error('Customer demand fallback cannot be empty');
+
+    if (demand.mode !== 'procedural') {
+      const scriptedEnd = demand.startCodeProceduralFromIndex ?? 61;
+      const tailStart = demand.startProceduralFromIndex ?? 45;
+      const basicCount = demand.basicDemandUpToIndex ?? 34;
+
+      if (
+        !Number.isInteger(scriptedEnd) ||
+        scriptedEnd < 1 ||
+        scriptedEnd > demand.orders.length ||
+        !Number.isInteger(tailStart) ||
+        tailStart < 0 ||
+        tailStart >= demand.orders.length ||
+        !Number.isInteger(basicCount) ||
+        basicCount < 1 ||
+        basicCount > demand.orders.length
+      )
+        throw new Error('Invalid customer demand index bounds');
+    }
+
+    for (const order of demand.orders) {
+      if (!order.types.length || order.types.length !== order.required.length)
+        throw new Error(`Invalid customer demand ${order.id}`);
+
+      for (const [index, type] of order.types.entries()) {
+        const product = demand.productTypes[type];
+
+        if (
+          !product ||
+          (level.productCatalog && !level.productCatalog[product]) ||
+          !Number.isInteger(order.required[index]) ||
+          order.required[index] < 1
+        )
+          throw new Error(`Invalid customer demand product ${type} on ${order.id}`);
+      }
+    }
+  }
+
+  if (level.productCatalog) {
+    for (const [id, product] of Object.entries(level.productCatalog)) {
+      if (!id || !product.name || !Number.isFinite(product.price) || product.price < 0)
+        throw new Error(`Invalid product ${id}`);
+
+      if (
+        demand?.mode === 'procedural' &&
+        (!Number.isInteger(product.objectType) ||
+          !Number.isInteger(product.demandQuota) ||
+          product.demandQuota < 0)
+      )
+        throw new Error(`Invalid procedural demand metadata on ${id}`);
+    }
+
+    for (const station of level.stations) {
+      for (const id of [station.product, ...Object.keys(station.recipe || {})]) {
+        if (id && !level.productCatalog[id])
+          throw new Error(`Unknown product ${id} on ${station.id}`);
+      }
+    }
+  }
+
+  for (const station of level.stations) {
+    if (
+      station.regrowDuration !== undefined &&
+      (!Number.isFinite(station.regrowDuration) || station.regrowDuration <= 0)
+    )
+      throw new Error(`Invalid regrow duration on ${station.id}`);
+  }
+
+  for (const job of level.jobs) {
+    if (
+      job.cashierStationId &&
+      !level.stations.some(
+        /** 显式收银岗位必须绑定真实柜台，避免支付招聘费后才发现目标缺失。 */ (station) =>
+          station.id === job.cashierStationId && station.kind === 'cashier',
+      )
+    )
+      throw new Error(`Unknown cashier ${job.cashierStationId} on ${job.id}`);
+  }
+
   const unique = /** 验证同类对象标识唯一，并返回集合供后续引用检查复用。 */ (
     items: Array<{
       id: string;
@@ -338,7 +523,7 @@ export function validateLevelDefinition(level: LevelDefinition): void {
   for (const pad of [...level.stages, ...level.jobs]) {
     if (!Number.isFinite(pad.cost) || pad.cost < 0) throw new Error(`Invalid cost on ${pad.id}`);
 
-    for (const required of pad.requires) {
+    for (const required of [...pad.requires, ...(pad.requiresAny || [])]) {
       const exists = required.startsWith('job:')
         ? jobs.has(required.slice(4))
         : stages.has(required);
@@ -355,6 +540,7 @@ export function validateLevelDefinition(level: LevelDefinition): void {
     string,
     {
       requires: string[];
+      requiresAny?: string[];
     }
   >([
     ...level.stages.map(/** 以阶段标识建立扩建前置依赖表。 */ (p) => [p.id, p] as const),
@@ -363,8 +549,92 @@ export function validateLevelDefinition(level: LevelDefinition): void {
     ),
   ]);
 
+  for (const tile of level.sectionTiles || []) {
+    if (!Number.isInteger(tile.sectionId) || !Number.isInteger(tile.expansionId))
+      throw new Error(`Invalid section tile ${tile.id}`);
+
+    for (const id of tile.unlockedBy)
+      if (!pads.has(id)) throw new Error(`Unknown section activation ${id} on ${tile.id}`);
+  }
+
+  for (const pad of [...level.stages, ...level.jobs]) {
+    if (
+      pad.sectionGate &&
+      (!Number.isInteger(pad.sectionGate.sectionId) ||
+        !Number.isInteger(pad.sectionGate.expansionId))
+    )
+      throw new Error(`Invalid section gate on ${pad.id}`);
+  }
+
+  if (level.upgradeRules) {
+    for (const owner of level.upgradeRules.factories) {
+      const station = level.stations.find(
+        /** 工厂升级必须绑定当前关卡中的真实生产设备。 */ (candidate) =>
+          candidate.id === owner.stationId,
+      );
+
+      if (
+        (!station?.recipe && station?.kind !== 'delivery') ||
+        !Number.isFinite(station.duration) ||
+        station.duration <= 0 ||
+        !stages.has(owner.stageId)
+      )
+        throw new Error(`Invalid factory upgrade owner ${owner.stationId}`);
+    }
+
+    for (const id of level.upgradeRules.workers)
+      if (!jobs.has(id)) throw new Error(`Unknown worker upgrade owner ${id}`);
+
+    const prices = level.upgradeRules.playerPrices;
+
+    if (
+      prices &&
+      (prices.length !== 4 ||
+        prices.some(
+          /** 玩家四档扩容费必须全部有明确的非负有限金额。 */ (price) =>
+            !Number.isFinite(price) || price < 0,
+        ))
+    )
+      throw new Error('Invalid player upgrade prices');
+  }
+
   const done = new Set<string>(),
     visiting = new Set<string>();
+
+  if (
+    [...pads.values()].some(
+      /** 显式配置或关系时使用可达性闭包，旧链保持原有循环检查。 */ (pad) =>
+        pad.requiresAny?.length,
+    )
+  ) {
+    for (const id of level.initialUnlockedStages) done.add(id);
+
+    let advanced = true;
+
+    while (advanced) {
+      advanced = false;
+
+      for (const [id, pad] of pads) {
+        if (done.has(id)) continue;
+
+        if (
+          pad.requires.every(
+            /** 全部附加门槛都必须有可达的完成来源。 */ (dependency) => done.has(dependency),
+          ) &&
+          (!pad.requiresAny?.length ||
+            pad.requiresAny.some(
+              /** 或关系只要求一个来源可达，允许其他分支形成旁路。 */ (dependency) =>
+                done.has(dependency),
+            ))
+        ) {
+          done.add(id);
+          advanced = true;
+        }
+      }
+    }
+
+    if (done.size !== pads.size) throw new Error('Cyclic or unreachable unlock prerequisite');
+  }
 
   const visit = /** 深度检查前置链是否成环，已完成分支只检查一次。 */ (id: string) => {
     if (visiting.has(id)) throw new Error(`Cyclic unlock prerequisite involving ${id}`);

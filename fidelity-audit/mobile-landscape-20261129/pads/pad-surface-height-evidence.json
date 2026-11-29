@@ -1,0 +1,245 @@
+{
+  "sourceVersion": "My Mini Mart1.89.5",
+  "nativePositioning": {
+    "method": "MatActivateIconSceneHandler.Init",
+    "rva": "0x1fc38ec",
+    "flagRead": "0x1fc40b8 ldrb w8,[x22,#0x6d] = hasVisualBlockedGround",
+    "branch": "0x1fc40bc cbz w8,#0x1fc413c",
+    "positionRead": "0x1fc40d8 Transform.get_localPosition",
+    "offsetRead": "0x1fc4124 ldp s0,s1,[Vector3.static_fields,#0x18];0x1fc4128 ldr s2,[static_fields,#0x20] = Vector3.up",
+    "addition": "0x1fc412c..0x1fc4134 add each xyz to existing local position",
+    "positionWrite": "0x1fc4138 Transform.set_localPosition",
+    "blockedGroundLift": [
+      0,
+      1,
+      0
+    ]
+  },
+  "prefabChain": {
+    "root": {
+      "gameObjectId": 6952,
+      "name": "Mat_Activate_Ground_New_UI",
+      "localPosition": [
+        0,
+        0.10000000149011612,
+        0
+      ],
+      "rotationXDegrees": 90
+    },
+    "zone": {
+      "name": "MatUnlockZone",
+      "localPosition": [
+        0,
+        0.10000000149011612,
+        0
+      ],
+      "rotationXDegrees": -90
+    },
+    "canvas": {
+      "name": "MatUnlockZone/Canvas",
+      "localPosition": [
+        0,
+        0,
+        0
+      ],
+      "rotationXDegrees": 90
+    },
+    "interpretation": "Zone localY .1 rotates to Unity worldZ+.1 under root+90X, not a second worldY increment. Render coordinates reflect Unity Z, hence render Z offset-.1. Root base worldY .1; true blocked flag addsY1, yielding1.1."
+  },
+  "tomato1": {
+    "controllerId": 24361,
+    "gameObjectId": 290,
+    "hasVisualBlockedGround": true,
+    "matActivateUIPos": [
+      0,
+      0,
+      0
+    ],
+    "requirementTextSlot": 8988,
+    "objectToActivateList": [
+      7850,
+      156,
+      573
+    ],
+    "objectToDisableList": [],
+    "initialNewVisualPlaneHeight": 1.1000000014901161,
+    "titleLocalZ": -0.15999996662139893,
+    "titleHeightAtItsPivot": 1.259999968111515,
+    "note": "This source field is independent of old floating requirementTextSlot; new ground prefab is parented to controller Transform in handler instantiate0x1fc40a8."
+  },
+  "plantBeds": [
+    {
+      "sourcePath": "/ENVIRONMENT/plant_Box01",
+      "sourceNodeIndex": 11,
+      "sourceTransformId": 9637,
+      "sourceGameObjectId": 1355,
+      "meshIndex": 10,
+      "renderWorldTranslation": [
+        21,
+        0,
+        25
+      ],
+      "renderWorldBoundsMin": [
+        14,
+        0.006843,
+        23.994135
+      ],
+      "renderWorldBoundsMax": [
+        28,
+        1.005865,
+        26.005865
+      ],
+      "activeHierarchy": [
+        {
+          "name": "ENVIRONMENT",
+          "gameObjectId": 122,
+          "activeSelf": true
+        },
+        {
+          "name": "plant_Box01",
+          "gameObjectId": 1355,
+          "activeSelf": true
+        }
+      ],
+      "activationRelation": "Independent ENVIRONMENT child, not tomato1 objectToActivate/Disable list."
+    },
+    {
+      "sourcePath": "/ENVIRONMENT/plant_Box01 (1)",
+      "sourceNodeIndex": 15,
+      "sourceTransformId": 9660,
+      "sourceGameObjectId": 1379,
+      "meshIndex": 10,
+      "renderWorldTranslation": [
+        21,
+        0,
+        37
+      ],
+      "renderWorldBoundsMin": [
+        14,
+        0.006843,
+        35.994135
+      ],
+      "renderWorldBoundsMax": [
+        28,
+        1.005865,
+        38.005865
+      ],
+      "activeHierarchy": [
+        {
+          "name": "ENVIRONMENT",
+          "gameObjectId": 122,
+          "activeSelf": true
+        },
+        {
+          "name": "plant_Box01 (1)",
+          "gameObjectId": 1379,
+          "activeSelf": true
+        }
+      ],
+      "activationRelation": "Independent ENVIRONMENT child, not tomato1 objectToActivate/Disable list."
+    }
+  ],
+  "backgroundTransparency": {
+    "sprite": "bg-levelUp",
+    "sampleAtPixel": [
+      130,
+      130
+    ],
+    "rgba": [
+      29,
+      57,
+      63,
+      89
+    ],
+    "alpha": 0.34901960784313724,
+    "meaning": "Wood can remain visible through the original semi-transparent background even when the pad plane is above the wood. White name text is opaque, so visible wood behind the background does not prove depth occlusion."
+  },
+  "tmpShader": {
+    "file": "sharedassets0.assets",
+    "shaderId": 37,
+    "name": "TextMeshPro/Distance Field",
+    "passDepthTest": {
+      "val": 0.0,
+      "name": "unity_GUIZTestMode"
+    },
+    "passDepthWrite": {
+      "val": 0.0,
+      "name": "<noninit>"
+    },
+    "passCull": {
+      "val": 0.0,
+      "name": "_CullMode"
+    },
+    "renderQueue": {
+      "tags": [
+        [
+          "IGNOREPROJECTOR",
+          "true"
+        ],
+        [
+          "QUEUE",
+          "Transparent"
+        ],
+        [
+          "RenderType",
+          "Transparent"
+        ]
+      ]
+    },
+    "canvas": {
+      "renderMode": 2,
+      "renderModeName": "WorldSpace",
+      "sortingOrder": 0,
+      "overrideSorting": false
+    },
+    "conclusion": "Depth test supplied via unity_GUIZTestMode. No explicit AlwaysOnTop serialized material setting found. World-space Canvas is evidence against assuming overlay depth mode; actual Unity injected value not captured."
+  },
+  "videoObservation": {
+    "file": "original-008.000.jpg",
+    "observation": "Original mobile frame shows plant bed through the dark pad center, while opaque Tomato Plant title is readable across it.",
+    "inference": "Consistent with source blocked-ground lift1 plus alpha89 background; need not introduce text-only depthAlways or hide native plant bed."
+  },
+  "padFlags": {
+    "eggShelf": false,
+    "wheatShelf": false,
+    "wheat8": false,
+    "wheat12": false,
+    "tomato2": true,
+    "chicken2": false,
+    "oven": false,
+    "sauceShelf": false,
+    "flourShelf": false,
+    "wheat6": false,
+    "mill": false,
+    "wheat4": false,
+    "wheat3": false,
+    "wheat11": false,
+    "tomato1": true,
+    "wheat7": false,
+    "chicken1": false,
+    "tomato4": true,
+    "wheat10": false,
+    "milkShelf": false,
+    "blender": false,
+    "wheat2": false,
+    "breadShelf": false,
+    "wheat5": false,
+    "wheat9": false,
+    "cow": false,
+    "cashierB": false,
+    "tomato3": true,
+    "wheat1": false,
+    "tile1": false,
+    "tile2": false,
+    "cashierA": null,
+    "tomatoShelf": null,
+    "job:cashierA": false,
+    "job:shelfA": false,
+    "job:farmerA": false,
+    "job:chefA": false,
+    "job:shelfB": false,
+    "job:cashierB": false,
+    "nextMart": false
+  },
+  "scope": "Read-only source audit; only appended exact per-pad positioning fields to pad-visuals.json as requested. No runtime renderer or environment model changed."
+}

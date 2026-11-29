@@ -53,13 +53,31 @@ function selectNext(stack: any, speed: any) {
   if (!next.complete) next.nextForOwner = true;
 }
 
+/** 新店显式绑定设施与真实激活地贴；未配置时保留旧拥有者同名映射。 */
+function factoryOwners(game: any) {
+  return (
+    game.levelDefinition.upgradeRules?.factories ??
+    FACTORY_IDS.map(/** 旧店的设施和激活阶段标识一致。 */ (id) => ({ stationId: id, stageId: id }))
+  );
+}
+
+/** 新店读取当前静态设施的原始生产时长，旧店保留已经核验的固定时长表。 */
+function factoryDuration(game: any, id: string): number {
+  if (!game.levelDefinition.upgradeRules) return FACTORY_DURATIONS[id];
+
+  return game.levelDefinition.stations.find(
+    /** 基础时长不取运行状态，避免每次升级把当前倍速重复应用。 */ (station: any) =>
+      station.id === id,
+  )?.duration;
+}
+
 /** 根据玩家、员工和生产设施的当前等级生成升级项、原版费用与可用状态。 */
 export function buildUpgradeOptions(game: any) {
   const state = game.state,
     result: any[] = [];
 
   const level = clampLevel(state.upgrades.capacity, 4),
-    prices = [15, 50, 250, 999];
+    prices = game.levelDefinition.upgradeRules?.playerPrices ?? [15, 50, 250, 999];
 
   const player: any = {
     id: 'capacity',
@@ -77,11 +95,15 @@ export function buildUpgradeOptions(game: any) {
     complete: level === 4,
     nextForOwner: level < 4,
     description: `容量 ${3 + level} → ${Math.min(7, 4 + level)}`,
-    legacyRankRequired: [0, 2, 4, 6][Math.min(level, 3)],
     rank: game.rank,
-    rankGateImplemented: false,
-    starPathActive: false,
-    upgradeGateSource: 'APK default StarPath disabled',
+    ...(!game.levelDefinition.upgradeRules
+      ? {
+          legacyRankRequired: [0, 2, 4, 6][Math.min(level, 3)],
+          rankGateImplemented: false,
+          starPathActive: false,
+          upgradeGateSource: 'APK default StarPath disabled',
+        }
+      : {}),
   };
 
   const pad = state.upgradePads?.find(
@@ -96,7 +118,7 @@ export function buildUpgradeOptions(game: any) {
   const jobs = game.jobs || [],
     stages = game.expansions || game.unlocks || [];
 
-  for (const id of WORKER_IDS) {
+  for (const id of game.levelDefinition.upgradeRules?.workers ?? WORKER_IDS) {
     const job = jobs.find(/** 按岗位标识取得雇佣基础费用。 */ (j: any) => j.id === id),
       worker = state.workers.find(
         /** 查找该岗位已经雇佣的员工，以决定升级是否可用。 */ (w: any) => w.jobId === id,
@@ -112,7 +134,7 @@ export function buildUpgradeOptions(game: any) {
     const common = {
       category: 'workers',
       ownerId: id,
-      ownerName: OWNER_NAMES[id],
+      ownerName: OWNER_NAMES[id] ?? job.name,
       iconKey: id,
       available: unlocked,
       ownerUnlocked: unlocked,
@@ -146,9 +168,14 @@ export function buildUpgradeOptions(game: any) {
     result.push(stack, speed);
   }
 
-  for (const id of FACTORY_IDS) {
+  for (const owner of factoryOwners(game)) {
+    const id = owner.stationId;
+
     const station = game.station(id),
-      stage = stages.find(/** 取得工厂对应扩建项的基础费用。 */ (g: any) => g.id === id);
+      stage = stages.find(
+        /** 按显式绑定取得本工厂真实激活费用，不假定地贴和设施同名。 */ (g: any) =>
+          g.id === owner.stageId,
+      );
 
     if (!station || !stage) continue;
 
@@ -159,7 +186,7 @@ export function buildUpgradeOptions(game: any) {
     const common = {
       category: station.kind === 'animal' ? 'animals' : 'machines',
       ownerId: id,
-      ownerName: OWNER_NAMES[id],
+      ownerName: OWNER_NAMES[id] ?? station.name,
       iconKey: id,
       available: unlocked,
       ownerUnlocked: unlocked,
@@ -177,9 +204,11 @@ export function buildUpgradeOptions(game: any) {
       description: `原料/产出容量 ${4 + stackLevel * 2} → ${Math.min(8, 6 + stackLevel * 2)}`,
     };
 
-    const duration = Math.fround(FACTORY_DURATIONS[id] / Math.fround(FACTORY_SPEEDS[speedLevel])),
+    const baseDuration = factoryDuration(game, id);
+
+    const duration = Math.fround(baseDuration / Math.fround(FACTORY_SPEEDS[speedLevel])),
       nextDuration = Math.fround(
-        FACTORY_DURATIONS[id] / Math.fround(FACTORY_SPEEDS[Math.min(4, speedLevel + 1)]),
+        baseDuration / Math.fround(FACTORY_SPEEDS[Math.min(4, speedLevel + 1)]),
       );
 
     const speed: any = {
@@ -215,7 +244,8 @@ export function normalizeOwnerUpgrades(game: any) {
   state.player.capacity = 3 + state.upgrades.capacity;
 
   for (const worker of state.workers) {
-    if (!WORKER_IDS.includes(worker.jobId)) continue;
+    if (!(game.levelDefinition.upgradeRules?.workers ?? WORKER_IDS).includes(worker.jobId))
+      continue;
 
     worker.currentStackLevel = clampLevel(worker.currentStackLevel, 3);
     worker.currentSpeedLevel = clampLevel(worker.currentSpeedLevel, 3);
@@ -223,18 +253,24 @@ export function normalizeOwnerUpgrades(game: any) {
     worker.speed = WORKER_SPEEDS[worker.currentSpeedLevel];
   }
 
-  for (const id of FACTORY_IDS) {
+  for (const owner of factoryOwners(game)) {
+    const id = owner.stationId;
     const station = game.station(id);
 
     if (!station) continue;
 
-    const elapsed = (station.processingProgress || 0) * (station.duration || FACTORY_DURATIONS[id]);
+    const baseDuration = factoryDuration(game, id);
+    const elapsed = (station.processingProgress || 0) * (station.duration || baseDuration);
 
     station.currentFactoryLevel = clampLevel(station.currentFactoryLevel, 2);
     station.currentFactorySpeedLevel = clampLevel(station.currentFactorySpeedLevel, 4);
     station.capacity = station.inputCapacity = 4 + station.currentFactoryLevel * 2;
+
+    if (station.kind === 'delivery')
+      station.deliveryLoadCapacity = 8 + station.currentFactoryLevel * 2;
+
     station.animationSpeed = Math.fround(FACTORY_SPEEDS[station.currentFactorySpeedLevel]);
-    station.duration = Math.fround(FACTORY_DURATIONS[id] / station.animationSpeed);
+    station.duration = Math.fround(baseDuration / station.animationSpeed);
 
     if (station.processing) station.processingProgress = elapsed / station.duration;
   }

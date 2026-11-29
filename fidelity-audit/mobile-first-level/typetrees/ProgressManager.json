@@ -1,0 +1,722 @@
+[
+  {
+    "m_Type": "ProgressManager",
+    "m_Name": "Base",
+    "m_Level": 0,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<GameObject>",
+    "m_Name": "m_GameObject",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "int",
+    "m_Name": "m_FileID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "UInt8",
+    "m_Name": "m_Enabled",
+    "m_Level": 1,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<MonoScript>",
+    "m_Name": "m_Script",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "int",
+    "m_Name": "m_FileID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "string",
+    "m_Name": "m_Name",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "bool",
+    "m_Name": "unlockEverythingResa",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "speedUpMatUnlockBy",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "chefRestTransform",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "farmerRestTransform",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "shelfRestTransform",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "workerCashierList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "factoryOutputAmountList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "shelfAmountList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "cashierDeskAmountList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentLevel",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentMatUnlockLevel",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfShelves",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfMachines",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfAnimals",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfPlantTomato",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfPlantWheat",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfCashiers",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfPlantCoffee",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfPlantCarrot",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfPlantApple",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfPlantRose",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfPlantTulip",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfPlantDaisy",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "factoryList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "shelfList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "cashierDeskList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "factoryUnlockedList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "shelfUnlockedList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "workerShelfObjectDemandAvailableList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfWorkerShelf",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfWorkerCashier",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfWorkerFarmer",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfWorkerChef",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "initialCashList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "comingSoonObjList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "matActivateList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "lastMatActivateUnlockedIndex",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "bool",
+    "m_Name": "stillNeedsToSaveInitialCash",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "bool",
+    "m_Name": "hasCopiedAcrossLevel",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  }
+]

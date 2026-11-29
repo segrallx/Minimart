@@ -1,0 +1,10 @@
+FIELD 0x440
+FIELD 0x444
+SITE 0x209f830 ('.PlayerHumanController', 'UpdateXP', 38234)
+0x209f824 ldr w9, [x0, #0x444]
+0x209f828 ldr x8, [x0, #0x240]
+0x209f82c add w10, w9, #1
+0x209f830 str w10, [x0, #0x444]
+0x209f834 cbz x8, #0x209f87c
+0x209f838 ldr w11, [x8, #0x18]
+0x209f83c cmp w10, w11

@@ -1,0 +1,4284 @@
+[
+  {
+    "index": 0,
+    "file": "level0",
+    "scenePath": "Assets/LoadingScene.unity",
+    "objects": 203,
+    "typeCounts": {
+      "GameObject": 69,
+      "Transform": 54,
+      "Camera": 1,
+      "MeshRenderer": 4,
+      "MeshFilter": 4,
+      "BoxCollider": 1,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 1,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SkinnedMeshRenderer": 1,
+      "LightmapSettings": 1,
+      "NavMeshSettings": 1,
+      "CanvasRenderer": 11,
+      "Canvas": 2,
+      "RectTransform": 15,
+      "MonoBehaviour": 28
+    },
+    "roots": [
+      {
+        "transformId": 70,
+        "name": "Main Camera",
+        "activeSelf": true
+      },
+      {
+        "transformId": 71,
+        "name": "Directional Light",
+        "activeSelf": true
+      },
+      {
+        "transformId": 72,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 73,
+        "name": "MyWisdom",
+        "activeSelf": true
+      },
+      {
+        "transformId": 74,
+        "name": "EventSystem",
+        "activeSelf": true
+      },
+      {
+        "transformId": 77,
+        "name": "SeasonalLoadingScreenVisual",
+        "activeSelf": true
+      },
+      {
+        "transformId": 85,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 163,
+        "name": "CanvasLoadingScreen",
+        "activeSelf": true
+      },
+      {
+        "transformId": 164,
+        "name": "FakeWisdomEntrySplash",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 0
+  },
+  {
+    "index": 1,
+    "file": "level1",
+    "scenePath": "Assets/Store.unity",
+    "objects": 28739,
+    "typeCounts": {
+      "Material": 111,
+      "GameObject": 8719,
+      "Transform": 6915,
+      "Camera": 2,
+      "MeshRenderer": 1447,
+      "MeshFilter": 1429,
+      "Rigidbody": 22,
+      "MeshCollider": 2,
+      "BoxCollider": 718,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 198,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 18,
+      "CapsuleCollider": 3,
+      "SkinnedMeshRenderer": 246,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 16,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 223,
+      "ParticleSystemRenderer": 223,
+      "NavMeshObstacle": 314,
+      "SpriteRenderer": 11,
+      "CanvasRenderer": 1214,
+      "Canvas": 82,
+      "RectTransform": 1804,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4987
+    },
+    "roots": [
+      {
+        "transformId": 8834,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8840,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8858,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8884,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8885,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8889,
+        "name": "Decor_Stuff",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8931,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8936,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8946,
+        "name": "[WorkerUpgradeActionZones]",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8948,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8994,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9022,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9055,
+        "name": "TaskManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9059,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9066,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9078,
+        "name": "DynamicRvManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9152,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9154,
+        "name": "SeaonTheme",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9157,
+        "name": "MartStarPathSceneManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9195,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9222,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10505,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10830,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11571,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11788,
+        "name": "PumpkinSpawner",
+        "activeSelf": false
+      },
+      {
+        "transformId": 11795,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12945,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14254,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14971,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15002,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15289,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15351,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 21932,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 22150,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 22531,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 130
+  },
+  {
+    "index": 2,
+    "file": "level2",
+    "scenePath": "Assets/Store_2.unity",
+    "objects": 28780,
+    "typeCounts": {
+      "Material": 15,
+      "Mesh": 1,
+      "GameObject": 8792,
+      "Transform": 7010,
+      "Camera": 2,
+      "MeshRenderer": 1458,
+      "MeshFilter": 1444,
+      "Rigidbody": 22,
+      "MeshCollider": 2,
+      "BoxCollider": 769,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 215,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 18,
+      "CapsuleCollider": 2,
+      "SkinnedMeshRenderer": 254,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 17,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 228,
+      "ParticleSystemRenderer": 228,
+      "NavMeshObstacle": 313,
+      "SpriteRenderer": 12,
+      "CanvasRenderer": 1197,
+      "Canvas": 79,
+      "RectTransform": 1782,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4885
+    },
+    "roots": [
+      {
+        "transformId": 8812,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8816,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8854,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8891,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8972,
+        "name": "Theme_Stuff_Start",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8994,
+        "name": "Decor_Stuff",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8999,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9039,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9071,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9103,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9454,
+        "name": "DynamicRvManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9478,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9677,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10036,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10421,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10763,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11462,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11717,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12132,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12877,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12994,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13936,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14238,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15003,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15031,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15349,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15414,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15751,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 22097,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 22311,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 22681,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 83
+  },
+  {
+    "index": 3,
+    "file": "level3",
+    "scenePath": "Assets/Store_3.unity",
+    "objects": 27137,
+    "typeCounts": {
+      "Material": 6,
+      "Mesh": 1,
+      "GameObject": 8227,
+      "Transform": 6469,
+      "Camera": 2,
+      "MeshRenderer": 1389,
+      "MeshFilter": 1375,
+      "Rigidbody": 11,
+      "MeshCollider": 2,
+      "BoxCollider": 683,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 190,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 17,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 233,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 15,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 205,
+      "ParticleSystemRenderer": 205,
+      "NavMeshObstacle": 313,
+      "SpriteRenderer": 11,
+      "CanvasRenderer": 1178,
+      "Canvas": 76,
+      "RectTransform": 1758,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4735
+    },
+    "roots": [
+      {
+        "transformId": 8238,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8243,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8254,
+        "name": "Decor",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8278,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8289,
+        "name": "SeasonTheme",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8306,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8334,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8415,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8440,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8468,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8801,
+        "name": "DynamicRvManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8826,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9012,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9343,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9717,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10022,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10188,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10741,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10965,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11359,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12069,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12174,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13311,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13966,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13995,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14264,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14320,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14634,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20628,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20844,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 21208,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 79
+  },
+  {
+    "index": 4,
+    "file": "level4",
+    "scenePath": "Assets/Store_Val23.unity",
+    "objects": 23186,
+    "typeCounts": {
+      "Mesh": 2,
+      "GameObject": 6955,
+      "Transform": 5431,
+      "Camera": 2,
+      "MeshRenderer": 1314,
+      "MeshFilter": 1300,
+      "Rigidbody": 5,
+      "MeshCollider": 2,
+      "BoxCollider": 432,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 142,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 17,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 164,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 10,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 163,
+      "ParticleSystemRenderer": 163,
+      "NavMeshObstacle": 293,
+      "SpriteRenderer": 8,
+      "CanvasRenderer": 994,
+      "Canvas": 46,
+      "RectTransform": 1524,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4183
+    },
+    "roots": [
+      {
+        "transformId": 6960,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6963,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6971,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6980,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6993,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7038,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7058,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7087,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7354,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7466,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7757,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8031,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8301,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8857,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9104,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9458,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10074,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10219,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10988,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11203,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11770,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11797,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12019,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12041,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12326,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 17463,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 17659,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 17955,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 23
+  },
+  {
+    "index": 5,
+    "file": "level5",
+    "scenePath": "Assets/Store_Eas23.unity",
+    "objects": 23081,
+    "typeCounts": {
+      "Mesh": 1,
+      "GameObject": 6937,
+      "Transform": 5413,
+      "Camera": 2,
+      "MeshRenderer": 1307,
+      "MeshFilter": 1283,
+      "Rigidbody": 12,
+      "MeshCollider": 2,
+      "BoxCollider": 411,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 121,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 17,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 157,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 11,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 184,
+      "ParticleSystemRenderer": 184,
+      "NavMeshObstacle": 294,
+      "SpriteRenderer": 8,
+      "CanvasRenderer": 994,
+      "Canvas": 46,
+      "RectTransform": 1524,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "LightingSettings": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4136
+    },
+    "roots": [
+      {
+        "transformId": 6939,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6942,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6953,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6954,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6963,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6998,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7029,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7058,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7336,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7439,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7737,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8016,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8290,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8848,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9055,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9413,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9988,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10093,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10890,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11127,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11742,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11767,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11980,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12002,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12290,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 17404,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 17600,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 17896,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 22
+  },
+  {
+    "index": 6,
+    "file": "level6",
+    "scenePath": "Assets/Store_4.unity",
+    "objects": 27046,
+    "typeCounts": {
+      "Mesh": 1,
+      "GameObject": 8233,
+      "Transform": 6709,
+      "Camera": 2,
+      "MeshRenderer": 1440,
+      "MeshFilter": 1430,
+      "Rigidbody": 11,
+      "MeshCollider": 2,
+      "BoxCollider": 781,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 199,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 17,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 231,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 17,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 234,
+      "ParticleSystemRenderer": 234,
+      "NavMeshObstacle": 327,
+      "SpriteRenderer": 12,
+      "CanvasRenderer": 994,
+      "Canvas": 46,
+      "RectTransform": 1524,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4566
+    },
+    "roots": [
+      {
+        "transformId": 8237,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8246,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8253,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8285,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8328,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8377,
+        "name": "Theme_Stuff_Start",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8524,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8551,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8580,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8932,
+        "name": "DynamicRvManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8956,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9164,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9509,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9886,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10206,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10366,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10831,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11056,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11428,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12132,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12321,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13508,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14187,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14214,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14495,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14549,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14872,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20940,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 21136,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 21432,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 71
+  },
+  {
+    "index": 7,
+    "file": "level7",
+    "scenePath": "Assets/Store_5.unity",
+    "objects": 28005,
+    "typeCounts": {
+      "GameObject": 8615,
+      "Transform": 7091,
+      "Camera": 2,
+      "MeshRenderer": 1435,
+      "MeshFilter": 1448,
+      "Rigidbody": 18,
+      "MeshCollider": 2,
+      "BoxCollider": 848,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 223,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 17,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 249,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 18,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 241,
+      "ParticleSystemRenderer": 241,
+      "NavMeshObstacle": 321,
+      "SpriteRenderer": 12,
+      "CanvasRenderer": 994,
+      "Canvas": 46,
+      "RectTransform": 1524,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4624
+    },
+    "roots": [
+      {
+        "transformId": 8618,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8627,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8672,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8713,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8853,
+        "name": "SeasonTheme",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8880,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8920,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8943,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8978,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9408,
+        "name": "DynamicRvManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9440,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9634,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10007,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10397,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10727,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10906,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11388,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11595,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12013,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12829,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12955,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14123,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14877,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14908,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15207,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15275,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15642,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 21841,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 22037,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 22333,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 93
+  },
+  {
+    "index": 8,
+    "file": "level8",
+    "scenePath": "Assets/Store_6.unity",
+    "objects": 26755,
+    "typeCounts": {
+      "Mesh": 1,
+      "GameObject": 8154,
+      "Transform": 6630,
+      "Camera": 2,
+      "MeshRenderer": 1453,
+      "MeshFilter": 1441,
+      "Rigidbody": 11,
+      "MeshCollider": 2,
+      "BoxCollider": 721,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 185,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 18,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 220,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 19,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 241,
+      "ParticleSystemRenderer": 241,
+      "NavMeshObstacle": 312,
+      "SpriteRenderer": 11,
+      "CanvasRenderer": 994,
+      "Canvas": 46,
+      "RectTransform": 1524,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4493
+    },
+    "roots": [
+      {
+        "transformId": 8157,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8165,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8185,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8217,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8278,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8305,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8359,
+        "name": "Theme_Stuff_Start",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8362,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8392,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8431,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8772,
+        "name": "DynamicRvManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8796,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9014,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9343,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9706,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10000,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10547,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10638,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10876,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11286,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11979,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12089,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13266,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13985,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14027,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14316,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14718,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20722,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20918,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 21214,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 62
+  },
+  {
+    "index": 9,
+    "file": "level9",
+    "scenePath": "Assets/Store_7.unity",
+    "objects": 27056,
+    "typeCounts": {
+      "Mesh": 1,
+      "GameObject": 8277,
+      "Transform": 6753,
+      "Camera": 2,
+      "MeshRenderer": 1409,
+      "MeshFilter": 1402,
+      "Rigidbody": 9,
+      "MeshCollider": 2,
+      "BoxCollider": 788,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 197,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 17,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 229,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 18,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 235,
+      "ParticleSystemRenderer": 235,
+      "NavMeshObstacle": 316,
+      "SpriteRenderer": 12,
+      "CanvasRenderer": 994,
+      "Canvas": 46,
+      "RectTransform": 1524,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4554
+    },
+    "roots": [
+      {
+        "transformId": 8281,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8290,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8323,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8351,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8353,
+        "name": "SeasonTheme",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8476,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8512,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8545,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8580,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8940,
+        "name": "DynamicRvManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8966,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9176,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9506,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9881,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10182,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10359,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10725,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10848,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11100,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11500,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12199,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12329,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13503,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14243,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14290,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14569,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14964,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20962,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 21158,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 21454,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 68
+  },
+  {
+    "index": 10,
+    "file": "level10",
+    "scenePath": "Assets/Store_8.unity",
+    "objects": 26991,
+    "typeCounts": {
+      "Mesh": 1,
+      "GameObject": 8166,
+      "Transform": 6609,
+      "Camera": 2,
+      "MeshRenderer": 1461,
+      "MeshFilter": 1448,
+      "Rigidbody": 10,
+      "MeshCollider": 2,
+      "BoxCollider": 806,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 181,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 17,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 218,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 17,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 223,
+      "ParticleSystemRenderer": 223,
+      "NavMeshObstacle": 330,
+      "SpriteRenderer": 12,
+      "CanvasRenderer": 1015,
+      "Canvas": 46,
+      "RectTransform": 1557,
+      "CanvasGroup": 18,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4610
+    },
+    "roots": [
+      {
+        "transformId": 8168,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8182,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8193,
+        "name": "Theme_Stuff_Start",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8203,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8213,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8230,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8327,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8343,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8369,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8402,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8765,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8972,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9321,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9685,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9989,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10630,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10837,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11235,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11953,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12089,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13261,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14015,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14052,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14321,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14370,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14705,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20807,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 21009,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 21311,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": false
+      }
+    ],
+    "candidateCount": 65
+  },
+  {
+    "index": 11,
+    "file": "level11",
+    "scenePath": "Assets/Store_9.unity",
+    "objects": 26566,
+    "typeCounts": {
+      "Mesh": 2,
+      "GameObject": 8016,
+      "Transform": 6446,
+      "Camera": 2,
+      "MeshRenderer": 1447,
+      "MeshFilter": 1436,
+      "Rigidbody": 19,
+      "MeshCollider": 2,
+      "BoxCollider": 742,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 155,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 17,
+      "CapsuleCollider": 2,
+      "SkinnedMeshRenderer": 187,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 19,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 243,
+      "ParticleSystemRenderer": 243,
+      "NavMeshObstacle": 323,
+      "SpriteRenderer": 14,
+      "CanvasRenderer": 1030,
+      "Canvas": 52,
+      "RectTransform": 1570,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4564
+    },
+    "roots": [
+      {
+        "transformId": 8019,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8022,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8024,
+        "name": "SeasonTheme",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8037,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8049,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8058,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8081,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8096,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8118,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8148,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8468,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8617,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8986,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9322,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9694,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10234,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10366,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10599,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11019,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11734,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11863,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13067,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13765,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13798,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14035,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14395,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20416,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20617,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20921,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": false
+      }
+    ],
+    "candidateCount": 33
+  },
+  {
+    "index": 12,
+    "file": "level12",
+    "scenePath": "Assets/Store_10.unity",
+    "objects": 26483,
+    "typeCounts": {
+      "GameObject": 7995,
+      "Transform": 6448,
+      "Camera": 2,
+      "MeshRenderer": 1501,
+      "MeshFilter": 1492,
+      "Rigidbody": 9,
+      "MeshCollider": 2,
+      "BoxCollider": 697,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 144,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 17,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 190,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 18,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 233,
+      "ParticleSystemRenderer": 233,
+      "NavMeshObstacle": 322,
+      "SpriteRenderer": 12,
+      "CanvasRenderer": 1012,
+      "Canvas": 49,
+      "RectTransform": 1547,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4524
+    },
+    "roots": [
+      {
+        "transformId": 7996,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8001,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8022,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8041,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8044,
+        "name": "Theme_Stuff_Start",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8091,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8119,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8139,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8170,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8547,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8754,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9062,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9388,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9692,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9863,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10324,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10547,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10948,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11660,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11769,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12985,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13676,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13714,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13959,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13985,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14374,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20396,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20595,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20898,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 36
+  },
+  {
+    "index": 13,
+    "file": "level13",
+    "scenePath": "Assets/Store_Hal22.unity",
+    "objects": 23067,
+    "typeCounts": {
+      "GameObject": 6891,
+      "Transform": 5367,
+      "Camera": 2,
+      "MeshRenderer": 1313,
+      "MeshFilter": 1291,
+      "Rigidbody": 4,
+      "MeshCollider": 2,
+      "BoxCollider": 451,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 119,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 17,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 159,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 10,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 172,
+      "ParticleSystemRenderer": 172,
+      "NavMeshObstacle": 299,
+      "SpriteRenderer": 8,
+      "CanvasRenderer": 994,
+      "Canvas": 46,
+      "RectTransform": 1524,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "LightingSettings": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4189
+    },
+    "roots": [
+      {
+        "transformId": 6892,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6894,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6907,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6908,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6918,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6953,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 6978,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7009,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7290,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7412,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7687,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7988,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8260,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8805,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8996,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9338,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9943,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10045,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10842,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11073,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11643,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11672,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11888,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11909,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12194,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 17337,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 17533,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 17829,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 24
+  },
+  {
+    "index": 14,
+    "file": "level14",
+    "scenePath": "Assets/Store_11.unity",
+    "objects": 26510,
+    "typeCounts": {
+      "Mesh": 1,
+      "GameObject": 7997,
+      "Transform": 6473,
+      "Camera": 2,
+      "MeshRenderer": 1449,
+      "MeshFilter": 1432,
+      "Rigidbody": 11,
+      "MeshCollider": 2,
+      "BoxCollider": 760,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 141,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 17,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 191,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 21,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 254,
+      "ParticleSystemRenderer": 254,
+      "NavMeshObstacle": 336,
+      "SpriteRenderer": 13,
+      "CanvasRenderer": 994,
+      "Canvas": 46,
+      "RectTransform": 1524,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4556
+    },
+    "roots": [
+      {
+        "transformId": 7999,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8003,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8017,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8027,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8030,
+        "name": "SeasonTheme",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8038,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8071,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8099,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8128,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8465,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8602,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8909,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9255,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9566,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10234,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10487,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10939,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11652,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11776,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12747,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13041,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13730,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13767,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14025,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14045,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14405,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20414,
+        "name": "_WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20610,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20906,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": false
+      }
+    ],
+    "candidateCount": 30
+  },
+  {
+    "index": 15,
+    "file": "level15",
+    "scenePath": "Assets/Store_Xms22.unity",
+    "objects": 25193,
+    "typeCounts": {
+      "Mesh": 1,
+      "GameObject": 7527,
+      "Transform": 6027,
+      "Camera": 2,
+      "MeshRenderer": 1407,
+      "MeshFilter": 1384,
+      "Rigidbody": 10,
+      "MeshCollider": 2,
+      "BoxCollider": 701,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 126,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 16,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 178,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 16,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 242,
+      "ParticleSystemRenderer": 242,
+      "NavMeshObstacle": 321,
+      "SpriteRenderer": 12,
+      "CanvasRenderer": 980,
+      "Canvas": 46,
+      "RectTransform": 1500,
+      "CanvasGroup": 16,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4418
+    },
+    "roots": [
+      {
+        "transformId": 7529,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7531,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7537,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7543,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7554,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7594,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7620,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7651,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7948,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8067,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8372,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8687,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8996,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9840,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11044,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11920,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12174,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12855,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12886,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13117,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13142,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13481,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 19260,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 19452,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 19745,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 27
+  },
+  {
+    "index": 16,
+    "file": "level16",
+    "scenePath": "Assets/Store_12.unity",
+    "objects": 27219,
+    "typeCounts": {
+      "Mesh": 1,
+      "GameObject": 8177,
+      "Transform": 6653,
+      "Camera": 2,
+      "MeshRenderer": 1537,
+      "MeshFilter": 1527,
+      "Rigidbody": 11,
+      "MeshCollider": 2,
+      "BoxCollider": 765,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 151,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 21,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 194,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 22,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 293,
+      "ParticleSystemRenderer": 293,
+      "NavMeshObstacle": 325,
+      "SpriteRenderer": 13,
+      "CanvasRenderer": 994,
+      "Canvas": 46,
+      "RectTransform": 1524,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4632
+    },
+    "roots": [
+      {
+        "transformId": 8181,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8185,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8202,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8219,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8224,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8252,
+        "name": "Theme_Stuff_Start",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8284,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8312,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8345,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8685,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8892,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9195,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9567,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9879,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10573,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10822,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11273,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11999,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12133,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13079,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13350,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14099,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14134,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14391,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14413,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14759,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 21047,
+        "name": "_WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 21243,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 21539,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": false
+      }
+    ],
+    "candidateCount": 29
+  },
+  {
+    "index": 17,
+    "file": "level17",
+    "scenePath": "Assets/Store_Cny23.unity",
+    "objects": 24341,
+    "typeCounts": {
+      "GameObject": 7342,
+      "Transform": 5842,
+      "Camera": 2,
+      "MeshRenderer": 1335,
+      "MeshFilter": 1322,
+      "Rigidbody": 14,
+      "MeshCollider": 2,
+      "BoxCollider": 569,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 145,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 16,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 176,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 16,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 220,
+      "ParticleSystemRenderer": 220,
+      "NavMeshObstacle": 298,
+      "SpriteRenderer": 10,
+      "CanvasRenderer": 980,
+      "Canvas": 46,
+      "RectTransform": 1500,
+      "CanvasGroup": 16,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4251
+    },
+    "roots": [
+      {
+        "transformId": 7343,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7345,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7350,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7355,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7366,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7414,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7442,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7482,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7785,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7902,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8193,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8511,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8845,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9650,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10757,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11597,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11862,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12509,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12545,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12772,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12794,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13116,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 18575,
+        "name": "WORLD CANVAS",
+        "activeSelf": false
+      },
+      {
+        "transformId": 18767,
+        "name": "_CANVAS_Static",
+        "activeSelf": false
+      },
+      {
+        "transformId": 19060,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 28
+  },
+  {
+    "index": 18,
+    "file": "level18",
+    "scenePath": "Assets/Store_13.unity",
+    "objects": 26016,
+    "typeCounts": {
+      "Mesh": 1,
+      "GameObject": 7898,
+      "Transform": 6351,
+      "Camera": 2,
+      "MeshRenderer": 1431,
+      "MeshFilter": 1420,
+      "Rigidbody": 12,
+      "MeshCollider": 2,
+      "BoxCollider": 632,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 150,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 17,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 189,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 20,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 235,
+      "ParticleSystemRenderer": 235,
+      "NavMeshObstacle": 311,
+      "SpriteRenderer": 11,
+      "CanvasRenderer": 1012,
+      "Canvas": 49,
+      "RectTransform": 1547,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4455
+    },
+    "roots": [
+      {
+        "transformId": 7901,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7905,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7917,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7928,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7935,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7982,
+        "name": "SeasonTheme",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7991,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8025,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8057,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8398,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8552,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8856,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9186,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9503,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10147,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10365,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10781,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11505,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11616,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12536,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12835,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13533,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13568,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13805,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13825,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14176,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 19998,
+        "name": "_WORLD CANVAS",
+        "activeSelf": false
+      },
+      {
+        "transformId": 20198,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20498,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": false
+      }
+    ],
+    "candidateCount": 33
+  },
+  {
+    "index": 19,
+    "file": "level19",
+    "scenePath": "Assets/Store_Anv23.unity",
+    "objects": 23982,
+    "typeCounts": {
+      "Mesh": 2,
+      "GameObject": 7135,
+      "Transform": 5635,
+      "Camera": 2,
+      "MeshRenderer": 1363,
+      "MeshFilter": 1336,
+      "Rigidbody": 8,
+      "MeshCollider": 2,
+      "BoxCollider": 593,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 120,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 16,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 168,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 13,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 206,
+      "ParticleSystemRenderer": 206,
+      "NavMeshObstacle": 316,
+      "SpriteRenderer": 9,
+      "CanvasRenderer": 980,
+      "Canvas": 46,
+      "RectTransform": 1500,
+      "CanvasGroup": 16,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4291
+    },
+    "roots": [
+      {
+        "transformId": 7138,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7140,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7146,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7152,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7163,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7195,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7216,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7245,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7525,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7649,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7937,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8248,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8527,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9319,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10423,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11236,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11488,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12124,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12152,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12370,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12391,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12701,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 18176,
+        "name": "WORLD CANVAS",
+        "activeSelf": false
+      },
+      {
+        "transformId": 18368,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 18661,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 26
+  },
+  {
+    "index": 20,
+    "file": "level20",
+    "scenePath": "Assets/Store_14.unity",
+    "objects": 26337,
+    "typeCounts": {
+      "Mesh": 1,
+      "GameObject": 7961,
+      "Transform": 6391,
+      "Camera": 2,
+      "MeshRenderer": 1501,
+      "MeshFilter": 1485,
+      "Rigidbody": 10,
+      "MeshCollider": 2,
+      "BoxCollider": 653,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 145,
+      "RenderSettings": 1,
+      "Light": 2,
+      "SphereCollider": 17,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 186,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 19,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 243,
+      "ParticleSystemRenderer": 243,
+      "NavMeshObstacle": 313,
+      "SpriteRenderer": 11,
+      "CanvasRenderer": 1030,
+      "Canvas": 52,
+      "RectTransform": 1570,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 4465
+    },
+    "roots": [
+      {
+        "transformId": 7963,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7967,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7980,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7982,
+        "name": "Theme_Stuff_Start",
+        "activeSelf": true
+      },
+      {
+        "transformId": 7993,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8021,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8034,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8056,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8086,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8465,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 8711,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9055,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9364,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9689,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 9851,
+        "name": "NavMesh Surface",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10305,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10560,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 10981,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11698,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 11815,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 12959,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13633,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13666,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13923,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 13962,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14288,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20286,
+        "name": "WORLD CANVAS",
+        "activeSelf": false
+      },
+      {
+        "transformId": 20490,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20794,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 29
+  },
+  {
+    "index": 21,
+    "file": "level21",
+    "scenePath": "Assets/__Funflare/Scenes/BigMarts/Big_Store_1.unity",
+    "objects": 44149,
+    "typeCounts": {
+      "Material": 111,
+      "Mesh": 1,
+      "GameObject": 13862,
+      "Transform": 11612,
+      "Camera": 2,
+      "MeshRenderer": 2024,
+      "MeshFilter": 2040,
+      "Rigidbody": 59,
+      "MeshCollider": 2,
+      "BoxCollider": 1639,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 397,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 21,
+      "CapsuleCollider": 18,
+      "SkinnedMeshRenderer": 468,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 43,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 458,
+      "ParticleSystemRenderer": 458,
+      "NavMeshObstacle": 464,
+      "SpriteRenderer": 23,
+      "CanvasRenderer": 1565,
+      "Canvas": 139,
+      "RectTransform": 2250,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 6458
+    },
+    "roots": [
+      {
+        "transformId": 13985,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14000,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14013,
+        "name": "NavMesh_Pets",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14040,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14071,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14073,
+        "name": "NavMesh_Customer",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14140,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14147,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14163,
+        "name": "[WorkerUpgradeActionZones]",
+        "activeSelf": false
+      },
+      {
+        "transformId": 14165,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14253,
+        "name": "BigMart01",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14256,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14261,
+        "name": "NavMesh_Cars",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14298,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14357,
+        "name": "TaskManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14362,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14375,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14400,
+        "name": "DynamicRvManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14505,
+        "name": "NavMesh_Workers",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14550,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14557,
+        "name": "MartStarPathSceneManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14600,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 14629,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 16478,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 17193,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 18342,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 19027,
+        "name": "PumpkinSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 19034,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20780,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 23213,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 24609,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 24648,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 25011,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 25052,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 35425,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 35685,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 36197,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 247
+  },
+  {
+    "index": 22,
+    "file": "level22",
+    "scenePath": "Assets/__Funflare/Scenes/BigMarts/Big_Store_2.unity",
+    "objects": 47314,
+    "typeCounts": {
+      "Material": 111,
+      "Mesh": 1,
+      "GameObject": 15108,
+      "Transform": 13274,
+      "Camera": 2,
+      "MeshRenderer": 2166,
+      "MeshFilter": 2217,
+      "Rigidbody": 65,
+      "MeshCollider": 2,
+      "BoxCollider": 1960,
+      "AudioListener": 1,
+      "AudioSource": 7,
+      "Animator": 466,
+      "RenderSettings": 1,
+      "Light": 1,
+      "SphereCollider": 24,
+      "CapsuleCollider": 1,
+      "SkinnedMeshRenderer": 533,
+      "LightmapSettings": 1,
+      "NavMeshAgent": 65,
+      "NavMeshSettings": 1,
+      "ParticleSystem": 612,
+      "ParticleSystemRenderer": 612,
+      "NavMeshObstacle": 409,
+      "SpriteRenderer": 30,
+      "CanvasRenderer": 1239,
+      "Canvas": 85,
+      "RectTransform": 1834,
+      "CanvasGroup": 17,
+      "VideoPlayer": 1,
+      "ParentConstraint": 2,
+      "RotationConstraint": 3,
+      "MonoBehaviour": 6463
+    },
+    "roots": [
+      {
+        "transformId": 15226,
+        "name": "CORE",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15239,
+        "name": "ENVIRONMENT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15249,
+        "name": "NavMesh_Pets",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15276,
+        "name": "Easy Save 3 Manager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15321,
+        "name": "CUSTOMERS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15323,
+        "name": "NavMesh_Customer",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15394,
+        "name": "PumpkinCartTeleporter",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15403,
+        "name": "GameSingleton",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15422,
+        "name": "LIGHT",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15510,
+        "name": "BigMart01",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15514,
+        "name": "MyIronSourceManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15518,
+        "name": "NavMesh_Cars",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15571,
+        "name": "PurchaseManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15638,
+        "name": "TaskManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15644,
+        "name": "MyObjectManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15661,
+        "name": "HatManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15679,
+        "name": "DynamicRvManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15788,
+        "name": "NavMesh_Workers",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15832,
+        "name": "PROGRESS MANAGER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15839,
+        "name": "MartStarPathSceneManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15901,
+        "name": "SoundManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 15949,
+        "name": "AdsBoxSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 18085,
+        "name": "OutfitManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 18875,
+        "name": "PetManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20019,
+        "name": "MatRV_TurkeyCart",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20846,
+        "name": "PumpkinSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 20853,
+        "name": "BlueprintSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 22876,
+        "name": "TurkeySpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 25736,
+        "name": "-- RemoteConfigAdjusters --",
+        "activeSelf": true
+      },
+      {
+        "transformId": 27354,
+        "name": "PLAYER",
+        "activeSelf": true
+      },
+      {
+        "transformId": 27418,
+        "name": "SkinManager",
+        "activeSelf": true
+      },
+      {
+        "transformId": 27774,
+        "name": "CAMERA",
+        "activeSelf": true
+      },
+      {
+        "transformId": 27807,
+        "name": "MatRVSpawner",
+        "activeSelf": true
+      },
+      {
+        "transformId": 39001,
+        "name": "WORLD CANVAS",
+        "activeSelf": true
+      },
+      {
+        "transformId": 39211,
+        "name": "_CANVAS_Static",
+        "activeSelf": true
+      },
+      {
+        "transformId": 39629,
+        "name": "SwCrossPromoCanvas",
+        "activeSelf": true
+      }
+    ],
+    "candidateCount": 249
+  }
+]

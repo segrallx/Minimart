@@ -1,10 +1,19 @@
 """把已导出的原始静态 GLB 转为 Cocos 运行时网格数组和材质贴图。"""
 
+import argparse
 import json, pathlib, struct
 
 root = pathlib.Path(__file__).resolve().parents[1]
-p = root / "scene-export/level1.glb"
-dest = root / "cocos-first/assets/resources/mm"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--input", type=pathlib.Path, default=root / "scene-export/level1.glb")
+parser.add_argument("--output", type=pathlib.Path, default=root / "cocos-first/assets/resources/mm")
+parser.add_argument(
+    "--source-label", default="My Mini Mart 1.89.5 level1; repaired original static batches"
+)
+arguments = parser.parse_args()
+p = arguments.input
+dest = arguments.output
+dest.mkdir(parents=True, exist_ok=True)
 f = p.open("rb")
 f.read(12)
 n, t = struct.unpack("<II", f.read(8))
@@ -31,7 +40,7 @@ out = {
     "nodes": [],
     "meshes": [],
     "materials": [],
-    "source": "My Mini Mart 1.89.5 level1; repaired original static batches",
+    "source": arguments.source_label,
 }
 for node in g["nodes"]:
     if "mesh" not in node:

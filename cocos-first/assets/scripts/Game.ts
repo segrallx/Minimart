@@ -1,4 +1,4 @@
-import { CONFIG } from './level/LevelDefaults.ts';
+import { CONFIG, PRODUCTS } from './level/LevelDefaults.ts';
 import { resolveLevelDefinition } from './level/LevelDefinition.ts';
 import type { LevelDefinition, LevelDefinitionInput } from './level/LevelDefinition.ts';
 import type {
@@ -6,6 +6,8 @@ import type {
   SimulationContext,
   SimulationState,
   Station,
+  ProductCatalog,
+  ProductDefinition,
 } from './simulation/SimulationTypes.ts';
 import { clamp, copy } from './simulation/SimulationMath.ts';
 import { CheckoutSystem } from './simulation/CheckoutSystem.ts';
@@ -17,6 +19,7 @@ import { UnlockSystem } from './progression/UnlockSystem.ts';
 import { PersistenceSystem } from './simulation/PersistenceSystem.ts';
 import { CustomerAI } from './ai/CustomerAI.ts';
 import { WorkerAI } from './ai/WorkerAI.ts';
+import { normalizeOwnerUpgrades } from './UpgradeRules.ts';
 
 export {
   PRODUCTS,
@@ -42,6 +45,7 @@ export class Game implements SimulationContext {
   state: SimulationState;
   config: Record<string, any>;
   levelDefinition: LevelDefinition;
+  products: ProductCatalog;
   onEvent: (event: GameEvent) => void;
   checkoutSystem: CheckoutSystem;
   productionSystem: ProductionSystem;
@@ -61,6 +65,7 @@ export class Game implements SimulationContext {
   }: GameOptions = {}) {
     this.onEvent = onEvent;
     this.levelDefinition = resolveLevelDefinition(levelDefinition);
+    this.products = copy(this.levelDefinition.productCatalog ?? PRODUCTS);
 
     this.config = {
       ...CONFIG,
@@ -116,6 +121,7 @@ export class Game implements SimulationContext {
     this._padFocusId = null;
     this._padAwaitLeave = new Set();
     this._navCache = new Map();
+    this._sectionGateStates = new Map();
     this.interaction = null;
   }
 
@@ -178,6 +184,8 @@ export class Game implements SimulationContext {
       objective: '采集番茄，送到货架，再到结算台收款',
     };
 
+    if (definition.upgradeRules) normalizeOwnerUpgrades(this);
+
     this.obstacles = this.navigation.buildObstacles();
     this._syncUpgradePads();
     this._emit('reset', '新的一天，开始营业');
@@ -207,6 +215,15 @@ export class Game implements SimulationContext {
     return this.state.stations.find(
       /** 匹配调用方指定的设施标识。 */ (station) => station.id === id,
     );
+  }
+
+  /** 查询当前关卡的商品定义；未知标识直接报错，避免默用其他店铺的售价。 */
+  product(id: string): ProductDefinition {
+    const definition = this.products[id];
+
+    if (!definition) throw new Error(`Unknown product ${id} in level ${this.levelDefinition.id}`);
+
+    return definition;
   }
 
   /** 将有效帧时限制在零到 0.1 秒，并按移动、生产、顾客和交互的固定顺序推进业务。 */
@@ -337,8 +354,8 @@ export class Game implements SimulationContext {
   }
 
   /** 保留目标修正入口，由导航系统寻找候选点附近可通行的位置。 */
-  _nearestFree(point: any) {
-    return this.navigation.nearestFree(point);
+  _nearestFree(point: any, radius?: number) {
+    return this.navigation.nearestFree(point, radius);
   }
 
   /** 保留路径查询接口，使表现层与验证工具复用同一套寻路规则。 */
@@ -347,8 +364,8 @@ export class Game implements SimulationContext {
   }
 
   /** 保留两点直达检测接口，由导航系统判断线段是否穿过障碍。 */
-  _clearLine(a: any, b: any) {
-    return this.navigation.clearLine(a, b);
+  _clearLine(a: any, b: any, radius?: number) {
+    return this.navigation.clearLine(a, b, radius);
   }
 
   /** 保留角色寻路入口，由导航系统设置或复用角色前往目标的任务。 */
@@ -371,9 +388,9 @@ export class Game implements SimulationContext {
     return this.unlockSystem.upgrades;
   }
 
-  /** 保留解锁前置条件查询入口，设施和员工依赖由解锁系统统一判断。 */
-  _requirements(req: string[]) {
-    return this.unlockSystem.requirements(req);
+  /** 保留解锁前置条件查询入口，设施和员工的与、或依赖由解锁系统统一判断。 */
+  _requirements(req: string[], anyReq: string[] = []) {
+    return this.unlockSystem.requirements(req, anyReq);
   }
 
   /** 保留扩建设施列表接口，列表状态由解锁系统根据当前进度生成。 */
@@ -389,6 +406,28 @@ export class Game implements SimulationContext {
   /** 供既有界面读取员工岗位及雇佣状态，岗位规则集中在解锁系统。 */
   get jobs() {
     return this.unlockSystem.jobs;
+  }
+
+  /** 经营完成事件与建设百分比独立；只按当前关卡真实地贴和岗位统计，不含世界图蓝图。 */
+  get constructionCompletion() {
+    const completedCount =
+      this.levelDefinition.stages.filter(
+        /** 仅统计当前关卡定义中已经开放的建设地贴。 */ (stage) =>
+          this.state.unlockedStages.includes(stage.id),
+      ).length +
+      this.levelDefinition.jobs.filter(
+        /** 招聘地贴同属原进度分母，按岗位完成记录计数。 */ (job) =>
+          this.state.hired.includes(job.id),
+      ).length;
+
+    const total = this.levelDefinition.stages.length + this.levelDefinition.jobs.length;
+
+    return {
+      completedCount,
+      total,
+      ratio: total ? completedCount / total : 1,
+      completed: completedCount === total,
+    };
   }
 
   /** 保留主动解锁接口，由解锁系统校验条件并处理付款。 */

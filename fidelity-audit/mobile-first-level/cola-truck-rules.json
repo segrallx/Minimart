@@ -1,0 +1,140 @@
+{
+  "scene": "Big_Store_1",
+  "componentId": 41059,
+  "name": "DeliveryTruck_Cola",
+  "class": "FactoryAutoHarvester",
+  "outputObjectType": 59,
+  "unitPrice": 6,
+  "baseDuration": 20,
+  "roadsideCapacityByStackLevel": [
+    4,
+    6,
+    8
+  ],
+  "truckCapacityByStackLevel": [
+    8,
+    10,
+    12
+  ],
+  "dropOffInterval": 0.20000000298023224,
+  "departureTween": {
+    "property": "localZ",
+    "target": -150,
+    "duration": 2,
+    "delay": 0.5,
+    "easeEnum": 20
+  },
+  "returnTween": {
+    "property": "localZ",
+    "target": 0,
+    "duration": 2,
+    "delay": 0.5,
+    "easeEnum": 21
+  },
+  "initial": {
+    "truckCargo": 0,
+    "roadsideOutput": 0,
+    "firstTimeHold": true,
+    "holdDuration": 1,
+    "holdTimerAccumulatesProductionTime": true,
+    "releaseMethod": "letGoOfTruckForFirstTime",
+    "cargoFilledOnlyAtDepartureCompletion": true
+  },
+  "productionTimer": {
+    "runsWhen": "isCurrentlyInProduction || firstTimeHold",
+    "doesNotRunWhen": "startDroppingOff，或现场等待卸货/柜台腾空",
+    "duration": "float32(baseDuration / speedMultiplier)，普通boost另走FactoryController.UpdateSpeed",
+    "startsBeforeDepartureCompletes": true,
+    "resetWhen": "到达duration，置0并调用StartDrivingBack",
+    "firstRoundApproximateFirstItemSeconds": 22.7,
+    "laterRoundApproximateFirstItemAfterEmptyCargoSeconds": 22.7,
+    "precisionNote": "Unity帧dt、>=阈值、Tween调度和场景Activate入场延迟带来帧误差；这里相对isUnlocked已生效的Update时间。"
+  },
+  "transitions": [
+    {
+      "from": "initial-hold",
+      "condition": "ActivateObject 调度1秒后letGoOfTruckForFirstTime",
+      "to": "empty-at-store",
+      "effects": "只清firstTimeHold，不重置productionTimer"
+    },
+    {
+      "from": "empty-at-store",
+      "condition": "无卸货、非production、非hold、MatTruckOuput数量0",
+      "to": "departure",
+      "effects": "isCurrentlyInProduction=true；StartHarvesting"
+    },
+    {
+      "from": "departure",
+      "condition": "2秒DOLocalMoveZ并延迟.5秒完成",
+      "to": "away",
+      "effects": "callback37_1从池中一次生成truckCapacity数量商品，放入MatTruckOuput；隐藏车、禁用Animator"
+    },
+    {
+      "from": "departure-or-away",
+      "condition": "productionTimer达到desiredProductionLength",
+      "to": "return",
+      "effects": "timer=0；StartDrivingBack"
+    },
+    {
+      "from": "return",
+      "condition": "2秒DOLocalMoveZ并延迟.5秒完成",
+      "to": "unloading",
+      "effects": "callback39_1恢复现场；startDroppingOff=true；isCurrentlyInProduction=false"
+    },
+    {
+      "from": "unloading",
+      "condition": "dropOffTimer>=.2且路边空槽与车内商品都存在",
+      "to": "unloading",
+      "effects": "转移1商品到路边；roadside currentOutputAmount++；dropOffTimer=0"
+    },
+    {
+      "from": "unloading",
+      "condition": "路边无空位或车内无商品",
+      "to": "ready",
+      "effects": "只清startDroppingOff，不销毁商品，不溢出"
+    },
+    {
+      "from": "ready",
+      "condition": "玩家或员工GetPickedUp且非production且truck>=1",
+      "to": "unloading",
+      "effects": "startDroppingOff=true"
+    },
+    {
+      "from": "ready",
+      "condition": "truck为空",
+      "to": "departure",
+      "effects": "下一次Update再次出车，允许路边仍有商品"
+    }
+  ],
+  "costPolicy": {
+    "activationCash": 580,
+    "recurringCash": 0,
+    "inputRecipe": [],
+    "evidence": "完整FactoryAutoHarvester流程不调用扣款或输入原料分支；只按Nav/池/槽位循环"
+  },
+  "speedUpgradeAffects": [
+    "desiredProductionLength的20秒生产时钟"
+  ],
+  "speedUpgradeDoesNotAffect": [
+    "2秒出/回程Tween",
+    ".5秒出/回程延迟",
+    ".2秒卸货间隔"
+  ],
+  "nativeEvidence": {
+    "activation": "0x1f2bf44",
+    "holdRelease": "0x1f2c038",
+    "update": "0x1f2cbdc",
+    "departure": "0x1f2c3ec",
+    "departureComplete": "0x1f2cd18",
+    "return": "0x1f2c824",
+    "returnComplete": "0x1f2d000",
+    "unload": "0x1f2c564",
+    "pickup": "0x1f2beec",
+    "capacity": "0x1f2c364"
+  },
+  "evidenceFiles": [
+    "cola-truck-cycle-native.txt",
+    "cola-truck-native.txt",
+    "cola-truck-symbols.json"
+  ]
+}

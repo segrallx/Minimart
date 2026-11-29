@@ -1,0 +1,4198 @@
+{
+  "scene": "Big_Store_1",
+  "sceneIndex": 21,
+  "apkVersion": "1.89.5",
+  "scope": "仅原APK与运行时经营RC；不含玩家个人进度存档",
+  "sources": {
+    "scene21-business-components.json": "d0654b8cef2f4ca24677c38983b1b4174be798a49100c08f235d42aa2c0c6f07",
+    "big-store1-effective-progression.json": "8cc7e9b53feb83cbd7fa56c8e4ab41aab384ffa72273e59d4955f99b86d557f9",
+    "item-price-configs.json": "3cd0e8b33fd074a8a8ad7b8a12d2b1cc5b813faa7a8706b6aa187a04e390330d",
+    "render/product-components.json": "ed3a68a606bd3af7d62dbee68e4c5f68c9a4fb6257c9fc358245aa687384b890"
+  },
+  "priceConfig": {
+    "asset": "36252e3dd7d6a484e816fdec5810057c",
+    "pathId": 1,
+    "holderExternalFileId": 23,
+    "name": "RC_ItemPrices_Big_Store_1",
+    "sceneName": "Big_Store_1",
+    "remoteKey": "rc_item_prices_big_store_1",
+    "isGlobal": false,
+    "isOverride": false,
+    "useDefault": 0,
+    "useCached": 0,
+    "rawSha256": "c681ae24aef6a46edc9b0226996d628afd17f4e00bd0779309a61acf8f687d13"
+  },
+  "runtimePriceOverrideEvidence": "运行时ES3业务缓存仅发现rc_mart_progression_big_store_1和rc_mart_order，无rc_item_prices_big_store_1缓存覆盖。",
+  "unitPricePolicy": "RC_ItemPrices.TryFind按objectType取首个匹配；ItemPricesAdjuster应用当前场景配置；MyObjectManager.GetObjectPrize读取MyObject.rewardAmount。",
+  "products": [
+    {
+      "id": "wheat",
+      "objectType": 0,
+      "originalName": "Wheat",
+      "myObjectPathId": 38434,
+      "serializedUnitPrice": 1.0,
+      "unitPrice": 1.0,
+      "demandQuota": 6,
+      "serializedDemandQuota": 6,
+      "priceConfigIndex": 0,
+      "priceConfigSerializedOffset": 128,
+      "sourceFactoryComponentIds": [
+        40074,
+        40079,
+        40081,
+        40086,
+        40087,
+        40091,
+        40092,
+        40093,
+        40100,
+        40102,
+        40105,
+        40108
+      ]
+    },
+    {
+      "id": "tomato",
+      "objectType": 1,
+      "originalName": "Tomato",
+      "myObjectPathId": 38372,
+      "serializedUnitPrice": 1.0,
+      "unitPrice": 1.0,
+      "demandQuota": 6,
+      "serializedDemandQuota": 6,
+      "priceConfigIndex": 1,
+      "priceConfigSerializedOffset": 144,
+      "sourceFactoryComponentIds": [
+        38666,
+        38667,
+        41445,
+        41446,
+        43212,
+        43217,
+        43450,
+        43451,
+        43452,
+        43453,
+        43466,
+        43467
+      ]
+    },
+    {
+      "id": "flour",
+      "objectType": 2,
+      "originalName": "FlourBag",
+      "myObjectPathId": 38516,
+      "serializedUnitPrice": 3.0,
+      "unitPrice": 3.0,
+      "demandQuota": 4,
+      "serializedDemandQuota": 4,
+      "priceConfigIndex": 2,
+      "priceConfigSerializedOffset": 160,
+      "sourceFactoryComponentIds": [
+        42437
+      ]
+    },
+    {
+      "id": "sauce",
+      "objectType": 3,
+      "originalName": "TomatoSauce",
+      "myObjectPathId": 38504,
+      "serializedUnitPrice": 3.0,
+      "unitPrice": 3.0,
+      "demandQuota": 4,
+      "serializedDemandQuota": 4,
+      "priceConfigIndex": 3,
+      "priceConfigSerializedOffset": 176,
+      "sourceFactoryComponentIds": [
+        43500
+      ]
+    },
+    {
+      "id": "bread",
+      "objectType": 6,
+      "originalName": "Bread",
+      "myObjectPathId": 38422,
+      "serializedUnitPrice": 5.0,
+      "unitPrice": 5.0,
+      "demandQuota": 3,
+      "serializedDemandQuota": 3,
+      "priceConfigIndex": 6,
+      "priceConfigSerializedOffset": 224,
+      "sourceFactoryComponentIds": [
+        39402
+      ]
+    },
+    {
+      "id": "pizza",
+      "objectType": 7,
+      "originalName": "Pizza",
+      "myObjectPathId": 38473,
+      "serializedUnitPrice": 5.0,
+      "unitPrice": 5.0,
+      "demandQuota": 3,
+      "serializedDemandQuota": 3,
+      "priceConfigIndex": 7,
+      "priceConfigSerializedOffset": 240,
+      "sourceFactoryComponentIds": [
+        40455
+      ]
+    },
+    {
+      "id": "coffeeBean",
+      "objectType": 9,
+      "originalName": "Coffee",
+      "myObjectPathId": 38419,
+      "serializedUnitPrice": 1.0,
+      "unitPrice": 1.0,
+      "demandQuota": 6,
+      "serializedDemandQuota": 6,
+      "priceConfigIndex": 9,
+      "priceConfigSerializedOffset": 272,
+      "sourceFactoryComponentIds": [
+        42348,
+        42361,
+        42363,
+        42365,
+        42376,
+        42378,
+        42386,
+        42387,
+        42388,
+        42390
+      ]
+    },
+    {
+      "id": "egg",
+      "objectType": 10,
+      "originalName": "Egg",
+      "myObjectPathId": 38489,
+      "serializedUnitPrice": 2.0,
+      "unitPrice": 2.0,
+      "demandQuota": 5,
+      "serializedDemandQuota": 5,
+      "priceConfigIndex": 10,
+      "priceConfigSerializedOffset": 288,
+      "sourceFactoryComponentIds": [
+        39439,
+        39972,
+        39973,
+        39974
+      ]
+    },
+    {
+      "id": "milk",
+      "objectType": 12,
+      "originalName": "Milk",
+      "myObjectPathId": 38486,
+      "serializedUnitPrice": 2.0,
+      "unitPrice": 2.0,
+      "demandQuota": 5,
+      "serializedDemandQuota": 5,
+      "priceConfigIndex": 12,
+      "priceConfigSerializedOffset": 320,
+      "sourceFactoryComponentIds": [
+        41954,
+        41957,
+        41959
+      ]
+    },
+    {
+      "id": "carrot",
+      "objectType": 13,
+      "originalName": "Carrot",
+      "myObjectPathId": 38453,
+      "serializedUnitPrice": 1.0,
+      "unitPrice": 1.0,
+      "demandQuota": 6,
+      "serializedDemandQuota": 6,
+      "priceConfigIndex": 13,
+      "priceConfigSerializedOffset": 336,
+      "sourceFactoryComponentIds": [
+        42772,
+        42775,
+        42777,
+        42778,
+        42780,
+        42781,
+        42787,
+        42788,
+        42792,
+        42793,
+        42796,
+        42798
+      ]
+    },
+    {
+      "id": "coffeeBag",
+      "objectType": 20,
+      "originalName": "CoffeeBag",
+      "myObjectPathId": 38314,
+      "serializedUnitPrice": 3.0,
+      "unitPrice": 3.0,
+      "demandQuota": 4,
+      "serializedDemandQuota": 4,
+      "priceConfigIndex": 20,
+      "priceConfigSerializedOffset": 448,
+      "sourceFactoryComponentIds": [
+        40171
+      ]
+    },
+    {
+      "id": "coffeeCup",
+      "objectType": 21,
+      "originalName": "CoffeeCup",
+      "myObjectPathId": 38425,
+      "serializedUnitPrice": 5.0,
+      "unitPrice": 5.0,
+      "demandQuota": 3,
+      "serializedDemandQuota": 3,
+      "priceConfigIndex": 21,
+      "priceConfigSerializedOffset": 464,
+      "sourceFactoryComponentIds": [
+        40146
+      ]
+    },
+    {
+      "id": "soda",
+      "objectType": 59,
+      "originalName": "Cola",
+      "myObjectPathId": 42620,
+      "serializedUnitPrice": 6.0,
+      "unitPrice": 6.0,
+      "demandQuota": 3,
+      "serializedDemandQuota": 3,
+      "priceConfigIndex": 59,
+      "priceConfigSerializedOffset": 1072,
+      "sourceFactoryComponentIds": [
+        41059
+      ]
+    },
+    {
+      "id": "butter",
+      "objectType": 75,
+      "originalName": "Butter",
+      "myObjectPathId": 41877,
+      "serializedUnitPrice": 3.0,
+      "unitPrice": 3.0,
+      "demandQuota": 4,
+      "serializedDemandQuota": 4,
+      "priceConfigIndex": 75,
+      "priceConfigSerializedOffset": 1328,
+      "sourceFactoryComponentIds": [
+        39023
+      ]
+    },
+    {
+      "id": "water",
+      "objectType": 77,
+      "originalName": "WaterBottle",
+      "myObjectPathId": 43520,
+      "serializedUnitPrice": 2.0,
+      "unitPrice": 2.0,
+      "demandQuota": 5,
+      "serializedDemandQuota": 5,
+      "priceConfigIndex": 77,
+      "priceConfigSerializedOffset": 1360,
+      "sourceFactoryComponentIds": [
+        42385
+      ]
+    },
+    {
+      "id": "ketchup",
+      "objectType": 78,
+      "originalName": "Ketchup",
+      "myObjectPathId": 39240,
+      "serializedUnitPrice": 3.0,
+      "unitPrice": 3.0,
+      "demandQuota": 4,
+      "serializedDemandQuota": 4,
+      "priceConfigIndex": 78,
+      "priceConfigSerializedOffset": 1376,
+      "sourceFactoryComponentIds": [
+        39967
+      ]
+    },
+    {
+      "id": "mozzarella",
+      "objectType": 135,
+      "originalName": "Mozzarella",
+      "myObjectPathId": 39226,
+      "serializedUnitPrice": 2.0,
+      "unitPrice": 2.0,
+      "demandQuota": 5,
+      "serializedDemandQuota": 5,
+      "priceConfigIndex": 135,
+      "priceConfigSerializedOffset": 2288,
+      "sourceFactoryComponentIds": [
+        42444
+      ]
+    }
+  ],
+  "factories": [
+    {
+      "componentId": 38666,
+      "gameObjectId": 1155,
+      "transformId": 14828,
+      "name": "Plant_Tomato4",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow02/Plant_Tomato4",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 1,
+      "outputProductId": "tomato",
+      "baseDuration": 1.2000000476837158,
+      "serializedOutputCapacity": 3,
+      "capacityByStackLevel": [
+        3
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.2000000476837158
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Tomato4",
+          "cost": 25,
+          "sourceIndex": 63
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 38667,
+      "gameObjectId": 1159,
+      "transformId": 14832,
+      "name": "Plant_Tomato10",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow04/Plant_Tomato10",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 1,
+      "outputProductId": "tomato",
+      "baseDuration": 1.2000000476837158,
+      "serializedOutputCapacity": 3,
+      "capacityByStackLevel": [
+        3
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.2000000476837158
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Tomato10",
+          "cost": 160,
+          "sourceIndex": 58
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 39023,
+      "gameObjectId": 2011,
+      "transformId": 15786,
+      "name": "Machine_ButterChurner",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner",
+      "class": "FactoryInputProduceController",
+      "factoryType": 1,
+      "outputObjectType": 75,
+      "outputProductId": "butter",
+      "baseDuration": 4.300000190734863,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 12,
+          "productId": "milk",
+          "amountPerOutput": 1,
+          "matInputComponentId": 39035
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        4.300000190734863,
+        3.5833332538604736,
+        3.0714287757873535,
+        2.6875,
+        2.3888890743255615
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_ButterChurner",
+          "cost": 480,
+          "sourceIndex": 23
+        }
+      ],
+      "upgradeBaseCost": 480,
+      "stackUpgradePrices": [
+        768,
+        1056
+      ],
+      "speedUpgradePrices": [
+        864,
+        1008,
+        1152,
+        1440
+      ]
+    },
+    {
+      "componentId": 39402,
+      "gameObjectId": 7878,
+      "transformId": 20864,
+      "name": "Machine_Oven_Tabletop",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Oven_Tabletop",
+      "class": "FactoryDualInputController",
+      "factoryType": 1,
+      "outputObjectType": 6,
+      "outputProductId": "bread",
+      "baseDuration": 5.0,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 2,
+          "productId": "flour",
+          "amountPerOutput": 1,
+          "matInputComponentId": 38733
+        },
+        {
+          "objectType": 10,
+          "productId": "egg",
+          "amountPerOutput": 1,
+          "matInputComponentId": 41574
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        5.0,
+        4.166666507720947,
+        3.5714285373687744,
+        3.125,
+        2.777777910232544
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Oven_Tabletop",
+          "cost": 320,
+          "sourceIndex": 28
+        }
+      ],
+      "upgradeBaseCost": 320,
+      "stackUpgradePrices": [
+        512,
+        704
+      ],
+      "speedUpgradePrices": [
+        576,
+        672,
+        768,
+        960
+      ]
+    },
+    {
+      "componentId": 39439,
+      "gameObjectId": 3024,
+      "transformId": 16458,
+      "name": "Animal_Chicken",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken",
+      "class": "FactoryInputProduceController",
+      "factoryType": 2,
+      "outputObjectType": 10,
+      "outputProductId": "egg",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 1,
+          "productId": "tomato",
+          "amountPerOutput": 1,
+          "matInputComponentId": 39438
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        2.5,
+        2.0833332538604736,
+        1.7857142686843872,
+        1.5625,
+        1.388888955116272
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Animal_Chicken",
+          "cost": 15,
+          "sourceIndex": 0
+        }
+      ],
+      "upgradeBaseCost": 15,
+      "stackUpgradePrices": [
+        24,
+        33
+      ],
+      "speedUpgradePrices": [
+        27,
+        32,
+        36,
+        45
+      ]
+    },
+    {
+      "componentId": 39967,
+      "gameObjectId": 4079,
+      "transformId": 18041,
+      "name": "Machine_KetchupMaker",
+      "path": "/BigMart01/Section_2/S2_Expansion_1/stations/Machine_KetchupMaker",
+      "class": "FactoryInputProduceController",
+      "factoryType": 1,
+      "outputObjectType": 78,
+      "outputProductId": "ketchup",
+      "baseDuration": 5.0,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 1,
+          "productId": "tomato",
+          "amountPerOutput": 1,
+          "matInputComponentId": 41672
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        5.0,
+        4.166666507720947,
+        3.5714285373687744,
+        3.125,
+        2.777777910232544
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_KetchupMaker",
+          "cost": 180,
+          "sourceIndex": 25
+        }
+      ],
+      "upgradeBaseCost": 180,
+      "stackUpgradePrices": [
+        288,
+        396
+      ],
+      "speedUpgradePrices": [
+        324,
+        378,
+        433,
+        540
+      ]
+    },
+    {
+      "componentId": 39972,
+      "gameObjectId": 4087,
+      "transformId": 17531,
+      "name": "Animal_Chicken4",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken4",
+      "class": "FactoryInputProduceController",
+      "factoryType": 2,
+      "outputObjectType": 10,
+      "outputProductId": "egg",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 1,
+          "productId": "tomato",
+          "amountPerOutput": 1,
+          "matInputComponentId": 39982
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        2.5,
+        2.0833332538604736,
+        1.7857142686843872,
+        1.5625,
+        1.388888955116272
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Animal_Chicken4",
+          "cost": 80,
+          "sourceIndex": 3
+        }
+      ],
+      "upgradeBaseCost": 80,
+      "stackUpgradePrices": [
+        128,
+        176
+      ],
+      "speedUpgradePrices": [
+        144,
+        168,
+        192,
+        240
+      ]
+    },
+    {
+      "componentId": 39973,
+      "gameObjectId": 4088,
+      "transformId": 17532,
+      "name": "Animal_Chicken3",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken3",
+      "class": "FactoryInputProduceController",
+      "factoryType": 2,
+      "outputObjectType": 10,
+      "outputProductId": "egg",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 1,
+          "productId": "tomato",
+          "amountPerOutput": 1,
+          "matInputComponentId": 39983
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        2.5,
+        2.0833332538604736,
+        1.7857142686843872,
+        1.5625,
+        1.388888955116272
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Animal_Chicken3",
+          "cost": 60,
+          "sourceIndex": 2
+        }
+      ],
+      "upgradeBaseCost": 60,
+      "stackUpgradePrices": [
+        96,
+        132
+      ],
+      "speedUpgradePrices": [
+        108,
+        126,
+        144,
+        180
+      ]
+    },
+    {
+      "componentId": 39974,
+      "gameObjectId": 4089,
+      "transformId": 17533,
+      "name": "Animal_Chicken2",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken2",
+      "class": "FactoryInputProduceController",
+      "factoryType": 2,
+      "outputObjectType": 10,
+      "outputProductId": "egg",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 1,
+          "productId": "tomato",
+          "amountPerOutput": 1,
+          "matInputComponentId": 39981
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        2.5,
+        2.0833332538604736,
+        1.7857142686843872,
+        1.5625,
+        1.388888955116272
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Animal_Chicken2",
+          "cost": 40,
+          "sourceIndex": 1
+        }
+      ],
+      "upgradeBaseCost": 40,
+      "stackUpgradePrices": [
+        64,
+        88
+      ],
+      "speedUpgradePrices": [
+        72,
+        84,
+        96,
+        120
+      ]
+    },
+    {
+      "componentId": 40074,
+      "gameObjectId": 4431,
+      "transformId": 17856,
+      "name": "Plant_Wheat3",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat3",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 0,
+      "outputProductId": "wheat",
+      "baseDuration": 2.0,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.0
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Wheat3",
+          "cost": 45,
+          "sourceIndex": 75
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 40079,
+      "gameObjectId": 4440,
+      "transformId": 17865,
+      "name": "Plant_Wheat5",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat5",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 0,
+      "outputProductId": "wheat",
+      "baseDuration": 2.0,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.0
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Wheat5",
+          "cost": 75,
+          "sourceIndex": 77
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 40081,
+      "gameObjectId": 4442,
+      "transformId": 17867,
+      "name": "Plant_Wheat11",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat11",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 0,
+      "outputProductId": "wheat",
+      "baseDuration": 2.0,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.0
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Wheat11",
+          "cost": 210,
+          "sourceIndex": 72
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 40086,
+      "gameObjectId": 4450,
+      "transformId": 17875,
+      "name": "Plant_Wheat8",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat8",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 0,
+      "outputProductId": "wheat",
+      "baseDuration": 2.0,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.0
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Wheat8",
+          "cost": 130,
+          "sourceIndex": 80
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 40087,
+      "gameObjectId": 4452,
+      "transformId": 17877,
+      "name": "Plant_Wheat1",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat1",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 0,
+      "outputProductId": "wheat",
+      "baseDuration": 2.0,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.0
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Wheat1",
+          "cost": 35,
+          "sourceIndex": 70
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 40091,
+      "gameObjectId": 4460,
+      "transformId": 17885,
+      "name": "Plant_Wheat12",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat12",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 0,
+      "outputProductId": "wheat",
+      "baseDuration": 2.0,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.0
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Wheat12",
+          "cost": 250,
+          "sourceIndex": 73
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 40092,
+      "gameObjectId": 4461,
+      "transformId": 17886,
+      "name": "Plant_Wheat6",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat6",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 0,
+      "outputProductId": "wheat",
+      "baseDuration": 2.0,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.0
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Wheat6",
+          "cost": 90,
+          "sourceIndex": 78
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 40093,
+      "gameObjectId": 4462,
+      "transformId": 17887,
+      "name": "Plant_Wheat4",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat4",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 0,
+      "outputProductId": "wheat",
+      "baseDuration": 2.0,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.0
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Wheat4",
+          "cost": 60,
+          "sourceIndex": 76
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 40100,
+      "gameObjectId": 4475,
+      "transformId": 17900,
+      "name": "Plant_Wheat7",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat7",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 0,
+      "outputProductId": "wheat",
+      "baseDuration": 2.0,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.0
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Wheat7",
+          "cost": 110,
+          "sourceIndex": 79
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 40102,
+      "gameObjectId": 4478,
+      "transformId": 17903,
+      "name": "Plant_Wheat2",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat2",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 0,
+      "outputProductId": "wheat",
+      "baseDuration": 2.0,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.0
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Wheat2",
+          "cost": 40,
+          "sourceIndex": 74
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 40105,
+      "gameObjectId": 4483,
+      "transformId": 17908,
+      "name": "Plant_Wheat9",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat9",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 0,
+      "outputProductId": "wheat",
+      "baseDuration": 2.0,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.0
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Wheat9",
+          "cost": 150,
+          "sourceIndex": 81
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 40108,
+      "gameObjectId": 4489,
+      "transformId": 17914,
+      "name": "Plant_Wheat10",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat10",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 0,
+      "outputProductId": "wheat",
+      "baseDuration": 2.0,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.0
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Wheat10",
+          "cost": 180,
+          "sourceIndex": 71
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 40146,
+      "gameObjectId": 13284,
+      "transformId": 24996,
+      "name": "Machine_LatteMachine",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/stations/Machine_LatteMachine",
+      "class": "FactoryDualInputController",
+      "factoryType": 1,
+      "outputObjectType": 21,
+      "outputProductId": "coffeeCup",
+      "baseDuration": 5.0,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 12,
+          "productId": "milk",
+          "amountPerOutput": 1,
+          "matInputComponentId": 43807
+        },
+        {
+          "objectType": 20,
+          "productId": "coffeeBag",
+          "amountPerOutput": 1,
+          "matInputComponentId": 40676
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        5.0,
+        4.166666507720947,
+        3.5714285373687744,
+        3.125,
+        2.777777910232544
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_LatteMachine",
+          "cost": 1300,
+          "sourceIndex": 26
+        }
+      ],
+      "upgradeBaseCost": 1300,
+      "stackUpgradePrices": [
+        2080,
+        2860
+      ],
+      "speedUpgradePrices": [
+        2340,
+        2730,
+        3121,
+        3900
+      ]
+    },
+    {
+      "componentId": 40171,
+      "gameObjectId": 4648,
+      "transformId": 17512,
+      "name": "Machine_CoffeeGrinder",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/stations/Machine_CoffeeGrinder",
+      "class": "FactoryInputProduceController",
+      "factoryType": 1,
+      "outputObjectType": 20,
+      "outputProductId": "coffeeBag",
+      "baseDuration": 4.0,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 9,
+          "productId": "coffeeBean",
+          "amountPerOutput": 1,
+          "matInputComponentId": 41843
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        4.0,
+        3.3333332538604736,
+        2.857142925262451,
+        2.5,
+        2.222222328186035
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_CoffeeGrinder",
+          "cost": 1100,
+          "sourceIndex": 24
+        }
+      ],
+      "upgradeBaseCost": 1100,
+      "stackUpgradePrices": [
+        1760,
+        2420
+      ],
+      "speedUpgradePrices": [
+        1980,
+        2310,
+        2640,
+        3300
+      ]
+    },
+    {
+      "componentId": 40455,
+      "gameObjectId": 13949,
+      "transformId": 25550,
+      "name": "Machine_PizzaOven",
+      "path": "/BigMart01/Section_3/S3_Expansion_2/stations/Machine_PizzaOven",
+      "class": "FactoryDualInputController",
+      "factoryType": 1,
+      "outputObjectType": 7,
+      "outputProductId": "pizza",
+      "baseDuration": 5.0,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 2,
+          "productId": "flour",
+          "amountPerOutput": 1,
+          "matInputComponentId": 44133
+        },
+        {
+          "objectType": 3,
+          "productId": "sauce",
+          "amountPerOutput": 1,
+          "matInputComponentId": 41100
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        5.0,
+        4.166666507720947,
+        3.5714285373687744,
+        3.125,
+        2.777777910232544
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_PizzaOven",
+          "cost": 700,
+          "sourceIndex": 29
+        }
+      ],
+      "upgradeBaseCost": 700,
+      "stackUpgradePrices": [
+        1120,
+        1540
+      ],
+      "speedUpgradePrices": [
+        1260,
+        1470,
+        1681,
+        2100
+      ]
+    },
+    {
+      "componentId": 41059,
+      "gameObjectId": 9518,
+      "transformId": 23488,
+      "name": "DeliveryTruck_Cola",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/stations/DeliveryTruck_Cola",
+      "class": "FactoryAutoHarvester",
+      "factoryType": 1,
+      "outputObjectType": 59,
+      "outputProductId": "soda",
+      "baseDuration": 20.0,
+      "serializedOutputCapacity": 0,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": [
+        8,
+        10,
+        12
+      ],
+      "recipe": [],
+      "outputPerProductionCycle": null,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        20.0,
+        16.66666603088379,
+        14.285714149475098,
+        12.5,
+        11.111111640930176
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_DeliveryTruck_Cola",
+          "cost": 580,
+          "sourceIndex": 14
+        }
+      ],
+      "upgradeBaseCost": 580,
+      "stackUpgradePrices": [
+        928,
+        1276
+      ],
+      "speedUpgradePrices": [
+        1044,
+        1218,
+        1392,
+        1740
+      ],
+      "deliveryDropOffRate": 0.20000000298023224,
+      "truckOutputComponentId": 38892,
+      "cycleOutputNote": "货车专属往返、路边输出和车内货槽分离；单次补满逻辑见cola-truck-native.txt，不能按每周期生成1个替代。"
+    },
+    {
+      "componentId": 41445,
+      "gameObjectId": 7674,
+      "transformId": 20724,
+      "name": "Plant_Tomato8",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow03/Plant_Tomato8",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 1,
+      "outputProductId": "tomato",
+      "baseDuration": 1.2000000476837158,
+      "serializedOutputCapacity": 3,
+      "capacityByStackLevel": [
+        3
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.2000000476837158
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Tomato8",
+          "cost": 100,
+          "sourceIndex": 67
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 41446,
+      "gameObjectId": 7677,
+      "transformId": 20727,
+      "name": "Plant_Tomato2",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato2",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 1,
+      "outputProductId": "tomato",
+      "baseDuration": 1.2000000476837158,
+      "serializedOutputCapacity": 3,
+      "capacityByStackLevel": [
+        3
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.2000000476837158
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Tomato2",
+          "cost": 10,
+          "sourceIndex": 61
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 41954,
+      "gameObjectId": 8924,
+      "transformId": 21622,
+      "name": "Animal_Cow",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow",
+      "class": "FactoryInputProduceController",
+      "factoryType": 2,
+      "outputObjectType": 12,
+      "outputProductId": "milk",
+      "baseDuration": 3.0,
+      "serializedOutputCapacity": 6,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 0,
+          "productId": "wheat",
+          "amountPerOutput": 1,
+          "matInputComponentId": 41973
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        3.0,
+        2.5,
+        2.142857074737549,
+        1.875,
+        1.6666667461395264
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Animal_Cow",
+          "cost": 60,
+          "sourceIndex": 4
+        }
+      ],
+      "upgradeBaseCost": 60,
+      "stackUpgradePrices": [
+        96,
+        132
+      ],
+      "speedUpgradePrices": [
+        108,
+        126,
+        144,
+        180
+      ]
+    },
+    {
+      "componentId": 41957,
+      "gameObjectId": 8927,
+      "transformId": 21625,
+      "name": "Animal_Cow03",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow03",
+      "class": "FactoryInputProduceController",
+      "factoryType": 2,
+      "outputObjectType": 12,
+      "outputProductId": "milk",
+      "baseDuration": 3.0,
+      "serializedOutputCapacity": 6,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 0,
+          "productId": "wheat",
+          "amountPerOutput": 1,
+          "matInputComponentId": 41971
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        3.0,
+        2.5,
+        2.142857074737549,
+        1.875,
+        1.6666667461395264
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Animal_Cow03",
+          "cost": 100,
+          "sourceIndex": 6
+        }
+      ],
+      "upgradeBaseCost": 100,
+      "stackUpgradePrices": [
+        160,
+        220
+      ],
+      "speedUpgradePrices": [
+        180,
+        210,
+        241,
+        300
+      ]
+    },
+    {
+      "componentId": 41959,
+      "gameObjectId": 8929,
+      "transformId": 21627,
+      "name": "Animal_Cow02",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow02",
+      "class": "FactoryInputProduceController",
+      "factoryType": 2,
+      "outputObjectType": 12,
+      "outputProductId": "milk",
+      "baseDuration": 3.0,
+      "serializedOutputCapacity": 6,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 0,
+          "productId": "wheat",
+          "amountPerOutput": 1,
+          "matInputComponentId": 41969
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        3.0,
+        2.5,
+        2.142857074737549,
+        1.875,
+        1.6666667461395264
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Animal_Cow02",
+          "cost": 80,
+          "sourceIndex": 5
+        }
+      ],
+      "upgradeBaseCost": 80,
+      "stackUpgradePrices": [
+        128,
+        176
+      ],
+      "speedUpgradePrices": [
+        144,
+        168,
+        192,
+        240
+      ]
+    },
+    {
+      "componentId": 42348,
+      "gameObjectId": 9815,
+      "transformId": 22619,
+      "name": "Plant_Coffee10",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee10",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 9,
+      "outputProductId": "coffeeBean",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 2,
+      "capacityByStackLevel": [
+        2
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42361,
+      "gameObjectId": 9834,
+      "transformId": 22638,
+      "name": "Plant_Coffee5",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee5",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 9,
+      "outputProductId": "coffeeBean",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 2,
+      "capacityByStackLevel": [
+        2
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Coffee5",
+          "cost": 1000,
+          "sourceIndex": 53
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42363,
+      "gameObjectId": 9836,
+      "transformId": 22640,
+      "name": "Plant_Coffee8",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee8",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 9,
+      "outputProductId": "coffeeBean",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 2,
+      "capacityByStackLevel": [
+        2
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Coffee8",
+          "cost": 1200,
+          "sourceIndex": 56
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42365,
+      "gameObjectId": 9844,
+      "transformId": 22648,
+      "name": "Plant_Coffee9",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee9",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 9,
+      "outputProductId": "coffeeBean",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 2,
+      "capacityByStackLevel": [
+        2
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42376,
+      "gameObjectId": 9868,
+      "transformId": 22672,
+      "name": "Plant_Coffee3",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee3",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 9,
+      "outputProductId": "coffeeBean",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 2,
+      "capacityByStackLevel": [
+        2
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Coffee3",
+          "cost": 900,
+          "sourceIndex": 51
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42378,
+      "gameObjectId": 9871,
+      "transformId": 22675,
+      "name": "Plant_Coffee7",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee7",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 9,
+      "outputProductId": "coffeeBean",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 2,
+      "capacityByStackLevel": [
+        2
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Coffee7",
+          "cost": 1100,
+          "sourceIndex": 55
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42385,
+      "gameObjectId": 9880,
+      "transformId": 22684,
+      "name": "Plant_Water",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/stations/Plant_Water",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 77,
+      "outputProductId": "water",
+      "baseDuration": 3.0999999046325684,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        3.0999999046325684
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Water",
+          "cost": 480,
+          "sourceIndex": 69
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42386,
+      "gameObjectId": 9881,
+      "transformId": 22685,
+      "name": "Plant_Coffee4",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee4",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 9,
+      "outputProductId": "coffeeBean",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 2,
+      "capacityByStackLevel": [
+        2
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Coffee4",
+          "cost": 950,
+          "sourceIndex": 52
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42387,
+      "gameObjectId": 9883,
+      "transformId": 22687,
+      "name": "Plant_Coffee2",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee2",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 9,
+      "outputProductId": "coffeeBean",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 2,
+      "capacityByStackLevel": [
+        2
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Coffee2",
+          "cost": 850,
+          "sourceIndex": 50
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42388,
+      "gameObjectId": 9884,
+      "transformId": 22688,
+      "name": "Plant_Coffee1",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee1",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 9,
+      "outputProductId": "coffeeBean",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 2,
+      "capacityByStackLevel": [
+        2
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Coffee1",
+          "cost": 800,
+          "sourceIndex": 49
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42390,
+      "gameObjectId": 9890,
+      "transformId": 22694,
+      "name": "Plant_Coffee6",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee6",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 9,
+      "outputProductId": "coffeeBean",
+      "baseDuration": 2.5,
+      "serializedOutputCapacity": 2,
+      "capacityByStackLevel": [
+        2
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        2.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Coffee6",
+          "cost": 1050,
+          "sourceIndex": 54
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42437,
+      "gameObjectId": 9985,
+      "transformId": 22770,
+      "name": "Machine_WheatMill",
+      "path": "/BigMart01/Section_2/S2_Expansion_1/stations/Machine_WheatMill",
+      "class": "FactoryInputProduceController",
+      "factoryType": 1,
+      "outputObjectType": 2,
+      "outputProductId": "flour",
+      "baseDuration": 4.0,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 0,
+          "productId": "wheat",
+          "amountPerOutput": 1,
+          "matInputComponentId": 42434
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        4.0,
+        3.3333332538604736,
+        2.857142925262451,
+        2.5,
+        2.222222328186035
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_WheatMill",
+          "cost": 230,
+          "sourceIndex": 30
+        }
+      ],
+      "upgradeBaseCost": 230,
+      "stackUpgradePrices": [
+        368,
+        506
+      ],
+      "speedUpgradePrices": [
+        414,
+        483,
+        552,
+        690
+      ]
+    },
+    {
+      "componentId": 42444,
+      "gameObjectId": 9996,
+      "transformId": 22781,
+      "name": "Machine_Mozzarella",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella",
+      "class": "FactoryInputProduceController",
+      "factoryType": 1,
+      "outputObjectType": 135,
+      "outputProductId": "mozzarella",
+      "baseDuration": 4.0,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 12,
+          "productId": "milk",
+          "amountPerOutput": 1,
+          "matInputComponentId": 42446
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        4.0,
+        3.3333332538604736,
+        2.857142925262451,
+        2.5,
+        2.222222328186035
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Mozzarella",
+          "cost": 420,
+          "sourceIndex": 27
+        }
+      ],
+      "upgradeBaseCost": 420,
+      "stackUpgradePrices": [
+        672,
+        924
+      ],
+      "speedUpgradePrices": [
+        756,
+        882,
+        1009,
+        1260
+      ]
+    },
+    {
+      "componentId": 42772,
+      "gameObjectId": 10834,
+      "transformId": 23301,
+      "name": "Plant_Carrot12",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField02/Plant_Carrot12",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 13,
+      "outputProductId": "carrot",
+      "baseDuration": 1.5,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Carrot12",
+          "cost": 250,
+          "sourceIndex": 40
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42775,
+      "gameObjectId": 10841,
+      "transformId": 23308,
+      "name": "Plant_Carrot5",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot5",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 13,
+      "outputProductId": "carrot",
+      "baseDuration": 1.5,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Carrot5",
+          "cost": 100,
+          "sourceIndex": 44
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42777,
+      "gameObjectId": 10849,
+      "transformId": 23316,
+      "name": "Plant_Carrot9",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField02/Plant_Carrot9",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 13,
+      "outputProductId": "carrot",
+      "baseDuration": 1.5,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Carrot9",
+          "cost": 170,
+          "sourceIndex": 48
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42778,
+      "gameObjectId": 10854,
+      "transformId": 23321,
+      "name": "Plant_Carrot6",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot6",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 13,
+      "outputProductId": "carrot",
+      "baseDuration": 1.5,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Carrot6",
+          "cost": 115,
+          "sourceIndex": 45
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42780,
+      "gameObjectId": 10861,
+      "transformId": 23328,
+      "name": "Plant_Carrot11",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField02/Plant_Carrot11",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 13,
+      "outputProductId": "carrot",
+      "baseDuration": 1.5,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Carrot11",
+          "cost": 220,
+          "sourceIndex": 39
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42781,
+      "gameObjectId": 10865,
+      "transformId": 23332,
+      "name": "Plant_Carrot3",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot3",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 13,
+      "outputProductId": "carrot",
+      "baseDuration": 1.5,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Carrot3",
+          "cost": 75,
+          "sourceIndex": 42
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42787,
+      "gameObjectId": 10873,
+      "transformId": 23340,
+      "name": "Plant_Carrot4",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot4",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 13,
+      "outputProductId": "carrot",
+      "baseDuration": 1.5,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Carrot4",
+          "cost": 85,
+          "sourceIndex": 43
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42788,
+      "gameObjectId": 10876,
+      "transformId": 23343,
+      "name": "Plant_Carrot1",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot1",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 13,
+      "outputProductId": "carrot",
+      "baseDuration": 1.5,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Carrot1",
+          "cost": 55,
+          "sourceIndex": 37
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42792,
+      "gameObjectId": 10882,
+      "transformId": 23349,
+      "name": "Plant_Carrot8",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot8",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 13,
+      "outputProductId": "carrot",
+      "baseDuration": 1.5,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Carrot8",
+          "cost": 150,
+          "sourceIndex": 47
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42793,
+      "gameObjectId": 10885,
+      "transformId": 23352,
+      "name": "Plant_Carrot10",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField02/Plant_Carrot10",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 13,
+      "outputProductId": "carrot",
+      "baseDuration": 1.5,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Carrot10",
+          "cost": 190,
+          "sourceIndex": 38
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42796,
+      "gameObjectId": 10896,
+      "transformId": 23363,
+      "name": "Plant_Carrot2",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot2",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 13,
+      "outputProductId": "carrot",
+      "baseDuration": 1.5,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Carrot2",
+          "cost": 65,
+          "sourceIndex": 41
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 42798,
+      "gameObjectId": 10902,
+      "transformId": 23369,
+      "name": "Plant_Carrot7",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot7",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 13,
+      "outputProductId": "carrot",
+      "baseDuration": 1.5,
+      "serializedOutputCapacity": 1,
+      "capacityByStackLevel": [
+        1
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.5
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Carrot7",
+          "cost": 130,
+          "sourceIndex": 46
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 43212,
+      "gameObjectId": 11733,
+      "transformId": 23919,
+      "name": "Plant_Tomato9",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow03/Plant_Tomato9",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 1,
+      "outputProductId": "tomato",
+      "baseDuration": 1.2000000476837158,
+      "serializedOutputCapacity": 3,
+      "capacityByStackLevel": [
+        3
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.2000000476837158
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Tomato9",
+          "cost": 130,
+          "sourceIndex": 68
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 43217,
+      "gameObjectId": 11743,
+      "transformId": 23929,
+      "name": "Plant_Tomato3",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato3",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 1,
+      "outputProductId": "tomato",
+      "baseDuration": 1.2000000476837158,
+      "serializedOutputCapacity": 3,
+      "capacityByStackLevel": [
+        3
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.2000000476837158
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Tomato3",
+          "cost": 15,
+          "sourceIndex": 62
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 43450,
+      "gameObjectId": 12318,
+      "transformId": 24412,
+      "name": "Plant_Tomato5",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow02/Plant_Tomato5",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 1,
+      "outputProductId": "tomato",
+      "baseDuration": 1.2000000476837158,
+      "serializedOutputCapacity": 3,
+      "capacityByStackLevel": [
+        3
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.2000000476837158
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Tomato5",
+          "cost": 40,
+          "sourceIndex": 64
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 43451,
+      "gameObjectId": 12322,
+      "transformId": 24416,
+      "name": "Plant_Tomato7",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow03/Plant_Tomato7",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 1,
+      "outputProductId": "tomato",
+      "baseDuration": 1.2000000476837158,
+      "serializedOutputCapacity": 3,
+      "capacityByStackLevel": [
+        3
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.2000000476837158
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Tomato7",
+          "cost": 80,
+          "sourceIndex": 66
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 43452,
+      "gameObjectId": 12328,
+      "transformId": 24422,
+      "name": "Plant_Tomato12",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow04/Plant_Tomato12",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 1,
+      "outputProductId": "tomato",
+      "baseDuration": 1.2000000476837158,
+      "serializedOutputCapacity": 3,
+      "capacityByStackLevel": [
+        3
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.2000000476837158
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Tomato12",
+          "cost": 240,
+          "sourceIndex": 60
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 43453,
+      "gameObjectId": 12332,
+      "transformId": 24426,
+      "name": "Plant_Tomato11",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow04/Plant_Tomato11",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 1,
+      "outputProductId": "tomato",
+      "baseDuration": 1.2000000476837158,
+      "serializedOutputCapacity": 3,
+      "capacityByStackLevel": [
+        3
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.2000000476837158
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Tomato11",
+          "cost": 200,
+          "sourceIndex": 59
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 43466,
+      "gameObjectId": 12349,
+      "transformId": 24443,
+      "name": "Plant_Tomato",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 1,
+      "outputProductId": "tomato",
+      "baseDuration": 1.2000000476837158,
+      "serializedOutputCapacity": 3,
+      "capacityByStackLevel": [
+        3
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.2000000476837158
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Tomato",
+          "cost": 3,
+          "sourceIndex": 57
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 43467,
+      "gameObjectId": 12356,
+      "transformId": 24450,
+      "name": "Plant_Tomato6",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow02/Plant_Tomato6",
+      "class": "FactoryAutoProduceController",
+      "factoryType": 0,
+      "outputObjectType": 1,
+      "outputProductId": "tomato",
+      "baseDuration": 1.2000000476837158,
+      "serializedOutputCapacity": 3,
+      "capacityByStackLevel": [
+        3
+      ],
+      "inputCapacityPerIngredientByStackLevel": null,
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1
+      ],
+      "durationBySpeedLevel": [
+        1.2000000476837158
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Plant_Tomato6",
+          "cost": 60,
+          "sourceIndex": 65
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null
+    },
+    {
+      "componentId": 43500,
+      "gameObjectId": 12464,
+      "transformId": 24844,
+      "name": "Machine_Blender",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender",
+      "class": "FactoryInputProduceController",
+      "factoryType": 1,
+      "outputObjectType": 3,
+      "outputProductId": "sauce",
+      "baseDuration": 4.0,
+      "serializedOutputCapacity": 4,
+      "capacityByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "inputCapacityPerIngredientByStackLevel": [
+        4,
+        6,
+        8
+      ],
+      "truckCargoCapacityByStackLevel": null,
+      "recipe": [
+        {
+          "objectType": 1,
+          "productId": "tomato",
+          "amountPerOutput": 1,
+          "matInputComponentId": 39504
+        }
+      ],
+      "outputPerProductionCycle": 1,
+      "speedMultipliers": [
+        1,
+        1.2000000476837158,
+        1.399999976158142,
+        1.600000023841858,
+        1.7999999523162842
+      ],
+      "durationBySpeedLevel": [
+        4.0,
+        3.3333332538604736,
+        2.857142925262451,
+        2.5,
+        2.222222328186035
+      ],
+      "factoryStackMultiplier": 0.0,
+      "factorySpeedMultiplier": 0.0,
+      "activation": [
+        {
+          "matName": "Mat_Activate_Blender",
+          "cost": 280,
+          "sourceIndex": 22
+        }
+      ],
+      "upgradeBaseCost": 280,
+      "stackUpgradePrices": [
+        448,
+        616
+      ],
+      "speedUpgradePrices": [
+        504,
+        588,
+        672,
+        840
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "componentId": 38282,
+      "gameObjectId": 3177,
+      "transformId": 16602,
+      "name": "_Worker_Chef1_Section_4",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/stations/_Worker_Chef1_Section_4",
+      "class": "PlayerWorkerChefController",
+      "workerSection": 4,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Chef1_Section_4",
+          "cost": 1500,
+          "sourceIndex": 121
+        }
+      ],
+      "upgradeBaseCost": 1500,
+      "stackUpgradePrices": [
+        1801,
+        2250,
+        2700
+      ],
+      "speedUpgradePrices": [
+        2100,
+        2550,
+        3000
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38283,
+      "gameObjectId": 3179,
+      "transformId": 16604,
+      "name": "_Worker_Chef2_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/stations/_Worker_Chef2_Section_2",
+      "class": "PlayerWorkerChefController",
+      "workerSection": 2,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Chef2_Section_2",
+          "cost": 200,
+          "sourceIndex": 122
+        }
+      ],
+      "upgradeBaseCost": 200,
+      "stackUpgradePrices": [
+        241,
+        300,
+        360
+      ],
+      "speedUpgradePrices": [
+        280,
+        340,
+        400
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38284,
+      "gameObjectId": 3182,
+      "transformId": 16607,
+      "name": "_Worker_Chef4_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/stations/_Worker_Chef4_Section_2",
+      "class": "PlayerWorkerChefController",
+      "workerSection": 2,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Chef4_Section_2",
+          "cost": 260,
+          "sourceIndex": 125
+        }
+      ],
+      "upgradeBaseCost": 260,
+      "stackUpgradePrices": [
+        312,
+        390,
+        468
+      ],
+      "speedUpgradePrices": [
+        364,
+        442,
+        520
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38285,
+      "gameObjectId": 3186,
+      "transformId": 16611,
+      "name": "_Worker_Chef1_Section_3",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/stations/_Worker_Chef1_Section_3",
+      "class": "PlayerWorkerChefController",
+      "workerSection": 3,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Chef1_Section_3",
+          "cost": 630,
+          "sourceIndex": 120
+        }
+      ],
+      "upgradeBaseCost": 630,
+      "stackUpgradePrices": [
+        756,
+        945,
+        1134
+      ],
+      "speedUpgradePrices": [
+        882,
+        1071,
+        1260
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38286,
+      "gameObjectId": 3191,
+      "transformId": 16616,
+      "name": "_Worker_Chef1_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_1/stations/_Worker_Chef1_Section_2",
+      "class": "PlayerWorkerChefController",
+      "workerSection": 2,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Chef1_Section_2",
+          "cost": 170,
+          "sourceIndex": 119
+        }
+      ],
+      "upgradeBaseCost": 170,
+      "stackUpgradePrices": [
+        205,
+        255,
+        306
+      ],
+      "speedUpgradePrices": [
+        238,
+        289,
+        340
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38287,
+      "gameObjectId": 3193,
+      "transformId": 16618,
+      "name": "_Worker_Chef3_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/stations/_Worker_Chef3_Section_2",
+      "class": "PlayerWorkerChefController",
+      "workerSection": 2,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Chef3_Section_2",
+          "cost": 230,
+          "sourceIndex": 124
+        }
+      ],
+      "upgradeBaseCost": 230,
+      "stackUpgradePrices": [
+        276,
+        345,
+        414
+      ],
+      "speedUpgradePrices": [
+        322,
+        391,
+        460
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38288,
+      "gameObjectId": 3194,
+      "transformId": 16619,
+      "name": "_Worker_Chef2_Section_3",
+      "path": "/BigMart01/Section_3/S3_Expansion_2/stations/_Worker_Chef2_Section_3",
+      "class": "PlayerWorkerChefController",
+      "workerSection": 3,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Chef2_Section_3",
+          "cost": 650,
+          "sourceIndex": 123
+        }
+      ],
+      "upgradeBaseCost": 650,
+      "stackUpgradePrices": [
+        781,
+        975,
+        1170
+      ],
+      "speedUpgradePrices": [
+        910,
+        1105,
+        1300
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38289,
+      "gameObjectId": 13373,
+      "transformId": 25063,
+      "name": "_Worker_Farmer3_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/stations/_Worker_Farmer3_Section_1",
+      "class": "PlayerWorkerFarmController",
+      "workerSection": 1,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Farmer3_Section_1",
+          "cost": 150,
+          "sourceIndex": 129
+        }
+      ],
+      "upgradeBaseCost": 150,
+      "stackUpgradePrices": [
+        180,
+        225,
+        270
+      ],
+      "speedUpgradePrices": [
+        210,
+        255,
+        300
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38290,
+      "gameObjectId": 13374,
+      "transformId": 25064,
+      "name": "_Worker_Farmer1_Section_4",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/stations/_Worker_Farmer1_Section_4",
+      "class": "PlayerWorkerFarmController",
+      "workerSection": 4,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Farmer1_Section_4",
+          "cost": 1400,
+          "sourceIndex": 127
+        }
+      ],
+      "upgradeBaseCost": 1400,
+      "stackUpgradePrices": [
+        1681,
+        2100,
+        2520
+      ],
+      "speedUpgradePrices": [
+        1960,
+        2380,
+        2800
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38291,
+      "gameObjectId": 13376,
+      "transformId": 25066,
+      "name": "_Worker_Farmer2_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/stations/_Worker_Farmer2_Section_1",
+      "class": "PlayerWorkerFarmController",
+      "workerSection": 1,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Farmer2_Section_1",
+          "cost": 100,
+          "sourceIndex": 128
+        }
+      ],
+      "upgradeBaseCost": 100,
+      "stackUpgradePrices": [
+        121,
+        150,
+        180
+      ],
+      "speedUpgradePrices": [
+        140,
+        170,
+        200
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38292,
+      "gameObjectId": 13381,
+      "transformId": 25071,
+      "name": "_Worker_Farmer1_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/_Worker_Farmer1_Section_1",
+      "class": "PlayerWorkerFarmController",
+      "workerSection": 1,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Farmer1_Section_1",
+          "cost": 50,
+          "sourceIndex": 126
+        }
+      ],
+      "upgradeBaseCost": 50,
+      "stackUpgradePrices": [
+        61,
+        75,
+        90
+      ],
+      "speedUpgradePrices": [
+        70,
+        85,
+        100
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38293,
+      "gameObjectId": 4495,
+      "transformId": 17920,
+      "name": "_Worker_Shelf2_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/stations/_Worker_Shelf2_Section_2",
+      "class": "PlayerWorkerAgentController",
+      "workerSection": 2,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Shelf2_Section_2",
+          "cost": 170,
+          "sourceIndex": 134
+        }
+      ],
+      "upgradeBaseCost": 170,
+      "stackUpgradePrices": [
+        205,
+        255,
+        306
+      ],
+      "speedUpgradePrices": [
+        238,
+        289,
+        340
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38294,
+      "gameObjectId": 4498,
+      "transformId": 17923,
+      "name": "_Worker_Shelf4_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/stations/_Worker_Shelf4_Section_2",
+      "class": "PlayerWorkerAgentController",
+      "workerSection": 2,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Shelf4_Section_2",
+          "cost": 220,
+          "sourceIndex": 139
+        }
+      ],
+      "upgradeBaseCost": 220,
+      "stackUpgradePrices": [
+        264,
+        330,
+        396
+      ],
+      "speedUpgradePrices": [
+        308,
+        374,
+        440
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38295,
+      "gameObjectId": 4502,
+      "transformId": 17927,
+      "name": "_Worker_Shelf1_Section_4",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/stations/_Worker_Shelf1_Section_4",
+      "class": "PlayerWorkerAgentController",
+      "workerSection": 4,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Shelf1_Section_4",
+          "cost": 1200,
+          "sourceIndex": 132
+        }
+      ],
+      "upgradeBaseCost": 1200,
+      "stackUpgradePrices": [
+        1440,
+        1800,
+        2160
+      ],
+      "speedUpgradePrices": [
+        1680,
+        2040,
+        2400
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38296,
+      "gameObjectId": 4505,
+      "transformId": 17930,
+      "name": "_Worker_Shelf3_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/stations/_Worker_Shelf3_Section_2",
+      "class": "PlayerWorkerAgentController",
+      "workerSection": 2,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Shelf3_Section_2",
+          "cost": 200,
+          "sourceIndex": 138
+        }
+      ],
+      "upgradeBaseCost": 200,
+      "stackUpgradePrices": [
+        241,
+        300,
+        360
+      ],
+      "speedUpgradePrices": [
+        280,
+        340,
+        400
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38297,
+      "gameObjectId": 4509,
+      "transformId": 17934,
+      "name": "_Worker_Shelf3_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/stations/_Worker_Shelf3_Section_1",
+      "class": "PlayerWorkerAgentController",
+      "workerSection": 1,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Shelf3_Section_1",
+          "cost": 80,
+          "sourceIndex": 137
+        }
+      ],
+      "upgradeBaseCost": 80,
+      "stackUpgradePrices": [
+        96,
+        120,
+        144
+      ],
+      "speedUpgradePrices": [
+        112,
+        136,
+        160
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38298,
+      "gameObjectId": 4511,
+      "transformId": 17936,
+      "name": "_Worker_Shelf1_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_1/stations/_Worker_Shelf1_Section_2",
+      "class": "PlayerWorkerAgentController",
+      "workerSection": 2,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Shelf1_Section_2",
+          "cost": 150,
+          "sourceIndex": 130
+        }
+      ],
+      "upgradeBaseCost": 150,
+      "stackUpgradePrices": [
+        180,
+        225,
+        270
+      ],
+      "speedUpgradePrices": [
+        210,
+        255,
+        300
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38299,
+      "gameObjectId": 4513,
+      "transformId": 17938,
+      "name": "_Worker_Shelf2_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/stations/_Worker_Shelf2_Section_1",
+      "class": "PlayerWorkerAgentController",
+      "workerSection": 1,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Shelf2_Section_1",
+          "cost": 50,
+          "sourceIndex": 133
+        }
+      ],
+      "upgradeBaseCost": 50,
+      "stackUpgradePrices": [
+        61,
+        75,
+        90
+      ],
+      "speedUpgradePrices": [
+        70,
+        85,
+        100
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38300,
+      "gameObjectId": 4519,
+      "transformId": 17944,
+      "name": "_Worker_Shelf2_Section_4",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/stations/_Worker_Shelf2_Section_4",
+      "class": "PlayerWorkerAgentController",
+      "workerSection": 4,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Shelf2_Section_4",
+          "cost": 1300,
+          "sourceIndex": 136
+        }
+      ],
+      "upgradeBaseCost": 1300,
+      "stackUpgradePrices": [
+        1561,
+        1950,
+        2340
+      ],
+      "speedUpgradePrices": [
+        1820,
+        2210,
+        2600
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38301,
+      "gameObjectId": 4520,
+      "transformId": 17945,
+      "name": "_Worker_Shelf1_Section_3",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/stations/_Worker_Shelf1_Section_3",
+      "class": "PlayerWorkerAgentController",
+      "workerSection": 3,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Shelf1_Section_3",
+          "cost": 950,
+          "sourceIndex": 131
+        }
+      ],
+      "upgradeBaseCost": 950,
+      "stackUpgradePrices": [
+        1140,
+        1425,
+        1710
+      ],
+      "speedUpgradePrices": [
+        1330,
+        1615,
+        1900
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38302,
+      "gameObjectId": 4524,
+      "transformId": 17949,
+      "name": "_Worker_Shelf2_Section_3",
+      "path": "/BigMart01/Section_3/S3_Expansion_2/stations/_Worker_Shelf2_Section_3",
+      "class": "PlayerWorkerAgentController",
+      "workerSection": 3,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Shelf2_Section_3",
+          "cost": 1000,
+          "sourceIndex": 135
+        }
+      ],
+      "upgradeBaseCost": 1000,
+      "stackUpgradePrices": [
+        1200,
+        1500,
+        1800
+      ],
+      "speedUpgradePrices": [
+        1400,
+        1700,
+        2000
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 38303,
+      "gameObjectId": 8065,
+      "transformId": 21008,
+      "name": "_Worker_Shelf_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/_Worker_Shelf_Section_1",
+      "class": "PlayerWorkerAgentController",
+      "workerSection": 1,
+      "serializedSpeed": 9.0,
+      "pickupRate": 0.019999999552965164,
+      "dropOffRate": 0.019999999552965164,
+      "pauseAfterCompletingJob": 0.5,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Shelf_Section_1",
+          "cost": 30,
+          "sourceIndex": 140
+        }
+      ],
+      "upgradeBaseCost": 30,
+      "stackUpgradePrices": [
+        36,
+        45,
+        54
+      ],
+      "speedUpgradePrices": [
+        42,
+        51,
+        60
+      ],
+      "fixedCashierWithoutTransportUpgrades": false
+    },
+    {
+      "componentId": 42615,
+      "gameObjectId": 10656,
+      "transformId": 23137,
+      "name": "_Worker_Cashier2_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_4/stations/_Worker_Cashier2_Section_1",
+      "class": "WorkerCashierController",
+      "workerSection": null,
+      "serializedSpeed": null,
+      "pickupRate": 0.20000000298023224,
+      "dropOffRate": 0.20000000298023224,
+      "pauseAfterCompletingJob": null,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Cashier2_Section_1",
+          "cost": 120,
+          "sourceIndex": 114
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null,
+      "fixedCashierWithoutTransportUpgrades": true
+    },
+    {
+      "componentId": 42616,
+      "gameObjectId": 10657,
+      "transformId": 23138,
+      "name": "_Worker_Cashier3_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/stations/_Worker_Cashier3_Section_2",
+      "class": "WorkerCashierController",
+      "workerSection": null,
+      "serializedSpeed": null,
+      "pickupRate": 0.20000000298023224,
+      "dropOffRate": 0.20000000298023224,
+      "pauseAfterCompletingJob": null,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Cashier3_Section_2",
+          "cost": 500,
+          "sourceIndex": 115
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null,
+      "fixedCashierWithoutTransportUpgrades": true
+    },
+    {
+      "componentId": 42617,
+      "gameObjectId": 10662,
+      "transformId": 23143,
+      "name": "_Worker_Cashier5_Section_4",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/stations/_Worker_Cashier5_Section_4",
+      "class": "WorkerCashierController",
+      "workerSection": null,
+      "serializedSpeed": null,
+      "pickupRate": 0.20000000298023224,
+      "dropOffRate": 0.20000000298023224,
+      "pauseAfterCompletingJob": null,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Cashier5_Section_4",
+          "cost": 900,
+          "sourceIndex": 117
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null,
+      "fixedCashierWithoutTransportUpgrades": true
+    },
+    {
+      "componentId": 42618,
+      "gameObjectId": 10664,
+      "transformId": 23145,
+      "name": "_Worker_Cashier4_Section_3",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/stations/_Worker_Cashier4_Section_3",
+      "class": "WorkerCashierController",
+      "workerSection": null,
+      "serializedSpeed": null,
+      "pickupRate": 0.20000000298023224,
+      "dropOffRate": 0.20000000298023224,
+      "pauseAfterCompletingJob": null,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Cashier4_Section_3",
+          "cost": 600,
+          "sourceIndex": 116
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null,
+      "fixedCashierWithoutTransportUpgrades": true
+    },
+    {
+      "componentId": 44068,
+      "gameObjectId": 13877,
+      "transformId": 25486,
+      "name": "_Worker_Cashier_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/stations/_Worker_Cashier_Section_1",
+      "class": "WorkerCashierController",
+      "workerSection": null,
+      "serializedSpeed": null,
+      "pickupRate": 0.20000000298023224,
+      "dropOffRate": 0.20000000298023224,
+      "pauseAfterCompletingJob": null,
+      "activation": [
+        {
+          "matName": "Mat_Activate__Worker_Cashier_Section_1",
+          "cost": 10,
+          "sourceIndex": 118
+        }
+      ],
+      "upgradeBaseCost": null,
+      "stackUpgradePrices": null,
+      "speedUpgradePrices": null,
+      "fixedCashierWithoutTransportUpgrades": true
+    }
+  ],
+  "sharedUpgradeCostFactors": {
+    "factoryStack": [
+      1.6,
+      2.2
+    ],
+    "factorySpeed": [
+      1.8,
+      2.1,
+      2.4,
+      3.0
+    ],
+    "workerStack": [
+      1.2,
+      1.5,
+      1.8
+    ],
+    "workerSpeed": [
+      1.4,
+      1.7,
+      2.0
+    ]
+  },
+  "upgradeCostArithmetic": "ceil(float32(float32(runtime RC activation cost)*float32(factor)))",
+  "capacityPolicy": {
+    "machines": "factoryType1原生按level0/1/2写4/6/8",
+    "animals": "factoryType2读取owner.inputAndOutputLimitList，当前全部4/6/8",
+    "bonus": "若factoryStackMultiplier>0，加floor(baseLimit*multiplier)；scene21全部0",
+    "truck": "路边4/6/8，车内8/10/12；两种货槽不可合并",
+    "autoProduce": "保存各owner原cap；不套普通输入工厂升级"
+  },
+  "salePriceGrowth": {
+    "factoryUpgradeChangesUnitPrice": false,
+    "evidence": [
+      "MyObject.GetRewardAmount RVA0x2029210直接读self+0x60",
+      "MyObjectManager.GetObjectPrize RVA0x202af34从目录读取同字段",
+      "MatCustomer.CalculateRewardAmount RVA0x2025b60逐品类ceil(unitPrice*quantity)再累加",
+      "FactoryController.UpgradeFactory RVA0x207bf0c只增加factoryLevel与progress、镜头/表现/存档；FactoryInput派生随后更新容量",
+      "普通CustomerAgentController.GetMultiplierReward RVA0x2071220恒1"
+    ],
+    "scope": "普通顾客、普通工厂等级；Prestige/特殊顾客/活动或广告收入倍率另有路径，不等于工厂升一级涨单价"
+  },
+  "player": {
+    "componentId": 38265,
+    "stackUpgradePrice": [
+      15,
+      50,
+      250,
+      999
+    ],
+    "rankRequirementForUpgrade": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "xpLevel": [
+      9,
+      18,
+      27,
+      36,
+      45,
+      63,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000
+    ],
+    "martIncomeMultiplier": [
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ]
+  },
+  "nativeEvidence": [
+    "factory-level-price-native.txt",
+    "factory-upgrade-sale-flow-native.txt",
+    "sale-multiplier-native.txt",
+    "cola-truck-native.txt",
+    "../full-run/upgrade-native.txt"
+  ]
+}

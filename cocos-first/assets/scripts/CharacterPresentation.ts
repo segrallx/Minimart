@@ -1,15 +1,21 @@
 import { visibleCustomerItems, holdsCheckoutPackage } from './CheckoutPresentation.ts';
 
+export { characterRootPosition } from './CharacterTransform.ts';
+
 // 仅定义表现规则，依据 APK 网格、Transform 槽位与 Animator 调用还原。
-/** 按实体身份与岗位选择 APK 对应角色模型，保持玩家、顾客和各工种的外观分工。 */
+/** 优先使用原 Animator 映射的外观，再按身份与显式岗位选模型，旧岗位标识保持兼容。 */
 export function characterRole(e: any) {
   if (e.role === 'player') return 'player';
 
   if (e.role === 'customer') return 'customer';
 
-  return e.jobId?.includes('cashier')
+  if (['worker1', 'worker2', 'worker3', 'worker4'].includes(e.visualRole)) return e.visualRole;
+
+  const jobId = String(e.jobId || '').toLowerCase();
+
+  return e.jobRole === 'cashier' || (!e.jobRole && jobId.includes('cashier'))
     ? 'worker2'
-    : e.jobId?.includes('shelf')
+    : e.jobRole === 'shelf' || (!e.jobRole && jobId.includes('shelf'))
       ? 'worker1'
       : e.jobId === 'chefA'
         ? 'worker3'
@@ -44,9 +50,11 @@ export function characterAction(e: any, moving: boolean, hasTrolley = false) {
 
   const cashier =
     e.role === 'worker' &&
-    String(e.jobId || e.id)
-      .toLowerCase()
-      .includes('cashier');
+    (e.jobRole
+      ? e.jobRole === 'cashier'
+      : String(e.jobId || e.id)
+          .toLowerCase()
+          .includes('cashier'));
 
   return cashier && e.working
     ? 'Work_Cashier'

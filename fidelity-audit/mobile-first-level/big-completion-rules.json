@@ -1,0 +1,699 @@
+{
+  "apkVersion": "1.89.5",
+  "scene": "Big_Store_1",
+  "readonly": true,
+  "completionEvent": {
+    "cashPad": {
+      "componentId": 40707,
+      "gameObjectId": 10294,
+      "name": "Mat_Activate_Mat_NextMart",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/mat_activates/Mat_Activate_Mat_NextMart",
+      "runtimeCost": 2000,
+      "costConfigSourceIndex": 32,
+      "currency": {
+        "enum": 11,
+        "name": "Cash"
+      },
+      "sectionId": 4,
+      "requiredExpansion": 2,
+      "allCompletedConditions": []
+    },
+    "activationTriggers": [
+      "Mat_Activate_S4_Expansion_1"
+    ],
+    "targetEntrance": {
+      "componentId": 39514,
+      "gameObjectId": 1340,
+      "transformId": 14971,
+      "name": "Mat_NextMart",
+      "class": "MatNextStore",
+      "path": "/PROGRESS MANAGER/Mat_NextMart",
+      "interactionHoldSeconds": 1.5
+    },
+    "nativeFlow": [
+      "paid Mat_Activate_Mat_NextMart activates Mat_NextMart",
+      "MatNextStore.ActivateObject 0x208c9b4 calls SendMartCompleteEvent at 0x208cc98",
+      "SendMartCompleteEvent 0x208cf78 reads actual owning scene name and TotalMartTime, calls SetNextMartTriggeredBy then SetCompleteMart at 0x208d000"
+    ],
+    "requires100Percent": false,
+    "definitionRecommendation": "completionStageId = stable id of component40707 (Mat_Activate_Mat_NextMart); marks original completed event/next entrance activated, not construction100%"
+  },
+  "constructionPercent": {
+    "nativeCollection": "ProgressManager.Start: first GetComponentsInChildren<MatActivateController>(true); if empty FindObjectsOfType<MatActivateController>(true).Where(m=>m.GetComponentInParent<GameManager>() == null).ToArray()",
+    "progressManagerPath": "/PROGRESS MANAGER",
+    "gameManagerPath": "/CORE/GameManager",
+    "primaryChildMatCount": 0,
+    "wholeSceneMatCount": 141,
+    "authoritativeRecountTotal": 124,
+    "excludedGameManagerDescendantCount": 17,
+    "numerator": "CheckPlayerProgress counts isCompletedAndShouldBeTurnedOff byte +0xd9 across authoritative matActivateList",
+    "denominator": "matActivateList.Count, stored mart1CompletionMax +0x38c for virtual mart index1",
+    "rate": "min(float32(mart1Completion)/float32(mart1CompletionMax),1)",
+    "firstMartPercentage": "floor(rate * 100) in IncreaseNumberOfProgressLevel reporting path",
+    "hundredPercentRequires": "all124 retained cash construction/recruitment/next-entrance activation mats completed; not CityMapBlueprint mats, factory upgrade levels or inventory",
+    "savedMart1CompletionMeaning": "completed construction count; value16 is not16percent",
+    "liveIncrement": "PM.NextLevel increments currentLevel then PlayerHuman.IncreaseNumberOfProgressLevel(1,false) increments current virtual mart completion count; loading CheckPlayerProgress rederives count from completed bits",
+    "cityLiveCounterBoundary": "CityMap inherits MatActivate.AfterReceiveInput/PM.NextLevel per separate native audit; this may increment the same live count although CityMap is excluded from authoritative loading recount. Do not infer never affects live counter from exclusion alone."
+  },
+  "includedStageComponents": [
+    {
+      "componentId": 40684,
+      "name": "Mat_Activate_Plant_Coffee1"
+    },
+    {
+      "componentId": 40685,
+      "name": "Mat_Activate_Plant_Tomato"
+    },
+    {
+      "componentId": 40686,
+      "name": "Mat_Activate_CashierDesk"
+    },
+    {
+      "componentId": 40687,
+      "name": "Mat_Activate_Plant_Carrot7"
+    },
+    {
+      "componentId": 40688,
+      "name": "Mat_Activate_Plant_Tomato6"
+    },
+    {
+      "componentId": 40689,
+      "name": "Mat_Activate_Shelf02_Tomato (1)"
+    },
+    {
+      "componentId": 40690,
+      "name": "Mat_Activate_Plant_Wheat11"
+    },
+    {
+      "componentId": 40691,
+      "name": "Mat_Activate_Plant_Wheat8"
+    },
+    {
+      "componentId": 40692,
+      "name": "Mat_Activate_Mozzarella"
+    },
+    {
+      "componentId": 40693,
+      "name": "Mat_Activate_Animal_Chicken2"
+    },
+    {
+      "componentId": 40694,
+      "name": "Mat_Activate_Plant_Carrot11"
+    },
+    {
+      "componentId": 40695,
+      "name": "Mat_Activate_Shelf10_Ketchup"
+    },
+    {
+      "componentId": 40696,
+      "name": "Mat_Activate_Blender"
+    },
+    {
+      "componentId": 40697,
+      "name": "Mat_Activate_CashierDesk4"
+    },
+    {
+      "componentId": 40698,
+      "name": "Mat_Activate__Worker_Cashier4_Section_3"
+    },
+    {
+      "componentId": 40699,
+      "name": "Mat_Activate_Animal_Chicken3"
+    },
+    {
+      "componentId": 40700,
+      "name": "Mat_Activate__Worker_Shelf2_Section_1"
+    },
+    {
+      "componentId": 40701,
+      "name": "Mat_Activate_Plant_Carrot6"
+    },
+    {
+      "componentId": 40702,
+      "name": "Mat_Activate_Plant_Wheat1"
+    },
+    {
+      "componentId": 40703,
+      "name": "Mat_Activate__Worker_Farmer1_Section_4"
+    },
+    {
+      "componentId": 40704,
+      "name": "Mat_Activate__Worker_Shelf2_Section_4"
+    },
+    {
+      "componentId": 40705,
+      "name": "Mat_Activate_Plant_Wheat7"
+    },
+    {
+      "componentId": 40706,
+      "name": "Mat_Activate_Plant_Carrot2"
+    },
+    {
+      "componentId": 40707,
+      "name": "Mat_Activate_Mat_NextMart"
+    },
+    {
+      "componentId": 40708,
+      "name": "Mat_Activate_PizzaOven"
+    },
+    {
+      "componentId": 40709,
+      "name": "Mat_Activate_Plant_Wheat5"
+    },
+    {
+      "componentId": 40710,
+      "name": "Mat_Activate_Shelf03_Mozzarella"
+    },
+    {
+      "componentId": 40711,
+      "name": "Mat_Activate__Worker_Chef1_Section_3"
+    },
+    {
+      "componentId": 40712,
+      "name": "Mat_Activate_Shelf08_Coffee"
+    },
+    {
+      "componentId": 40713,
+      "name": "Mat_Activate_Animal_Cow02"
+    },
+    {
+      "componentId": 40714,
+      "name": "Mat_Activate_Shelf09_Pizza"
+    },
+    {
+      "componentId": 40715,
+      "name": "Mat_Activate_Plant_Wheat4"
+    },
+    {
+      "componentId": 40716,
+      "name": "Mat_Activate_Plant_Carrot12"
+    },
+    {
+      "componentId": 40717,
+      "name": "Mat_Activate_Plant_Wheat6"
+    },
+    {
+      "componentId": 40718,
+      "name": "Mat_Activate_Plant_Coffee4"
+    },
+    {
+      "componentId": 40719,
+      "name": "Mat_Activate__Worker_Farmer2_Section_1"
+    },
+    {
+      "componentId": 40720,
+      "name": "Mat_Activate_ButterChurner"
+    },
+    {
+      "componentId": 40721,
+      "name": "Mat_Activate_Fridge01_Water"
+    },
+    {
+      "componentId": 40722,
+      "name": "Mat_Activate_Plant_Coffee6"
+    },
+    {
+      "componentId": 40723,
+      "name": "Mat_Activate_Plant_Wheat2"
+    },
+    {
+      "componentId": 40724,
+      "name": "Mat_Activate_Plant_Tomato11"
+    },
+    {
+      "componentId": 40725,
+      "name": "Mat_Activate__Worker_Shelf2_Section_3"
+    },
+    {
+      "componentId": 40726,
+      "name": "Mat_Activate__Worker_Shelf3_Section_1"
+    },
+    {
+      "componentId": 40727,
+      "name": "Mat_Activate_Plant_Coffee5"
+    },
+    {
+      "componentId": 40728,
+      "name": "Mat_Activate_Shelf02_Tomato"
+    },
+    {
+      "componentId": 40729,
+      "name": "Mat_Activate_Shelf07_Wheat"
+    },
+    {
+      "componentId": 40730,
+      "name": "Mat_Activate_Plant_Wheat12"
+    },
+    {
+      "componentId": 40731,
+      "name": "Mat_Activate_CashierDesk3"
+    },
+    {
+      "componentId": 40732,
+      "name": "Mat_Activate_Plant_Carrot4"
+    },
+    {
+      "componentId": 40733,
+      "name": "Mat_Activate_Plant_Water"
+    },
+    {
+      "componentId": 40734,
+      "name": "Mat_Activate_Shelf05_Fridge"
+    },
+    {
+      "componentId": 40735,
+      "name": "Mat_Activate_Animal_Cow"
+    },
+    {
+      "componentId": 40736,
+      "name": "Mat_Activate_S1_Expansion_4"
+    },
+    {
+      "componentId": 40737,
+      "name": "Mat_Activate_S4_Expansion_2"
+    },
+    {
+      "componentId": 40738,
+      "name": "Mat_Activate_S1_Expansion_2"
+    },
+    {
+      "componentId": 40739,
+      "name": "Mat_Activate_Plant_Coffee3"
+    },
+    {
+      "componentId": 40740,
+      "name": "Mat_Activate_CoffeeGrinder"
+    },
+    {
+      "componentId": 40741,
+      "name": "Mat_Activate_Plant_Coffee2"
+    },
+    {
+      "componentId": 40742,
+      "name": "Mat_Activate__Worker_Shelf1_Section_2"
+    },
+    {
+      "componentId": 40743,
+      "name": "Mat_Activate_S1_Expansion_3"
+    },
+    {
+      "componentId": 40744,
+      "name": "Mat_Activate_Fridge01_Soda"
+    },
+    {
+      "componentId": 40745,
+      "name": "Mat_Activate__Worker_Farmer1_Section_1"
+    },
+    {
+      "componentId": 40746,
+      "name": "Mat_Activate__Worker_Cashier3_Section_2"
+    },
+    {
+      "componentId": 40747,
+      "name": "Mat_Activate__Worker_Chef2_Section_3"
+    },
+    {
+      "componentId": 40748,
+      "name": "Mat_Activate__Worker_Cashier2_Section_1"
+    },
+    {
+      "componentId": 40749,
+      "name": "Mat_Activate__Worker_Shelf3_Section_2"
+    },
+    {
+      "componentId": 40750,
+      "name": "Mat_Activate__Worker_Chef1_Section_4"
+    },
+    {
+      "componentId": 40751,
+      "name": "Mat_Activate_Animal_Chicken4"
+    },
+    {
+      "componentId": 40752,
+      "name": "Mat_Activate_Oven_Tabletop"
+    },
+    {
+      "componentId": 40753,
+      "name": "Mat_Activate__Worker_Shelf4_Section_2"
+    },
+    {
+      "componentId": 40754,
+      "name": "Mat_Activate__Worker_Cashier5_Section_4"
+    },
+    {
+      "componentId": 40755,
+      "name": "Mat_Activate_Plant_Carrot5"
+    },
+    {
+      "componentId": 40756,
+      "name": "Mat_Activate_Shelf01_CoffeeBag"
+    },
+    {
+      "componentId": 40757,
+      "name": "Mat_Activate_CashierDesk5"
+    },
+    {
+      "componentId": 40758,
+      "name": "Mat_Activate_Plant_Carrot1"
+    },
+    {
+      "componentId": 40759,
+      "name": "Mat_Activate_Plant_Carrot8"
+    },
+    {
+      "componentId": 40760,
+      "name": "Mat_Activate__Worker_Chef3_Section_2"
+    },
+    {
+      "componentId": 40761,
+      "name": "Mat_Activate__Worker_Shelf_Section_1"
+    },
+    {
+      "componentId": 40762,
+      "name": "Mat_Activate_Shelf02_Carrot"
+    },
+    {
+      "componentId": 40763,
+      "name": "Mat_Activate_Shelf03_Egg_Small (1)"
+    },
+    {
+      "componentId": 40764,
+      "name": "Mat_Activate_Plant_Wheat9"
+    },
+    {
+      "componentId": 40765,
+      "name": "Mat_Activate_Plant_Wheat10"
+    },
+    {
+      "componentId": 40766,
+      "name": "Mat_Activate_Plant_Tomato2"
+    },
+    {
+      "componentId": 40767,
+      "name": "Mat_Activate_LatteMachine"
+    },
+    {
+      "componentId": 40768,
+      "name": "Mat_Activate_Plant_Tomato5"
+    },
+    {
+      "componentId": 40769,
+      "name": "Mat_Activate_Plant_Coffee8"
+    },
+    {
+      "componentId": 40770,
+      "name": "Mat_Activate_Plant_Carrot3"
+    },
+    {
+      "componentId": 40771,
+      "name": "Mat_Activate_S2_Expansion_1"
+    },
+    {
+      "componentId": 40772,
+      "name": "Mat_Activate_S2_Expansion_2"
+    },
+    {
+      "componentId": 40773,
+      "name": "Mat_Activate_Plant_Coffee7"
+    },
+    {
+      "componentId": 40774,
+      "name": "Mat_Activate_S3_Expansion_1"
+    },
+    {
+      "componentId": 40775,
+      "name": "Mat_Activate_Shelf01_TomatoSauce"
+    },
+    {
+      "componentId": 40776,
+      "name": "Mat_Activate__Worker_Cashier_Section_1"
+    },
+    {
+      "componentId": 40777,
+      "name": "Mat_Activate_Plant_Tomato8"
+    },
+    {
+      "componentId": 40778,
+      "name": "Mat_Activate_Plant_Wheat3"
+    },
+    {
+      "componentId": 40779,
+      "name": "Mat_Activate_KetchupMaker"
+    },
+    {
+      "componentId": 40780,
+      "name": "Mat_Activate__Worker_Shelf2_Section_2"
+    },
+    {
+      "componentId": 40781,
+      "name": "Mat_Activate_DeliveryTruck_Cola"
+    },
+    {
+      "componentId": 40782,
+      "name": "Mat_Activate_Plant_Carrot10"
+    },
+    {
+      "componentId": 40783,
+      "name": "Mat_Activate_Shelf06_Bread"
+    },
+    {
+      "componentId": 40784,
+      "name": "Mat_Activate_CashierDesk2"
+    },
+    {
+      "componentId": 40785,
+      "name": "Mat_Activate_Plant_Tomato3"
+    },
+    {
+      "componentId": 40786,
+      "name": "Mat_Activate_Shelf06_CoffeeCup"
+    },
+    {
+      "componentId": 40787,
+      "name": "Mat_Activate__Worker_Shelf1_Section_4"
+    },
+    {
+      "componentId": 40788,
+      "name": "Mat_Activate__Worker_Shelf1_Section_3"
+    },
+    {
+      "componentId": 40789,
+      "name": "Mat_Activate_WheatMill"
+    },
+    {
+      "componentId": 40790,
+      "name": "Mat_Activate_Plant_Tomato4"
+    },
+    {
+      "componentId": 40791,
+      "name": "Mat_Activate__Worker_Farmer3_Section_1"
+    },
+    {
+      "componentId": 40792,
+      "name": "Mat_Activate_Plant_Tomato9"
+    },
+    {
+      "componentId": 40793,
+      "name": "Mat_Activate_Animal_Chicken"
+    },
+    {
+      "componentId": 40794,
+      "name": "Mat_Activate_S2_Expansion_3"
+    },
+    {
+      "componentId": 40795,
+      "name": "Mat_Activate_S4_Expansion_1"
+    },
+    {
+      "componentId": 40796,
+      "name": "Mat_Activate__Worker_Chef1_Section_2"
+    },
+    {
+      "componentId": 40797,
+      "name": "Mat_Activate_Shelf04_FlourBag"
+    },
+    {
+      "componentId": 40798,
+      "name": "Mat_Activate_Shelf03_Egg_Small"
+    },
+    {
+      "componentId": 40799,
+      "name": "Mat_Activate_Plant_Carrot9"
+    },
+    {
+      "componentId": 40800,
+      "name": "Mat_Activate_Plant_Tomato7"
+    },
+    {
+      "componentId": 40801,
+      "name": "Mat_Activate_Animal_Cow03"
+    },
+    {
+      "componentId": 40802,
+      "name": "Mat_Activate_S3_Expansion_2"
+    },
+    {
+      "componentId": 40803,
+      "name": "Mat_Activate__Worker_Chef4_Section_2"
+    },
+    {
+      "componentId": 40804,
+      "name": "Mat_Activate_Fridge02_Butter"
+    },
+    {
+      "componentId": 40805,
+      "name": "Mat_Activate_Plant_Tomato12"
+    },
+    {
+      "componentId": 40806,
+      "name": "Mat_Activate__Worker_Chef2_Section_2"
+    },
+    {
+      "componentId": 40807,
+      "name": "Mat_Activate_Plant_Tomato10"
+    }
+  ],
+  "excludedCityMapComponents": [
+    {
+      "componentId": 38909,
+      "name": "Mat_Activate_Cafe",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Cafe/Mat_Activate_Cafe",
+      "objectType": 120
+    },
+    {
+      "componentId": 38969,
+      "name": "Mat_Activate_Playground",
+      "path": "/CORE/GameManager/Map_meta_art/Area1/Playground/Mat_Activate_Playground",
+      "objectType": 120
+    },
+    {
+      "componentId": 39393,
+      "name": "Mat_Activate_Bank",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Bank/Mat_Activate_Bank",
+      "objectType": 120
+    },
+    {
+      "componentId": 39550,
+      "name": "Mat_Activate_Mart",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Mart/Mat_Activate_Mart",
+      "objectType": 120
+    },
+    {
+      "componentId": 39961,
+      "name": "Mat_Activate_School",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/School/Mat_Activate_School",
+      "objectType": 120
+    },
+    {
+      "componentId": 40303,
+      "name": "Mat_Activate_Park (2)",
+      "path": "/CORE/GameManager/Map_meta_art/Area2/House3/Mat_Activate_Park (2)",
+      "objectType": 120
+    },
+    {
+      "componentId": 40916,
+      "name": "Mat_Activate_Houses (1)",
+      "path": "/CORE/GameManager/Map_meta_art/Area3/House4/Mat_Activate_Houses (1)",
+      "objectType": 120
+    },
+    {
+      "componentId": 41119,
+      "name": "Mat_Activate_Playground",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Playground/Mat_Activate_Playground",
+      "objectType": 120
+    },
+    {
+      "componentId": 41302,
+      "name": "Mat_Activate_Houses",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Houses/Mat_Activate_Houses",
+      "objectType": 120
+    },
+    {
+      "componentId": 41671,
+      "name": "Mat_Activate_Park (2)",
+      "path": "/CORE/GameManager/Map_meta_art/Area2/Skyscraper2/Mat_Activate_Park (2)",
+      "objectType": 120
+    },
+    {
+      "componentId": 42238,
+      "name": "Mat_Activate_Park",
+      "path": "/CORE/GameManager/Map_meta_art/Area1/Park/Mat_Activate_Park",
+      "objectType": 120
+    },
+    {
+      "componentId": 42276,
+      "name": "Mat_Activate_Pizzeria",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Pizzeria/Mat_Activate_Pizzeria",
+      "objectType": 120
+    },
+    {
+      "componentId": 43255,
+      "name": "Mat_Activate_Park (3)",
+      "path": "/CORE/GameManager/Map_meta_art/Area2/Skyscraper/Mat_Activate_Park (3)",
+      "objectType": 120
+    },
+    {
+      "componentId": 43433,
+      "name": "Mat_Activate_Park",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Park/Mat_Activate_Park",
+      "objectType": 120
+    },
+    {
+      "componentId": 43777,
+      "name": "Mat_Activate_Houses (1)",
+      "path": "/CORE/GameManager/Map_meta_art/Area3/Oasis/Mat_Activate_Houses (1)",
+      "objectType": 120
+    },
+    {
+      "componentId": 43826,
+      "name": "Mat_Activate_Houses",
+      "path": "/CORE/GameManager/Map_meta_art/Area1/Houses/Mat_Activate_Houses",
+      "objectType": 120
+    },
+    {
+      "componentId": 44010,
+      "name": "Mat_Activate_School",
+      "path": "/CORE/GameManager/Map_meta_art/Area1/School/Mat_Activate_School",
+      "objectType": 120
+    }
+  ],
+  "cityMapScope": {
+    "currency": {
+      "enum": 120,
+      "name": "BluePrint"
+    },
+    "isCash": false,
+    "requiredForAuthoritativeConstruction100Percent": false,
+    "requiredForNativeCompletionEvent": false,
+    "recommendation": "separate optional city-meta feature; never add these17 Blueprint requirements to floor cash loop or124 denominator",
+    "furtherEvidence": "big-completion-citymap.json / .md",
+    "liveCounterNative": "CityMap inherits MatActivateController.AfterReceiveInput; completion still invokes PM.NextLevel, whose IncreaseNumberOfProgressLevel(1,false) increments the live virtual-mart completion count. Recount on load excludes17; this is not a permanent124+17 denominator."
+  },
+  "nextStoreTransition": {
+    "separateFromCompletionEvent": true,
+    "entryClass": "MatNextStore",
+    "FillUpCompleted": "0x208d134; original serialized holdtimer1.5s; handles saga/map-first branch or player disappearance/van tween then nextscene callback",
+    "furtherEvidence": "big-completion-citymap.json / .md",
+    "normalCallback": "MatNextStore.<FillUpCompleted>b__20_2 @0x208d670 -> CanvasManager.GoToNextMart @0x206ad70 -> RC_MartOrder.IndexOfMartType(current) + 1 -> TryGetMartDataBy -> LoadScene",
+    "normalVanTweenSeconds": 1.5,
+    "normalVanTweenDelaySeconds": 1,
+    "menuCallback": "MatNextMartMenucontroller.OnPressGoToNextMart invokes vtable slot16 = MatNextStore.FillUpCompleted; physical entry hold dispatches same slot",
+    "firstSagaMapBranch": "on first attempt with RC_ToggleSagaMap enabled, CanvasManager.OnPressMapButton instead of normal van transition"
+  },
+  "evidenceSHA256": {
+    "scene21-business-components.json": "d0654b8cef2f4ca24677c38983b1b4174be798a49100c08f235d42aa2c0c6f07",
+    "big-store1-effective-progression.json": "8cc7e9b53feb83cbd7fa56c8e4ab41aab384ffa72273e59d4955f99b86d557f9",
+    "big-completion-progress-native.txt": "4c9b3c19b8d4782c84d3095a689e95dfb95168b525393dad16ae420e52994a03",
+    "big-completion-start-native.txt": "c7a7b3c83b978cb848ea68d21f33d14b5a8178c2475d32b1cef73d149177c08b",
+    "big-completion-pad-filter-native.txt": "9303e740f7ba59a43e84ba15983cb12c88e262f0f88c425c61eb3b577426c1d1",
+    "big-completion-increment-native.txt": "cf6cf21eaafd61d2509baa9c877af8f4800e1a82a59a292feb609087070abd28",
+    "big-completion-rate-native.txt": "ad04c89e2b142c73047b3f7d41f8ad7e2a0ac43da4e181d84838ae6464534005",
+    "big-completion-nextmart-native.txt": "ca53195e9434eebed4cdcca20ff8fe584d9732f7de30d0966519f8798422202e",
+    "big-completion-generic-symbols.json": "c868534eb7ba24e96673bd9ec37a1b6f68b49cec308d5b6b5b8b983987afa4ae",
+    "big-completion-citymap.json": "d2f62614220dde8aabd22eba982ccdd469d6a93690a53f6c887341b73fc9497b",
+    "big-completion-citymap-native.txt": "0d60fba8feb0abe315d0cf94de7fe3ae7410d67cf7f2106ff13abf4c05c95520",
+    "big-completion-currency-native.txt": "10319a3f6410f729c5e4459a9137efef5fd6728188ef87f85c61acee10d19d27",
+    "big-completion-nextmart-callback-native.txt": "ed9363219c20fdf97790e2874dbba43ddf324066e0c9d99c3859058771cbb291",
+    "big-completion-entry-timer-native.txt": "2ebb10bbb3b6aff4ba73621d85084b1dc83760e3e5766219dd3680bc7a1183b4"
+  }
+}

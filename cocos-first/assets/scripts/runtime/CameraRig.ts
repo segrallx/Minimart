@@ -1,4 +1,9 @@
 import { Camera, Node, Vec3 } from 'cc';
+import type { CameraFocus } from './UnlockCameraDirector';
+import { cameraOrbitPose, clampCameraPitch } from './CameraOrbit';
+import type { OrbitQuaternion } from './CameraOrbit';
+import { copyOverviewBounds, fitCameraOverview } from './CameraOverview';
+import type { CameraOverviewBounds } from './CameraOverview';
 
 export interface GroundPoint {
   x: number;
@@ -16,7 +21,7 @@ export function responsiveOrthoHeight(
   return height * scale;
 }
 
-/** 跟随玩家位置，同时保留 Creator 中编排的镜头旋转。 */
+/** 跟随玩家或展示目标，以 Editor 姿态为基准叠加用户轨道旋转。 */
 export class CameraRig {
   readonly camera: Camera;
   private readonly offset = new Vec3();
@@ -24,6 +29,13 @@ export class CameraRig {
   private readonly right = new Vec3();
   private readonly forward = new Vec3();
   private readonly position = new Vec3();
+  private readonly orbitOffset = new Vec3();
+  private readonly baseRotation: OrbitQuaternion;
+  private readonly authoredFar: number;
+  private overviewBounds: CameraOverviewBounds | null = null;
+  private overviewAdjusted = false;
+  private yaw = 0;
+  private pitch = 0;
 
   /** 优先使用 Editor 镜头，仅在缺少配置时创建原参数镜头，并保存相对玩家的跟随偏移。 */
   constructor(parent: Node, spawn: GroundPoint, authoredCamera?: Camera | null) {
@@ -42,24 +54,94 @@ export class CameraRig {
     }
 
     const p = this.camera.node.worldPosition;
+    const rotation = this.camera.node.worldRotation;
+
+    this.baseRotation = { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w };
 
     this.offset.set(p.x - spawn.x, p.y, p.z + spawn.z);
+    this.authoredFar = this.camera.far;
   }
 
-  /** 更新跟随位置与响应式正交高度，保留 Editor 中编排的镜头旋转。 */
-  update(player: GroundPoint, zoom: number, allMap: boolean): void {
+  /** 更新目标、用户轨道与响应式高度，位置及姿态同步绕当前目标旋转。 */
+  update(player: GroundPoint, zoom: number, allMap: boolean, focus?: CameraFocus | null): void {
     const aspect = Math.max(0.1, innerWidth / Math.max(1, innerHeight));
 
-    this.target.set(allMap ? 29 : player.x, 0, allMap ? 0 : -player.z);
+    const orbit = cameraOrbitPose(this.baseRotation, this.offset, this.yaw, this.pitch);
+    const orthographic = this.camera.projection === Camera.ProjectionType.ORTHO;
 
-    if (this.camera.projection === Camera.ProjectionType.ORTHO) {
-      this.camera.orthoHeight = allMap
-        ? Math.max(65, 96 / aspect)
-        : responsiveOrthoHeight(zoom, innerWidth, innerHeight);
+    const overview =
+      allMap && this.overviewBounds
+        ? fitCameraOverview(
+            this.overviewBounds,
+            orbit.rotation,
+            orbit.offset,
+            aspect,
+            this.camera.near,
+            this.authoredFar,
+            orthographic
+              ? {}
+              : {
+                  fieldOfView: this.camera.fov,
+                  horizontalFieldOfView: this.camera.fovAxis === Camera.FOVAxis.HORIZONTAL,
+                },
+          )
+        : null;
+
+    if (overview) {
+      this.target.set(overview.center.x, overview.center.y, overview.center.z);
+      this.orbitOffset.set(overview.offset.x, overview.offset.y, overview.offset.z);
+      this.camera.far = overview.far;
+      this.overviewAdjusted = true;
+
+      if (orthographic) this.camera.orthoHeight = overview.orthoHeight;
+    } else {
+      const subject = !allMap && focus ? focus : player;
+
+      this.target.set(allMap ? 29 : subject.x, allMap ? 0 : focus?.y || 0, allMap ? 0 : -subject.z);
+      this.orbitOffset.set(orbit.offset.x, orbit.offset.y, orbit.offset.z);
+
+      if (this.overviewAdjusted) {
+        this.camera.far = this.authoredFar;
+        this.overviewAdjusted = false;
+      }
+
+      if (orthographic) {
+        this.camera.orthoHeight = allMap
+          ? Math.max(65, 96 / aspect)
+          : responsiveOrthoHeight(zoom * (focus?.lensScale || 1), innerWidth, innerHeight);
+      }
     }
 
-    Vec3.add(this.position, this.target, this.offset);
+    Vec3.add(this.position, this.target, this.orbitOffset);
     this.camera.node.setWorldPosition(this.position);
+
+    this.camera.node.setWorldRotation(
+      orbit.rotation.x,
+      orbit.rotation.y,
+      orbit.rotation.z,
+      orbit.rotation.w,
+    );
+  }
+
+  /** 显式配置当前场景全图范围；省略或无效范围退回经典店行为，不影响普通跟随。 */
+  setOverviewBounds(bounds?: CameraOverviewBounds | null): void {
+    this.overviewBounds = copyOverviewBounds(bounds);
+  }
+
+  /** 将拖动像素换成适中的用户旋转增量，不回写 Editor 相机，也不更改用户缩放。 */
+  orbit(deltaX: number, deltaY: number): void {
+    if (!Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+
+    this.yaw = (this.yaw - deltaX * 0.25) % 360;
+
+    if (deltaY)
+      this.pitch = clampCameraPitch(this.baseRotation, this.pitch, this.pitch + deltaY * 0.2);
+  }
+
+  /** 清除用户旋转增量，下一帧使用作者原姿态；用户缩放仍由独立镜头高度保留。 */
+  resetOrbit(): void {
+    this.yaw = 0;
+    this.pitch = 0;
   }
 
   /** 将屏幕方向转为当前镜头的地面方向，编辑偏航后控制仍保持一致。 */

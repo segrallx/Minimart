@@ -1,0 +1,554 @@
+[
+  {
+    "m_Type": "CustomerManager",
+    "m_Name": "Base",
+    "m_Level": 0,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<GameObject>",
+    "m_Name": "m_GameObject",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "int",
+    "m_Name": "m_FileID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "UInt8",
+    "m_Name": "m_Enabled",
+    "m_Level": 1,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<MonoScript>",
+    "m_Name": "m_Script",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "int",
+    "m_Name": "m_FileID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "string",
+    "m_Name": "m_Name",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "numberOfCustomerForTesting",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "customerPool",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "bool",
+    "m_Name": "forCPIVideo",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "customerDemandPrefab",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "basicDemandUpToIndex",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentDemandIndex",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "cafeTile1",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "temporaryDemandIndex",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "startProceduralFromIndex",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "startCodeProceduralFromIndex",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "customerDemands",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "progressManagerInstance",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "shelfManagerInstance",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfThiefAppeared",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfCustomers",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfThiefUnlocked",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentNumberOfCarUnlocked",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "customerAgentObj",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "bool",
+    "m_Name": "allowVIPOnGame",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "float",
+    "m_Name": "vipSpawnTimerMin",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "float",
+    "m_Name": "vipSpawnTimerMax",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "float",
+    "m_Name": "currentVIPSpawnTimer",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "float",
+    "m_Name": "thiefProbabilty",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "customerSpawnPointList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "customerSpawnPointCafe1List",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "exitPointList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "carPoint",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "vector",
+    "m_Name": "thiefExitPointList",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "Array",
+    "m_Name": "Array",
+    "m_Level": 2,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "size",
+    "m_Level": 3,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "data",
+    "m_Level": 3,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 4,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "numberOfCustomersWithDemandUnachieable",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "float",
+    "m_Name": "maxPercetageOfDemandUnachievable",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "storeSales",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "numberOfItemsSold",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "thiefPrefab",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "PPtr<Object>",
+    "m_Name": "carAgentPrefab",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "m_FileID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "SInt64",
+    "m_Name": "m_PathID",
+    "m_Level": 2,
+    "m_MetaFlag": 0
+  },
+  {
+    "m_Type": "float",
+    "m_Name": "thiefSpawnTimer",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "float",
+    "m_Name": "currentThiefSpawnTimer",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "bool",
+    "m_Name": "cheatForceSpawnThief",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "SInt32",
+    "m_Name": "currentThiefSpawnedOnGame",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "bool",
+    "m_Name": "hasCopiedAcrossObjectSold",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  },
+  {
+    "m_Type": "float",
+    "m_Name": "currentCarSpawnTimer",
+    "m_Level": 1,
+    "m_MetaFlag": 16384
+  }
+]

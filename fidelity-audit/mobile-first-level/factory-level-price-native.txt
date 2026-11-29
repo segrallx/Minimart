@@ -1,0 +1,214 @@
+
+### .MyObject {'index': 35604, 'name': 'GetRewardAmount', 'token': 100664564, 'nargs': 0, 'returnType': 29047, 'rva': 33722896, 'offset': 33706512}
+0x2029210 ldr s0, [x0, #0x60] 
+0x2029214 ret  
+
+### .MyObjectManager {'index': 35643, 'name': 'GetObjectPrize', 'token': 100664603, 'nargs': 1, 'returnType': 29047, 'rva': 33730356, 'offset': 33713972}
+0x202af34 str x30, [sp, #-0x10]! 
+0x202af38 ldr x8, [x0, #0x20] 
+0x202af3c cbz x8, #0x202af64 
+0x202af40 ldr w9, [x8, #0x18] 
+0x202af44 cmp w9, w1 
+0x202af48 b.ls #0x202af68 
+0x202af4c add x8, x8, w1, sxtw #3 
+0x202af50 ldr x8, [x8, #0x20] 
+0x202af54 cbz x8, #0x202af64 
+0x202af58 ldr s0, [x8, #0x60] 
+0x202af5c ldr x30, [sp], #0x10 
+0x202af60 ret  
+0x202af64 bl #0x1daefac 
+0x202af68 bl #0x1daefb4 
+
+### .FactoryController {'index': 37363, 'name': 'UpdateInputAndOutputUI', 'token': 100666323, 'nargs': 1, 'returnType': 33261, 'rva': 34056848, 'offset': 34040464}
+0x207aa90 mov x8, x0 
+0x207aa94 ldr x0, [x0, #0x100] 
+0x207aa98 cbz x0, #0x207aaa8 
+0x207aa9c ldr w1, [x8, #0x68] 
+0x207aaa0 mov x2, xzr 
+0x207aaa4 b #0x208d880 .MatOutputController.UpdateOutputLimit
+0x207aaa8 str x30, [sp, #-0x10]! 
+0x207aaac bl #0x1daefac 
+
+### .FactoryController {'index': 37364, 'name': 'UpdateInputAndOutputUI', 'token': 100666324, 'nargs': 0, 'returnType': 33261, 'rva': 34056880, 'offset': 34040496}
+0x207aab0 ldr x8, [x0] 
+0x207aab4 mov w1, wzr 
+0x207aab8 ldr x2, [x8, #0x270] 
+0x207aabc ldr x3, [x8, #0x268] 
+0x207aac0 br x3 
+
+### .FactoryController {'index': 37372, 'name': 'UpdateFactorySpeed', 'token': 100666332, 'nargs': 1, 'returnType': 33261, 'rva': 34058016, 'offset': 34041632}
+0x207af20 str s0, [x0, #0x158] 
+0x207af24 b #0x207af28 .FactoryController.UpdateSpeed
+
+### .FactoryController {'index': 37373, 'name': 'UpdateSpeed', 'token': 100666333, 'nargs': 0, 'returnType': 33261, 'rva': 34058024, 'offset': 34041640}
+0x207af28 stp x30, x19, [sp, #-0x10]! 
+0x207af2c ldr x8, [x0] 
+0x207af30 mov x19, x0 
+0x207af34 ldr x9, [x8, #0x2d8] 
+0x207af38 ldr x1, [x8, #0x2e0] 
+0x207af3c blr x9 
+0x207af40 ldrb w8, [x19, #0x140] 
+0x207af44 ldr s0, [x19, #0x84] 
+0x207af48 cbz w8, #0x207af5c 
+0x207af4c ldr s1, [x19, #0x144] 
+0x207af50 ldr s2, [x19, #0x88] 
+0x207af54 fmul s1, s1, s2 
+0x207af58 b #0x207af60 
+0x207af5c ldr s1, [x19, #0x88] 
+0x207af60 fdiv s0, s0, s1 
+0x207af64 fmov s1, #-1.00000000 
+0x207af68 ldr s2, [x19, #0x158] 
+0x207af6c fadd s1, s2, s1 
+0x207af70 fmov s2, #1.00000000 
+0x207af74 fsub s1, s2, s1 
+0x207af78 fmul s0, s0, s1 
+0x207af7c str s0, [x19, #0x80] 
+0x207af80 ldp x30, x19, [sp], #0x10 
+0x207af84 ret  
+
+### .FactoryController {'index': 37376, 'name': 'UpdateAnimatorAndProductionSpeed', 'token': 100666336, 'nargs': 0, 'returnType': 33261, 'rva': 34058344, 'offset': 34041960}
+0x207b068 ldr w8, [x0, #0x64] 
+0x207b06c fmov s0, #1.00000000 
+0x207b070 mov w9, #0x3f800000 
+0x207b074 str w9, [x0, #0x88] 
+0x207b078 sub w8, w8, #1 
+0x207b07c cmp w8, #3 
+0x207b080 b.hi #0x207b094 
+0x207b084 adrp x9, #0xbac000 
+0x207b088 add x9, x9, #0x710 
+0x207b08c ldr s0, [x9, w8, uxtw #2] 
+0x207b090 str s0, [x0, #0x88] 
+0x207b094 ldr s1, [x0, #0x90] 
+0x207b098 fcmp s1, #0.0 
+0x207b09c b.le #0x207b0ac 
+0x207b0a0 fmul s1, s1, s0 
+0x207b0a4 fadd s0, s0, s1 
+0x207b0a8 str s0, [x0, #0x88] 
+0x207b0ac b #0x207af28 .FactoryController.UpdateSpeed
+
+### .FactoryDualInputController {'index': 37424, 'name': 'UpdateInputAndOutputUI', 'token': 100666384, 'nargs': 1, 'returnType': 33261, 'rva': 34063508, 'offset': 34047124}
+0x207c494 str x30, [sp, #-0x20]! 
+0x207c498 stp x20, x19, [sp, #0x10] 
+0x207c49c mov w19, w1 
+0x207c4a0 mov x20, x0 
+0x207c4a4 bl #0x207c4cc .FactoryInputProduceController.UpdateInputAndOutputUI
+0x207c4a8 ldr x0, [x20, #0x208] 
+0x207c4ac cbz x0, #0x207c4c8 
+0x207c4b0 ldr w1, [x20, #0x68] 
+0x207c4b4 and w2, w19, #1 
+0x207c4b8 mov x3, xzr 
+0x207c4bc ldp x20, x19, [sp, #0x10] 
+0x207c4c0 ldr x30, [sp], #0x20 
+0x207c4c4 b #0x208c224 .MatInputController.UpdateMatInputRequirement
+0x207c4c8 bl #0x1daefac 
+
+### .FactoryInputProduceController {'index': 37464, 'name': 'UpgradeFactory', 'token': 100666424, 'nargs': 0, 'returnType': 33261, 'rva': 34070140, 'offset': 34053756}
+0x207de7c stp x30, x19, [sp, #-0x10]! 
+0x207de80 mov x19, x0 
+0x207de84 bl #0x207bf0c .FactoryController.UpgradeFactory
+0x207de88 ldr x8, [x19] 
+0x207de8c mov x0, x19 
+0x207de90 mov w1, #1 
+0x207de94 ldr x2, [x8, #0x270] 
+0x207de98 ldr x3, [x8, #0x268] 
+0x207de9c ldp x30, x19, [sp], #0x10 
+0x207dea0 br x3 
+
+### .FactoryInputProduceController {'index': 37465, 'name': 'UpdateInputAndOutputUI', 'token': 100666425, 'nargs': 1, 'returnType': 33261, 'rva': 34063564, 'offset': 34047180}
+0x207c4cc stp d9, d8, [sp, #-0x40]! 
+0x207c4d0 str x30, [sp, #0x10] 
+0x207c4d4 stp x22, x21, [sp, #0x20] 
+0x207c4d8 stp x20, x19, [sp, #0x30] 
+0x207c4dc ldr w8, [x0, #0x6c] 
+0x207c4e0 mov x20, x0 
+0x207c4e4 mov w19, w1 
+0x207c4e8 cmp w8, #2 
+0x207c4ec b.eq #0x207c510 
+0x207c4f0 cmp w8, #1 
+0x207c4f4 b.ne #0x207c5a0 
+0x207c4f8 ldr w8, [x20, #0x60] 
+0x207c4fc cbz w8, #0x207c538 
+0x207c500 cmp w8, #1 
+0x207c504 b.ne #0x207c55c 
+0x207c508 mov w8, #6 
+0x207c50c b #0x207c59c 
+0x207c510 ldr w8, [x20, #0x60] 
+0x207c514 cmp w8, #1 
+0x207c518 b.eq #0x207c540 
+0x207c51c cbnz w8, #0x207c574 
+0x207c520 ldr x8, [x20, #0x1a0] 
+0x207c524 cbz x8, #0x207c648 
+0x207c528 ldr w9, [x8, #0x18] 
+0x207c52c cbz w9, #0x207c64c 
+0x207c530 ldr w8, [x8, #0x20] 
+0x207c534 b #0x207c59c 
+0x207c538 mov w8, #4 
+0x207c53c b #0x207c59c 
+0x207c540 ldr x8, [x20, #0x1a0] 
+0x207c544 cbz x8, #0x207c648 
+0x207c548 ldr w9, [x8, #0x18] 
+0x207c54c tst w9, #0xfffffffe 
+0x207c550 b.eq #0x207c64c 
+0x207c554 ldr w8, [x8, #0x24] 
+0x207c558 b #0x207c59c 
+0x207c55c cmp w8, #2 
+0x207c560 b.lt #0x207c5a0 
+0x207c564 mov w8, #2 
+0x207c568 str w8, [x20, #0x60] 
+0x207c56c mov w8, #8 
+0x207c570 b #0x207c59c 
+0x207c574 cmp w8, #2 
+0x207c578 b.lt #0x207c5a0 
+0x207c57c ldr x8, [x20, #0x1a0] 
+0x207c580 mov w9, #2 
+0x207c584 str w9, [x20, #0x60] 
+0x207c588 cbz x8, #0x207c648 
+0x207c58c ldr w9, [x8, #0x18] 
+0x207c590 cmp w9, #2 
+0x207c594 b.ls #0x207c64c 
+0x207c598 ldr w8, [x8, #0x28] 
+0x207c59c str w8, [x20, #0x68] 
+0x207c5a0 ldr s8, [x20, #0x94] 
+0x207c5a4 fcmp s8, #0.0 
+0x207c5a8 b.le #0x207c614 
+0x207c5ac ldr w21, [x20, #0x68] 
+0x207c5b0 adrp x22, #0x4bf1000 
+0x207c5b4 ldrb w8, [x22, #0x9f4] 
+0x207c5b8 scvtf s9, w21 
+0x207c5bc cbnz w8, #0x207c5d4 
+0x207c5c0 adrp x0, #0x48cf000 
+0x207c5c4 ldr x0, [x0, #0xc68] 
+0x207c5c8 bl #0x1daed30 
+0x207c5cc mov w8, #1 
+0x207c5d0 strb w8, [x22, #0x9f4] 
+0x207c5d4 adrp x8, #0x48cf000 
+0x207c5d8 fmul s8, s8, s9 
+0x207c5dc ldr x8, [x8, #0xc68] 
+0x207c5e0 ldr x0, [x8] 
+0x207c5e4 ldr w8, [x0, #0xe4] 
+0x207c5e8 cbnz w8, #0x207c5f0 
+0x207c5ec bl #0x1daee80 
+0x207c5f0 frintm s0, s8 
+0x207c5f4 mov w8, #0x7f800000 
+0x207c5f8 fcvtms w9, s8 
+0x207c5fc fmov s1, w8 
+0x207c600 mov w8, #-0x80000000 
+0x207c604 fcmp s0, s1 
+0x207c608 csel w8, w8, w9, eq 
+0x207c60c add w8, w8, w21 
+0x207c610 str w8, [x20, #0x68] 
+0x207c614 mov x0, x20 
+0x207c618 mov w1, wzr 
+0x207c61c bl #0x207aa90 .FactoryController.UpdateInputAndOutputUI
+0x207c620 ldr x0, [x20, #0x1c8] 
+0x207c624 cbz x0, #0x207c648 
+0x207c628 ldr w1, [x20, #0x68] 
+0x207c62c and w2, w19, #1 
+0x207c630 ldr x30, [sp, #0x10] 
+0x207c634 ldp x20, x19, [sp, #0x30] 
+0x207c638 mov x3, xzr 
+0x207c63c ldp x22, x21, [sp, #0x20] 
+0x207c640 ldp d9, d8, [sp], #0x40 
+0x207c644 b #0x208c224 .MatInputController.UpdateMatInputRequirement
+0x207c648 bl #0x1daefac 
+0x207c64c bl #0x1daefb4 

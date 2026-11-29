@@ -16,19 +16,23 @@ export class WorkerAI {
     this.game = game;
   }
 
-  /** 查找目标商品已经开放的采集或加工来源，供员工寻找货源。 */
-  sources(product: ProductId): Station[] {
+  /** 查找已开放的目标商品来源；配置了员工分区时只允许在该分区取货。 */
+  sources(product: ProductId, worker?: Worker): Station[] {
     return this.game.state.stations.filter(
       /** 仅保留已开放且产出目标商品的采集点或加工设备。 */ (station: Station) =>
         station.active &&
+        (worker?.sourceStations
+          ? worker.sourceStations.includes(station.id)
+          : !worker?.sectionId || station.sectionId === worker.sectionId) &&
         station.product === product &&
-        (station.kind === 'plant' || station.recipe),
+        (station.kind === 'plant' || station.kind === 'delivery' || station.recipe),
     );
   }
 
   /** 优先续送随身货物，再按补货缺口、路程和历史服务次数分配单商品搬运任务。 */
   workerTask(worker: Worker): WorkerTask | null {
     const game = this.game;
+    const targetStations = worker.targetStations ?? worker.stations;
 
     if (worker.role === 'cashier') return null;
 
@@ -53,12 +57,15 @@ export class WorkerAI {
         if (
           !station.active ||
           station.kind !== 'shelf' ||
-          !worker.products.includes(station.product as ProductId) ||
+          (targetStations
+            ? !targetStations.includes(station.id)
+            : worker.sectionId && station.sectionId !== worker.sectionId) ||
+          (worker.products && !worker.products.includes(station.product as ProductId)) ||
           station.stock >= station.capacity
         )
           continue;
 
-        for (const source of game._sources(station.product)) {
+        for (const source of this.sources(station.product, worker)) {
           if (source.stock <= 0) continue;
 
           tasks.push({
@@ -75,7 +82,7 @@ export class WorkerAI {
     }
 
     if (worker.role === 'feed') {
-      for (const id of worker.stations) {
+      for (const id of targetStations || []) {
         const station = game.station(id);
 
         if (!station?.active) continue;
@@ -83,7 +90,7 @@ export class WorkerAI {
         for (const product of Object.keys(station.recipe) as ProductId[]) {
           if (station.inputs[product] >= station.inputCapacity) continue;
 
-          for (const source of game._sources(product)) {
+          for (const source of this.sources(product, worker)) {
             if (source.stock <= 0) continue;
 
             tasks.push({
@@ -157,7 +164,7 @@ export class WorkerAI {
       worker.working = false;
 
       if (worker.role === 'cashier') {
-        const cashier = game.station(worker.jobId);
+        const cashier = game.station(worker.cashierStationId || worker.jobId);
 
         if (!cashier) continue;
 
@@ -280,8 +287,7 @@ export class WorkerAI {
 
     if (source?.stock) return;
 
-    const other = game
-      ._sources(task.product)
+    const other = this.sources(task.product, worker)
       .filter(
         /** 寻找当前来源之外仍有库存的同商品设施。 */ (station: Station) =>
           station.id !== source?.id && station.stock > 0,

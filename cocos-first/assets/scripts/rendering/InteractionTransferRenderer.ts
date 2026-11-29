@@ -1,9 +1,10 @@
 import { Mat4, Node, Quat, Vec3, isValid as isEngineValid } from 'cc';
-import { carriedPlacement, characterRole } from '../CharacterPresentation';
+import { carriedPlacement, characterRole, characterRootPosition } from '../CharacterPresentation';
 import { transformPoint } from '../CheckoutPresentation';
 import {
   INTERACTION_TIMING,
   PLAYER_CASH_SLOT,
+  PAD_CASH_TARGET,
   SHELF_JUMP_HEIGHT,
   transferPosition,
   transferProgress,
@@ -14,6 +15,7 @@ import type { ActorRenderer } from './ActorRenderer';
 import type { RenderAssets } from './RenderAssets';
 import type { RenderSpace } from './RenderSpace';
 import type { RenderableFactory } from './RenderableFactory';
+import { productInputGroup } from './StockRenderer';
 import type { StockRenderer } from './StockRenderer';
 
 interface Pose {
@@ -22,7 +24,7 @@ interface Pose {
   scale: number[];
 }
 interface Destination {
-  kind: 'actor' | 'stock' | 'cash';
+  kind: 'actor' | 'stock' | 'cash' | 'pad';
   id: string;
   index: number;
   stockKey?: string;
@@ -106,14 +108,17 @@ export class InteractionTransferRenderer {
         'input',
         'initial-cash-collected',
         'coin-collected',
+        'expansion-payment',
       ].includes(event.type)
     )
       return;
 
     const kind: InteractionTransferKind =
-      event.type.endsWith('cash-collected') || event.type === 'coin-collected'
-        ? 'cash'
-        : event.type;
+      event.type === 'expansion-payment'
+        ? 'payment'
+        : event.type.endsWith('cash-collected') || event.type === 'coin-collected'
+          ? 'cash'
+          : event.type;
 
     const startedAt = Number.isFinite(event.time) ? event.time : this.lastTime;
     let from: Pose;
@@ -124,7 +129,54 @@ export class InteractionTransferRenderer {
     let rotateDuration: number = INTERACTION_TIMING.pickup;
     let duration: number = INTERACTION_TIMING.pickupVisual;
 
-    if (kind === 'cash') {
+    if (kind === 'payment') {
+      if (!event.from || !event.to?.id) return;
+
+      product = 'cash';
+      const source = event.from;
+
+      const position = transformPoint(
+        PLAYER_CASH_SLOT,
+        characterRootPosition({ ...source, role: 'player' }),
+        180 - ((source.yaw || 0) * 180) / Math.PI,
+      );
+
+      from = {
+        position,
+        rotation: Quat.fromEuler(new Quat(), 0, 90, 0),
+        scale: [1, 1, 1],
+      };
+
+      const pad = this.space.bindings?.getMarkerNode?.(event.to.id, event.to.kind);
+      let target = [event.to.x, (event.to.y || 0) - 1, -event.to.z];
+
+      jumpVector = [0, 8, 0];
+
+      if (valid(pad)) {
+        const matrix = pad.worldMatrix;
+        const origin = Vec3.transformMat4(new Vec3(), new Vec3(), matrix);
+        const apex = Vec3.transformMat4(new Vec3(), new Vec3(0, 8, 0), matrix);
+
+        target = vector(
+          Vec3.transformMat4(
+            new Vec3(),
+            new Vec3(PAD_CASH_TARGET[0], PAD_CASH_TARGET[1], PAD_CASH_TARGET[2]),
+            matrix,
+          ),
+        );
+
+        jumpVector = [apex.x - origin.x, apex.y - origin.y, apex.z - origin.z];
+      }
+
+      destination = {
+        kind: 'pad',
+        id: event.to.id,
+        index: 0,
+        fallback: { position: target, rotation: from.rotation.clone(), scale: [1, 1, 1] },
+      };
+
+      moveDuration = rotateDuration = duration = INTERACTION_TIMING.payment;
+    } else if (kind === 'cash') {
       if (!event.from || !event.to) return;
 
       product = 'cash';
@@ -342,7 +394,7 @@ export class InteractionTransferRenderer {
       const rotationProgress = transferProgress(transfer.kind, elapsed, transfer.rotateDuration);
 
       const rotation =
-        transfer.kind === 'cash'
+        transfer.kind === 'cash' || transfer.kind === 'payment'
           ? Quat.multiply(
               new Quat(),
               Quat.fromEuler(new Quat(), 360 * rotationProgress, 360 * rotationProgress, 0),
@@ -397,7 +449,7 @@ export class InteractionTransferRenderer {
       ? this.actors.actorPoint(actor, placement.position)
       : transformPoint(
           placement.position,
-          [snapshot.x, snapshot.y, -snapshot.z],
+          characterRootPosition(snapshot),
           180 - (snapshot.yaw * 180) / Math.PI,
         );
 
@@ -428,16 +480,11 @@ export class InteractionTransferRenderer {
     let slots = station.kind === 'shelf' ? entry.inputSlots : entry.outputSlots;
 
     if (input) {
-      const name =
-        station.id === 'oven' ? (product === 'flour' ? 'Mat_Input_2' : 'Mat_Input_1') : null;
-
-      slots = (
-        name
-          ? entry.inputGroups?.find(
-              /** 按材料组名称找到烤箱对应输入槽，避免面粉和另一原料共用错误落点。 */
-              (group: any) => group.name === name,
-            )
-          : entry.inputGroups?.[0]
+      slots = productInputGroup(
+        entry,
+        station,
+        product,
+        this.assets.productData[product]?.objectType,
       )?.slots;
     }
 
@@ -484,7 +531,7 @@ export class InteractionTransferRenderer {
 
     const actor = this.actors.actors.get(destination.id);
 
-    if (destination.kind === 'cash') {
+    if (destination.kind === 'cash' || destination.kind === 'pad') {
       return { pose: destination.fallback };
     }
 

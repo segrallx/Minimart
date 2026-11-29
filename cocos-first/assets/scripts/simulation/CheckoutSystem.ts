@@ -1,6 +1,5 @@
 import type { SimulationContext, Station } from './SimulationTypes.ts';
 import { distance, clamp } from './SimulationMath.ts';
-import { PRODUCTS } from '../level/LevelDefaults.ts';
 
 /** 独立于渲染器和引擎的打包付款状态机。 */
 export class CheckoutSystem {
@@ -40,7 +39,7 @@ export class CheckoutSystem {
 
     const items = [...c.basket],
       total = items.reduce(
-        /** 按本次购物篮商品的原价累计应付金额。 */ (sum, p) => sum + PRODUCTS[p].price,
+        /** 按本次购物篮商品的原价累计应付金额。 */ (sum, p) => sum + game.product(p).price,
         0,
       );
 
@@ -200,6 +199,7 @@ export class CheckoutSystem {
         };
 
         game.state.served++;
+        game.customerAI.completeDemand(c);
 
         if (!c.demandUnachievable && !c.demandToHelpPlayers) game.state.currentDemandIndex++;
 

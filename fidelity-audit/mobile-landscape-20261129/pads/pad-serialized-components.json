@@ -1,0 +1,3119 @@
+[
+  {
+    "file": "level1",
+    "id": 24216,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Egg_Shelf",
+    "goId": 124,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 124
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9042
+      },
+      "objectType": 11,
+      "objectTypeReq": 10,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 3780
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 316
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8959
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24217,
+    "class": "MatUnlockUpgradeController",
+    "goName": "Mat_Unlock_Worker_ShelfA",
+    "goId": 127,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 127
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 47915728896
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9041
+      },
+      "objectType": 11,
+      "objectTypeReq": 30,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 5262
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 218
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [
+        0.0,
+        5.0
+      ],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 5262
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8909
+      },
+      "enableArrowSlotWhenActivated": true,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false,
+      "cwRequirementInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "upgradeImage": {
+        "m_FileID": 5,
+        "m_PathID": 110
+      },
+      "upgradeType": "SHELVER",
+      "nextMartImageVariant": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24229,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Wheat_Shelf",
+    "goId": 145,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 145
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9161
+      },
+      "objectType": 11,
+      "objectTypeReq": 60,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 8101
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 463
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9074
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24230,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Wheat8",
+    "goId": 146,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 146
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9009
+      },
+      "objectType": 11,
+      "objectTypeReq": 205,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2948
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 421
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24237,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Wheat12",
+    "goId": 152,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 152
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8930
+      },
+      "objectType": 11,
+      "objectTypeReq": 545,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2958
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24243,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Tomato2",
+    "goId": 156,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 156
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": true,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9133
+      },
+      "objectType": 11,
+      "objectTypeReq": 10,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 4952
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 562
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 124
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 124
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24249,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_StoreTile2",
+    "goId": 162,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 162
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8958
+      },
+      "objectType": 11,
+      "objectTypeReq": 595,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 1568
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 398
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 572
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [
+        0.0,
+        3.0
+      ],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8849
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24255,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Chicken2",
+    "goId": 171,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 171
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8921
+      },
+      "objectType": 11,
+      "objectTypeReq": 50,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2785
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 455
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24259,
+    "class": "MatUnlockUpgradeController",
+    "goName": "Mat_Unlock_Worker_FarmerA",
+    "goId": 175,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 175
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 47915728896
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8861
+      },
+      "objectType": 11,
+      "objectTypeReq": 315,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 8397
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [
+        0.0,
+        5.0
+      ],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 8397
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9081
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false,
+      "cwRequirementInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "upgradeImage": {
+        "m_FileID": 5,
+        "m_PathID": 104
+      },
+      "upgradeType": "FARMER",
+      "nextMartImageVariant": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24260,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Oven_Tabletop",
+    "goId": 176,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 176
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9024
+      },
+      "objectType": 11,
+      "objectTypeReq": 500,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 5112
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 5765
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 5765
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24302,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_TomatoSauce_Shelf",
+    "goId": 218,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 218
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8978
+      },
+      "objectType": 11,
+      "objectTypeReq": 15,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 3182
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 380
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 380
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9045
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24309,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_FlourBag_Shelf",
+    "goId": 228,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 228
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9090
+      },
+      "objectType": 11,
+      "objectTypeReq": 70,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 4742
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 265
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9062
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24314,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Wheat6",
+    "goId": 235,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 235
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9143
+      },
+      "objectType": 11,
+      "objectTypeReq": 115,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2959
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 292
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24324,
+    "class": "MatUnlockUpgradeController",
+    "goName": "Mat_Unlock_Worker_ShelfB",
+    "goId": 244,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 244
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 47915728896
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9033
+      },
+      "objectType": 11,
+      "objectTypeReq": 250,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2995
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [
+        0.0,
+        5.0
+      ],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 2995
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8906
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false,
+      "cwRequirementInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "upgradeImage": {
+        "m_FileID": 5,
+        "m_PathID": 110
+      },
+      "upgradeType": "SHELVER",
+      "nextMartImageVariant": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24340,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_WheatMill",
+    "goId": 265,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 265
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8852
+      },
+      "objectType": 11,
+      "objectTypeReq": 160,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 6451
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24344,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Wheat4",
+    "goId": 270,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 270
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8969
+      },
+      "objectType": 11,
+      "objectTypeReq": 95,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2960
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 411
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24348,
+    "class": "MatUnlockUpgradeController",
+    "goName": "Mat_Unlock_Worker_ChefA",
+    "goId": 273,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 273
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 47915728896
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8964
+      },
+      "objectType": 11,
+      "objectTypeReq": 750,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2206
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [
+        0.0,
+        5.0
+      ],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 2206
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false,
+      "cwRequirementInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "upgradeImage": {
+        "m_FileID": 5,
+        "m_PathID": 94
+      },
+      "upgradeType": "CHEF",
+      "nextMartImageVariant": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24358,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Wheat3",
+    "goId": 286,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 286
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9018
+      },
+      "objectType": 11,
+      "objectTypeReq": 85,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2929
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 162
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 378
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 378
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24360,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Wheat11",
+    "goId": 288,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 288
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8890
+      },
+      "objectType": 11,
+      "objectTypeReq": 485,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2940
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 152
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24361,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Tomato",
+    "goId": 290,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 290
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": true,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8988
+      },
+      "objectType": 11,
+      "objectTypeReq": 3,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 7850
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 156
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 573
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9000
+      },
+      "enableArrowSlotWhenActivated": true,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24362,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Wheat7",
+    "goId": 292,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 292
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8831
+      },
+      "objectType": 11,
+      "objectTypeReq": 185,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2973
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 146
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 24260
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 24314
+        }
+      ],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24369,
+    "class": "MatUnlockUpgradeController",
+    "goName": "Mat_Unlock_Worker_CashierA",
+    "goId": 303,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 303
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 47915728896
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8848
+      },
+      "objectType": 11,
+      "objectTypeReq": 40,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 8760
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 171
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 8760
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8832
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false,
+      "cwRequirementInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "upgradeImage": {
+        "m_FileID": 5,
+        "m_PathID": 90
+      },
+      "upgradeType": "CASHIER",
+      "nextMartImageVariant": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24382,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Chicken",
+    "goId": 316,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 316
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9132
+      },
+      "objectType": 11,
+      "objectTypeReq": 20,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2088
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 127
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 561
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 127
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8951
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24390,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Tomato4",
+    "goId": 326,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 326
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": true,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9002
+      },
+      "objectType": 11,
+      "objectTypeReq": 300,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 669
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24397,
+    "class": "MatUnlockUpgradeController",
+    "goName": "Mat_Unlock_Worker_CashierB",
+    "goId": 333,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 333
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 47915728896
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8886
+      },
+      "objectType": 11,
+      "objectTypeReq": 565,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 6747
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [
+        3.0
+      ],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 6747
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false,
+      "cwRequirementInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "upgradeImage": {
+        "m_FileID": 5,
+        "m_PathID": 90
+      },
+      "upgradeType": "CASHIER",
+      "nextMartImageVariant": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24423,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_StoreTile1",
+    "goId": 366,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 366
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9136
+      },
+      "objectType": 11,
+      "objectTypeReq": 95,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 4683
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 145
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 8403
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [
+        0.0,
+        3.0
+      ],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9102
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24430,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Wheat10",
+    "goId": 372,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 372
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9092
+      },
+      "objectType": 11,
+      "objectTypeReq": 425,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2987
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 288
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24435,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Fridge_Shelf",
+    "goId": 378,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 378
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9015
+      },
+      "objectType": 11,
+      "objectTypeReq": 230,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 6912
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 440
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 270
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 440
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24438,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Blender",
+    "goId": 380,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 380
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8975
+      },
+      "objectType": 11,
+      "objectTypeReq": 25,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 7916
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 303
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 366
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 303
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 366
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24441,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Wheat2",
+    "goId": 387,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 387
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9160
+      },
+      "objectType": 11,
+      "objectTypeReq": 75,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2976
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 286
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 8404
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24453,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Bread_Shelf",
+    "goId": 398,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 398
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8844
+      },
+      "objectType": 11,
+      "objectTypeReq": 360,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 8210
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 176
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 444
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 244
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24467,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Wheat5",
+    "goId": 411,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 411
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8966
+      },
+      "objectType": 11,
+      "objectTypeReq": 105,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2938
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 235
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24479,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Wheat9",
+    "goId": 421,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 421
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9151
+      },
+      "objectType": 11,
+      "objectTypeReq": 225,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2981
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 372
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 273
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 273
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24495,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Cow",
+    "goId": 440,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 440
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9110
+      },
+      "objectType": 11,
+      "objectTypeReq": 370,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 5689
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 175
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 175
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24500,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Cashier_Desk_2",
+    "goId": 444,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 444
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8882
+      },
+      "objectType": 11,
+      "objectTypeReq": 450,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 1887
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 333
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 567
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24511,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Tomato3",
+    "goId": 455,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 455
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": true,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 8853
+      },
+      "objectType": 11,
+      "objectTypeReq": 150,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 7544
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 326
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9008
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24517,
+    "class": "MatActivateController",
+    "goName": "Mat_Activate_Plant_Wheat1",
+    "goId": 463,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 463
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 5301600256
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9073
+      },
+      "objectType": 11,
+      "objectTypeReq": 65,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2950
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 387
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 228
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 563
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false
+    }
+  },
+  {
+    "file": "level1",
+    "id": 24584,
+    "class": "MatActivateIconSceneHandler",
+    "goName": "MatActivateIconSceneHandler",
+    "goId": 2408,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2408
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 10770972672
+      },
+      "m_Name": "",
+      "pfMatActivateIcon": {
+        "m_FileID": 6,
+        "m_PathID": 17933
+      },
+      "shelfSprite": {
+        "m_FileID": 6,
+        "m_PathID": 1549
+      },
+      "tileExpand": {
+        "m_FileID": 125,
+        "m_PathID": 2
+      },
+      "workerSprite": {
+        "m_FileID": 6,
+        "m_PathID": 1558
+      },
+      "cashierSprite": {
+        "m_FileID": 6,
+        "m_PathID": 1218
+      },
+      "chefSprite": {
+        "m_FileID": 6,
+        "m_PathID": 1423
+      }
+    }
+  },
+  {
+    "file": "level1",
+    "id": 27100,
+    "class": "MatUnlockUpgradeController",
+    "goName": "Mat_Activate_NextMart",
+    "goId": 5765,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5765
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 47915728896
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "SlotIndex": 0,
+      "currentProgress": 0,
+      "ObjectInputList": [],
+      "useV2MatUI": false,
+      "hasVisualBlockedGround": false,
+      "requirementTextSlot": {
+        "m_FileID": 0,
+        "m_PathID": 13539
+      },
+      "objectType": 11,
+      "objectTypeReq": 100,
+      "objectToActivateList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 797
+        }
+      ],
+      "objectToDisableList": [],
+      "delayForObjectToActivateList": [],
+      "matActivateUIPos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "objectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 797
+      },
+      "secondObjectToHighlight": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matToBeCheckedList": [],
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "enableArrowSlotWhenActivated": false,
+      "matActivateIndex": 0,
+      "isUnlocked": false,
+      "isCompletedAndShouldBeTurnedOff": false,
+      "progressType": 0,
+      "matActivateUIInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "forceDisableObjectToHighlight": false,
+      "cwRequirementInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "upgradeImage": {
+        "m_FileID": 5,
+        "m_PathID": 105
+      },
+      "upgradeType": "Next Mart",
+      "nextMartImageVariant": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "file": "sharedassets1.assets",
+    "id": 17933,
+    "class": "MatActivateNewVisual",
+    "goName": "Mat_Activate_Ground_New_UI",
+    "goId": 6952,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6952
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 12029263872
+      },
+      "m_Name": "",
+      "txtRemainingAmount": {
+        "m_FileID": 0,
+        "m_PathID": 18368
+      },
+      "txtUnlockZoneName": {
+        "m_FileID": 0,
+        "m_PathID": 22809
+      },
+      "txtSectionLockedText": {
+        "m_FileID": 0,
+        "m_PathID": 25094
+      },
+      "rootLocked": {
+        "m_FileID": 0,
+        "m_PathID": 6380
+      },
+      "rootActive": {
+        "m_FileID": 0,
+        "m_PathID": 4971
+      },
+      "image": {
+        "m_FileID": 0,
+        "m_PathID": 18289
+      },
+      "shelfIcon": {
+        "m_FileID": 0,
+        "m_PathID": 19488
+      },
+      "shelfBackground": {
+        "m_FileID": 0,
+        "m_PathID": 24531
+      }
+    }
+  },
+  {
+    "file": "sharedassets1.assets",
+    "id": 20275,
+    "class": "MatActivateUI",
+    "goName": "WorldCanvasMatActivate",
+    "goId": 6233,
+    "decoded": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6233
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 59861106688
+      },
+      "m_Name": "",
+      "cashTMP": {
+        "m_FileID": 0,
+        "m_PathID": 19568
+      },
+      "bindedController": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "standardMat": {
+        "m_FileID": 0,
+        "m_PathID": 25545
+      },
+      "standardMat_v2": {
+        "m_FileID": 0,
+        "m_PathID": 22159
+      },
+      "detailedMat": {
+        "m_FileID": 0,
+        "m_PathID": 19016
+      },
+      "storeTileMat": {
+        "m_FileID": 0,
+        "m_PathID": 21625
+      },
+      "cityUnlockableMat": {
+        "m_FileID": 0,
+        "m_PathID": 20622
+      },
+      "completePurchaseGemRoot": {
+        "m_FileID": 0,
+        "m_PathID": 6386
+      },
+      "txtRequiredGemAmount": {
+        "m_FileID": 0,
+        "m_PathID": 21419
+      }
+    }
+  }
+]

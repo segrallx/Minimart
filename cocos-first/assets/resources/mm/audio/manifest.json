@@ -1,0 +1,183 @@
+{
+  "sourceVersion": "My Mini Mart 1.89.5",
+  "note": "直接解码原版 AudioClip，MP3 仅压缩编码；未合成音乐或音效。",
+  "mappingNote": "tap/cancel/cash/hire/upgrade/box-pickup/box-pop 对应原 SoundManager 同名用途；collect/stock/payment 使用原版 Plop、paperMoney 资源映射重建事件。",
+  "clips": {
+    "bgm": {
+      "file": "bgm.mp3",
+      "sourceName": "My Mini Mart - Idea 2 - Alt Melody 3",
+      "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+      "sourcePathId": "8395074785458499084",
+      "durationSeconds": 120.0479965209961,
+      "sourceChannels": 2,
+      "sourceFrequency": 48000,
+      "bytes": 1441376,
+      "sha256": "85e2dec029b9640eddba1a264e105175c0ffd4aaf6e32e1e0c6dcbe97e835fb8"
+    },
+    "tap": {
+      "file": "tap.mp3",
+      "sourceName": "Tap-tap",
+      "sourceFile": "sharedassets0.assets",
+      "sourcePathId": "61",
+      "durationSeconds": 0.3395918309688568,
+      "sourceChannels": 1,
+      "sourceFrequency": 44100,
+      "bytes": 3177,
+      "sha256": "9fefdace12e691e1924daeb8b6b8f236909b119f5913fd2fb036208b1e00bc3b"
+    },
+    "cancel": {
+      "file": "cancel.mp3",
+      "sourceName": "buttonCancel",
+      "sourceFile": "sharedassets0.assets",
+      "sourcePathId": "56",
+      "durationSeconds": 0.20897959172725677,
+      "sourceChannels": 1,
+      "sourceFrequency": 44100,
+      "bytes": 2132,
+      "sha256": "c84606c379516588cd64032a21894f5ac7965570b3f80d9739357299c8c0ef67"
+    },
+    "collect": {
+      "file": "collect.mp3",
+      "sourceName": "Plop3",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": "1116",
+      "durationSeconds": 0.1295691579580307,
+      "sourceChannels": 1,
+      "sourceFrequency": 44100,
+      "bytes": 1505,
+      "sha256": "e532b42ce3713d301abf958600710e8541875ee661ef4296ca1248bfd8fc1d4e"
+    },
+    "stock": {
+      "file": "stock.mp3",
+      "sourceName": "Plop2",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": "1117",
+      "durationSeconds": 0.2612244784832001,
+      "sourceChannels": 1,
+      "sourceFrequency": 44100,
+      "bytes": 2550,
+      "sha256": "1da49f1e34683fd120bd88d7075817ef00eeeda961a8e8128423a56456511d57"
+    },
+    "cash": {
+      "file": "cash.mp3",
+      "sourceName": "cash-register-sound-effect",
+      "sourceFile": "sharedassets0.assets",
+      "sourcePathId": "62",
+      "durationSeconds": 1.515782356262207,
+      "sourceChannels": 1,
+      "sourceFrequency": 44100,
+      "bytes": 12790,
+      "sha256": "cc8f0aaa9c8ac1ac12b85c62099a7c4e47e952b178a1eed89719067815369517"
+    },
+    "payment": {
+      "file": "payment.mp3",
+      "sourceName": "paperMoney01",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": "1110",
+      "durationSeconds": 0.4866439998149872,
+      "sourceChannels": 1,
+      "sourceFrequency": 44100,
+      "bytes": 4431,
+      "sha256": "f2deff8a4c0115d3eac2f64db94385eb8676bfdbfe8b98bef59b2e0b9ee2c0ac"
+    },
+    "unlock": {
+      "file": "unlock.mp3",
+      "sourceName": "PoofUnlock_Small",
+      "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+      "sourcePathId": "-1264351452633212312",
+      "durationSeconds": 1.5826666355133057,
+      "sourceChannels": 1,
+      "sourceFrequency": 48000,
+      "bytes": 13208,
+      "sha256": "b4b0b9b3f01b9dd844cdf89455ab91474f95fde078f82d2eb9caa1ede89894f4"
+    },
+    "success": {
+      "file": "success.mp3",
+      "sourceName": "Small Success",
+      "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+      "sourcePathId": "-2722253489427701671",
+      "durationSeconds": 1.5033106803894043,
+      "sourceChannels": 1,
+      "sourceFrequency": 44100,
+      "bytes": 12581,
+      "sha256": "b658e683be3e7f095dd6539aa20b6c7e09877f15768da8b702a738ffad6d0d2d"
+    },
+    "hire": {
+      "file": "hire.mp3",
+      "sourceName": "Success Big Reward",
+      "sourceFile": "sharedassets0.assets",
+      "sourcePathId": "53",
+      "durationSeconds": 2.6122448444366455,
+      "sourceChannels": 1,
+      "sourceFrequency": 44100,
+      "bytes": 21358,
+      "sha256": "c3fac2dc42a15e4799901ec6ee43bb2c277e02e6758acacf5c43a23eb20c00f9"
+    },
+    "upgrade": {
+      "file": "upgrade.mp3",
+      "sourceName": "powerupScaleRotate",
+      "sourceFile": "sharedassets0.assets",
+      "sourcePathId": "60",
+      "durationSeconds": 1.2538775205612183,
+      "sourceChannels": 1,
+      "sourceFrequency": 44100,
+      "bytes": 10492,
+      "sha256": "8fbc7840e742fc07220be1bc0f946137f0d3202f3bf302549ff04d789fa2f8b5"
+    },
+    "box-pickup": {
+      "file": "box-pickup.mp3",
+      "sourceName": "Swish 1",
+      "sourceFile": "sharedassets0.assets",
+      "sourcePathId": "47",
+      "durationSeconds": 0.25358277559280396,
+      "sourceChannels": 1,
+      "sourceFrequency": 44100,
+      "bytes": 2550,
+      "sha256": "4adb19defbe07585b6a2c7d8d2ffccba0de7385092f4999df3d1c6f49566465c"
+    },
+    "box-pop": {
+      "file": "box-pop.mp3",
+      "sourceName": "thud",
+      "sourceFile": "sharedassets0.assets",
+      "sourcePathId": "55",
+      "durationSeconds": 0.20897959172725677,
+      "sourceChannels": 1,
+      "sourceFrequency": 44100,
+      "bytes": 2132,
+      "sha256": "0384a40c050ca826f4a92bbd1d68712aadc945ec096d7a1a587a9ffbcbb84d2e"
+    },
+    "area-unlock": {
+      "file": "area-unlock.mp3",
+      "sourceName": "PoofUnlock_Area",
+      "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+      "sourcePathId": "-5290440897703915308",
+      "durationSeconds": 3.252833366394043,
+      "sourceChannels": 1,
+      "sourceFrequency": 48000,
+      "bytes": 26583,
+      "sha256": "d6b9348c18d5fa72ac08d7d939b3fff07947a941af2442c60222670c5f6a13a9"
+    },
+    "chicken": {
+      "file": "chicken.mp3",
+      "sourceName": "Chicken Sound Effect",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": "1107",
+      "durationSeconds": 1.3636960983276367,
+      "sourceChannels": 1,
+      "sourceFrequency": 44100,
+      "bytes": 11536,
+      "sha256": "a6e114bd31dd775af541181846bedad6a10436b3904114d00a18a09716425e22"
+    },
+    "cow": {
+      "file": "cow.mp3",
+      "sourceName": "CowMoo_01",
+      "sourceFile": "sharedassets1.assets",
+      "sourcePathId": "1115",
+      "durationSeconds": 2.738934278488159,
+      "sourceChannels": 1,
+      "sourceFrequency": 44100,
+      "bytes": 22403,
+      "sha256": "d90761b4932fb264fc7634dbda33480b66c0d6b63153706ecdbc982cd43f7239"
+    }
+  }
+}

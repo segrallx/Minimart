@@ -32,6 +32,25 @@ export class UnlockPadAuthoring extends Component {
   prerequisites: Node[] = [];
 
   @property({
+    type: [Node],
+    displayName: '任一前置地贴',
+    tooltip: '此组任意一个前置完成即可；仍需同时满足上面的全部前置。留空表示不增加此限制。',
+  })
+  prerequisitesAny: Node[] = [];
+
+  @property({
+    displayName: '区域前置 · 启用',
+    tooltip: 'Big 原生区域门槛，与全部／任一前置同时生效；关闭可为自定义关卡移除此限制。',
+  })
+  hasSectionGate = false;
+
+  @property({ min: 0, step: 1, displayName: '区域前置 · Section ID' })
+  sectionGateSectionId = 0;
+
+  @property({ min: 0, step: 1, displayName: '区域前置 · Expansion ID' })
+  sectionGateExpansionId = 0;
+
+  @property({
     type: [CCString],
     displayName: '解锁设施 ID',
     tooltip: '此地贴解锁的设施，可填多个。扩地地贴保持原有列表。',

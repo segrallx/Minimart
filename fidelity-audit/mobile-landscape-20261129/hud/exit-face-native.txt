@@ -1,0 +1,107 @@
+
+### .MatCustomer {'index': 35480, 'name': 'TurnOnHappyFace', 'token': 100664440, 'nargs': 0, 'returnType': 33261, 'rva': 33712040, 'offset': 33695656}
+0x20267a8 ldr x0, [x0, #0x80] 
+0x20267ac cbz x0, #0x20267b8 
+0x20267b0 mov x1, xzr 
+0x20267b4 b #0x1f1e638 .CustomerUI.TurnOnHappyFace
+0x20267b8 str x30, [sp, #-0x10]! 
+0x20267bc bl #0x1daefac 
+
+### .MatCustomer {'index': 35492, 'name': 'SelectNewFace', 'token': 100664452, 'nargs': 0, 'returnType': 33261, 'rva': 33713208, 'offset': 33696824}
+0x2026c38 str x30, [sp, #-0x10]! 
+0x2026c3c ldrb w8, [x0, #0x100] 
+0x2026c40 ldr x0, [x0, #0x80] 
+0x2026c44 cbz w8, #0x2026c58 
+0x2026c48 cbz x0, #0x2026c68 
+0x2026c4c mov x1, xzr 
+0x2026c50 ldr x30, [sp], #0x10 
+0x2026c54 b #0x1f1e9c4 .CustomerUI.TurnOnNeutralFace
+0x2026c58 cbz x0, #0x2026c68 
+0x2026c5c mov x1, xzr 
+0x2026c60 ldr x30, [sp], #0x10 
+0x2026c64 b #0x1f1e638 .CustomerUI.TurnOnHappyFace
+0x2026c68 bl #0x1daefac 
+
+### .MatCustomer {'index': 35493, 'name': 'get_IsDemandCountSameWithOrderCount', 'token': 100664453, 'nargs': 0, 'returnType': 17216, 'rva': 33712980, 'offset': 33696596}
+0x2026b54 stp x30, x19, [sp, #-0x10]! 
+0x2026b58 ldr x8, [x0, #0xb8] 
+0x2026b5c cbz x8, #0x2026b94 
+0x2026b60 ldr x8, [x8, #0x28] 
+0x2026b64 cbz x8, #0x2026b94 
+0x2026b68 ldrsw x9, [x0, #0xac] 
+0x2026b6c ldr w10, [x8, #0x18] 
+0x2026b70 cmp w9, w10 
+0x2026b74 b.hs #0x2026b98 
+0x2026b78 add x8, x8, x9, lsl #2 
+0x2026b7c ldr w19, [x8, #0x20] 
+0x2026b80 bl #0x2026b9c .MatCustomer.TakenOrderCount
+0x2026b84 cmp w19, w0 
+0x2026b88 cset w0, eq 
+0x2026b8c ldp x30, x19, [sp], #0x10 
+0x2026b90 ret  
+0x2026b94 bl #0x1daefac 
+0x2026b98 bl #0x1daefb4 
+
+### .CustomerUI {'index': 34544, 'name': 'TurnOnHappyFace', 'token': 100663504, 'nargs': 0, 'returnType': 33261, 'rva': 32630328, 'offset': 32613944}
+0x1f1e638 stp x30, x19, [sp, #-0x10]! 
+0x1f1e63c mov x19, x0 
+0x1f1e640 ldr x0, [x0, #0x30] 
+0x1f1e644 cbz x0, #0x1f1e66c 
+0x1f1e648 mov w1, #1 
+0x1f1e64c mov x2, xzr 
+0x1f1e650 bl #0x436f57c UnityEngine.GameObject.SetActive
+0x1f1e654 ldr x0, [x19, #0x38] 
+0x1f1e658 cbz x0, #0x1f1e66c 
+0x1f1e65c ldr x1, [x19, #0x40] 
+0x1f1e660 mov x2, xzr 
+0x1f1e664 ldp x30, x19, [sp], #0x10 
+0x1f1e668 b #0x4464000 
+0x1f1e66c bl #0x1daefac 
+
+### .CustomerUI {'index': 34549, 'name': 'TurnOnNeutralFace', 'token': 100663509, 'nargs': 0, 'returnType': 33261, 'rva': 32631236, 'offset': 32614852}
+0x1f1e9c4 stp x30, x19, [sp, #-0x10]! 
+0x1f1e9c8 mov x19, x0 
+0x1f1e9cc ldr x0, [x0, #0x30] 
+0x1f1e9d0 cbz x0, #0x1f1e9f8 
+0x1f1e9d4 mov w1, #1 
+0x1f1e9d8 mov x2, xzr 
+0x1f1e9dc bl #0x436f57c UnityEngine.GameObject.SetActive
+0x1f1e9e0 ldr x0, [x19, #0x38] 
+0x1f1e9e4 cbz x0, #0x1f1e9f8 
+0x1f1e9e8 ldr x1, [x19, #0x88] 
+0x1f1e9ec mov x2, xzr 
+0x1f1e9f0 ldp x30, x19, [sp], #0x10 
+0x1f1e9f4 b #0x4464000 
+0x1f1e9f8 bl #0x1daefac 
+
+### .MatCustomer {'index': 35491, 'name': 'RefreshRequiredDemandCount', 'token': 100664451, 'nargs': 0, 'returnType': 33261, 'rva': 33712860, 'offset': 33696476}
+0x2026adc stp x30, x21, [sp, #-0x20]! 
+0x2026ae0 stp x20, x19, [sp, #0x10] 
+0x2026ae4 mov x19, x0 
+0x2026ae8 bl #0x2026b54 .MatCustomer.get_IsDemandCountSameWithOrderCount
+0x2026aec tbz w0, #0, #0x2026afc 
+0x2026af0 ldp x20, x19, [sp, #0x10] 
+0x2026af4 ldp x30, x21, [sp], #0x20 
+0x2026af8 ret  
+0x2026afc ldr x8, [x19, #0xb8] 
+0x2026b00 mov w9, #1 
+0x2026b04 strb w9, [x19, #0x100] 
+0x2026b08 cbz x8, #0x2026b4c 
+0x2026b0c ldr x20, [x8, #0x28] 
+0x2026b10 ldrsw x21, [x19, #0xac] 
+0x2026b14 mov x0, x19 
+0x2026b18 bl #0x2026b9c .MatCustomer.TakenOrderCount
+0x2026b1c cbz x20, #0x2026b4c 
+0x2026b20 ldr w8, [x20, #0x18] 
+0x2026b24 cmp w21, w8 
+0x2026b28 b.hs #0x2026b50 
+0x2026b2c add x8, x20, x21, lsl #2 
+0x2026b30 str w0, [x8, #0x20] 
+0x2026b34 mov x0, x19 
+0x2026b38 ldr x8, [x19] 
+0x2026b3c ldp x20, x19, [sp, #0x10] 
+0x2026b40 ldp x2, x1, [x8, #0x188] 
+0x2026b44 ldp x30, x21, [sp], #0x20 
+0x2026b48 br x2 
+0x2026b4c bl #0x1daefac 
+0x2026b50 bl #0x1daefb4 

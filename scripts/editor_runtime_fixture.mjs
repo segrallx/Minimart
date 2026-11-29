@@ -43,7 +43,7 @@ if (project.path !== path.join(root, 'cocos-first'))
 
 const scene = await call('cocos_scene', { action: 'get_info' });
 
-if (scene.name !== 'MiniMart') throw new Error('Open MiniMart.scene first.');
+if (scene.name !== 'Store01_Classic') throw new Error('Open Store01_Classic.scene first.');
 
 if (mode === 'apply') {
   try {

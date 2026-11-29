@@ -1,0 +1,1784 @@
+{
+  "classCounts": {
+    "__Funflare.Scripts.MartLayout.MartAlternateLayout": 1,
+    "UnityEngine.EventSystems.EventSystem": 1,
+    "__Funflare.Scripts.WelcomeScreen.WelcomeScreenAdjuster": 1,
+    "FeatureRendererAdjuster": 1,
+    "__Funflare.Scripts.RemoteConfigAdjuster.ItemPricesAdjuster": 1,
+    "ExitAttemptCountAdjuster": 1,
+    "__Funflare.Scripts.Helper.FunflareNotifyLevelLogger": 1,
+    "__Funflare.Scripts.RemoteConfigAdjuster.InterstitialAndroidAdjuster": 1,
+    "__Funflare.Scripts.RemoteConfigAdjuster.InterstitialIOSAdjuster": 1,
+    "SagaMapMoneyAdjuster": 1,
+    "__Funflare.Scripts.RemoteConfigAdjuster.Canvas.CanvasRemoteConfigAdjuster": 1,
+    "__Funflare.Scripts.RemoteConfigAdjuster.StartingCashAdjuster": 1,
+    "__Funflare.Scripts.RemoteConfigAdjuster.MartProgressionAdjuster": 1,
+    "TMPro.TextMeshPro": 39,
+    "Unity.AI.Navigation.NavMeshModifier": 1,
+    "Unity.AI.Navigation.NavMeshSurface": 6,
+    "TMPro.TextMeshProUGUI": 507,
+    "ThanksgivingIAPButton": 1,
+    "GameSingleton": 1,
+    "GameManager": 1,
+    "ShelfManager": 1,
+    "ProgressManager": 1,
+    "MyObjectManager": 1,
+    "CustomerManager": 1,
+    "PlayerHumanController": 1,
+    "ShelfController": 16,
+    "PlayerWorkerChefController": 7,
+    "PlayerWorkerFarmController": 4,
+    "PlayerWorkerAgentController": 11,
+    "PurchasingManager": 1,
+    "CatchThiefController": 2,
+    "IAPTimerEventButtonController": 6,
+    "__Funflare.Scripts.SeasonalEvents.SeasonVisual_GameObject": 30,
+    "MeshDisablerController": 276,
+    "UnityEngine.UI.Image": 1049,
+    "IAPTimerButton": 5,
+    "StoreTileController": 10,
+    "CustomerDemand": 61,
+    "MyObject": 141,
+    "DebugSphere": 168,
+    "__Funflare.Scripts.DynamicRv.DynamicRvSpawnPoint": 10,
+    "ES3AutoSaveMgr": 1,
+    "ES3ReferenceMgr": 1,
+    "HatController": 40,
+    "SlotCashierQueueController": 30,
+    "MyObjectController": 31,
+    "UnityEngine.UI.Shadow": 185,
+    "UnityEngine.UI.Outline": 157,
+    "EventManager": 1,
+    "UnityEngine.UI.LayoutElement": 349,
+    "TaskController": 15,
+    "PumpkinCartTeleport": 1,
+    "UnityEngine.UI.Button": 129,
+    "UnityEngine.UI.GraphicRaycaster": 101,
+    "MyIronSourceManager": 1,
+    "SlotInputController": 211,
+    "TaskManager": 1,
+    "HatManager": 1,
+    "OutfitController": 37,
+    "__Funflare.Scripts.DynamicRv.DynamicRvConditionUpdater": 1,
+    "__Funflare.Scripts.DynamicRv.DynamicRvManager": 1,
+    "CustomerPool": 1,
+    "UnityEngine.EventSystems.StandaloneInputModule": 1,
+    "ActivatePhoneOrder": 1,
+    "IAPTimerCouponButton": 1,
+    "DailySpinButtonController": 2,
+    "__Funflare.Scripts.MartStarPath.MartStarPathSceneManager": 1,
+    "MatTrashController": 3,
+    "CashierController": 19,
+    "__Funflare.Scripts.RemoteConfigAdjuster.CityMapMartHint": 98,
+    "MatShelfController": 19,
+    "SoundManager": 1,
+    "SlotOutputController": 372,
+    "__Funflare.Scripts.Decor.ShelfSpriteHandler": 19,
+    "CityMapAreaObject": 23,
+    "CityMapCivilianIdlePoint": 27,
+    "__Funflare.Scripts.FeatureRendererController": 32,
+    "CityMapCivilianWayPoint": 92,
+    "SlotShelfQueueController": 73,
+    "AdsBoxesSpawner": 1,
+    "__Funflare.Scripts.FeatureGroundRendererController": 33,
+    "Coffee.UIExtensions.UIParticle": 2,
+    "__Funflare.Game.Scripts.SagaMapBigMartVisualOverride": 1,
+    "SlotInputShelfController": 222,
+    "CustomerAgentController": 14,
+    "CityMapUnlockable": 22,
+    "UnityEngine.UI.ContentSizeFitter": 14,
+    "RotatingUI": 6,
+    "__Funflare.Scripts.Decor.DecorFactoryAdjuster": 18,
+    "__Funflare.Scripts.Helper.NewVisualObjectActivator": 40,
+    "__Funflare.Scripts.RemoteConfigAdjuster.CityMapMartHintRoot": 28,
+    "__Funflare.Game.Scripts.MatActivateIconSceneHandler": 1,
+    "RoundTimer": 35,
+    "MatRVSpawnPoint": 254,
+    "UnityEngine.UI.VerticalLayoutGroup": 33,
+    "UnityEngine.UI.HorizontalLayoutGroup": 82,
+    "__Funflare.Scripts.DynamicRv.DynamicRvGameObjectDisabler": 6,
+    "__Funflare.Game.Scripts.GenericTrigger": 2,
+    "SwButton": 1,
+    "DoorSlidingController": 3,
+    "MatOutputController": 64,
+    "FactoryAutoProduceController": 47,
+    "Mart3DController": 38,
+    "MatInputController": 19,
+    "__Funflare.Scripts.DynamicRv.RvAnimations.SkateboardAnimation": 1,
+    "__Funflare.Scripts.Shop.ShopRC_GameObjectHandler": 22,
+    "EventMenuButton": 8,
+    "__Funflare.Scripts.SuperWorker.SuperWorkerUI": 1,
+    "CustomContentSizeFitter": 9,
+    "PetController": 21,
+    "IdleCivilian": 21,
+    "NotificationsFoxCurrentEventButton": 2,
+    "SlotActivateController": 141,
+    "OutfitBonesAssigner": 22,
+    "DG.Tweening.DOTweenAnimation": 13,
+    "EventMenuController": 1,
+    "BoosterTimerController": 5,
+    "PrizeHolderSimple": 10,
+    "Map3DMenuButton": 1,
+    "PlayerRadarDetector": 5,
+    "__Funflare.Scripts.Decor.DecorObjectAnimation": 15,
+    "IncomeProgressBar": 23,
+    "__Funflare.Game.Scripts.NewSagaMapMaterialSwitcherManager": 3,
+    "MartAddressable": 23,
+    "SwImage": 3,
+    "CWHolderController": 3,
+    "UnityEngine.UI.CanvasScaler": 100,
+    "MatTruckOuput": 1,
+    "CityMapActivateController": 17,
+    "Cinemachine.CinemachineVirtualCamera": 13,
+    "__Funflare.Scripts.UpgradeActionZones.UpgradeActionZone": 30,
+    "CFX_AutoRotate": 3,
+    "XPController": 3,
+    "__Funflare.Scripts.DynamicRv.RvAnimations.CarAnimation": 4,
+    "UpgradeMenuButton": 3,
+    "CityMapPassiveIncomeBuilding": 14,
+    "TrashBinController": 3,
+    "CashImageController": 11,
+    "FactoryInputProduceController": 13,
+    "Cinemachine.CinemachinePipeline": 13,
+    "CounterController": 8,
+    "IdleAnimSetter": 10,
+    "__Funflare.Game.Scripts.SagaMapFirstTutorial": 2,
+    "__Funflare.Game.Scripts.FerrisWheelCabin": 24,
+    "TurkeySpawner": 1,
+    "CanvasManager": 1,
+    "CityMapArea": 4,
+    "Cinemachine.CinemachineTransposer": 13,
+    "MatCashOutputController": 20,
+    "__Funflare.Scripts.SceneLoadGameObjectDisabler": 1,
+    "CityMapRvMat": 5,
+    "__Funflare.Scripts.UpgradeActionZones.UpgradeActionZonePlayerReferencer": 1,
+    "FactoryDualInputController": 3,
+    "UnityEngine.UI.Mask": 4,
+    "MyObjectPool": 1,
+    "Cinemachine.CinemachineComposer": 13,
+    "OutfitManager": 1,
+    "IAPButtonController": 1,
+    "AdBreakScreen": 2,
+    "MatNextStore": 1,
+    "PrizeHolderController": 8,
+    "CartoonFX.CFXR_Effect": 6,
+    "SlotCustomerHandController": 14,
+    "Map3DController": 3,
+    "FridgeRadarController": 3,
+    "CityMapSceneBuilding": 9,
+    "PetsManager": 1,
+    "ExtraCashAdsButton": 1,
+    "SwGraphicRaycaster": 1,
+    "AdsButtonController": 5,
+    "PlayerCustomisationController": 1,
+    "TurThanksgivingRvMat": 1,
+    "__Funflare.Scripts.Helper.NewVisualMeshRendererActivator": 6,
+    "__Funflare.Scripts.Decor.DecorAdjustHandler": 1,
+    "AreaLockedPopup": 2,
+    "__Funflare.Scripts.UpgradeActionZones.UpgradeActionZoneWorkerReferencer": 13,
+    "CameraOrthoSizeSync": 1,
+    "__Funflare.Scripts.Decor.CounterSelfController": 1,
+    "SwText": 2,
+    "FixedJoystick": 1,
+    "PumpkinSpawner": 1,
+    "BlueprintSpawner": 1,
+    "__Funflare.Scripts.Missions.SettingsButton": 1,
+    "__Funflare.Scripts.UpgradeActionZones.UpgradePanelOpen": 1,
+    "__Funflare.Scripts.SeasonalEvents.SeasonVisual_GameObject_Randomized": 14,
+    "MatSpecialConditionActivateController": 124,
+    "__Funflare.Scripts.Shop.CounterShopButton": 2,
+    "ToonyColorsPro.Runtime.TCP2_CameraDepth": 1,
+    "SwCrossPromoValidator": 1,
+    "__Funflare.Scripts.TaskLocator.ArrowHandler": 1,
+    "PetView": 1,
+    "MatCustomer": 14,
+    "FactoryAutoHarvester": 1,
+    "RandomSpawner": 2,
+    "CityMapSkinShopMat": 3,
+    "__Funflare.Scripts.Missions.Funflare_MissionUIOrganizer": 1,
+    "__Funflare.Scripts.Missions.StarProgressBarBlocker": 1,
+    "TaskBannerController": 1,
+    "__Funflare.Scripts.Missions.StarUIPool": 1,
+    "__Funflare.Scripts.Missions.StarProgressBarDisplayController": 1,
+    "__Funflare.Scripts.Missions.StarAnimationController": 1,
+    "SwRawImage": 1,
+    "SkinController": 10,
+    "IAPHardDateButtonController": 2,
+    "__Funflare.Scripts.DynamicRv.RvAnimations.GenericBoosterAnim": 2,
+    "SupersonicWisdomSDK.SwCrossPromo": 1,
+    "ShopMenuButton": 1,
+    "__Funflare.Scripts.Helper.SectionCounterHelper": 1,
+    "EventSimpleMenuController": 2,
+    "SupersonicWisdomSDK.SwBringToFront": 1,
+    "__Funflare.Game.Scripts.SagaMapBridgeActivator": 1,
+    "__Funflare.Scripts.SuperWorker.SuperWorkerManager": 1,
+    "__Funflare.Scripts.Offers.UI.LobbyWidgetManager": 1,
+    "IAPEventButtonController": 1,
+    "CoinIdleController": 10,
+    "DynamicJoystick": 1,
+    "__Funflare.Scripts.DynamicRv.UI.DynamicRvSpeedUpIndicator": 1,
+    "WorkerCashierController": 5,
+    "SwAspectRatioFilter": 1,
+    "UnityEngine.UI.ScrollRect": 2,
+    "SwCanvasScaler": 1,
+    "ShelfFridgeController": 3,
+    "__Funflare.Scripts.GuiParticle": 1,
+    "ObjectiveRadarController": 1,
+    "ThiefRadarController": 1,
+    "MapMenuButton": 2,
+    "__Funflare.Scripts.TaskLocator.TaskLocatorController": 1,
+    "ActivateThief": 1,
+    "BoosterAdsController": 1,
+    "FollowController": 1,
+    "SkinManager": 1,
+    "MainMenuButton": 1,
+    "CityMapCiviliansPool": 1,
+    "__Funflare.Scripts.Decor.DecorChoiceMenuController": 1,
+    "__Funflare.Scripts.Missions.MissionDisplayController": 1,
+    "__Funflare.Scripts.Missions.MissionUIPool": 1,
+    "CameraController": 1,
+    "MatRVSpawnerController": 1,
+    "MatAdvertisingExtraCash": 1,
+    "__Funflare.Scripts.RemoteConfigAdjuster.CityMapAdjuster": 1,
+    "PhoneMenuButton": 1,
+    "__Funflare.Scripts.Helper.FunflareSessionLogger": 1,
+    "Cinemachine.CinemachineBrain": 1
+  },
+  "businessComponents": [
+    {
+      "componentId": 38264,
+      "class": "CustomerManager",
+      "goId": 211
+    },
+    {
+      "componentId": 38266,
+      "class": "ShelfController",
+      "goId": 3751
+    },
+    {
+      "componentId": 38267,
+      "class": "ShelfController",
+      "goId": 4798
+    },
+    {
+      "componentId": 38268,
+      "class": "ShelfController",
+      "goId": 5435
+    },
+    {
+      "componentId": 38269,
+      "class": "ShelfController",
+      "goId": 5462
+    },
+    {
+      "componentId": 38270,
+      "class": "ShelfController",
+      "goId": 5656
+    },
+    {
+      "componentId": 38271,
+      "class": "ShelfController",
+      "goId": 7382
+    },
+    {
+      "componentId": 38272,
+      "class": "ShelfController",
+      "goId": 7819
+    },
+    {
+      "componentId": 38273,
+      "class": "ShelfController",
+      "goId": 8758
+    },
+    {
+      "componentId": 38274,
+      "class": "ShelfController",
+      "goId": 9615
+    },
+    {
+      "componentId": 38275,
+      "class": "ShelfController",
+      "goId": 10670
+    },
+    {
+      "componentId": 38276,
+      "class": "ShelfController",
+      "goId": 11012
+    },
+    {
+      "componentId": 38277,
+      "class": "ShelfController",
+      "goId": 11351
+    },
+    {
+      "componentId": 38278,
+      "class": "ShelfController",
+      "goId": 11352
+    },
+    {
+      "componentId": 38279,
+      "class": "ShelfController",
+      "goId": 12035
+    },
+    {
+      "componentId": 38280,
+      "class": "ShelfController",
+      "goId": 12720
+    },
+    {
+      "componentId": 38281,
+      "class": "ShelfController",
+      "goId": 13141
+    },
+    {
+      "componentId": 38293,
+      "class": "PlayerWorkerAgentController",
+      "goId": 4495
+    },
+    {
+      "componentId": 38294,
+      "class": "PlayerWorkerAgentController",
+      "goId": 4498
+    },
+    {
+      "componentId": 38295,
+      "class": "PlayerWorkerAgentController",
+      "goId": 4502
+    },
+    {
+      "componentId": 38296,
+      "class": "PlayerWorkerAgentController",
+      "goId": 4505
+    },
+    {
+      "componentId": 38297,
+      "class": "PlayerWorkerAgentController",
+      "goId": 4509
+    },
+    {
+      "componentId": 38298,
+      "class": "PlayerWorkerAgentController",
+      "goId": 4511
+    },
+    {
+      "componentId": 38299,
+      "class": "PlayerWorkerAgentController",
+      "goId": 4513
+    },
+    {
+      "componentId": 38300,
+      "class": "PlayerWorkerAgentController",
+      "goId": 4519
+    },
+    {
+      "componentId": 38301,
+      "class": "PlayerWorkerAgentController",
+      "goId": 4520
+    },
+    {
+      "componentId": 38302,
+      "class": "PlayerWorkerAgentController",
+      "goId": 4524
+    },
+    {
+      "componentId": 38303,
+      "class": "PlayerWorkerAgentController",
+      "goId": 8065
+    },
+    {
+      "componentId": 38522,
+      "class": "CashierController",
+      "goId": 1186
+    },
+    {
+      "componentId": 38531,
+      "class": "MatShelfController",
+      "goId": 5171
+    },
+    {
+      "componentId": 38567,
+      "class": "SlotInputShelfController",
+      "goId": 4159
+    },
+    {
+      "componentId": 38608,
+      "class": "__Funflare.Game.Scripts.MatActivateIconSceneHandler",
+      "goId": 3528
+    },
+    {
+      "componentId": 38703,
+      "class": "SlotInputShelfController",
+      "goId": 2036
+    },
+    {
+      "componentId": 38706,
+      "class": "SlotInputShelfController",
+      "goId": 11553
+    },
+    {
+      "componentId": 38732,
+      "class": "SlotInputShelfController",
+      "goId": 11422
+    },
+    {
+      "componentId": 38839,
+      "class": "SlotInputShelfController",
+      "goId": 4799
+    },
+    {
+      "componentId": 38853,
+      "class": "SlotInputShelfController",
+      "goId": 13476
+    },
+    {
+      "componentId": 38881,
+      "class": "CashierController",
+      "goId": 6723
+    },
+    {
+      "componentId": 38900,
+      "class": "SlotInputShelfController",
+      "goId": 3153
+    },
+    {
+      "componentId": 38924,
+      "class": "SlotInputShelfController",
+      "goId": 4804
+    },
+    {
+      "componentId": 38939,
+      "class": "SlotInputShelfController",
+      "goId": 12002
+    },
+    {
+      "componentId": 38961,
+      "class": "SlotInputShelfController",
+      "goId": 12003
+    },
+    {
+      "componentId": 38988,
+      "class": "SlotInputShelfController",
+      "goId": 12300
+    },
+    {
+      "componentId": 39023,
+      "class": "FactoryInputProduceController",
+      "goId": 2011
+    },
+    {
+      "componentId": 39091,
+      "class": "CashierController",
+      "goId": 12554
+    },
+    {
+      "componentId": 39130,
+      "class": "SlotInputShelfController",
+      "goId": 10969
+    },
+    {
+      "componentId": 39131,
+      "class": "SlotInputShelfController",
+      "goId": 10938
+    },
+    {
+      "componentId": 39132,
+      "class": "SlotInputShelfController",
+      "goId": 10948
+    },
+    {
+      "componentId": 39152,
+      "class": "SlotInputShelfController",
+      "goId": 1265
+    },
+    {
+      "componentId": 39165,
+      "class": "SlotInputShelfController",
+      "goId": 11366
+    },
+    {
+      "componentId": 39169,
+      "class": "SlotInputShelfController",
+      "goId": 9923
+    },
+    {
+      "componentId": 39170,
+      "class": "SlotInputShelfController",
+      "goId": 12215
+    },
+    {
+      "componentId": 39175,
+      "class": "SlotInputShelfController",
+      "goId": 6038
+    },
+    {
+      "componentId": 39201,
+      "class": "CashierController",
+      "goId": 3557
+    },
+    {
+      "componentId": 39203,
+      "class": "SlotInputShelfController",
+      "goId": 2893
+    },
+    {
+      "componentId": 39214,
+      "class": "SlotInputShelfController",
+      "goId": 5461
+    },
+    {
+      "componentId": 39245,
+      "class": "SlotInputShelfController",
+      "goId": 5914
+    },
+    {
+      "componentId": 39246,
+      "class": "SlotInputShelfController",
+      "goId": 5915
+    },
+    {
+      "componentId": 39275,
+      "class": "SlotInputShelfController",
+      "goId": 12552
+    },
+    {
+      "componentId": 39282,
+      "class": "SlotInputShelfController",
+      "goId": 13410
+    },
+    {
+      "componentId": 39345,
+      "class": "SlotInputShelfController",
+      "goId": 10971
+    },
+    {
+      "componentId": 39346,
+      "class": "SlotInputShelfController",
+      "goId": 10961
+    },
+    {
+      "componentId": 39347,
+      "class": "SlotInputShelfController",
+      "goId": 10947
+    },
+    {
+      "componentId": 39357,
+      "class": "SlotInputShelfController",
+      "goId": 3406
+    },
+    {
+      "componentId": 39360,
+      "class": "SlotInputShelfController",
+      "goId": 12715
+    },
+    {
+      "componentId": 39369,
+      "class": "SlotInputShelfController",
+      "goId": 1303
+    },
+    {
+      "componentId": 39439,
+      "class": "FactoryInputProduceController",
+      "goId": 3024
+    },
+    {
+      "componentId": 39449,
+      "class": "SlotInputShelfController",
+      "goId": 10941
+    },
+    {
+      "componentId": 39450,
+      "class": "SlotInputShelfController",
+      "goId": 10958
+    },
+    {
+      "componentId": 39451,
+      "class": "SlotInputShelfController",
+      "goId": 10965
+    },
+    {
+      "componentId": 39468,
+      "class": "SlotInputShelfController",
+      "goId": 11916
+    },
+    {
+      "componentId": 39499,
+      "class": "MatShelfController",
+      "goId": 3150
+    },
+    {
+      "componentId": 39529,
+      "class": "SlotInputShelfController",
+      "goId": 12006
+    },
+    {
+      "componentId": 39545,
+      "class": "SlotInputShelfController",
+      "goId": 2554
+    },
+    {
+      "componentId": 39622,
+      "class": "SlotInputShelfController",
+      "goId": 13444
+    },
+    {
+      "componentId": 39641,
+      "class": "CashierController",
+      "goId": 2614
+    },
+    {
+      "componentId": 39642,
+      "class": "SlotInputShelfController",
+      "goId": 3984
+    },
+    {
+      "componentId": 39673,
+      "class": "SlotInputShelfController",
+      "goId": 2802
+    },
+    {
+      "componentId": 39685,
+      "class": "SlotInputShelfController",
+      "goId": 7854
+    },
+    {
+      "componentId": 39687,
+      "class": "SlotInputShelfController",
+      "goId": 12007
+    },
+    {
+      "componentId": 39706,
+      "class": "SlotInputShelfController",
+      "goId": 1513
+    },
+    {
+      "componentId": 39734,
+      "class": "SlotInputShelfController",
+      "goId": 2571
+    },
+    {
+      "componentId": 39738,
+      "class": "SlotInputShelfController",
+      "goId": 5463
+    },
+    {
+      "componentId": 39897,
+      "class": "SlotInputShelfController",
+      "goId": 12711
+    },
+    {
+      "componentId": 39958,
+      "class": "SlotInputShelfController",
+      "goId": 6095
+    },
+    {
+      "componentId": 39963,
+      "class": "SlotInputShelfController",
+      "goId": 5316
+    },
+    {
+      "componentId": 39967,
+      "class": "FactoryInputProduceController",
+      "goId": 4079
+    },
+    {
+      "componentId": 39972,
+      "class": "FactoryInputProduceController",
+      "goId": 4087
+    },
+    {
+      "componentId": 39973,
+      "class": "FactoryInputProduceController",
+      "goId": 4088
+    },
+    {
+      "componentId": 39974,
+      "class": "FactoryInputProduceController",
+      "goId": 4089
+    },
+    {
+      "componentId": 40018,
+      "class": "CashierController",
+      "goId": 1525
+    },
+    {
+      "componentId": 40025,
+      "class": "SlotInputShelfController",
+      "goId": 3151
+    },
+    {
+      "componentId": 40051,
+      "class": "SlotInputShelfController",
+      "goId": 5299
+    },
+    {
+      "componentId": 40052,
+      "class": "SlotInputShelfController",
+      "goId": 5298
+    },
+    {
+      "componentId": 40070,
+      "class": "SlotInputShelfController",
+      "goId": 9099
+    },
+    {
+      "componentId": 40139,
+      "class": "SlotInputShelfController",
+      "goId": 5175
+    },
+    {
+      "componentId": 40161,
+      "class": "SlotInputShelfController",
+      "goId": 2773
+    },
+    {
+      "componentId": 40169,
+      "class": "SlotInputShelfController",
+      "goId": 12714
+    },
+    {
+      "componentId": 40171,
+      "class": "FactoryInputProduceController",
+      "goId": 4648
+    },
+    {
+      "componentId": 40198,
+      "class": "SlotInputShelfController",
+      "goId": 7453
+    },
+    {
+      "componentId": 40212,
+      "class": "SlotInputShelfController",
+      "goId": 3435
+    },
+    {
+      "componentId": 40228,
+      "class": "MatShelfController",
+      "goId": 4806
+    },
+    {
+      "componentId": 40241,
+      "class": "SlotInputShelfController",
+      "goId": 13224
+    },
+    {
+      "componentId": 40249,
+      "class": "SlotInputShelfController",
+      "goId": 2870
+    },
+    {
+      "componentId": 40250,
+      "class": "SlotInputShelfController",
+      "goId": 2869
+    },
+    {
+      "componentId": 40256,
+      "class": "SlotInputShelfController",
+      "goId": 1302
+    },
+    {
+      "componentId": 40304,
+      "class": "SlotInputShelfController",
+      "goId": 11358
+    },
+    {
+      "componentId": 40308,
+      "class": "SlotInputShelfController",
+      "goId": 3045
+    },
+    {
+      "componentId": 40311,
+      "class": "SlotInputShelfController",
+      "goId": 12766
+    },
+    {
+      "componentId": 40312,
+      "class": "SlotInputShelfController",
+      "goId": 12765
+    },
+    {
+      "componentId": 40377,
+      "class": "SlotInputShelfController",
+      "goId": 3147
+    },
+    {
+      "componentId": 40391,
+      "class": "SlotInputShelfController",
+      "goId": 4809
+    },
+    {
+      "componentId": 40442,
+      "class": "SlotInputShelfController",
+      "goId": 5455
+    },
+    {
+      "componentId": 40446,
+      "class": "SlotInputShelfController",
+      "goId": 10201
+    },
+    {
+      "componentId": 40449,
+      "class": "SlotInputShelfController",
+      "goId": 6735
+    },
+    {
+      "componentId": 40471,
+      "class": "SlotInputShelfController",
+      "goId": 3894
+    },
+    {
+      "componentId": 40472,
+      "class": "SlotInputShelfController",
+      "goId": 12488
+    },
+    {
+      "componentId": 40488,
+      "class": "SlotInputShelfController",
+      "goId": 11971
+    },
+    {
+      "componentId": 40495,
+      "class": "MatShelfController",
+      "goId": 5454
+    },
+    {
+      "componentId": 40566,
+      "class": "SlotInputShelfController",
+      "goId": 1291
+    },
+    {
+      "componentId": 40579,
+      "class": "CashierController",
+      "goId": 2835
+    },
+    {
+      "componentId": 40580,
+      "class": "CashierController",
+      "goId": 2836
+    },
+    {
+      "componentId": 40581,
+      "class": "CashierController",
+      "goId": 2837
+    },
+    {
+      "componentId": 40582,
+      "class": "CashierController",
+      "goId": 2838
+    },
+    {
+      "componentId": 40586,
+      "class": "SlotInputShelfController",
+      "goId": 10968
+    },
+    {
+      "componentId": 40587,
+      "class": "SlotInputShelfController",
+      "goId": 10953
+    },
+    {
+      "componentId": 40588,
+      "class": "SlotInputShelfController",
+      "goId": 10946
+    },
+    {
+      "componentId": 40662,
+      "class": "SlotInputShelfController",
+      "goId": 1477
+    },
+    {
+      "componentId": 40663,
+      "class": "SlotInputShelfController",
+      "goId": 1476
+    },
+    {
+      "componentId": 40673,
+      "class": "SlotInputShelfController",
+      "goId": 5458
+    },
+    {
+      "componentId": 40674,
+      "class": "SlotInputShelfController",
+      "goId": 12713
+    },
+    {
+      "componentId": 40682,
+      "class": "SlotInputShelfController",
+      "goId": 9915
+    },
+    {
+      "componentId": 40808,
+      "class": "SlotInputShelfController",
+      "goId": 5540
+    },
+    {
+      "componentId": 40812,
+      "class": "SlotInputShelfController",
+      "goId": 13697
+    },
+    {
+      "componentId": 40820,
+      "class": "SlotInputShelfController",
+      "goId": 3155
+    },
+    {
+      "componentId": 40857,
+      "class": "SlotInputShelfController",
+      "goId": 12718
+    },
+    {
+      "componentId": 40870,
+      "class": "SlotInputShelfController",
+      "goId": 4805
+    },
+    {
+      "componentId": 40886,
+      "class": "SlotInputShelfController",
+      "goId": 10970
+    },
+    {
+      "componentId": 40907,
+      "class": "SlotInputShelfController",
+      "goId": 10936
+    },
+    {
+      "componentId": 40910,
+      "class": "SlotInputShelfController",
+      "goId": 7937
+    },
+    {
+      "componentId": 40937,
+      "class": "SlotInputShelfController",
+      "goId": 3785
+    },
+    {
+      "componentId": 40971,
+      "class": "SlotInputShelfController",
+      "goId": 12011
+    },
+    {
+      "componentId": 41005,
+      "class": "SlotInputShelfController",
+      "goId": 10950
+    },
+    {
+      "componentId": 41006,
+      "class": "SlotInputShelfController",
+      "goId": 10944
+    },
+    {
+      "componentId": 41007,
+      "class": "SlotInputShelfController",
+      "goId": 10955
+    },
+    {
+      "componentId": 41013,
+      "class": "SlotInputShelfController",
+      "goId": 4893
+    },
+    {
+      "componentId": 41016,
+      "class": "SlotInputShelfController",
+      "goId": 4586
+    },
+    {
+      "componentId": 41160,
+      "class": "CashierController",
+      "goId": 8098
+    },
+    {
+      "componentId": 41178,
+      "class": "MatShelfController",
+      "goId": 4950
+    },
+    {
+      "componentId": 41183,
+      "class": "SlotInputShelfController",
+      "goId": 12565
+    },
+    {
+      "componentId": 41184,
+      "class": "SlotInputShelfController",
+      "goId": 10945
+    },
+    {
+      "componentId": 41185,
+      "class": "SlotInputShelfController",
+      "goId": 10954
+    },
+    {
+      "componentId": 41186,
+      "class": "SlotInputShelfController",
+      "goId": 10967
+    },
+    {
+      "componentId": 41202,
+      "class": "SlotInputShelfController",
+      "goId": 2454
+    },
+    {
+      "componentId": 41223,
+      "class": "SlotInputShelfController",
+      "goId": 1939
+    },
+    {
+      "componentId": 41273,
+      "class": "SlotInputShelfController",
+      "goId": 12719
+    },
+    {
+      "componentId": 41274,
+      "class": "SlotInputShelfController",
+      "goId": 13728
+    },
+    {
+      "componentId": 41286,
+      "class": "SlotInputShelfController",
+      "goId": 4889
+    },
+    {
+      "componentId": 41287,
+      "class": "SlotInputShelfController",
+      "goId": 12004
+    },
+    {
+      "componentId": 41309,
+      "class": "SlotInputShelfController",
+      "goId": 2431
+    },
+    {
+      "componentId": 41331,
+      "class": "SlotInputShelfController",
+      "goId": 5044
+    },
+    {
+      "componentId": 41333,
+      "class": "SlotInputShelfController",
+      "goId": 10966
+    },
+    {
+      "componentId": 41337,
+      "class": "SlotInputShelfController",
+      "goId": 12530
+    },
+    {
+      "componentId": 41364,
+      "class": "SlotInputShelfController",
+      "goId": 2367
+    },
+    {
+      "componentId": 41366,
+      "class": "SlotInputShelfController",
+      "goId": 2687
+    },
+    {
+      "componentId": 41367,
+      "class": "SlotInputShelfController",
+      "goId": 2688
+    },
+    {
+      "componentId": 41375,
+      "class": "CashierController",
+      "goId": 9781
+    },
+    {
+      "componentId": 41376,
+      "class": "SlotInputShelfController",
+      "goId": 5099
+    },
+    {
+      "componentId": 41377,
+      "class": "SlotInputShelfController",
+      "goId": 5100
+    },
+    {
+      "componentId": 41386,
+      "class": "MatShelfController",
+      "goId": 9455
+    },
+    {
+      "componentId": 41401,
+      "class": "SlotInputShelfController",
+      "goId": 5541
+    },
+    {
+      "componentId": 41424,
+      "class": "SlotInputShelfController",
+      "goId": 12975
+    },
+    {
+      "componentId": 41431,
+      "class": "SlotInputShelfController",
+      "goId": 5467
+    },
+    {
+      "componentId": 41489,
+      "class": "SlotInputShelfController",
+      "goId": 5409
+    },
+    {
+      "componentId": 41504,
+      "class": "SlotInputShelfController",
+      "goId": 13386
+    },
+    {
+      "componentId": 41505,
+      "class": "SlotInputShelfController",
+      "goId": 13387
+    },
+    {
+      "componentId": 41556,
+      "class": "SlotInputShelfController",
+      "goId": 8307
+    },
+    {
+      "componentId": 41560,
+      "class": "CashierController",
+      "goId": 8963
+    },
+    {
+      "componentId": 41564,
+      "class": "SlotInputShelfController",
+      "goId": 9259
+    },
+    {
+      "componentId": 41570,
+      "class": "SlotInputShelfController",
+      "goId": 5460
+    },
+    {
+      "componentId": 41596,
+      "class": "SlotInputShelfController",
+      "goId": 12716
+    },
+    {
+      "componentId": 41626,
+      "class": "SlotInputShelfController",
+      "goId": 3978
+    },
+    {
+      "componentId": 41638,
+      "class": "SlotInputShelfController",
+      "goId": 4702
+    },
+    {
+      "componentId": 41639,
+      "class": "SlotInputShelfController",
+      "goId": 4703
+    },
+    {
+      "componentId": 41646,
+      "class": "SlotInputShelfController",
+      "goId": 1461
+    },
+    {
+      "componentId": 41655,
+      "class": "CashierController",
+      "goId": 9922
+    },
+    {
+      "componentId": 41664,
+      "class": "SlotInputShelfController",
+      "goId": 5872
+    },
+    {
+      "componentId": 41697,
+      "class": "SlotInputShelfController",
+      "goId": 4525
+    },
+    {
+      "componentId": 41726,
+      "class": "SlotInputShelfController",
+      "goId": 10962
+    },
+    {
+      "componentId": 41729,
+      "class": "SlotInputShelfController",
+      "goId": 5904
+    },
+    {
+      "componentId": 41743,
+      "class": "SlotInputShelfController",
+      "goId": 1724
+    },
+    {
+      "componentId": 41754,
+      "class": "SlotInputShelfController",
+      "goId": 3152
+    },
+    {
+      "componentId": 41756,
+      "class": "SlotInputShelfController",
+      "goId": 10750
+    },
+    {
+      "componentId": 41876,
+      "class": "SlotInputShelfController",
+      "goId": 12010
+    },
+    {
+      "componentId": 41922,
+      "class": "SlotInputShelfController",
+      "goId": 7478
+    },
+    {
+      "componentId": 41954,
+      "class": "FactoryInputProduceController",
+      "goId": 8924
+    },
+    {
+      "componentId": 41957,
+      "class": "FactoryInputProduceController",
+      "goId": 8927
+    },
+    {
+      "componentId": 41959,
+      "class": "FactoryInputProduceController",
+      "goId": 8929
+    },
+    {
+      "componentId": 41975,
+      "class": "SlotInputShelfController",
+      "goId": 6505
+    },
+    {
+      "componentId": 42026,
+      "class": "SlotInputShelfController",
+      "goId": 1194
+    },
+    {
+      "componentId": 42034,
+      "class": "SlotInputShelfController",
+      "goId": 12568
+    },
+    {
+      "componentId": 42070,
+      "class": "MatShelfController",
+      "goId": 7262
+    },
+    {
+      "componentId": 42085,
+      "class": "SlotInputShelfController",
+      "goId": 1117
+    },
+    {
+      "componentId": 42087,
+      "class": "SlotInputShelfController",
+      "goId": 3766
+    },
+    {
+      "componentId": 42090,
+      "class": "SlotInputShelfController",
+      "goId": 11330
+    },
+    {
+      "componentId": 42105,
+      "class": "SlotInputShelfController",
+      "goId": 7613
+    },
+    {
+      "componentId": 42116,
+      "class": "SlotInputShelfController",
+      "goId": 7054
+    },
+    {
+      "componentId": 42136,
+      "class": "SlotInputShelfController",
+      "goId": 3640
+    },
+    {
+      "componentId": 42137,
+      "class": "SlotInputShelfController",
+      "goId": 3639
+    },
+    {
+      "componentId": 42139,
+      "class": "SlotInputShelfController",
+      "goId": 730
+    },
+    {
+      "componentId": 42140,
+      "class": "SlotInputShelfController",
+      "goId": 729
+    },
+    {
+      "componentId": 42207,
+      "class": "SlotInputShelfController",
+      "goId": 12008
+    },
+    {
+      "componentId": 42295,
+      "class": "SlotInputShelfController",
+      "goId": 10412
+    },
+    {
+      "componentId": 42396,
+      "class": "SlotInputShelfController",
+      "goId": 13937
+    },
+    {
+      "componentId": 42405,
+      "class": "SlotInputShelfController",
+      "goId": 11364
+    },
+    {
+      "componentId": 42415,
+      "class": "SlotInputShelfController",
+      "goId": 5453
+    },
+    {
+      "componentId": 42423,
+      "class": "MatShelfController",
+      "goId": 8788
+    },
+    {
+      "componentId": 42437,
+      "class": "FactoryInputProduceController",
+      "goId": 9985
+    },
+    {
+      "componentId": 42444,
+      "class": "FactoryInputProduceController",
+      "goId": 9996
+    },
+    {
+      "componentId": 42463,
+      "class": "SlotInputShelfController",
+      "goId": 4083
+    },
+    {
+      "componentId": 42472,
+      "class": "SlotInputShelfController",
+      "goId": 2542
+    },
+    {
+      "componentId": 42498,
+      "class": "SlotInputShelfController",
+      "goId": 5963
+    },
+    {
+      "componentId": 42507,
+      "class": "CashierController",
+      "goId": 11291
+    },
+    {
+      "componentId": 42538,
+      "class": "MatShelfController",
+      "goId": 8333
+    },
+    {
+      "componentId": 42539,
+      "class": "MatShelfController",
+      "goId": 8334
+    },
+    {
+      "componentId": 42541,
+      "class": "SlotInputShelfController",
+      "goId": 4803
+    },
+    {
+      "componentId": 42602,
+      "class": "SlotInputShelfController",
+      "goId": 1403
+    },
+    {
+      "componentId": 42615,
+      "class": "WorkerCashierController",
+      "goId": 10656
+    },
+    {
+      "componentId": 42616,
+      "class": "WorkerCashierController",
+      "goId": 10657
+    },
+    {
+      "componentId": 42617,
+      "class": "WorkerCashierController",
+      "goId": 10662
+    },
+    {
+      "componentId": 42618,
+      "class": "WorkerCashierController",
+      "goId": 10664
+    },
+    {
+      "componentId": 42626,
+      "class": "SlotInputShelfController",
+      "goId": 1300
+    },
+    {
+      "componentId": 42629,
+      "class": "SlotInputShelfController",
+      "goId": 5465
+    },
+    {
+      "componentId": 42748,
+      "class": "SlotInputShelfController",
+      "goId": 1301
+    },
+    {
+      "componentId": 42822,
+      "class": "MatShelfController",
+      "goId": 10943
+    },
+    {
+      "componentId": 42823,
+      "class": "MatShelfController",
+      "goId": 10951
+    },
+    {
+      "componentId": 42824,
+      "class": "MatShelfController",
+      "goId": 10956
+    },
+    {
+      "componentId": 42829,
+      "class": "SlotInputShelfController",
+      "goId": 13549
+    },
+    {
+      "componentId": 42835,
+      "class": "SlotInputShelfController",
+      "goId": 2608
+    },
+    {
+      "componentId": 42870,
+      "class": "SlotInputShelfController",
+      "goId": 5457
+    },
+    {
+      "componentId": 42872,
+      "class": "SlotInputShelfController",
+      "goId": 5459
+    },
+    {
+      "componentId": 43044,
+      "class": "SlotInputShelfController",
+      "goId": 7175
+    },
+    {
+      "componentId": 43082,
+      "class": "SlotInputShelfController",
+      "goId": 12024
+    },
+    {
+      "componentId": 43088,
+      "class": "SlotInputShelfController",
+      "goId": 12094
+    },
+    {
+      "componentId": 43097,
+      "class": "SlotInputShelfController",
+      "goId": 10949
+    },
+    {
+      "componentId": 43098,
+      "class": "SlotInputShelfController",
+      "goId": 10937
+    },
+    {
+      "componentId": 43099,
+      "class": "SlotInputShelfController",
+      "goId": 10963
+    },
+    {
+      "componentId": 43113,
+      "class": "SlotInputShelfController",
+      "goId": 6413
+    },
+    {
+      "componentId": 43120,
+      "class": "MatShelfController",
+      "goId": 13481
+    },
+    {
+      "componentId": 43135,
+      "class": "SlotInputShelfController",
+      "goId": 2704
+    },
+    {
+      "componentId": 43152,
+      "class": "SlotInputShelfController",
+      "goId": 11292
+    },
+    {
+      "componentId": 43172,
+      "class": "SlotInputShelfController",
+      "goId": 1252
+    },
+    {
+      "componentId": 43174,
+      "class": "SlotInputShelfController",
+      "goId": 3148
+    },
+    {
+      "componentId": 43178,
+      "class": "SlotInputShelfController",
+      "goId": 6052
+    },
+    {
+      "componentId": 43192,
+      "class": "SlotInputShelfController",
+      "goId": 12710
+    },
+    {
+      "componentId": 43198,
+      "class": "SlotInputShelfController",
+      "goId": 5456
+    },
+    {
+      "componentId": 43201,
+      "class": "SlotInputShelfController",
+      "goId": 1850
+    },
+    {
+      "componentId": 43206,
+      "class": "SlotInputShelfController",
+      "goId": 6115
+    },
+    {
+      "componentId": 43207,
+      "class": "SlotInputShelfController",
+      "goId": 6116
+    },
+    {
+      "componentId": 43291,
+      "class": "SlotInputShelfController",
+      "goId": 3754
+    },
+    {
+      "componentId": 43294,
+      "class": "MatShelfController",
+      "goId": 12005
+    },
+    {
+      "componentId": 43315,
+      "class": "SlotInputShelfController",
+      "goId": 5464
+    },
+    {
+      "componentId": 43328,
+      "class": "MatShelfController",
+      "goId": 12096
+    },
+    {
+      "componentId": 43349,
+      "class": "SlotInputShelfController",
+      "goId": 3149
+    },
+    {
+      "componentId": 43352,
+      "class": "SlotInputShelfController",
+      "goId": 5542
+    },
+    {
+      "componentId": 43363,
+      "class": "SlotInputShelfController",
+      "goId": 1373
+    },
+    {
+      "componentId": 43364,
+      "class": "MatShelfController",
+      "goId": 7443
+    },
+    {
+      "componentId": 43400,
+      "class": "SlotInputShelfController",
+      "goId": 10163
+    },
+    {
+      "componentId": 43500,
+      "class": "FactoryInputProduceController",
+      "goId": 12464
+    },
+    {
+      "componentId": 43503,
+      "class": "SlotInputShelfController",
+      "goId": 2378
+    },
+    {
+      "componentId": 43504,
+      "class": "SlotInputShelfController",
+      "goId": 2379
+    },
+    {
+      "componentId": 43513,
+      "class": "SlotInputShelfController",
+      "goId": 13677
+    },
+    {
+      "componentId": 43527,
+      "class": "SlotInputShelfController",
+      "goId": 10168
+    },
+    {
+      "componentId": 43590,
+      "class": "SlotInputShelfController",
+      "goId": 2202
+    },
+    {
+      "componentId": 43608,
+      "class": "CashierController",
+      "goId": 7118
+    },
+    {
+      "componentId": 43618,
+      "class": "SlotInputShelfController",
+      "goId": 4807
+    },
+    {
+      "componentId": 43655,
+      "class": "MatShelfController",
+      "goId": 12721
+    },
+    {
+      "componentId": 43662,
+      "class": "SlotInputShelfController",
+      "goId": 12141
+    },
+    {
+      "componentId": 43663,
+      "class": "SlotInputShelfController",
+      "goId": 12717
+    },
+    {
+      "componentId": 43682,
+      "class": "CashierController",
+      "goId": 1205
+    },
+    {
+      "componentId": 43726,
+      "class": "CashierController",
+      "goId": 8884
+    },
+    {
+      "componentId": 43735,
+      "class": "SlotInputShelfController",
+      "goId": 1029
+    },
+    {
+      "componentId": 43740,
+      "class": "SlotInputShelfController",
+      "goId": 5670
+    },
+    {
+      "componentId": 43850,
+      "class": "SlotInputShelfController",
+      "goId": 811
+    },
+    {
+      "componentId": 43860,
+      "class": "MatShelfController",
+      "goId": 12038
+    },
+    {
+      "componentId": 43869,
+      "class": "SlotInputShelfController",
+      "goId": 2307
+    },
+    {
+      "componentId": 43907,
+      "class": "SlotInputShelfController",
+      "goId": 5303
+    },
+    {
+      "componentId": 43908,
+      "class": "SlotInputShelfController",
+      "goId": 5302
+    },
+    {
+      "componentId": 43916,
+      "class": "SlotInputShelfController",
+      "goId": 2653
+    },
+    {
+      "componentId": 43945,
+      "class": "SlotInputShelfController",
+      "goId": 1280
+    },
+    {
+      "componentId": 43949,
+      "class": "SlotInputShelfController",
+      "goId": 2182
+    },
+    {
+      "componentId": 43950,
+      "class": "SlotInputShelfController",
+      "goId": 2181
+    },
+    {
+      "componentId": 43958,
+      "class": "SlotInputShelfController",
+      "goId": 4800
+    },
+    {
+      "componentId": 43961,
+      "class": "SlotInputShelfController",
+      "goId": 5198
+    },
+    {
+      "componentId": 43995,
+      "class": "SlotInputShelfController",
+      "goId": 4808
+    },
+    {
+      "componentId": 44001,
+      "class": "SlotInputShelfController",
+      "goId": 4802
+    },
+    {
+      "componentId": 44008,
+      "class": "SlotInputShelfController",
+      "goId": 12263
+    },
+    {
+      "componentId": 44035,
+      "class": "SlotInputShelfController",
+      "goId": 12009
+    },
+    {
+      "componentId": 44042,
+      "class": "SlotInputShelfController",
+      "goId": 12185
+    },
+    {
+      "componentId": 44053,
+      "class": "SlotInputShelfController",
+      "goId": 10957
+    },
+    {
+      "componentId": 44054,
+      "class": "SlotInputShelfController",
+      "goId": 10952
+    },
+    {
+      "componentId": 44055,
+      "class": "SlotInputShelfController",
+      "goId": 10942
+    },
+    {
+      "componentId": 44065,
+      "class": "SlotInputShelfController",
+      "goId": 3154
+    },
+    {
+      "componentId": 44067,
+      "class": "SlotInputShelfController",
+      "goId": 2765
+    },
+    {
+      "componentId": 44068,
+      "class": "WorkerCashierController",
+      "goId": 13877
+    },
+    {
+      "componentId": 44094,
+      "class": "SlotInputShelfController",
+      "goId": 3156
+    },
+    {
+      "componentId": 44143,
+      "class": "CashierController",
+      "goId": 1066
+    }
+  ]
+}

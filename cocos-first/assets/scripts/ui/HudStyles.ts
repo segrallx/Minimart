@@ -54,8 +54,9 @@ export const HUD_CSS = `
   display: flex;
   align-items: center;
   gap: 2px;
-  background: #fff7e9ef;
-  border-radius: 15px;
+  background: #626f783b;
+  border: 2px solid #6269794d;
+  border-radius: 14px;
   padding: 2px 7px 2px 4px;
   min-width: 70px;
   white-space: nowrap;
@@ -82,29 +83,50 @@ export const HUD_CSS = `
   left: max(10px, env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 8px;
+  padding: 6px 3px;
+  border: 2px solid #62697955;
+  border-radius: 14px;
+  background: #626f7833;
 }
 .mm-side-tools button {
   width: clamp(44px, 5.55vh, 60px);
   height: clamp(48px, 6.1vh, 66px);
-  border-radius: 10px;
+  border-radius: 6px;
   display: grid;
   place-items: center;
   padding: 5px;
-  box-shadow:
-    0 4px 0 #0002,
-    inset 0 2px 0 #ffffff33;
+  box-shadow: none;
 }
-.mm-side-tools svg {
+.mm-tool-icon {
   width: 100%;
   height: 100%;
-  overflow: visible;
+  object-fit: contain;
+  pointer-events: none;
 }
 .mm-gear {
-  background: linear-gradient(#bd89f5, #ab77e9);
+  background: transparent;
 }
 .mm-worker {
-  background: linear-gradient(#82e777, #52ce5b);
+  background: transparent;
+}
+.mm-camera-task {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(48vw, 280px);
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: #c5e88b;
+  box-shadow: 0 3px 0 #64954a;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.25;
+}
+#mm-hud .mm-camera-task:active {
+  transform: translate(-50%, 2px);
 }
 .mm-toast {
   position: absolute;
@@ -123,6 +145,35 @@ export const HUD_CSS = `
   transition:
     opacity 0.15s,
     transform 0.15s;
+}
+.mm-scene-picker {
+  margin-top: 16px;
+  border-top: 1px solid #ded3e5;
+  padding-top: 12px;
+}
+.mm-scene-picker h3 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+.mm-scene-picker p {
+  font-size: 12px;
+  color: #675273;
+  line-height: 1.5;
+}
+.mm-scene-picker > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.mm-scene-picker button {
+  padding: 10px 8px;
+  border-radius: 9px;
+  background: #e9def2;
+}
+.mm-scene-picker button[aria-current="true"] {
+  background: #d9edcc;
+  color: #39582c;
+  opacity: 1;
 }
 .mm-toast.is-visible {
   opacity: 1;

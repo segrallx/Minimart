@@ -1,0 +1,808 @@
+{
+  "source": "com.KisekiGames.smart 1.89.5 level1 + ARM64 native + global metadata",
+  "libSha256": "cc1f53c9e3f45c6b7a1b2744fef99b7a86487b451e240f5497438d1fd24a6707",
+  "cameraController": {
+    "componentId": 28482,
+    "highlight_duration": 2.0,
+    "shouldDisableUICam": false
+  },
+  "activations": [
+    {
+      "componentId": 24209,
+      "class": "MatSpecialConditionActivateController",
+      "name": "Mat_Activate_Cashier",
+      "rawSha256": "b0ae6eb6c4efc6d2425cd950965147219c86e9eb93cd78607bca3240e370b130",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24216,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Egg_Shelf",
+      "rawSha256": "ffa3e781dc9527845154a4856b54fc4de5fc7ff340fe8c61d76e74deddad181a",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24217,
+      "class": "MatUnlockUpgradeController",
+      "name": "Mat_Unlock_Worker_ShelfA",
+      "rawSha256": "e7804f17899747fd497c514daa6c1b2b1fc7456e356be7e907a35bb439d141c5",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 5262,
+        "transformId": 13115,
+        "name": "_Worker_ShelfA",
+        "path": "PROGRESS MANAGER/_Worker_ShelfA",
+        "position": [
+          -9.5,
+          0.0,
+          55.0
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24229,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Wheat_Shelf",
+      "rawSha256": "31b2b2bf99f6fcd7d9d4f5edd14f8b0767c018780d53c78723b6df857df7dab7",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24230,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Wheat8",
+      "rawSha256": "673900b006c768f0e7fc3422c0927ace694c09fe285831177e9643c5b2d908d5",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24237,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Wheat12",
+      "rawSha256": "431d6ccd58d1018278b15672363471cf8fedb03265b115ad12df56a0e07a5829",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24243,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Tomato2",
+      "rawSha256": "edecdd73029197910179a57c02ff4e6aa3b72e00f95625617dccba264bd41788",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 124,
+        "transformId": 8842,
+        "name": "Mat_Activate_Egg_Shelf",
+        "path": "PROGRESS MANAGER/CURRENT/Mat_Activate_Egg_Shelf",
+        "position": [
+          -5.199999809265137,
+          0.0,
+          10.0
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24249,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_StoreTile2",
+      "rawSha256": "de86231eef4b0711b01090f609e6aa5c8763b3c0526e5196ac6367f12f0854f0",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24255,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Chicken2",
+      "rawSha256": "acde749c26f6352b0823a86dee81f0799eef41a113a5c4fc270be39480ac0721",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24259,
+      "class": "MatUnlockUpgradeController",
+      "name": "Mat_Unlock_Worker_FarmerA",
+      "rawSha256": "d4c8971048538f31c63d5f0d4aaae757777e9dba29e4198a9cd3d682fe8196ba",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 8397,
+        "transformId": 15361,
+        "name": "_Worker_FarmerA",
+        "path": "PROGRESS MANAGER/_Worker_FarmerA",
+        "position": [
+          50.79999923706055,
+          0.0,
+          -70.19999694824219
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24260,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Oven_Tabletop",
+      "rawSha256": "e6ae955c75defa48a66a5356b695e4272e4541703518cafac45982947b84d875",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 5765,
+        "transformId": 13537,
+        "name": "Mat_Activate_NextMart",
+        "path": "PROGRESS MANAGER/CURRENT/Mat_Activate_NextMart",
+        "position": [
+          91.0,
+          0.0,
+          32.5
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24302,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_TomatoSauce_Shelf",
+      "rawSha256": "849e29a66e97a59cdef2ba3d85e8ec07adf4a26d66c609d53bcca2dfc3716a6d",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 380,
+        "transformId": 9089,
+        "name": "Mat_Activate_Blender",
+        "path": "PROGRESS MANAGER/CURRENT/Mat_Activate_Blender",
+        "position": [
+          32.0,
+          0.0,
+          32.0
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24309,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_FlourBag_Shelf",
+      "rawSha256": "e6570c6e99c1ea1e6c168e21653875a3dd600561924c49ca320a2f5bf82bc787",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24314,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Wheat6",
+      "rawSha256": "d478d070abb9daecb22a3b9d17860572824217aaeedccad61214d4b66c76bda0",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24324,
+      "class": "MatUnlockUpgradeController",
+      "name": "Mat_Unlock_Worker_ShelfB",
+      "rawSha256": "4d583f810630ec10750467a2a0bb01ee4076700f4af0ea78a2403d87a28ca8ca",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 2995,
+        "transformId": 11288,
+        "name": "_Worker_ShelfB",
+        "path": "PROGRESS MANAGER/_Worker_ShelfB",
+        "position": [
+          87.5,
+          0.0,
+          55.0
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24340,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_WheatMill",
+      "rawSha256": "aaeb2402d577a65927e3e27467521fb624ceb0610f6cb9539f739fd057cbf2f8",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24344,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Wheat4",
+      "rawSha256": "ab52201c0bd187ee20215d8c276b0838fa4442985c10db74bc6a38b92b5776b5",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24348,
+      "class": "MatUnlockUpgradeController",
+      "name": "Mat_Unlock_Worker_ChefA",
+      "rawSha256": "2be7a69fd7133bfdfdd0ceb736474e15d608375c791d8463e556c8e4e76faa02",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 2206,
+        "transformId": 10586,
+        "name": "_Worker_ChefA",
+        "path": "PROGRESS MANAGER/_Worker_ChefA",
+        "position": [
+          91.30000305175781,
+          0.0,
+          56.79999923706055
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24358,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Wheat3",
+      "rawSha256": "365af606a5e95779c6fb9aadc8f303c866dca508648922b38f2d2a2e064a19b7",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 378,
+        "transformId": 9087,
+        "name": "Mat_Activate_Fridge_Shelf",
+        "path": "PROGRESS MANAGER/CURRENT/Mat_Activate_Fridge_Shelf",
+        "position": [
+          62.5,
+          0.0,
+          32.400001525878906
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24360,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Wheat11",
+      "rawSha256": "c6c217a61a1964170f55b194ecadd4dc68c9d36792a20df171355cdfda57ff12",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24361,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Tomato",
+      "rawSha256": "5cc10a3ebb676c22313cbc9d7913dcfdc5e06cb7db2be988646671f716033d98",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24362,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Wheat7",
+      "rawSha256": "48bd327629db6489953a8a2945d92efdff29cfb97376c80952813b5a962ac745",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24369,
+      "class": "MatUnlockUpgradeController",
+      "name": "Mat_Unlock_Worker_CashierA",
+      "rawSha256": "ed0e9d2c95554d6500553c8369a739960b2dbfe46be387f5ccf1caa2eb4240e1",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 8760,
+        "transformId": 15679,
+        "name": "_Worker_CashierA",
+        "path": "PROGRESS MANAGER/_Worker_CashierA",
+        "position": [
+          -2.5,
+          0.0,
+          55.0
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24382,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Chicken",
+      "rawSha256": "1eee47b86c7c7cfe129afe58bdd35a3d7ba4305348fe6ae82d2f337a74ae8074",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 127,
+        "transformId": 8845,
+        "name": "Mat_Unlock_Worker_ShelfA",
+        "path": "PROGRESS MANAGER/CURRENT/Mat_Unlock_Worker_ShelfA",
+        "position": [
+          -5.0,
+          0.0,
+          -51.0
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24390,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Tomato4",
+      "rawSha256": "1fb1b977346cd0ad7f60925011d09861450050bb98ce9ef9bcfa2846288edc9e",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24397,
+      "class": "MatUnlockUpgradeController",
+      "name": "Mat_Unlock_Worker_CashierB",
+      "rawSha256": "48f2d4f1a9e7be145e6d4b36b0e229ae38e1f02a053b3deb8f5e7254da337df0",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 6747,
+        "transformId": 14211,
+        "name": "_Worker_CashierB",
+        "path": "PROGRESS MANAGER/_Worker_CashierB",
+        "position": [
+          94.5,
+          0.0,
+          55.0
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24414,
+      "class": "MatSpecialConditionActivateController",
+      "name": "Mat_Activate_Tomato_Shelf",
+      "rawSha256": "056055cf53b5c53993c835e1dc430bd352e45e2bd850d0459c6171b4f390feef",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24423,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_StoreTile1",
+      "rawSha256": "656251d07da3278e300f5454a10c62d12266359a516a13fcf510c91b6129eb7b",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24430,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Wheat10",
+      "rawSha256": "d64c5123c327ccbdce2feb7971e2d06670519441e3cb1070e7efae1bf526b4b5",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24435,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Fridge_Shelf",
+      "rawSha256": "74a2d18ebe0c2ff5b0ab3fbbee25473bcff54ec0807df74e89b12f28b8dfe00c",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 440,
+        "transformId": 9146,
+        "name": "Mat_Activate_Cow",
+        "path": "PROGRESS MANAGER/CURRENT/Mat_Activate_Cow",
+        "position": [
+          73.0,
+          0.0,
+          -38.0
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24438,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Blender",
+      "rawSha256": "381a894dec437d1e6be3b52b95ea794426f623de515b46e3437b872c114eeb05",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 303,
+        "transformId": 9014,
+        "name": "Mat_Unlock_Worker_CashierA",
+        "path": "PROGRESS MANAGER/CURRENT/Mat_Unlock_Worker_CashierA",
+        "position": [
+          -3.0,
+          0.0,
+          -10.0
+        ]
+      },
+      "secondObjectToHighlight": {
+        "gameObjectId": 366,
+        "transformId": 9076,
+        "name": "Mat_Activate_StoreTile1",
+        "path": "PROGRESS MANAGER/CURRENT/Mat_Activate_StoreTile1",
+        "position": [
+          49.5,
+          0.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "componentId": 24441,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Wheat2",
+      "rawSha256": "8fe2205e139159e1c00cb71d0f3acadd41627193dc5f58bbaa1b895afe91f3ca",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24453,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Bread_Shelf",
+      "rawSha256": "6d742f7ac4b87885d0f7cafffc030ee13df8d58dccbacc8c1ee94492adbc2f73",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24467,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Wheat5",
+      "rawSha256": "4cf87c1d3302a9f321679e416828044434fe856119094fd85f9de828c25605e7",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24479,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Wheat9",
+      "rawSha256": "ec5c33a007663ea44d30c5b24bbe04a6a37bb0907466d987ad302d60376e6e6d",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 273,
+        "transformId": 8985,
+        "name": "Mat_Unlock_Worker_ChefA",
+        "path": "PROGRESS MANAGER/CURRENT/Mat_Unlock_Worker_ChefA",
+        "position": [
+          20.0,
+          0.0,
+          -51.0
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24495,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Cow",
+      "rawSha256": "642f769344c9d08ea5996bc45ec45759d0e67025b4e93e8cddc965b1a7682a6e",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 175,
+        "transformId": 8891,
+        "name": "Mat_Unlock_Worker_FarmerA",
+        "path": "PROGRESS MANAGER/CURRENT/Mat_Unlock_Worker_FarmerA",
+        "position": [
+          65.0,
+          0.0,
+          -51.0
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24500,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Cashier_Desk_2",
+      "rawSha256": "22a4318305b4a5b60c97baabb423560c29ce2f46887b8051b1e5346fba367045",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24511,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Tomato3",
+      "rawSha256": "8abb58ffafdc0eb40e048330cc151ab0a4aecabd2c76f5722873e48be55001b4",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24517,
+      "class": "MatActivateController",
+      "name": "Mat_Activate_Plant_Wheat1",
+      "rawSha256": "adcd36c55022857ee13c52ecb24696c93c94127015cdf5551b4ecc956f374ffb",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24818,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Cafe",
+      "rawSha256": "8ec53da1b2861c171ce1c3241b35850b6923bb5a49031f667b4cfeb3315e4e2c",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 24874,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Playground",
+      "rawSha256": "52aa2d1c5856453e63e86679efc3167ab87c817820c14d901b650e09bbd3a423",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 25203,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Bank",
+      "rawSha256": "0cd65a14275dc2e649f97d167dea0043319c6fbde16254cb0012eff1ac0eaac7",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 25333,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Mart",
+      "rawSha256": "4a26abed48f14bd3109f87869247685ed7e74f894211b5e892c4a6f8316ada07",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 25563,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_School",
+      "rawSha256": "620d213c496d211ccdf4e1d0f65b978674755e30bdbb95b518fc6df998cde89d",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 25828,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Park (2)",
+      "rawSha256": "e28927eb0a715d258ba366bfcd00675eff96447f1af6237ed202d2c4470d7c10",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 26217,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Houses (1)",
+      "rawSha256": "a46d797b32a7a974c2e3806ebc46689a5d5dd42241a209af111f015cfa69d47f",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 26387,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Playground",
+      "rawSha256": "dcf0d17273aa0296e696d4bc73220f94e8e311a1a26092f1fe4f450a5f991739",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 26534,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Houses",
+      "rawSha256": "3e2de2de88f2c52c26d99832bbe4e95f0fcbe5baaff663d123414ce4d14c6559",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 26843,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Park (2)",
+      "rawSha256": "7c8f9f7d1e46a3fb10c225339d52abe91d8fe42961758786129797289a932e3f",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 27100,
+      "class": "MatUnlockUpgradeController",
+      "name": "Mat_Activate_NextMart",
+      "rawSha256": "a59839edf680c85541871c5e192964bd8ffa3384ca2c552a182205958becf3c6",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": {
+        "gameObjectId": 797,
+        "transformId": 9423,
+        "name": "Mat_NextMart",
+        "path": "PROGRESS MANAGER/Mat_NextMart",
+        "position": [
+          91.0,
+          0.0,
+          62.0
+        ]
+      },
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 27283,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Park",
+      "rawSha256": "d4ec9b2436675892eb897e54fa3832b260a1dac22c8dec13d3cf6fa478d7dff9",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 27318,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Pizzeria",
+      "rawSha256": "7f8855f9d6258342dd8f95361a6ab6d8902448f90807cc0d9abdf1b758b26b68",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 28083,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Park (3)",
+      "rawSha256": "1dc14de6d64e85451c04edc2098f2fda2a3b8a9c1cb8e152b099ccbf0c6ac167",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 28202,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Park",
+      "rawSha256": "d295e79de332f03426127df36b490b02d0d1eb8e887aa46b16c3f6298c4c4d97",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 28453,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Houses (1)",
+      "rawSha256": "c314ab7f8cec20e77dff1c9c9025665e116e9492e8f7fbaa6f948eb82ee6f4af",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 28494,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_Houses",
+      "rawSha256": "1a0e12458f1d01d2fb59917aab600bebe191fd82226d5ceaf0ac15c0de57a22d",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    },
+    {
+      "componentId": 28637,
+      "class": "CityMapActivateController",
+      "name": "Mat_Activate_School",
+      "rawSha256": "2bc1e1be83b2afcb84f1aa6d1562564d43724a60204ba9352b1d25f82b560b1e",
+      "forceDisableObjectToHighlight": false,
+      "unlockSectionId": 0,
+      "unlockExpansionLevel": 0,
+      "objectToHighlight": null,
+      "secondObjectToHighlight": null
+    }
+  ]
+}

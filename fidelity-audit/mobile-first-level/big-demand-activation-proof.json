@@ -1,0 +1,33 @@
+{
+  "scene": "Big_Store_1 / level21",
+  "nativeLibrary": "work/native/lib/arm64-v8a/libil2cpp.so",
+  "nativeSHA256": "cc1f53c9e3f45c6b7a1b2744fef99b7a86487b451e240f5497438d1fd24a6707",
+  "method": "CustomerManager.SetNextCustomerDemand",
+  "rva": "0x2076c90",
+  "remoteConfigCall": {
+    "global": "0x48db7d0",
+    "metadataUsageKind": "MethodRef",
+    "methodSpecIndex": 10039,
+    "methodDefIndex": 40159,
+    "methodDefName": "get_Value",
+    "classInstIndex": 808,
+    "genericType": "__Funflare.Scripts.RemoteConfigsSO.RC_PatienceTimerData",
+    "genericTypeDefIndex": 5876,
+    "genericIl2CppType": "0x4aa9138"
+  },
+  "activation": "(RC_PatienceTimerData.isEnabled && martIndex >= reactivePatienceStartingMart) || DecorDatabase.IsDecorMenuEnabled(SceneName)",
+  "martIndex": "MartOrder.IndexOfSceneName(VirtualName)+1",
+  "apkDefault": {
+    "isEnabled": true,
+    "reactivePatienceStartingMart": 1,
+    "customerItemWaitTime": 3,
+    "customerItemPatienceTime": 10
+  },
+  "resultForFirstMart": "SetProceduralDemand from the first customer; serialized legacy thresholds do not control default branch",
+  "scope": "APK bundled default config; no claim about live server override",
+  "evidence": [
+    "../camera-state/remote-config-decoded.json",
+    "big-customer-demand-selection-native.txt",
+    "big-demand-activation-native.txt"
+  ]
+}

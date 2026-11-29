@@ -1,0 +1,576 @@
+[
+  {
+    "componentId": 24263,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 178
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "buttonColor": {
+        "r": 0.0,
+        "g": 0.8980392217636108,
+        "b": 0.9607843160629272,
+        "a": 1.0
+      },
+      "taskDescription": "",
+      "eventListener": "waitForTomatoes",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 9001
+      },
+      "triggerAmount": 1,
+      "taskActionType": 8
+    }
+  },
+  {
+    "componentId": 24264,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 181
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 47,
+        "m_PathID": 1
+      },
+      "buttonColor": {
+        "r": 0.9450980424880981,
+        "g": 0.6705882549285889,
+        "b": 0.4313725531101227,
+        "a": 1.0
+      },
+      "taskDescription": "Shelf tomatoes",
+      "eventListener": "ServeTomatoes",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 10201
+      },
+      "triggerAmount": 1,
+      "taskActionType": 4
+    }
+  },
+  {
+    "componentId": 24311,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 230
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "buttonColor": {
+        "r": 0.0,
+        "g": 0.8980392217636108,
+        "b": 0.9607843160629272,
+        "a": 1.0
+      },
+      "taskDescription": "",
+      "eventListener": "waitForChicken",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 9027
+      },
+      "triggerAmount": 1,
+      "taskActionType": 8
+    }
+  },
+  {
+    "componentId": 24313,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 233
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 49,
+        "m_PathID": 1
+      },
+      "buttonColor": {
+        "r": 0.9607843160629272,
+        "g": 0.7176470756530762,
+        "b": 0.0,
+        "a": 1.0
+      },
+      "taskDescription": "Shelf eggs",
+      "eventListener": "serveEgg",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 14720
+      },
+      "triggerAmount": 1,
+      "taskActionType": 4
+    }
+  },
+  {
+    "componentId": 24319,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 240
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 39,
+        "m_PathID": 2
+      },
+      "buttonColor": {
+        "r": 0.9607843160629272,
+        "g": 0.7176470756530762,
+        "b": 0.0,
+        "a": 1.0
+      },
+      "taskDescription": "Feed chicken",
+      "eventListener": "feedChicken",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 10494
+      },
+      "triggerAmount": 1,
+      "taskActionType": 2
+    }
+  },
+  {
+    "componentId": 24366,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 300
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 5,
+        "m_PathID": 117
+      },
+      "buttonColor": {
+        "r": 0.545098066329956,
+        "g": 0.8980392813682556,
+        "b": 0.43529415130615234,
+        "a": 1.0
+      },
+      "taskDescription": "Upgrade your carry",
+      "eventListener": "PlayerCash",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 12600
+      },
+      "triggerAmount": 15,
+      "taskActionType": 12
+    }
+  },
+  {
+    "componentId": 24373,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 309
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 5,
+        "m_PathID": 100
+      },
+      "buttonColor": {
+        "r": 0.40000003576278687,
+        "g": 0.9372549653053284,
+        "b": 0.7254902124404907,
+        "a": 1.0
+      },
+      "taskDescription": "Checkout customer",
+      "eventListener": "waitingForCustomerQueue",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 9923
+      },
+      "triggerAmount": 1,
+      "taskActionType": 6
+    }
+  },
+  {
+    "componentId": 24399,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 337
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 16,
+        "m_PathID": 1
+      },
+      "buttonColor": {
+        "r": 0.6264748573303223,
+        "g": 0.6705882549285889,
+        "b": 0.4090588390827179,
+        "a": 1.0
+      },
+      "taskDescription": "Pick up sauces",
+      "eventListener": "pickUpSauces",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 11302
+      },
+      "triggerAmount": 1,
+      "taskActionType": 1
+    }
+  },
+  {
+    "componentId": 24404,
+    "class": "TaskManager",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 344
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 24561844224
+      },
+      "m_Name": "",
+      "activateSmartTaskAfterIndex": 0
+    }
+  },
+  {
+    "componentId": 24405,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 345
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 5,
+        "m_PathID": 117
+      },
+      "buttonColor": {
+        "r": 0.545098066329956,
+        "g": 0.8980392813682556,
+        "b": 0.43529415130615234,
+        "a": 1.0
+      },
+      "taskDescription": "Upgrade your carry",
+      "eventListener": "upgradePlayerStack",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 12600
+      },
+      "triggerAmount": 1,
+      "taskActionType": 9
+    }
+  },
+  {
+    "componentId": 24407,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 347
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 16,
+        "m_PathID": 1
+      },
+      "buttonColor": {
+        "r": 0.5803921818733215,
+        "g": 0.8627451658248901,
+        "b": 0.3450980484485626,
+        "a": 1.0
+      },
+      "taskDescription": "Shelf tomato sauces",
+      "eventListener": "serveSauces",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 11417
+      },
+      "triggerAmount": 1,
+      "taskActionType": 4
+    }
+  },
+  {
+    "componentId": 24432,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 375
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 46,
+        "m_PathID": 2
+      },
+      "buttonColor": {
+        "r": 0.6172393560409546,
+        "g": 0.8301886916160583,
+        "b": 0.23104308545589447,
+        "a": 1.0
+      },
+      "taskDescription": "Pick tomatoes",
+      "eventListener": "pickUpTomatoes",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 14859
+      },
+      "triggerAmount": 1,
+      "taskActionType": 1
+    }
+  },
+  {
+    "componentId": 24449,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 394
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 49,
+        "m_PathID": 1
+      },
+      "buttonColor": {
+        "r": 0.9607843160629272,
+        "g": 0.7176470756530762,
+        "b": 0.0,
+        "a": 1.0
+      },
+      "taskDescription": "Pick up eggs",
+      "eventListener": "pickUpEgg",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 10488
+      },
+      "triggerAmount": 1,
+      "taskActionType": 1
+    }
+  },
+  {
+    "componentId": 24457,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 404
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 40,
+        "m_PathID": 2
+      },
+      "buttonColor": {
+        "r": 0.2464117854833603,
+        "g": 0.7337626814842224,
+        "b": 0.8352941274642944,
+        "a": 1.0
+      },
+      "taskDescription": "Blend tomatoes",
+      "eventListener": "blendTomatoes",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 10822
+      },
+      "triggerAmount": 1,
+      "taskActionType": 2
+    }
+  },
+  {
+    "componentId": 24491,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 433
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "buttonColor": {
+        "r": 0.0,
+        "g": 0.8980392217636108,
+        "b": 0.9607843160629272,
+        "a": 1.0
+      },
+      "taskDescription": "",
+      "eventListener": "waitForBlender",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 9089
+      },
+      "triggerAmount": 1,
+      "taskActionType": 8
+    }
+  },
+  {
+    "componentId": 24512,
+    "class": "TaskController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 459
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 22582132736
+      },
+      "m_Name": "",
+      "buttonSprite": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "buttonColor": {
+        "r": 0.0,
+        "g": 0.8980392217636108,
+        "b": 0.9607843160629272,
+        "a": 1.0
+      },
+      "taskDescription": "",
+      "eventListener": "waitingForCustomerQueue",
+      "focusTaskTransform": {
+        "m_FileID": 0,
+        "m_PathID": 9923
+      },
+      "triggerAmount": 1,
+      "taskActionType": 7
+    }
+  },
+  {
+    "componentId": 26422,
+    "class": "TaskBannerController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1041
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 56992202752
+      },
+      "m_Name": "",
+      "descriptionTMP": {
+        "m_FileID": 0,
+        "m_PathID": 24062
+      },
+      "progressTMP": {
+        "m_FileID": 0,
+        "m_PathID": 24147
+      },
+      "panelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 22802
+      },
+      "isBannerActive": false,
+      "defaultButtonImage": {
+        "m_FileID": 6,
+        "m_PathID": 1472
+      },
+      "buttonImage": {
+        "m_FileID": 0,
+        "m_PathID": 28130
+      },
+      "buttonColorImage": {
+        "m_FileID": 0,
+        "m_PathID": 27051
+      },
+      "defaultButtonColor": {
+        "r": 0.960784375667572,
+        "g": 0.7176470756530762,
+        "b": 0.0,
+        "a": 1.0
+      }
+    }
+  }
+]

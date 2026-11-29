@@ -529,7 +529,67 @@ const dummy = { positions: [0, 0, 0], normals: [0, 1, 0], uvs: [0, 0], indices: 
 
 class JsonAsset {}
 
-class Texture2D {}
+class Texture2D {
+  /** 记录画布纹理的真实创建尺寸，供地贴资源生命周期测试使用。 */
+  reset(info) {
+    this.info = info;
+  }
+
+  /** 保留上传次数，让测试发现逐帧重画不可变地贴的问题。 */
+  uploadData(source) {
+    this.source = source;
+    this.uploads = (this.uploads || 0) + 1;
+  }
+
+  /** 标记纹理释放，不在无图形设备环境中分配真实 GPU 资源。 */
+  destroy() {
+    this.destroyed = true;
+  }
+}
+
+/** 浏览器图片替身只提供解码就绪事件，图像像素仍交由真实浏览器视觉回归验证。 */
+class BrowserImage {
+  width = 261;
+  height = 261;
+
+  /** 触发与浏览器相同的解码完成边界，让地贴异步加载进入可测试状态。 */
+  set src(value) {
+    this.source = value;
+    this.onload?.();
+  }
+}
+
+/** 为平铺地贴提供最小画布接口，专测仍检查原布局、作者变换和资源释放。 */
+const browserDocument = {
+  fonts: {
+    /** 模拟已加载的原字体，不把无字体的系统回退绘制当作视觉断言。 */
+    async load() {},
+  },
+  /** 构建只记录绘制调用的画布替身，避免测试依赖系统图形设备。 */
+  createElement() {
+    const context = {
+      /** 清空逻辑画布，不保留像素缓冲。 */
+      clearRect() {},
+      /** 保留精灵绘制接口，原裁片与九宫格数值另由资产回归核对。 */
+      drawImage() {},
+      /** 提供稳定字符宽度，使原生自动字号代码真实执行。 */
+      measureText(text) {
+        return { width: text.length * 10 };
+      },
+      /** 模拟原字体黑描边绘制，不伪造像素结果。 */
+      strokeText() {},
+      /** 模拟原字体正面绘制，不伪造像素结果。 */
+      fillText() {},
+    };
+
+    return {
+      /** 同一画布始终返回同一上下文，保持真实资源缓存行为。 */
+      getContext() {
+        return context;
+      },
+    };
+  },
+};
 
 const cc = {
   Node,
@@ -628,6 +688,8 @@ function loadModule(relative, customCC = cc) {
         Map,
         Math,
         Promise,
+        Image: BrowserImage,
+        document: browserDocument,
       },
       { filename },
     );

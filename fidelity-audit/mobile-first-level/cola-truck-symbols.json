@@ -1,0 +1,89 @@
+{
+  "tweenSymbols": [
+    {
+      "rva": "0x215ce74",
+      "class": "DG.Tweening.ShortcutExtensions",
+      "method": "DOLocalMoveZ",
+      "methodDefinitionIndex": 79651
+    },
+    {
+      "rva": "0x2162230",
+      "class": "DG.Tweening.ShortcutExtensions",
+      "method": "DOKill",
+      "methodDefinitionIndex": 79692
+    },
+    {
+      "rva": "0x215d758",
+      "class": "DG.Tweening.ShortcutExtensions",
+      "method": "DOScale",
+      "methodDefinitionIndex": 79656
+    }
+  ],
+  "genericMetadataUsage": {
+    "0x48d1460": {
+      "nativePointer": "0x4a29b80",
+      "encoded": "0xc003bb9f",
+      "genericMethodSpecIndex": 122319,
+      "methodDefinitionIndex": 80028,
+      "method": "SetDelay",
+      "methodSpec": [
+        80028,
+        -1,
+        9311
+      ],
+      "methodSpecTableFileOffset": "0xc439e4"
+    },
+    "0x48d1458": {
+      "nativePointer": "0x4a29bc8",
+      "encoded": "0xc003bbb1",
+      "genericMethodSpecIndex": 122328,
+      "methodDefinitionIndex": 79991,
+      "method": "SetEase",
+      "methodSpec": [
+        79991,
+        -1,
+        3702
+      ],
+      "methodSpecTableFileOffset": "0xc439e4"
+    },
+    "0x48d1450": {
+      "nativePointer": "0x4a29ad0",
+      "encoded": "0xc003bb73",
+      "genericMethodSpecIndex": 122297,
+      "methodDefinitionIndex": 80000,
+      "method": "OnStart",
+      "methodSpec": [
+        80000,
+        -1,
+        3702
+      ],
+      "methodSpecTableFileOffset": "0xc439e4"
+    },
+    "0x48d1448": {
+      "nativePointer": "0x4a29a58",
+      "encoded": "0xc003bb55",
+      "genericMethodSpecIndex": 122282,
+      "methodDefinitionIndex": 80006,
+      "method": "OnComplete",
+      "methodSpec": [
+        80006,
+        -1,
+        3702
+      ],
+      "methodSpecTableFileOffset": "0xc439e4"
+    }
+  },
+  "firstHoldInvoke": {
+    "metadataUsagePointer": "0x48d1aa8",
+    "literal": "letGoOfTruckForFirstTime",
+    "literalIndex": 19447,
+    "delay": 1
+  },
+  "callbackRefs": {
+    "0x48d1ab8": 34821,
+    "0x48d1ac0": 34822,
+    "0x48d1ac8": 34823,
+    "0x48d1ad0": 34824
+  },
+  "source": "原始libil2cpp.so模块method pointers、method specs和global-metadata.dat逐项关联；无需外部文档推测Tween方法名。"
+}

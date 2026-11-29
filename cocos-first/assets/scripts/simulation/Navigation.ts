@@ -79,10 +79,13 @@ export class Navigation {
   }
 
   /** 径向搜索附近可站立点；有限搜索失败时回退关卡玩家出生点。 */
-  nearestFree(point: Point) {
+  nearestFree(
+    point: Point,
+    navigationRadius: number = point.navigationRadius ?? this.game.config.radius,
+  ) {
     const game = this.game;
 
-    if (game.isWalkable(point.x, point.z)) return P(point.x, point.z);
+    if (game.isWalkable(point.x, point.z, navigationRadius)) return P(point.x, point.z);
 
     for (let radius = 1; radius <= 20; radius++)
       for (let i = 0; i < 24; i++) {
@@ -91,7 +94,7 @@ export class Navigation {
           point.z + Math.sin((i * Math.PI) / 12) * radius,
         );
 
-        if (game.isWalkable(p.x, p.z)) return p;
+        if (game.isWalkable(p.x, p.z, navigationRadius)) return p;
       }
 
     return P(game.levelDefinition.playerSpawn.x, game.levelDefinition.playerSpawn.z);
@@ -100,11 +103,12 @@ export class Navigation {
   /** 用当前障碍生成并简化网格 A* 路径；这是平面近似，并非原始 NavMesh。 */
   findPath(from: Point, to: Point) {
     const game = this.game;
+    const radius = from.navigationRadius ?? game.config.radius;
 
-    const start = game._nearestFree(from),
-      goal = game._nearestFree(to);
+    const start = game._nearestFree(from, radius),
+      goal = game._nearestFree(to, radius);
 
-    if (game._clearLine(start, goal)) return [goal];
+    if (game._clearLine(start, goal, radius)) return [goal];
 
     const { minX, maxX, minZ, maxZ } = game.levelDefinition.navigation.bounds;
 
@@ -121,7 +125,7 @@ export class Navigation {
       P(minX + x * step, minZ + z * step);
 
     const free = /** 检查网格中心是否容得下当前半径的角色。 */ (c) =>
-      game.isWalkable(minX + c[0] * step, minZ + c[1] * step);
+      game.isWalkable(minX + c[0] * step, minZ + c[1] * step, radius);
 
     const near = /** 寻找可与实际起终点直连的邻近网格，避免路径首尾穿过障碍。 */ (c, anchor) => {
       const valid = /** 同时验证网格边界、站立空间和锚点连线，确保入口可达。 */ (n) =>
@@ -130,7 +134,7 @@ export class Navigation {
         n[1] >= 0 &&
         n[1] < nz &&
         free(n) &&
-        game._clearLine(anchor, point(n));
+        game._clearLine(anchor, point(n), radius);
 
       if (valid(c)) return c;
 
@@ -158,7 +162,7 @@ export class Navigation {
     const key = /** 把二维网格索引编码为搜索表使用的唯一键。 */ (c) => c[0] + c[1] * nx,
       sid = key(s),
       gid = key(g),
-      cacheKey = `${start.x}:${start.z}:${goal.x}:${goal.z}`;
+      cacheKey = `${radius}:${start.x}:${start.z}:${goal.x}:${goal.z}`;
 
     if (game._navCache.has(cacheKey))
       return game._navCache
@@ -205,7 +209,7 @@ export class Navigation {
 
         if (cc[0] < 0 || cc[1] < 0 || cc[0] >= nx || cc[1] >= nz || !free(cc)) continue;
 
-        if (!game._clearLine(point([cx, cz]), point(cc))) continue;
+        if (!game._clearLine(point([cx, cz]), point(cc), radius)) continue;
 
         const id = key(cc);
 
@@ -238,14 +242,14 @@ export class Navigation {
     for (let i = 0; i < raw.length;) {
       let j = i;
 
-      while (j + 1 < raw.length && game._clearLine(anchor, raw[j + 1])) j++;
+      while (j + 1 < raw.length && game._clearLine(anchor, raw[j + 1], radius)) j++;
 
       path.push(raw[j]);
       anchor = raw[j];
       i = j + 1;
     }
 
-    if (game._clearLine(path[path.length - 1] ?? start, goal)) path.push(goal);
+    if (game._clearLine(path[path.length - 1] ?? start, goal, radius)) path.push(goal);
 
     game._navCache.set(cacheKey, path);
 
@@ -255,10 +259,14 @@ export class Navigation {
   }
 
   /** 检查带角色半径的整段路线是否绕开矩形障碍，而非仅检查端点。 */
-  clearLine(a: Point, b: Point) {
+  clearLine(
+    a: Point,
+    b: Point,
+    navigationRadius: number = a.navigationRadius ?? this.game.config.radius,
+  ) {
     const game = this.game;
 
-    const r = this.game.config.radius,
+    const r = navigationRadius,
       rr = r * r - 1e-7;
 
     if (!game.isWalkable(a.x, a.z, r) || !game.isWalkable(b.x, b.z, r)) return false;
@@ -413,7 +421,17 @@ export class Navigation {
     for (const s of stations) {
       if (!s.active) continue;
 
-      // 当前试玩中作物只作为采集触发点，不阻挡角色移动。
+      if (s.navigationObstacles) {
+        for (const [index, rectangle] of s.navigationObstacles.entries())
+          a.push({
+            id: rectangle.id ?? `${s.id}:obstacle:${index}`,
+            ...this.fitAuthoredObstacle(s, rectangle),
+          });
+
+        continue;
+      }
+
+      // 旧关卡未提供原导航盒的作物仍只作为采集触发点，不阻挡角色移动。
       if (s.kind === 'plant') continue;
 
       // 过宽的货架矩形会挡住已核对的站位；将近似障碍收在原始交易点内侧，
@@ -465,5 +483,63 @@ export class Navigation {
     }
 
     return a;
+  }
+
+  /** 原设施盒保留真实中心与偏移，只对货架和柜台按当前圆形角色半径预留交易点净空。 */
+  private fitAuthoredObstacle(station: any, rectangle: any) {
+    const customerAnchors =
+      station.kind === 'shelf'
+        ? station.customerSlots || []
+        : station.kind === 'cashier'
+          ? station.queueSlots || []
+          : [];
+
+    const anchors = customerAnchors.map(
+      /** 顾客站位按顾客原烘焙半径保留净空，不套用玩家或员工的较小半径。 */ (point: any) => ({
+        point,
+        radius: this.game.config.customerNavigationRadius ?? this.game.config.radius,
+      }),
+    );
+
+    if (station.kind === 'shelf' || station.kind === 'cashier')
+      anchors.push({ point: station.usePoint, radius: this.game.config.radius });
+
+    const x = (rectangle.x1 + rectangle.x2) / 2;
+    const z = (rectangle.z1 + rectangle.z2) / 2;
+    const width = rectangle.x2 - rectangle.x1;
+    const depth = rectangle.z2 - rectangle.z1;
+
+    const clear = /** 检查候选收缩盒与所有真实站位之间能否容纳角色身体。 */ (scale: number) =>
+      anchors.every(
+        /** 每个交易点都必须在碰撞盒外保有相应角色半径及数值余量。 */ ({ point, radius }) =>
+          Math.hypot(
+            point.x - clamp(point.x, x - (width * scale) / 2, x + (width * scale) / 2),
+            point.z - clamp(point.z, z - (depth * scale) / 2, z + (depth * scale) / 2),
+          ) >=
+          radius + 0.05,
+      );
+
+    let scale = 1;
+
+    if (anchors.length && !clear(1)) {
+      let low = 0;
+      let high = 1;
+
+      for (let iteration = 0; iteration < 30; iteration++) {
+        const middle = (low + high) / 2;
+
+        if (clear(middle)) low = middle;
+        else high = middle;
+      }
+
+      scale = low;
+    }
+
+    return {
+      x1: x - (width * scale) / 2,
+      z1: z - (depth * scale) / 2,
+      x2: x + (width * scale) / 2,
+      z2: z + (depth * scale) / 2,
+    };
   }
 }

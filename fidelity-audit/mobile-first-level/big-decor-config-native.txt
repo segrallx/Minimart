@@ -1,0 +1,85 @@
+
+### __Funflare.Scripts.RemoteConfigsSO.DecorMenuRemoteConfigHolder {'index': 40161, 'name': 'get_DecorDataList', 'token': 100669121, 'nargs': 0, 'returnType': 15007, 'rva': 33004008, 'offset': 32987624}
+0x1f799e8 ldr x0, [x0, #0x18] 
+0x1f799ec ret  
+
+### __Funflare.Scripts.RemoteConfigsSO.DecorMenuRemoteConfigHolder {'index': 40162, 'name': 'TryDecorConfigForSceneName', 'token': 100669122, 'nargs': 2, 'returnType': 17216, 'rva': 33004016, 'offset': 32987632}
+0x1f799f0 str x30, [sp, #-0x40]! 
+0x1f799f4 stp x24, x23, [sp, #0x10] 
+0x1f799f8 stp x22, x21, [sp, #0x20] 
+0x1f799fc stp x20, x19, [sp, #0x30] 
+0x1f79a00 adrp x22, #0x4bf1000 
+0x1f79a04 mov x19, x2 
+0x1f79a08 mov x20, x1 
+0x1f79a0c ldrb w8, [x22, #0x961] 
+0x1f79a10 mov x21, x0 
+0x1f79a14 tbnz w8, #0, #0x1f79a38 
+0x1f79a18 adrp x0, #0x48d3000 
+0x1f79a1c ldr x0, [x0, #0xfa8] 
+0x1f79a20 bl #0x1daed30 
+0x1f79a24 adrp x0, #0x48cc000 
+0x1f79a28 ldr x0, [x0, #0x528] 
+0x1f79a2c bl #0x1daed30 
+0x1f79a30 mov w8, #1 
+0x1f79a34 strb w8, [x22, #0x961] 
+0x1f79a38 ldr x8, [x21, #0x18] 
+0x1f79a3c cbz x8, #0x1f79a9c 
+0x1f79a40 adrp x23, #0x48d3000 
+0x1f79a44 mov w22, #4 
+0x1f79a48 ldr x23, [x23, #0xfa8] 
+0x1f79a4c ldr w9, [x8, #0x18] 
+0x1f79a50 sub x24, x22, #4 
+0x1f79a54 cmp w24, w9 
+0x1f79a58 b.ge #0x1f79aa0 
+0x1f79a5c cmp w24, w9 
+0x1f79a60 b.hs #0x1f79b28 
+0x1f79a64 ldr x0, [x8, x22, lsl #3] 
+0x1f79a68 cbz x0, #0x1f79a9c 
+0x1f79a6c ldr x1, [x23] 
+0x1f79a70 bl #0x2d40c34 
+0x1f79a74 cbz x0, #0x1f79a9c 
+0x1f79a78 ldr x0, [x0, #0x18] 
+0x1f79a7c cbz x0, #0x1f79a9c 
+0x1f79a80 mov x1, x20 
+0x1f79a84 mov x2, xzr 
+0x1f79a88 bl #0x3755ff0 
+0x1f79a8c tbnz w0, #0, #0x1f79ac8 
+0x1f79a90 ldr x8, [x21, #0x18] 
+0x1f79a94 add x22, x22, #1 
+0x1f79a98 cbnz x8, #0x1f79a4c 
+0x1f79a9c bl #0x1daefac 
+0x1f79aa0 mov x0, x19 
+0x1f79aa4 mov x1, xzr 
+0x1f79aa8 str xzr, [x19] 
+0x1f79aac bl #0x1daecd4 
+0x1f79ab0 ldp x20, x19, [sp, #0x30] 
+0x1f79ab4 mov w0, wzr 
+0x1f79ab8 ldp x22, x21, [sp, #0x20] 
+0x1f79abc ldp x24, x23, [sp, #0x10] 
+0x1f79ac0 ldr x30, [sp], #0x40 
+0x1f79ac4 ret  
+0x1f79ac8 ldr x8, [x21, #0x18] 
+0x1f79acc cbz x8, #0x1f79a9c 
+0x1f79ad0 ldr w9, [x8, #0x18] 
+0x1f79ad4 cmp w24, w9 
+0x1f79ad8 b.hs #0x1f79b28 
+0x1f79adc ldr x1, [x8, x22, lsl #3] 
+0x1f79ae0 mov x0, x19 
+0x1f79ae4 str x1, [x19] 
+0x1f79ae8 bl #0x1daecd4 
+0x1f79aec adrp x8, #0x48cc000 
+0x1f79af0 ldr x8, [x8, #0x528] 
+0x1f79af4 ldr x19, [x19] 
+0x1f79af8 ldr x0, [x8] 
+0x1f79afc ldr w8, [x0, #0xe4] 
+0x1f79b00 cbnz w8, #0x1f79b08 
+0x1f79b04 bl #0x1daee80 
+0x1f79b08 mov x0, x19 
+0x1f79b0c ldp x20, x19, [sp, #0x30] 
+0x1f79b10 ldp x22, x21, [sp, #0x20] 
+0x1f79b14 mov x1, xzr 
+0x1f79b18 ldp x24, x23, [sp, #0x10] 
+0x1f79b1c mov x2, xzr 
+0x1f79b20 ldr x30, [sp], #0x40 
+0x1f79b24 b #0x436e0b4 UnityEngine.Object.op_Inequality
+0x1f79b28 bl #0x1daefb4 

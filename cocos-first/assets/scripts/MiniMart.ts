@@ -6,6 +6,7 @@ import {
   Color,
   Vec3,
   JsonAsset,
+  AudioClip,
   director,
   view,
   ResolutionPolicy,
@@ -16,15 +17,25 @@ import { Game } from './Game';
 import { Hud } from './Hud';
 import { SceneView } from './SceneView';
 import { FullRunDriver } from './qa/FullRunDriver';
+import { BigStoreRunDriver } from './qa/BigStoreRunDriver';
 import { LevelAuthoring } from './authoring/LevelAuthoring';
 import { CameraRig } from './runtime/CameraRig';
+import { UnlockCameraDirector } from './runtime/UnlockCameraDirector';
+import { ClassicCameraController } from './runtime/ClassicCameraController';
+import type { UnlockCameraTarget } from './runtime/UnlockCameraDirector';
 import { InputController } from './runtime/InputController';
 import { FullscreenControl } from './runtime/FullscreenControl';
+import { GameAudio } from './runtime/GameAudio';
+import {
+  SCENE_CATALOG,
+  reconstructionScene,
+  reconstructionSceneUrl,
+  resolveReconstructionScene,
+} from './level/SceneCatalog';
 import { createWorldLabel, syncWorldLabels, clearWorldLabels } from './runtime/WorldLabelOverlay';
 
 const { ccclass } = _decorator;
 const QA_SLOT = new URLSearchParams(location.search).get('qaSlot') === 'full-run';
-const SAVE = QA_SLOT ? 'mm-cocos-first-qa-full-run' : 'mm-cocos-first-v2-apk';
 
 @ccclass('MiniMart')
 export class MiniMart extends Component {
@@ -39,8 +50,7 @@ export class MiniMart extends Component {
   allMap = false;
   saveClock = 0;
   zoom = 35;
-  audio: any;
-  sound = true;
+  audio: GameAudio;
   listeners: any[] = [];
   labels: HTMLElement;
   labelNodes = new Map<string, any>();
@@ -48,16 +58,89 @@ export class MiniMart extends Component {
   labelScreen = new Vec3();
   levelAuthoring: LevelAuthoring | null = null;
   cameraRig: CameraRig;
+  unlockCamera: UnlockCameraDirector;
+  classicCamera: ClassicCameraController | null = null;
   inputController: InputController;
   fullscreenControl: FullscreenControl;
-  qaDriver: FullRunDriver | null = null;
+  qaDriver: FullRunDriver | BigStoreRunDriver | null = null;
   qaSpeed = 1;
   worldUiAnchors: any = {};
+  sceneInfo = SCENE_CATALOG[0];
+  datasetRoot = 'mm';
+  saveKey = SCENE_CATALOG[0].saveKey;
+  qaHistoryKey = SCENE_CATALOG[0].qaHistoryKey;
+
+  /** 先辨认当前场景和明确 URL 入口，再决定存档键；Editor 直接预览不被跳回旧场景。 */
+  prepareScene(): boolean {
+    const actualName = director.getScene()?.name;
+    const requested = reconstructionScene(new URLSearchParams(location.search).get('scene'));
+
+    this.sceneInfo = resolveReconstructionScene(location.search, actualName);
+    this.saveKey = QA_SLOT ? this.sceneInfo.qaSaveKey : this.sceneInfo.saveKey;
+    this.qaHistoryKey = this.sceneInfo.qaHistoryKey;
+
+    const current = resolveReconstructionScene('', actualName);
+
+    if (requested && current.id !== requested.id) {
+      director.loadScene(
+        requested.sceneName,
+        /** 保留旧 Scene 节点名的资源也归一为入口名；加载失败则明确显示原因。 */ (
+          error,
+          loadedScene,
+        ) => {
+          if (!error) {
+            if (loadedScene) loadedScene.name = requested.sceneName;
+
+            return;
+          }
+
+          console.error('Scene entry could not be loaded', error);
+          const loading = document.querySelector('#mm-loading');
+
+          if (loading) loading.textContent = `场景载入失败：${requested.title}`;
+        },
+      );
+
+      return false;
+    }
+
+    return true;
+  }
+
+  /** 切场景前保存各自进度；同页加载保留全屏状态，成功后再更新可分享入口。 */
+  selectScene(id: string): void {
+    const target = reconstructionScene(id);
+
+    if (!target || target.id === this.sceneInfo.id) return;
+
+    this.save();
+    this.inputController?.cancel();
+    this.ready = false;
+    this.hud?.toast(`正在载入${target.title}…`);
+
+    director.loadScene(
+      target.sceneName,
+      /** 失败时继续当前场景，成功时让新组件按新的 URL 读取独立存档。 */ (error, loadedScene) => {
+        if (error) {
+          this.ready = true;
+          this.hud?.toast('场景载入失败，请检查构建场景列表');
+
+          return;
+        }
+
+        if (loadedScene) loadedScene.name = target.sceneName;
+
+        history.replaceState(null, '', reconstructionSceneUrl(target.id, location.href));
+      },
+    );
+  }
 
   /** 载入场景配置和存档后组装经营、渲染与输入；QA 使用独立存档，避免覆盖正常试玩进度。 */
   async start() {
     try {
-      document.title = 'My Mini Mart · 第一间超市';
+      if (!this.prepareScene()) return;
+
+      document.title = 'My Mini Mart · ' + this.sceneInfo.title;
 
       document
         .querySelectorAll('.header,.footer')
@@ -81,12 +164,43 @@ export class MiniMart extends Component {
       view.resizeWithBrowserSize(true);
       profiler.hideStats();
 
+      this.audio = new GameAudio(
+        /** 由 Creator 解析原包音频地址，使 Editor 预览和静态构建共用同一份资源。 */ (name) =>
+          new Promise<string>(
+            /** 等待音频导入完成后交给音频模块解码，加载错误可在下一次交互重试。 */ (
+              resolve,
+              reject,
+            ) => {
+              resources.load(
+                `mm/audio/${name}`,
+                AudioClip,
+                /** 采用构建后的原生资源地址，避免依赖开发目录或固定文件哈希。 */ (error, clip) =>
+                  error ? reject(error) : resolve(clip.nativeUrl),
+              );
+            },
+          ),
+      );
+
       this.hud = new Hud({
+        audioSettings: this.audio.settings,
+        tap: /** 点击界面按钮使用原版轻触音，不修改经营或移动输入。 */ () => this.beep('move'),
+        sceneOptions: SCENE_CATALOG.map(
+          /** 菜单只读取统一入口表，不维护另一份场景身份或存档规则。 */ (scene) => ({
+            id: scene.id,
+            title: scene.title,
+            current: scene.id === this.sceneInfo.id,
+          }),
+        ),
+        selectScene: /** 由主入口统一处理切换、存档与路由，HUD 只负责展示选择。 */ (id) =>
+          this.selectScene(id),
         action: /* 把菜单指令交给统一动作入口，保持扣费、存档和提示的处理一致。 */ (
           name,
           payload,
         ) => this.action(name, payload),
         move: /* 将辅助导航转为普通寻路输入，同时播放移动反馈。 */ (x, z) => {
+          if (this.unlockCamera?.blocksMovement) return;
+
+          this.unlockCamera?.cancel();
           this.simulation?.moveTo(x, z);
           this.beep('move');
         },
@@ -99,17 +213,21 @@ export class MiniMart extends Component {
 
       const levelDefinition = this.levelAuthoring?.compile();
 
+      this.datasetRoot = levelDefinition?.datasetRoot || this.sceneInfo.datasetRoot;
+
       this.simulation = new Game({
         levelDefinition,
         onEvent: /* 把经营事件同步到提示、音效和原资源反馈，避免各模块重复推进经营状态。 */ (e) => {
           this.hud?.toast(e.text);
           this.beep(e.type);
           this.sceneView?.feedback(e);
+          if (this.classicCamera) this.classicCamera.onEvent(e);
+          else this.unlockCamera?.onEvent(e);
         },
       });
 
       try {
-        const saved = localStorage.getItem(SAVE);
+        const saved = localStorage.getItem(this.saveKey);
 
         if (saved) {
           this.simulation.load(JSON.parse(saved));
@@ -120,16 +238,34 @@ export class MiniMart extends Component {
         console.warn('Save could not be loaded', e);
       }
 
+      const authoredCamera = this.levelAuthoring?.getCamera();
+
       this.cameraRig = new CameraRig(
         this.node,
         this.simulation.levelDefinition?.playerSpawn || { x: 5, z: -45 },
-        this.levelAuthoring?.getCamera(),
+        authoredCamera,
       );
+
+      if (this.sceneInfo.id !== 'store01-classic')
+        this.cameraRig.setOverviewBounds(this.simulation.levelDefinition.navigation.bounds);
+
+      this.unlockCamera = new UnlockCameraDirector(
+        /* 每次展示都读取当前 Editor 编排与员工位置，不保存过期的原版世界坐标。 */ (target) =>
+          this.resolveUnlockCameraTarget(target),
+        this.sceneInfo.id === 'store01-classic'
+          ? this.simulation.levelDefinition.cameraHighlights
+          : this.simulation.levelDefinition.cameraHighlights || {},
+      );
+
+      if (this.sceneInfo.id === 'store01-classic')
+        this.classicCamera = new ClassicCameraController(this.simulation, this.unlockCamera);
 
       this.camera = this.cameraRig.camera;
       this.zoom = this.camera.orthoHeight;
-      this.camera.clearColor = new Color(126, 188, 100, 255);
-      this.sceneView = new SceneView(this.node, this.levelAuthoring);
+
+      if (!authoredCamera) this.camera.clearColor = new Color(126, 188, 100, 255);
+
+      this.sceneView = new SceneView(this.node, this.levelAuthoring, this.datasetRoot);
       await this.sceneView.load();
       await this.sceneView.loadCharacters();
       await this.sceneView.loadProps();
@@ -139,7 +275,7 @@ export class MiniMart extends Component {
         await new Promise<JsonAsset>(
           /* 异步读取原商品与表情图标，载入失败时让启动流程统一处理异常。 */ (resolve, reject) =>
             resources.load(
-              'mm/ui-icons',
+              this.datasetRoot + '/ui-icons',
               JsonAsset,
               /* 将资源加载的错误或图标资源交还等待中的启动流程。 */ (e, a) =>
                 e ? reject(e) : resolve(a),
@@ -147,16 +283,19 @@ export class MiniMart extends Component {
         )
       ).json;
 
-      this.worldUiAnchors = (
-        await new Promise<JsonAsset>(
-          /* 异步读取原世界气泡锚点，保持招聘、原料和满载提示使用资源坐标。 */ (resolve, reject) =>
-            resources.load(
-              'mm/world-ui-anchors',
-              JsonAsset,
-              /* 将锚点资源加载结果交还等待中的启动流程。 */ (e, a) => (e ? reject(e) : resolve(a)),
-            ),
-        )
-      ).json;
+      this.hud.setProductIcons(this.uiIcons);
+
+      const anchorsAsset = await new Promise<JsonAsset>(
+        /* 异步读取原世界气泡锚点，保持招聘、原料和满载提示使用资源坐标。 */ (resolve, reject) =>
+          resources.load(
+            this.datasetRoot + '/world-ui-anchors',
+            JsonAsset,
+            /* 将锚点资源加载结果交还等待中的启动流程。 */ (e, a) => (e ? reject(e) : resolve(a)),
+          ),
+      );
+
+      // JsonAsset 会跨场景缓存；编排矩阵只作用于本实例副本，不能污染返回旧场景时的原坐标。
+      this.worldUiAnchors = JSON.parse(JSON.stringify(anchorsAsset.json));
 
       this.cashIcon = this.uiIcons.cash || '';
       this.applyWorldUiAuthoring();
@@ -170,10 +309,10 @@ export class MiniMart extends Component {
       document.body.appendChild(this.labels);
 
       if (QA_SLOT) {
-        this.qaDriver = new FullRunDriver();
+        this.qaDriver = this.datasetRoot === 'mm' ? new FullRunDriver() : new BigStoreRunDriver();
 
         try {
-          const trace = sessionStorage.getItem('mm-full-run-history');
+          const trace = sessionStorage.getItem(this.qaHistoryKey);
 
           if (trace && this.simulation.state.time > 0) {
             this.qaDriver.history = JSON.parse(trace);
@@ -201,7 +340,7 @@ export class MiniMart extends Component {
         /* 把全屏控制的浏览器限制反馈显示到现有提示层。 */ (message) => this.hud.toast(message),
       );
 
-      this.hud.toast('欢迎开店！拖动移动，双指缩放，右下角进入全屏');
+      this.hud.toast('单指拖动移动 · 轻点寻路 · 双指缩放 · 右侧视角按钮调镜头');
 
       // 保留状态诊断与普通输入入口，便于复现浏览器试玩；经营仍由同一模拟规则推进。
       (window as any).miniMart = {
@@ -228,12 +367,31 @@ export class MiniMart extends Component {
 
     this.inputController = new InputController(canvas, {
       axis: this.hud.axis,
-      blocked: /* 启动未完成、菜单遮挡或暂停时拦住移动输入，防止操作界面时人物继续行走。 */ () =>
-        !this.ready || this.hud.blocksInput || this.simulation.state.paused,
+      blocked: /* 原版展示开始后锁定移动，菜单与暂停也阻止新输入，待播镜头不会被移动吞掉。 */ () =>
+        !this.ready ||
+        this.hud.blocksInput ||
+        this.simulation.state.paused ||
+        this.unlockCamera.blocksMovement,
       moveTo: /* 把画布点击投影到地面，仅对有效交点发出普通寻路目标。 */ (x, y) => {
+        if (this.unlockCamera.blocksMovement) return;
+
         const point = this.cameraRig.groundPoint(x, y, canvas);
 
-        if (point) this.simulation.moveTo(point.x, point.z);
+        if (point) {
+          this.unlockCamera.cancel();
+          this.simulation.moveTo(point.x, point.z);
+          this.beep('move');
+        }
+      },
+      orbit: /* 画面拖动只修改用户相机增量，不再复用角色移动轴。 */ (x, y) =>
+        this.cameraRig.orbit(x, y),
+      orbitStart: /* 开始转镜时停止旧寻路，并让解锁镜头平滑归还控制。 */ () => {
+        this.simulation.cancelMove();
+        this.unlockCamera.cancel();
+      },
+      resetOrbit: /* 恢复 Editor 基准朝向，并平滑结束可能仍在进行的解锁展示。 */ () => {
+        this.cameraRig.resetOrbit();
+        this.unlockCamera.cancel();
       },
       zoom: /* 将滚轮方向换成固定步长缩放，再由统一入口约束镜头范围。 */ (direction) =>
         this.setZoom(this.zoom + direction * 3),
@@ -252,6 +410,83 @@ export class MiniMart extends Component {
       /* 销毁组件时移除离页监听，防止重复组件留下多次存档回调。 */ () =>
         window.removeEventListener('beforeunload', save),
     );
+  }
+
+  /** 按原显式引用解析目标；完成地贴不再展示，招聘展示则跟随实际出生的员工。 */
+  resolveUnlockCameraTarget(target: UnlockCameraTarget) {
+    if (target.kind === 'player') {
+      const player = this.simulation.state.player;
+
+      return { x: player.x, y: player.y || 0, z: player.z };
+    }
+
+    if (target.kind === 'worker') {
+      const worker = this.simulation.state.workers.find(
+        /* 员工使用岗位稳定键定位，避免数组顺序或移动后的位置改变展示对象。 */ (entry) =>
+          entry.jobId === target.id,
+      );
+
+      return worker ? { x: worker.x, y: worker.y || 0, z: worker.z } : null;
+    }
+
+    if (target.kind === 'facility') {
+      const station = this.simulation.station(target.id);
+      const point = target.anchor ? station?.[target.anchor] : station;
+
+      return point ? { x: point.x, y: point.y || 0, z: point.z } : null;
+    }
+
+    if (target.kind === 'landmark') {
+      const authored = this.simulation.levelDefinition.cameraLandmarks?.[target.id];
+
+      if (authored) {
+        const point = new Vec3(authored.x, authored.y || 0, -authored.z);
+        const delta = this.levelAuthoring?.getUnlockPadDelta(target.id);
+
+        if (delta) Vec3.transformMat4(point, point, delta);
+
+        return { x: point.x, y: point.y, z: -point.z };
+      }
+
+      if (this.sceneInfo?.id && this.sceneInfo.id !== 'store01-classic') return null;
+
+      const stage = this.simulation.levelDefinition.stages.find(
+        /* 下一商店入口附属于其付费地贴，保留作者调整后的相对关系。 */ (entry) =>
+          entry.id === target.id,
+      );
+
+      if (!stage) return null;
+
+      if (this.levelAuthoring) {
+        const point = new Vec3(91, 0, -62);
+
+        Vec3.transformMat4(point, point, this.levelAuthoring.getUnlockPadDelta(target.id));
+
+        return { x: point.x, y: point.y, z: -point.z };
+      }
+
+      return { x: stage.x, y: stage.y || 0, z: stage.z + 29.5 };
+    }
+
+    const isJob = target.id.startsWith('job:');
+    const id = isJob ? target.id.slice(4) : target.id;
+
+    const entry = (isJob ? this.simulation.jobs : this.simulation.expansions).find(
+      /* 以真实建设和招聘状态过滤已完成目标，连续激活不会回看消失的地贴。 */ (item) =>
+        item.id === id,
+    );
+
+    if (!entry || (!target.includeCompleted && (isJob ? entry.hired : entry.unlocked))) return null;
+
+    const node = this.levelAuthoring?.getMarkerNode(target.id);
+
+    if (node?.isValid) {
+      const p = node.worldPosition;
+
+      return { x: p.x, y: p.y, z: -p.z };
+    }
+
+    return { x: entry.x, y: entry.y || 0, z: entry.z };
   }
 
   /** 仅接受有限缩放值并限制范围，防止非法手势比例破坏镜头投影。 */
@@ -305,19 +540,27 @@ export class MiniMart extends Component {
       this.inputController.cancel();
     } else if (name === 'map') {
       this.allMap = !this.allMap;
+      this.unlockCamera?.clear();
       this.hud.toast(this.allMap ? '全图视角 · 再点返回跟随' : '跟随视角');
     } else if (name === 'reset') {
+      this.unlockCamera?.clear();
       this.simulation.reset();
+      this.classicCamera?.reset();
       this.clearLabels();
-      localStorage.removeItem(SAVE);
+      localStorage.removeItem(this.saveKey);
       this.allMap = false;
     } else if (name === 'discard') {
       this.simulation.discardInventory();
       this.hud.toast('已清空背包');
     } else if (name === 'sound') {
-      this.sound = !this.sound;
-      this.hud.toast(this.sound ? '音效已开启' : '音效已关闭');
+      this.audio.toggle('sound');
+    } else if (name === 'music') {
+      this.audio.toggle('music');
+    } else if (name === 'focus-task') {
+      this.classicCamera?.focusTask();
     } else if (name === 'upgrade' || name === 'unlock' || name === 'hire') {
+      if (name === 'upgrade' && this.classicCamera?.hidesUpgradeMenu) return;
+
       const id = typeof payload === 'string' ? payload : payload?.id;
       const result = this.simulation[name]?.(id);
 
@@ -334,10 +577,20 @@ export class MiniMart extends Component {
 
     dt = Math.min(dt, 0.05);
 
-    if (this.hud.blocksInput) this.simulation.cancelMove();
+    if (this.hud.blocksInput) {
+      this.simulation.cancelMove();
+      this.unlockCamera.cancel();
+    }
+
+    if (this.unlockCamera.blocksMovement) {
+      this.inputController.cancel();
+      this.simulation.cancelMove();
+    }
 
     const axis = this.inputController.screenAxis();
     const { x, z } = this.cameraRig.movement(axis.x, axis.z);
+
+    if (Math.hypot(axis.x, axis.z) > 0.05) this.unlockCamera.cancel();
 
     for (let step = 0; step < (this.qaDriver ? this.qaSpeed : 1); step++) {
       const alreadyDone = this.qaDriver?.done;
@@ -356,8 +609,20 @@ export class MiniMart extends Component {
 
     const s = this.simulation.state;
 
+    this.classicCamera?.update(s.paused ? 0 : dt);
+    this.hud.setUpgradeCameraHidden(!!this.classicCamera?.hidesUpgradeMenu);
+    this.hud.setCameraTask(this.classicCamera?.currentTask);
+    this.audio?.setPaused(s.paused);
     this.sceneView.sync(s, this.simulation);
-    this.cameraRig.update(s.player, this.zoom, this.allMap);
+    const focus = this.unlockCamera.update(s.paused ? 0 : dt, s.player);
+
+    if (this.unlockCamera.blocksMovement) {
+      this.inputController.cancel();
+      this.simulation.cancelMove();
+      s.player.moving = false;
+    }
+
+    this.cameraRig.update(s.player, this.zoom, this.allMap, focus);
     this.hud.update(s, this.simulation);
     this.saveClock += dt;
 
@@ -394,72 +659,25 @@ export class MiniMart extends Component {
   save() {
     if (this.simulation)
       try {
-        localStorage.setItem(SAVE, this.simulation.serialize());
+        localStorage.setItem(this.saveKey, this.simulation.serialize());
 
         if (this.qaDriver)
-          sessionStorage.setItem('mm-full-run-history', JSON.stringify(this.qaDriver.history));
+          sessionStorage.setItem(this.qaHistoryKey, JSON.stringify(this.qaDriver.history));
       } catch (e) {
         console.warn(e);
       }
   }
 
-  /** 对允许的经营事件播放短音并限流，避免连续搬运产生叠音或浏览器音频异常。 */
+  /** 将真实经营事件交给原版音频模块，保留现有导航与模拟事件的统一声音入口。 */
   beep(type: string) {
-    if (
-      !this.sound ||
-      ![
-        'harvest',
-        'stock',
-        'coin',
-        'checkout',
-        'sale',
-        'upgrade',
-        'unlock',
-        'hire',
-        'move',
-        'produce',
-      ].includes(type)
-    )
-      return;
-
-    try {
-      if (!this.audio) {
-        const C = (window as any).AudioContext || (window as any).webkitAudioContext;
-
-        this.audio = new C();
-      }
-
-      if (this.audio.state === 'suspended') this.audio.resume();
-
-      if (this.audio.state !== 'running') return;
-
-      const now = this.audio.currentTime;
-
-      if (now - (this._audioTime || 0) < 0.09) return;
-
-      this._audioTime = now;
-
-      const osc = this.audio.createOscillator(),
-        gain = this.audio.createGain();
-
-      osc.type = 'sine';
-
-      osc.frequency.setValueAtTime(
-        type === 'coin' ? 880 : type === 'unlock' ? 660 : type === 'move' ? 220 : 440,
-        now,
-      );
-
-      gain.gain.setValueAtTime(0.035, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-      osc.connect(gain).connect(this.audio.destination);
-      osc.start(now);
-      osc.stop(now + 0.11);
-    } catch {}
+    this.audio?.play(type);
   }
 
   /** 停止更新并释放输入、全屏、场景和提示监听，防止重载组件后残留状态。 */
   onDestroy() {
     this.ready = false;
+    this.audio?.destroy();
+    this.unlockCamera?.clear();
     this.inputController?.destroy();
     this.fullscreenControl?.destroy();
     this.listeners.forEach(/* 逐一调用登记的释放函数，清除组件创建的外部监听。 */ (f) => f());

@@ -1,0 +1,84 @@
+export interface ReconstructionScene {
+  id: string;
+  title: string;
+  sceneName: string;
+  datasetRoot: string;
+  saveKey: string;
+  qaSaveKey: string;
+  qaHistoryKey: string;
+}
+
+/** 场景入口只记录身份与存档隔离；经营、地形和资源内容仍由对应 Editor 场景提供。 */
+export const SCENE_CATALOG: readonly ReconstructionScene[] = [
+  {
+    id: 'store01-classic',
+    title: '第1店 · 普通版',
+    sceneName: 'Store01_Classic',
+    datasetRoot: 'mm',
+    saveKey: 'mm-cocos-first-v2-apk',
+    qaSaveKey: 'mm-cocos-first-qa-full-run',
+    qaHistoryKey: 'mm-full-run-history',
+  },
+  {
+    id: 'store01-big',
+    title: '第1店 · 大店版',
+    sceneName: 'Store01_Big',
+    datasetRoot: 'mm/big-store1',
+    saveKey: 'mm-cocos-store01-big-v1',
+    qaSaveKey: 'mm-cocos-store01-big-qa-full-run',
+    qaHistoryKey: 'mm-store01-big-full-run-history',
+  },
+];
+
+/** 只接受已登记的入口标识，避免把任意 URL 参数当成 Creator 场景名称加载。 */
+export function reconstructionScene(id: unknown): ReconstructionScene | undefined {
+  return SCENE_CATALOG.find(
+    /** 按稳定入口标识匹配，场景重命名不改变外部分享链接。 */
+    (scene) => scene.id === id,
+  );
+}
+
+/** URL 显式选择优先；Editor 直接打开新场景时按其真实名称识别，普通入口保持原版本。 */
+export function resolveReconstructionScene(
+  search: string,
+  currentSceneName?: string,
+): ReconstructionScene {
+  const requested = reconstructionScene(new URLSearchParams(search).get('scene'));
+
+  if (requested) return requested;
+
+  const registered = SCENE_CATALOG.find(
+    /** 允许 Editor 独立预览每个场景，而不强制跳回普通店。 */
+    (scene) => scene.sceneName === currentSceneName,
+  );
+
+  if (registered) return registered;
+
+  if (!currentSceneName || currentSceneName === 'MiniMart') return SCENE_CATALOG[0];
+
+  // 未登记的新场景也先使用自己的存档，避免作者复制旧场景试做时覆盖正式普通店。
+  const key = encodeURIComponent(currentSceneName);
+
+  return {
+    id: `custom:${currentSceneName}`,
+    title: currentSceneName,
+    sceneName: currentSceneName,
+    datasetRoot: 'mm',
+    saveKey: `mm-cocos-custom:${key}`,
+    qaSaveKey: `mm-cocos-custom-qa:${key}`,
+    qaHistoryKey: `mm-cocos-custom-history:${key}`,
+  };
+}
+
+/** 切换入口保留现有 HTTP 地址与调试参数，存档实际按场景身份独立读取。 */
+export function reconstructionSceneUrl(id: string, currentUrl: string): string {
+  const scene = reconstructionScene(id);
+
+  if (!scene) throw new Error(`未知还原场景：${id}`);
+
+  const url = new URL(currentUrl);
+
+  url.searchParams.set('scene', scene.id);
+
+  return url.href;
+}

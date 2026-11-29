@@ -5,16 +5,28 @@
 """
 
 from pathlib import Path
+import argparse
 import bpy
 import hashlib
 import json
+import sys
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = Path(
-    "/Users/yikangzhuo/Documents/ChatGPT/rok/outputs/minimart-all/常规01_Store/独立场景.blend"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    "--source",
+    type=Path,
+    default=Path(
+        "/Users/yikangzhuo/Documents/ChatGPT/rok/outputs/minimart-all/常规01_Store/独立场景.blend"
+    ),
 )
-OUT = ROOT / "scene-export"
+parser.add_argument("--output", type=Path, default=ROOT / "scene-export")
+parser.add_argument("--basename", default="level1")
+arguments = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
+SOURCE = arguments.source
+OUT = arguments.output
+GLB = OUT / (arguments.basename + ".glb")
 OUT.mkdir(exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=str(SOURCE))
 
@@ -65,7 +77,7 @@ for ob in bpy.context.scene.objects:
 
 bpy.context.view_layer.update()
 bpy.ops.export_scene.gltf(
-    filepath=str(OUT / "level1.glb"),
+    filepath=str(GLB),
     export_format="GLB",
     use_selection=True,
     export_yup=True,
@@ -86,9 +98,9 @@ images = [
 receipt = {
     "source_blend": str(SOURCE),
     "source_blend_sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
-    "glb": str(OUT / "level1.glb"),
-    "glb_sha256": hashlib.sha256((OUT / "level1.glb").read_bytes()).hexdigest(),
-    "glb_bytes": (OUT / "level1.glb").stat().st_size,
+    "glb": str(GLB),
+    "glb_sha256": hashlib.sha256(GLB.read_bytes()).hexdigest(),
+    "glb_bytes": GLB.stat().st_size,
     "coordinate_basis": "glTF Y-up: (x,y,z) = (Unity X,Unity Y,-Unity Z)",
     "source_pipeline": bpy.context.scene.get("export_pipeline_version"),
     "scope": (

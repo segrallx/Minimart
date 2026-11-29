@@ -1,0 +1,331 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import vm from 'node:vm';
+import { createDefaultLevelDefinition } from '../cocos-first/assets/scripts/level/LevelDefaults.ts';
+
+const require = createRequire(import.meta.url);
+const ts = require('typescript');
+
+/** 为无 Editor 环境提供组件身份，实际场景与 Inspector 保存另经 Creator 验证。 */
+class ComponentStub {}
+
+/** 用类型身份区分作者设施列表。 */
+class FacilityStub {}
+
+/** 用类型身份区分作者地贴列表。 */
+class PadStub {}
+
+/** 用类型身份区分出生标记列表。 */
+class SpawnStub {}
+
+/** 用类型身份区分障碍列表。 */
+class ObstacleStub {}
+
+/** 兼容作者组件中读取的节点坐标。 */
+class VecStub {
+  /** 保存向量值，不模拟引擎矩阵计算。 */
+  constructor(x = 0, y = 0, z = 0) {
+    Object.assign(this, { x, y, z });
+  }
+}
+
+/** 本测试只要求单位差量序列化，完整矩阵行为由现有布局回归覆盖。 */
+class MatStub {
+  /** 返回设施夹具提供的列主序值，保留真实编译器的单位矩阵筛选逻辑。 */
+  static toArray(out, matrix) {
+    return matrix;
+  }
+}
+
+const roles = {
+  Player: 0,
+  CustomerReplacement: 2,
+  CustomerExit: 3,
+  InitialCustomer: 1,
+  InitialCash: 4,
+  Worker: 5,
+};
+
+/** 加载真实作者组件，仅替换引擎和组件类型，不重写编译逻辑。 */
+function loadAuthoring() {
+  const code = ts.transpileModule(
+    readFileSync(
+      new URL('../cocos-first/assets/scripts/authoring/LevelAuthoring.ts', import.meta.url),
+      'utf8',
+    ),
+    {
+      compilerOptions: {
+        target: ts.ScriptTarget.ES2020,
+        module: ts.ModuleKind.CommonJS,
+        experimentalDecorators: true,
+      },
+    },
+  );
+
+  const exports = {};
+
+  const decorator =
+    /** 装饰器只保留类与方法身份，序列化属性由真实 Creator 联调检查。 */
+    () => {};
+
+  vm.runInNewContext(code.outputText, {
+    exports,
+    /** 为作者组件提供所需依赖，避免引入 Editor 进程。 */
+    require(path) {
+      if (path === 'cc/env') return { EDITOR: true };
+
+      if (path === 'cc')
+        return {
+          Component: ComponentStub,
+          Vec3: VecStub,
+          Mat4: MatStub,
+          Node: class {},
+          Camera: class {},
+          JsonAsset: class {},
+          CCString: String,
+          _decorator: {
+            ccclass: decorator,
+            menu: decorator,
+            property: decorator,
+            executeInEditMode: decorator,
+          },
+        };
+
+      if (path.includes('LevelDefaults')) return { createDefaultLevelDefinition };
+
+      if (path === './FacilityAuthoring') return { FacilityAuthoring: FacilityStub };
+
+      if (path === './UnlockPadAuthoring')
+        return { UnlockPadAuthoring: PadStub, UnlockPadKind: { Build: 0, Hire: 1 } };
+
+      if (path === './SpawnMarker') return { SpawnMarker: SpawnStub, SpawnRole: roles };
+
+      if (path === './ObstacleAuthoring') return { ObstacleAuthoring: ObstacleStub };
+
+      if (path === './StaticSourceAuthoring') return { StaticSourceAuthoring: class {} };
+
+      if (path === './LevelEditorBuilder') return {};
+
+      throw new Error(path);
+    },
+  });
+
+  return exports.LevelAuthoring;
+}
+
+/** 建立最小真实用途节点；组件查找仍由被测代码按类型执行。 */
+function editorNode(position, components = new Map()) {
+  return {
+    worldPosition: position,
+    /** 返回指定组件列表，调用者仍执行自身的筛选、排序和校验。 */
+    getComponentsInChildren(Type) {
+      return components.get(Type) || [];
+    },
+  };
+}
+
+test(
+  '旧普通第一店留空数据包时保留默认定义，返回的克隆相互独立',
+  /** 防止新 Big 场景的配置污染旧场景或共享静态默认数据。 */
+  () => {
+    const Authoring = loadAuthoring();
+    const author = new Authoring();
+    const first = author.getDefaultDefinition();
+    const second = author.getDefaultDefinition();
+
+    assert.equal(author.datasetRoot, 'mm');
+    assert.equal(author.baseDefinition, null);
+    first.stations[0].x += 100;
+    assert.notEqual(first.stations[0].x, second.stations[0].x);
+    assert.equal(second.id, createDefaultLevelDefinition().id);
+  },
+);
+
+test(
+  '新场景编译保留独立基础资源和非零出生高度，再覆盖作者地贴与导航编辑',
+  /** 用不同设施和岗位 ID 验证没有回退旧关默认值，并检查原 JsonAsset 不被改写。 */
+  () => {
+    const Authoring = loadAuthoring();
+    const author = new Authoring();
+    const defaults = createDefaultLevelDefinition();
+
+    const fixture = {
+      ...defaults,
+      id: 'big-fixture',
+      datasetRoot: 'mm/big-store1',
+      stations: [{ ...defaults.stations[0], id: 'big-cashier', x: -24.48 }],
+      stages: [
+        {
+          id: 'big-open',
+          name: '新地贴',
+          cost: 4,
+          x: -20,
+          z: 10,
+          requires: [],
+          stations: ['big-cashier'],
+          nativeExtra: '保留原包字段',
+          sectionGate: { sectionId: 4, expansionId: 1 },
+        },
+      ],
+      jobs: [
+        {
+          id: 'big-worker',
+          name: '新收银员',
+          role: 'cashier',
+          cost: 30,
+          requires: [],
+          x: -24,
+          z: -10,
+          products: ['tomato'],
+          stations: ['big-cashier'],
+        },
+      ],
+    };
+
+    const snapshot = JSON.stringify(fixture);
+
+    const facility = {
+      stationId: 'big-cashier',
+      /** 默认单位差量不应产生多余设施覆盖矩阵。 */
+      getDelta() {
+        return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+      },
+    };
+
+    const pads = [
+      {
+        kind: 0,
+        key: 'big-open',
+        unlockId: 'big-open',
+        label: '作者修改',
+        cost: 9,
+        hasSectionGate: true,
+        sectionGateSectionId: 4,
+        sectionGateExpansionId: 2,
+        prerequisites: [],
+        stationIds: ['big-cashier'],
+        originalNodeName: '原地贴',
+        node: editorNode({ x: -21, y: 0.096, z: 11 }),
+      },
+      {
+        kind: 1,
+        key: 'job:big-worker',
+        unlockId: 'big-worker',
+        label: '作者收银员',
+        cost: 40,
+        prerequisites: [],
+        stationIds: [],
+        workerRole: 'cashier',
+        node: editorNode({ x: -24, y: 0.08, z: 10 }),
+      },
+    ];
+
+    const markers = [
+      { role: roles.Player, index: 0, node: editorNode({ x: -42.9, y: 0.224, z: 49.7 }) },
+      {
+        role: roles.Worker,
+        index: 1,
+        markerId: 'big-worker',
+        node: editorNode({ x: -25, y: 0.5, z: 20 }),
+      },
+    ];
+
+    const components = new Map([
+      [FacilityStub, [facility]],
+      [PadStub, pads],
+      [SpawnStub, markers],
+    ]);
+
+    author.baseDefinition = { json: fixture };
+    author.datasetRoot = 'mm/big-store1';
+    author.levelId = fixture.id;
+    author.node = editorNode({ x: 0, y: 0, z: 0 }, components);
+
+    author.minX = -100;
+    author.maxX = 250;
+    author.minZ = -300;
+    author.maxZ = 100;
+    const result = author.compile();
+
+    assert.equal(result.id, 'big-fixture');
+    assert.equal(result.datasetRoot, 'mm/big-store1');
+    assert.equal(result.stations[0].id, 'big-cashier');
+    assert.equal(result.stages[0].cost, 9);
+    assert(Math.abs(result.stages[0].y - 0.016) < 1e-6);
+    assert.equal(result.stages[0].nativeExtra, '保留原包字段');
+    assert.equal(result.stages[0].sectionGate.expansionId, 2);
+    assert.equal(result.jobs[0].cost, 40);
+    assert.deepEqual(Array.from(result.jobs[0].stations), ['big-cashier']);
+    assert.equal(result.playerSpawn.y, 0.224);
+    assert.equal(result.jobs[0].spawnPoint.y, 0.5);
+    assert.equal(result.navigation.bounds.maxX, 250);
+    assert.equal(JSON.stringify(fixture), snapshot);
+    pads[0].hasSectionGate = false;
+    assert.equal(author.compile().stages[0].sectionGate, undefined);
+  },
+);
+
+test(
+  'Editor 任一前置保留 OR 语义，接受可绕开回边并拒绝真正死锁与失效引用',
+  /** 新图的多入口不能误合并为 AND，也不能因一条可绕开的回边拒绝整关。 */
+  () => {
+    const Authoring = loadAuthoring();
+    const author = new Authoring();
+
+    const pads = ['A', 'B', 'C'].map(
+      /** 建立没有设施副作用的纯解锁节点，专门验证条件图。 */
+      (id) => ({
+        key: id,
+        unlockId: id,
+        kind: 0,
+        label: id,
+        cost: 1,
+        stationIds: [],
+        prerequisites: [],
+        prerequisitesAny: [],
+        node: editorNode({ x: 0, y: 0.08, z: 0 }),
+      }),
+    );
+
+    const reference =
+      /** 通过同一组件身份模拟 Inspector 中保存的普通 Node 引用。 */
+      (pad) => ({
+        /** 返回引用的原组件，真实校验器应检查它属于当前关卡。 */
+        getComponent() {
+          return pad;
+        },
+      });
+
+    pads[0].prerequisitesAny = [reference(pads[1]), reference(pads[2])];
+    pads[1].prerequisites = [reference(pads[0])];
+    author.node = editorNode({}, new Map([[PadStub, pads]]));
+    assert.deepEqual(Array.from(author.validate()), []);
+    const result = author.compile();
+
+    assert.deepEqual(Array.from(result.stages[0].requiresAny), ['B', 'C']);
+    assert.deepEqual(Array.from(result.stages[1].requires), ['A']);
+    pads[2].prerequisites = [reference(pads[1])];
+
+    assert(
+      author.validate().some(
+        /** 没有任何可达入口时必须明确报告循环。 */
+        (error) => error.includes('循环'),
+      ),
+    );
+
+    pads[2].prerequisites = [];
+    pads[0].prerequisites = [reference(pads[1])];
+    assert(author.validate().length > 0, '任一前置不能绕过仍未完成的全部前置');
+    pads[0].prerequisites = [];
+    pads[0].prerequisitesAny = [reference({ ...pads[2] })];
+
+    assert(
+      author.validate().some(
+        /** 同名的其他关卡组件不能冒充当前节点引用。 */
+        (error) => error.includes('其他关卡'),
+      ),
+    );
+  },
+);

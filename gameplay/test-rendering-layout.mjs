@@ -257,8 +257,8 @@ test(
     near(pose.position, transformRenderPoint(matrix, view.checkoutData.cashiers.cashierA.position));
 
     view.markerRenderer.sync(game.state, {
-      unlocks: [{ id: 'cashierA', x: 0, z: 0, available: true, complete: false }],
-      jobs: [{ id: 'cashierA', x: 0, z: 0, available: true, complete: false }],
+      unlocks: [{ id: 'cashierA', cost: 4, x: 0, z: 0, available: true, complete: false }],
+      jobs: [{ id: 'cashierA', cost: 30, x: 0, z: 0, available: true, complete: false }],
     });
 
     assert.equal(view.markers.size, 2);

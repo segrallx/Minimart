@@ -5,6 +5,9 @@ interface FullscreenDocument extends Document {
 interface FullscreenElement extends HTMLElement {
   webkitRequestFullscreen?: () => Promise<void> | void;
 }
+interface LandscapeOrientation {
+  lock?: (orientation: 'landscape') => Promise<void>;
+}
 
 /** 全屏请求必须沿真实用户点击直接发起，满足 Android Chrome 的手势限制。 */
 export class FullscreenControl {
@@ -58,7 +61,18 @@ export class FullscreenControl {
     this.button.title = full ? '退出全屏' : '进入全屏';
   }
 
-  /** 优先调用标准全屏接口并兼容 WebKit；失败只提示重试，不改变游戏进度。 */
+  /** 触屏设备全屏后尝试锁定横屏；不支持锁定的浏览器仍允许用户手动横放手机。 */
+  private async lockLandscape(): Promise<void> {
+    if (!window.matchMedia('(pointer: coarse)').matches) return;
+
+    try {
+      await (screen.orientation as LandscapeOrientation)?.lock?.('landscape');
+    } catch {
+      // Safari 等浏览器可能拒绝锁定方向，保留现有自动横竖屏适配。
+    }
+  }
+
+  /** 优先调用标准全屏接口并兼容 WebKit，进入后尝试手机横屏；失败提示重试。 */
   private async toggle(): Promise<void> {
     const doc = document as FullscreenDocument;
     const root = document.documentElement as FullscreenElement;
@@ -66,9 +80,13 @@ export class FullscreenControl {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else if (doc.webkitFullscreenElement) await doc.webkitExitFullscreen?.();
-      else if (root.requestFullscreen) await root.requestFullscreen({ navigationUI: 'hide' });
-      else if (root.webkitRequestFullscreen) await root.webkitRequestFullscreen();
-      else this.toast('当前浏览器不支持网页全屏，可使用 Android Chrome');
+      else if (root.requestFullscreen) {
+        await root.requestFullscreen({ navigationUI: 'hide' });
+        await this.lockLandscape();
+      } else if (root.webkitRequestFullscreen) {
+        await root.webkitRequestFullscreen();
+        await this.lockLandscape();
+      } else this.toast('请横放手机；当前浏览器不支持网页全屏，可使用 Android Chrome');
     } catch {
       this.toast('浏览器未进入全屏，请再次点击全屏按钮');
     }

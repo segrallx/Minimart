@@ -1,6 +1,7 @@
 import type { SimulationContext } from '../simulation/SimulationTypes.ts';
 import { distance, clamp } from '../simulation/SimulationMath.ts';
 import { buildUpgradeOptions, applyUpgradeToOwner } from '../UpgradeRules.ts';
+import type { SectionGate } from '../level/LevelDefinition.ts';
 
 /** 管理解锁、招聘与升级的纯模拟逻辑，不依赖渲染器或引擎。 */
 export class UnlockSystem {
@@ -25,16 +26,91 @@ export class UnlockSystem {
     return buildUpgradeOptions(game);
   }
 
-  /** 检查全部前置条件，分别识别招聘标识与阶段解锁标识。 */
-  requirements(req: string[]) {
+  /** 附加门槛必须全部完成；激活来源列表非空时，还需其中任一来源完成。 */
+  requirements(req: string[], anyReq: string[] = []) {
     const game = this.game;
 
-    return req.every(
-      /** 按标识前缀查询招聘或阶段进度，任一条件未满足即阻止开放。 */ (id) =>
-        id.startsWith('job:')
-          ? game.state.hired.includes(id.slice(4))
-          : game.state.unlockedStages.includes(id),
-    );
+    const completed = /** 岗位和建设分别读取招聘与解锁记录，统一供与、或条件使用。 */ (
+      id: string,
+    ) =>
+      id.startsWith('job:')
+        ? game.state.hired.includes(id.slice(4))
+        : game.state.unlockedStages.includes(id);
+
+    return req.every(completed) && (!anyReq.length || anyReq.some(completed));
+  }
+
+  /** 复现大店分区门槛：首分区首扩张直接开放，其他门槛取已解锁地块的最大扩张序号。 */
+  sectionUnlocked(gate?: SectionGate): boolean {
+    if (
+      !gate ||
+      gate.sectionId === 0 ||
+      gate.expansionId === 0 ||
+      (gate.sectionId === 1 && gate.expansionId === 1)
+    )
+      return true;
+
+    let maximum = -1;
+
+    for (const tile of this.game.levelDefinition.sectionTiles || []) {
+      if (tile.sectionId !== gate.sectionId) continue;
+
+      if (
+        tile.initiallyUnlocked ||
+        tile.unlockedBy.some(
+          /** 任一原激活事件完成即可令该地块参与分区计数。 */ (id) => this.requirements([id]),
+        )
+      )
+        maximum = Math.max(maximum, tile.expansionId);
+    }
+
+    return maximum >= gate.expansionId;
+  }
+
+  /** 原锁定地贴每一秒重查分区；首次显露立即检查，避免查询次数影响收款时点。 */
+  private sectionGateOpen(id: string, gate: SectionGate | undefined, visible: boolean): boolean {
+    if (!gate) return true;
+
+    const states = (this.game._sectionGateStates ??= new Map());
+
+    if (!visible) {
+      states.delete(id);
+
+      return false;
+    }
+
+    let state = states.get(id);
+
+    if (!state) {
+      state = { open: this.sectionUnlocked(gate), nextCheck: this.game.state.time + 1 };
+      states.set(id, state);
+    } else if (!state.open && this.game.state.time + 1e-7 >= state.nextCheck) {
+      state.open = this.sectionUnlocked(gate);
+      state.nextCheck = this.game.state.time + 1;
+    }
+
+    return state.open;
+  }
+
+  /** 仅对显式采用原全地贴分母的关卡检查全部建设与招聘，终点地贴不提前代表百分之百。 */
+  private updateAllPadCompletion(): void {
+    const game = this.game;
+
+    if (!game.levelDefinition.completionAllPads || game.state.completed) return;
+
+    if (
+      game.levelDefinition.stages.every(
+        /** 每个建设地贴都必须存在实际完成记录。 */ (stage) =>
+          game.state.unlockedStages.includes(stage.id),
+      ) &&
+      game.levelDefinition.jobs.every(
+        /** 招聘地贴也属于原经营进度分母，不能只统计设施。 */ (job) =>
+          game.state.hired.includes(job.id),
+      )
+    ) {
+      game.state.completed = true;
+      game._emit('complete', '第一家超市经营目标达成！');
+    }
   }
 
   /** 将阶段静态配置与当前存档支付、解锁进度合并为建设选项。 */
@@ -42,13 +118,20 @@ export class UnlockSystem {
     const game = this.game;
 
     return game.levelDefinition.stages.map(
-      /** 保留阶段定义并补充可用状态、已付款与剩余费用，费用下限为零。 */ (g, i) => ({
-        ...g,
-        unlocked: game.state.unlockedStages.includes(g.id),
-        available: game._requirements(g.requires),
-        remaining: Math.max(0, g.cost - (game.state.expansionPaid?.[g.id] || 0)),
-        paid: game.state.expansionPaid?.[g.id] || 0,
-      }),
+      /** 区分激活来源决定的可见状态与分区门槛决定的收款状态。 */ (g, i) => {
+        const visible = game._requirements(g.requires, g.requiresAny);
+        const sectionOpen = this.sectionGateOpen(`stage:${g.id}`, g.sectionGate, visible);
+
+        return {
+          ...g,
+          unlocked: game.state.unlockedStages.includes(g.id),
+          visible,
+          lockedBySection: visible && !sectionOpen,
+          available: visible && sectionOpen,
+          remaining: Math.max(0, g.cost - (game.state.expansionPaid?.[g.id] || 0)),
+          paid: game.state.expansionPaid?.[g.id] || 0,
+        };
+      },
     );
   }
 
@@ -66,14 +149,21 @@ export class UnlockSystem {
     const game = this.game;
 
     return game.levelDefinition.jobs.map(
-      /** 为岗位补充前置可用性、招聘状态和未付费用。 */ (j) => ({
-        ...j,
-        hired: game.state.hired.includes(j.id),
-        complete: game.state.hired.includes(j.id),
-        available: game._requirements(j.requires),
-        paid: game.state.jobPaid?.[j.id] || 0,
-        remaining: Math.max(0, j.cost - (game.state.jobPaid?.[j.id] || 0)),
-      }),
+      /** 岗位显露依赖激活链，分区锁只阻止收款而不隐藏已出现的地贴。 */ (j) => {
+        const visible = game._requirements(j.requires, j.requiresAny);
+        const sectionOpen = this.sectionGateOpen(`job:${j.id}`, j.sectionGate, visible);
+
+        return {
+          ...j,
+          hired: game.state.hired.includes(j.id),
+          complete: game.state.hired.includes(j.id),
+          visible,
+          lockedBySection: visible && !sectionOpen,
+          available: visible && sectionOpen,
+          paid: game.state.jobPaid?.[j.id] || 0,
+          remaining: Math.max(0, j.cost - (game.state.jobPaid?.[j.id] || 0)),
+        };
+      },
     );
   }
 
@@ -101,7 +191,11 @@ export class UnlockSystem {
     if (
       index < 0 ||
       game.state.unlockedStages.includes(id) ||
-      !game._requirements(game.levelDefinition.stages[index].requires)
+      !game._requirements(
+        game.levelDefinition.stages[index].requires,
+        game.levelDefinition.stages[index].requiresAny,
+      ) ||
+      !this.sectionUnlocked(game.levelDefinition.stages[index].sectionGate)
     )
       return false;
 
@@ -111,10 +205,15 @@ export class UnlockSystem {
     for (const s of game.state.stations)
       if (game.levelDefinition.stages[index].stations.includes(s.id)) s.active = s.unlocked = true;
 
-    if (id === (game.levelDefinition.completionStageId || 'nextMart')) {
+    if (
+      !game.levelDefinition.completionAllPads &&
+      id === (game.levelDefinition.completionStageId || 'nextMart')
+    ) {
       game.state.completed = true;
       game._emit('complete', '第一家超市经营目标达成！');
     }
+
+    this.updateAllPadCompletion();
 
     game.obstacles = game.navigation.buildObstacles();
     game._navCache.clear();
@@ -147,8 +246,12 @@ export class UnlockSystem {
 
     if (!j || j.hired) return false;
 
+    const cashier = j.role === 'cashier' ? game.station(j.cashierStationId || j.id) : null;
+    const spawn = j.spawnPoint || (j.role === 'cashier' ? cashier?.usePoint : j);
+
+    if (!spawn) return false;
+
     game.state.hired.push(id);
-    const spawn = j.spawnPoint || (j.role === 'cashier' ? game.station(j.id).usePoint : j);
 
     game.state.workers.push({
       ...j,
@@ -176,6 +279,8 @@ export class UnlockSystem {
     if (id === 'cashierA') game.state.upgrades.cashier = 1;
 
     if (id === 'shelfA') game.state.upgrades.helper = 1;
+
+    this.updateAllPadCompletion();
 
     game._emit('hire', `已招聘 ${j.name}`, { jobId: id });
 
@@ -335,6 +440,9 @@ export class UnlockSystem {
       paid: game.state[field][g.id],
       cost: g.cost,
       isJob: g.isJob,
+      amount: 1,
+      from: { id: p.id, x: p.x, y: p.y || 0, z: p.z, yaw: p.yaw },
+      to: { id: g.id, x: g.x, y: g.y || 0, z: g.z, kind: g.isJob ? 'hire' : 'build' },
     });
 
     if (game.state[field][g.id] >= g.cost) {
@@ -387,7 +495,10 @@ export class UnlockSystem {
           : '超市持续营业中';
     }
 
+    this.updateAllPadCompletion();
+
     if (
+      !game.levelDefinition.completionAllPads &&
       game.state.unlockedStages.includes(game.levelDefinition.completionStageId || 'nextMart') &&
       !game.state.completed
     ) {

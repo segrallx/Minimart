@@ -8,6 +8,7 @@ import {
   characterAction,
   characterClipRate,
   characterTransitionDuration,
+  characterRootPosition,
   carriedPlacement,
   customerHat,
 } from '../CharacterPresentation';
@@ -45,7 +46,7 @@ export class ActorRenderer {
       ),
       ...state.workers.map(
         /** 为员工快照补齐渲染身份，以便按岗位选择角色外观。 */
-        (entity: any) => ({ ...entity, role: 'worker' }),
+        (entity: any) => ({ ...entity, jobRole: entity.role, role: 'worker' }),
       ),
     ];
 
@@ -214,8 +215,8 @@ export class ActorRenderer {
       }
     } else a.dustClock = 0;
 
-    a.node.setPosition(e.x, e.y ?? 0, -e.z);
     a.yaw = smoothYaw(a.yaw, e.yaw || 0, dt);
+    a.node.setPosition(...characterRootPosition(e, a.yaw));
     a.node.setRotationFromEuler(0, 180 - (a.yaw * 180) / Math.PI, 0);
     const inventory = e.role === 'customer' ? visibleCustomerItems(e) : e.inventory || [];
 

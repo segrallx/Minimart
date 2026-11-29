@@ -1,3 +1,5 @@
+import { characterRootPosition } from './CharacterTransform.ts';
+
 // 还原 APK 的结账阶段外观，模拟状态与阶段时序始终由 Game 决定。
 const clamp01 =
   /** 将结账动画进度限制在有效区间，避免阶段切换时轨迹外推。 */
@@ -121,12 +123,14 @@ export function cashArrivalSlot(station: any, index: number) {
 }
 
 /**
- * 依据付款快照的顾客 X/Z、APK 的 CashSlot 偏移及面向收银台的旋转计算出钞点，
+ * 依据付款快照的顾客导航根、模型父层后退及原 CashSlot 计算出钞点，
  * 避免后续离店移动改变原出发位置。
  */
 export function cashDeparturePoint(snapshot: any, station: any, cashSlot: number[]) {
   const facing = Math.atan2(station.x - snapshot.x, station.z - snapshot.z),
     rootYaw = 180 - (facing * 180) / Math.PI;
 
-  return transformPoint(cashSlot, [snapshot.x, 0, -snapshot.z], rootYaw);
+  const origin = characterRootPosition({ ...snapshot, role: 'customer', y: 0 }, facing);
+
+  return transformPoint(cashSlot, origin, rootYaw);
 }

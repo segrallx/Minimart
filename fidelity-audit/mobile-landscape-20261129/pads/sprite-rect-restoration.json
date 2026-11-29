@@ -1,0 +1,1064 @@
+{
+  "method": {
+    "allSpritesPreserveSourceRect": true,
+    "method": "UnityPy Sprite.image is tight-cropped; place unscaled crop back at textureRectOffset inside transparent original Sprite.rect. Unity bottom-left offset converted to PNG top-left. Nearest integer pixel placement only; no resampling.",
+    "count": 27,
+    "changedSpriteCount": 22,
+    "evidence": "fidelity-audit/mobile-landscape-20261129/pads/sprite-rect-restoration.json"
+  },
+  "sprites": [
+    {
+      "sprite": "popupbackground",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 512.0,
+        "height": 512.0
+      },
+      "packedCropSize": [
+        512,
+        512
+      ],
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 512.0,
+        "height": 512.0
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        512,
+        512
+      ],
+      "pasteOffsetTopLeft": [
+        0,
+        0
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Tomato Plant",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        206,
+        205
+      ],
+      "textureRectOffset": {
+        "x": 25.076120376586914,
+        "y": 26.076120376586914
+      },
+      "textureRect": {
+        "x": 25.076120376586914,
+        "y": 26.076120376586914,
+        "width": 205.84774780273438,
+        "height": 204.89712524414062
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        25,
+        25
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "bg-levelUp",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 261.0,
+        "height": 261.0
+      },
+      "packedCropSize": [
+        261,
+        261
+      ],
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 261.0,
+        "height": 261.0
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        261,
+        261
+      ],
+      "pasteOffsetTopLeft": [
+        0,
+        0
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Blender",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        195,
+        197
+      ],
+      "textureRectOffset": {
+        "x": 31.04290771484375,
+        "y": 29.076120376586914
+      },
+      "textureRect": {
+        "x": 31.04290771484375,
+        "y": 29.076120376586914,
+        "width": 194.92080688476562,
+        "height": 196.89712524414062
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        31,
+        30
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "General Shelf",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        215,
+        198
+      ],
+      "textureRectOffset": {
+        "x": 21.026750564575195,
+        "y": 29.026750564575195
+      },
+      "textureRect": {
+        "x": 21.026750564575195,
+        "y": 29.026750564575195,
+        "width": 214.94650268554688,
+        "height": 197.94650268554688
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        21,
+        29
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "icon-lock",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 85.0,
+        "height": 99.0
+      },
+      "packedCropSize": [
+        83,
+        99
+      ],
+      "textureRectOffset": {
+        "x": 2.0267510414123535,
+        "y": 0.0
+      },
+      "textureRect": {
+        "x": 2.0267510414123535,
+        "y": 0.0,
+        "width": 82.97325134277344,
+        "height": 99.0
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        85,
+        99
+      ],
+      "pasteOffsetTopLeft": [
+        2,
+        0
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "roundedSquare",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        256,
+        256
+      ],
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "atlasRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "packedSettingsRaw": 3,
+      "usedAtlasRenderData": true,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        0,
+        0
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "button-yellow",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 432.0,
+        "height": 186.0
+      },
+      "packedCropSize": [
+        432,
+        186
+      ],
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 432.0,
+        "height": 186.0
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        432,
+        186
+      ],
+      "pasteOffsetTopLeft": [
+        0,
+        0
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "icon-gem",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 96.0,
+        "height": 96.0
+      },
+      "packedCropSize": [
+        71,
+        71
+      ],
+      "textureRectOffset": {
+        "x": 11.076120376586914,
+        "y": 13.026750564575195
+      },
+      "textureRect": {
+        "x": 11.076120376586914,
+        "y": 13.026750564575195,
+        "width": 70.84776306152344,
+        "height": 70.94650268554688
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        96,
+        96
+      ],
+      "pasteOffsetTopLeft": [
+        11,
+        12
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "cashIcon",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "packedCropSize": [
+        128,
+        116
+      ],
+      "textureRectOffset": {
+        "x": 0.07612049579620361,
+        "y": 6.0267510414123535
+      },
+      "textureRect": {
+        "x": 1146.076171875,
+        "y": 0.026751041412353516,
+        "width": 127.84776306152344,
+        "height": 115.94650268554688
+      },
+      "atlasRectOffset": {
+        "x": 1146.0,
+        "y": -6.0
+      },
+      "packedSettingsRaw": 67,
+      "usedAtlasRenderData": true,
+      "restoredSize": [
+        128,
+        128
+      ],
+      "pasteOffsetTopLeft": [
+        0,
+        6
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "roundedRectangle",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        128,
+        256
+      ],
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "textureRect": {
+        "x": 496.0,
+        "y": 510.0,
+        "width": 128.0,
+        "height": 256.0
+      },
+      "atlasRectOffset": {
+        "x": 496.0,
+        "y": 510.0
+      },
+      "packedSettingsRaw": 67,
+      "usedAtlasRenderData": true,
+      "restoredSize": [
+        128,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        0,
+        0
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "storeExpansionIcon",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "packedCropSize": [
+        128,
+        127
+      ],
+      "textureRectOffset": {
+        "x": 0.02675098180770874,
+        "y": 1.0267510414123535
+      },
+      "textureRect": {
+        "x": 0.02675098180770874,
+        "y": 1.0267510414123535,
+        "width": 127.97325134277344,
+        "height": 126.96440124511719
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        128,
+        128
+      ],
+      "pasteOffsetTopLeft": [
+        0,
+        0
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Map_Blue",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 512.0,
+        "height": 512.0
+      },
+      "packedCropSize": [
+        512,
+        435
+      ],
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 25.054126739501953
+      },
+      "textureRect": {
+        "x": 0.0,
+        "y": 25.054126739501953,
+        "width": 512.0,
+        "height": 434.8697509765625
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        512,
+        512
+      ],
+      "pasteOffsetTopLeft": [
+        0,
+        52
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "plantTomatoIcon",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "packedCropSize": [
+        94,
+        128
+      ],
+      "textureRectOffset": {
+        "x": 17.026750564575195,
+        "y": 0.0
+      },
+      "textureRect": {
+        "x": 17.026750564575195,
+        "y": 0.0,
+        "width": 93.89713287353516,
+        "height": 127.92388153076172
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        128,
+        128
+      ],
+      "pasteOffsetTopLeft": [
+        17,
+        0
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Shelver",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        196,
+        208
+      ],
+      "textureRectOffset": {
+        "x": 30.04290771484375,
+        "y": 27.026750564575195
+      },
+      "textureRect": {
+        "x": 30.04290771484375,
+        "y": 27.026750564575195,
+        "width": 195.9303436279297,
+        "height": 207.94650268554688
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        30,
+        21
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Cashier",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        196,
+        208
+      ],
+      "textureRectOffset": {
+        "x": 30.04290771484375,
+        "y": 27.026750564575195
+      },
+      "textureRect": {
+        "x": 30.04290771484375,
+        "y": 27.026750564575195,
+        "width": 195.9303436279297,
+        "height": 207.94650268554688
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        30,
+        21
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Chef",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        196,
+        219
+      ],
+      "textureRectOffset": {
+        "x": 30.04290771484375,
+        "y": 18.026750564575195
+      },
+      "textureRect": {
+        "x": 30.04290771484375,
+        "y": 18.026750564575195,
+        "width": 195.9303436279297,
+        "height": 218.89712524414062
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        30,
+        19
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Wheat Meal",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        214,
+        208
+      ],
+      "textureRectOffset": {
+        "x": 21.076120376586914,
+        "y": 24.076120376586914
+      },
+      "textureRect": {
+        "x": 21.076120376586914,
+        "y": 24.076120376586914,
+        "width": 213.84774780273438,
+        "height": 207.89712524414062
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        21,
+        24
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Wheat Self-1",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        193,
+        196
+      ],
+      "textureRectOffset": {
+        "x": 33.02675247192383,
+        "y": 28.076120376586914
+      },
+      "textureRect": {
+        "x": 33.02675247192383,
+        "y": 28.076120376586914,
+        "width": 192.89712524414062,
+        "height": 195.88096618652344
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        33,
+        32
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Oven",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        206,
+        219
+      ],
+      "textureRectOffset": {
+        "x": 25.076120376586914,
+        "y": 19.076120376586914
+      },
+      "textureRect": {
+        "x": 25.076120376586914,
+        "y": 19.076120376586914,
+        "width": 205.89712524414062,
+        "height": 218.89712524414062
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        25,
+        18
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Chicken",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        210,
+        200
+      ],
+      "textureRectOffset": {
+        "x": 23.076120376586914,
+        "y": 28.076120376586914
+      },
+      "textureRect": {
+        "x": 23.076120376586914,
+        "y": 28.076120376586914,
+        "width": 209.84774780273438,
+        "height": 199.89712524414062
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        23,
+        28
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Cashier Desk",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        206,
+        209
+      ],
+      "textureRectOffset": {
+        "x": 25.026750564575195,
+        "y": 24.026750564575195
+      },
+      "textureRect": {
+        "x": 25.026750564575195,
+        "y": 24.026750564575195,
+        "width": 205.94650268554688,
+        "height": 208.94650268554688
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        25,
+        23
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Cow",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        239,
+        220
+      ],
+      "textureRectOffset": {
+        "x": 9.026750564575195,
+        "y": 18.076120376586914
+      },
+      "textureRect": {
+        "x": 9.026750564575195,
+        "y": 18.076120376586914,
+        "width": 238.94650268554688,
+        "height": 219.84774780273438
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        9,
+        18
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Tomato Sauce Shelf",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        215,
+        213
+      ],
+      "textureRectOffset": {
+        "x": 21.026750564575195,
+        "y": 21.076120376586914
+      },
+      "textureRect": {
+        "x": 21.026750564575195,
+        "y": 21.076120376586914,
+        "width": 214.89712524414062,
+        "height": 212.84774780273438
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        21,
+        22
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Egg Shelf",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        215,
+        221
+      ],
+      "textureRectOffset": {
+        "x": 21.026750564575195,
+        "y": 10.026750564575195
+      },
+      "textureRect": {
+        "x": 21.026750564575195,
+        "y": 10.026750564575195,
+        "width": 214.94650268554688,
+        "height": 220.89712524414062
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        21,
+        25
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Bread Shelf",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        215,
+        225
+      ],
+      "textureRectOffset": {
+        "x": 21.026750564575195,
+        "y": 15.076120376586914
+      },
+      "textureRect": {
+        "x": 21.026750564575195,
+        "y": 15.076120376586914,
+        "width": 214.89712524414062,
+        "height": 224.89712524414062
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        21,
+        16
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    },
+    {
+      "sprite": "Milk Fridge",
+      "sourceRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0
+      },
+      "packedCropSize": [
+        215,
+        221
+      ],
+      "textureRectOffset": {
+        "x": 20.076120376586914,
+        "y": 17.0
+      },
+      "textureRect": {
+        "x": 20.076120376586914,
+        "y": 17.0,
+        "width": 214.85997009277344,
+        "height": 220.9238739013672
+      },
+      "atlasRectOffset": {
+        "x": -1.0,
+        "y": -1.0
+      },
+      "packedSettingsRaw": 64,
+      "usedAtlasRenderData": false,
+      "restoredSize": [
+        256,
+        256
+      ],
+      "pasteOffsetTopLeft": [
+        20,
+        18
+      ],
+      "pixelResampling": false,
+      "cropPixelsPreserved": true
+    }
+  ]
+}

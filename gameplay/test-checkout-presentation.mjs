@@ -71,7 +71,7 @@ test(
       original.cashSlot.position,
     );
 
-    assert.deepEqual(origin, [5, 1.9, -5.68]);
+    assert.deepEqual(origin, [5, 1.9, -6.18]);
     assert.equal(presentation.checkoutCartScale('packing', 100), 1);
     assert.equal(presentation.checkoutCartScale('closing', 0), 1);
 

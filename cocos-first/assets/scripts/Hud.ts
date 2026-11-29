@@ -1,19 +1,41 @@
-import { HUD_CASH_ICON, HUD_UPGRADE_ICONS } from './ui/HudAssets';
+import { HUD_CASH_ICON, HUD_SIDE_ICONS, HUD_UPGRADE_ICONS } from './ui/HudAssets';
 import { HUD_CSS } from './ui/HudStyles';
+import type { AudioSettings } from './runtime/GameAudio';
+import {
+  productPresentation,
+  productSource,
+  representativeStations,
+} from './ui/ProductPresentation';
+
+export interface HudSceneOption {
+  id: string;
+  title: string;
+  current?: boolean;
+}
+
+export interface HudHandlers {
+  action: (name: string, payload?: any) => void;
+  move: (x: number, z: number) => void;
+  tap?: () => void;
+  sceneOptions?: readonly HudSceneOption[];
+  selectScene?: (id: string) => void;
+  audioSettings?: AudioSettings;
+}
 
 /** Cocos 场景的浏览器界面；原素材本地加载，不依赖外部界面框架。 */
 export class Hud {
   public axis = { x: 0, z: 0 };
-  private handlers: {
-    action: (name: string, payload?: any) => void;
-    move: (x: number, z: number) => void;
-  };
+  private handlers: HudHandlers;
   private root: HTMLElement;
   private style: HTMLStyleElement;
   private state: any;
   private game: any;
   private map = false;
   private sound = true;
+  private music = true;
+  private upgradeCameraHidden = false;
+  private cameraTaskKey = '';
+  private cameraFocusElement: HTMLElement | null = null;
   private menuOpen = false;
   private tab = 'stations';
   private lastMenu = '';
@@ -23,6 +45,7 @@ export class Hud {
   private upgradeCategory = 'workers';
   private lastUpgradeMarkup = '';
   private lastUpgradeRefresh = 0;
+  private productIcons: Record<string, string> = {};
   private toastTimer: any;
   private joystickPointer: number | null = null;
   private joystickCenter = { x: 0, y: 0 };
@@ -31,22 +54,13 @@ export class Hud {
   private escape: (e: KeyboardEvent) => void;
   private static cashIcon = HUD_CASH_ICON;
   private static upgradeIcons = HUD_UPGRADE_ICONS;
-  private static products: any = {
-    tomato: { name: '番茄', abbr: '茄', color: '#f15d4b', source: 'tomato1' },
-    wheat: { name: '小麦', abbr: '麦', color: '#e7b94b', source: 'wheat1' },
-    egg: { name: '鸡蛋', abbr: '蛋', color: '#f4e7ba', source: 'chicken1' },
-    milk: { name: '牛奶', abbr: '奶', color: '#dceeff', source: 'cow' },
-    sauce: { name: '番茄酱', abbr: '酱', color: '#df4938', source: 'blender' },
-    flour: { name: '面粉', abbr: '粉', color: '#e7d6ae', source: 'mill' },
-    bread: { name: '面包', abbr: '包', color: '#bd7a34', source: 'oven' },
-  };
+  private static sideIcons = HUD_SIDE_ICONS;
 
   /** 建立原风格 HUD 与辅助菜单，集中管理点击、键盘焦点和阻挡画布输入的弹层。 */
-  constructor(handlers: {
-    action: (name: string, payload?: any) => void;
-    move: (x: number, z: number) => void;
-  }) {
+  constructor(handlers: HudHandlers) {
     this.handlers = handlers;
+    this.sound = handlers.audioSettings?.sound ?? true;
+    this.music = handlers.audioSettings?.music ?? true;
     this.style = document.createElement('style');
     this.style.textContent = Hud.css;
     document.head.appendChild(this.style);
@@ -60,30 +74,16 @@ export class Hud {
       `${Hud.cashIcon}`,
       `" /><strong data-v="money">10</strong></div>`,
       `
-   <div class="mm-side-tools"><button class="mm-gear" `,
-      `data-cmd="settings" aria-label="设置" title="设置">`,
-      `<svg viewBox="0 0 48 48" aria-hidden="true">`,
-      `<path fill="#f9f7ff" stroke="#272235" stroke-width="2.4" `,
-      `stroke-linejoin="round" d="m20 4 8 0 1.1 6 4.1 2.4 5.8-1.8 4 7-4.5 `,
-      `4.1v4.6L43 30l-4 7-5.8-1.8-4.1 2.4L28 44h-8l-1.1-6.4-4.1-2.4L9 37l-4-7 `,
-      `4.5-3.7v-4.6L5 17.6l4-7 5.8 1.8 4.1-2.4Z"/>`,
-      `<circle cx="24" cy="24" r="8" fill="#9d7ada" stroke="#272235" `,
-      `stroke-width="2.2"/></svg></button>
-   <button class="mm-worker" `,
+   <div class="mm-side-tools"><button class="mm-worker" `,
       [`data-cmd="upgrade-menu" aria-label="角色与员工升级" title="角色与员工升级">`].join(''),
-      `<svg viewBox="0 0 54 54" aria-hidden="true">`,
-      `<path d="M3 18h23v17H3Z" fill="#6be1cd" stroke="#275d42" `,
-      `stroke-width="2"/><path d="M8 5h12v12H8Z" fill="#f7f6d3" `,
-      `stroke="#283c30" stroke-width="2"/><path d="M8 17h13l5 7H4Z" `,
-      `fill="#4a757a" stroke="#283c30" stroke-width="2"/>`,
-      `<circle cx="24" cy="30" r="6" fill="#e777e2" stroke="#41264b" `,
-      `stroke-width="1.8"/><path d="m24 36-1 9m0-7-8 1m9-2 6 4m-7 3-6 6m6-6 5 `,
-      `5" fill="none" stroke="#41264b" stroke-width="5" `,
-      `stroke-linecap="round"/><path d="m24 36-1 9m0-7-8 1m9-2 6 4m-7 3-6 `,
-      `6m6-6 5 5" fill="none" stroke="#d76eda" stroke-width="3" `,
-      `stroke-linecap="round"/><path d="m39 6-9 13h6v15h8V19h6Z" fill="white" `,
-      `stroke="#2c3139" stroke-width="2.4" stroke-linejoin="round"/></svg>`,
-      `</button></div>
+      `<img class="mm-tool-icon" src="${Hud.sideIcons.upgrades}" alt="" `,
+      `draggable="false"/>`,
+      `</button><button class="mm-gear" `,
+      `data-cmd="settings" aria-label="设置" title="设置">`,
+      `<img class="mm-tool-icon" src="${Hud.sideIcons.settings}" alt="" `,
+      `draggable="false"/></button></div>`,
+      `<button class="mm-camera-task" data-cmd="focus-task" hidden `,
+      `aria-label="查看当前任务目标"></button>
    <div class="mm-toast" role="status" `,
       `aria-live="polite"></div>
    <div class="mm-compat" hidden>`,
@@ -217,6 +217,8 @@ export class Hud {
     this.joystickEnd = /* 保留旧摇杆结束接口的空处理器，实际移动手势由输入模块管理。 */ () => {};
 
     this.escape = /* 按界面层级关闭升级、辅助菜单或暂停弹窗，让 Escape 不误触经营动作。 */ (e) => {
+      if (this.upgradeCameraHidden) return;
+
       if (e.code === 'Escape') {
         if (this.upgradesOpen) this.hideUpgrades();
         else if (this.menuOpen) this.setMenu(false);
@@ -233,7 +235,50 @@ export class Hud {
 
   /** 向输入模块报告是否有菜单遮挡，防止操作界面时人物响应移动。 */
   get blocksInput() {
-    return this.upgradesOpen || this.menuOpen || !this.q('.mm-overlay').hidden;
+    return (
+      (this.upgradesOpen && !this.upgradeCameraHidden) ||
+      this.menuOpen ||
+      !this.q('.mm-overlay').hidden
+    );
+  }
+
+  /** 聚焦时临时隐藏原升级面板并移除命中和键盘焦点，恢复时保留分类及滚动位置。 */
+  setUpgradeCameraHidden(hidden: boolean): void {
+    if (this.upgradeCameraHidden === hidden) return;
+
+    this.upgradeCameraHidden = hidden;
+    const panel = this.q('.mm-upgrades');
+
+    if (hidden) {
+      this.cameraFocusElement = panel.contains(document.activeElement)
+        ? (document.activeElement as HTMLElement)
+        : null;
+      this.cameraFocusElement?.blur();
+    }
+
+    panel.style.visibility = hidden ? 'hidden' : '';
+    panel.inert = hidden;
+    panel.setAttribute('aria-hidden', String(hidden));
+
+    if (!hidden && this.upgradesOpen && this.cameraFocusElement?.isConnected)
+      this.cameraFocusElement.focus({ preventScroll: true });
+
+    if (!hidden) this.cameraFocusElement = null;
+  }
+
+  /** 任务按钮只展示原版当前任务；等待类任务没有说明时保持隐藏，不伪造自动聚焦。 */
+  setCameraTask(task?: { label?: string; id?: string; index?: number } | null): void {
+    const label = task?.label || '';
+    const key = `${task?.id || task?.index || ''}:${label}`;
+
+    if (key === this.cameraTaskKey) return;
+
+    this.cameraTaskKey = key;
+    const button = this.q('.mm-camera-task');
+
+    button.hidden = !label;
+    button.textContent = label;
+    button.setAttribute('aria-label', `查看任务目标：${label}`);
   }
 
   /** 在当前 HUD 根节点内查找元素，避免同页面其他区域的选择器冲突。 */
@@ -263,6 +308,22 @@ export class Hud {
 
     if (!b || b.disabled) return;
 
+    this.handlers.tap?.();
+
+    if (b.dataset.scene) {
+      const option = this.handlers.sceneOptions?.find(
+        /** 只允许选择主入口提供的场景，不将任意 DOM 字符串交给加载器。 */
+        (scene) => scene.id === b.dataset.scene,
+      );
+
+      if (option && !option.current && this.handlers.selectScene) {
+        this.closeOverlay();
+        this.handlers.selectScene(option.id);
+      }
+
+      return;
+    }
+
     if (b.dataset.product) {
       const id = b.dataset.product;
       const stations = this.state?.stations || [];
@@ -273,10 +334,7 @@ export class Hud {
             /* 携带该商品时寻找已开放的对应货架作为送货目标。 */ (s: any) =>
               s.kind === 'shelf' && s.product === id && this.active(s),
           )
-        : stations.find(
-            /* 空手时寻找该商品的已开放采集设施作为取货目标。 */ (s: any) =>
-              s.id === Hud.products[id].source && this.active(s),
-          );
+        : productSource(stations, id);
 
       if (target) {
         this.goTo(target);
@@ -338,6 +396,15 @@ export class Hud {
     }
 
     const cmd = b.dataset.cmd;
+
+    if (cmd === 'focus-task') {
+      this.hideUpgrades();
+      this.closeOverlay();
+      this.setMenu(false);
+      this.handlers.action('focus-task');
+
+      return;
+    }
 
     if (cmd === 'settings') {
       this.showSettings();
@@ -445,6 +512,15 @@ export class Hud {
       this.toast(this.sound ? '音效已开启' : '音效已关闭');
     }
 
+    if (cmd === 'music') {
+      this.music = !this.music;
+      b.classList.toggle('is-off', !this.music);
+      b.setAttribute('aria-label', this.music ? '关闭背景音乐' : '开启背景音乐');
+      b.setAttribute('aria-pressed', String(this.music));
+      b.textContent = this.music ? '关闭背景音乐' : '开启背景音乐';
+      this.toast(this.music ? '背景音乐已开启' : '背景音乐已关闭');
+    }
+
     if (cmd) this.handlers.action(cmd);
   }
 
@@ -550,7 +626,11 @@ export class Hud {
                     v.available !== false,
                 ),
               iconKey = iconKeys[ownerId],
-              icon = Hud.upgradeIcons[iconKey],
+              icon =
+                Hud.upgradeIcons[iconKey] ||
+                this.productIcons?.['upgrade-owner:' + ownerId] ||
+                this.productIcons?.[this.game?.station?.(ownerId)?.product] ||
+                '',
               name = ownerActive ? names[ownerId] || first.ownerName || ownerId : '???';
 
             const next =
@@ -866,16 +946,13 @@ export class Hud {
     if (this.tab === 'stations') {
       const stations = this.state.stations || [];
 
-      const filtered = stations.filter(
-        /* 每种农作物只列第一块代表田，避免 wheat11 被末位数字规则误列为重复入口。 */ (s: any) =>
-          s.kind !== 'plant' || s.id === 'tomato1' || s.id === 'wheat1',
-      );
+      const filtered = representativeStations(stations);
 
       html = filtered
         .map(
           /* 依据设施开放状态和真实库存生成导航行，未解锁目标保持禁用。 */ (s: any) => {
             const active = this.active(s),
-              p = Hud.products[s.product];
+              p = productPresentation(this.game, s.product);
 
             return [
               `<button class="mm-station-row" data-station="`,
@@ -900,7 +977,7 @@ export class Hud {
                         Object.entries(s.recipe)
                           .map(
                             /* 把机器配方转为可读原料需求，不在界面中另写配方数量。 */ ([id, n]) =>
-                              `${Hud.products[id]?.name || id}×${n}`,
+                              `${productPresentation(this.game, id).name}×${n}`,
                           )
                           .join(' + ')
                       : '库存 ' + (s.stock || 0) + ' / ' + s.capacity
@@ -972,6 +1049,12 @@ export class Hud {
     }
   }
 
+  /** 接收当前场景的原商品与主人图标；切换资源后使已开升级弹窗在下一次刷新时重绘。 */
+  setProductIcons(icons: Record<string, string>) {
+    this.productIcons = icons;
+    this.lastUpgradeMarkup = '';
+  }
+
   /** 把当前经营状态同步到钱数、菜单和弹层，重复帧只更新必要内容。 */
   update(state: any, game: any) {
     this.state = state;
@@ -1021,9 +1104,9 @@ export class Hud {
         /* 将背包中相同商品合并成数量条目，减少辅助列表冗余。 */ ([id, n]) =>
           [
             `<span><i style="--item-color:`,
-            `${Hud.products[id]?.color || '#bbb'}`,
+            `${productPresentation(this.game, id).color}`,
             `"></i>`,
-            `${this.esc(Hud.products[id]?.name || id)}`,
+            `${this.esc(productPresentation(this.game, id).name)}`,
             ` <b>×`,
             `${n}`,
             `</b></span>`,
@@ -1154,13 +1237,38 @@ export class Hud {
         [`设施与建造</button><button data-cmd="upgrade-menu">角色与员工</button>`].join(''),
         `<button data-cmd="map">`,
         `${this.map ? '返回跟随' : '查看全图'}`,
-        `</button><button data-cmd="sound">`,
+        `</button><button data-cmd="sound" aria-pressed="${this.sound}">`,
         `${this.sound ? '关闭音效' : '开启音效'}`,
+        `</button><button data-cmd="music" aria-pressed="${this.music}">`,
+        `${this.music ? '关闭背景音乐' : '开启背景音乐'}`,
         `</button><button data-cmd="help">操作帮助</button><button data-cmd="pause">`,
         `暂停营业</button><button data-cmd="ask-reset">重新开始</button>`,
         `<button data-cmd="dismiss" class="mm-primary">返回游戏</button></div>`,
+        this.sceneChoices(),
       ].join(''),
     );
+  }
+
+  /** 仅在主入口提供多个可选还原场景时显示选择，切换和独立存档仍由场景管理负责。 */
+  private sceneChoices(): string {
+    const options = this.handlers.sceneOptions;
+
+    if (!this.handlers.selectScene || !options || options.length < 2) return '';
+
+    return [
+      '<section class="mm-scene-picker" aria-label="还原场景"><h3>还原场景</h3>',
+      '<p>两个版本均为第1店，各自保留经营进度。</p><div>',
+      options
+        .map(
+          /** 明确标记当前场景并只输出已登记的标识，避免误当成下一关或覆盖其他进度。 */
+          (option) =>
+            `<button data-scene="${this.esc(option.id)}" ` +
+            `${option.current ? 'disabled aria-current="true"' : ''}>` +
+            `${this.esc(option.title)}${option.current ? ' · 当前' : ''}</button>`,
+        )
+        .join(''),
+      '</div></section>',
+    ].join('');
   }
 
   /** 展示现有自动采集、加工和收银的操作说明，不创建额外经营入口。 */

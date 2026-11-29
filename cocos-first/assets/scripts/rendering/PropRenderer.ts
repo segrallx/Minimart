@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { Node, MeshRenderer, Quat } from 'cc';
-import { PosePlayback, animationBounds } from '../AnimationPlayback';
+import { PosePlayback, animationBounds, sampleInterval } from '../AnimationPlayback';
+import { deliveryMotion } from '../DeliveryPresentation';
 import { AnimatedPart } from './AnimatedMesh';
 import { sourceFacilityId } from './RenderPrimitives';
 import type { RenderAssets } from './RenderAssets';
@@ -9,6 +10,7 @@ import type { RenderSpace } from './RenderSpace';
 /** 在持久编辑源节点空间内插值世界烘焙姿态，保留叶节点的独立编辑。 */
 export class PropRenderer {
   readonly props: any[] = [];
+  readonly deliverySlots = new Map<string, any[]>();
 
   /** 接入设施动画资源和编辑器空间，保持动画状态由此渲染器独立持有。 */
   constructor(
@@ -19,7 +21,7 @@ export class PropRenderer {
   /** 为烘焙世界顶点建立动态网格，利用分层逆 TRS 保留设施与叶节点的独立编辑。 */
   initialize(): void {
     for (const item of this.assets.propsData.items) {
-      const stationId = sourceFacilityId('/' + item.sourcePath);
+      const stationId = item.stationId || sourceFacilityId('/' + item.sourcePath);
       const node = new Node('Original animation ' + item.name);
 
       this.space.facilityRoot(stationId).addChild(node);
@@ -33,7 +35,12 @@ export class PropRenderer {
 
           this.assets.animatedPaths.add(sourcePath);
 
-          if (item.name.startsWith('Animal_Chicken') && rendererIndex > 0) return;
+          if (
+            item.stationId
+              ? topology.defaultVisible === false
+              : item.name.startsWith('Animal_Chicken') && rendererIndex > 0
+          )
+            return;
 
           const bound = this.space.bindings?.getSourceNode(sourcePath);
 
@@ -41,6 +48,8 @@ export class PropRenderer {
             /** 按完整路径匹配 APK 原始源节点，供逆变换还原使用。 */
             (entry: any) => entry.name === sourcePath,
           );
+
+          if (source?.extras?.runtimeVisible === false) return;
 
           let rendererParent = node;
 
@@ -152,7 +161,11 @@ export class PropRenderer {
     for (const prop of this.props) {
       const station = game.station(prop.stationId);
 
-      prop.node.active = !!station?.active;
+      const delivery = prop.item.delivery
+        ? deliveryMotion(prop.item.delivery, station || {})
+        : null;
+
+      prop.node.active = !!station?.active && delivery?.visible !== false;
 
       for (const root of prop.authoredRoots) root.active = prop.node.active;
 
@@ -160,7 +173,15 @@ export class PropRenderer {
 
       let action: string;
 
-      if (station.kind === 'plant') action = station.stock ? 'Plant_Idle' : 'Plant_Work';
+      if (prop.item.idleClip && prop.item.workClip) {
+        const working = delivery
+          ? delivery.moving
+          : station.kind === 'plant'
+            ? !station.stock
+            : !!station.processing;
+
+        action = working ? prop.item.workClip : prop.item.idleClip;
+      } else if (station.kind === 'plant') action = station.stock ? 'Plant_Idle' : 'Plant_Work';
       else if (station.id === 'cow') action = station.processing ? 'Cow_Eat' : 'Cow_LookLeftRight';
       else if (station.id.startsWith('chicken'))
         action = station.processing ? 'chicken_Eat' : 'chicken_TurnHead';
@@ -168,10 +189,87 @@ export class PropRenderer {
         action = station.processing ? 'WheatMill_Work' : 'WheatMill_Idle';
       else action = station.processing ? 'Machine_Work' : 'Machine_Idle';
 
-      prop.clipTime += dt * (station.animationSpeed || 1);
+      if (delivery && prop.deliveryPhase !== station.deliveryPhase) {
+        prop.deliveryPhase = station.deliveryPhase;
+        prop.clipTime = 0;
+      }
+
+      const animationRate = delivery
+        ? station.deliveryPhase === 'return'
+          ? prop.item.delivery.returnAnimationRate
+          : prop.item.delivery.departureAnimationRate
+        : station.animationSpeed || 1;
+
+      if (delivery) prop.pose.transition = prop.item.delivery.transition;
+
+      prop.clipTime += dt * animationRate;
       prop.pose.update(action, prop.clipTime, dt);
 
-      for (const pair of prop.renderers) pair.part.update(prop.pose.positions[pair.r]);
+      if (delivery) {
+        if (!prop.deliveryPositions) {
+          prop.deliveryPositions = prop.pose.positions.map(
+            /** 单独保存位移后的输出，动作过渡缓冲始终保留未平移的骨骼姿态。 */
+            (positions: Float32Array) => new Float32Array(positions.length),
+          );
+        }
+
+        for (let renderer = 0; renderer < prop.pose.positions.length; renderer++) {
+          const source = prop.pose.positions[renderer];
+          const positions = prop.deliveryPositions[renderer];
+
+          for (let index = 0; index < source.length; index += 3) {
+            positions[index] = source[index] + delivery.offset[0];
+            positions[index + 1] = source[index + 1] + delivery.offset[1];
+            positions[index + 2] = source[index + 2] + delivery.offset[2];
+          }
+        }
+
+        this.syncDeliverySlots(prop, state.time, delivery.offset);
+      }
+
+      for (const pair of prop.renderers)
+        pair.part.update((delivery ? prop.deliveryPositions : prop.pose.positions)[pair.r]);
+    }
+  }
+
+  /** 采样仍留在旧骨架下的原货槽空闲动画，与新车身动画独立推进并共同接受原车位移。 */
+  private syncDeliverySlots(prop: any, time: number, offset: number[]): void {
+    const clip = prop.item.delivery.cargoAnimation;
+    const { left, right, alpha } = sampleInterval(clip, time);
+    let slots = this.deliverySlots.get(prop.stationId);
+
+    if (!slots) {
+      slots = clip.frames[0].map(
+        /** 预分配每个原货槽的可变变换，逐帧复用以减少货物更新分配。 */
+        () => ({ position: [0, 0, 0], scale: [1, 1, 1], rotation: [0, 0, 0, 1] }),
+      );
+
+      this.deliverySlots.set(prop.stationId, slots);
+    }
+
+    for (let index = 0; index < slots.length; index++) {
+      const from = clip.frames[left][index];
+      const to = clip.frames[right][index];
+      const slot = slots[index];
+
+      for (let axis = 0; axis < 3; axis++) {
+        slot.position[axis] =
+          from.position[axis] + (to.position[axis] - from.position[axis]) * alpha + offset[axis];
+
+        slot.scale[axis] = from.scale[axis] + (to.scale[axis] - from.scale[axis]) * alpha;
+      }
+
+      const rotation = Quat.slerp(
+        new Quat(),
+        new Quat(...from.rotation),
+        new Quat(...to.rotation),
+        alpha,
+      );
+
+      slot.rotation[0] = rotation.x;
+      slot.rotation[1] = rotation.y;
+      slot.rotation[2] = rotation.z;
+      slot.rotation[3] = rotation.w;
     }
   }
 
@@ -186,5 +284,6 @@ export class PropRenderer {
     }
 
     this.props.length = 0;
+    this.deliverySlots.clear();
   }
 }

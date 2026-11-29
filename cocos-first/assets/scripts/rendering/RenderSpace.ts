@@ -1,5 +1,6 @@
 import { Mat4, Node, Quat, Vec3 } from 'cc';
 import type { RenderSceneBindings } from './RenderBindings';
+import { sourceFacilityId } from './RenderPrimitives';
 
 interface FacilitySpace {
   node: Node;
@@ -18,6 +19,7 @@ export class RenderSpace {
   readonly bindings?: RenderSceneBindings;
   private facilities = new Map<string, FacilitySpace>();
   private definitionMatrices: Record<string, number[]> = {};
+  private sourceRoots: Record<string, string> = {};
   private identity = new Mat4();
   private lastDefinition: any;
   private hasRefreshed = false;
@@ -30,6 +32,21 @@ export class RenderSpace {
     (parent.scene || parent).addChild(this.root);
   }
 
+  /** 登记完整源根到设施的绑定，跨分区的同名道具不会互相占用父节点。 */
+  registerSources(sources: any[]): void {
+    for (const source of sources) {
+      const extras = source.extras;
+
+      if (extras?.sourceRoot && extras.facilityId)
+        this.sourceRoots[extras.sourceRoot] = extras.facilityId;
+    }
+  }
+
+  /** 按显式元数据与完整原路径解析设施，兼容没有新元数据的普通首店。 */
+  facilityId(path: string, extras?: any): string | null {
+    return sourceFacilityId(path, extras, this.sourceRoots);
+  }
+
   /** 仅在关卡定义变化时刷新设施变换，避免动画每帧扫描编辑场景。 */
   refresh(levelDefinition?: any): void {
     // 每次预览只编译一次编辑布局，避免动画热路径重复全场查询组件和分解矩阵。
@@ -38,6 +55,12 @@ export class RenderSpace {
     this.hasRefreshed = true;
     this.lastDefinition = levelDefinition;
     this.definitionMatrices = levelDefinition?.facilityTransforms || {};
+
+    for (const station of levelDefinition?.stations || []) {
+      const sourceRoot = station.sourceRoot || station.sourcePath;
+
+      if (sourceRoot) this.sourceRoots[sourceRoot] = station.id;
+    }
 
     for (const [id, space] of this.facilities) this.updateFacility(id, space);
   }

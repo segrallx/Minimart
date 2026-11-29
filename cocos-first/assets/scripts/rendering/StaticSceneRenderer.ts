@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { Node, MeshRenderer, Quat, Vec3 } from 'cc';
-import { createShape, expandedGeometry, sourceFacilityId } from './RenderPrimitives';
+import { createShape, expandedGeometry } from './RenderPrimitives';
 import type { RenderAssets } from './RenderAssets';
 import type { RenderSpace } from './RenderSpace';
 
@@ -18,12 +18,14 @@ export class StaticSceneRenderer {
 
   /** 复用编辑器静态节点及其完整变换，仅补建缺失节点、材质和独立轮廓。 */
   initialize(): void {
+    this.space.registerSources(this.assets.sceneData.nodes);
+
     for (const source of this.assets.sceneData.nodes) {
       const bound = this.space.bindings?.getSourceNode(source.name);
       const node = bound || new Node(source.name);
 
       if (!bound) {
-        this.space.facilityRoot(sourceFacilityId(source.name)).addChild(node);
+        this.space.facilityRoot(this.space.facilityId(source.name, source.extras)).addChild(node);
 
         if (source.translation) node.setPosition(...source.translation);
 
@@ -84,6 +86,7 @@ export class StaticSceneRenderer {
       this.sourceNodes.push({
         node,
         name: source.name,
+        extras: source.extras,
         base: node.position.clone(),
         baseActive: node.active,
         bound: !!bound,
@@ -118,16 +121,30 @@ export class StaticSceneRenderer {
   /** 按设施与阶段状态同步可见性，并以编辑后的关门位置驱动自动门。 */
   sync(state: any, game: any): void {
     for (const source of this.sourceNodes) {
-      const facilityId = sourceFacilityId(source.name);
+      const facilityId = this.space.facilityId(source.name, source.extras);
       const station = facilityId && game.station(facilityId);
-      let active = source.baseActive && (!station || station.active !== false);
+
+      let active =
+        source.baseActive &&
+        source.extras?.runtimeVisible !== false &&
+        (!station || station.active !== false);
+
+      if (source.extras?.activationStageIds) {
+        active &&=
+          !!source.extras.initiallyActive ||
+          source.extras.activationStageIds.some(
+            /** 扩建存在多个激活来源时任一完成即可显露，仍同时受设施自身解锁状态约束。 */
+            (id: string) => state.unlockedStages.includes(id),
+          );
+      }
 
       if (source.name.includes('/StoreTile1/')) active &&= state.unlockedStages.includes('tile1');
 
       if (source.name.includes('/StoreTile2/')) active &&= state.unlockedStages.includes('tile2');
 
       // 鸡窝在购买养鸡设施之前就应可见。
-      if (source.name.endsWith('/chicken_Nest')) active = source.baseActive;
+      if (this.assets.datasetRoot === 'mm' && source.name.endsWith('/chicken_Nest'))
+        active = source.baseActive;
 
       source.node.active = active;
       // 源节点仍是烘焙动画的编辑变换父级，只隐藏本渲染器的静态面，不影响其他子节点和鸡窝。

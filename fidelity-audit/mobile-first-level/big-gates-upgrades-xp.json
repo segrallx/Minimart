@@ -1,0 +1,4000 @@
+{
+  "apkVersion": "1.89.5",
+  "scene": "Big_Store_1",
+  "scope": "只读提取；当前MuMu经营配置采用已过滤的游戏RC缓存，不含用户进度或个人购买记录",
+  "sectionRules": {
+    "bypass": "sectionId == 0 || (sectionId == 1 && requiredExpansion == 1)",
+    "otherwise": "max(expansionId of unlocked matching-section StoreTileController, default 0) >= requiredExpansion",
+    "visible": "activated && !completed",
+    "payable": "visible && sectionUnlocked",
+    "activation": "ActivateObject requires every matToBeCheckedList component complete; incoming activate edges are triggers, not implicit AND prerequisites",
+    "lockedVisual": "activated section-locked pads remain visible; DisableCashReceiving=true; label sectionName + newline + Level + requiredExpansion",
+    "lockPollSeconds": 1,
+    "onEnableInteractionDelaySeconds": 0.25,
+    "native": {
+      "MatActivate.IsSectionLocked": "0x208516c",
+      "MatActivate.ActivateObject": "0x2087278",
+      "SectionCounterHelper.IsUnlocked": "0x1fa78e4",
+      "MatActivateNewVisual.ActivateLockedVisuals": "0x1fc4588",
+      "MatActivateNewVisual.DisableLockedVisuals": "0x1fc4670",
+      "MatActivateNewVisual.Update": "0x1fc4748"
+    }
+  },
+  "tiles": [
+    {
+      "componentId": 38311,
+      "gameObjectId": 138,
+      "name": "S1_Expansion_3",
+      "sectionId": 1,
+      "expansionId": 3,
+      "sectionName": "Produce",
+      "initialUnlocked": false
+    },
+    {
+      "componentId": 38315,
+      "gameObjectId": 154,
+      "name": "S2_Expansion_2",
+      "sectionId": 2,
+      "expansionId": 2,
+      "sectionName": "General",
+      "initialUnlocked": false
+    },
+    {
+      "componentId": 38319,
+      "gameObjectId": 177,
+      "name": "S4_Expansion_2",
+      "sectionId": 4,
+      "expansionId": 2,
+      "sectionName": "Cafe",
+      "initialUnlocked": false
+    },
+    {
+      "componentId": 38349,
+      "gameObjectId": 236,
+      "name": "S1_Expansion_2",
+      "sectionId": 1,
+      "expansionId": 2,
+      "sectionName": "Produce",
+      "initialUnlocked": false
+    },
+    {
+      "componentId": 38383,
+      "gameObjectId": 305,
+      "name": "S3_Expansion_1",
+      "sectionId": 3,
+      "expansionId": 1,
+      "sectionName": "Pizzeria",
+      "initialUnlocked": false
+    },
+    {
+      "componentId": 38388,
+      "gameObjectId": 326,
+      "name": "S2_Expansion_3",
+      "sectionId": 2,
+      "expansionId": 3,
+      "sectionName": "General",
+      "initialUnlocked": false
+    },
+    {
+      "componentId": 38391,
+      "gameObjectId": 335,
+      "name": "S1_Expansion_4",
+      "sectionId": 1,
+      "expansionId": 4,
+      "sectionName": "Produce",
+      "initialUnlocked": false
+    },
+    {
+      "componentId": 38401,
+      "gameObjectId": 372,
+      "name": "S4_Expansion_1",
+      "sectionId": 4,
+      "expansionId": 1,
+      "sectionName": "Cafe",
+      "initialUnlocked": false
+    },
+    {
+      "componentId": 38416,
+      "gameObjectId": 406,
+      "name": "S2_Expansion_1",
+      "sectionId": 2,
+      "expansionId": 1,
+      "sectionName": "General",
+      "initialUnlocked": false
+    },
+    {
+      "componentId": 38429,
+      "gameObjectId": 457,
+      "name": "S3_Expansion_2",
+      "sectionId": 3,
+      "expansionId": 2,
+      "sectionName": "Pizzeria",
+      "initialUnlocked": false
+    }
+  ],
+  "pads": [
+    {
+      "componentId": 40684,
+      "gameObjectId": 10300,
+      "name": "Mat_Activate_Plant_Coffee1",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/mat_activates/Mat_Activate_Plant_Coffee1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 9884,
+          "name": "Plant_Coffee1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10330,
+          "name": "Mat_Activate_Plant_Coffee2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10383,
+          "name": "Mat_Activate__Worker_Shelf1_Section_4"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10322,
+          "name": "Mat_Activate_S4_Expansion_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 853,
+          "name": null
+        }
+      ],
+      "runtimeCost": 800,
+      "runtimeSourceIndex": 49,
+      "runtimeTargets": [
+        "Plant_Coffee1",
+        "Mat_Activate_Plant_Coffee2",
+        "Mat_Activate__Worker_Shelf1_Section_4",
+        "Mat_Activate_S4_Expansion_2",
+        "_CustomerAgent_13"
+      ]
+    },
+    {
+      "componentId": 40685,
+      "gameObjectId": 10301,
+      "name": "Mat_Activate_Plant_Tomato",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/mat_activates/Mat_Activate_Plant_Tomato",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 12349,
+          "name": "Plant_Tomato"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10351,
+          "name": "Mat_Activate_Plant_Tomato2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 854,
+          "name": null
+        }
+      ],
+      "runtimeCost": 3,
+      "runtimeSourceIndex": 57,
+      "runtimeTargets": [
+        "Plant_Tomato",
+        "Mat_Activate_Plant_Tomato2",
+        "_CustomerAgent_2"
+      ]
+    },
+    {
+      "componentId": 40686,
+      "gameObjectId": 10302,
+      "name": "Mat_Activate_CashierDesk",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/mat_activates/Mat_Activate_CashierDesk",
+      "initialActivated": true,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 1525,
+          "name": "CashierDesk"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10342,
+          "name": "Mat_Activate_Shelf02_Tomato"
+        }
+      ],
+      "runtimeCost": 2,
+      "runtimeSourceIndex": 9,
+      "runtimeTargets": [
+        "CashierDesk",
+        "Mat_Activate_Shelf02_Tomato"
+      ]
+    },
+    {
+      "componentId": 40687,
+      "gameObjectId": 10303,
+      "name": "Mat_Activate_Plant_Carrot7",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Plant_Carrot7",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10902,
+          "name": "Plant_Carrot7"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10348,
+          "name": "Mat_Activate_Plant_Carrot8"
+        }
+      ],
+      "runtimeCost": 130,
+      "runtimeSourceIndex": 46,
+      "runtimeTargets": [
+        "Plant_Carrot7",
+        "Mat_Activate_Plant_Carrot8"
+      ]
+    },
+    {
+      "componentId": 40688,
+      "gameObjectId": 10304,
+      "name": "Mat_Activate_Plant_Tomato6",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Plant_Tomato6",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 12356,
+          "name": "Plant_Tomato6"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10393,
+          "name": "Mat_Activate_Plant_Tomato7"
+        }
+      ],
+      "runtimeCost": 60,
+      "runtimeSourceIndex": 65,
+      "runtimeTargets": [
+        "Plant_Tomato6",
+        "Mat_Activate_Plant_Tomato7"
+      ]
+    },
+    {
+      "componentId": 40689,
+      "gameObjectId": 10305,
+      "name": "Mat_Activate_Shelf02_Tomato (1)",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Shelf02_Tomato (1)",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 11352,
+          "name": "Shelf02_Tomato (1)"
+        }
+      ],
+      "runtimeCost": 80,
+      "runtimeSourceIndex": 99,
+      "runtimeTargets": [
+        "Shelf02_Tomato (1)"
+      ]
+    },
+    {
+      "componentId": 40690,
+      "gameObjectId": 10310,
+      "name": "Mat_Activate_Plant_Wheat11",
+      "path": "/BigMart01/Section_1/S1_Expansion_4/mat_activates/Mat_Activate_Plant_Wheat11",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 4,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4442,
+          "name": "Plant_Wheat11"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10346,
+          "name": "Mat_Activate_Plant_Wheat12"
+        }
+      ],
+      "runtimeCost": 210,
+      "runtimeSourceIndex": 72,
+      "runtimeTargets": [
+        "Plant_Wheat11",
+        "Mat_Activate_Plant_Wheat12"
+      ]
+    },
+    {
+      "componentId": 40691,
+      "gameObjectId": 10309,
+      "name": "Mat_Activate_Plant_Wheat8",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Plant_Wheat8",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4450,
+          "name": "Plant_Wheat8"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10357,
+          "name": "Mat_Activate_Plant_Wheat9"
+        }
+      ],
+      "runtimeCost": 130,
+      "runtimeSourceIndex": 80,
+      "runtimeTargets": [
+        "Plant_Wheat8",
+        "Mat_Activate_Plant_Wheat9"
+      ]
+    },
+    {
+      "componentId": 40692,
+      "gameObjectId": 10311,
+      "name": "Mat_Activate_Mozzarella",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/mat_activates/Mat_Activate_Mozzarella",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 9996,
+          "name": "Machine_Mozzarella"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10394,
+          "name": "Mat_Activate_Fridge02_Butter"
+        },
+        {
+          "fileId": 0,
+          "pathId": 846,
+          "name": null
+        }
+      ],
+      "runtimeCost": 420,
+      "runtimeSourceIndex": 27,
+      "runtimeTargets": [
+        "Machine_Mozzarella",
+        "Mat_Activate_Fridge02_Butter",
+        "_CustomerAgent_10"
+      ]
+    },
+    {
+      "componentId": 40693,
+      "gameObjectId": 10307,
+      "name": "Mat_Activate_Animal_Chicken2",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Animal_Chicken2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4089,
+          "name": "Animal_Chicken2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10312,
+          "name": "Mat_Activate_Animal_Chicken3"
+        }
+      ],
+      "runtimeCost": 40,
+      "runtimeSourceIndex": 1,
+      "runtimeTargets": [
+        "Animal_Chicken2",
+        "Mat_Activate_Animal_Chicken3"
+      ]
+    },
+    {
+      "componentId": 40694,
+      "gameObjectId": 10306,
+      "name": "Mat_Activate_Plant_Carrot11",
+      "path": "/BigMart01/Section_1/S1_Expansion_4/mat_activates/Mat_Activate_Plant_Carrot11",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 4,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10861,
+          "name": "Plant_Carrot11"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10298,
+          "name": "Mat_Activate_Plant_Carrot12"
+        }
+      ],
+      "runtimeCost": 220,
+      "runtimeSourceIndex": 39,
+      "runtimeTargets": [
+        "Plant_Carrot11",
+        "Mat_Activate_Plant_Carrot12"
+      ]
+    },
+    {
+      "componentId": 40695,
+      "gameObjectId": 10308,
+      "name": "Mat_Activate_Shelf10_Ketchup",
+      "path": "/BigMart01/Section_2/S2_Expansion_1/mat_activates/Mat_Activate_Shelf10_Ketchup",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 8758,
+          "name": "Shelf10_Ketchup"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10398,
+          "name": "Mat_Activate_KetchupMaker"
+        }
+      ],
+      "runtimeCost": 150,
+      "runtimeSourceIndex": 111,
+      "runtimeTargets": [
+        "Shelf10_Ketchup",
+        "Mat_Activate_KetchupMaker"
+      ]
+    },
+    {
+      "componentId": 40696,
+      "gameObjectId": 10313,
+      "name": "Mat_Activate_Blender",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/mat_activates/Mat_Activate_Blender",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 12464,
+          "name": "Machine_Blender"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10404,
+          "name": "Mat_Activate_Shelf06_Bread"
+        },
+        {
+          "fileId": 0,
+          "pathId": 838,
+          "name": null
+        }
+      ],
+      "runtimeCost": 280,
+      "runtimeSourceIndex": 22,
+      "runtimeTargets": [
+        "Machine_Blender",
+        "Mat_Activate_Shelf06_Bread",
+        "_CustomerAgent_9"
+      ]
+    },
+    {
+      "componentId": 40697,
+      "gameObjectId": 10314,
+      "name": "Mat_Activate_CashierDesk4",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/mat_activates/Mat_Activate_CashierDesk4",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 2835,
+          "name": "CashierDesk4"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10315,
+          "name": "Mat_Activate__Worker_Cashier4_Section_3"
+        }
+      ],
+      "runtimeCost": 550,
+      "runtimeSourceIndex": 12,
+      "runtimeTargets": [
+        "CashierDesk4",
+        "Mat_Activate__Worker_Cashier4_Section_3"
+      ]
+    },
+    {
+      "componentId": 40698,
+      "gameObjectId": 10315,
+      "name": "Mat_Activate__Worker_Cashier4_Section_3",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/mat_activates/Mat_Activate__Worker_Cashier4_Section_3",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10664,
+          "name": "_Worker_Cashier4_Section_3"
+        }
+      ],
+      "runtimeCost": 600,
+      "runtimeSourceIndex": 116,
+      "runtimeTargets": [
+        "_Worker_Cashier4_Section_3"
+      ]
+    },
+    {
+      "componentId": 40699,
+      "gameObjectId": 10312,
+      "name": "Mat_Activate_Animal_Chicken3",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Animal_Chicken3",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4088,
+          "name": "Animal_Chicken3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10371,
+          "name": "Mat_Activate_Animal_Chicken4"
+        }
+      ],
+      "runtimeCost": 60,
+      "runtimeSourceIndex": 2,
+      "runtimeTargets": [
+        "Animal_Chicken3",
+        "Mat_Activate_Animal_Chicken4"
+      ]
+    },
+    {
+      "componentId": 40700,
+      "gameObjectId": 10317,
+      "name": "Mat_Activate__Worker_Shelf2_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate__Worker_Shelf2_Section_1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4513,
+          "name": "_Worker_Shelf2_Section_1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10340,
+          "name": "Mat_Activate__Worker_Shelf3_Section_1"
+        }
+      ],
+      "runtimeCost": 50,
+      "runtimeSourceIndex": 133,
+      "runtimeTargets": [
+        "_Worker_Shelf2_Section_1",
+        "Mat_Activate__Worker_Shelf3_Section_1"
+      ]
+    },
+    {
+      "componentId": 40701,
+      "gameObjectId": 10316,
+      "name": "Mat_Activate_Plant_Carrot6",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Plant_Carrot6",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10854,
+          "name": "Plant_Carrot6"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10303,
+          "name": "Mat_Activate_Plant_Carrot7"
+        }
+      ],
+      "runtimeCost": 115,
+      "runtimeSourceIndex": 45,
+      "runtimeTargets": [
+        "Plant_Carrot6",
+        "Mat_Activate_Plant_Carrot7"
+      ]
+    },
+    {
+      "componentId": 40702,
+      "gameObjectId": 10285,
+      "name": "Mat_Activate_Plant_Wheat1",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Plant_Wheat1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4452,
+          "name": "Plant_Wheat1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10328,
+          "name": "Mat_Activate__Worker_Farmer1_Section_1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10339,
+          "name": "Mat_Activate_Plant_Wheat2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 833,
+          "name": null
+        }
+      ],
+      "runtimeCost": 35,
+      "runtimeSourceIndex": 70,
+      "runtimeTargets": [
+        "Plant_Wheat1",
+        "Mat_Activate__Worker_Farmer1_Section_1",
+        "Mat_Activate_Plant_Wheat2",
+        "_CustomerAgent_3"
+      ]
+    },
+    {
+      "componentId": 40703,
+      "gameObjectId": 10286,
+      "name": "Mat_Activate__Worker_Farmer1_Section_4",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/mat_activates/Mat_Activate__Worker_Farmer1_Section_4",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 13374,
+          "name": "_Worker_Farmer1_Section_4"
+        }
+      ],
+      "runtimeCost": 1400,
+      "runtimeSourceIndex": 127,
+      "runtimeTargets": [
+        "_Worker_Farmer1_Section_4"
+      ]
+    },
+    {
+      "componentId": 40704,
+      "gameObjectId": 10287,
+      "name": "Mat_Activate__Worker_Shelf2_Section_4",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/mat_activates/Mat_Activate__Worker_Shelf2_Section_4",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4519,
+          "name": "_Worker_Shelf2_Section_4"
+        }
+      ],
+      "runtimeCost": 1300,
+      "runtimeSourceIndex": 136,
+      "runtimeTargets": [
+        "_Worker_Shelf2_Section_4"
+      ]
+    },
+    {
+      "componentId": 40705,
+      "gameObjectId": 10293,
+      "name": "Mat_Activate_Plant_Wheat7",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Plant_Wheat7",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4475,
+          "name": "Plant_Wheat7"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10309,
+          "name": "Mat_Activate_Plant_Wheat8"
+        }
+      ],
+      "runtimeCost": 110,
+      "runtimeSourceIndex": 79,
+      "runtimeTargets": [
+        "Plant_Wheat7",
+        "Mat_Activate_Plant_Wheat8"
+      ]
+    },
+    {
+      "componentId": 40706,
+      "gameObjectId": 10295,
+      "name": "Mat_Activate_Plant_Carrot2",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Plant_Carrot2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10896,
+          "name": "Plant_Carrot2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10358,
+          "name": "Mat_Activate_Plant_Carrot3"
+        }
+      ],
+      "runtimeCost": 65,
+      "runtimeSourceIndex": 41,
+      "runtimeTargets": [
+        "Plant_Carrot2",
+        "Mat_Activate_Plant_Carrot3"
+      ]
+    },
+    {
+      "componentId": 40707,
+      "gameObjectId": 10294,
+      "name": "Mat_Activate_Mat_NextMart",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/mat_activates/Mat_Activate_Mat_NextMart",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 1340,
+          "name": "Mat_NextMart"
+        }
+      ],
+      "runtimeCost": 2000,
+      "runtimeSourceIndex": 32,
+      "runtimeTargets": [
+        "Mat_NextMart"
+      ]
+    },
+    {
+      "componentId": 40708,
+      "gameObjectId": 10288,
+      "name": "Mat_Activate_PizzaOven",
+      "path": "/BigMart01/Section_3/S3_Expansion_2/mat_activates/Mat_Activate_PizzaOven",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 13949,
+          "name": "Machine_PizzaOven"
+        },
+        {
+          "fileId": 0,
+          "pathId": 850,
+          "name": null
+        },
+        {
+          "fileId": 0,
+          "pathId": 10292,
+          "name": "Mat_Activate__Worker_Chef1_Section_3"
+        }
+      ],
+      "runtimeCost": 700,
+      "runtimeSourceIndex": 29,
+      "runtimeTargets": [
+        "Machine_PizzaOven",
+        "_CustomerAgent_12",
+        "Mat_Activate__Worker_Chef1_Section_3"
+      ]
+    },
+    {
+      "componentId": 40709,
+      "gameObjectId": 10289,
+      "name": "Mat_Activate_Plant_Wheat5",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Plant_Wheat5",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4440,
+          "name": "Plant_Wheat5"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10336,
+          "name": "Mat_Activate_Plant_Wheat6"
+        }
+      ],
+      "runtimeCost": 75,
+      "runtimeSourceIndex": 77,
+      "runtimeTargets": [
+        "Plant_Wheat5",
+        "Mat_Activate_Plant_Wheat6"
+      ]
+    },
+    {
+      "componentId": 40710,
+      "gameObjectId": 10290,
+      "name": "Mat_Activate_Shelf03_Mozzarella",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/mat_activates/Mat_Activate_Shelf03_Mozzarella",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 12035,
+          "name": "Shelf03_Mozzarella"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10311,
+          "name": "Mat_Activate_Mozzarella"
+        }
+      ],
+      "runtimeCost": 400,
+      "runtimeSourceIndex": 103,
+      "runtimeTargets": [
+        "Shelf03_Mozzarella",
+        "Mat_Activate_Mozzarella"
+      ]
+    },
+    {
+      "componentId": 40711,
+      "gameObjectId": 10292,
+      "name": "Mat_Activate__Worker_Chef1_Section_3",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/mat_activates/Mat_Activate__Worker_Chef1_Section_3",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 3186,
+          "name": "_Worker_Chef1_Section_3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10367,
+          "name": "Mat_Activate__Worker_Chef2_Section_3"
+        }
+      ],
+      "runtimeCost": 630,
+      "runtimeSourceIndex": 120,
+      "runtimeTargets": [
+        "_Worker_Chef1_Section_3",
+        "Mat_Activate__Worker_Chef2_Section_3"
+      ]
+    },
+    {
+      "componentId": 40712,
+      "gameObjectId": 10291,
+      "name": "Mat_Activate_Shelf08_Coffee",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/mat_activates/Mat_Activate_Shelf08_Coffee",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 5435,
+          "name": "Shelf08_Coffee"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10376,
+          "name": "Mat_Activate_CashierDesk5"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10300,
+          "name": "Mat_Activate_Plant_Coffee1"
+        }
+      ],
+      "runtimeCost": 750,
+      "runtimeSourceIndex": 109,
+      "runtimeTargets": [
+        "Shelf08_Coffee",
+        "Mat_Activate_CashierDesk5",
+        "Mat_Activate_Plant_Coffee1"
+      ]
+    },
+    {
+      "componentId": 40713,
+      "gameObjectId": 10296,
+      "name": "Mat_Activate_Animal_Cow02",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Animal_Cow02",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 8929,
+          "name": "Animal_Cow02"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10389,
+          "name": "Mat_Activate_Animal_Cow03"
+        }
+      ],
+      "runtimeCost": 80,
+      "runtimeSourceIndex": 5,
+      "runtimeTargets": [
+        "Animal_Cow02",
+        "Mat_Activate_Animal_Cow03"
+      ]
+    },
+    {
+      "componentId": 40714,
+      "gameObjectId": 10297,
+      "name": "Mat_Activate_Shelf09_Pizza",
+      "path": "/BigMart01/Section_3/S3_Expansion_2/mat_activates/Mat_Activate_Shelf09_Pizza",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 9615,
+          "name": "Shelf09_Pizza"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10288,
+          "name": "Mat_Activate_PizzaOven"
+        }
+      ],
+      "runtimeCost": 680,
+      "runtimeSourceIndex": 110,
+      "runtimeTargets": [
+        "Shelf09_Pizza",
+        "Mat_Activate_PizzaOven"
+      ]
+    },
+    {
+      "componentId": 40715,
+      "gameObjectId": 10299,
+      "name": "Mat_Activate_Plant_Wheat4",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Plant_Wheat4",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4462,
+          "name": "Plant_Wheat4"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10289,
+          "name": "Mat_Activate_Plant_Wheat5"
+        }
+      ],
+      "runtimeCost": 60,
+      "runtimeSourceIndex": 76,
+      "runtimeTargets": [
+        "Plant_Wheat4",
+        "Mat_Activate_Plant_Wheat5"
+      ]
+    },
+    {
+      "componentId": 40716,
+      "gameObjectId": 10298,
+      "name": "Mat_Activate_Plant_Carrot12",
+      "path": "/BigMart01/Section_1/S1_Expansion_4/mat_activates/Mat_Activate_Plant_Carrot12",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 4,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10834,
+          "name": "Plant_Carrot12"
+        }
+      ],
+      "runtimeCost": 250,
+      "runtimeSourceIndex": 40,
+      "runtimeTargets": [
+        "Plant_Carrot12"
+      ]
+    },
+    {
+      "componentId": 40717,
+      "gameObjectId": 10336,
+      "name": "Mat_Activate_Plant_Wheat6",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Plant_Wheat6",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4461,
+          "name": "Plant_Wheat6"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10293,
+          "name": "Mat_Activate_Plant_Wheat7"
+        }
+      ],
+      "runtimeCost": 90,
+      "runtimeSourceIndex": 78,
+      "runtimeTargets": [
+        "Plant_Wheat6",
+        "Mat_Activate_Plant_Wheat7"
+      ]
+    },
+    {
+      "componentId": 40718,
+      "gameObjectId": 10337,
+      "name": "Mat_Activate_Plant_Coffee4",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/mat_activates/Mat_Activate_Plant_Coffee4",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 9881,
+          "name": "Plant_Coffee4"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10341,
+          "name": "Mat_Activate_Plant_Coffee5"
+        }
+      ],
+      "runtimeCost": 950,
+      "runtimeSourceIndex": 52,
+      "runtimeTargets": [
+        "Plant_Coffee4",
+        "Mat_Activate_Plant_Coffee5"
+      ]
+    },
+    {
+      "componentId": 40719,
+      "gameObjectId": 10333,
+      "name": "Mat_Activate__Worker_Farmer2_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate__Worker_Farmer2_Section_1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 13376,
+          "name": "_Worker_Farmer2_Section_1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10378,
+          "name": "Mat_Activate__Worker_Farmer3_Section_1"
+        }
+      ],
+      "runtimeCost": 100,
+      "runtimeSourceIndex": 128,
+      "runtimeTargets": [
+        "_Worker_Farmer2_Section_1",
+        "Mat_Activate__Worker_Farmer3_Section_1"
+      ]
+    },
+    {
+      "componentId": 40720,
+      "gameObjectId": 10334,
+      "name": "Mat_Activate_ButterChurner",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/mat_activates/Mat_Activate_ButterChurner",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 2011,
+          "name": "Machine_ButterChurner"
+        }
+      ],
+      "runtimeCost": 480,
+      "runtimeSourceIndex": 23,
+      "runtimeTargets": [
+        "Machine_ButterChurner"
+      ]
+    },
+    {
+      "componentId": 40721,
+      "gameObjectId": 10335,
+      "name": "Mat_Activate_Fridge01_Water",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/mat_activates/Mat_Activate_Fridge01_Water",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10939,
+          "name": "Fridge01_Water"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10314,
+          "name": "Mat_Activate_CashierDesk4"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10318,
+          "name": "Mat_Activate_Plant_Water"
+        }
+      ],
+      "runtimeCost": 450,
+      "runtimeSourceIndex": 16,
+      "runtimeTargets": [
+        "Fridge01_Water",
+        "Mat_Activate_CashierDesk4",
+        "Mat_Activate_Plant_Water"
+      ]
+    },
+    {
+      "componentId": 40722,
+      "gameObjectId": 10338,
+      "name": "Mat_Activate_Plant_Coffee6",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/mat_activates/Mat_Activate_Plant_Coffee6",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 9890,
+          "name": "Plant_Coffee6"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10364,
+          "name": "Mat_Activate_Plant_Coffee7"
+        }
+      ],
+      "runtimeCost": 1050,
+      "runtimeSourceIndex": 54,
+      "runtimeTargets": [
+        "Plant_Coffee6",
+        "Mat_Activate_Plant_Coffee7"
+      ]
+    },
+    {
+      "componentId": 40723,
+      "gameObjectId": 10339,
+      "name": "Mat_Activate_Plant_Wheat2",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Plant_Wheat2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4478,
+          "name": "Plant_Wheat2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10402,
+          "name": "Mat_Activate_Plant_Wheat3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10355,
+          "name": "Mat_Activate_Shelf02_Carrot"
+        }
+      ],
+      "runtimeCost": 40,
+      "runtimeSourceIndex": 74,
+      "runtimeTargets": [
+        "Plant_Wheat2",
+        "Mat_Activate_Plant_Wheat3",
+        "Mat_Activate_Shelf02_Carrot"
+      ]
+    },
+    {
+      "componentId": 40724,
+      "gameObjectId": 10343,
+      "name": "Mat_Activate_Plant_Tomato11",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Plant_Tomato11",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 12332,
+          "name": "Plant_Tomato11"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10395,
+          "name": "Mat_Activate_Plant_Tomato12"
+        }
+      ],
+      "runtimeCost": 200,
+      "runtimeSourceIndex": 59,
+      "runtimeTargets": [
+        "Plant_Tomato11",
+        "Mat_Activate_Plant_Tomato12"
+      ]
+    },
+    {
+      "componentId": 40725,
+      "gameObjectId": 10344,
+      "name": "Mat_Activate__Worker_Shelf2_Section_3",
+      "path": "/BigMart01/Section_3/S3_Expansion_2/mat_activates/Mat_Activate__Worker_Shelf2_Section_3",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4524,
+          "name": "_Worker_Shelf2_Section_3"
+        }
+      ],
+      "runtimeCost": 1000,
+      "runtimeSourceIndex": 135,
+      "runtimeTargets": [
+        "_Worker_Shelf2_Section_3"
+      ]
+    },
+    {
+      "componentId": 40726,
+      "gameObjectId": 10340,
+      "name": "Mat_Activate__Worker_Shelf3_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate__Worker_Shelf3_Section_1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4509,
+          "name": "_Worker_Shelf3_Section_1"
+        }
+      ],
+      "runtimeCost": 80,
+      "runtimeSourceIndex": 137,
+      "runtimeTargets": [
+        "_Worker_Shelf3_Section_1"
+      ]
+    },
+    {
+      "componentId": 40727,
+      "gameObjectId": 10341,
+      "name": "Mat_Activate_Plant_Coffee5",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/mat_activates/Mat_Activate_Plant_Coffee5",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 9834,
+          "name": "Plant_Coffee5"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10338,
+          "name": "Mat_Activate_Plant_Coffee6"
+        }
+      ],
+      "runtimeCost": 1000,
+      "runtimeSourceIndex": 53,
+      "runtimeTargets": [
+        "Plant_Coffee5",
+        "Mat_Activate_Plant_Coffee6"
+      ]
+    },
+    {
+      "componentId": 40728,
+      "gameObjectId": 10342,
+      "name": "Mat_Activate_Shelf02_Tomato",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/mat_activates/Mat_Activate_Shelf02_Tomato",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 11351,
+          "name": "Shelf02_Tomato"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10301,
+          "name": "Mat_Activate_Plant_Tomato"
+        },
+        {
+          "fileId": 0,
+          "pathId": 8849,
+          "name": null
+        }
+      ],
+      "runtimeCost": 4,
+      "runtimeSourceIndex": 100,
+      "runtimeTargets": [
+        "Shelf02_Tomato",
+        "Mat_Activate_Plant_Tomato",
+        "_CustomerAgent_1"
+      ]
+    },
+    {
+      "componentId": 40729,
+      "gameObjectId": 10345,
+      "name": "Mat_Activate_Shelf07_Wheat",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Shelf07_Wheat",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 12720,
+          "name": "Shelf07_Wheat"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10285,
+          "name": "Mat_Activate_Plant_Wheat1"
+        }
+      ],
+      "runtimeCost": 40,
+      "runtimeSourceIndex": 108,
+      "runtimeTargets": [
+        "Shelf07_Wheat",
+        "Mat_Activate_Plant_Wheat1"
+      ]
+    },
+    {
+      "componentId": 40730,
+      "gameObjectId": 10346,
+      "name": "Mat_Activate_Plant_Wheat12",
+      "path": "/BigMart01/Section_1/S1_Expansion_4/mat_activates/Mat_Activate_Plant_Wheat12",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 4,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4460,
+          "name": "Plant_Wheat12"
+        }
+      ],
+      "runtimeCost": 250,
+      "runtimeSourceIndex": 73,
+      "runtimeTargets": [
+        "Plant_Wheat12"
+      ]
+    },
+    {
+      "componentId": 40731,
+      "gameObjectId": 10347,
+      "name": "Mat_Activate_CashierDesk3",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/mat_activates/Mat_Activate_CashierDesk3",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 2837,
+          "name": "CashierDesk3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10329,
+          "name": "Mat_Activate__Worker_Cashier3_Section_2"
+        }
+      ],
+      "runtimeCost": 450,
+      "runtimeSourceIndex": 11,
+      "runtimeTargets": [
+        "CashierDesk3",
+        "Mat_Activate__Worker_Cashier3_Section_2"
+      ]
+    },
+    {
+      "componentId": 40732,
+      "gameObjectId": 10321,
+      "name": "Mat_Activate_Plant_Carrot4",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Plant_Carrot4",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10873,
+          "name": "Plant_Carrot4"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10372,
+          "name": "Mat_Activate_Plant_Carrot5"
+        }
+      ],
+      "runtimeCost": 85,
+      "runtimeSourceIndex": 43,
+      "runtimeTargets": [
+        "Plant_Carrot4",
+        "Mat_Activate_Plant_Carrot5"
+      ]
+    },
+    {
+      "componentId": 40733,
+      "gameObjectId": 10318,
+      "name": "Mat_Activate_Plant_Water",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/mat_activates/Mat_Activate_Plant_Water",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 9880,
+          "name": "Plant_Water"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10327,
+          "name": "Mat_Activate_Fridge01_Soda"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10381,
+          "name": "Mat_Activate__Worker_Shelf1_Section_3"
+        }
+      ],
+      "runtimeCost": 480,
+      "runtimeSourceIndex": 69,
+      "runtimeTargets": [
+        "Plant_Water",
+        "Mat_Activate_Fridge01_Soda",
+        "Mat_Activate__Worker_Shelf1_Section_3"
+      ]
+    },
+    {
+      "componentId": 40734,
+      "gameObjectId": 10319,
+      "name": "Mat_Activate_Shelf05_Fridge",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Shelf05_Fridge",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10960,
+          "name": "Shelf05_Fridge"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10320,
+          "name": "Mat_Activate_Animal_Cow"
+        }
+      ],
+      "runtimeCost": 80,
+      "runtimeSourceIndex": 105,
+      "runtimeTargets": [
+        "Shelf05_Fridge",
+        "Mat_Activate_Animal_Cow"
+      ]
+    },
+    {
+      "componentId": 40735,
+      "gameObjectId": 10320,
+      "name": "Mat_Activate_Animal_Cow",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Animal_Cow",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 8924,
+          "name": "Animal_Cow"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10296,
+          "name": "Mat_Activate_Animal_Cow02"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10324,
+          "name": "Mat_Activate_S1_Expansion_4"
+        },
+        {
+          "fileId": 0,
+          "pathId": 834,
+          "name": null
+        }
+      ],
+      "runtimeCost": 60,
+      "runtimeSourceIndex": 4,
+      "runtimeTargets": [
+        "Animal_Cow",
+        "Mat_Activate_Animal_Cow02",
+        "Mat_Activate_S1_Expansion_4",
+        "_CustomerAgent_5"
+      ]
+    },
+    {
+      "componentId": 40736,
+      "gameObjectId": 10324,
+      "name": "Mat_Activate_S1_Expansion_4",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_S1_Expansion_4",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 335,
+          "name": "S1_Expansion_4"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10406,
+          "name": "Mat_Activate_CashierDesk2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 851,
+          "name": null
+        }
+      ],
+      "runtimeCost": 100,
+      "runtimeSourceIndex": 86,
+      "runtimeTargets": [
+        "S1_Expansion_4",
+        "Mat_Activate_CashierDesk2",
+        "_CustomerAgent_6"
+      ]
+    },
+    {
+      "componentId": 40737,
+      "gameObjectId": 10322,
+      "name": "Mat_Activate_S4_Expansion_2",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/mat_activates/Mat_Activate_S4_Expansion_2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 177,
+          "name": "S4_Expansion_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10373,
+          "name": "Mat_Activate_Shelf01_CoffeeBag"
+        }
+      ],
+      "runtimeCost": 1000,
+      "runtimeSourceIndex": 93,
+      "runtimeTargets": [
+        "S4_Expansion_2",
+        "Mat_Activate_Shelf01_CoffeeBag"
+      ]
+    },
+    {
+      "componentId": 40738,
+      "gameObjectId": 10323,
+      "name": "Mat_Activate_S1_Expansion_2",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/mat_activates/Mat_Activate_S1_Expansion_2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 236,
+          "name": "S1_Expansion_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10345,
+          "name": "Mat_Activate_Shelf07_Wheat"
+        }
+      ],
+      "runtimeCost": 30,
+      "runtimeSourceIndex": 84,
+      "runtimeTargets": [
+        "S1_Expansion_2",
+        "Mat_Activate_Shelf07_Wheat"
+      ]
+    },
+    {
+      "componentId": 40739,
+      "gameObjectId": 10325,
+      "name": "Mat_Activate_Plant_Coffee3",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/mat_activates/Mat_Activate_Plant_Coffee3",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 9868,
+          "name": "Plant_Coffee3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10337,
+          "name": "Mat_Activate_Plant_Coffee4"
+        }
+      ],
+      "runtimeCost": 900,
+      "runtimeSourceIndex": 51,
+      "runtimeTargets": [
+        "Plant_Coffee3",
+        "Mat_Activate_Plant_Coffee4"
+      ]
+    },
+    {
+      "componentId": 40740,
+      "gameObjectId": 10326,
+      "name": "Mat_Activate_CoffeeGrinder",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/mat_activates/Mat_Activate_CoffeeGrinder",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4648,
+          "name": "Machine_CoffeeGrinder"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10286,
+          "name": "Mat_Activate__Worker_Farmer1_Section_4"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10407,
+          "name": "Mat_Activate_Shelf06_CoffeeCup"
+        }
+      ],
+      "runtimeCost": 1100,
+      "runtimeSourceIndex": 24,
+      "runtimeTargets": [
+        "Machine_CoffeeGrinder",
+        "Mat_Activate__Worker_Farmer1_Section_4",
+        "Mat_Activate_Shelf06_CoffeeCup"
+      ]
+    },
+    {
+      "componentId": 40741,
+      "gameObjectId": 10330,
+      "name": "Mat_Activate_Plant_Coffee2",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/mat_activates/Mat_Activate_Plant_Coffee2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 9883,
+          "name": "Plant_Coffee2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10325,
+          "name": "Mat_Activate_Plant_Coffee3"
+        }
+      ],
+      "runtimeCost": 850,
+      "runtimeSourceIndex": 50,
+      "runtimeTargets": [
+        "Plant_Coffee2",
+        "Mat_Activate_Plant_Coffee3"
+      ]
+    },
+    {
+      "componentId": 40742,
+      "gameObjectId": 10331,
+      "name": "Mat_Activate__Worker_Shelf1_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_1/mat_activates/Mat_Activate__Worker_Shelf1_Section_2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 0,
+      "requiredExpansion": 0,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4511,
+          "name": "_Worker_Shelf1_Section_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10399,
+          "name": "Mat_Activate__Worker_Shelf2_Section_2"
+        }
+      ],
+      "runtimeCost": 150,
+      "runtimeSourceIndex": 130,
+      "runtimeTargets": [
+        "_Worker_Shelf1_Section_2",
+        "Mat_Activate__Worker_Shelf2_Section_2"
+      ]
+    },
+    {
+      "componentId": 40743,
+      "gameObjectId": 10332,
+      "name": "Mat_Activate_S1_Expansion_3",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_S1_Expansion_3",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 138,
+          "name": "S1_Expansion_3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10356,
+          "name": "Mat_Activate_Shelf03_Egg_Small (1)"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10305,
+          "name": "Mat_Activate_Shelf02_Tomato (1)"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10319,
+          "name": "Mat_Activate_Shelf05_Fridge"
+        }
+      ],
+      "runtimeCost": 70,
+      "runtimeSourceIndex": 85,
+      "runtimeTargets": [
+        "S1_Expansion_3",
+        "Mat_Activate_Shelf03_Egg_Small (1)",
+        "Mat_Activate_Shelf02_Tomato (1)",
+        "Mat_Activate_Shelf05_Fridge"
+      ]
+    },
+    {
+      "componentId": 40744,
+      "gameObjectId": 10327,
+      "name": "Mat_Activate_Fridge01_Soda",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/mat_activates/Mat_Activate_Fridge01_Soda",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10972,
+          "name": "Fridge01_Soda"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10405,
+          "name": "Mat_Activate_DeliveryTruck_Cola"
+        }
+      ],
+      "runtimeCost": 550,
+      "runtimeSourceIndex": 15,
+      "runtimeTargets": [
+        "Fridge01_Soda",
+        "Mat_Activate_DeliveryTruck_Cola"
+      ]
+    },
+    {
+      "componentId": 40745,
+      "gameObjectId": 10328,
+      "name": "Mat_Activate__Worker_Farmer1_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate__Worker_Farmer1_Section_1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 13381,
+          "name": "_Worker_Farmer1_Section_1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10333,
+          "name": "Mat_Activate__Worker_Farmer2_Section_1"
+        }
+      ],
+      "runtimeCost": 50,
+      "runtimeSourceIndex": 126,
+      "runtimeTargets": [
+        "_Worker_Farmer1_Section_1",
+        "Mat_Activate__Worker_Farmer2_Section_1"
+      ]
+    },
+    {
+      "componentId": 40746,
+      "gameObjectId": 10329,
+      "name": "Mat_Activate__Worker_Cashier3_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/mat_activates/Mat_Activate__Worker_Cashier3_Section_2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10657,
+          "name": "_Worker_Cashier3_Section_2"
+        }
+      ],
+      "runtimeCost": 500,
+      "runtimeSourceIndex": 115,
+      "runtimeTargets": [
+        "_Worker_Cashier3_Section_2"
+      ]
+    },
+    {
+      "componentId": 40747,
+      "gameObjectId": 10367,
+      "name": "Mat_Activate__Worker_Chef2_Section_3",
+      "path": "/BigMart01/Section_3/S3_Expansion_2/mat_activates/Mat_Activate__Worker_Chef2_Section_3",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 3194,
+          "name": "_Worker_Chef2_Section_3"
+        }
+      ],
+      "runtimeCost": 650,
+      "runtimeSourceIndex": 123,
+      "runtimeTargets": [
+        "_Worker_Chef2_Section_3"
+      ]
+    },
+    {
+      "componentId": 40748,
+      "gameObjectId": 10368,
+      "name": "Mat_Activate__Worker_Cashier2_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_4/mat_activates/Mat_Activate__Worker_Cashier2_Section_1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 4,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10656,
+          "name": "_Worker_Cashier2_Section_1"
+        }
+      ],
+      "runtimeCost": 120,
+      "runtimeSourceIndex": 114,
+      "runtimeTargets": [
+        "_Worker_Cashier2_Section_1"
+      ]
+    },
+    {
+      "componentId": 40749,
+      "gameObjectId": 10365,
+      "name": "Mat_Activate__Worker_Shelf3_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/mat_activates/Mat_Activate__Worker_Shelf3_Section_2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4505,
+          "name": "_Worker_Shelf3_Section_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10370,
+          "name": "Mat_Activate__Worker_Shelf4_Section_2"
+        }
+      ],
+      "runtimeCost": 200,
+      "runtimeSourceIndex": 138,
+      "runtimeTargets": [
+        "_Worker_Shelf3_Section_2",
+        "Mat_Activate__Worker_Shelf4_Section_2"
+      ]
+    },
+    {
+      "componentId": 40750,
+      "gameObjectId": 10366,
+      "name": "Mat_Activate__Worker_Chef1_Section_4",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/mat_activates/Mat_Activate__Worker_Chef1_Section_4",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 3177,
+          "name": "_Worker_Chef1_Section_4"
+        }
+      ],
+      "runtimeCost": 1500,
+      "runtimeSourceIndex": 121,
+      "runtimeTargets": [
+        "_Worker_Chef1_Section_4"
+      ]
+    },
+    {
+      "componentId": 40751,
+      "gameObjectId": 10371,
+      "name": "Mat_Activate_Animal_Chicken4",
+      "path": "/BigMart01/Section_1/S1_Expansion_4/mat_activates/Mat_Activate_Animal_Chicken4",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 4,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4087,
+          "name": "Animal_Chicken4"
+        }
+      ],
+      "runtimeCost": 80,
+      "runtimeSourceIndex": 3,
+      "runtimeTargets": [
+        "Animal_Chicken4"
+      ]
+    },
+    {
+      "componentId": 40752,
+      "gameObjectId": 10369,
+      "name": "Mat_Activate_Oven_Tabletop",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/mat_activates/Mat_Activate_Oven_Tabletop",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 7878,
+          "name": "Machine_Oven_Tabletop"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10380,
+          "name": "Mat_Activate_S2_Expansion_3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10360,
+          "name": "Mat_Activate_S3_Expansion_1"
+        }
+      ],
+      "runtimeCost": 320,
+      "runtimeSourceIndex": 28,
+      "runtimeTargets": [
+        "Machine_Oven_Tabletop",
+        "Mat_Activate_S2_Expansion_3",
+        "Mat_Activate_S3_Expansion_1"
+      ]
+    },
+    {
+      "componentId": 40753,
+      "gameObjectId": 10370,
+      "name": "Mat_Activate__Worker_Shelf4_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/mat_activates/Mat_Activate__Worker_Shelf4_Section_2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4498,
+          "name": "_Worker_Shelf4_Section_2"
+        }
+      ],
+      "runtimeCost": 220,
+      "runtimeSourceIndex": 139,
+      "runtimeTargets": [
+        "_Worker_Shelf4_Section_2"
+      ]
+    },
+    {
+      "componentId": 40754,
+      "gameObjectId": 10374,
+      "name": "Mat_Activate__Worker_Cashier5_Section_4",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/mat_activates/Mat_Activate__Worker_Cashier5_Section_4",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10662,
+          "name": "_Worker_Cashier5_Section_4"
+        }
+      ],
+      "runtimeCost": 900,
+      "runtimeSourceIndex": 117,
+      "runtimeTargets": [
+        "_Worker_Cashier5_Section_4"
+      ]
+    },
+    {
+      "componentId": 40755,
+      "gameObjectId": 10372,
+      "name": "Mat_Activate_Plant_Carrot5",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Plant_Carrot5",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10841,
+          "name": "Plant_Carrot5"
+        }
+      ],
+      "runtimeCost": 100,
+      "runtimeSourceIndex": 44,
+      "runtimeTargets": [
+        "Plant_Carrot5"
+      ]
+    },
+    {
+      "componentId": 40756,
+      "gameObjectId": 10373,
+      "name": "Mat_Activate_Shelf01_CoffeeBag",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/mat_activates/Mat_Activate_Shelf01_CoffeeBag",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 5462,
+          "name": "Shelf01_CoffeeBag"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10326,
+          "name": "Mat_Activate_CoffeeGrinder"
+        }
+      ],
+      "runtimeCost": 1000,
+      "runtimeSourceIndex": 96,
+      "runtimeTargets": [
+        "Shelf01_CoffeeBag",
+        "Mat_Activate_CoffeeGrinder"
+      ]
+    },
+    {
+      "componentId": 40757,
+      "gameObjectId": 10376,
+      "name": "Mat_Activate_CashierDesk5",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/mat_activates/Mat_Activate_CashierDesk5",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 2836,
+          "name": "CashierDesk5"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10374,
+          "name": "Mat_Activate__Worker_Cashier5_Section_4"
+        }
+      ],
+      "runtimeCost": 850,
+      "runtimeSourceIndex": 13,
+      "runtimeTargets": [
+        "CashierDesk5",
+        "Mat_Activate__Worker_Cashier5_Section_4"
+      ]
+    },
+    {
+      "componentId": 40758,
+      "gameObjectId": 10375,
+      "name": "Mat_Activate_Plant_Carrot1",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Plant_Carrot1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10876,
+          "name": "Plant_Carrot1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10295,
+          "name": "Mat_Activate_Plant_Carrot2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10332,
+          "name": "Mat_Activate_S1_Expansion_3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10362,
+          "name": "Mat_Activate_S2_Expansion_1"
+        }
+      ],
+      "runtimeCost": 55,
+      "runtimeSourceIndex": 37,
+      "runtimeTargets": [
+        "Plant_Carrot1",
+        "Mat_Activate_Plant_Carrot2",
+        "Mat_Activate_S1_Expansion_3",
+        "Mat_Activate_S2_Expansion_1"
+      ]
+    },
+    {
+      "componentId": 40759,
+      "gameObjectId": 10348,
+      "name": "Mat_Activate_Plant_Carrot8",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Plant_Carrot8",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10882,
+          "name": "Plant_Carrot8"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10392,
+          "name": "Mat_Activate_Plant_Carrot9"
+        }
+      ],
+      "runtimeCost": 150,
+      "runtimeSourceIndex": 47,
+      "runtimeTargets": [
+        "Plant_Carrot8",
+        "Mat_Activate_Plant_Carrot9"
+      ]
+    },
+    {
+      "componentId": 40760,
+      "gameObjectId": 10349,
+      "name": "Mat_Activate__Worker_Chef3_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/mat_activates/Mat_Activate__Worker_Chef3_Section_2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 3193,
+          "name": "_Worker_Chef3_Section_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10390,
+          "name": "Mat_Activate__Worker_Chef4_Section_2"
+        }
+      ],
+      "runtimeCost": 230,
+      "runtimeSourceIndex": 124,
+      "runtimeTargets": [
+        "_Worker_Chef3_Section_2",
+        "Mat_Activate__Worker_Chef4_Section_2"
+      ]
+    },
+    {
+      "componentId": 40761,
+      "gameObjectId": 10354,
+      "name": "Mat_Activate__Worker_Shelf_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/mat_activates/Mat_Activate__Worker_Shelf_Section_1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 8065,
+          "name": "_Worker_Shelf_Section_1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10323,
+          "name": "Mat_Activate_S1_Expansion_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10317,
+          "name": "Mat_Activate__Worker_Shelf2_Section_1"
+        }
+      ],
+      "runtimeCost": 30,
+      "runtimeSourceIndex": 140,
+      "runtimeTargets": [
+        "_Worker_Shelf_Section_1",
+        "Mat_Activate_S1_Expansion_2",
+        "Mat_Activate__Worker_Shelf2_Section_1"
+      ]
+    },
+    {
+      "componentId": 40762,
+      "gameObjectId": 10355,
+      "name": "Mat_Activate_Shelf02_Carrot",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Shelf02_Carrot",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 11012,
+          "name": "Shelf02_Carrot"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10375,
+          "name": "Mat_Activate_Plant_Carrot1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 832,
+          "name": null
+        }
+      ],
+      "runtimeCost": 60,
+      "runtimeSourceIndex": 98,
+      "runtimeTargets": [
+        "Shelf02_Carrot",
+        "Mat_Activate_Plant_Carrot1",
+        "_CustomerAgent_4"
+      ]
+    },
+    {
+      "componentId": 40763,
+      "gameObjectId": 10356,
+      "name": "Mat_Activate_Shelf03_Egg_Small (1)",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Shelf03_Egg_Small (1)",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 5656,
+          "name": "Shelf03_Egg_Small (1)"
+        }
+      ],
+      "runtimeCost": 70,
+      "runtimeSourceIndex": 101,
+      "runtimeTargets": [
+        "Shelf03_Egg_Small (1)"
+      ]
+    },
+    {
+      "componentId": 40764,
+      "gameObjectId": 10357,
+      "name": "Mat_Activate_Plant_Wheat9",
+      "path": "/BigMart01/Section_1/S1_Expansion_4/mat_activates/Mat_Activate_Plant_Wheat9",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 4,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4483,
+          "name": "Plant_Wheat9"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10350,
+          "name": "Mat_Activate_Plant_Wheat10"
+        }
+      ],
+      "runtimeCost": 150,
+      "runtimeSourceIndex": 81,
+      "runtimeTargets": [
+        "Plant_Wheat9",
+        "Mat_Activate_Plant_Wheat10"
+      ]
+    },
+    {
+      "componentId": 40765,
+      "gameObjectId": 10350,
+      "name": "Mat_Activate_Plant_Wheat10",
+      "path": "/BigMart01/Section_1/S1_Expansion_4/mat_activates/Mat_Activate_Plant_Wheat10",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 4,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4489,
+          "name": "Plant_Wheat10"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10310,
+          "name": "Mat_Activate_Plant_Wheat11"
+        }
+      ],
+      "runtimeCost": 180,
+      "runtimeSourceIndex": 71,
+      "runtimeTargets": [
+        "Plant_Wheat10",
+        "Mat_Activate_Plant_Wheat11"
+      ]
+    },
+    {
+      "componentId": 40766,
+      "gameObjectId": 10351,
+      "name": "Mat_Activate_Plant_Tomato2",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/mat_activates/Mat_Activate_Plant_Tomato2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 7677,
+          "name": "Plant_Tomato2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10400,
+          "name": "Mat_Activate__Worker_Cashier_Section_1"
+        }
+      ],
+      "runtimeCost": 10,
+      "runtimeSourceIndex": 61,
+      "runtimeTargets": [
+        "Plant_Tomato2",
+        "Mat_Activate__Worker_Cashier_Section_1"
+      ]
+    },
+    {
+      "componentId": 40767,
+      "gameObjectId": 10352,
+      "name": "Mat_Activate_LatteMachine",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/mat_activates/Mat_Activate_LatteMachine",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 13284,
+          "name": "Machine_LatteMachine"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10366,
+          "name": "Mat_Activate__Worker_Chef1_Section_4"
+        },
+        {
+          "fileId": 0,
+          "pathId": 840,
+          "name": null
+        }
+      ],
+      "runtimeCost": 1300,
+      "runtimeSourceIndex": 26,
+      "runtimeTargets": [
+        "Machine_LatteMachine",
+        "Mat_Activate__Worker_Chef1_Section_4",
+        "_CustomerAgent_14"
+      ]
+    },
+    {
+      "componentId": 40768,
+      "gameObjectId": 10353,
+      "name": "Mat_Activate_Plant_Tomato5",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Plant_Tomato5",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 12318,
+          "name": "Plant_Tomato5"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10304,
+          "name": "Mat_Activate_Plant_Tomato6"
+        }
+      ],
+      "runtimeCost": 40,
+      "runtimeSourceIndex": 64,
+      "runtimeTargets": [
+        "Plant_Tomato5",
+        "Mat_Activate_Plant_Tomato6"
+      ]
+    },
+    {
+      "componentId": 40769,
+      "gameObjectId": 10359,
+      "name": "Mat_Activate_Plant_Coffee8",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/mat_activates/Mat_Activate_Plant_Coffee8",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 9836,
+          "name": "Plant_Coffee8"
+        }
+      ],
+      "runtimeCost": 1200,
+      "runtimeSourceIndex": 56,
+      "runtimeTargets": [
+        "Plant_Coffee8"
+      ]
+    },
+    {
+      "componentId": 40770,
+      "gameObjectId": 10358,
+      "name": "Mat_Activate_Plant_Carrot3",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Plant_Carrot3",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10865,
+          "name": "Plant_Carrot3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10321,
+          "name": "Mat_Activate_Plant_Carrot4"
+        }
+      ],
+      "runtimeCost": 75,
+      "runtimeSourceIndex": 42,
+      "runtimeTargets": [
+        "Plant_Carrot3",
+        "Mat_Activate_Plant_Carrot4"
+      ]
+    },
+    {
+      "componentId": 40771,
+      "gameObjectId": 10362,
+      "name": "Mat_Activate_S2_Expansion_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_S2_Expansion_1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 406,
+          "name": "S2_Expansion_1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10308,
+          "name": "Mat_Activate_Shelf10_Ketchup"
+        },
+        {
+          "fileId": 0,
+          "pathId": 628,
+          "name": null
+        }
+      ],
+      "runtimeCost": 120,
+      "runtimeSourceIndex": 87,
+      "runtimeTargets": [
+        "S2_Expansion_1",
+        "Mat_Activate_Shelf10_Ketchup",
+        "wall_door_on"
+      ]
+    },
+    {
+      "componentId": 40772,
+      "gameObjectId": 10363,
+      "name": "Mat_Activate_S2_Expansion_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_1/mat_activates/Mat_Activate_S2_Expansion_2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 0,
+      "requiredExpansion": 0,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 154,
+          "name": "S2_Expansion_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 628,
+          "name": null
+        },
+        {
+          "fileId": 0,
+          "pathId": 10361,
+          "name": "Mat_Activate_Shelf01_TomatoSauce"
+        }
+      ],
+      "runtimeCost": 220,
+      "runtimeSourceIndex": 88,
+      "runtimeTargets": [
+        "S2_Expansion_2",
+        "wall_door_on",
+        "Mat_Activate_Shelf01_TomatoSauce"
+      ]
+    },
+    {
+      "componentId": 40773,
+      "gameObjectId": 10364,
+      "name": "Mat_Activate_Plant_Coffee7",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/mat_activates/Mat_Activate_Plant_Coffee7",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 9871,
+          "name": "Plant_Coffee7"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10359,
+          "name": "Mat_Activate_Plant_Coffee8"
+        }
+      ],
+      "runtimeCost": 1100,
+      "runtimeSourceIndex": 55,
+      "runtimeTargets": [
+        "Plant_Coffee7",
+        "Mat_Activate_Plant_Coffee8"
+      ]
+    },
+    {
+      "componentId": 40774,
+      "gameObjectId": 10360,
+      "name": "Mat_Activate_S3_Expansion_1",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/mat_activates/Mat_Activate_S3_Expansion_1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 305,
+          "name": "S3_Expansion_1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10347,
+          "name": "Mat_Activate_CashierDesk3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10335,
+          "name": "Mat_Activate_Fridge01_Water"
+        }
+      ],
+      "runtimeCost": 500,
+      "runtimeSourceIndex": 90,
+      "runtimeTargets": [
+        "S3_Expansion_1",
+        "Mat_Activate_CashierDesk3",
+        "Mat_Activate_Fridge01_Water"
+      ]
+    },
+    {
+      "componentId": 40775,
+      "gameObjectId": 10361,
+      "name": "Mat_Activate_Shelf01_TomatoSauce",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/mat_activates/Mat_Activate_Shelf01_TomatoSauce",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4798,
+          "name": "Shelf01_TomatoSauce"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10313,
+          "name": "Mat_Activate_Blender"
+        }
+      ],
+      "runtimeCost": 250,
+      "runtimeSourceIndex": 97,
+      "runtimeTargets": [
+        "Shelf01_TomatoSauce",
+        "Mat_Activate_Blender"
+      ]
+    },
+    {
+      "componentId": 40776,
+      "gameObjectId": 10400,
+      "name": "Mat_Activate__Worker_Cashier_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/mat_activates/Mat_Activate__Worker_Cashier_Section_1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 13877,
+          "name": "_Worker_Cashier_Section_1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10391,
+          "name": "Mat_Activate_Shelf03_Egg_Small"
+        }
+      ],
+      "runtimeCost": 10,
+      "runtimeSourceIndex": 118,
+      "runtimeTargets": [
+        "_Worker_Cashier_Section_1",
+        "Mat_Activate_Shelf03_Egg_Small"
+      ]
+    },
+    {
+      "componentId": 40777,
+      "gameObjectId": 10401,
+      "name": "Mat_Activate_Plant_Tomato8",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Plant_Tomato8",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 7674,
+          "name": "Plant_Tomato8"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10377,
+          "name": "Mat_Activate_Plant_Tomato9"
+        }
+      ],
+      "runtimeCost": 100,
+      "runtimeSourceIndex": 67,
+      "runtimeTargets": [
+        "Plant_Tomato8",
+        "Mat_Activate_Plant_Tomato9"
+      ]
+    },
+    {
+      "componentId": 40778,
+      "gameObjectId": 10402,
+      "name": "Mat_Activate_Plant_Wheat3",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Plant_Wheat3",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4431,
+          "name": "Plant_Wheat3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10299,
+          "name": "Mat_Activate_Plant_Wheat4"
+        }
+      ],
+      "runtimeCost": 45,
+      "runtimeSourceIndex": 75,
+      "runtimeTargets": [
+        "Plant_Wheat3",
+        "Mat_Activate_Plant_Wheat4"
+      ]
+    },
+    {
+      "componentId": 40779,
+      "gameObjectId": 10398,
+      "name": "Mat_Activate_KetchupMaker",
+      "path": "/BigMart01/Section_2/S2_Expansion_1/mat_activates/Mat_Activate_KetchupMaker",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4079,
+          "name": "Machine_KetchupMaker"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10331,
+          "name": "Mat_Activate__Worker_Shelf1_Section_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10385,
+          "name": "Mat_Activate__Worker_Chef1_Section_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10386,
+          "name": "Mat_Activate_Shelf04_FlourBag"
+        },
+        {
+          "fileId": 0,
+          "pathId": 839,
+          "name": null
+        },
+        {
+          "fileId": 0,
+          "pathId": 845,
+          "name": null
+        }
+      ],
+      "runtimeCost": 180,
+      "runtimeSourceIndex": 25,
+      "runtimeTargets": [
+        "Machine_KetchupMaker",
+        "Mat_Activate__Worker_Shelf1_Section_2",
+        "Mat_Activate__Worker_Chef1_Section_2",
+        "Mat_Activate_Shelf04_FlourBag",
+        "_CustomerAgent_7",
+        "_CustomerAgent_8"
+      ]
+    },
+    {
+      "componentId": 40780,
+      "gameObjectId": 10399,
+      "name": "Mat_Activate__Worker_Shelf2_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/mat_activates/Mat_Activate__Worker_Shelf2_Section_2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4495,
+          "name": "_Worker_Shelf2_Section_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10365,
+          "name": "Mat_Activate__Worker_Shelf3_Section_2"
+        }
+      ],
+      "runtimeCost": 170,
+      "runtimeSourceIndex": 134,
+      "runtimeTargets": [
+        "_Worker_Shelf2_Section_2",
+        "Mat_Activate__Worker_Shelf3_Section_2"
+      ]
+    },
+    {
+      "componentId": 40781,
+      "gameObjectId": 10405,
+      "name": "Mat_Activate_DeliveryTruck_Cola",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/mat_activates/Mat_Activate_DeliveryTruck_Cola",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 9518,
+          "name": "DeliveryTruck_Cola"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10388,
+          "name": "Mat_Activate_S3_Expansion_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 852,
+          "name": null
+        }
+      ],
+      "runtimeCost": 580,
+      "runtimeSourceIndex": 14,
+      "runtimeTargets": [
+        "DeliveryTruck_Cola",
+        "Mat_Activate_S3_Expansion_2",
+        "_CustomerAgent_11"
+      ]
+    },
+    {
+      "componentId": 40782,
+      "gameObjectId": 10403,
+      "name": "Mat_Activate_Plant_Carrot10",
+      "path": "/BigMart01/Section_1/S1_Expansion_4/mat_activates/Mat_Activate_Plant_Carrot10",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 4,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10885,
+          "name": "Plant_Carrot10"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10306,
+          "name": "Mat_Activate_Plant_Carrot11"
+        }
+      ],
+      "runtimeCost": 190,
+      "runtimeSourceIndex": 38,
+      "runtimeTargets": [
+        "Plant_Carrot10",
+        "Mat_Activate_Plant_Carrot11"
+      ]
+    },
+    {
+      "componentId": 40783,
+      "gameObjectId": 10404,
+      "name": "Mat_Activate_Shelf06_Bread",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/mat_activates/Mat_Activate_Shelf06_Bread",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 13141,
+          "name": "Shelf06_Bread"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10369,
+          "name": "Mat_Activate_Oven_Tabletop"
+        }
+      ],
+      "runtimeCost": 300,
+      "runtimeSourceIndex": 106,
+      "runtimeTargets": [
+        "Shelf06_Bread",
+        "Mat_Activate_Oven_Tabletop"
+      ]
+    },
+    {
+      "componentId": 40784,
+      "gameObjectId": 10406,
+      "name": "Mat_Activate_CashierDesk2",
+      "path": "/BigMart01/Section_1/S1_Expansion_4/mat_activates/Mat_Activate_CashierDesk2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 4,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 2838,
+          "name": "CashierDesk2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10368,
+          "name": "Mat_Activate__Worker_Cashier2_Section_1"
+        }
+      ],
+      "runtimeCost": 80,
+      "runtimeSourceIndex": 10,
+      "runtimeTargets": [
+        "CashierDesk2",
+        "Mat_Activate__Worker_Cashier2_Section_1"
+      ]
+    },
+    {
+      "componentId": 40785,
+      "gameObjectId": 10408,
+      "name": "Mat_Activate_Plant_Tomato3",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/mat_activates/Mat_Activate_Plant_Tomato3",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 11743,
+          "name": "Plant_Tomato3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10384,
+          "name": "Mat_Activate_Plant_Tomato4"
+        }
+      ],
+      "runtimeCost": 15,
+      "runtimeSourceIndex": 62,
+      "runtimeTargets": [
+        "Plant_Tomato3",
+        "Mat_Activate_Plant_Tomato4"
+      ]
+    },
+    {
+      "componentId": 40786,
+      "gameObjectId": 10407,
+      "name": "Mat_Activate_Shelf06_CoffeeCup",
+      "path": "/BigMart01/Section_4/S4_Expansion_2/mat_activates/Mat_Activate_Shelf06_CoffeeCup",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 3751,
+          "name": "Shelf06_CoffeeCup"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10352,
+          "name": "Mat_Activate_LatteMachine"
+        }
+      ],
+      "runtimeCost": 4,
+      "runtimeSourceIndex": 107,
+      "runtimeTargets": [
+        "Shelf06_CoffeeCup",
+        "Mat_Activate_LatteMachine"
+      ]
+    },
+    {
+      "componentId": 40787,
+      "gameObjectId": 10383,
+      "name": "Mat_Activate__Worker_Shelf1_Section_4",
+      "path": "/BigMart01/Section_4/S4_Expansion_1/mat_activates/Mat_Activate__Worker_Shelf1_Section_4",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 4,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4502,
+          "name": "_Worker_Shelf1_Section_4"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10287,
+          "name": "Mat_Activate__Worker_Shelf2_Section_4"
+        }
+      ],
+      "runtimeCost": 1200,
+      "runtimeSourceIndex": 132,
+      "runtimeTargets": [
+        "_Worker_Shelf1_Section_4",
+        "Mat_Activate__Worker_Shelf2_Section_4"
+      ]
+    },
+    {
+      "componentId": 40788,
+      "gameObjectId": 10381,
+      "name": "Mat_Activate__Worker_Shelf1_Section_3",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/mat_activates/Mat_Activate__Worker_Shelf1_Section_3",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 4520,
+          "name": "_Worker_Shelf1_Section_3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10344,
+          "name": "Mat_Activate__Worker_Shelf2_Section_3"
+        }
+      ],
+      "runtimeCost": 950,
+      "runtimeSourceIndex": 131,
+      "runtimeTargets": [
+        "_Worker_Shelf1_Section_3",
+        "Mat_Activate__Worker_Shelf2_Section_3"
+      ]
+    },
+    {
+      "componentId": 40789,
+      "gameObjectId": 10382,
+      "name": "Mat_Activate_WheatMill",
+      "path": "/BigMart01/Section_2/S2_Expansion_1/mat_activates/Mat_Activate_WheatMill",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 9985,
+          "name": "Machine_WheatMill"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10363,
+          "name": "Mat_Activate_S2_Expansion_2"
+        }
+      ],
+      "runtimeCost": 230,
+      "runtimeSourceIndex": 30,
+      "runtimeTargets": [
+        "Machine_WheatMill",
+        "Mat_Activate_S2_Expansion_2"
+      ]
+    },
+    {
+      "componentId": 40790,
+      "gameObjectId": 10384,
+      "name": "Mat_Activate_Plant_Tomato4",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/mat_activates/Mat_Activate_Plant_Tomato4",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 1155,
+          "name": "Plant_Tomato4"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10353,
+          "name": "Mat_Activate_Plant_Tomato5"
+        }
+      ],
+      "runtimeCost": 25,
+      "runtimeSourceIndex": 63,
+      "runtimeTargets": [
+        "Plant_Tomato4",
+        "Mat_Activate_Plant_Tomato5"
+      ]
+    },
+    {
+      "componentId": 40791,
+      "gameObjectId": 10378,
+      "name": "Mat_Activate__Worker_Farmer3_Section_1",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate__Worker_Farmer3_Section_1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 13373,
+          "name": "_Worker_Farmer3_Section_1"
+        }
+      ],
+      "runtimeCost": 150,
+      "runtimeSourceIndex": 129,
+      "runtimeTargets": [
+        "_Worker_Farmer3_Section_1"
+      ]
+    },
+    {
+      "componentId": 40792,
+      "gameObjectId": 10377,
+      "name": "Mat_Activate_Plant_Tomato9",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Plant_Tomato9",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 11733,
+          "name": "Plant_Tomato9"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10396,
+          "name": "Mat_Activate_Plant_Tomato10"
+        }
+      ],
+      "runtimeCost": 130,
+      "runtimeSourceIndex": 68,
+      "runtimeTargets": [
+        "Plant_Tomato9",
+        "Mat_Activate_Plant_Tomato10"
+      ]
+    },
+    {
+      "componentId": 40793,
+      "gameObjectId": 10379,
+      "name": "Mat_Activate_Animal_Chicken",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/mat_activates/Mat_Activate_Animal_Chicken",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 3024,
+          "name": "Animal_Chicken"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10354,
+          "name": "Mat_Activate__Worker_Shelf_Section_1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10408,
+          "name": "Mat_Activate_Plant_Tomato3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10307,
+          "name": "Mat_Activate_Animal_Chicken2"
+        }
+      ],
+      "runtimeCost": 15,
+      "runtimeSourceIndex": 0,
+      "runtimeTargets": [
+        "Animal_Chicken",
+        "Mat_Activate__Worker_Shelf_Section_1",
+        "Mat_Activate_Plant_Tomato3",
+        "Mat_Activate_Animal_Chicken2"
+      ]
+    },
+    {
+      "componentId": 40794,
+      "gameObjectId": 10380,
+      "name": "Mat_Activate_S2_Expansion_3",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/mat_activates/Mat_Activate_S2_Expansion_3",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 326,
+          "name": "S2_Expansion_3"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10290,
+          "name": "Mat_Activate_Shelf03_Mozzarella"
+        },
+        {
+          "fileId": 0,
+          "pathId": 252,
+          "name": null
+        }
+      ],
+      "runtimeCost": 350,
+      "runtimeSourceIndex": 89,
+      "runtimeTargets": [
+        "S2_Expansion_3",
+        "Mat_Activate_Shelf03_Mozzarella",
+        "door_off"
+      ]
+    },
+    {
+      "componentId": 40795,
+      "gameObjectId": 10387,
+      "name": "Mat_Activate_S4_Expansion_1",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/mat_activates/Mat_Activate_S4_Expansion_1",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 372,
+          "name": "S4_Expansion_1"
+        },
+        {
+          "fileId": 0,
+          "pathId": 288,
+          "name": null
+        },
+        {
+          "fileId": 0,
+          "pathId": 10294,
+          "name": "Mat_Activate_Mat_NextMart"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10291,
+          "name": "Mat_Activate_Shelf08_Coffee"
+        }
+      ],
+      "runtimeCost": 800,
+      "runtimeSourceIndex": 92,
+      "runtimeTargets": [
+        "S4_Expansion_1",
+        "door_on",
+        "Mat_Activate_Mat_NextMart",
+        "Mat_Activate_Shelf08_Coffee"
+      ]
+    },
+    {
+      "componentId": 40796,
+      "gameObjectId": 10385,
+      "name": "Mat_Activate__Worker_Chef1_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_1/mat_activates/Mat_Activate__Worker_Chef1_Section_2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 0,
+      "requiredExpansion": 0,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 3191,
+          "name": "_Worker_Chef1_Section_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10397,
+          "name": "Mat_Activate__Worker_Chef2_Section_2"
+        }
+      ],
+      "runtimeCost": 170,
+      "runtimeSourceIndex": 119,
+      "runtimeTargets": [
+        "_Worker_Chef1_Section_2",
+        "Mat_Activate__Worker_Chef2_Section_2"
+      ]
+    },
+    {
+      "componentId": 40797,
+      "gameObjectId": 10386,
+      "name": "Mat_Activate_Shelf04_FlourBag",
+      "path": "/BigMart01/Section_2/S2_Expansion_1/mat_activates/Mat_Activate_Shelf04_FlourBag",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 7382,
+          "name": "Shelf04_FlourBag"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10382,
+          "name": "Mat_Activate_WheatMill"
+        }
+      ],
+      "runtimeCost": 200,
+      "runtimeSourceIndex": 104,
+      "runtimeTargets": [
+        "Shelf04_FlourBag",
+        "Mat_Activate_WheatMill"
+      ]
+    },
+    {
+      "componentId": 40798,
+      "gameObjectId": 10391,
+      "name": "Mat_Activate_Shelf03_Egg_Small",
+      "path": "/BigMart01/Section_1/S1_Expansion_1/mat_activates/Mat_Activate_Shelf03_Egg_Small",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 7819,
+          "name": "Shelf03_Egg_Small"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10379,
+          "name": "Mat_Activate_Animal_Chicken"
+        }
+      ],
+      "runtimeCost": 10,
+      "runtimeSourceIndex": 102,
+      "runtimeTargets": [
+        "Shelf03_Egg_Small",
+        "Mat_Activate_Animal_Chicken"
+      ]
+    },
+    {
+      "componentId": 40799,
+      "gameObjectId": 10392,
+      "name": "Mat_Activate_Plant_Carrot9",
+      "path": "/BigMart01/Section_1/S1_Expansion_4/mat_activates/Mat_Activate_Plant_Carrot9",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 4,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10849,
+          "name": "Plant_Carrot9"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10403,
+          "name": "Mat_Activate_Plant_Carrot10"
+        }
+      ],
+      "runtimeCost": 170,
+      "runtimeSourceIndex": 48,
+      "runtimeTargets": [
+        "Plant_Carrot9",
+        "Mat_Activate_Plant_Carrot10"
+      ]
+    },
+    {
+      "componentId": 40800,
+      "gameObjectId": 10393,
+      "name": "Mat_Activate_Plant_Tomato7",
+      "path": "/BigMart01/Section_1/S1_Expansion_2/mat_activates/Mat_Activate_Plant_Tomato7",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 12322,
+          "name": "Plant_Tomato7"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10401,
+          "name": "Mat_Activate_Plant_Tomato8"
+        }
+      ],
+      "runtimeCost": 80,
+      "runtimeSourceIndex": 66,
+      "runtimeTargets": [
+        "Plant_Tomato7",
+        "Mat_Activate_Plant_Tomato8"
+      ]
+    },
+    {
+      "componentId": 40801,
+      "gameObjectId": 10389,
+      "name": "Mat_Activate_Animal_Cow03",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Animal_Cow03",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 8927,
+          "name": "Animal_Cow03"
+        }
+      ],
+      "runtimeCost": 100,
+      "runtimeSourceIndex": 6,
+      "runtimeTargets": [
+        "Animal_Cow03"
+      ]
+    },
+    {
+      "componentId": 40802,
+      "gameObjectId": 10388,
+      "name": "Mat_Activate_S3_Expansion_2",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/mat_activates/Mat_Activate_S3_Expansion_2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 3,
+      "requiredExpansion": 1,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 457,
+          "name": "S3_Expansion_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10297,
+          "name": "Mat_Activate_Shelf09_Pizza"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10387,
+          "name": "Mat_Activate_S4_Expansion_1"
+        }
+      ],
+      "runtimeCost": 650,
+      "runtimeSourceIndex": 91,
+      "runtimeTargets": [
+        "S3_Expansion_2",
+        "Mat_Activate_Shelf09_Pizza",
+        "Mat_Activate_S4_Expansion_1"
+      ]
+    },
+    {
+      "componentId": 40803,
+      "gameObjectId": 10390,
+      "name": "Mat_Activate__Worker_Chef4_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/mat_activates/Mat_Activate__Worker_Chef4_Section_2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 3182,
+          "name": "_Worker_Chef4_Section_2"
+        }
+      ],
+      "runtimeCost": 260,
+      "runtimeSourceIndex": 125,
+      "runtimeTargets": [
+        "_Worker_Chef4_Section_2"
+      ]
+    },
+    {
+      "componentId": 40804,
+      "gameObjectId": 10394,
+      "name": "Mat_Activate_Fridge02_Butter",
+      "path": "/BigMart01/Section_2/S2_Expansion_3/mat_activates/Mat_Activate_Fridge02_Butter",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 10670,
+          "name": "Fridge02_Butter"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10334,
+          "name": "Mat_Activate_ButterChurner"
+        }
+      ],
+      "runtimeCost": 450,
+      "runtimeSourceIndex": 17,
+      "runtimeTargets": [
+        "Fridge02_Butter",
+        "Mat_Activate_ButterChurner"
+      ]
+    },
+    {
+      "componentId": 40805,
+      "gameObjectId": 10395,
+      "name": "Mat_Activate_Plant_Tomato12",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Plant_Tomato12",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 12328,
+          "name": "Plant_Tomato12"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10316,
+          "name": "Mat_Activate_Plant_Carrot6"
+        }
+      ],
+      "runtimeCost": 240,
+      "runtimeSourceIndex": 60,
+      "runtimeTargets": [
+        "Plant_Tomato12",
+        "Mat_Activate_Plant_Carrot6"
+      ]
+    },
+    {
+      "componentId": 40806,
+      "gameObjectId": 10397,
+      "name": "Mat_Activate__Worker_Chef2_Section_2",
+      "path": "/BigMart01/Section_2/S2_Expansion_2/mat_activates/Mat_Activate__Worker_Chef2_Section_2",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 2,
+      "requiredExpansion": 2,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 3179,
+          "name": "_Worker_Chef2_Section_2"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10349,
+          "name": "Mat_Activate__Worker_Chef3_Section_2"
+        }
+      ],
+      "runtimeCost": 200,
+      "runtimeSourceIndex": 122,
+      "runtimeTargets": [
+        "_Worker_Chef2_Section_2",
+        "Mat_Activate__Worker_Chef3_Section_2"
+      ]
+    },
+    {
+      "componentId": 40807,
+      "gameObjectId": 10396,
+      "name": "Mat_Activate_Plant_Tomato10",
+      "path": "/BigMart01/Section_1/S1_Expansion_3/mat_activates/Mat_Activate_Plant_Tomato10",
+      "initialActivated": false,
+      "initialCompleted": false,
+      "sectionId": 1,
+      "requiredExpansion": 3,
+      "allCompletedConditions": [],
+      "serializedTargets": [
+        {
+          "fileId": 0,
+          "pathId": 1159,
+          "name": "Plant_Tomato10"
+        },
+        {
+          "fileId": 0,
+          "pathId": 10343,
+          "name": "Mat_Activate_Plant_Tomato11"
+        }
+      ],
+      "runtimeCost": 160,
+      "runtimeSourceIndex": 58,
+      "runtimeTargets": [
+        "Plant_Tomato10",
+        "Mat_Activate_Plant_Tomato11"
+      ]
+    }
+  ],
+  "xp": {
+    "playerGetCurrentLevel": "returns currentStackLevel at +0x58, not XP or a ProduceLevel",
+    "serializedXPThresholds": [
+      9,
+      18,
+      27,
+      36,
+      45,
+      63,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000
+    ],
+    "status": "legacy XP UI fields exist, but ordinary collection/cash/production/completion audit found no XP credit call or playerXP stores",
+    "fieldOffsets": {
+      "playerXP": "0x440",
+      "playerLevelXP": "0x444",
+      "currentXPRequirement": "0x448"
+    },
+    "scanScope": "all PlayerHumanController method field accesses plus ARM64 STR W unsigned-offset writes in native RVA range 0x1f00000..0x2200000; no playerXP +0x440 store; no direct UpdateXP caller",
+    "limitation": "This does not prove that an unseen reflection/UnityEvent or future remote feature can never activate legacy XP; it establishes no XP gate/income credit in the inspected default gameplay path."
+  },
+  "starPath": {
+    "configs": [
+      {
+        "name": "RC_StarPath_Store_3",
+        "sceneName": "Store_3",
+        "defaultIsActive": false,
+        "asset": "ddfbbf027d8214c46835de037295dce0"
+      },
+      {
+        "name": "RC_StarPath_Store_2",
+        "sceneName": "Store_2",
+        "defaultIsActive": false,
+        "asset": "b236c45cad9b49d4590ce91bd117c2b0"
+      },
+      {
+        "name": "RC_StarPath_BigMarts_Store",
+        "sceneName": "Store-bigmart",
+        "defaultIsActive": false,
+        "asset": "f2ceefcad9c048c4ab55cb92952332ba"
+      },
+      {
+        "name": "RC_StarPath_Store",
+        "sceneName": "Store",
+        "defaultIsActive": false,
+        "asset": "f15c208e0e2551648a54fc0e0dff94f2"
+      }
+    ],
+    "matching": "MartStarPathDatabase.TryFindStarPathFor exact-equals RC sceneName with actual SceneManager.GetActiveScene().name",
+    "defaultBigStore1Active": false,
+    "reason": "No Big_Store_1 sceneName config among all four APK RC_StarPath assets; all four default IsActive false. Store-bigmart is a different literal and no remap occurs in this lookup.",
+    "native": {
+      "SceneName": "0x1f4bcac",
+      "TryFindStarPathFor": "0x1f98010",
+      "IsStarPathActive": "0x1f98ab4"
+    }
+  },
+  "priceGrowth": {
+    "ordinaryUnitPrices": "MyObject rewardAmount set by dedicated BigStore1 RC; no sale-price increment in factory stack/speed upgrade",
+    "prestigeIncomeMultipliers": [
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "prestigeBoundary": "separate persistent martStarList path; fresh mart has no prestige entry; GetCashMultiplier direct caller is legacy prestige menu, not ordinary factory price assignment",
+    "sources": [
+      "big-product-factory-rules.json",
+      "factory-upgrade-sale-flow-native.txt",
+      "mart-income-multiplier-native.txt",
+      "starpath-and-income-native.txt"
+    ]
+  },
+  "upgradeRules": {
+    "algorithm": "same shared native classes across Big and legacy, no IsThisBigMart branch in audited price/effect methods",
+    "priceRounding": "ceil(float32(float32(ownerUnlockCost) * float32(factor)))",
+    "workerStackPriceFactors": [
+      1.2,
+      1.5,
+      1.8
+    ],
+    "workerSpeedPriceFactors": [
+      1.4,
+      1.7,
+      2
+    ],
+    "factoryStackPriceFactors": [
+      1.6,
+      2.2
+    ],
+    "factorySpeedPriceFactors": [
+      1.8,
+      2.1,
+      2.4,
+      3
+    ],
+    "workerSpeedLevels": [
+      9,
+      11,
+      13,
+      15
+    ],
+    "factorySpeedDivisors": [
+      1,
+      1.2,
+      1.4,
+      1.6,
+      1.8
+    ],
+    "ownerBindings": "big-product-factory-rules.json contains per-owner exact name/path/component, effective RC unlock cost and all per-level computed prices; do not copy old first-store owner IDs or serialized placeholder cost4",
+    "playerStackUpgradePrices": [
+      15,
+      50,
+      250,
+      999
+    ],
+    "playerRankRequirementForUpgrade": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "note": "rankRequirement belongs to legacy player-stack menu; it is not Produce section gate. Current improved-upgrade RC default enables new UI/action zone."
+  },
+  "alternateLayout": {
+    "apkBigStore1UseAlternateLayout": false,
+    "apkBigStore1AlternateLayoutName": "",
+    "nativeCondition": "MartAlternateLayout requires enabled improved config, active action-zone scene entry, useAlternateLayout true, nonempty alternateLayoutName",
+    "runtimeCacheBoundary": "No ActionZone override present in readable game external RemoteConfigCache/SaveFile; original RC itself useCachedValueIfPossible=false, so no claim to have read a live process value.",
+    "source": "apk-default-action-zone-config.json"
+  },
+  "checks": {
+    "padCount": 124,
+    "tileCount": 10,
+    "padsMissingRuntimeCost": [],
+    "initialAvailablePadNames": [
+      "Mat_Activate_CashierDesk"
+    ],
+    "danglingConditionRefs": []
+  },
+  "evidenceSHA256": {
+    "scene21-business-components.json": "d0654b8cef2f4ca24677c38983b1b4174be798a49100c08f235d42aa2c0c6f07",
+    "big-store1-effective-progression.json": "8cc7e9b53feb83cbd7fa56c8e4ab41aab384ffa72273e59d4955f99b86d557f9",
+    "section-counter-native.txt": "ad7a3545ce40fd3d4e69bbd111a150800c9c631fc41dbf2952e199e25c94f6cf",
+    "pad-availability-native.txt": "5632f6af059e041c55b4238716bda47a550dc7f44d861b8e440a13769106b8cc",
+    "pad-visual-section-native.txt": "61a672689e901748e66808cffcf61439656f48f0e49e48a57aa9211177fb0811",
+    "player-xp-and-reward-native.txt": "4c93457d59ca1d33c6b231e0bca879cbb59d5b8cf0c77aa29a5d55ee54ff610f",
+    "player-xp-store-instruction-scan.txt": "f5b00b70c15e1b2f82a194f978aa2d27432b5312fb3958a485edd930e7e5e097",
+    "starpath-and-income-native.txt": "aaca43a90802c8e1fd54c8dcc5e045d4369d696fe7caf71dfe522c5c3552786a",
+    "apk-default-action-zone-config.json": "f5afcb7df6544d360cbfb32fa88cf4f45170213745f20b6e51ec8ee0fa5b5b4e",
+    "apk-default-upgrade-ui-config.json": "c3b87ce47f9668c82f745736973f3d87275014af5d43b462c8e842497a7813d0"
+  }
+}

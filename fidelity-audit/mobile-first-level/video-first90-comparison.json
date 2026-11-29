@@ -1,0 +1,174 @@
+{
+  "scope": "Read-only layout identification, first0–90s of genuine mobile video",
+  "authority": "APK scene index/native runtime selects branch; video does not expose sceneIndex/version. No product/editor data mutated.",
+  "coordinateConvention": "scene1 coordinates are Cocos/render XYZ; scene21 copied Unity XYZ from geometry audit and must flip UnityZ for render comparisons.",
+  "videoSource": "/Users/yikangzhuo/Downloads/mmm-mobile.mp4",
+  "videoVersion": "unknown",
+  "videoFrames": [
+    {
+      "seconds": 0,
+      "file": "../mobile-landscape-20261129/pads/original-000.000.jpg",
+      "features": [
+        "Cashier already built; wallet6, not an untouched new-game state",
+        "Unbuilt Tomato Shelf3 pad right/back of cashier",
+        "Two parallel long wooden beds outside shop, same size, farther/nearer rows"
+      ]
+    },
+    {
+      "seconds": 8,
+      "file": "../mobile-landscape-20261129/pads/original-008.000.jpg",
+      "features": [
+        "Tomato shelf built inside shop",
+        "Tomato Plant3 pad on left end of first outside wooden bed",
+        "Second wooden bed visible below; back glass wall beyond shelf"
+      ]
+    },
+    {
+      "seconds": 12,
+      "file": "../mobile-landscape-20261129/pads/original-012.000.jpg",
+      "features": [
+        "First plant built, wallet0, next Tomato Plant10 pad remains on other end of first bed",
+        "Second bed remains empty"
+      ]
+    },
+    {
+      "seconds": 40,
+      "file": "../mobile-landscape-20261129/pads/original-040.000.jpg",
+      "features": [
+        "Customer goes to first tomato shelf; no map shape replacement observed"
+      ]
+    },
+    {
+      "seconds": 75,
+      "file": "../mobile-landscape-20261129/pads/original-075.000.jpg",
+      "features": [
+        "One cashier, tomato shelf on screen upper/right, first tomato plant front/right outside store",
+        "Green bin to left of back door, second wood bed remains empty; same fingerprint as scene1"
+      ]
+    }
+  ],
+  "canonicalScene1": {
+    "sceneIndex": 1,
+    "unityScene": "Assets/__Funflare/Scenes/Store.unity",
+    "cashierRender": [
+      5,
+      0,
+      3
+    ],
+    "tomatoShelfRender": [
+      16.5,
+      0,
+      -18.5
+    ],
+    "woodBedsRender": [
+      [
+        21,
+        0,
+        25
+      ],
+      [
+        21,
+        0,
+        37
+      ]
+    ],
+    "woodBedLocalBounds": [
+      [
+        -7,
+        7
+      ],
+      [
+        0.006843,
+        1.005865
+      ],
+      [
+        -1.005865,
+        1.005865
+      ]
+    ]
+  },
+  "bigStore1Scene21": {
+    "sceneIndex": 21,
+    "unityScene": "Assets/__Funflare/Scenes/BigMarts/Big_Store_1.unity",
+    "cashierUnity": [
+      -24.48,
+      0.016,
+      20.1052456
+    ],
+    "tomatoShelfUnity": [
+      -25.426098,
+      0.016,
+      -6.580002
+    ],
+    "tomatoRowRootsUnity": [
+      [
+        -29.7061,
+        0.05,
+        -54.05
+      ],
+      [
+        -21.46612,
+        0.050001,
+        -54.04885
+      ],
+      [
+        -29.7061,
+        0.05,
+        -67.81
+      ],
+      [
+        -21.4661,
+        0.05,
+        -67.81
+      ]
+    ],
+    "playerUnity": [
+      -42.9,
+      0.224,
+      49.7
+    ]
+  },
+  "videoBedMeasurement": {
+    "frameSeconds": 0,
+    "method": "Orange/brown wood-color segmentation in original full frame, two separated row bands; no frame resizing or perspective calibration. These are pixel mask centroids, not surveyed world centers.",
+    "firstBandY": [
+      1796,
+      1961
+    ],
+    "secondBandY": [
+      2119,
+      2285
+    ],
+    "firstCentroidPx": [
+      1020.7701159824127,
+      1878.3024227839398
+    ],
+    "secondCentroidPx": [
+      891.413163696823,
+      2201.6820219033507
+    ],
+    "firstMaskPixels": 55267,
+    "secondMaskPixels": 55334,
+    "deltaPx": [
+      -129.3569522855897,
+      323.3795991194109
+    ]
+  },
+  "conclusions": [
+    "The first90s video strongly matches canonical Store(scene1) two-wood-bed/one-cashier/one-tomato-shelf footprint. Scene ID cannot be conclusively read from video alone.",
+    "MuMu current firstmart is independently identified by native save+RC as Big_Store_1(scene21); that is a separate mobile first-mart variant.",
+    "Scene21 has four tomato rows in2x2, independent transforms, much larger cashier-to-plant region distance; these are real geometry differences, not just camera angle or later item unlocks.",
+    "The two sources should not be combined as if one identical initial level. Preserve old MiniMart.scene and build separate BigStore1.scene after exact native definition is merged."
+  ],
+  "sources": [
+    "scene-index.json",
+    "scene01-transforms.json",
+    "scene21-transforms.json",
+    "scene21-candidates.json"
+  ],
+  "notProven": [
+    "Video game version/date/platform build identifier",
+    "Exact per-pixel projection/camera zoom of initial clip",
+    "Every offscreen scene21 object visibility at absolute brand-new start"
+  ]
+}

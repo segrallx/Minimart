@@ -1,0 +1,157 @@
+{
+  "reference": "mmm-mobile.mp4",
+  "referenceVersion": "unknown",
+  "sourceSha256": "09ccdb96c736086d945c0fea66436fa6e4c92b8d5485ad0b2d0fcb25a3b25afb",
+  "durationSeconds": 1167.570998,
+  "decodedFrames": 35027,
+  "totalVideoPackets": 35027,
+  "lastDecodableFrameSeconds": 1167.5333333333333,
+  "sourceOrientation": "portrait 1440x3128",
+  "target": "local Cocos HTML mobile landscape",
+  "sampling": "Full decode + internal 30-second contact sheet, then targeted exact-time original full frames; no original video copied.",
+  "authority": "APK 1.89.5 costs, dependencies and simulation parameters retained; mobile video controls pad presentation only.",
+  "frames": [
+    {
+      "file": "pads/original-003.000.jpg",
+      "requestedSeekSeconds": 3.0,
+      "state": "available",
+      "observation": "钱包6，Tomato Shelf余款3；原白断角框、深色半透明底、白设施图标、两行名称、绿色纸币图标均平铺在地面。",
+      "sha256": "17e20962d41c6c2f6b1ea544232245b61b063e5871ddfa4701aaab90d718fc30",
+      "width": 1440,
+      "height": 3128
+    },
+    {
+      "file": "pads/original-003.300000.jpg",
+      "requestedSeekSeconds": 3.3,
+      "state": "paying",
+      "observation": "正在付款，钱包和地贴余额递减；仍为白框原底色，没有证据显示整垫变绿或额外进度填充。",
+      "sha256": "81f7eaf11b00551b3b86e89a0ef7d3eb34584b5d8968c567ade52fcf3a43e743",
+      "width": 1440,
+      "height": 3128
+    },
+    {
+      "file": "pads/original-003.500000.jpg",
+      "requestedSeekSeconds": 3.5,
+      "state": "completed",
+      "observation": "首番茄架地贴已消失，玩家旁有支付纸币；设施随后的生成见4秒帧。",
+      "sha256": "dec4a01040d707df4ef061b1194bb87d2460126b3e3510ec61ea66da2aea3a21",
+      "width": 1440,
+      "height": 3128
+    },
+    {
+      "file": "pads/original-004.000000.jpg",
+      "requestedSeekSeconds": 4.0,
+      "state": "constructed",
+      "observation": "原货架已经出现并伴随白烟；新Tomato Plant地贴出现。",
+      "sha256": "18807ea9da60b03b3b875802b37684da08c63a7eb4e31c2f33d110977da2c27d",
+      "width": 1440,
+      "height": 3128
+    },
+    {
+      "file": "pads/original-012.000.jpg",
+      "requestedSeekSeconds": 12.0,
+      "state": "insufficient-funds",
+      "observation": "钱包0，下一Tomato Plant余款10仍可见、白框原底色；余额不足不等于隐藏或锁死。",
+      "sha256": "5183fd2cf68aaa6d4a92acfde6b965dbbe5ffe2590cbca6087556952353883a2",
+      "width": 1440,
+      "height": 3128
+    },
+    {
+      "file": "pads/original-585.000000.jpg",
+      "requestedSeekSeconds": 585.0,
+      "state": "expansion-available",
+      "observation": "Mart Expansion余款95、原白箭头图标和两行名称；钱包20，未支付。旁边LEVEL 1 /45为设施升级地贴参考，不代表本轮增加其业务。",
+      "sha256": "c96e2df9f0408c3926eceebe2e18388402e5f53804ae2c7961f3980637dd6eb3",
+      "width": 1440,
+      "height": 3128
+    },
+    {
+      "file": "pads/original-735.000000.jpg",
+      "requestedSeekSeconds": 735.0,
+      "state": "hired-context",
+      "observation": "原片已有粉色收银员工工作；此帧不证明招聘地贴的进入/支付过程。",
+      "sha256": "585749d77c44aade2534323ce55561ce6243c2234299d26c48f79a840927a0bd",
+      "width": 1440,
+      "height": 3128
+    },
+    {
+      "file": "pads/original-1035.000000.jpg",
+      "requestedSeekSeconds": 1035.0,
+      "state": "later-gameplay",
+      "observation": "后段仍可见下一Tomato Plant余款150和同一地贴版式；本片未观察到第一关完整扩地。",
+      "sha256": "f390988bc75eeb76df167343f2771abfd9f7d88f87e13b347565e28eed79145f",
+      "width": 1440,
+      "height": 3128
+    },
+    {
+      "file": "pads/original-1167.533333.jpg",
+      "requestedSeekSeconds": 1167.5333333333333,
+      "state": "decode-tail",
+      "observation": "全片最后一帧可解码；画面为外部淘宝广告页，不属于My Mini Mart玩法。",
+      "sha256": "db3c549d54b77f411a2dd7c6c5597bf044d48d1b1f846f6683b7b5a9faca02bf",
+      "width": 1440,
+      "height": 3128
+    }
+  ],
+  "apkEvidence": "pads/apk-pad-visual-evidence.json",
+  "runtimeAssets": "../../cocos-first/assets/resources/mm/pad-visuals.json",
+  "implemented": [
+    "Original 27 sprites, 40 descriptors and 6.53x9.95 ground Canvas layout",
+    "Original sliced bg-levelUp background, no duplicated coplanar box corners",
+    "3D alpha-tested-by-depth transparent textured plane, depthWrite=false, original editable anchor TRS retained",
+    "Facility/job original icon, explicit native shelf-name newlines, original font, remaining amount and cash icon",
+    "Scale-in 0.25s, remaining-change whole-pad punch amplitude0.15/duration0.15, completed scale-to-zero0.15s",
+    "No affordability recolor, fabricated percentage/progress fill or locked-pad reveal",
+    "Removed floating construction/hire DOM cards; tutorial arrows remain",
+    "Original circle customer bubble integrated from independent mobile HUD audit helper",
+    "22 tightly packed sprites restored to full original Sprite.rect using original textureRectOffset without resampling",
+    "Exit face uses original neutral when demandChanged, otherwise original smile/happy"
+  ],
+  "limitations": [
+    "Browser Canvas rasterization and text anti-aliasing approximate original TMP SDF shader; source font metrics and outline ratios retained.",
+    "Zero-vibrato, zero-elasticity punch uses one smooth pulse with native amplitude/duration; exact DOTween internal path not ported.",
+    "Source video begins after cashier purchase (wallet6), includes multiple unrelated ads and does not show full first-level completion.",
+    "Hiring and prolonged partial-payment states use APK resource/timing evidence plus state-machine regression; not claimed as fully observed video transitions.",
+    "Dynamic next-mart title uses editable local name because original GetNextMartName remote value is unavailable.",
+    "Final rendered WebGL/phone-landscape screenshots and complete-run regression are delegated to main integration after this source freeze."
+  ],
+  "tests": {
+    "groundPads": 3,
+    "renderingLayout": 5,
+    "worldLabels": "600 steady-state frames PASS",
+    "customerBubble": "1200 steady-state frames PASS",
+    "typecheck": "PASS",
+    "chineseComments": "7 touched source files /155 functions PASS",
+    "targetFormatting": "PASS",
+    "fullSuite": "107/107 PASS before final exit-neutral assertion addition"
+  },
+  "spriteRestorationEvidence": "pads/sprite-rect-restoration.json",
+  "gpuFollowup": {
+    "issue": "browser/unlock-camera-replay-focus.jpg first tomato pad text occluded by original wooden bed",
+    "rootCause": "omitted native hasVisualBlockedGround Vector3.up1 positioning branch",
+    "nativeBranchRead": "0x1fc40b8",
+    "nativeLiftInstructions": "0x1fc4124–0x1fc4138",
+    "normalSurfaceHeight": 0.10000000149011612,
+    "blockedSurfaceHeight": 1.1000000014901161,
+    "originalBedHighestY": 1.005865,
+    "renderPlaneZOffset": -0.10000000149011612,
+    "trueKeys": [
+      "tomato1",
+      "tomato2",
+      "tomato3",
+      "tomato4"
+    ],
+    "bootstrapUnknownKeys": [
+      "cashierA",
+      "tomatoShelf"
+    ],
+    "evidence": "pads/pad-surface-height-evidence.json",
+    "preserved": [
+      "wooden bed always-active original ENVIRONMENT hierarchy",
+      "normal material depthTest and depthWrite=false",
+      "original semi-transparent background alpha89/255",
+      "Editor anchor full TRS"
+    ],
+    "validation": "new placement regression + existing layout regression; GPU rebuild verification pending main"
+  }
+}

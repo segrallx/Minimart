@@ -1,0 +1,889 @@
+{
+  "sourceVersion": "My Mini Mart 1.89.5",
+  "scene": "Assets/__Funflare/Scenes/BigMarts/Big_Store_1.unity",
+  "productCount": 17,
+  "products": [
+    {
+      "id": "tomato",
+      "objectType": 1,
+      "sourceMesh": "veg_Tomato",
+      "sourceMeshId": "-4985822472761919290",
+      "vertices": 47,
+      "triangles": 68,
+      "sourceObject": "Tomato",
+      "componentId": 38372,
+      "serializedPrefabPrice": 1.0,
+      "icon": {
+        "file": "tomato.png",
+        "sourceName": "tomatoIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "-8333494104304637289",
+        "width": 112,
+        "height": 107
+      }
+    },
+    {
+      "id": "wheat",
+      "objectType": 0,
+      "sourceMesh": "veg_Wheat",
+      "sourceMeshId": "2657659550954357630",
+      "vertices": 38,
+      "triangles": 52,
+      "sourceObject": "Wheat",
+      "componentId": 38434,
+      "serializedPrefabPrice": 1.0,
+      "icon": {
+        "file": "wheat.png",
+        "sourceName": "wheatIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "-5459773788809058158",
+        "width": 100,
+        "height": 125
+      }
+    },
+    {
+      "id": "egg",
+      "objectType": 10,
+      "sourceMesh": "egg",
+      "sourceMeshId": "-3847968155749022381",
+      "vertices": 114,
+      "triangles": 224,
+      "sourceObject": "Egg",
+      "componentId": 38489,
+      "serializedPrefabPrice": 2.0,
+      "icon": {
+        "file": "egg.png",
+        "sourceName": "eggIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "-8670938594462894316",
+        "width": 110,
+        "height": 124
+      }
+    },
+    {
+      "id": "milk",
+      "objectType": 12,
+      "sourceMesh": "milk",
+      "sourceMeshId": "5443505885780316987",
+      "vertices": 94,
+      "triangles": 48,
+      "sourceObject": "Milk",
+      "componentId": 38486,
+      "serializedPrefabPrice": 2.0,
+      "icon": {
+        "file": "milk.png",
+        "sourceName": "milkIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "1321050905813341248",
+        "width": 123,
+        "height": 125
+      }
+    },
+    {
+      "id": "sauce",
+      "objectType": 3,
+      "sourceMesh": "tomatoSauce",
+      "sourceMeshId": "208712782753543346",
+      "vertices": 113,
+      "triangles": 102,
+      "sourceObject": "TomatoSauce",
+      "componentId": 38504,
+      "serializedPrefabPrice": 3.0,
+      "icon": {
+        "file": "sauce.png",
+        "sourceName": "tomatoSauceIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "-8638075507287839333",
+        "width": 119,
+        "height": 124
+      }
+    },
+    {
+      "id": "flour",
+      "objectType": 2,
+      "sourceMesh": "flourBag",
+      "sourceMeshId": "-9174239325540311521",
+      "vertices": 152,
+      "triangles": 200,
+      "sourceObject": "FlourBag",
+      "componentId": 38516,
+      "serializedPrefabPrice": 3.0,
+      "icon": {
+        "file": "flour.png",
+        "sourceName": "flourBagIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "-2939234751960674200",
+        "width": 124,
+        "height": 114
+      }
+    },
+    {
+      "id": "bread",
+      "objectType": 6,
+      "sourceMesh": "bread",
+      "sourceMeshId": "-1629058578807516082",
+      "vertices": 106,
+      "triangles": 92,
+      "sourceObject": "Bread",
+      "componentId": 38422,
+      "serializedPrefabPrice": 5.0,
+      "icon": {
+        "file": "bread.png",
+        "sourceName": "breadIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "-972010808812723793",
+        "width": 126,
+        "height": 126
+      }
+    },
+    {
+      "id": "pizza",
+      "objectType": 7,
+      "sourceMesh": "pizzaSlice",
+      "sourceMeshId": "-4287901303357552433",
+      "vertices": 89,
+      "triangles": 132,
+      "sourceObject": "Pizza",
+      "componentId": 38473,
+      "serializedPrefabPrice": 5.0,
+      "icon": {
+        "file": "pizza.png",
+        "sourceName": "pizzaSliceIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "-2512113778290116643",
+        "width": 116,
+        "height": 128
+      }
+    },
+    {
+      "id": "coffee",
+      "objectType": 9,
+      "sourceMesh": "coffeeBean",
+      "sourceMeshId": "-8301561216715748574",
+      "vertices": 256,
+      "triangles": 226,
+      "sourceObject": "Coffee",
+      "componentId": 38419,
+      "serializedPrefabPrice": 1.0,
+      "icon": {
+        "file": "coffee.png",
+        "sourceName": "coffeeBeanIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "-4557668371690900566",
+        "width": 124,
+        "height": 113
+      }
+    },
+    {
+      "id": "carrot",
+      "objectType": 13,
+      "sourceMesh": "veg_Carrot",
+      "sourceMeshId": "-2530621317085746660",
+      "vertices": 70,
+      "triangles": 124,
+      "sourceObject": "Carrot",
+      "componentId": 38453,
+      "serializedPrefabPrice": 1.0,
+      "icon": {
+        "file": "carrot.png",
+        "sourceName": "carrotIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "8103756389925026896",
+        "width": 117,
+        "height": 126
+      }
+    },
+    {
+      "id": "coffeeBag",
+      "objectType": 20,
+      "sourceMesh": "coffeeBag",
+      "sourceMeshId": "-3651073005546548218",
+      "vertices": 110,
+      "triangles": 80,
+      "sourceObject": "CoffeeBag",
+      "componentId": 38314,
+      "serializedPrefabPrice": 3.0,
+      "icon": {
+        "file": "coffeeBag.png",
+        "sourceName": "coffeeBagIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "8595425832246055956",
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "coffeeCup",
+      "objectType": 21,
+      "sourceMesh": "coffeeCup",
+      "sourceMeshId": "-2771266097491357386",
+      "vertices": 146,
+      "triangles": 144,
+      "sourceObject": "CoffeeCup",
+      "componentId": 38425,
+      "serializedPrefabPrice": 5.0,
+      "icon": {
+        "file": "coffeeCup.png",
+        "sourceName": "coffeeCupIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "2910996384978754533",
+        "width": 105,
+        "height": 124
+      }
+    },
+    {
+      "id": "butter",
+      "objectType": 75,
+      "sourceMesh": "butterBlock",
+      "sourceMeshId": "8330414122533999744",
+      "vertices": 56,
+      "triangles": 36,
+      "sourceObject": "Butter",
+      "componentId": 41877,
+      "serializedPrefabPrice": 3.0,
+      "icon": {
+        "file": "butter.png",
+        "sourceName": "butterIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "1676705200653158347",
+        "width": 128,
+        "height": 109
+      }
+    },
+    {
+      "id": "waterBottle",
+      "objectType": 77,
+      "sourceMesh": "waterBottle",
+      "sourceMeshId": "8304021503132277495",
+      "vertices": 178,
+      "triangles": 188,
+      "sourceObject": "WaterBottle",
+      "componentId": 43520,
+      "serializedPrefabPrice": 2.0,
+      "icon": {
+        "file": "waterBottle.png",
+        "sourceName": "waterIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "-3309837031142079995",
+        "width": 99,
+        "height": 128
+      }
+    },
+    {
+      "id": "ketchup",
+      "objectType": 78,
+      "sourceMesh": "ketchup",
+      "sourceMeshId": "-6875038755956515706",
+      "vertices": 138,
+      "triangles": 162,
+      "sourceObject": "Ketchup",
+      "componentId": 39240,
+      "serializedPrefabPrice": 3.0,
+      "icon": {
+        "file": "ketchup.png",
+        "sourceName": "ketchupIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "-9211786739118945916",
+        "width": 76,
+        "height": 128
+      }
+    },
+    {
+      "id": "mozzarella",
+      "objectType": 135,
+      "sourceMesh": "Mozzerella_Input",
+      "sourceMeshId": "7822732682339501553",
+      "vertices": 98,
+      "triangles": 192,
+      "sourceObject": "Mozzarella",
+      "componentId": 39226,
+      "serializedPrefabPrice": 2.0,
+      "icon": {
+        "file": "mozzarella.png",
+        "sourceName": "mozzerella_input",
+        "sourceFile": "sharedassets1.assets",
+        "sourcePathId": "1521",
+        "width": 609,
+        "height": 464
+      }
+    },
+    {
+      "id": "cola",
+      "objectType": 59,
+      "sourceMesh": "cola",
+      "sourceMeshId": "4980371199241531864",
+      "vertices": 220,
+      "triangles": 246,
+      "sourceObject": "Cola",
+      "componentId": 42620,
+      "serializedPrefabPrice": 6.0,
+      "icon": {
+        "file": "cola.png",
+        "sourceName": "colaIcon",
+        "sourceFile": "CAB-501d4c3683f9b2d3b95379c658c67320",
+        "sourcePathId": "-4496127606326261902",
+        "width": 103,
+        "height": 128
+      }
+    }
+  ],
+  "productionAnimatorCount": 63,
+  "animatedObjectCount": 64,
+  "delivery": [
+    {
+      "stationId": "DeliveryTruck_Cola",
+      "bodyAnimatorId": 31433,
+      "cargoAnimatorId": 31537,
+      "sourceTruckMatId": 38892,
+      "cargoSlotCount": 18,
+      "departureTween": {
+        "property": "localZ",
+        "target": -150,
+        "duration": 2,
+        "delay": 0.5,
+        "easeEnum": 20
+      },
+      "returnTween": {
+        "property": "localZ",
+        "target": 0,
+        "duration": 2,
+        "delay": 0.5,
+        "easeEnum": 21
+      },
+      "returnAnimationRate": -10.0,
+      "transition": 0.25
+    }
+  ],
+  "productionAnimators": [
+    {
+      "stationId": "Plant_Tomato4",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow02/Plant_Tomato4",
+      "sourceAnimatorId": 31367,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Tomato10",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow04/Plant_Tomato10",
+      "sourceAnimatorId": 31368,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Machine_ButterChurner",
+      "sourcePath": "BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner",
+      "sourceAnimatorId": 31377,
+      "idleClip": "Machine_ButterChurner_Idle",
+      "workClip": "Machine_ButterChurner_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Animal_Chicken",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken",
+      "sourceAnimatorId": 31393,
+      "idleClip": "chicken_TurnHead",
+      "workClip": "chicken_Eat",
+      "renderers": 2
+    },
+    {
+      "stationId": "Machine_KetchupMaker",
+      "sourcePath": "BigMart01/Section_2/S2_Expansion_1/stations/Machine_KetchupMaker",
+      "sourceAnimatorId": 31410,
+      "idleClip": "Machine_Idle",
+      "workClip": "Machine_Shake",
+      "renderers": 1
+    },
+    {
+      "stationId": "Animal_Chicken4",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken4",
+      "sourceAnimatorId": 31412,
+      "idleClip": "chicken_TurnHead",
+      "workClip": "chicken_Eat",
+      "renderers": 2
+    },
+    {
+      "stationId": "Animal_Chicken3",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken3",
+      "sourceAnimatorId": 31413,
+      "idleClip": "chicken_TurnHead",
+      "workClip": "chicken_Eat",
+      "renderers": 2
+    },
+    {
+      "stationId": "Animal_Chicken2",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken2",
+      "sourceAnimatorId": 31414,
+      "idleClip": "chicken_TurnHead",
+      "workClip": "chicken_Eat",
+      "renderers": 2
+    },
+    {
+      "stationId": "Plant_Wheat3",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat3",
+      "sourceAnimatorId": 31415,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Wheat5",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat5",
+      "sourceAnimatorId": 31416,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Wheat11",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat11",
+      "sourceAnimatorId": 31417,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Wheat8",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat8",
+      "sourceAnimatorId": 31418,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Wheat1",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat1",
+      "sourceAnimatorId": 31419,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Wheat12",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat12",
+      "sourceAnimatorId": 31420,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Wheat6",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat6",
+      "sourceAnimatorId": 31421,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Wheat4",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat4",
+      "sourceAnimatorId": 31422,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Wheat7",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat7",
+      "sourceAnimatorId": 31423,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Wheat2",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat2",
+      "sourceAnimatorId": 31424,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Wheat9",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat9",
+      "sourceAnimatorId": 31425,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Wheat10",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat10",
+      "sourceAnimatorId": 31426,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Machine_CoffeeGrinder",
+      "sourcePath": "BigMart01/Section_4/S4_Expansion_2/stations/Machine_CoffeeGrinder",
+      "sourceAnimatorId": 31429,
+      "idleClip": "CoffeeGrinder_Idle",
+      "workClip": "CoffeeGrinder_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Tomato8",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow03/Plant_Tomato8",
+      "sourceAnimatorId": 31487,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Tomato2",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato2",
+      "sourceAnimatorId": 31488,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Machine_Oven_Tabletop",
+      "sourcePath": "BigMart01/Section_2/S2_Expansion_2/stations/Machine_Oven_Tabletop",
+      "sourceAnimatorId": 31492,
+      "idleClip": "Machine_Idle",
+      "workClip": "Machine_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Animal_Cow",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow",
+      "sourceAnimatorId": 31528,
+      "idleClip": "Cow_LookLeftRight",
+      "workClip": "Cow_Eat",
+      "renderers": 1
+    },
+    {
+      "stationId": "Animal_Cow03",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow03",
+      "sourceAnimatorId": 31529,
+      "idleClip": "Cow_LookLeftRight",
+      "workClip": "Cow_Eat",
+      "renderers": 1
+    },
+    {
+      "stationId": "Animal_Cow02",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow02",
+      "sourceAnimatorId": 31530,
+      "idleClip": "Cow_LookLeftRight",
+      "workClip": "Cow_Eat",
+      "renderers": 1
+    },
+    {
+      "stationId": "DeliveryTruck_Cola",
+      "sourcePath": "BigMart01/Section_3/S3_Expansion_1/stations/DeliveryTruck_Cola/pickupTruck",
+      "sourceAnimatorId": 31433,
+      "idleClip": "Car_Idle",
+      "workClip": "Car_Move",
+      "renderers": 4
+    },
+    {
+      "stationId": "Plant_Coffee10",
+      "sourcePath": "BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee10",
+      "sourceAnimatorId": 31548,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Coffee5",
+      "sourcePath": "BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee5",
+      "sourceAnimatorId": 31549,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Coffee8",
+      "sourcePath": "BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee8",
+      "sourceAnimatorId": 31550,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Coffee9",
+      "sourcePath": "BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee9",
+      "sourceAnimatorId": 31551,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Coffee3",
+      "sourcePath": "BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee3",
+      "sourceAnimatorId": 31552,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Coffee7",
+      "sourcePath": "BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee7",
+      "sourceAnimatorId": 31553,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Water",
+      "sourcePath": "BigMart01/Section_3/S3_Expansion_1/stations/Plant_Water",
+      "sourceAnimatorId": 31554,
+      "idleClip": "Plant_Idle",
+      "workClip": "waterPump_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Coffee4",
+      "sourcePath": "BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee4",
+      "sourceAnimatorId": 31555,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Coffee2",
+      "sourcePath": "BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee2",
+      "sourceAnimatorId": 31556,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Coffee1",
+      "sourcePath": "BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee1",
+      "sourceAnimatorId": 31557,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Coffee6",
+      "sourcePath": "BigMart01/Section_4/S4_Expansion_1/stations/CoffeeField/Plant_Coffee6",
+      "sourceAnimatorId": 31558,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Machine_WheatMill",
+      "sourcePath": "BigMart01/Section_2/S2_Expansion_1/stations/Machine_WheatMill",
+      "sourceAnimatorId": 31562,
+      "idleClip": "WheatMill_Idle",
+      "workClip": "WheatMill_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Machine_Mozzarella",
+      "sourcePath": "BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella",
+      "sourceAnimatorId": 31563,
+      "idleClip": "machine_idle",
+      "workClip": "machine_work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Carrot12",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField02/Plant_Carrot12",
+      "sourceAnimatorId": 31583,
+      "idleClip": "Plant_Root_Idle",
+      "workClip": "Plant_Root_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Carrot5",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot5",
+      "sourceAnimatorId": 31584,
+      "idleClip": "Plant_Root_Idle",
+      "workClip": "Plant_Root_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Carrot9",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField02/Plant_Carrot9",
+      "sourceAnimatorId": 31585,
+      "idleClip": "Plant_Root_Idle",
+      "workClip": "Plant_Root_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Carrot6",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot6",
+      "sourceAnimatorId": 31586,
+      "idleClip": "Plant_Root_Idle",
+      "workClip": "Plant_Root_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Carrot11",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField02/Plant_Carrot11",
+      "sourceAnimatorId": 31587,
+      "idleClip": "Plant_Root_Idle",
+      "workClip": "Plant_Root_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Carrot3",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot3",
+      "sourceAnimatorId": 31588,
+      "idleClip": "Plant_Root_Idle",
+      "workClip": "Plant_Root_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Carrot4",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot4",
+      "sourceAnimatorId": 31589,
+      "idleClip": "Plant_Root_Idle",
+      "workClip": "Plant_Root_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Carrot1",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot1",
+      "sourceAnimatorId": 31590,
+      "idleClip": "Plant_Root_Idle",
+      "workClip": "Plant_Root_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Carrot8",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot8",
+      "sourceAnimatorId": 31591,
+      "idleClip": "Plant_Root_Idle",
+      "workClip": "Plant_Root_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Carrot10",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField02/Plant_Carrot10",
+      "sourceAnimatorId": 31592,
+      "idleClip": "Plant_Root_Idle",
+      "workClip": "Plant_Root_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Carrot2",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot2",
+      "sourceAnimatorId": 31593,
+      "idleClip": "Plant_Root_Idle",
+      "workClip": "Plant_Root_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Carrot7",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_2/stations/CarrotFields/CarrotField01/Plant_Carrot7",
+      "sourceAnimatorId": 31594,
+      "idleClip": "Plant_Root_Idle",
+      "workClip": "Plant_Root_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Tomato9",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow03/Plant_Tomato9",
+      "sourceAnimatorId": 31600,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Tomato3",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato3",
+      "sourceAnimatorId": 31601,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Tomato5",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow02/Plant_Tomato5",
+      "sourceAnimatorId": 31611,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Tomato7",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow03/Plant_Tomato7",
+      "sourceAnimatorId": 31612,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Tomato12",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow04/Plant_Tomato12",
+      "sourceAnimatorId": 31613,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Tomato11",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow04/Plant_Tomato11",
+      "sourceAnimatorId": 31614,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Tomato",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato",
+      "sourceAnimatorId": 31615,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Plant_Tomato6",
+      "sourcePath": "BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow02/Plant_Tomato6",
+      "sourceAnimatorId": 31616,
+      "idleClip": "Plant_Idle",
+      "workClip": "Plant_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Machine_Blender",
+      "sourcePath": "BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender",
+      "sourceAnimatorId": 31617,
+      "idleClip": "Machine_Idle",
+      "workClip": "Machine_Shake",
+      "renderers": 1
+    },
+    {
+      "stationId": "Machine_LatteMachine",
+      "sourcePath": "BigMart01/Section_4/S4_Expansion_2/stations/Machine_LatteMachine",
+      "sourceAnimatorId": 31627,
+      "idleClip": "Machine_Idle",
+      "workClip": "Machine_Work",
+      "renderers": 1
+    },
+    {
+      "stationId": "Machine_PizzaOven",
+      "sourcePath": "BigMart01/Section_3/S3_Expansion_2/stations/Machine_PizzaOven",
+      "sourceAnimatorId": 31757,
+      "idleClip": "Machine_Idle",
+      "workClip": "Machine_Work",
+      "renderers": 1
+    }
+  ],
+  "resourceSha256": {
+    "products.json": "3c8eaa3427b8a52da5453aaa4c2d9e7f87ba9d594336006a10f131fcf548659c",
+    "props.json": "ee036727cb0928d1b2b32ff6e83d7061527b8ea1ccb21c60601473dfc846c8b0",
+    "ui-icons.json": "312c8b21cdffa786834c04bc48d19180f3f19d4dc4b38e7c3287cee25e9cb976"
+  },
+  "classicResourceSha256": {
+    "products.json": "d5b50d35f1a1491824d2ca0911590dccf0941fac63dff7d10c1faa25cb168aa5",
+    "props.json": "69db39f4e3e19ab551b364b7412757beb1fd801d2d01fefcc29dcbe92250cea6",
+    "ui-icons.json": "2e634b66d0149c662a3d2ff399d17bf253adf8996345150960f8707957c2b030"
+  },
+  "notes": [
+    "商品类型集合来自本场景生产设施与含继承类的真实货架字段，不把全局注册表当关卡商品。",
+    "商品直接导出原 Addressables 网格、子网格、材质与 Sprite，不使用盒子替代。",
+    "生产设施逐一读取自身 AnimatorController 的原片段，不套用旧店动作名称。",
+    "Plant_Water 控制器沿用 Plant_Idle，但其九条植物轨道与水泵骨骼无绑定，空闲保持原姿态。",
+    "serializedPrefabPrice 仅为原预制数据证据，最终经营价格由本店 RemoteConfig 表另行决定。",
+    "Mozzarella 的 machine_idle 原时长为零，仅包含一帧静止姿态，保留原值。"
+  ]
+}

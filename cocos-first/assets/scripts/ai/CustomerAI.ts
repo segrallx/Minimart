@@ -1,5 +1,5 @@
-import { PRODUCTS } from '../level/LevelDefaults.ts';
 import { AUTHORED_DEMANDS } from '../SlotData.ts';
+import type { AuthoredCustomerDemand } from '../level/LevelDefinition.ts';
 import { clamp, distance } from '../simulation/SimulationMath.ts';
 import type {
   Customer,
@@ -14,11 +14,6 @@ interface PopulationSlot {
   id: string;
   stage: string;
   initialPosition: Point;
-}
-interface AuthoredDemand {
-  id: number | string;
-  types: number[];
-  required: number[];
 }
 
 /** 管理普通顾客的人口、需求、站位预约、购物与耐心状态。 */
@@ -44,6 +39,9 @@ export class CustomerAI {
       z: spawn.z,
       ...(spawn.y !== undefined ? { y: spawn.y } : {}),
       yaw: 0,
+      ...(Number.isFinite(game.config.customerNavigationRadius)
+        ? { navigationRadius: game.config.customerNavigationRadius }
+        : {}),
       phase: initialSlot ? 'entering' : 'browse',
       basket: [],
       desired: 0,
@@ -127,9 +125,10 @@ export class CustomerAI {
     )[0];
   }
 
-  /** 沿用 APK 的需求可达性门槛；番茄和鸡蛋豁免，其余商品需同时开放货架与生产设备。 */
-  private sourceUnavailable(source: AuthoredDemand): boolean {
-    const productTypes: Record<number, ProductId> = {
+  /** 沿用 APK 的需求可达性门槛；番茄和鸡蛋豁免，其余商品需同时开放货架与生产设施。 */
+  private sourceUnavailable(source: AuthoredCustomerDemand): boolean {
+    const productTypes: Record<number, ProductId> = this.game.levelDefinition.customerDemand
+      ?.productTypes ?? {
       1: 'tomato',
       3: 'sauce',
       10: 'egg',
@@ -148,9 +147,129 @@ export class CustomerAI {
         ) ||
           !stations.some(
             /** 确认目标商品已有开放加工设备可供生产。 */ (station: Station) =>
-              station.active && station.recipe && station.product === productTypes[type],
+              station.active &&
+              (station.kind === 'plant' ||
+                station.kind === 'machine' ||
+                station.kind === 'animal') &&
+              station.product === productTypes[type],
           )),
     );
+  }
+
+  /** 刷新解锁供应链缓存；原版两端解锁均即时补入新类型，完整列表每十秒重建并按枚举排序。 */
+  private proceduralProducts(): ProductId[] {
+    const game = this.game;
+
+    const products = Object.keys(game.products)
+      .filter(
+        /** 不依赖库存数量，只要求同类货架和生产来源都已经解锁。 */ (id) =>
+          game.state.stations.some(
+            /** 多个同类货架只占一个需求候选类型。 */ (station) =>
+              station.active && station.kind === 'shelf' && station.product === id,
+          ) &&
+          game.state.stations.some(
+            /** 自动产出与卡车等显式货源也属于原版工厂解锁表，不限定为配方设备。 */ (station) =>
+              station.active &&
+              station.product === id &&
+              (station.kind === 'plant' ||
+                station.kind === 'machine' ||
+                station.kind === 'animal' ||
+                station.demandSource === true),
+          ),
+      )
+      .sort(
+        /** 原 UpdateObjectDemandList 按商品枚举升序生成，而非按货架或资源导出顺序。 */ (a, b) =>
+          game.product(a).objectType - game.product(b).objectType,
+      );
+
+    const previous = game.state.proceduralSupplyProducts as ProductId[] | undefined;
+
+    if (
+      !previous?.length ||
+      game.state.time - (game.state.proceduralSupplyUpdatedAt ?? -10) >= 10
+    ) {
+      game.state.proceduralSupplyProducts = products;
+      game.state.proceduralSupplyUpdatedAt = game.state.time;
+    } else {
+      for (const id of products) if (!previous.includes(id)) previous.push(id);
+    }
+
+    return [...game.state.proceduralSupplyProducts];
+  }
+
+  /** 复现原程序需求的候选、类型配额与失败六次重置；数量上限依过滤前抽取的种类数决定。 */
+  private assignProceduralDemand(customer: Customer): void {
+    const game = this.game;
+    const available = this.proceduralProducts();
+    const counts = (game.state.proceduralDemandCounts ??= {});
+    const failures = (game.state.proceduralDemandFailures ??= {});
+
+    customer.demand = [];
+    customer.demandCountedProducts = [];
+    customer.proceduralDemandReleased = false;
+
+    if (!available.length) {
+      const fallback = game.levelDefinition.customerDemand.orders[0];
+
+      customer.demand = fallback.types.map(
+        /** 空供应链时原版复制第一份场景需求，不生成空篮或另猜商品数量。 */ (type, index) => ({
+          product: game.levelDefinition.customerDemand.productTypes[type],
+          quantity: fallback.required[index],
+        }),
+      );
+
+      customer.demandCountedProducts = customer.demand.map(
+        /** 原回退分支不增加配额，但付款完成仍对原始每个类型减一，允许计数为负。 */ (line) =>
+          line.product,
+      );
+    } else {
+      const typeCount = 1 + Math.floor(game._random() * Math.min(available.length, 5));
+
+      for (let index = available.length - 1; index >= 1; index--) {
+        const id = available[index];
+
+        if ((failures[id] || 0) >= 6) {
+          failures[id] = 0;
+          counts[id] = 0;
+        }
+
+        if ((counts[id] || 0) >= game.product(id).demandQuota) {
+          failures[id] = (failures[id] || 0) + 1;
+          available.splice(index, 1);
+        }
+      }
+
+      const selectedTypeCount = Math.min(typeCount, available.length);
+
+      for (let index = 0; index < selectedTypeCount; index++) {
+        const product = available.splice(Math.floor(game._random() * available.length), 1)[0];
+        const maximum = typeCount === 3 || typeCount === 4 ? 3 : 2;
+
+        customer.demand.push({ product, quantity: 1 + Math.floor(game._random() * maximum) });
+        counts[product] = (counts[product] || 0) + 1;
+        customer.demandCountedProducts.push(product);
+      }
+    }
+
+    customer.authoredDemandId = null;
+    customer.authoredDemandIndex = null;
+
+    customer.desired = customer.demand.reduce(
+      /** 总目标件数由最终选中的类型和数量决定，配额计数仍每类型只加一。 */ (sum, line) =>
+        sum + line.quantity,
+      0,
+    );
+  }
+
+  /** 仅在实际支付成功时释放原订单每个类型的配额；缺货删数量与空篮折返不释放。 */
+  completeDemand(customer: Customer): void {
+    if (customer.proceduralDemandReleased || !customer.demandCountedProducts) return;
+
+    const counts = this.game.state.proceduralDemandCounts || {};
+
+    for (const id of customer.demandCountedProducts) counts[id] = (counts[id] || 0) - 1;
+
+    customer.proceduralDemandReleased = true;
   }
 
   /** 仅为尚无清单的顾客生成需求；前期沿用原始需求与救济规则，后期从开放货架随机选择。 */
@@ -159,25 +278,44 @@ export class CustomerAI {
 
     const game = this.game;
 
-    const productTypes: Record<number, ProductId> = {
+    const demandConfig = game.levelDefinition.customerDemand;
+
+    if (demandConfig?.mode === 'procedural') {
+      this.assignProceduralDemand(customer);
+
+      return;
+    }
+
+    const productTypes: Record<number, ProductId> = demandConfig?.productTypes ?? {
       1: 'tomato',
       3: 'sauce',
       10: 'egg',
     };
 
-    if (game.state.currentDemandIndex < 61) {
+    const orders = demandConfig?.orders ?? AUTHORED_DEMANDS;
+    const codeProceduralStart = demandConfig?.startCodeProceduralFromIndex ?? 61;
+    const randomTailStart = demandConfig?.startProceduralFromIndex ?? 45;
+    const basicDemandCount = demandConfig?.basicDemandUpToIndex ?? 34;
+
+    if (game.state.currentDemandIndex < codeProceduralStart) {
       const pressure =
         game.state.customers.filter(
           /** 统计其他未离店且需求不可达的顾客，用于触发原始救济需求。 */ (other: Customer) =>
             other.id !== customer.id && other.phase !== 'exit' && other.demandUnachievable,
         ).length / Math.max(1, this.activePopulationSlots().length);
 
-      const help = game.state.currentDemandIndex > 24 && pressure >= 0.4;
-      let index = help ? Math.floor(game._random() * 34) : game.state.temporaryDemandIndex || 0;
+      const help =
+        game.state.currentDemandIndex > 24 &&
+        pressure >= (demandConfig?.maxUnachievablePressure ?? 0.4);
 
-      if (!help && index >= 45) index = 45 + Math.floor(game._random() * 16);
+      let index = help
+        ? Math.floor(game._random() * basicDemandCount)
+        : game.state.temporaryDemandIndex || 0;
 
-      const source = AUTHORED_DEMANDS[index];
+      if (!help && index >= randomTailStart)
+        index = randomTailStart + Math.floor(game._random() * (orders.length - randomTailStart));
+
+      const source = orders[index];
 
       customer.demandToHelpPlayers = help;
       customer.demandUnachievable = this.sourceUnavailable(source);
@@ -192,17 +330,21 @@ export class CustomerAI {
         }),
       );
     } else {
-      const available: ProductId[] = game.state.stations
-        .filter(
-          /** 仅从已经开放的货架提取随机需求候选。 */ (station: Station) =>
-            station.active && station.kind === 'shelf',
-        )
-        .map(
-          /** 将候选货架转换为其销售商品标识。 */ (station: Station) =>
-            station.product as ProductId,
-        );
+      const available: ProductId[] = [
+        ...new Set(
+          game.state.stations
+            .filter(
+              /** 仅从已经开放的货架提取随机需求候选。 */ (station: Station) =>
+                station.active && station.kind === 'shelf',
+            )
+            .map(
+              /** 将候选货架转换为其销售商品标识。 */ (station: Station) =>
+                station.product as ProductId,
+            ),
+        ),
+      ];
 
-      if (!available.length) available.push('tomato');
+      if (!available.length) available.push(Object.keys(game.products)[0]);
 
       const typeCount = 1 + Math.floor(game._random() * Math.min(available.length, 5));
 
@@ -240,7 +382,7 @@ export class CustomerAI {
     );
   }
 
-  /** 检查货架站位是否被其他顾客预约或被附近等待者占用，避免顾客重叠。 */
+  /** 检查原货架站位是否仍有顾客占用，供原生优先空槽规则选择。 */
   shelfSlotFree(station: Station, index: number, customerId: string): boolean {
     return !this.game.state.customers.some(
       /** 检测其他顾客的站位预约与等待位置是否阻塞该取货点。 */ (customer: Customer) =>
@@ -257,9 +399,99 @@ export class CustomerAI {
     customer.shelf = null;
     customer.shelfSlot = null;
     customer.shelfSlotId = null;
+    customer.shelfApproachPoint = null;
+    customer.shelfRequestedPoint = null;
+    customer.shelfFacingTarget = null;
+    customer.shelfFacingElapsed = 0;
   }
 
-  /** 为剩余需求选择可预约货架；缺货架时等待并维持耐心生命周期，买齐后转去结账。 */
+  /** 读取站位对应的原注视点，并同步该站位本轮累积的世界坐标扰动。 */
+  private shelfLookAtPoint(station: Station, index: number): Point {
+    const lookAt = station.lookAtPoints?.[index] || station;
+    const offset = station.customerSlotOffsets?.[index];
+
+    return {
+      ...lookAt,
+      x: lookAt.x + (offset?.x || 0),
+      z: lookAt.z + (offset?.z || 0),
+    };
+  }
+
+  /** 沿原 DOLookAt 的一秒默认 OutQuad 转向独立目标，按购物或排队分别保存过渡。 */
+  private faceLookAt(customer: Customer, lookAt: Point, kind: 'shelf' | 'queue', dt: number): void {
+    const targetKey = `${kind}FacingTarget`;
+    const startKey = `${kind}FacingStart`;
+    const elapsedKey = `${kind}FacingElapsed`;
+
+    if (customer[targetKey] == null) {
+      customer[startKey] = customer.yaw;
+      customer[targetKey] = Math.atan2(lookAt.x - customer.x, lookAt.z - customer.z);
+      customer[elapsedKey] = 0;
+    }
+
+    customer[elapsedKey] = Math.min(1, customer[elapsedKey] + dt);
+
+    const progress = 1 - (1 - customer[elapsedKey]) ** 2;
+    const difference = customer[targetKey] - customer[startKey];
+    const shortest = Math.atan2(Math.sin(difference), Math.cos(difference));
+
+    customer.yaw = customer[startKey] + shortest * progress;
+  }
+
+  /** 到货架后读取本槽子注视目标，避免不同边缘的推车朝共同中心汇聚。 */
+  private faceShelf(customer: Customer, station: Station, dt: number): void {
+    this.faceLookAt(customer, this.shelfLookAtPoint(station, customer.shelfSlot), 'shelf', dt);
+  }
+
+  /** 将原世界扰动目标投到连通导航区域，近似网格孤岛则沿用本槽最近的可达投影。 */
+  private shelfApproachPoint(
+    customer: Customer,
+    station: Station,
+    index: number,
+    requested: Point,
+  ): Point {
+    const game = this.game;
+    const candidate = { ...requested, ...game._nearestFree(requested, customer.navigationRadius) };
+
+    const layoutKey =
+      station.customerSlots
+        .map(
+          /** 只按作者站位坐标识别导航投影缓存，编辑布局后不能沿用旧世界位置。 */ (slot) =>
+            `${slot.id}:${slot.x}:${slot.z}`,
+        )
+        .join('|') + `:${customer.navigationRadius ?? game.config.radius}`;
+
+    if (station.customerApproachLayoutKey !== layoutKey) {
+      station.customerApproachPoints = [];
+      station.customerApproachLayoutKey = layoutKey;
+    }
+
+    const previous = station.customerApproachPoints || (station.customerApproachPoints = []);
+
+    if (game.findPath(customer, candidate).length) {
+      previous[index] = { ...candidate };
+      customer.shelfNavigationFallback = false;
+
+      return candidate;
+    }
+
+    // 原 NavMesh 与矩形网格并不相同；不能把墙外“可站立”孤岛当作可达目标反复重寻路。
+    const original = station.customerSlots[index];
+
+    let fallback = {
+      ...requested,
+      ...game._nearestFree(previous[index] || original, customer.navigationRadius),
+    };
+
+    if (!game.findPath(customer, fallback).length)
+      fallback = { ...requested, ...game._nearestFree(original, customer.navigationRadius) };
+
+    customer.shelfNavigationFallback = true;
+
+    return fallback;
+  }
+
+  /** 为剩余需求选择原货架；槽满时允许重叠取位，缺货架才等待，买齐后转去结账。 */
   selectShelf(customer: Customer): void {
     const game = this.game;
 
@@ -268,18 +500,18 @@ export class CustomerAI {
 
     if (!remaining.length) return game._queue(customer);
 
+    const nativeProcedural = game.levelDefinition.customerDemand?.mode === 'procedural';
+    const requestedDemand = nativeProcedural ? remaining.slice(0, 1) : remaining;
+
     const shelves = game.state.stations.filter(
-      /** 筛选已开放、满足剩余需求且仍有空闲站位的货架。 */ (station: Station) =>
+      /** 筛选已开放且满足剩余需求的货架；原槽位全满仍允许随机共享。 */ (station: Station) =>
         station.active &&
         station.kind === 'shelf' &&
-        remaining.some(
+        requestedDemand.some(
           /** 判断货架商品是否仍在顾客的未完成清单中。 */ (line: DemandLine) =>
             line.product === station.product,
         ) &&
-        station.customerSlots.some(
-          /** 检查该货架是否至少有一个可预约的顾客站位。 */ (_slot: Point, index: number) =>
-            game._shelfSlotFree(station, index, customer.id),
-        ),
+        station.customerSlots.length > 0,
     );
 
     if (!shelves.length) {
@@ -287,7 +519,7 @@ export class CustomerAI {
         /** 判断是否已有匹配货架，以区分等待空位与等待解锁。 */ (station: Station) =>
           station.active &&
           station.kind === 'shelf' &&
-          remaining.some(
+          requestedDemand.some(
             /** 确认开放货架销售的商品仍有未完成需求。 */ (line: DemandLine) =>
               line.product === station.product,
           ),
@@ -348,14 +580,38 @@ export class CustomerAI {
     );
 
     const choice = fresh.length ? fresh : shelves;
-    const station = choice[Math.floor(game._random() * choice.length)];
 
-    const index = station.customerSlots.findIndex(
-      /** 找出首个可预约站位，作为本次取货的行走目标。 */ (_slot: Point, slotIndex: number) =>
-        game._shelfSlotFree(station, slotIndex, customer.id),
+    const station = nativeProcedural
+      ? [...choice].sort(
+          /** 原版先买清单当前类型；同类架优先库存最多，平手沿原货架登记顺序。 */ (a, b) =>
+            b.stock - a.stock || (a.demandShelfOrder ?? 0) - (b.demandShelfOrder ?? 0),
+        )[0]
+      : choice[Math.floor(game._random() * choice.length)];
+
+    let index = station.customerSlots.findIndex(
+      /** 先沿原数组顺序寻找空槽；全部占用后由下一分支随机复用。 */ (
+        _slot: Point,
+        slotIndex: number,
+      ) => game._shelfSlotFree(station, slotIndex, customer.id),
     );
 
+    if (index < 0) index = Math.floor(game._random() * station.customerSlots.length);
+
     const point = station.customerSlots[index];
+    const offsets = station.customerSlotOffsets || (station.customerSlotOffsets = []);
+    const previous = offsets[index] || { x: 0, z: 0 };
+
+    const offset = {
+      x: previous.x + game._random() * 2 - 1,
+      z: previous.z + game._random() * 2 - 1,
+    };
+
+    // 原 RequestShelfSlot 修改槽位世界坐标；子注视点同移，但不改 APK 静态定义。
+    offsets[index] = offset;
+
+    const requested = { ...point, x: point.x + offset.x, z: point.z + offset.z };
+
+    const approach = this.shelfApproachPoint(customer, station, index, requested);
 
     if (
       customer.currentProduct !== station.product ||
@@ -380,9 +636,13 @@ export class CustomerAI {
     customer.shelf = station.id;
     customer.shelfSlot = index;
     customer.shelfSlotId = point.id;
+    customer.shelfRequestedPoint = requested;
+    customer.shelfApproachPoint = approach;
+    customer.shelfFacingTarget = null;
+    customer.shelfFacingElapsed = 0;
     customer.phase = 'browse';
     customer.wait = 0;
-    game._go(customer, point);
+    game._go(customer, approach);
   }
 
   /** 优先加入人数更少且更近的收银队伍；无空位时保留待结账状态重试。 */
@@ -422,6 +682,8 @@ export class CustomerAI {
     customer.phase = 'queue';
     customer.target = null;
     customer.path = [];
+    customer.queueFacingTarget = null;
+    customer.queueFacingElapsed = 0;
     game._queueTarget(customer, cashier);
   }
 
@@ -431,6 +693,11 @@ export class CustomerAI {
     const point = station.queueSlots[index];
 
     if (!point) return;
+
+    if (customer.queueSlot !== index || customer.queueSlotId !== point.id) {
+      customer.queueFacingTarget = null;
+      customer.queueFacingElapsed = 0;
+    }
 
     customer.queueSlot = index;
     customer.queueSlotId = point.id;
@@ -569,7 +836,9 @@ export class CustomerAI {
         game._queueTarget(customer, station);
 
         if (game._walk(customer, dt, game.config.customerSpeed)) {
-          customer.yaw = Math.atan2(station.x - customer.x, station.z - customer.z);
+          const lookAt = station.lookAtPoints?.[customer.queueSlot] || station;
+
+          this.faceLookAt(customer, lookAt, 'queue', dt);
         }
 
         continue;
@@ -587,7 +856,7 @@ export class CustomerAI {
       if (customer.phase !== 'browse') continue;
 
       const station = game.station(customer.shelf);
-      const point = station?.customerSlots[customer.shelfSlot];
+      const point = customer.shelfApproachPoint || station?.customerSlots[customer.shelfSlot];
 
       if (!point) {
         game._selectShelf(customer);
@@ -601,7 +870,7 @@ export class CustomerAI {
 
       if (game._updateItemPatience(customer, dt)) continue;
 
-      customer.yaw = Math.atan2(station.x - customer.x, station.z - customer.z);
+      this.faceShelf(customer, station, dt);
       customer.wait += dt;
 
       if (customer.wait < game.config.customerPickupInterval) continue;
@@ -612,7 +881,7 @@ export class CustomerAI {
         station.stock--;
         customer.basket.push(station.product as ProductId);
 
-        game._emit('customer-pickup', PRODUCTS[station.product].name, {
+        game._emit('customer-pickup', game.product(station.product).name, {
           from: station,
           to: customer,
           product: station.product,

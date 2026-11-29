@@ -1,0 +1,131 @@
+{
+  "scene": "Big_Store_1",
+  "deliveryFactoryComponentId": 41059,
+  "effectiveIsNewVisualsActive": true,
+  "config": {
+    "asset": "90cc0aab4653640efb10fef7da16950c",
+    "pathId": 1,
+    "class": "__Funflare.Scripts.RemoteConfigsSO.RC_GeneralConfig",
+    "rawSHA256": "e01f38e96cd8921a6ad09a87748e33752c05e0a9a97086d54fe3db11ce125e2e",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 44694503424
+      },
+      "m_Name": "RC_GeneralConfig",
+      "isOverrideTestConfig": false,
+      "remoteKey": "rc_general_config",
+      "useDefaultIfKeyNotPresent": false,
+      "useCachedValueIfPossible": false,
+      "rcGeneralConfigData": {
+        "isCustomerPickUpSequentiallyActive": true,
+        "isNewWidgetDesignActive": true,
+        "isNewDailySpinDesignActive": true,
+        "isNewMatUnlockVisualsActive": true,
+        "isNewCashAnimationActive": true,
+        "isNewVisualsActive": true
+      }
+    }
+  },
+  "runtimeOverrideAudit": {
+    "rc_general_config_presentInRemoteConfigCache": false,
+    "rc_general_config_presentInES3BusinessCache": false,
+    "scope": "仅记录配置键是否存在，不导出用户存档或RemoteConfigCache元数据"
+  },
+  "branchObjects": [
+    {
+      "name": "pickupTruck_new",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/stations/DeliveryTruck_Cola/pickupTruck/pickupTruck_new",
+      "gameObjectId": 6110,
+      "transformId": 19278,
+      "activatorComponentId": 40474,
+      "isNewVersion": true,
+      "serializedActive": true,
+      "runtimeActive": true,
+      "nativePolicy": "SetActive(isNewVersion ? IsNewVisualsActive() : !IsNewVisualsActive())"
+    },
+    {
+      "name": "pickupTruck",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/stations/DeliveryTruck_Cola/pickupTruck/pickupTruck",
+      "gameObjectId": 6589,
+      "transformId": 21832,
+      "activatorComponentId": 42553,
+      "isNewVersion": false,
+      "serializedActive": true,
+      "runtimeActive": false,
+      "nativePolicy": "SetActive(isNewVersion ? IsNewVisualsActive() : !IsNewVisualsActive())"
+    },
+    {
+      "name": "pickupTruck_Wheels",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/stations/DeliveryTruck_Cola/pickupTruck/pickupTruck_Wheels",
+      "gameObjectId": 5688,
+      "transformId": 20619,
+      "activatorComponentId": 41081,
+      "isNewVersion": false,
+      "serializedActive": true,
+      "runtimeActive": false,
+      "nativePolicy": "SetActive(isNewVersion ? IsNewVisualsActive() : !IsNewVisualsActive())"
+    }
+  ],
+  "visibleMeshRenderers": [
+    {
+      "transformId": 25531,
+      "gameObjectId": 11879,
+      "rendererId": 31877,
+      "path": "/BigMart01/Section_3/S3_Expansion_1/stations/DeliveryTruck_Cola/pickupTruck/pickupTruck_new/pickupTruck"
+    },
+    {
+      "transformId": 24830,
+      "gameObjectId": 1062,
+      "rendererId": 32172,
+      "path": "/BigMart01/Section_3/S3_Expansion_1/stations/DeliveryTruck_Cola/pickupTruck/pickupTruck_new/pickupTruck_Wheels"
+    }
+  ],
+  "hiddenMeshRenderers": [
+    {
+      "transformId": 21832,
+      "gameObjectId": 6589,
+      "rendererId": 31882,
+      "path": "/BigMart01/Section_3/S3_Expansion_1/stations/DeliveryTruck_Cola/pickupTruck/pickupTruck"
+    },
+    {
+      "transformId": 20619,
+      "gameObjectId": 5688,
+      "rendererId": 32220,
+      "path": "/BigMart01/Section_3/S3_Expansion_1/stations/DeliveryTruck_Cola/pickupTruck/pickupTruck_Wheels"
+    }
+  ],
+  "animatorRetarget": {
+    "oldSerializedTruckAnimator": 31537,
+    "newTruckAnimator": 31433,
+    "newVisualRootTransform": 19278,
+    "nativeRva": "0x1fa7058",
+    "nativeField": "FactoryAutoHarvester.truckAnimator+0x1b0",
+    "oldParentAnimatorRemainsSerializedEnabled": true
+  },
+  "retainedOriginalReferences": {
+    "truckTransform": 14903,
+    "matTruckOutputInstance": 38892,
+    "matTruckOutputTransform": 15106,
+    "nativeDoesNotReparentTruckCargo": true,
+    "evidence": "NewVisualObjectActivator.Awake/Start无Transform.SetParent，且不改写FactoryAutoHarvester.truckTransform+0x188 / matTruckOutputInstance+0x190。不得因新Rig骨骼同名就自行reparent。"
+  },
+  "nativeRvas": {
+    "NewVisualObjectActivatorAwake": "0x1fa6b94",
+    "NewVisualObjectActivatorStart": "0x1fa6ed4",
+    "IsNewVisualsActive": "0x1f7dad0"
+  },
+  "evidenceFiles": [
+    "cola-truck-visual-components.json",
+    "cola-truck-visual-native.txt",
+    "new-visuals-config-native.txt",
+    "general-config-cache-native.txt",
+    "general-config-visual-evidence.json",
+    "dotween-ease-enum.json"
+  ]
+}

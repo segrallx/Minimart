@@ -1,0 +1,253 @@
+
+### .CashierController {'index': 37062, 'name': 'StartPayment', 'token': 100666022, 'nargs': 0, 'returnType': 33261, 'rva': 34012940, 'offset': 33996556}
+0x206ff0c str x30, [sp, #-0x10]! 
+0x206ff10 mov x1, xzr 
+0x206ff14 bl #0x436addc UnityEngine.Component.get_transform
+0x206ff18 cbz x0, #0x206ff30 
+0x206ff1c mov x1, xzr 
+0x206ff20 bl #0x437e530 UnityEngine.Transform.get_position
+0x206ff24 mov x0, xzr 
+0x206ff28 ldr x30, [sp], #0x10 
+0x206ff2c b #0x1f43948 .SoundManager.PlayCashierKaChing
+0x206ff30 bl #0x1daefac 
+
+### .FactoryController {'index': 37401, 'name': 'Start', 'token': 100666361, 'nargs': 0, 'returnType': 33261, 'rva': 34060876, 'offset': 34044492}
+0x207ba4c stp x30, x19, [sp, #-0x10]! 
+0x207ba50 ldr x8, [x0] 
+0x207ba54 mov w1, wzr 
+0x207ba58 mov x19, x0 
+0x207ba5c ldr x9, [x8, #0x268] 
+0x207ba60 ldr x2, [x8, #0x270] 
+0x207ba64 blr x9 
+0x207ba68 ldr x8, [x19] 
+0x207ba6c mov x0, x19 
+0x207ba70 ldr x9, [x8, #0x398] 
+0x207ba74 ldr x1, [x8, #0x3a0] 
+0x207ba78 blr x9 
+0x207ba7c ldrb w8, [x19, #0xf0] 
+0x207ba80 cbz w8, #0x207ba9c 
+0x207ba84 ldr x9, [x19] 
+0x207ba88 mov w8, #1 
+0x207ba8c strb w8, [x19, #0xf0] 
+0x207ba90 add x8, x9, #0x3e8 
+0x207ba94 add x9, x9, #0x3f0 
+0x207ba98 b #0x207baa8 
+0x207ba9c ldr x9, [x19] 
+0x207baa0 add x8, x9, #0x1b8 
+0x207baa4 add x9, x9, #0x1c0 
+0x207baa8 ldr x8, [x8] 
+0x207baac ldr x1, [x9] 
+0x207bab0 mov x0, x19 
+0x207bab4 blr x8 
+0x207bab8 ldr x8, [x19] 
+0x207babc mov x0, x19 
+0x207bac0 ldr x9, [x8, #0x3c8] 
+0x207bac4 ldr x1, [x8, #0x3d0] 
+0x207bac8 blr x9 
+0x207bacc ldr x8, [x19] 
+0x207bad0 mov x0, x19 
+0x207bad4 ldr x1, [x8, #0x3c0] 
+0x207bad8 ldr x2, [x8, #0x3b8] 
+0x207badc ldp x30, x19, [sp], #0x10 
+0x207bae0 br x2 
+
+### .FactoryController {'index': 37410, 'name': 'UpgradeSpeedFactory', 'token': 100666370, 'nargs': 0, 'returnType': 33261, 'rva': 34061168, 'offset': 34044784}
+0x207bb70 stp x30, x23, [sp, #-0x30]! 
+0x207bb74 stp x22, x21, [sp, #0x10] 
+0x207bb78 stp x20, x19, [sp, #0x20] 
+0x207bb7c adrp x20, #0x4bf2000 
+0x207bb80 adrp x21, #0x48d1000 
+0x207bb84 mov x19, x0 
+0x207bb88 ldrb w8, [x20, #0x43a] 
+0x207bb8c ldr x21, [x21, #0x2a8] 
+0x207bb90 tbnz w8, #0, #0x207bbe4 
+0x207bb94 adrp x0, #0x48d3000 
+0x207bb98 ldr x0, [x0, #0x70] 
+0x207bb9c bl #0x1daed30 
+0x207bba0 adrp x0, #0x48d1000 
+0x207bba4 ldr x0, [x0, #0x2a8] 
+0x207bba8 bl #0x1daed30 
+0x207bbac adrp x0, #0x48d1000 
+0x207bbb0 ldr x0, [x0, #0x8c0] 
+0x207bbb4 bl #0x1daed30 
+0x207bbb8 adrp x0, #0x48db000 
+0x207bbbc ldr x0, [x0, #0x9e0] 
+0x207bbc0 bl #0x1daed30 
+0x207bbc4 adrp x0, #0x48db000 
+0x207bbc8 ldr x0, [x0, #0x9e8] 
+0x207bbcc bl #0x1daed30 
+0x207bbd0 adrp x0, #0x48db000 
+0x207bbd4 ldr x0, [x0, #0x9f0] 
+0x207bbd8 bl #0x1daed30 
+0x207bbdc mov w8, #1 
+0x207bbe0 strb w8, [x20, #0x43a] 
+0x207bbe4 ldr x8, [x21] 
+0x207bbe8 ldr w9, [x19, #0x64] 
+0x207bbec ldr x8, [x8, #0xb8] 
+0x207bbf0 add w9, w9, #1 
+0x207bbf4 str w9, [x19, #0x64] 
+0x207bbf8 ldr x8, [x8] 
+0x207bbfc cbz x8, #0x207bd40 
+0x207bc00 ldr x20, [x8, #0x98] 
+0x207bc04 mov x0, x19 
+0x207bc08 mov x1, xzr 
+0x207bc0c bl #0x436addc UnityEngine.Component.get_transform
+0x207bc10 cbz x20, #0x207bd40 
+0x207bc14 mov x1, x0 
+0x207bc18 mov x0, x20 
+0x207bc1c mov x2, xzr 
+0x207bc20 bl #0x205abbc .CameraController.ImmediateHighlightAfterUpgradeFor
+0x207bc24 ldr x8, [x21] 
+0x207bc28 ldr x8, [x8, #0xb8] 
+0x207bc2c ldr x8, [x8] 
+0x207bc30 cbz x8, #0x207bd40 
+0x207bc34 ldr x0, [x8, #0x90] 
+0x207bc38 cbz x0, #0x207bd40 
+0x207bc3c adrp x22, #0x48db000 
+0x207bc40 adrp x23, #0x48db000 
+0x207bc44 adrp x20, #0x48d1000 
+0x207bc48 ldr x22, [x22, #0x9e8] 
+0x207bc4c ldr x23, [x23, #0x9e0] 
+0x207bc50 ldr x20, [x20, #0x8c0] 
+0x207bc54 mov w1, #1 
+0x207bc58 mov w2, #1 
+0x207bc5c mov x3, xzr 
+0x207bc60 bl #0x2099f3c .PlayerHumanController.IncreaseNumberOfProgressLevel
+0x207bc64 fmov s0, #1.00000000 
+0x207bc68 ldr x1, [x22] 
+0x207bc6c mov x0, x19 
+0x207bc70 mov x2, xzr 
+0x207bc74 bl #0x4371af8 UnityEngine.MonoBehaviour.Invoke
+0x207bc78 fmov s0, #1.00000000 
+0x207bc7c ldr x1, [x23] 
+0x207bc80 mov x0, x19 
+0x207bc84 mov x2, xzr 
+0x207bc88 bl #0x4371af8 UnityEngine.MonoBehaviour.Invoke
+0x207bc8c ldr x0, [x20] 
+0x207bc90 ldr w8, [x0, #0xe4] 
+0x207bc94 cbnz w8, #0x207bca0 
+0x207bc98 bl #0x1daee80 
+0x207bc9c ldr x0, [x20] 
+0x207bca0 ldr x8, [x0, #0xb8] 
+0x207bca4 ldr x0, [x8, #0x10] 
+0x207bca8 cbz x0, #0x207bd40 
+0x207bcac adrp x8, #0x48d3000 
+0x207bcb0 ldr x8, [x8, #0x70] 
+0x207bcb4 ldr x1, [x8] 
+0x207bcb8 bl #0x2d42e00 
+0x207bcbc tbz w0, #0, #0x207bcec 
+0x207bcc0 adrp x20, #0x48db000 
+0x207bcc4 mov x0, x19 
+0x207bcc8 mov x2, xzr 
+0x207bccc ldr x20, [x20, #0x9f0] 
+0x207bcd0 ldr x1, [x20] 
+0x207bcd4 bl #0x4371dc4 UnityEngine.MonoBehaviour.CancelInvoke
+0x207bcd8 fmov s0, #1.00000000 
+0x207bcdc ldr x1, [x20] 
+0x207bce0 mov x0, x19 
+0x207bce4 mov x2, xzr 
+0x207bce8 bl #0x4371af8 UnityEngine.MonoBehaviour.Invoke
+0x207bcec ldr x8, [x19] 
+0x207bcf0 mov x0, x19 
+0x207bcf4 ldr x9, [x8, #0x2c8] 
+0x207bcf8 ldr x1, [x8, #0x2d0] 
+0x207bcfc blr x9 
+0x207bd00 ldr x8, [x19] 
+0x207bd04 mov x0, x19 
+0x207bd08 ldr x9, [x8, #0x208] 
+0x207bd0c ldr x1, [x8, #0x210] 
+0x207bd10 blr x9 
+0x207bd14 ldr x8, [x21] 
+0x207bd18 ldr x8, [x8, #0xb8] 
+0x207bd1c ldr x8, [x8] 
+0x207bd20 cbz x8, #0x207bd40 
+0x207bd24 ldr x0, [x8, #0x168] 
+0x207bd28 cbz x0, #0x207bd40 
+0x207bd2c ldp x20, x19, [sp, #0x20] 
+0x207bd30 mov x1, xzr 
+0x207bd34 ldp x22, x21, [sp, #0x10] 
+0x207bd38 ldp x30, x23, [sp], #0x30 
+0x207bd3c b #0x20a9bfc .ProgressManager.SaveSceneGame
+0x207bd40 bl #0x1daefac 
+
+### .FactoryController {'index': 37412, 'name': 'UpgradeFactory', 'token': 100666372, 'nargs': 0, 'returnType': 33261, 'rva': 34062092, 'offset': 34045708}
+0x207bf0c stp x30, x23, [sp, #-0x30]! 
+0x207bf10 stp x22, x21, [sp, #0x10] 
+0x207bf14 stp x20, x19, [sp, #0x20] 
+0x207bf18 adrp x20, #0x4bf2000 
+0x207bf1c adrp x21, #0x48d1000 
+0x207bf20 mov x19, x0 
+0x207bf24 ldrb w8, [x20, #0x43c] 
+0x207bf28 ldr x21, [x21, #0x2a8] 
+0x207bf2c tbnz w8, #0, #0x207bf5c 
+0x207bf30 adrp x0, #0x48d1000 
+0x207bf34 ldr x0, [x0, #0x2a8] 
+0x207bf38 bl #0x1daed30 
+0x207bf3c adrp x0, #0x48db000 
+0x207bf40 ldr x0, [x0, #0x9e0] 
+0x207bf44 bl #0x1daed30 
+0x207bf48 adrp x0, #0x48db000 
+0x207bf4c ldr x0, [x0, #0x9e8] 
+0x207bf50 bl #0x1daed30 
+0x207bf54 mov w8, #1 
+0x207bf58 strb w8, [x20, #0x43c] 
+0x207bf5c ldr x8, [x21] 
+0x207bf60 ldr w9, [x19, #0x60] 
+0x207bf64 ldr x8, [x8, #0xb8] 
+0x207bf68 add w9, w9, #1 
+0x207bf6c str w9, [x19, #0x60] 
+0x207bf70 ldr x8, [x8] 
+0x207bf74 cbz x8, #0x207c03c 
+0x207bf78 ldr x0, [x8, #0x90] 
+0x207bf7c cbz x0, #0x207c03c 
+0x207bf80 mov w1, #1 
+0x207bf84 mov w2, #1 
+0x207bf88 mov x3, xzr 
+0x207bf8c bl #0x2099f3c .PlayerHumanController.IncreaseNumberOfProgressLevel
+0x207bf90 ldr x8, [x21] 
+0x207bf94 ldr x8, [x8, #0xb8] 
+0x207bf98 ldr x8, [x8] 
+0x207bf9c cbz x8, #0x207c03c 
+0x207bfa0 ldr x20, [x8, #0x98] 
+0x207bfa4 mov x0, x19 
+0x207bfa8 mov x1, xzr 
+0x207bfac bl #0x436addc UnityEngine.Component.get_transform
+0x207bfb0 cbz x20, #0x207c03c 
+0x207bfb4 adrp x22, #0x48db000 
+0x207bfb8 adrp x23, #0x48db000 
+0x207bfbc mov x1, x0 
+0x207bfc0 ldr x22, [x22, #0x9e8] 
+0x207bfc4 ldr x23, [x23, #0x9e0] 
+0x207bfc8 mov x0, x20 
+0x207bfcc mov x2, xzr 
+0x207bfd0 bl #0x205abbc .CameraController.ImmediateHighlightAfterUpgradeFor
+0x207bfd4 fmov s0, #1.00000000 
+0x207bfd8 ldr x1, [x22] 
+0x207bfdc mov x0, x19 
+0x207bfe0 mov x2, xzr 
+0x207bfe4 bl #0x4371af8 UnityEngine.MonoBehaviour.Invoke
+0x207bfe8 fmov s0, #1.00000000 
+0x207bfec ldr x1, [x23] 
+0x207bff0 mov x0, x19 
+0x207bff4 mov x2, xzr 
+0x207bff8 bl #0x4371af8 UnityEngine.MonoBehaviour.Invoke
+0x207bffc ldr x8, [x19] 
+0x207c000 mov x0, x19 
+0x207c004 ldr x9, [x8, #0x208] 
+0x207c008 ldr x1, [x8, #0x210] 
+0x207c00c blr x9 
+0x207c010 ldr x8, [x21] 
+0x207c014 ldr x8, [x8, #0xb8] 
+0x207c018 ldr x8, [x8] 
+0x207c01c cbz x8, #0x207c03c 
+0x207c020 ldr x0, [x8, #0x168] 
+0x207c024 cbz x0, #0x207c03c 
+0x207c028 ldp x20, x19, [sp, #0x20] 
+0x207c02c mov x1, xzr 
+0x207c030 ldp x22, x21, [sp, #0x10] 
+0x207c034 ldp x30, x23, [sp], #0x30 
+0x207c038 b #0x20a9bfc .ProgressManager.SaveSceneGame
+0x207c03c bl #0x1daefac 
+
+### .FactoryInputProduceController {'index': 37461, 'name': 'ExtraActionOnStart', 'token': 100666421, 'nargs': 0, 'returnType': 33261, 'rva': 34069968, 'offset': 34053584}
+0x207ddd0 ret  

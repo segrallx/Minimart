@@ -59,6 +59,29 @@ for source, objects in [
             "height": im.height,
             "format": im.mode,
         }
+# 这两张主界面原图按明确文件和 PathID 读取，避免同名 Circle 的其他主题版本混入。
+for key, path_id in {"settings": 67, "customer-circle": 76}.items():
+    obj = next(
+        obj
+        for obj in core.objects
+        if obj.type.name == "Sprite"
+        and obj.path_id == path_id
+        and obj.assets_file.name.split("/")[-1].startswith("sharedassets0.assets")
+    )
+    sprite = obj.read()
+    im = sprite.image
+    filename = key + ".png"
+    im.save(OUT / filename)
+    found[key] = {
+        "file": filename,
+        "sourceName": sprite.m_Name,
+        "sourceFile": "sharedassets0.assets",
+        "sourcePathId": str(path_id),
+        "source": "original APK serialized sharedassets",
+        "width": im.width,
+        "height": im.height,
+        "format": im.mode,
+    }
 assert all(k in found for k in ["tomato", "wheat", "egg", "milk", "sauce", "flour", "bread"])
 manifest = {
     "sourceVersion": "My Mini Mart 1.89.5",

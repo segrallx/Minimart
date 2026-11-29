@@ -1,0 +1,272 @@
+{
+  "enum": "DG.Tweening.Ease",
+  "source": "global-metadata.dat字段默认常量表；v31压缩有符号整数（本枚举全部单字节zigzag）",
+  "values": [
+    {
+      "name": "Unset",
+      "value": 0,
+      "metadataFieldIndex": 48857,
+      "defaultValueDataOffset": 448354,
+      "encodedConstantHex": "0x0"
+    },
+    {
+      "name": "Linear",
+      "value": 1,
+      "metadataFieldIndex": 48858,
+      "defaultValueDataOffset": 448355,
+      "encodedConstantHex": "0x2"
+    },
+    {
+      "name": "InSine",
+      "value": 2,
+      "metadataFieldIndex": 48859,
+      "defaultValueDataOffset": 448356,
+      "encodedConstantHex": "0x4"
+    },
+    {
+      "name": "OutSine",
+      "value": 3,
+      "metadataFieldIndex": 48860,
+      "defaultValueDataOffset": 448357,
+      "encodedConstantHex": "0x6"
+    },
+    {
+      "name": "InOutSine",
+      "value": 4,
+      "metadataFieldIndex": 48861,
+      "defaultValueDataOffset": 448358,
+      "encodedConstantHex": "0x8"
+    },
+    {
+      "name": "InQuad",
+      "value": 5,
+      "metadataFieldIndex": 48862,
+      "defaultValueDataOffset": 448359,
+      "encodedConstantHex": "0xa"
+    },
+    {
+      "name": "OutQuad",
+      "value": 6,
+      "metadataFieldIndex": 48863,
+      "defaultValueDataOffset": 448360,
+      "encodedConstantHex": "0xc"
+    },
+    {
+      "name": "InOutQuad",
+      "value": 7,
+      "metadataFieldIndex": 48864,
+      "defaultValueDataOffset": 448361,
+      "encodedConstantHex": "0xe"
+    },
+    {
+      "name": "InCubic",
+      "value": 8,
+      "metadataFieldIndex": 48865,
+      "defaultValueDataOffset": 448362,
+      "encodedConstantHex": "0x10"
+    },
+    {
+      "name": "OutCubic",
+      "value": 9,
+      "metadataFieldIndex": 48866,
+      "defaultValueDataOffset": 448363,
+      "encodedConstantHex": "0x12"
+    },
+    {
+      "name": "InOutCubic",
+      "value": 10,
+      "metadataFieldIndex": 48867,
+      "defaultValueDataOffset": 448364,
+      "encodedConstantHex": "0x14"
+    },
+    {
+      "name": "InQuart",
+      "value": 11,
+      "metadataFieldIndex": 48868,
+      "defaultValueDataOffset": 448365,
+      "encodedConstantHex": "0x16"
+    },
+    {
+      "name": "OutQuart",
+      "value": 12,
+      "metadataFieldIndex": 48869,
+      "defaultValueDataOffset": 448366,
+      "encodedConstantHex": "0x18"
+    },
+    {
+      "name": "InOutQuart",
+      "value": 13,
+      "metadataFieldIndex": 48870,
+      "defaultValueDataOffset": 448367,
+      "encodedConstantHex": "0x1a"
+    },
+    {
+      "name": "InQuint",
+      "value": 14,
+      "metadataFieldIndex": 48871,
+      "defaultValueDataOffset": 448368,
+      "encodedConstantHex": "0x1c"
+    },
+    {
+      "name": "OutQuint",
+      "value": 15,
+      "metadataFieldIndex": 48872,
+      "defaultValueDataOffset": 448369,
+      "encodedConstantHex": "0x1e"
+    },
+    {
+      "name": "InOutQuint",
+      "value": 16,
+      "metadataFieldIndex": 48873,
+      "defaultValueDataOffset": 448370,
+      "encodedConstantHex": "0x20"
+    },
+    {
+      "name": "InExpo",
+      "value": 17,
+      "metadataFieldIndex": 48874,
+      "defaultValueDataOffset": 448371,
+      "encodedConstantHex": "0x22"
+    },
+    {
+      "name": "OutExpo",
+      "value": 18,
+      "metadataFieldIndex": 48875,
+      "defaultValueDataOffset": 448372,
+      "encodedConstantHex": "0x24"
+    },
+    {
+      "name": "InOutExpo",
+      "value": 19,
+      "metadataFieldIndex": 48876,
+      "defaultValueDataOffset": 448373,
+      "encodedConstantHex": "0x26"
+    },
+    {
+      "name": "InCirc",
+      "value": 20,
+      "metadataFieldIndex": 48877,
+      "defaultValueDataOffset": 448374,
+      "encodedConstantHex": "0x28"
+    },
+    {
+      "name": "OutCirc",
+      "value": 21,
+      "metadataFieldIndex": 48878,
+      "defaultValueDataOffset": 448375,
+      "encodedConstantHex": "0x2a"
+    },
+    {
+      "name": "InOutCirc",
+      "value": 22,
+      "metadataFieldIndex": 48879,
+      "defaultValueDataOffset": 448376,
+      "encodedConstantHex": "0x2c"
+    },
+    {
+      "name": "InElastic",
+      "value": 23,
+      "metadataFieldIndex": 48880,
+      "defaultValueDataOffset": 448377,
+      "encodedConstantHex": "0x2e"
+    },
+    {
+      "name": "OutElastic",
+      "value": 24,
+      "metadataFieldIndex": 48881,
+      "defaultValueDataOffset": 448378,
+      "encodedConstantHex": "0x30"
+    },
+    {
+      "name": "InOutElastic",
+      "value": 25,
+      "metadataFieldIndex": 48882,
+      "defaultValueDataOffset": 448379,
+      "encodedConstantHex": "0x32"
+    },
+    {
+      "name": "InBack",
+      "value": 26,
+      "metadataFieldIndex": 48883,
+      "defaultValueDataOffset": 448380,
+      "encodedConstantHex": "0x34"
+    },
+    {
+      "name": "OutBack",
+      "value": 27,
+      "metadataFieldIndex": 48884,
+      "defaultValueDataOffset": 448381,
+      "encodedConstantHex": "0x36"
+    },
+    {
+      "name": "InOutBack",
+      "value": 28,
+      "metadataFieldIndex": 48885,
+      "defaultValueDataOffset": 448382,
+      "encodedConstantHex": "0x38"
+    },
+    {
+      "name": "InBounce",
+      "value": 29,
+      "metadataFieldIndex": 48886,
+      "defaultValueDataOffset": 448383,
+      "encodedConstantHex": "0x3a"
+    },
+    {
+      "name": "OutBounce",
+      "value": 30,
+      "metadataFieldIndex": 48887,
+      "defaultValueDataOffset": 448384,
+      "encodedConstantHex": "0x3c"
+    },
+    {
+      "name": "InOutBounce",
+      "value": 31,
+      "metadataFieldIndex": 48888,
+      "defaultValueDataOffset": 448385,
+      "encodedConstantHex": "0x3e"
+    },
+    {
+      "name": "Flash",
+      "value": 32,
+      "metadataFieldIndex": 48889,
+      "defaultValueDataOffset": 448386,
+      "encodedConstantHex": "0x40"
+    },
+    {
+      "name": "InFlash",
+      "value": 33,
+      "metadataFieldIndex": 48890,
+      "defaultValueDataOffset": 448387,
+      "encodedConstantHex": "0x42"
+    },
+    {
+      "name": "OutFlash",
+      "value": 34,
+      "metadataFieldIndex": 48891,
+      "defaultValueDataOffset": 448388,
+      "encodedConstantHex": "0x44"
+    },
+    {
+      "name": "InOutFlash",
+      "value": 35,
+      "metadataFieldIndex": 48892,
+      "defaultValueDataOffset": 448389,
+      "encodedConstantHex": "0x46"
+    },
+    {
+      "name": "INTERNAL_Zero",
+      "value": 36,
+      "metadataFieldIndex": 48893,
+      "defaultValueDataOffset": 448390,
+      "encodedConstantHex": "0x48"
+    },
+    {
+      "name": "INTERNAL_Custom",
+      "value": 37,
+      "metadataFieldIndex": 48894,
+      "defaultValueDataOffset": 448391,
+      "encodedConstantHex": "0x4a"
+    }
+  ]
+}

@@ -53,6 +53,8 @@ export class PersistenceSystem {
 
     const json = JSON.stringify({
       navigation: definition.navigation,
+      agentRadius: this.game.config.radius,
+      customerNavigationRadius: this.game.config.customerNavigationRadius,
       facilityTransforms: definition.facilityTransforms,
       customerExits: definition.customerExits,
       customerActivationSlots: definition.customerActivationSlots,
@@ -68,6 +70,7 @@ export class PersistenceSystem {
           output: station.outputPoint,
           customer: station.customerSlots,
           queue: station.queueSlots,
+          navigationObstacles: station.navigationObstacles,
         }),
       ),
       jobs: definition.jobs.map(
@@ -76,6 +79,11 @@ export class PersistenceSystem {
           role: job.role,
           products: job.products,
           stations: job.stations,
+          sourceStations: job.sourceStations,
+          targetStations: job.targetStations,
+          visualRole: job.visualRole,
+          cashierStationId: job.cashierStationId,
+          sectionId: job.sectionId,
         }),
       ),
     });
@@ -138,7 +146,7 @@ export class PersistenceSystem {
       )
         return false;
 
-      const products = new Set(['tomato', 'wheat', 'egg', 'milk', 'sauce', 'flour', 'bread']);
+      const products = new Set(Object.keys(game.products));
 
       if (
         state.player.inventory.some(
@@ -208,6 +216,15 @@ export class PersistenceSystem {
 
       game.state = copy(state);
       const loaded = game.state;
+
+      // 原供需列表在读档后按当前设施重新登记，不能沿用编辑前的商品候选缓存。
+      delete loaded.proceduralSupplyProducts;
+      delete loaded.proceduralSupplyUpdatedAt;
+
+      if (Number.isFinite(game.config.customerNavigationRadius)) {
+        for (const customer of loaded.customers)
+          customer.navigationRadius = game.config.customerNavigationRadius;
+      }
 
       // 剩余初始现金保留身份，位置和金额使用当前编辑配置。
       const remainingCash = new Set(
@@ -283,6 +300,12 @@ export class PersistenceSystem {
           'currentFactoryLevel',
           'currentFactorySpeedLevel',
           'checkout',
+          'deliveryPhase',
+          'deliveryPhaseClock',
+          'deliveryCycleClock',
+          'deliveryDropClock',
+          'deliveryLoad',
+          'deliveryLoadCapacity',
         ]) {
           if (station[key] !== undefined) dynamic[key] = copy(station[key]);
         }
@@ -318,8 +341,28 @@ export class PersistenceSystem {
         );
 
         if (job) {
-          for (const key of ['name', 'role', 'products', 'stations'])
+          for (const key of [
+            'name',
+            'role',
+            'products',
+            'stations',
+            'sourceStations',
+            'targetStations',
+            'visualRole',
+            'cashierStationId',
+            'sectionId',
+          ])
             if (job[key] !== undefined) worker[key] = copy(job[key]);
+
+          // 新绑定可在 Editor 中删除，读档时不能继续保留旧存档的分区或柜台。
+          for (const key of [
+            'cashierStationId',
+            'sectionId',
+            'sourceStations',
+            'targetStations',
+            'visualRole',
+          ])
+            if (job[key] === undefined) delete worker[key];
         }
 
         if (worker.role === 'cashier') {

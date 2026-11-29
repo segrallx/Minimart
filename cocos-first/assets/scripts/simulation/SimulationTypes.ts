@@ -1,5 +1,18 @@
 export type ProductId = string;
 
+/** 商品目录属于关卡数据；价格必须来自该关卡的已核验配置。 */
+export interface ProductDefinition {
+  name: string;
+  color: string;
+  price: number;
+  objectType?: number;
+  /** 原商品池按枚举索引读取的同时请求配额，与当前库存数量无关。 */
+  demandQuota?: number;
+  [sourceField: string]: unknown;
+}
+
+export type ProductCatalog = Record<ProductId, ProductDefinition>;
+
 export interface DemandLine {
   product: ProductId;
   quantity: number;
@@ -10,6 +23,8 @@ export interface Point {
   x: number;
   z: number;
   y?: number;
+  /** 仅角色需要携带原导航烘焙半径，普通位置不设置以沿用关卡默认。 */
+  navigationRadius?: number;
 }
 
 export interface Slot extends Point {
@@ -67,7 +82,7 @@ export interface Worker extends Actor {
 export interface Station extends Point {
   id: string;
   name: string;
-  kind: 'shelf' | 'plant' | 'animal' | 'machine' | 'cashier';
+  kind: 'shelf' | 'plant' | 'animal' | 'machine' | 'cashier' | 'delivery';
   product: string | null;
   active: boolean;
   unlocked: boolean;
@@ -77,6 +92,14 @@ export interface Station extends Point {
   depth: number;
   usePoint: Point;
   customerSlots?: Slot[];
+  /** 与顾客站位同序的原 SlotShelfQueueController 注视目标。 */
+  lookAtPoints?: Slot[];
+  /** 原 RequestShelfSlot 对站位累积的世界 X/Z 随机位移，不覆盖静态布局。 */
+  customerSlotOffsets?: Point[];
+  /** 平面导航近似下每个站位最近一次连通可达的投影，防止投到墙外孤岛。 */
+  customerApproachPoints?: Point[];
+  /** 站位坐标指纹，用于编辑关卡后清除旧世界投影。 */
+  customerApproachLayoutKey?: string;
   queueSlots?: Slot[];
   inputSlots?: Slot[];
   cashOutputSlots?: Slot[];
@@ -86,6 +109,23 @@ export interface Station extends Point {
   inputPoint?: Point;
   outputPoint?: Point;
   duration?: number;
+  /** 单个采集设施的再生秒数；省略时沿用旧关卡的全局生长配置。 */
+  regrowDuration?: number;
+  /** 所属分区用于限制配置了同区职责的员工，不改变未分区关卡。 */
+  sectionId?: string;
+  /** 原货架管理器的登记顺序，同类架库存相同时据此保持选择顺序。 */
+  demandShelfOrder?: number;
+  /** 原工厂登记表中的显式货源，例如独立的卡车生产控制器。 */
+  demandSource?: boolean;
+  /** 卡车行程阶段只改变车载库存，路边可取货量仍使用 stock。 */
+  deliveryPhase?: 'hold' | 'departure' | 'producing' | 'return' | 'ready';
+  deliveryPhaseClock?: number;
+  deliveryCycleClock?: number;
+  deliveryDropClock?: number;
+  deliveryLoad?: number;
+  deliveryLoadCapacity?: number;
+  /** 设施原始导航盒集合；显式空数组表示无盒，省略时兼容旧中心包围矩形。 */
+  navigationObstacles?: Array<{ id?: string; x1: number; z1: number; x2: number; z2: number }>;
   [legacyField: string]: any;
 }
 
@@ -119,6 +159,8 @@ export interface SimulationContext {
   config: Record<string, any>;
   levelDefinition: import('../level/LevelDefinition.ts').LevelDefinition;
   onEvent: (event: GameEvent) => void;
+  products: ProductCatalog;
+  product(id: ProductId): ProductDefinition;
   station(id: string): Station | undefined;
   [compatibilityMember: string]: any;
 }

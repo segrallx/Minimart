@@ -1,0 +1,606 @@
+{
+  "sourceVersion": "My Mini Mart APK 1.89.5",
+  "scope": "Read-only APK serialized/native audit plus exact original sprite/visual-data exports authorized for runtime pad renderer. No gameplay/default/slots/rendering logic modified.",
+  "resources": {
+    "runtimeAsset": "cocos-first/assets/resources/mm/pad-visuals.json",
+    "spriteFolder": "cocos-first/assets/resources/mm/pad-sprites",
+    "spriteCount": 27,
+    "descriptorCount": 40,
+    "all34StagesAnd6JobsPresent": true
+  },
+  "serializedSources": {
+    "controllerCount": 38,
+    "buildCount": 31,
+    "unlockWorkerOrNextMartCount": 7,
+    "newVisual": {
+      "file": "sharedassets1.assets",
+      "componentId": 17933,
+      "gameObjectId": 6952,
+      "name": "Mat_Activate_Ground_New_UI"
+    },
+    "newVisualSceneHandler": {
+      "file": "level1",
+      "componentId": 24584,
+      "prefabReference": {
+        "fileId": 6,
+        "pathId": 17933
+      }
+    },
+    "legacyUI": {
+      "file": "sharedassets1.assets",
+      "componentId": 20275,
+      "gameObjectId": 6233,
+      "name": "WorldCanvasMatActivate"
+    }
+  },
+  "runtimeLayout": {
+    "coordinateSystem": "Canvas centered Unity UI units; +Y upward. Source slight per-node X rotation preserved separately in raw source layout.",
+    "width": 6.53000020980835,
+    "height": 9.949999809265137,
+    "background": {
+      "spriteKey": "bg-levelUp",
+      "pixelsPerUnit": 100.0,
+      "x": 0,
+      "y": 0,
+      "width": 6.53000020980835,
+      "height": 9.949999809265137,
+      "border": {
+        "x": 95.0,
+        "y": 95.0,
+        "z": 95.0,
+        "w": 95.0
+      },
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "imageType": 1,
+      "fillCenter": true,
+      "sourceCenterRGBA": [
+        29,
+        57,
+        63,
+        89
+      ]
+    },
+    "icon": {
+      "x": 0.0,
+      "y": 2.740000009536743,
+      "width": 4.0,
+      "height": 3.7629001140594482,
+      "preserveAspect": true
+    },
+    "shelf": {
+      "x": 0.0,
+      "y": 2.299999952316284,
+      "width": 4.0,
+      "height": 3.7629001140594482,
+      "spriteKey": "General Shelf",
+      "preserveAspect": true
+    },
+    "shelfItem": {
+      "x": 0.0,
+      "y": 3.197000026702881,
+      "width": 2.1898000240325928,
+      "height": 2.059999914336231,
+      "preserveAspect": true
+    },
+    "name": {
+      "x": 0.0,
+      "y": -0.800000011920929,
+      "width": 6.300000190734863,
+      "height": 2.4658000469207764,
+      "fontSize": 1.2000000476837158,
+      "fontSizeMin": 1.0,
+      "fontSizeMax": 1.7200000286102295,
+      "autoSize": true,
+      "fontColor": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "outlineColor": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 1.0
+      },
+      "outlineWidth": 0.07999999821186066,
+      "lineSpacing": -34.36000061035156,
+      "text": "Section\\nGeneral",
+      "fontSource": {
+        "m_FileID": 319,
+        "m_PathID": 153
+      },
+      "sourceMaterialName": "LondrinaSolid-Regular Atlas Material",
+      "sourceMaterialId": 6,
+      "faceDilate": 0.07999999821186066,
+      "gradientScale": 11.0,
+      "fontPointSize": 25.0,
+      "outlineScaleRatioA": 0.9090909361839294,
+      "outlineAtlasTexels": 0.800000005960464,
+      "canvasStrokeWidthPerFontSize": 0.032000000238418556
+    },
+    "amount": {
+      "x": 0.0,
+      "y": -3.3499999046325684,
+      "width": 5.440000057220459,
+      "height": 2.182300090789795,
+      "fontSize": 1.0499999523162842,
+      "fontSizeMin": 1.0,
+      "fontSizeMax": 1.5,
+      "autoSize": true,
+      "fontColor": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "outlineColor": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 1.0
+      },
+      "outlineWidth": 0.07999999821186066,
+      "lineSpacing": 0.0,
+      "text": "<sprite=0> 2000000",
+      "fontSource": {
+        "m_FileID": 319,
+        "m_PathID": 153
+      },
+      "cashSpriteKey": "cashIcon",
+      "sourceFormat": "<sprite=0> {remaining}",
+      "remainingIntegerOnly": true,
+      "sourceMaterialName": "LondrinaSolid-Regular Atlas Material",
+      "sourceMaterialId": 6,
+      "faceDilate": 0.07999999821186066,
+      "gradientScale": 11.0,
+      "fontPointSize": 25.0,
+      "outlineScaleRatioA": 0.9090909361839294,
+      "outlineAtlasTexels": 0.800000005960464,
+      "canvasStrokeWidthPerFontSize": 0.032000000238418556
+    },
+    "lockedText": {
+      "x": 0.0,
+      "y": -2.259999990463257,
+      "width": 6.300000190734863,
+      "height": 2.4658000469207764,
+      "fontSize": 1.2000000476837158,
+      "fontSizeMin": 1.0,
+      "fontSizeMax": 1.399999976158142,
+      "autoSize": true,
+      "fontColor": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "outlineColor": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 1.0
+      },
+      "outlineWidth": 0.07999999821186066,
+      "lineSpacing": -34.36000061035156,
+      "text": "GENERAL\\nLEVEL 2",
+      "fontSource": {
+        "m_FileID": 319,
+        "m_PathID": 153
+      },
+      "sourceMaterialName": "LondrinaSolid-Regular Atlas Material",
+      "sourceMaterialId": 6,
+      "faceDilate": 0.07999999821186066,
+      "gradientScale": 11.0,
+      "fontPointSize": 25.0,
+      "outlineScaleRatioA": 0.9090909361839294,
+      "outlineAtlasTexels": 0.800000005960464,
+      "canvasStrokeWidthPerFontSize": 0.032000000238418556
+    },
+    "colorsChangeOnPayment": false,
+    "fontMetrics": {
+      "sourceName": "LondrinaSolid-Regular SDF",
+      "family": "Londrina Solid",
+      "pointSize": 25.0,
+      "unitsPerEm": 1000,
+      "faceScale": 1.0,
+      "atlasWidth": 512,
+      "atlasHeight": 512,
+      "atlasPadding": 10,
+      "gradientScale": 11.0,
+      "outlineWidth": 0.07999999821186066,
+      "scaleRatioA": 0.9090909361839294,
+      "outlineAtlasTexels": 0.800000005960464,
+      "faceDilate": 0.07999999821186066,
+      "note": "SDF material source values. Canvas stroke width estimate in UI units = outlineAtlasTexels * renderedFontSize / pointSize; outside extension is approximately half this centered width. Exact TMP SDF AA/profile is not identical to Canvas strokeText."
+    },
+    "rootGroundHeight": 0.10000000149011612,
+    "blockedGroundLift": 1,
+    "renderPlaneZOffset": -0.10000000149011612,
+    "surfaceOffset": [
+      0,
+      0.10000000149011612,
+      -0.10000000149011612
+    ],
+    "surfaceOffsetRule": "For each pad: [0, rootGroundHeight + (hasVisualBlockedGround === true ? blockedGroundLift : 0), renderPlaneZOffset]. Unknown bootstrap flags remain null in descriptor; no native value invented."
+  },
+  "nativeVerified": [
+    {
+      "method": "MatActivateController.OnExtraAwake",
+      "rva": "0x2085b74",
+      "instruction": "0x2085c6c get_localScale; 0x2085c74..0x2085c80 store at OriginalScale +0x120..+0x128",
+      "meaning": "Caches authored pad scale before startup animation."
+    },
+    {
+      "method": "MatActivateController.OnExtraStart",
+      "rva": "0x208601c",
+      "instruction": "0x20862c0 fmov s3,#0.25; 0x20862c4..cc load OriginalScale; 0x20862d4 DOScale",
+      "meaning": "Pad controller startup scales zero to authored OriginalScale in0.25s. MatUnlockUpgradeController.OnExtraStart 0x209073c..0x2090750 uses same0.25."
+    },
+    {
+      "method": "MatActivateNewVisual.Init",
+      "rva": "0x1fc41c0",
+      "instructions": [
+        "0x1fc42bc..0x1fc42d0 BoxCollider.size=(5,10,9)",
+        "0x1fc431c..0x1fc4334 old animator GameObject.SetActive(false)",
+        "0x1fc4364..0x1fc436c old renderer.enabled=false fallback",
+        "0x1fc43bc..0x1fc43d4 set90deg AngleAxis about Vector3.right"
+      ],
+      "meaning": "New flat-ground prefab replaces old 3D pad visuals and has a full rectangular ground interaction region."
+    },
+    {
+      "method": "MatActivateNewVisual.Update",
+      "rva": "0x1fc4748",
+      "condition": "RemainingAmountForCash changed, previous value stored at+0x68",
+      "punch": {
+        "target": "Component17933 own Mat_Activate_Ground_New_UI root transform; NOT txtRemainingAmount",
+        "scaleXYZ": [
+          0.15000000596046448,
+          0.15000000596046448,
+          0.15000000596046448
+        ],
+        "durationSeconds": 0.15000000596046448,
+        "vibrato": 0,
+        "elasticity": 0,
+        "instructions": [
+          "0x1fc488c..0x1fc48b0 own get_transform and DOKill(true)",
+          "0x1fc48d8..0x1fc48e4 .15 literal",
+          "0x1fc48e8 movi d4,0",
+          "0x1fc48f4 mov w1,wzr",
+          "0x1fc48fc ldr s3,[0xbab684]=.15",
+          "0x1fc4924 DOPunchScale"
+        ]
+      },
+      "complete": {
+        "condition": "newRemainingAmount==0",
+        "enabled": false,
+        "targetScale": [
+          0,
+          0,
+          0
+        ],
+        "durationSeconds": 0.15000000596046448,
+        "instructions": [
+          "0x1fc4934 Behaviour.set_enabled(false)",
+          "0x1fc4940..0x1fc4950 DOKill(true)",
+          "0x1fc4994 ldr s3,[0xbab684]=.15",
+          "0x1fc49a4..0x1fc49a8 Vector3.zero",
+          "0x1fc49b0 DOScale"
+        ]
+      }
+    },
+    {
+      "method": "MatActivateController.ReceivingAnimation",
+      "rva": "0x20876ac",
+      "newCashPath": {
+        "rotationDegrees": [
+          360,
+          360,
+          0
+        ],
+        "rotationMode": 2,
+        "durationSeconds": 0.44999998807907104,
+        "jumpPower": 8,
+        "jumps": 1,
+        "rotateInstructions": "0x20877b8..0x20877dc DORotate",
+        "jumpInstructions": "0x2087804..0x2087824 DOLocalJump"
+      },
+      "oldCashPath": {
+        "durationSeconds": 0.3499999940395355,
+        "instructions": "0x2087848..0x2087860 DOLocalMove"
+      },
+      "meaning": "These are individual incoming-cash animations, not a green pad progress transition."
+    },
+    {
+      "method": "MatActivateIconSceneHandler.Init",
+      "rva": "0x1fc38ec",
+      "naming": {
+        "shelfSuffix": "\nShelf",
+        "fridgeSuffix": "\nFridge",
+        "factoryTitle": "Exact serialized FactoryController.factoryVisualName, e.g Tomato Plant / Wheat Mill",
+        "nativeStringAddresses": {
+          "0x48d6690": "\nShelf",
+          "0x48d66b8": "\nFridge",
+          "0x48d6688": "Mart\nExpansion",
+          "0x48d66a0": "Shelver",
+          "0x48d66b0": "Farmer",
+          "0x48d6680": "Chef",
+          "0x48d6628": "Cashier"
+        }
+      },
+      "shelfIconSelection": "Prefer ShelfController.itemIcon and SetShelfIcon composite; if itemIcon absent, use shelfIcon directly and SetIcon. Original empty itemIcon on Egg/TomatoSauce/Bread/Milk is intentional."
+    },
+    {
+      "method": "MatActivateController.SteppedAway",
+      "rva": "0x20882e0",
+      "meaning": "Compares lastProgressNumber to currentProgress, updates saved progress and requests ProgressManager.ShouldSaveMatFile. No pad tint, fill progress or exit tween appears in this method."
+    }
+  ],
+  "colorsAndProgress": {
+    "newBackgroundSprite": "bg-levelUp original white-corner sprite with its own baked center fill",
+    "imageColor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "imageType": "Sliced (1)",
+    "borderPixels": [
+      95,
+      95,
+      95,
+      95
+    ],
+    "sourcePixelsPerUnit": 100,
+    "fillCenter": true,
+    "paymentTintChange": "No source Image.color change in MatActivateNewVisual.Update; preserve baked sprite/background while paying.",
+    "progressFill": "No filled-image progress ring/linear money-fill exists in this prefab. Active and locked states switch rootActive/rootLocked; monetary progress is remaining-number text plus punch.",
+    "lockedOverlayColor": [
+      0,
+      0,
+      0,
+      0.2823529541492462
+    ],
+    "extraLegacyCanvasImageColor": [
+      0.3921568691730499,
+      0.4470588266849518,
+      0.7215686440467834,
+      0.45490196347236633
+    ]
+  },
+  "legacyIdleAnimation": {
+    "sourceController": "UI_ScaleSin sharedassets1:1185",
+    "sourceClipId": 1030,
+    "durationSeconds": 0.6666666865348816,
+    "loop": true,
+    "keyframes": [
+      {
+        "time": "-3.4028234663852886e+38",
+        "keys": [
+          {
+            "curveIndex": 0,
+            "coefficients": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "curveIndex": 1,
+            "coefficients": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "curveIndex": 2,
+            "coefficients": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      {
+        "time": 0.0,
+        "keys": [
+          {
+            "curveIndex": 0,
+            "coefficients": [
+              7.199777126312256,
+              3.2400357723236084,
+              0.2519989013671875,
+              1.0
+            ]
+          },
+          {
+            "curveIndex": 1,
+            "coefficients": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "curveIndex": 2,
+            "coefficients": [
+              7.199777126312256,
+              3.2400357723236084,
+              0.2519989013671875,
+              1.0
+            ]
+          }
+        ]
+      },
+      {
+        "time": 0.10000000894069672,
+        "keys": [
+          {
+            "curveIndex": 0,
+            "coefficients": [
+              -14.807843208312988,
+              2.953137159347534,
+              1.1159992218017578,
+              1.0648000240325928
+            ]
+          },
+          {
+            "curveIndex": 1,
+            "coefficients": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "curveIndex": 2,
+            "coefficients": [
+              -14.807843208312988,
+              2.953137159347534,
+              1.1159992218017578,
+              1.0648000240325928
+            ]
+          }
+        ]
+      },
+      {
+        "time": 0.36666667461395264,
+        "keys": [
+          {
+            "curveIndex": 0,
+            "coefficients": [
+              16.706262588500977,
+              -6.682503700256348,
+              -0.46800047159194946,
+              1.2916001081466675
+            ]
+          },
+          {
+            "curveIndex": 1,
+            "coefficients": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "curveIndex": 2,
+            "coefficients": [
+              16.706262588500977,
+              -6.682503700256348,
+              -0.46800047159194946,
+              1.2916001081466675
+            ]
+          }
+        ]
+      },
+      {
+        "time": 0.6333333849906921,
+        "keys": [
+          {
+            "curveIndex": 0,
+            "coefficients": [
+              -194.4000701904297,
+              12.959992408752441,
+              -0.46799880266189575,
+              1.0083999633789062
+            ]
+          },
+          {
+            "curveIndex": 1,
+            "coefficients": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "curveIndex": 2,
+            "coefficients": [
+              -194.4000701904297,
+              12.959992408752441,
+              -0.46799880266189575,
+              1.0083999633789062
+            ]
+          }
+        ]
+      },
+      {
+        "time": 0.6666666865348816,
+        "keys": [
+          {
+            "curveIndex": 0,
+            "coefficients": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "curveIndex": 1,
+            "coefficients": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "curveIndex": 2,
+            "coefficients": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      {
+        "time": "inf",
+        "keys": []
+      }
+    ],
+    "meaning": "Legacy mat_Gray Bone_Main X/Z scale reaches1.2916001; this is a continuously looped animator clip, separate from new remaining-money punch. Do not apply legacy oscillation on top of new sprite pad without checking which source node was disabled."
+  },
+  "uncertainties": [
+    "RemoteConfigContainer.IsNewMatGroundVisualsActive selects new versus legacy visual path. Exact current remote service response is not present; both source variants are documented.",
+    "Next-mart icon/title are chosen dynamically by GameManager.GetNextMartIcon/GetNextMartName. Runtime descriptor marks sourceLocKey and original Map_Blue fallback; exact Mart2 dynamic config not decoded here.",
+    "TMP SDF material is exact; Canvas stroke conversion=.032*renderedFontSize is a geometric estimate of atlas outline width and does not reproduce TMP shader anti-aliasing exactly.",
+    "No per-trigger green/color state transition or fill-progress animation was found in audited Mat controller/NewVisual methods. Player trigger handlers initiate business interactions; this audit does not invent an entry/exit timing from video."
+  ],
+  "evidenceFiles": [
+    "pad-visual-native.txt",
+    "pad-trigger-highlight-native.txt",
+    "icon-finder-native.txt",
+    "icon-name-string-literals.json",
+    "pad-serialized-components.json",
+    "pad-ui-decoded-hierarchy.json",
+    "pad-facility-icon-evidence.json",
+    "original-tmp-font-asset.json",
+    "mat-gray-idle-clip.json",
+    "sprite-rect-restoration.json"
+  ],
+  "spriteCanvasRestoration": {
+    "allSpritesPreserveSourceRect": true,
+    "method": "UnityPy Sprite.image is tight-cropped; place unscaled crop back at textureRectOffset inside transparent original Sprite.rect. Unity bottom-left offset converted to PNG top-left. Nearest integer pixel placement only; no resampling.",
+    "count": 27,
+    "changedSpriteCount": 22,
+    "evidence": "fidelity-audit/mobile-landscape-20261129/pads/sprite-rect-restoration.json"
+  },
+  "surfaceHeightEvidence": "pad-surface-height-evidence.json"
+}

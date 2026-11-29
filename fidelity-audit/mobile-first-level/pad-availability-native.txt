@@ -1,0 +1,761 @@
+
+### .MatActivateController {'index': 37665, 'name': 'IsSectionLocked', 'token': 100666625, 'nargs': 0, 'returnType': 17216, 'rva': 34099564, 'offset': 34083180}
+0x208516c stp x30, x21, [sp, #-0x20]! 
+0x2085170 stp x20, x19, [sp, #0x10] 
+0x2085174 adrp x20, #0x4bf2000 
+0x2085178 adrp x21, #0x48d1000 
+0x208517c mov x19, x0 
+0x2085180 ldrb w8, [x20, #0x4c2] 
+0x2085184 ldr x21, [x21, #0x2a8] 
+0x2085188 tbnz w8, #0, #0x20851a0 
+0x208518c adrp x0, #0x48d1000 
+0x2085190 ldr x0, [x0, #0x2a8] 
+0x2085194 bl #0x1daed30 
+0x2085198 mov w8, #1 
+0x208519c strb w8, [x20, #0x4c2] 
+0x20851a0 ldr x8, [x21] 
+0x20851a4 ldr x8, [x8, #0xb8] 
+0x20851a8 ldr x8, [x8] 
+0x20851ac cbz x8, #0x20851f8 
+0x20851b0 ldrb w8, [x8, #0x228] 
+0x20851b4 cbz w8, #0x20851e8 
+0x20851b8 ldr w8, [x19, #0x154] 
+0x20851bc cbz w8, #0x20851e8 
+0x20851c0 ldr w8, [x19, #0x158] 
+0x20851c4 cbz w8, #0x20851e8 
+0x20851c8 mov x0, xzr 
+0x20851cc bl #0x1fa7694 __Funflare.Scripts.Helper.SectionCounterHelper.get_Instance
+0x20851d0 cbz x0, #0x20851f8 
+0x20851d4 ldr w2, [x19, #0x158] 
+0x20851d8 ldr w1, [x19, #0x154] 
+0x20851dc mov x3, xzr 
+0x20851e0 bl #0x1fa78e4 __Funflare.Scripts.Helper.SectionCounterHelper.IsUnlocked
+0x20851e4 eor w8, w0, #1 
+0x20851e8 ldp x20, x19, [sp, #0x10] 
+0x20851ec and w0, w8, #1 
+0x20851f0 ldp x30, x21, [sp], #0x20 
+0x20851f4 ret  
+0x20851f8 bl #0x1daefac 
+
+### .MatActivateController {'index': 37679, 'name': 'CheckIfUnlocked', 'token': 100666639, 'nargs': 0, 'returnType': 33261, 'rva': 34104276, 'offset': 34087892}
+0x20863d4 sub sp, sp, #0x50 
+0x20863d8 str d8, [sp, #0x10] 
+0x20863dc str x30, [sp, #0x18] 
+0x20863e0 stp x24, x23, [sp, #0x20] 
+0x20863e4 stp x22, x21, [sp, #0x30] 
+0x20863e8 stp x20, x19, [sp, #0x40] 
+0x20863ec adrp x22, #0x4bf2000 
+0x20863f0 adrp x21, #0x48db000 
+0x20863f4 adrp x20, #0x48cc000 
+0x20863f8 ldrb w8, [x22, #0x4cc] 
+0x20863fc ldr x21, [x21, #0xc40] 
+0x2086400 ldr x20, [x20, #0x538] 
+0x2086404 mov x19, x0 
+0x2086408 tbnz w8, #0, #0x2086468 
+0x208640c adrp x0, #0x48cc000 
+0x2086410 ldr x0, [x0, #0x538] 
+0x2086414 bl #0x1daed30 
+0x2086418 adrp x0, #0x48d1000 
+0x208641c ldr x0, [x0, #0x2a8] 
+0x2086420 bl #0x1daed30 
+0x2086424 adrp x0, #0x48db000 
+0x2086428 ldr x0, [x0, #0xc48] 
+0x208642c bl #0x1daed30 
+0x2086430 adrp x0, #0x48db000 
+0x2086434 ldr x0, [x0, #0xc50] 
+0x2086438 bl #0x1daed30 
+0x208643c adrp x0, #0x48cc000 
+0x2086440 ldr x0, [x0, #0x528] 
+0x2086444 bl #0x1daed30 
+0x2086448 adrp x0, #0x48db000 
+0x208644c ldr x0, [x0, #0xc58] 
+0x2086450 bl #0x1daed30 
+0x2086454 adrp x0, #0x48db000 
+0x2086458 ldr x0, [x0, #0xc40] 
+0x208645c bl #0x1daed30 
+0x2086460 mov w8, #1 
+0x2086464 strb w8, [x22, #0x4cc] 
+0x2086468 mov x0, x19 
+0x208646c mov x1, xzr 
+0x2086470 str xzr, [sp, #8] 
+0x2086474 bl #0x4375888 UnityEngine.Object.get_name
+0x2086478 ldr x8, [x21] 
+0x208647c mov x1, x0 
+0x2086480 mov x2, xzr 
+0x2086484 mov x0, x8 
+0x2086488 bl #0x374ab54 
+0x208648c ldr x8, [x20] 
+0x2086490 mov x20, x0 
+0x2086494 ldr w9, [x8, #0xe4] 
+0x2086498 cbnz w9, #0x20864a4 
+0x208649c mov x0, x8 
+0x20864a0 bl #0x1daee80 
+0x20864a4 adrp x21, #0x48db000 
+0x20864a8 mov x0, x20 
+0x20864ac mov x1, xzr 
+0x20864b0 ldr x21, [x21, #0xc58] 
+0x20864b4 bl #0x431ae58 UnityEngine.Debug.Log
+0x20864b8 adrp x8, #0x48cc000 
+0x20864bc ldr x8, [x8, #0x580] 
+0x20864c0 ldr x0, [x8, #0x28] 
+0x20864c4 ldr w8, [x0, #0xe4] 
+0x20864c8 cbnz w8, #0x20864d0 
+0x20864cc bl #0x1daee80 
+0x20864d0 add x0, x19, #0xd9 
+0x20864d4 mov x1, xzr 
+0x20864d8 bl #0x3846ffc 
+0x20864dc ldr x8, [x21] 
+0x20864e0 mov x1, x0 
+0x20864e4 mov x2, xzr 
+0x20864e8 mov x0, x8 
+0x20864ec bl #0x374ab54 
+0x20864f0 mov x1, xzr 
+0x20864f4 bl #0x431ae58 UnityEngine.Debug.Log
+0x20864f8 ldurb w8, [x19, #0xd9] 
+0x20864fc cbz w8, #0x2086754 
+0x2086500 ldrb w8, [x19, #0x150] 
+0x2086504 cbz w8, #0x2086530 
+0x2086508 adrp x8, #0x48d1000 
+0x208650c ldr x8, [x8, #0x2a8] 
+0x2086510 ldr x8, [x8] 
+0x2086514 ldr x8, [x8, #0xb8] 
+0x2086518 ldr x8, [x8] 
+0x208651c cbz x8, #0x2086718 
+0x2086520 ldr x0, [x8, #0x1a0] 
+0x2086524 cbz x0, #0x2086718 
+0x2086528 mov x1, xzr 
+0x208652c bl #0x2061c08 .CanvasManager.UnlockEvent
+0x2086530 ldr x8, [x19, #0x80] 
+0x2086534 cbz x8, #0x2086718 
+0x2086538 adrp x21, #0x48cc000 
+0x208653c adrp x22, #0x48db000 
+0x2086540 adrp x23, #0x48db000 
+0x2086544 ldr x21, [x21, #0x528] 
+0x2086548 ldr x22, [x22, #0xc48] 
+0x208654c ldr x23, [x23, #0xc50] 
+0x2086550 mov x24, xzr 
+0x2086554 ldr w9, [x8, #0x18] 
+0x2086558 cmp x24, w9, sxtw 
+0x208655c b.ge #0x208671c 
+0x2086560 cmp x24, x9 
+0x2086564 b.hs #0x20867b0 
+0x2086568 ldr x0, [x21] 
+0x208656c add x8, x8, x24, lsl #3 
+0x2086570 ldr w9, [x0, #0xe4] 
+0x2086574 ldr x20, [x8, #0x20] 
+0x2086578 cbnz w9, #0x2086580 
+0x208657c bl #0x1daee80 
+0x2086580 mov x0, x20 
+0x2086584 mov x1, xzr 
+0x2086588 mov x2, xzr 
+0x208658c bl #0x436e0b4 UnityEngine.Object.op_Inequality
+0x2086590 tbz w0, #0, #0x208670c 
+0x2086594 ldr x8, [x19, #0x80] 
+0x2086598 cbz x8, #0x2086718 
+0x208659c ldr w9, [x8, #0x18] 
+0x20865a0 cmp x24, x9 
+0x20865a4 b.hs #0x20867b0 
+0x20865a8 add x8, x8, x24, lsl #3 
+0x20865ac ldr x0, [x8, #0x20] 
+0x20865b0 cbz x0, #0x2086718 
+0x20865b4 ldr x1, [x22] 
+0x20865b8 bl #0x26a7218 
+0x20865bc ldr x8, [x21] 
+0x20865c0 mov x20, x0 
+0x20865c4 ldr w9, [x8, #0xe4] 
+0x20865c8 cbnz w9, #0x20865d4 
+0x20865cc mov x0, x8 
+0x20865d0 bl #0x1daee80 
+0x20865d4 mov x0, x20 
+0x20865d8 mov x1, xzr 
+0x20865dc mov x2, xzr 
+0x20865e0 bl #0x436e0b4 UnityEngine.Object.op_Inequality
+0x20865e4 tbz w0, #0, #0x208669c 
+0x20865e8 cbz x20, #0x2086718 
+0x20865ec ldr x8, [x20] 
+0x20865f0 ldr w1, [x19, #0x7c] 
+0x20865f4 mov x0, x20 
+0x20865f8 ldp x9, x2, [x8, #0x198] 
+0x20865fc blr x9 
+0x2086600 mov x0, x19 
+0x2086604 mov x1, xzr 
+0x2086608 bl #0x436addc UnityEngine.Component.get_transform
+0x208660c ldr x8, [x20] 
+0x2086610 mov x1, x0 
+0x2086614 mov x0, x20 
+0x2086618 ldp x9, x2, [x8, #0x188] 
+0x208661c blr x9 
+0x2086620 ldrb w8, [x20, #0x20] 
+0x2086624 cbnz w8, #0x208670c 
+0x2086628 ldrb w8, [x20, #0x21] 
+0x208662c cbnz w8, #0x208670c 
+0x2086630 mov x0, x20 
+0x2086634 mov x1, xzr 
+0x2086638 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x208663c cbz x0, #0x2086718 
+0x2086640 mov w1, #1 
+0x2086644 mov x2, xzr 
+0x2086648 bl #0x436f57c UnityEngine.GameObject.SetActive
+0x208664c ldr x8, [x19, #0x90] 
+0x2086650 cbz x8, #0x2086718 
+0x2086654 ldr w9, [x8, #0x18] 
+0x2086658 fmov s8, #1.00000000 
+0x208665c cmp x24, w9, sxtw 
+0x2086660 b.ge #0x2086674 
+0x2086664 cmp x24, x9 
+0x2086668 b.hs #0x20867b0 
+0x208666c add x8, x8, x24, lsl #2 
+0x2086670 ldr s8, [x8, #0x20] 
+0x2086674 mov x0, x19 
+0x2086678 mov x1, xzr 
+0x208667c bl #0x436aeac UnityEngine.Component.get_gameObject
+0x2086680 ldr x8, [x20] 
+0x2086684 fmov s0, s8 
+0x2086688 mov x1, x0 
+0x208668c mov x0, x20 
+0x2086690 ldp x9, x2, [x8, #0x178] 
+0x2086694 blr x9 
+0x2086698 b #0x208670c 
+0x208669c ldr x8, [x19, #0x80] 
+0x20866a0 cbz x8, #0x2086718 
+0x20866a4 ldr w9, [x8, #0x18] 
+0x20866a8 cmp x24, x9 
+0x20866ac b.hs #0x20867b0 
+0x20866b0 add x8, x8, x24, lsl #3 
+0x20866b4 ldr x0, [x8, #0x20] 
+0x20866b8 cbz x0, #0x2086718 
+0x20866bc ldr x2, [x23] 
+0x20866c0 add x1, sp, #8 
+0x20866c4 bl #0x26a83d4 
+0x20866c8 tbz w0, #0, #0x20866e0 
+0x20866cc ldr x0, [sp, #8] 
+0x20866d0 cbz x0, #0x2086718 
+0x20866d4 mov x1, xzr 
+0x20866d8 bl #0x1f58960 __Funflare.Scripts.ShelfExtension.ActivateShelfExtension
+0x20866dc b #0x208670c 
+0x20866e0 ldr x8, [x19, #0x80] 
+0x20866e4 cbz x8, #0x2086718 
+0x20866e8 ldr w9, [x8, #0x18] 
+0x20866ec cmp x24, x9 
+0x20866f0 b.hs #0x20867b0 
+0x20866f4 add x8, x8, x24, lsl #3 
+0x20866f8 ldr x0, [x8, #0x20] 
+0x20866fc cbz x0, #0x2086718 
+0x2086700 mov w1, #1 
+0x2086704 mov x2, xzr 
+0x2086708 bl #0x436f57c UnityEngine.GameObject.SetActive
+0x208670c ldr x8, [x19, #0x80] 
+0x2086710 add x24, x24, #1 
+0x2086714 cbnz x8, #0x2086554 
+0x2086718 bl #0x1daefac 
+0x208671c mov x0, x19 
+0x2086720 mov x1, xzr 
+0x2086724 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x2086728 cbz x0, #0x2086718 
+0x208672c mov w1, wzr 
+0x2086730 mov x2, xzr 
+0x2086734 bl #0x436f57c UnityEngine.GameObject.SetActive
+0x2086738 ldp x20, x19, [sp, #0x40] 
+0x208673c ldr x30, [sp, #0x18] 
+0x2086740 ldp x22, x21, [sp, #0x30] 
+0x2086744 ldr d8, [sp, #0x10] 
+0x2086748 ldp x24, x23, [sp, #0x20] 
+0x208674c add sp, sp, #0x50 
+0x2086750 ret  
+0x2086754 ldrb w8, [x19, #0xd8] 
+0x2086758 cbz w8, #0x208677c 
+0x208675c mov x0, x19 
+0x2086760 ldp x20, x19, [sp, #0x40] 
+0x2086764 ldp x22, x21, [sp, #0x30] 
+0x2086768 ldr x30, [sp, #0x18] 
+0x208676c ldp x24, x23, [sp, #0x20] 
+0x2086770 ldr d8, [sp, #0x10] 
+0x2086774 add sp, sp, #0x50 
+0x2086778 b #0x20867b4 .MatActivateController.SetSeenTimes
+0x208677c mov x0, x19 
+0x2086780 mov x1, xzr 
+0x2086784 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x2086788 cbz x0, #0x2086718 
+0x208678c ldp x20, x19, [sp, #0x40] 
+0x2086790 mov w1, wzr 
+0x2086794 ldp x22, x21, [sp, #0x30] 
+0x2086798 mov x2, xzr 
+0x208679c ldp x24, x23, [sp, #0x20] 
+0x20867a0 ldr x30, [sp, #0x18] 
+0x20867a4 ldr d8, [sp, #0x10] 
+0x20867a8 add sp, sp, #0x50 
+0x20867ac b #0x436f57c UnityEngine.GameObject.SetActive
+0x20867b0 bl #0x1daefb4 
+
+### .MatActivateController {'index': 37683, 'name': 'CheckForMatToBeChecked', 'token': 100666643, 'nargs': 0, 'returnType': 17216, 'rva': 34105892, 'offset': 34089508}
+0x2086a24 str x30, [sp, #-0x40]! 
+0x2086a28 stp x24, x23, [sp, #0x10] 
+0x2086a2c stp x22, x21, [sp, #0x20] 
+0x2086a30 stp x20, x19, [sp, #0x30] 
+0x2086a34 adrp x20, #0x4bf2000 
+0x2086a38 mov x19, x0 
+0x2086a3c ldrb w8, [x20, #0x4ce] 
+0x2086a40 tbnz w8, #0, #0x2086a58 
+0x2086a44 adrp x0, #0x48cc000 
+0x2086a48 ldr x0, [x0, #0x528] 
+0x2086a4c bl #0x1daed30 
+0x2086a50 mov w8, #1 
+0x2086a54 strb w8, [x20, #0x4ce] 
+0x2086a58 ldr x8, [x19, #0xb8] 
+0x2086a5c cbz x8, #0x2086ad8 
+0x2086a60 adrp x21, #0x48cc000 
+0x2086a64 mov w22, #4 
+0x2086a68 ldr x21, [x21, #0x528] 
+0x2086a6c ldr w23, [x8, #0x18] 
+0x2086a70 sub x24, x22, #4 
+0x2086a74 cmp x24, w23, sxtw 
+0x2086a78 b.ge #0x2086adc 
+0x2086a7c cmp x24, x23 
+0x2086a80 b.hs #0x2086afc 
+0x2086a84 ldr x0, [x21] 
+0x2086a88 ldr x20, [x8, x22, lsl #3] 
+0x2086a8c ldr w9, [x0, #0xe4] 
+0x2086a90 cbnz w9, #0x2086a98 
+0x2086a94 bl #0x1daee80 
+0x2086a98 mov x0, x20 
+0x2086a9c mov x1, xzr 
+0x2086aa0 mov x2, xzr 
+0x2086aa4 bl #0x436e0b4 UnityEngine.Object.op_Inequality
+0x2086aa8 ldr x8, [x19, #0xb8] 
+0x2086aac tbz w0, #0, #0x2086ad0 
+0x2086ab0 cbz x8, #0x2086ad8 
+0x2086ab4 ldr w9, [x8, #0x18] 
+0x2086ab8 cmp x24, x9 
+0x2086abc b.hs #0x2086afc 
+0x2086ac0 ldr x9, [x8, x22, lsl #3] 
+0x2086ac4 cbz x9, #0x2086ad8 
+0x2086ac8 ldrb w9, [x9, #0xd9] 
+0x2086acc cbz w9, #0x2086adc 
+0x2086ad0 add x22, x22, #1 
+0x2086ad4 cbnz x8, #0x2086a6c 
+0x2086ad8 bl #0x1daefac 
+0x2086adc sxtw x8, w23 
+0x2086ae0 ldp x20, x19, [sp, #0x30] 
+0x2086ae4 ldp x22, x21, [sp, #0x20] 
+0x2086ae8 cmp x24, x8 
+0x2086aec ldp x24, x23, [sp, #0x10] 
+0x2086af0 cset w0, ge 
+0x2086af4 ldr x30, [sp], #0x40 
+0x2086af8 ret  
+0x2086afc bl #0x1daefb4 
+
+### .MatActivateController {'index': 37684, 'name': 'ActivateForMatToBeCheck', 'token': 100666644, 'nargs': 0, 'returnType': 33261, 'rva': 34106112, 'offset': 34089728}
+0x2086b00 stp x30, x21, [sp, #-0x20]! 
+0x2086b04 stp x20, x19, [sp, #0x10] 
+0x2086b08 adrp x20, #0x4bf2000 
+0x2086b0c mov x19, x0 
+0x2086b10 ldrb w8, [x20, #0x4cf] 
+0x2086b14 tbnz w8, #0, #0x2086b44 
+0x2086b18 adrp x0, #0x48db000 
+0x2086b1c ldr x0, [x0, #0xc60] 
+0x2086b20 bl #0x1daed30 
+0x2086b24 adrp x0, #0x48d1000 
+0x2086b28 ldr x0, [x0, #0xa98] 
+0x2086b2c bl #0x1daed30 
+0x2086b30 adrp x0, #0x48db000 
+0x2086b34 ldr x0, [x0, #0xc68] 
+0x2086b38 bl #0x1daed30 
+0x2086b3c mov w8, #1 
+0x2086b40 strb w8, [x20, #0x4cf] 
+0x2086b44 ldrb w8, [x19, #0xd8] 
+0x2086b48 cbz w8, #0x2086b98 
+0x2086b4c adrp x8, #0x48d1000 
+0x2086b50 adrp x20, #0x48db000 
+0x2086b54 adrp x21, #0x48db000 
+0x2086b58 ldr x8, [x8, #0xa98] 
+0x2086b5c ldr x20, [x20, #0xc60] 
+0x2086b60 ldr x21, [x21, #0xc68] 
+0x2086b64 ldr x0, [x8] 
+0x2086b68 bl #0x1daef9c 
+0x2086b6c ldr x2, [x20] 
+0x2086b70 mov x1, x19 
+0x2086b74 mov x3, xzr 
+0x2086b78 mov x20, x0 
+0x2086b7c bl #0x4385c5c UnityEngine.Events.UnityAction..ctor
+0x2086b80 mov x1, x20 
+0x2086b84 ldp x20, x19, [sp, #0x10] 
+0x2086b88 ldr x0, [x21] 
+0x2086b8c mov x2, xzr 
+0x2086b90 ldp x30, x21, [sp], #0x20 
+0x2086b94 b #0x206eb40 .EventManager.StopListening
+0x2086b98 ldr x8, [x19] 
+0x2086b9c ldr x1, [x19, #0xe0] 
+0x2086ba0 mov x0, x19 
+0x2086ba4 ldr s0, [x19, #0xec] 
+0x2086ba8 ldp x20, x19, [sp, #0x10] 
+0x2086bac ldp x3, x2, [x8, #0x178] 
+0x2086bb0 ldp x30, x21, [sp], #0x20 
+0x2086bb4 br x3 
+
+### .MatActivateController {'index': 37689, 'name': 'ActivateObject', 'token': 100666649, 'nargs': 2, 'returnType': 33261, 'rva': 34108024, 'offset': 34091640}
+0x2087278 str d8, [sp, #-0x40]! 
+0x208727c stp x30, x23, [sp, #0x10] 
+0x2087280 stp x22, x21, [sp, #0x20] 
+0x2087284 stp x20, x19, [sp, #0x30] 
+0x2087288 fmov s8, s0 
+0x208728c adrp x21, #0x4bf2000 
+0x2087290 mov x20, x1 
+0x2087294 ldrb w8, [x21, #0x4d4] 
+0x2087298 mov x19, x0 
+0x208729c tbnz w8, #0, #0x20872cc 
+0x20872a0 adrp x0, #0x48db000 
+0x20872a4 ldr x0, [x0, #0xc60] 
+0x20872a8 bl #0x1daed30 
+0x20872ac adrp x0, #0x48d1000 
+0x20872b0 ldr x0, [x0, #0xa98] 
+0x20872b4 bl #0x1daed30 
+0x20872b8 adrp x0, #0x48db000 
+0x20872bc ldr x0, [x0, #0xc68] 
+0x20872c0 bl #0x1daed30 
+0x20872c4 mov w8, #1 
+0x20872c8 strb w8, [x21, #0x4d4] 
+0x20872cc adrp x23, #0x48d1000 
+0x20872d0 adrp x22, #0x48db000 
+0x20872d4 adrp x21, #0x48db000 
+0x20872d8 ldr x23, [x23, #0xa98] 
+0x20872dc ldr x22, [x22, #0xc60] 
+0x20872e0 ldr x21, [x21, #0xc68] 
+0x20872e4 mov x0, x19 
+0x20872e8 mov x1, x20 
+0x20872ec str x20, [x0, #0xe0]! 
+0x20872f0 bl #0x1daecd4 
+0x20872f4 mov x0, x19 
+0x20872f8 str s8, [x19, #0xec] 
+0x20872fc bl #0x2086a24 .MatActivateController.CheckForMatToBeChecked
+0x2087300 tbz w0, #0, #0x20873a0 
+0x2087304 ldrb w9, [x19, #0xd9] 
+0x2087308 mov w8, #1 
+0x208730c mov x0, x19 
+0x2087310 mov x1, xzr 
+0x2087314 strb w8, [x19, #0xd8] 
+0x2087318 strb w8, [x19, #0x20] 
+0x208731c strb w9, [x19, #0x21] 
+0x2087320 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x2087324 cbz x0, #0x2087424 
+0x2087328 mov w1, #1 
+0x208732c mov x2, xzr 
+0x2087330 bl #0x436f57c UnityEngine.GameObject.SetActive
+0x2087334 mov x0, x19 
+0x2087338 bl #0x20867b4 .MatActivateController.SetSeenTimes
+0x208733c ldr x0, [x23] 
+0x2087340 bl #0x1daef9c 
+0x2087344 ldr x2, [x22] 
+0x2087348 mov x1, x19 
+0x208734c mov x3, xzr 
+0x2087350 mov x20, x0 
+0x2087354 bl #0x4385c5c UnityEngine.Events.UnityAction..ctor
+0x2087358 ldr x0, [x21] 
+0x208735c mov x1, x20 
+0x2087360 mov x2, xzr 
+0x2087364 bl #0x206eb40 .EventManager.StopListening
+0x2087368 ldr x8, [x19] 
+0x208736c mov x0, x19 
+0x2087370 ldr x9, [x8, #0x258] 
+0x2087374 ldr x1, [x8, #0x260] 
+0x2087378 blr x9 
+0x208737c ldr x8, [x19] 
+0x2087380 mov x0, x19 
+0x2087384 ldp x20, x19, [sp, #0x30] 
+0x2087388 ldp x22, x21, [sp, #0x20] 
+0x208738c ldr x1, [x8, #0x210] 
+0x2087390 ldp x30, x23, [sp, #0x10] 
+0x2087394 ldr x2, [x8, #0x208] 
+0x2087398 ldr d8, [sp], #0x40 
+0x208739c br x2 
+0x20873a0 ldr x0, [x23] 
+0x20873a4 bl #0x1daef9c 
+0x20873a8 ldr x2, [x22] 
+0x20873ac mov x1, x19 
+0x20873b0 mov x3, xzr 
+0x20873b4 mov x20, x0 
+0x20873b8 bl #0x4385c5c UnityEngine.Events.UnityAction..ctor
+0x20873bc ldr x0, [x21] 
+0x20873c0 mov x1, x20 
+0x20873c4 mov x2, xzr 
+0x20873c8 bl #0x206eb40 .EventManager.StopListening
+0x20873cc ldr x0, [x23] 
+0x20873d0 bl #0x1daef9c 
+0x20873d4 ldr x2, [x22] 
+0x20873d8 mov x1, x19 
+0x20873dc mov x3, xzr 
+0x20873e0 mov x20, x0 
+0x20873e4 bl #0x4385c5c UnityEngine.Events.UnityAction..ctor
+0x20873e8 ldr x0, [x21] 
+0x20873ec mov x1, x20 
+0x20873f0 mov x2, xzr 
+0x20873f4 bl #0x206e0c0 .EventManager.StartListening
+0x20873f8 mov x0, x19 
+0x20873fc mov x1, xzr 
+0x2087400 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x2087404 cbz x0, #0x2087424 
+0x2087408 ldp x20, x19, [sp, #0x30] 
+0x208740c mov w1, wzr 
+0x2087410 ldp x22, x21, [sp, #0x20] 
+0x2087414 mov x2, xzr 
+0x2087418 ldp x30, x23, [sp, #0x10] 
+0x208741c ldr d8, [sp], #0x40 
+0x2087420 b #0x436f57c UnityEngine.GameObject.SetActive
+0x2087424 bl #0x1daefac 
+
+### .MatSpecialConditionActivateController {'index': 37918, 'name': 'OnEnable', 'token': 100666878, 'nargs': 0, 'returnType': 33261, 'rva': 34144128, 'offset': 34127744}
+0x208ff80 stp x30, x19, [sp, #-0x10]! 
+0x208ff84 mov x19, x0 
+0x208ff88 mov x0, xzr 
+0x208ff8c bl #0x437ac3c UnityEngine.Time.get_time
+0x208ff90 fmov s1, #0.25000000 
+0x208ff94 fadd s0, s0, s1 
+0x208ff98 str s0, [x19, #0x68] 
+0x208ff9c ldp x30, x19, [sp], #0x10 
+0x208ffa0 ret  
+
+### __Funflare.Scripts.MartLayout.MartAlternateLayout {'index': 40898, 'name': 'Awake', 'token': 100669858, 'nargs': 0, 'returnType': 33261, 'rva': 33158912, 'offset': 33142528}
+0x1f9f700 sub sp, sp, #0x70 
+0x1f9f704 str d12, [sp, #0x10] 
+0x1f9f708 stp d11, d10, [sp, #0x18] 
+0x1f9f70c stp d9, d8, [sp, #0x28] 
+0x1f9f710 str x30, [sp, #0x38] 
+0x1f9f714 stp x24, x23, [sp, #0x40] 
+0x1f9f718 stp x22, x21, [sp, #0x50] 
+0x1f9f71c stp x20, x19, [sp, #0x60] 
+0x1f9f720 adrp x19, #0x4bf1000 
+0x1f9f724 adrp x20, #0x48d1000 
+0x1f9f728 ldrb w8, [x19, #0xb18] 
+0x1f9f72c ldr x20, [x20, #0x8c0] 
+0x1f9f730 tbnz w8, #0, #0x1f9f7a8 
+0x1f9f734 adrp x0, #0x48d3000 
+0x1f9f738 ldr x0, [x0, #0x70] 
+0x1f9f73c bl #0x1daed30 
+0x1f9f740 adrp x0, #0x48d5000 
+0x1f9f744 ldr x0, [x0, #0x3a8] 
+0x1f9f748 bl #0x1daed30 
+0x1f9f74c adrp x0, #0x48d2000 
+0x1f9f750 ldr x0, [x0, #0x9f0] 
+0x1f9f754 bl #0x1daed30 
+0x1f9f758 adrp x0, #0x48cc000 
+0x1f9f75c ldr x0, [x0, #0xc70] 
+0x1f9f760 bl #0x1daed30 
+0x1f9f764 adrp x0, #0x48cc000 
+0x1f9f768 ldr x0, [x0, #0xc78] 
+0x1f9f76c bl #0x1daed30 
+0x1f9f770 adrp x0, #0x48cc000 
+0x1f9f774 ldr x0, [x0, #0x528] 
+0x1f9f778 bl #0x1daed30 
+0x1f9f77c adrp x0, #0x48d1000 
+0x1f9f780 ldr x0, [x0, #0x8c0] 
+0x1f9f784 bl #0x1daed30 
+0x1f9f788 adrp x0, #0x48d5000 
+0x1f9f78c ldr x0, [x0, #0x3b0] 
+0x1f9f790 bl #0x1daed30 
+0x1f9f794 adrp x0, #0x48d5000 
+0x1f9f798 ldr x0, [x0, #0x3b8] 
+0x1f9f79c bl #0x1daed30 
+0x1f9f7a0 mov w8, #1 
+0x1f9f7a4 strb w8, [x19, #0xb18] 
+0x1f9f7a8 mov x0, xzr 
+0x1f9f7ac str xzr, [sp, #8] 
+0x1f9f7b0 bl #0x1f4bcac __Funflare.Scripts.FunflareSceneUtil.SceneName
+0x1f9f7b4 ldr x8, [x20] 
+0x1f9f7b8 mov x19, x0 
+0x1f9f7bc ldr w9, [x8, #0xe4] 
+0x1f9f7c0 cbnz w9, #0x1f9f7d0 
+0x1f9f7c4 mov x0, x8 
+0x1f9f7c8 bl #0x1daee80 
+0x1f9f7cc ldr x8, [x20] 
+0x1f9f7d0 ldr x8, [x8, #0xb8] 
+0x1f9f7d4 ldr x0, [x8, #0x10] 
+0x1f9f7d8 cbz x0, #0x1f9facc 
+0x1f9f7dc adrp x8, #0x48d3000 
+0x1f9f7e0 ldr x8, [x8, #0x70] 
+0x1f9f7e4 ldr x1, [x8] 
+0x1f9f7e8 bl #0x2d42e00 
+0x1f9f7ec mov w8, #0x101 
+0x1f9f7f0 tst x0, x8 
+0x1f9f7f4 b.eq #0x1f9faa8 
+0x1f9f7f8 ldr x0, [x20] 
+0x1f9f7fc ldr w8, [x0, #0xe4] 
+0x1f9f800 cbnz w8, #0x1f9f80c 
+0x1f9f804 bl #0x1daee80 
+0x1f9f808 ldr x0, [x20] 
+0x1f9f80c ldr x8, [x0, #0xb8] 
+0x1f9f810 ldr x0, [x8, #0x18] 
+0x1f9f814 cbz x0, #0x1f9facc 
+0x1f9f818 mov x1, x19 
+0x1f9f81c mov x2, xzr 
+0x1f9f820 bl #0x1f7a030 __Funflare.Scripts.RemoteConfigsSO.RC_ActionZoneRemoteConfig.IsActionZoneActiveForScene
+0x1f9f824 tbz w0, #0, #0x1f9faa8 
+0x1f9f828 ldr x0, [x20] 
+0x1f9f82c ldr w8, [x0, #0xe4] 
+0x1f9f830 cbnz w8, #0x1f9f83c 
+0x1f9f834 bl #0x1daee80 
+0x1f9f838 ldr x0, [x20] 
+0x1f9f83c ldr x8, [x0, #0xb8] 
+0x1f9f840 ldr x0, [x8, #0x18] 
+0x1f9f844 cbz x0, #0x1f9facc 
+0x1f9f848 mov x1, x19 
+0x1f9f84c mov x2, xzr 
+0x1f9f850 bl #0x1f79f5c __Funflare.Scripts.RemoteConfigsSO.RC_ActionZoneRemoteConfig.ShouldUseAlternateLayoutForScene
+0x1f9f854 tbz w0, #0, #0x1f9faa8 
+0x1f9f858 ldr x0, [x20] 
+0x1f9f85c ldr w8, [x0, #0xe4] 
+0x1f9f860 cbnz w8, #0x1f9f86c 
+0x1f9f864 bl #0x1daee80 
+0x1f9f868 ldr x0, [x20] 
+0x1f9f86c ldr x8, [x0, #0xb8] 
+0x1f9f870 ldr x0, [x8, #0x18] 
+0x1f9f874 cbz x0, #0x1f9facc 
+0x1f9f878 mov x1, x19 
+0x1f9f87c mov x2, xzr 
+0x1f9f880 bl #0x1f79e70 __Funflare.Scripts.RemoteConfigsSO.RC_ActionZoneRemoteConfig.AlternateLayoutNameForScene
+0x1f9f884 mov x1, xzr 
+0x1f9f888 mov x19, x0 
+0x1f9f88c bl #0x3757544 
+0x1f9f890 tbnz w0, #0, #0x1f9faa8 
+0x1f9f894 adrp x8, #0x48d5000 
+0x1f9f898 mov x1, x19 
+0x1f9f89c mov x2, xzr 
+0x1f9f8a0 ldr x8, [x8, #0x3b8] 
+0x1f9f8a4 ldr x0, [x8] 
+0x1f9f8a8 bl #0x374ab54 
+0x1f9f8ac adrp x8, #0x48d5000 
+0x1f9f8b0 ldr x8, [x8, #0x3b0] 
+0x1f9f8b4 ldr x1, [x8] 
+0x1f9f8b8 bl #0x27a0060 
+0x1f9f8bc adrp x21, #0x48cc000 
+0x1f9f8c0 mov x19, x0 
+0x1f9f8c4 ldr x21, [x21, #0x528] 
+0x1f9f8c8 ldr x8, [x21] 
+0x1f9f8cc ldr w9, [x8, #0xe4] 
+0x1f9f8d0 cbnz w9, #0x1f9f8dc 
+0x1f9f8d4 mov x0, x8 
+0x1f9f8d8 bl #0x1daee80 
+0x1f9f8dc mov x0, x19 
+0x1f9f8e0 mov x1, xzr 
+0x1f9f8e4 mov x2, xzr 
+0x1f9f8e8 bl #0x4371838 UnityEngine.Object.op_Equality
+0x1f9f8ec tbnz w0, #0, #0x1f9faa8 
+0x1f9f8f0 cbz x19, #0x1f9facc 
+0x1f9f8f4 mov x0, x19 
+0x1f9f8f8 mov x1, xzr 
+0x1f9f8fc bl #0x4374a98 UnityEngine.TextAsset.get_text
+0x1f9f900 adrp x8, #0x48d2000 
+0x1f9f904 mov x19, x0 
+0x1f9f908 ldr x8, [x8, #0x9f0] 
+0x1f9f90c ldr x8, [x8] 
+0x1f9f910 ldr w9, [x8, #0xe4] 
+0x1f9f914 cbnz w9, #0x1f9f920 
+0x1f9f918 mov x0, x8 
+0x1f9f91c bl #0x1daee80 
+0x1f9f920 adrp x8, #0x48d5000 
+0x1f9f924 mov x0, x19 
+0x1f9f928 ldr x8, [x8, #0x3a8] 
+0x1f9f92c ldr x1, [x8] 
+0x1f9f930 bl #0x26b6010 
+0x1f9f934 adrp x8, #0x48cc000 
+0x1f9f938 mov x19, x0 
+0x1f9f93c ldr x8, [x8, #0xc78] 
+0x1f9f940 ldr x8, [x8] 
+0x1f9f944 mov x0, x8 
+0x1f9f948 bl #0x1daef9c 
+0x1f9f94c adrp x8, #0x48cc000 
+0x1f9f950 mov x20, x0 
+0x1f9f954 ldr x8, [x8, #0xc70] 
+0x1f9f958 ldr x1, [x8] 
+0x1f9f95c bl #0x33eb138 
+0x1f9f960 add x0, sp, #8 
+0x1f9f964 mov x1, x20 
+0x1f9f968 str x20, [sp, #8] 
+0x1f9f96c bl #0x1daecd4 
+0x1f9f970 cbz x19, #0x1f9facc 
+0x1f9f974 ldr x22, [x19, #0x10] 
+0x1f9f978 cbz x22, #0x1f9facc 
+0x1f9f97c ldr w8, [x22, #0x18] 
+0x1f9f980 cmp w8, #1 
+0x1f9f984 b.lt #0x1f9faa8 
+0x1f9f988 mov w9, #0xfa35 
+0x1f9f98c mov w23, wzr 
+0x1f9f990 movk w9, #0x3c8e, lsl #16 
+0x1f9f994 dup v11.2s, w9 
+0x1f9f998 adrp x9, #0xbab000 
+0x1f9f99c ldr s12, [x9, #0x840] 
+0x1f9f9a0 cmp w23, w8 
+0x1f9f9a4 b.hs #0x1f9fad0 
+0x1f9f9a8 add x8, x22, w23, sxtw #3 
+0x1f9f9ac ldr x24, [x8, #0x20] 
+0x1f9f9b0 cbz x24, #0x1f9facc 
+0x1f9f9b4 ldp x1, x0, [x24, #0x10] 
+0x1f9f9b8 add x2, sp, #8 
+0x1f9f9bc bl #0x1f9fad4 __Funflare.Scripts.MartLayout.MartAlternateLayout.<Awake>g__FindObject|0_0
+0x1f9f9c0 ldr x8, [x21] 
+0x1f9f9c4 mov x19, x0 
+0x1f9f9c8 ldr w9, [x8, #0xe4] 
+0x1f9f9cc cbnz w9, #0x1f9f9d8 
+0x1f9f9d0 mov x0, x8 
+0x1f9f9d4 bl #0x1daee80 
+0x1f9f9d8 mov x0, x19 
+0x1f9f9dc mov x1, xzr 
+0x1f9f9e0 mov x2, xzr 
+0x1f9f9e4 bl #0x4371838 UnityEngine.Object.op_Equality
+0x1f9f9e8 tbnz w0, #0, #0x1f9fa98 
+0x1f9f9ec cbz x19, #0x1f9facc 
+0x1f9f9f0 mov x0, x19 
+0x1f9f9f4 mov x1, xzr 
+0x1f9f9f8 bl #0x436f1bc UnityEngine.GameObject.get_transform
+0x1f9f9fc ldr x8, [x24, #0x20] 
+0x1f9fa00 cbz x8, #0x1f9facc 
+0x1f9fa04 ldr x9, [x24, #0x28] 
+0x1f9fa08 cbz x9, #0x1f9facc 
+0x1f9fa0c ldr d0, [x9, #0x10] 
+0x1f9fa10 ldr s1, [x9, #0x18] 
+0x1f9fa14 mov x20, x0 
+0x1f9fa18 ldp s8, s9, [x8, #0x10] 
+0x1f9fa1c mov x0, xzr 
+0x1f9fa20 fmul v0.2s, v0.2s, v11.2s 
+0x1f9fa24 fmul s2, s1, s12 
+0x1f9fa28 ldr s10, [x8, #0x18] 
+0x1f9fa2c mov s1, v0.s[1] 
+0x1f9fa30 bl #0x435e930 UnityEngine.Quaternion.Internal_FromEulerRad
+0x1f9fa34 cbz x20, #0x1f9facc 
+0x1f9fa38 fmov s4, s0 
+0x1f9fa3c fmov s5, s1 
+0x1f9fa40 mov x0, x20 
+0x1f9fa44 fmov s6, s2 
+0x1f9fa48 fmov s7, s3 
+0x1f9fa4c mov x1, xzr 
+0x1f9fa50 fmov s0, s8 
+0x1f9fa54 fmov s1, s9 
+0x1f9fa58 fmov s2, s10 
+0x1f9fa5c fmov s3, s4 
+0x1f9fa60 fmov s4, s5 
+0x1f9fa64 fmov s5, s6 
+0x1f9fa68 fmov s6, s7 
+0x1f9fa6c bl #0x437f8bc UnityEngine.Transform.SetLocalPositionAndRotation
+0x1f9fa70 mov x0, x19 
+0x1f9fa74 mov x1, xzr 
+0x1f9fa78 bl #0x436f1bc UnityEngine.GameObject.get_transform
+0x1f9fa7c ldr x8, [x24, #0x30] 
+0x1f9fa80 cbz x8, #0x1f9facc 
+0x1f9fa84 cbz x0, #0x1f9facc 
+0x1f9fa88 ldp s1, s2, [x8, #0x14] 
+0x1f9fa8c mov x1, xzr 
+0x1f9fa90 ldr s0, [x8, #0x10] 
+0x1f9fa94 bl #0x437f328 UnityEngine.Transform.set_localScale
+0x1f9fa98 ldr w8, [x22, #0x18] 
+0x1f9fa9c add w23, w23, #1 
+0x1f9faa0 cmp w23, w8 
+0x1f9faa4 b.lt #0x1f9f9a0 
+0x1f9faa8 ldp x20, x19, [sp, #0x60] 
+0x1f9faac ldr x30, [sp, #0x38] 
+0x1f9fab0 ldp x22, x21, [sp, #0x50] 
+0x1f9fab4 ldr d12, [sp, #0x10] 
+0x1f9fab8 ldp x24, x23, [sp, #0x40] 
+0x1f9fabc ldp d9, d8, [sp, #0x28] 
+0x1f9fac0 ldp d11, d10, [sp, #0x18] 
+0x1f9fac4 add sp, sp, #0x70 
+0x1f9fac8 ret  
+0x1f9facc bl #0x1daefac 
+0x1f9fad0 bl #0x1daefb4 

@@ -1,0 +1,441 @@
+
+### .MatCustomer {'index': 35476, 'name': 'GetNextObjectTypeDemand', 'token': 100664436, 'nargs': 0, 'returnType': 25834, 'rva': 33711796, 'offset': 33695412}
+0x20266b4 str x30, [sp, #-0x10]! 
+0x20266b8 ldr x8, [x0, #0xb8] 
+0x20266bc cbz x8, #0x20266e8 
+0x20266c0 ldr x8, [x8, #0x20] 
+0x20266c4 cbz x8, #0x20266e8 
+0x20266c8 ldrsw x9, [x0, #0xac] 
+0x20266cc ldr w10, [x8, #0x18] 
+0x20266d0 cmp w9, w10 
+0x20266d4 b.hs #0x20266ec 
+0x20266d8 add x8, x8, x9, lsl #2 
+0x20266dc ldr w0, [x8, #0x20] 
+0x20266e0 ldr x30, [sp], #0x10 
+0x20266e4 ret  
+0x20266e8 bl #0x1daefac 
+0x20266ec bl #0x1daefb4 
+
+### .CustomerAgentController {'index': 37161, 'name': 'RequestShelfWithTheMostItems', 'token': 100666121, 'nargs': 0, 'returnType': 33261, 'rva': 34020948, 'offset': 34004564}
+0x2071e54 str x30, [sp, #-0x20]! 
+0x2071e58 stp x20, x19, [sp, #0x10] 
+0x2071e5c adrp x20, #0x4bf2000 
+0x2071e60 mov x19, x0 
+0x2071e64 ldrb w8, [x20, #0x3d7] 
+0x2071e68 tbnz w8, #0, #0x2071e80 
+0x2071e6c adrp x0, #0x48cc000 
+0x2071e70 ldr x0, [x0, #0x528] 
+0x2071e74 bl #0x1daed30 
+0x2071e78 mov w8, #1 
+0x2071e7c strb w8, [x20, #0x3d7] 
+0x2071e80 ldr x0, [x19, #0xa0] 
+0x2071e84 cbz x0, #0x2071ef0 
+0x2071e88 adrp x20, #0x48cc000 
+0x2071e8c mov x2, xzr 
+0x2071e90 ldr x20, [x20, #0x528] 
+0x2071e94 ldr w1, [x19, #0x12c] 
+0x2071e98 bl #0x1f42810 .ShelfManager.GetShelfWithTheMostItems
+0x2071e9c mov x1, x0 
+0x2071ea0 str x0, [x19, #0x110] 
+0x2071ea4 add x0, x19, #0x110 
+0x2071ea8 bl #0x1daecd4 
+0x2071eac ldr x0, [x20] 
+0x2071eb0 ldr x20, [x19, #0x110] 
+0x2071eb4 ldr w8, [x0, #0xe4] 
+0x2071eb8 cbnz w8, #0x2071ec0 
+0x2071ebc bl #0x1daee80 
+0x2071ec0 mov x0, x20 
+0x2071ec4 mov x1, xzr 
+0x2071ec8 mov x2, xzr 
+0x2071ecc bl #0x436e0b4 UnityEngine.Object.op_Inequality
+0x2071ed0 tbz w0, #0, #0x2071ee4 
+0x2071ed4 mov x0, x19 
+0x2071ed8 ldp x20, x19, [sp, #0x10] 
+0x2071edc ldr x30, [sp], #0x20 
+0x2071ee0 b #0x2071a7c .CustomerAgentController.RequestShelfSlot
+0x2071ee4 ldp x20, x19, [sp, #0x10] 
+0x2071ee8 ldr x30, [sp], #0x20 
+0x2071eec ret  
+0x2071ef0 bl #0x1daefac 
+
+### .ShelfManager {'index': 38940, 'name': 'HasMoreThanOneShelfOfType', 'token': 100667900, 'nargs': 1, 'returnType': 17216, 'rva': 32777528, 'offset': 32761144}
+0x1f42538 stp x30, x23, [sp, #-0x30]! 
+0x1f4253c stp x22, x21, [sp, #0x10] 
+0x1f42540 stp x20, x19, [sp, #0x20] 
+0x1f42544 adrp x21, #0x4bf1000 
+0x1f42548 adrp x22, #0x48d2000 
+0x1f4254c mov w19, w1 
+0x1f42550 ldrb w8, [x21, #0x688] 
+0x1f42554 ldr x22, [x22, #0x170] 
+0x1f42558 mov x20, x0 
+0x1f4255c tbnz w8, #0, #0x1f42598 
+0x1f42560 adrp x0, #0x48d2000 
+0x1f42564 ldr x0, [x0, #0x178] 
+0x1f42568 bl #0x1daed30 
+0x1f4256c adrp x0, #0x48d2000 
+0x1f42570 ldr x0, [x0, #0x180] 
+0x1f42574 bl #0x1daed30 
+0x1f42578 adrp x0, #0x48d2000 
+0x1f4257c ldr x0, [x0, #0x188] 
+0x1f42580 bl #0x1daed30 
+0x1f42584 adrp x0, #0x48d2000 
+0x1f42588 ldr x0, [x0, #0x170] 
+0x1f4258c bl #0x1daed30 
+0x1f42590 mov w8, #1 
+0x1f42594 strb w8, [x21, #0x688] 
+0x1f42598 ldr x0, [x22] 
+0x1f4259c bl #0x1daef9c 
+0x1f425a0 mov x1, xzr 
+0x1f425a4 mov x21, x0 
+0x1f425a8 bl #0x390a7a8 
+0x1f425ac cbz x21, #0x1f42614 
+0x1f425b0 adrp x8, #0x48d2000 
+0x1f425b4 adrp x22, #0x48d2000 
+0x1f425b8 adrp x23, #0x48d2000 
+0x1f425bc ldr x8, [x8, #0x180] 
+0x1f425c0 ldr x22, [x22, #0x188] 
+0x1f425c4 ldr x23, [x23, #0x178] 
+0x1f425c8 ldr x20, [x20, #0x28] 
+0x1f425cc str w19, [x21, #0x10] 
+0x1f425d0 ldr x0, [x8] 
+0x1f425d4 bl #0x1daef9c 
+0x1f425d8 ldr x2, [x22] 
+0x1f425dc mov x1, x21 
+0x1f425e0 mov x3, xzr 
+0x1f425e4 mov x19, x0 
+0x1f425e8 bl #0x31be5bc 
+0x1f425ec ldr x2, [x23] 
+0x1f425f0 mov x0, x20 
+0x1f425f4 mov x1, x19 
+0x1f425f8 bl #0x266d07c 
+0x1f425fc ldp x20, x19, [sp, #0x20] 
+0x1f42600 cmp w0, #1 
+0x1f42604 ldp x22, x21, [sp, #0x10] 
+0x1f42608 cset w0, gt 
+0x1f4260c ldp x30, x23, [sp], #0x30 
+0x1f42610 ret  
+0x1f42614 bl #0x1daefac 
+
+### .ShelfManager {'index': 38941, 'name': 'AllHasSameAmountOfItemOfType', 'token': 100667901, 'nargs': 1, 'returnType': 17216, 'rva': 32777760, 'offset': 32761376}
+0x1f42620 stp x30, x23, [sp, #-0x30]! 
+0x1f42624 stp x22, x21, [sp, #0x10] 
+0x1f42628 stp x20, x19, [sp, #0x20] 
+0x1f4262c adrp x21, #0x4bf1000 
+0x1f42630 adrp x22, #0x48d2000 
+0x1f42634 mov w19, w1 
+0x1f42638 ldrb w8, [x21, #0x689] 
+0x1f4263c ldr x22, [x22, #0x190] 
+0x1f42640 mov x20, x0 
+0x1f42644 tbnz w8, #0, #0x1f42680 
+0x1f42648 adrp x0, #0x48d2000 
+0x1f4264c ldr x0, [x0, #0x198] 
+0x1f42650 bl #0x1daed30 
+0x1f42654 adrp x0, #0x48d2000 
+0x1f42658 ldr x0, [x0, #0x180] 
+0x1f4265c bl #0x1daed30 
+0x1f42660 adrp x0, #0x48d2000 
+0x1f42664 ldr x0, [x0, #0x1a0] 
+0x1f42668 bl #0x1daed30 
+0x1f4266c adrp x0, #0x48d2000 
+0x1f42670 ldr x0, [x0, #0x190] 
+0x1f42674 bl #0x1daed30 
+0x1f42678 mov w8, #1 
+0x1f4267c strb w8, [x21, #0x689] 
+0x1f42680 ldr x0, [x22] 
+0x1f42684 bl #0x1daef9c 
+0x1f42688 mov x1, xzr 
+0x1f4268c mov x21, x0 
+0x1f42690 bl #0x390a7a8 
+0x1f42694 mov x0, x20 
+0x1f42698 mov w1, w19 
+0x1f4269c bl #0x1f42718 .ShelfManager.GetShelvesOfType
+0x1f426a0 cbz x21, #0x1f4270c 
+0x1f426a4 adrp x20, #0x48d2000 
+0x1f426a8 adrp x22, #0x48d2000 
+0x1f426ac adrp x23, #0x48d2000 
+0x1f426b0 mov x19, x21 
+0x1f426b4 mov x1, x0 
+0x1f426b8 ldr x20, [x20, #0x180] 
+0x1f426bc ldr x22, [x22, #0x1a0] 
+0x1f426c0 ldr x23, [x23, #0x198] 
+0x1f426c4 str x0, [x19, #0x10]! 
+0x1f426c8 mov x0, x19 
+0x1f426cc bl #0x1daecd4 
+0x1f426d0 ldr x0, [x20] 
+0x1f426d4 ldr x19, [x19] 
+0x1f426d8 bl #0x1daef9c 
+0x1f426dc ldr x2, [x22] 
+0x1f426e0 mov x1, x21 
+0x1f426e4 mov x3, xzr 
+0x1f426e8 mov x20, x0 
+0x1f426ec bl #0x31be5bc 
+0x1f426f0 mov x0, x19 
+0x1f426f4 mov x1, x20 
+0x1f426f8 ldr x2, [x23] 
+0x1f426fc ldp x20, x19, [sp, #0x20] 
+0x1f42700 ldp x22, x21, [sp, #0x10] 
+0x1f42704 ldp x30, x23, [sp], #0x30 
+0x1f42708 b #0x26633bc 
+0x1f4270c bl #0x1daefac 
+
+### .ShelfManager {'index': 38943, 'name': 'GetShelvesOfType', 'token': 100667903, 'nargs': 1, 'returnType': 15061, 'rva': 32778008, 'offset': 32761624}
+0x1f42718 str x30, [sp, #-0x40]! 
+0x1f4271c stp x24, x23, [sp, #0x10] 
+0x1f42720 stp x22, x21, [sp, #0x20] 
+0x1f42724 stp x20, x19, [sp, #0x30] 
+0x1f42728 adrp x21, #0x4bf1000 
+0x1f4272c adrp x22, #0x48d2000 
+0x1f42730 mov w19, w1 
+0x1f42734 ldrb w8, [x21, #0x68b] 
+0x1f42738 ldr x22, [x22, #0x1a8] 
+0x1f4273c mov x20, x0 
+0x1f42740 tbnz w8, #0, #0x1f42788 
+0x1f42744 adrp x0, #0x48d2000 
+0x1f42748 ldr x0, [x0, #0x1b0] 
+0x1f4274c bl #0x1daed30 
+0x1f42750 adrp x0, #0x48d2000 
+0x1f42754 ldr x0, [x0, #0x1b8] 
+0x1f42758 bl #0x1daed30 
+0x1f4275c adrp x0, #0x48d2000 
+0x1f42760 ldr x0, [x0, #0x180] 
+0x1f42764 bl #0x1daed30 
+0x1f42768 adrp x0, #0x48d2000 
+0x1f4276c ldr x0, [x0, #0x1c0] 
+0x1f42770 bl #0x1daed30 
+0x1f42774 adrp x0, #0x48d2000 
+0x1f42778 ldr x0, [x0, #0x1a8] 
+0x1f4277c bl #0x1daed30 
+0x1f42780 mov w8, #1 
+0x1f42784 strb w8, [x21, #0x68b] 
+0x1f42788 ldr x0, [x22] 
+0x1f4278c bl #0x1daef9c 
+0x1f42790 mov x1, xzr 
+0x1f42794 mov x21, x0 
+0x1f42798 bl #0x390a7a8 
+0x1f4279c cbz x21, #0x1f4280c 
+0x1f427a0 adrp x8, #0x48d2000 
+0x1f427a4 adrp x22, #0x48d2000 
+0x1f427a8 adrp x23, #0x48d2000 
+0x1f427ac ldr x8, [x8, #0x180] 
+0x1f427b0 adrp x24, #0x48d2000 
+0x1f427b4 ldr x22, [x22, #0x1c0] 
+0x1f427b8 ldr x23, [x23, #0x1b8] 
+0x1f427bc ldr x24, [x24, #0x1b0] 
+0x1f427c0 ldr x20, [x20, #0x28] 
+0x1f427c4 ldr x0, [x8] 
+0x1f427c8 str w19, [x21, #0x10] 
+0x1f427cc bl #0x1daef9c 
+0x1f427d0 ldr x2, [x22] 
+0x1f427d4 mov x1, x21 
+0x1f427d8 mov x3, xzr 
+0x1f427dc mov x19, x0 
+0x1f427e0 bl #0x31be5bc 
+0x1f427e4 ldr x2, [x23] 
+0x1f427e8 mov x0, x20 
+0x1f427ec mov x1, x19 
+0x1f427f0 bl #0x268a124 
+0x1f427f4 ldr x1, [x24] 
+0x1f427f8 ldp x20, x19, [sp, #0x30] 
+0x1f427fc ldp x22, x21, [sp, #0x20] 
+0x1f42800 ldp x24, x23, [sp, #0x10] 
+0x1f42804 ldr x30, [sp], #0x40 
+0x1f42808 b #0x2685be8 
+0x1f4280c bl #0x1daefac 
+
+### .ShelfManager {'index': 38942, 'name': 'GetShelfWithTheMostItems', 'token': 100667902, 'nargs': 1, 'returnType': 28931, 'rva': 32778256, 'offset': 32761872}
+0x1f42810 str x30, [sp, #-0x40]! 
+0x1f42814 stp x24, x23, [sp, #0x10] 
+0x1f42818 stp x22, x21, [sp, #0x20] 
+0x1f4281c stp x20, x19, [sp, #0x30] 
+0x1f42820 adrp x21, #0x4bf1000 
+0x1f42824 adrp x22, #0x48d2000 
+0x1f42828 mov w19, w1 
+0x1f4282c ldrb w8, [x21, #0x68a] 
+0x1f42830 ldr x22, [x22, #0x1c8] 
+0x1f42834 mov x20, x0 
+0x1f42838 tbnz w8, #0, #0x1f42880 
+0x1f4283c adrp x0, #0x48d2000 
+0x1f42840 ldr x0, [x0, #0x1d0] 
+0x1f42844 bl #0x1daed30 
+0x1f42848 adrp x0, #0x48d2000 
+0x1f4284c ldr x0, [x0, #0x1d8] 
+0x1f42850 bl #0x1daed30 
+0x1f42854 adrp x0, #0x48d2000 
+0x1f42858 ldr x0, [x0, #0x1e0] 
+0x1f4285c bl #0x1daed30 
+0x1f42860 adrp x0, #0x48d2000 
+0x1f42864 ldr x0, [x0, #0x1e8] 
+0x1f42868 bl #0x1daed30 
+0x1f4286c adrp x0, #0x48d2000 
+0x1f42870 ldr x0, [x0, #0x1c8] 
+0x1f42874 bl #0x1daed30 
+0x1f42878 mov w8, #1 
+0x1f4287c strb w8, [x21, #0x68a] 
+0x1f42880 mov x0, x20 
+0x1f42884 mov w1, w19 
+0x1f42888 bl #0x1f42718 .ShelfManager.GetShelvesOfType
+0x1f4288c ldr x8, [x22] 
+0x1f42890 mov x19, x0 
+0x1f42894 ldr w9, [x8, #0xe4] 
+0x1f42898 cbnz w9, #0x1f428a8 
+0x1f4289c mov x0, x8 
+0x1f428a0 bl #0x1daee80 
+0x1f428a4 ldr x8, [x22] 
+0x1f428a8 ldr x9, [x8, #0xb8] 
+0x1f428ac adrp x24, #0x48d2000 
+0x1f428b0 adrp x23, #0x48d2000 
+0x1f428b4 ldr x24, [x24, #0x1d8] 
+0x1f428b8 ldr x20, [x9, #8] 
+0x1f428bc ldr x23, [x23, #0x1d0] 
+0x1f428c0 cbnz x20, #0x1f42920 
+0x1f428c4 ldr w10, [x8, #0xe4] 
+0x1f428c8 cbnz w10, #0x1f428dc 
+0x1f428cc mov x0, x8 
+0x1f428d0 bl #0x1daee80 
+0x1f428d4 ldr x8, [x22] 
+0x1f428d8 ldr x9, [x8, #0xb8] 
+0x1f428dc adrp x8, #0x48d2000 
+0x1f428e0 ldr x8, [x8, #0x1e0] 
+0x1f428e4 ldr x21, [x9] 
+0x1f428e8 ldr x0, [x8] 
+0x1f428ec bl #0x1daef9c 
+0x1f428f0 adrp x8, #0x48d2000 
+0x1f428f4 mov x1, x21 
+0x1f428f8 mov x3, xzr 
+0x1f428fc ldr x8, [x8, #0x1e8] 
+0x1f42900 mov x20, x0 
+0x1f42904 ldr x2, [x8] 
+0x1f42908 bl #0x31bea2c 
+0x1f4290c ldr x8, [x22] 
+0x1f42910 mov x1, x20 
+0x1f42914 ldr x0, [x8, #0xb8] 
+0x1f42918 str x20, [x0, #8]! 
+0x1f4291c bl #0x1daecd4 
+0x1f42920 ldr x2, [x24] 
+0x1f42924 mov x0, x19 
+0x1f42928 mov x1, x20 
+0x1f4292c bl #0x267a0e0 
+0x1f42930 ldr x1, [x23] 
+0x1f42934 ldp x20, x19, [sp, #0x30] 
+0x1f42938 ldp x22, x21, [sp, #0x20] 
+0x1f4293c ldp x24, x23, [sp, #0x10] 
+0x1f42940 ldr x30, [sp], #0x40 
+0x1f42944 b #0x2672240 
+
+### .<>c {'index': 38948, 'name': '<GetShelfWithTheMostItems>b__13_0', 'token': 100667908, 'nargs': 1, 'returnType': 23986, 'rva': 32779068, 'offset': 32762684}
+0x1f42b3c str x30, [sp, #-0x10]! 
+0x1f42b40 cbz x1, #0x1f42b58 
+0x1f42b44 ldr x8, [x1, #0x60] 
+0x1f42b48 cbz x8, #0x1f42b58 
+0x1f42b4c ldr w0, [x8, #0x30] 
+0x1f42b50 ldr x30, [sp], #0x10 
+0x1f42b54 ret  
+0x1f42b58 bl #0x1daefac 
+
+### .<>c__DisplayClass11_0 {'index': 38950, 'name': '<HasMoreThanOneShelfOfType>b__0', 'token': 100667910, 'nargs': 1, 'returnType': 17216, 'rva': 32779100, 'offset': 32762716}
+0x1f42b5c sub sp, sp, #0x40 
+0x1f42b60 stp x30, x21, [sp, #0x20] 
+0x1f42b64 stp x20, x19, [sp, #0x30] 
+0x1f42b68 adrp x21, #0x4bf1000 
+0x1f42b6c mov x19, x1 
+0x1f42b70 mov x20, x0 
+0x1f42b74 ldrb w8, [x21, #0x68f] 
+0x1f42b78 tbnz w8, #0, #0x1f42b90 
+0x1f42b7c adrp x0, #0x48d1000 
+0x1f42b80 ldr x0, [x0, #0x5a0] 
+0x1f42b84 bl #0x1daed30 
+0x1f42b88 mov w8, #1 
+0x1f42b8c strb w8, [x21, #0x68f] 
+0x1f42b90 cbz x19, #0x1f42bfc 
+0x1f42b94 adrp x21, #0x48d1000 
+0x1f42b98 add x1, sp, #0x1c 
+0x1f42b9c ldr x21, [x21, #0x5a0] 
+0x1f42ba0 ldr w8, [x20, #0x10] 
+0x1f42ba4 ldr x0, [x21] 
+0x1f42ba8 str w8, [sp, #0x1c] 
+0x1f42bac bl #0x1daee88 
+0x1f42bb0 ldr x8, [x21] 
+0x1f42bb4 ldr w10, [x19, #0x68] 
+0x1f42bb8 mov x1, x0 
+0x1f42bbc mov x9, #-1 
+0x1f42bc0 mov x0, sp 
+0x1f42bc4 mov x2, xzr 
+0x1f42bc8 stp x8, x9, [sp] 
+0x1f42bcc str w10, [sp, #0x10] 
+0x1f42bd0 bl #0x38fe2e8 
+0x1f42bd4 tbz w0, #0, #0x1f42be8 
+0x1f42bd8 ldrb w8, [x19, #0xa4] 
+0x1f42bdc cmp w8, #0 
+0x1f42be0 cset w0, ne 
+0x1f42be4 b #0x1f42bec 
+0x1f42be8 mov w0, wzr 
+0x1f42bec ldp x20, x19, [sp, #0x30] 
+0x1f42bf0 ldp x30, x21, [sp, #0x20] 
+0x1f42bf4 add sp, sp, #0x40 
+0x1f42bf8 ret  
+0x1f42bfc bl #0x1daefac 
+
+### .<>c__DisplayClass12_0 {'index': 38952, 'name': '<AllHasSameAmountOfItemOfType>b__0', 'token': 100667912, 'nargs': 1, 'returnType': 17216, 'rva': 32779264, 'offset': 32762880}
+0x1f42c00 str x30, [sp, #-0x10]! 
+0x1f42c04 cbz x1, #0x1f42c48 
+0x1f42c08 ldr x8, [x1, #0x60] 
+0x1f42c0c cbz x8, #0x1f42c48 
+0x1f42c10 ldr x9, [x0, #0x10] 
+0x1f42c14 cbz x9, #0x1f42c48 
+0x1f42c18 ldr w10, [x9, #0x18] 
+0x1f42c1c cbz w10, #0x1f42c4c 
+0x1f42c20 ldr x9, [x9, #0x20] 
+0x1f42c24 cbz x9, #0x1f42c48 
+0x1f42c28 ldr x9, [x9, #0x60] 
+0x1f42c2c cbz x9, #0x1f42c48 
+0x1f42c30 ldr w8, [x8, #0x30] 
+0x1f42c34 ldr w9, [x9, #0x30] 
+0x1f42c38 cmp w8, w9 
+0x1f42c3c cset w0, eq 
+0x1f42c40 ldr x30, [sp], #0x10 
+0x1f42c44 ret  
+0x1f42c48 bl #0x1daefac 
+0x1f42c4c bl #0x1daefb4 
+
+### .<>c__DisplayClass14_0 {'index': 38954, 'name': '<GetShelvesOfType>b__0', 'token': 100667914, 'nargs': 1, 'returnType': 17216, 'rva': 32779344, 'offset': 32762960}
+0x1f42c50 sub sp, sp, #0x40 
+0x1f42c54 stp x30, x21, [sp, #0x20] 
+0x1f42c58 stp x20, x19, [sp, #0x30] 
+0x1f42c5c adrp x21, #0x4bf1000 
+0x1f42c60 mov x19, x1 
+0x1f42c64 mov x20, x0 
+0x1f42c68 ldrb w8, [x21, #0x690] 
+0x1f42c6c tbnz w8, #0, #0x1f42c84 
+0x1f42c70 adrp x0, #0x48d1000 
+0x1f42c74 ldr x0, [x0, #0x5a0] 
+0x1f42c78 bl #0x1daed30 
+0x1f42c7c mov w8, #1 
+0x1f42c80 strb w8, [x21, #0x690] 
+0x1f42c84 cbz x19, #0x1f42cf0 
+0x1f42c88 adrp x21, #0x48d1000 
+0x1f42c8c add x1, sp, #0x1c 
+0x1f42c90 ldr x21, [x21, #0x5a0] 
+0x1f42c94 ldr w8, [x20, #0x10] 
+0x1f42c98 ldr x0, [x21] 
+0x1f42c9c str w8, [sp, #0x1c] 
+0x1f42ca0 bl #0x1daee88 
+0x1f42ca4 ldr x8, [x21] 
+0x1f42ca8 ldr w10, [x19, #0x68] 
+0x1f42cac mov x1, x0 
+0x1f42cb0 mov x9, #-1 
+0x1f42cb4 mov x0, sp 
+0x1f42cb8 mov x2, xzr 
+0x1f42cbc stp x8, x9, [sp] 
+0x1f42cc0 str w10, [sp, #0x10] 
+0x1f42cc4 bl #0x38fe2e8 
+0x1f42cc8 tbz w0, #0, #0x1f42cdc 
+0x1f42ccc ldrb w8, [x19, #0xa4] 
+0x1f42cd0 cmp w8, #0 
+0x1f42cd4 cset w0, ne 
+0x1f42cd8 b #0x1f42ce0 
+0x1f42cdc mov w0, wzr 
+0x1f42ce0 ldp x20, x19, [sp, #0x30] 
+0x1f42ce4 ldp x30, x21, [sp, #0x20] 
+0x1f42ce8 add sp, sp, #0x40 
+0x1f42cec ret  
+0x1f42cf0 bl #0x1daefac 

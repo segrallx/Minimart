@@ -1,0 +1,1932 @@
+{
+  "source": "mumu-active-big-store1-progression.json; original runtime RC cache configuration only, excludes all player save state",
+  "nativePolicy": "first matching matName, MartProgressionAdjuster.l_FindProgression 0x1f8369c",
+  "startingCashAmount": 20,
+  "matActivateControllers": [
+    {
+      "sourceIndex": 0,
+      "matName": "Mat_Activate_Animal_Chicken",
+      "objectType": 11,
+      "objectTypeReq": 15,
+      "objectToActivateList": [
+        "Animal_Chicken",
+        "Mat_Activate__Worker_Shelf_Section_1",
+        "Mat_Activate_Plant_Tomato3",
+        "Mat_Activate_Animal_Chicken2"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 1,
+      "matName": "Mat_Activate_Animal_Chicken2",
+      "objectType": 11,
+      "objectTypeReq": 40,
+      "objectToActivateList": [
+        "Animal_Chicken2",
+        "Mat_Activate_Animal_Chicken3"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 2,
+      "matName": "Mat_Activate_Animal_Chicken3",
+      "objectType": 11,
+      "objectTypeReq": 60,
+      "objectToActivateList": [
+        "Animal_Chicken3",
+        "Mat_Activate_Animal_Chicken4"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 3,
+      "matName": "Mat_Activate_Animal_Chicken4",
+      "objectType": 11,
+      "objectTypeReq": 80,
+      "objectToActivateList": [
+        "Animal_Chicken4"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 4,
+      "matName": "Mat_Activate_Animal_Cow",
+      "objectType": 11,
+      "objectTypeReq": 60,
+      "objectToActivateList": [
+        "Animal_Cow",
+        "Mat_Activate_Animal_Cow02",
+        "Mat_Activate_S1_Expansion_4",
+        "_CustomerAgent_5"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 5,
+      "matName": "Mat_Activate_Animal_Cow02",
+      "objectType": 11,
+      "objectTypeReq": 80,
+      "objectToActivateList": [
+        "Animal_Cow02",
+        "Mat_Activate_Animal_Cow03"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 6,
+      "matName": "Mat_Activate_Animal_Cow03",
+      "objectType": 11,
+      "objectTypeReq": 100,
+      "objectToActivateList": [
+        "Animal_Cow03"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 7,
+      "matName": "Mat_Activate_Bank",
+      "objectType": 120,
+      "objectTypeReq": 1,
+      "objectToActivateList": [
+        "BankUnlockable"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 8,
+      "matName": "Mat_Activate_Cafe",
+      "objectType": 120,
+      "objectTypeReq": 1,
+      "objectToActivateList": [
+        "CafeUnlockable"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 9,
+      "matName": "Mat_Activate_CashierDesk",
+      "objectType": 11,
+      "objectTypeReq": 2,
+      "objectToActivateList": [
+        "CashierDesk",
+        "Mat_Activate_Shelf02_Tomato"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 10,
+      "matName": "Mat_Activate_CashierDesk2",
+      "objectType": 11,
+      "objectTypeReq": 80,
+      "objectToActivateList": [
+        "CashierDesk2",
+        "Mat_Activate__Worker_Cashier2_Section_1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 11,
+      "matName": "Mat_Activate_CashierDesk3",
+      "objectType": 11,
+      "objectTypeReq": 450,
+      "objectToActivateList": [
+        "CashierDesk3",
+        "Mat_Activate__Worker_Cashier3_Section_2"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 12,
+      "matName": "Mat_Activate_CashierDesk4",
+      "objectType": 11,
+      "objectTypeReq": 550,
+      "objectToActivateList": [
+        "CashierDesk4",
+        "Mat_Activate__Worker_Cashier4_Section_3"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 13,
+      "matName": "Mat_Activate_CashierDesk5",
+      "objectType": 11,
+      "objectTypeReq": 850,
+      "objectToActivateList": [
+        "CashierDesk5",
+        "Mat_Activate__Worker_Cashier5_Section_4"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 14,
+      "matName": "Mat_Activate_DeliveryTruck_Cola",
+      "objectType": 11,
+      "objectTypeReq": 580,
+      "objectToActivateList": [
+        "DeliveryTruck_Cola",
+        "Mat_Activate_S3_Expansion_2",
+        "_CustomerAgent_11"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 15,
+      "matName": "Mat_Activate_Fridge01_Soda",
+      "objectType": 11,
+      "objectTypeReq": 550,
+      "objectToActivateList": [
+        "Fridge01_Soda",
+        "Mat_Activate_DeliveryTruck_Cola"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "Mat_Activate_DeliveryTruck_Cola",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 16,
+      "matName": "Mat_Activate_Fridge01_Water",
+      "objectType": 11,
+      "objectTypeReq": 450,
+      "objectToActivateList": [
+        "Fridge01_Water",
+        "Mat_Activate_CashierDesk4",
+        "Mat_Activate_Plant_Water"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 17,
+      "matName": "Mat_Activate_Fridge02_Butter",
+      "objectType": 11,
+      "objectTypeReq": 450,
+      "objectToActivateList": [
+        "Fridge02_Butter",
+        "Mat_Activate_ButterChurner"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 18,
+      "matName": "Mat_Activate_Houses (1)",
+      "objectType": 120,
+      "objectTypeReq": 12,
+      "objectToActivateList": [
+        "House4Unlockable"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 19,
+      "matName": "Mat_Activate_Park (2)",
+      "objectType": 120,
+      "objectTypeReq": 6,
+      "objectToActivateList": [
+        "HouseUnlockable"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 20,
+      "matName": "Mat_Activate_Houses",
+      "objectType": 120,
+      "objectTypeReq": 1,
+      "objectToActivateList": [
+        "HousesUnlockable"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 22,
+      "matName": "Mat_Activate_Blender",
+      "objectType": 11,
+      "objectTypeReq": 280,
+      "objectToActivateList": [
+        "Machine_Blender",
+        "Mat_Activate_Shelf06_Bread",
+        "_CustomerAgent_9"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 23,
+      "matName": "Mat_Activate_ButterChurner",
+      "objectType": 11,
+      "objectTypeReq": 480,
+      "objectToActivateList": [
+        "Machine_ButterChurner"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 24,
+      "matName": "Mat_Activate_CoffeeGrinder",
+      "objectType": 11,
+      "objectTypeReq": 1100,
+      "objectToActivateList": [
+        "Machine_CoffeeGrinder",
+        "Mat_Activate__Worker_Farmer1_Section_4",
+        "Mat_Activate_Shelf06_CoffeeCup"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 25,
+      "matName": "Mat_Activate_KetchupMaker",
+      "objectType": 11,
+      "objectTypeReq": 180,
+      "objectToActivateList": [
+        "Machine_KetchupMaker",
+        "Mat_Activate__Worker_Shelf1_Section_2",
+        "Mat_Activate__Worker_Chef1_Section_2",
+        "Mat_Activate_Shelf04_FlourBag",
+        "_CustomerAgent_7",
+        "_CustomerAgent_8"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 26,
+      "matName": "Mat_Activate_LatteMachine",
+      "objectType": 11,
+      "objectTypeReq": 1300,
+      "objectToActivateList": [
+        "Machine_LatteMachine",
+        "Mat_Activate__Worker_Chef1_Section_4",
+        "_CustomerAgent_14"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 27,
+      "matName": "Mat_Activate_Mozzarella",
+      "objectType": 11,
+      "objectTypeReq": 420,
+      "objectToActivateList": [
+        "Machine_Mozzarella",
+        "Mat_Activate_Fridge02_Butter",
+        "_CustomerAgent_10"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 28,
+      "matName": "Mat_Activate_Oven_Tabletop",
+      "objectType": 11,
+      "objectTypeReq": 320,
+      "objectToActivateList": [
+        "Machine_Oven_Tabletop",
+        "Mat_Activate_S2_Expansion_3",
+        "Mat_Activate_S3_Expansion_1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 29,
+      "matName": "Mat_Activate_PizzaOven",
+      "objectType": 11,
+      "objectTypeReq": 700,
+      "objectToActivateList": [
+        "Machine_PizzaOven",
+        "_CustomerAgent_12",
+        "Mat_Activate__Worker_Chef1_Section_3"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 30,
+      "matName": "Mat_Activate_WheatMill",
+      "objectType": 11,
+      "objectTypeReq": 230,
+      "objectToActivateList": [
+        "Machine_WheatMill",
+        "Mat_Activate_S2_Expansion_2"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 31,
+      "matName": "Mat_Activate_Mart",
+      "objectType": 120,
+      "objectTypeReq": 1,
+      "objectToActivateList": [
+        "MartUnlockable"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 32,
+      "matName": "Mat_Activate_Mat_NextMart",
+      "objectType": 11,
+      "objectTypeReq": 2000,
+      "objectToActivateList": [
+        "Mat_NextMart"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 34,
+      "matName": "Mat_Activate_Park",
+      "objectType": 120,
+      "objectTypeReq": 1,
+      "objectToActivateList": [
+        "ParkUnlockable"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 36,
+      "matName": "Mat_Activate_Pizzeria",
+      "objectType": 120,
+      "objectTypeReq": 1,
+      "objectToActivateList": [
+        "PizzeraUnlockable"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 37,
+      "matName": "Mat_Activate_Plant_Carrot1",
+      "objectType": 11,
+      "objectTypeReq": 55,
+      "objectToActivateList": [
+        "Plant_Carrot1",
+        "Mat_Activate_Plant_Carrot2",
+        "Mat_Activate_S1_Expansion_3",
+        "Mat_Activate_S2_Expansion_1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 38,
+      "matName": "Mat_Activate_Plant_Carrot10",
+      "objectType": 11,
+      "objectTypeReq": 190,
+      "objectToActivateList": [
+        "Plant_Carrot10",
+        "Mat_Activate_Plant_Carrot11"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 39,
+      "matName": "Mat_Activate_Plant_Carrot11",
+      "objectType": 11,
+      "objectTypeReq": 220,
+      "objectToActivateList": [
+        "Plant_Carrot11",
+        "Mat_Activate_Plant_Carrot12"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 40,
+      "matName": "Mat_Activate_Plant_Carrot12",
+      "objectType": 11,
+      "objectTypeReq": 250,
+      "objectToActivateList": [
+        "Plant_Carrot12"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 41,
+      "matName": "Mat_Activate_Plant_Carrot2",
+      "objectType": 11,
+      "objectTypeReq": 65,
+      "objectToActivateList": [
+        "Plant_Carrot2",
+        "Mat_Activate_Plant_Carrot3"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 42,
+      "matName": "Mat_Activate_Plant_Carrot3",
+      "objectType": 11,
+      "objectTypeReq": 75,
+      "objectToActivateList": [
+        "Plant_Carrot3",
+        "Mat_Activate_Plant_Carrot4"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 43,
+      "matName": "Mat_Activate_Plant_Carrot4",
+      "objectType": 11,
+      "objectTypeReq": 85,
+      "objectToActivateList": [
+        "Plant_Carrot4",
+        "Mat_Activate_Plant_Carrot5"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 44,
+      "matName": "Mat_Activate_Plant_Carrot5",
+      "objectType": 11,
+      "objectTypeReq": 100,
+      "objectToActivateList": [
+        "Plant_Carrot5"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 45,
+      "matName": "Mat_Activate_Plant_Carrot6",
+      "objectType": 11,
+      "objectTypeReq": 115,
+      "objectToActivateList": [
+        "Plant_Carrot6",
+        "Mat_Activate_Plant_Carrot7"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 46,
+      "matName": "Mat_Activate_Plant_Carrot7",
+      "objectType": 11,
+      "objectTypeReq": 130,
+      "objectToActivateList": [
+        "Plant_Carrot7",
+        "Mat_Activate_Plant_Carrot8"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 47,
+      "matName": "Mat_Activate_Plant_Carrot8",
+      "objectType": 11,
+      "objectTypeReq": 150,
+      "objectToActivateList": [
+        "Plant_Carrot8",
+        "Mat_Activate_Plant_Carrot9"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 48,
+      "matName": "Mat_Activate_Plant_Carrot9",
+      "objectType": 11,
+      "objectTypeReq": 170,
+      "objectToActivateList": [
+        "Plant_Carrot9",
+        "Mat_Activate_Plant_Carrot10"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 49,
+      "matName": "Mat_Activate_Plant_Coffee1",
+      "objectType": 11,
+      "objectTypeReq": 800,
+      "objectToActivateList": [
+        "Plant_Coffee1",
+        "Mat_Activate_Plant_Coffee2",
+        "Mat_Activate__Worker_Shelf1_Section_4",
+        "Mat_Activate_S4_Expansion_2",
+        "_CustomerAgent_13"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 50,
+      "matName": "Mat_Activate_Plant_Coffee2",
+      "objectType": 11,
+      "objectTypeReq": 850,
+      "objectToActivateList": [
+        "Plant_Coffee2",
+        "Mat_Activate_Plant_Coffee3"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 51,
+      "matName": "Mat_Activate_Plant_Coffee3",
+      "objectType": 11,
+      "objectTypeReq": 900,
+      "objectToActivateList": [
+        "Plant_Coffee3",
+        "Mat_Activate_Plant_Coffee4"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 52,
+      "matName": "Mat_Activate_Plant_Coffee4",
+      "objectType": 11,
+      "objectTypeReq": 950,
+      "objectToActivateList": [
+        "Plant_Coffee4",
+        "Mat_Activate_Plant_Coffee5"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 53,
+      "matName": "Mat_Activate_Plant_Coffee5",
+      "objectType": 11,
+      "objectTypeReq": 1000,
+      "objectToActivateList": [
+        "Plant_Coffee5",
+        "Mat_Activate_Plant_Coffee6"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 54,
+      "matName": "Mat_Activate_Plant_Coffee6",
+      "objectType": 11,
+      "objectTypeReq": 1050,
+      "objectToActivateList": [
+        "Plant_Coffee6",
+        "Mat_Activate_Plant_Coffee7"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 55,
+      "matName": "Mat_Activate_Plant_Coffee7",
+      "objectType": 11,
+      "objectTypeReq": 1100,
+      "objectToActivateList": [
+        "Plant_Coffee7",
+        "Mat_Activate_Plant_Coffee8"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 56,
+      "matName": "Mat_Activate_Plant_Coffee8",
+      "objectType": 11,
+      "objectTypeReq": 1200,
+      "objectToActivateList": [
+        "Plant_Coffee8"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 57,
+      "matName": "Mat_Activate_Plant_Tomato",
+      "objectType": 11,
+      "objectTypeReq": 3,
+      "objectToActivateList": [
+        "Plant_Tomato",
+        "Mat_Activate_Plant_Tomato2",
+        "_CustomerAgent_2"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 58,
+      "matName": "Mat_Activate_Plant_Tomato10",
+      "objectType": 11,
+      "objectTypeReq": 160,
+      "objectToActivateList": [
+        "Plant_Tomato10",
+        "Mat_Activate_Plant_Tomato11"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 59,
+      "matName": "Mat_Activate_Plant_Tomato11",
+      "objectType": 11,
+      "objectTypeReq": 200,
+      "objectToActivateList": [
+        "Plant_Tomato11",
+        "Mat_Activate_Plant_Tomato12"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 60,
+      "matName": "Mat_Activate_Plant_Tomato12",
+      "objectType": 11,
+      "objectTypeReq": 240,
+      "objectToActivateList": [
+        "Plant_Tomato12",
+        "Mat_Activate_Plant_Carrot6"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 61,
+      "matName": "Mat_Activate_Plant_Tomato2",
+      "objectType": 11,
+      "objectTypeReq": 10,
+      "objectToActivateList": [
+        "Plant_Tomato2",
+        "Mat_Activate__Worker_Cashier_Section_1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 62,
+      "matName": "Mat_Activate_Plant_Tomato3",
+      "objectType": 11,
+      "objectTypeReq": 15,
+      "objectToActivateList": [
+        "Plant_Tomato3",
+        "Mat_Activate_Plant_Tomato4"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 63,
+      "matName": "Mat_Activate_Plant_Tomato4",
+      "objectType": 11,
+      "objectTypeReq": 25,
+      "objectToActivateList": [
+        "Plant_Tomato4",
+        "Mat_Activate_Plant_Tomato5"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 64,
+      "matName": "Mat_Activate_Plant_Tomato5",
+      "objectType": 11,
+      "objectTypeReq": 40,
+      "objectToActivateList": [
+        "Plant_Tomato5",
+        "Mat_Activate_Plant_Tomato6"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 65,
+      "matName": "Mat_Activate_Plant_Tomato6",
+      "objectType": 11,
+      "objectTypeReq": 60,
+      "objectToActivateList": [
+        "Plant_Tomato6",
+        "Mat_Activate_Plant_Tomato7"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 66,
+      "matName": "Mat_Activate_Plant_Tomato7",
+      "objectType": 11,
+      "objectTypeReq": 80,
+      "objectToActivateList": [
+        "Plant_Tomato7",
+        "Mat_Activate_Plant_Tomato8"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 67,
+      "matName": "Mat_Activate_Plant_Tomato8",
+      "objectType": 11,
+      "objectTypeReq": 100,
+      "objectToActivateList": [
+        "Plant_Tomato8",
+        "Mat_Activate_Plant_Tomato9"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 68,
+      "matName": "Mat_Activate_Plant_Tomato9",
+      "objectType": 11,
+      "objectTypeReq": 130,
+      "objectToActivateList": [
+        "Plant_Tomato9",
+        "Mat_Activate_Plant_Tomato10"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 69,
+      "matName": "Mat_Activate_Plant_Water",
+      "objectType": 11,
+      "objectTypeReq": 480,
+      "objectToActivateList": [
+        "Plant_Water",
+        "Mat_Activate_Fridge01_Soda",
+        "Mat_Activate__Worker_Shelf1_Section_3"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 70,
+      "matName": "Mat_Activate_Plant_Wheat1",
+      "objectType": 11,
+      "objectTypeReq": 35,
+      "objectToActivateList": [
+        "Plant_Wheat1",
+        "Mat_Activate__Worker_Farmer1_Section_1",
+        "Mat_Activate_Plant_Wheat2",
+        "_CustomerAgent_3"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 71,
+      "matName": "Mat_Activate_Plant_Wheat10",
+      "objectType": 11,
+      "objectTypeReq": 180,
+      "objectToActivateList": [
+        "Plant_Wheat10",
+        "Mat_Activate_Plant_Wheat11"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 72,
+      "matName": "Mat_Activate_Plant_Wheat11",
+      "objectType": 11,
+      "objectTypeReq": 210,
+      "objectToActivateList": [
+        "Plant_Wheat11",
+        "Mat_Activate_Plant_Wheat12"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 73,
+      "matName": "Mat_Activate_Plant_Wheat12",
+      "objectType": 11,
+      "objectTypeReq": 250,
+      "objectToActivateList": [
+        "Plant_Wheat12"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 74,
+      "matName": "Mat_Activate_Plant_Wheat2",
+      "objectType": 11,
+      "objectTypeReq": 40,
+      "objectToActivateList": [
+        "Plant_Wheat2",
+        "Mat_Activate_Plant_Wheat3",
+        "Mat_Activate_Shelf02_Carrot"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 75,
+      "matName": "Mat_Activate_Plant_Wheat3",
+      "objectType": 11,
+      "objectTypeReq": 45,
+      "objectToActivateList": [
+        "Plant_Wheat3",
+        "Mat_Activate_Plant_Wheat4"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 76,
+      "matName": "Mat_Activate_Plant_Wheat4",
+      "objectType": 11,
+      "objectTypeReq": 60,
+      "objectToActivateList": [
+        "Plant_Wheat4",
+        "Mat_Activate_Plant_Wheat5"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 77,
+      "matName": "Mat_Activate_Plant_Wheat5",
+      "objectType": 11,
+      "objectTypeReq": 75,
+      "objectToActivateList": [
+        "Plant_Wheat5",
+        "Mat_Activate_Plant_Wheat6"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 78,
+      "matName": "Mat_Activate_Plant_Wheat6",
+      "objectType": 11,
+      "objectTypeReq": 90,
+      "objectToActivateList": [
+        "Plant_Wheat6",
+        "Mat_Activate_Plant_Wheat7"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 79,
+      "matName": "Mat_Activate_Plant_Wheat7",
+      "objectType": 11,
+      "objectTypeReq": 110,
+      "objectToActivateList": [
+        "Plant_Wheat7",
+        "Mat_Activate_Plant_Wheat8"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 80,
+      "matName": "Mat_Activate_Plant_Wheat8",
+      "objectType": 11,
+      "objectTypeReq": 130,
+      "objectToActivateList": [
+        "Plant_Wheat8",
+        "Mat_Activate_Plant_Wheat9"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 81,
+      "matName": "Mat_Activate_Plant_Wheat9",
+      "objectType": 11,
+      "objectTypeReq": 150,
+      "objectToActivateList": [
+        "Plant_Wheat9",
+        "Mat_Activate_Plant_Wheat10"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 82,
+      "matName": "Mat_Activate_Playground",
+      "objectType": 120,
+      "objectTypeReq": 1,
+      "objectToActivateList": [
+        "PlaygroundUnlockable"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 84,
+      "matName": "Mat_Activate_S1_Expansion_2",
+      "objectType": 11,
+      "objectTypeReq": 30,
+      "objectToActivateList": [
+        "S1_Expansion_2",
+        "Mat_Activate_Shelf07_Wheat"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 85,
+      "matName": "Mat_Activate_S1_Expansion_3",
+      "objectType": 11,
+      "objectTypeReq": 70,
+      "objectToActivateList": [
+        "S1_Expansion_3",
+        "Mat_Activate_Shelf03_Egg_Small (1)",
+        "Mat_Activate_Shelf02_Tomato (1)",
+        "Mat_Activate_Shelf05_Fridge"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 86,
+      "matName": "Mat_Activate_S1_Expansion_4",
+      "objectType": 11,
+      "objectTypeReq": 100,
+      "objectToActivateList": [
+        "S1_Expansion_4",
+        "Mat_Activate_CashierDesk2",
+        "_CustomerAgent_6"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 87,
+      "matName": "Mat_Activate_S2_Expansion_1",
+      "objectType": 11,
+      "objectTypeReq": 120,
+      "objectToActivateList": [
+        "S2_Expansion_1",
+        "Mat_Activate_Shelf10_Ketchup",
+        "wall_door_on"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 88,
+      "matName": "Mat_Activate_S2_Expansion_2",
+      "objectType": 11,
+      "objectTypeReq": 220,
+      "objectToActivateList": [
+        "S2_Expansion_2",
+        "wall_door_on",
+        "Mat_Activate_Shelf01_TomatoSauce"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 89,
+      "matName": "Mat_Activate_S2_Expansion_3",
+      "objectType": 11,
+      "objectTypeReq": 350,
+      "objectToActivateList": [
+        "S2_Expansion_3",
+        "Mat_Activate_Shelf03_Mozzarella",
+        "door_off"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 90,
+      "matName": "Mat_Activate_S3_Expansion_1",
+      "objectType": 11,
+      "objectTypeReq": 500,
+      "objectToActivateList": [
+        "S3_Expansion_1",
+        "Mat_Activate_CashierDesk3",
+        "Mat_Activate_Fridge01_Water"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 91,
+      "matName": "Mat_Activate_S3_Expansion_2",
+      "objectType": 11,
+      "objectTypeReq": 650,
+      "objectToActivateList": [
+        "S3_Expansion_2",
+        "Mat_Activate_Shelf09_Pizza",
+        "Mat_Activate_S4_Expansion_1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 92,
+      "matName": "Mat_Activate_S4_Expansion_1",
+      "objectType": 11,
+      "objectTypeReq": 800,
+      "objectToActivateList": [
+        "S4_Expansion_1",
+        "door_on",
+        "Mat_Activate_Mat_NextMart",
+        "Mat_Activate_Shelf08_Coffee"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 93,
+      "matName": "Mat_Activate_S4_Expansion_2",
+      "objectType": 11,
+      "objectTypeReq": 1000,
+      "objectToActivateList": [
+        "S4_Expansion_2",
+        "Mat_Activate_Shelf01_CoffeeBag"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 94,
+      "matName": "Mat_Activate_School",
+      "objectType": 120,
+      "objectTypeReq": 5,
+      "objectToActivateList": [
+        "SchoolUnlockable"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 96,
+      "matName": "Mat_Activate_Shelf01_CoffeeBag",
+      "objectType": 11,
+      "objectTypeReq": 1000,
+      "objectToActivateList": [
+        "Shelf01_CoffeeBag",
+        "Mat_Activate_CoffeeGrinder"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 97,
+      "matName": "Mat_Activate_Shelf01_TomatoSauce",
+      "objectType": 11,
+      "objectTypeReq": 250,
+      "objectToActivateList": [
+        "Shelf01_TomatoSauce",
+        "Mat_Activate_Blender"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 98,
+      "matName": "Mat_Activate_Shelf02_Carrot",
+      "objectType": 11,
+      "objectTypeReq": 60,
+      "objectToActivateList": [
+        "Shelf02_Carrot",
+        "Mat_Activate_Plant_Carrot1",
+        "_CustomerAgent_4"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 99,
+      "matName": "Mat_Activate_Shelf02_Tomato (1)",
+      "objectType": 11,
+      "objectTypeReq": 80,
+      "objectToActivateList": [
+        "Shelf02_Tomato (1)"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 100,
+      "matName": "Mat_Activate_Shelf02_Tomato",
+      "objectType": 11,
+      "objectTypeReq": 4,
+      "objectToActivateList": [
+        "Shelf02_Tomato",
+        "Mat_Activate_Plant_Tomato",
+        "_CustomerAgent_1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 101,
+      "matName": "Mat_Activate_Shelf03_Egg_Small (1)",
+      "objectType": 11,
+      "objectTypeReq": 70,
+      "objectToActivateList": [
+        "Shelf03_Egg_Small (1)"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 102,
+      "matName": "Mat_Activate_Shelf03_Egg_Small",
+      "objectType": 11,
+      "objectTypeReq": 10,
+      "objectToActivateList": [
+        "Shelf03_Egg_Small",
+        "Mat_Activate_Animal_Chicken"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 103,
+      "matName": "Mat_Activate_Shelf03_Mozzarella",
+      "objectType": 11,
+      "objectTypeReq": 400,
+      "objectToActivateList": [
+        "Shelf03_Mozzarella",
+        "Mat_Activate_Mozzarella"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 104,
+      "matName": "Mat_Activate_Shelf04_FlourBag",
+      "objectType": 11,
+      "objectTypeReq": 200,
+      "objectToActivateList": [
+        "Shelf04_FlourBag",
+        "Mat_Activate_WheatMill"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 105,
+      "matName": "Mat_Activate_Shelf05_Fridge",
+      "objectType": 11,
+      "objectTypeReq": 80,
+      "objectToActivateList": [
+        "Shelf05_Fridge",
+        "Mat_Activate_Animal_Cow"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 106,
+      "matName": "Mat_Activate_Shelf06_Bread",
+      "objectType": 11,
+      "objectTypeReq": 300,
+      "objectToActivateList": [
+        "Shelf06_Bread",
+        "Mat_Activate_Oven_Tabletop"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 107,
+      "matName": "Mat_Activate_Shelf06_CoffeeCup",
+      "objectType": 11,
+      "objectTypeReq": 4,
+      "objectToActivateList": [
+        "Shelf06_CoffeeCup",
+        "Mat_Activate_LatteMachine"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 108,
+      "matName": "Mat_Activate_Shelf07_Wheat",
+      "objectType": 11,
+      "objectTypeReq": 40,
+      "objectToActivateList": [
+        "Shelf07_Wheat",
+        "Mat_Activate_Plant_Wheat1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 109,
+      "matName": "Mat_Activate_Shelf08_Coffee",
+      "objectType": 11,
+      "objectTypeReq": 750,
+      "objectToActivateList": [
+        "Shelf08_Coffee",
+        "Mat_Activate_CashierDesk5",
+        "Mat_Activate_Plant_Coffee1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 110,
+      "matName": "Mat_Activate_Shelf09_Pizza",
+      "objectType": 11,
+      "objectTypeReq": 680,
+      "objectToActivateList": [
+        "Shelf09_Pizza",
+        "Mat_Activate_PizzaOven"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 111,
+      "matName": "Mat_Activate_Shelf10_Ketchup",
+      "objectType": 11,
+      "objectTypeReq": 150,
+      "objectToActivateList": [
+        "Shelf10_Ketchup",
+        "Mat_Activate_KetchupMaker"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 113,
+      "matName": "Mat_Activate_Park (3)",
+      "objectType": 120,
+      "objectTypeReq": 10,
+      "objectToActivateList": [
+        "SkyscraperUnlockable"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 114,
+      "matName": "Mat_Activate__Worker_Cashier2_Section_1",
+      "objectType": 11,
+      "objectTypeReq": 120,
+      "objectToActivateList": [
+        "_Worker_Cashier2_Section_1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 115,
+      "matName": "Mat_Activate__Worker_Cashier3_Section_2",
+      "objectType": 11,
+      "objectTypeReq": 500,
+      "objectToActivateList": [
+        "_Worker_Cashier3_Section_2"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 116,
+      "matName": "Mat_Activate__Worker_Cashier4_Section_3",
+      "objectType": 11,
+      "objectTypeReq": 600,
+      "objectToActivateList": [
+        "_Worker_Cashier4_Section_3"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 117,
+      "matName": "Mat_Activate__Worker_Cashier5_Section_4",
+      "objectType": 11,
+      "objectTypeReq": 900,
+      "objectToActivateList": [
+        "_Worker_Cashier5_Section_4"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 118,
+      "matName": "Mat_Activate__Worker_Cashier_Section_1",
+      "objectType": 11,
+      "objectTypeReq": 10,
+      "objectToActivateList": [
+        "_Worker_Cashier_Section_1",
+        "Mat_Activate_Shelf03_Egg_Small"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 119,
+      "matName": "Mat_Activate__Worker_Chef1_Section_2",
+      "objectType": 11,
+      "objectTypeReq": 170,
+      "objectToActivateList": [
+        "_Worker_Chef1_Section_2",
+        "Mat_Activate__Worker_Chef2_Section_2"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 120,
+      "matName": "Mat_Activate__Worker_Chef1_Section_3",
+      "objectType": 11,
+      "objectTypeReq": 630,
+      "objectToActivateList": [
+        "_Worker_Chef1_Section_3",
+        "Mat_Activate__Worker_Chef2_Section_3"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 121,
+      "matName": "Mat_Activate__Worker_Chef1_Section_4",
+      "objectType": 11,
+      "objectTypeReq": 1500,
+      "objectToActivateList": [
+        "_Worker_Chef1_Section_4"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 122,
+      "matName": "Mat_Activate__Worker_Chef2_Section_2",
+      "objectType": 11,
+      "objectTypeReq": 200,
+      "objectToActivateList": [
+        "_Worker_Chef2_Section_2",
+        "Mat_Activate__Worker_Chef3_Section_2"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 123,
+      "matName": "Mat_Activate__Worker_Chef2_Section_3",
+      "objectType": 11,
+      "objectTypeReq": 650,
+      "objectToActivateList": [
+        "_Worker_Chef2_Section_3"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 124,
+      "matName": "Mat_Activate__Worker_Chef3_Section_2",
+      "objectType": 11,
+      "objectTypeReq": 230,
+      "objectToActivateList": [
+        "_Worker_Chef3_Section_2",
+        "Mat_Activate__Worker_Chef4_Section_2"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 125,
+      "matName": "Mat_Activate__Worker_Chef4_Section_2",
+      "objectType": 11,
+      "objectTypeReq": 260,
+      "objectToActivateList": [
+        "_Worker_Chef4_Section_2"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 126,
+      "matName": "Mat_Activate__Worker_Farmer1_Section_1",
+      "objectType": 11,
+      "objectTypeReq": 50,
+      "objectToActivateList": [
+        "_Worker_Farmer1_Section_1",
+        "Mat_Activate__Worker_Farmer2_Section_1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 127,
+      "matName": "Mat_Activate__Worker_Farmer1_Section_4",
+      "objectType": 11,
+      "objectTypeReq": 1400,
+      "objectToActivateList": [
+        "_Worker_Farmer1_Section_4"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 128,
+      "matName": "Mat_Activate__Worker_Farmer2_Section_1",
+      "objectType": 11,
+      "objectTypeReq": 100,
+      "objectToActivateList": [
+        "_Worker_Farmer2_Section_1",
+        "Mat_Activate__Worker_Farmer3_Section_1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 129,
+      "matName": "Mat_Activate__Worker_Farmer3_Section_1",
+      "objectType": 11,
+      "objectTypeReq": 150,
+      "objectToActivateList": [
+        "_Worker_Farmer3_Section_1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 130,
+      "matName": "Mat_Activate__Worker_Shelf1_Section_2",
+      "objectType": 11,
+      "objectTypeReq": 150,
+      "objectToActivateList": [
+        "_Worker_Shelf1_Section_2",
+        "Mat_Activate__Worker_Shelf2_Section_2"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 131,
+      "matName": "Mat_Activate__Worker_Shelf1_Section_3",
+      "objectType": 11,
+      "objectTypeReq": 950,
+      "objectToActivateList": [
+        "_Worker_Shelf1_Section_3",
+        "Mat_Activate__Worker_Shelf2_Section_3"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 132,
+      "matName": "Mat_Activate__Worker_Shelf1_Section_4",
+      "objectType": 11,
+      "objectTypeReq": 1200,
+      "objectToActivateList": [
+        "_Worker_Shelf1_Section_4",
+        "Mat_Activate__Worker_Shelf2_Section_4"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 133,
+      "matName": "Mat_Activate__Worker_Shelf2_Section_1",
+      "objectType": 11,
+      "objectTypeReq": 50,
+      "objectToActivateList": [
+        "_Worker_Shelf2_Section_1",
+        "Mat_Activate__Worker_Shelf3_Section_1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 134,
+      "matName": "Mat_Activate__Worker_Shelf2_Section_2",
+      "objectType": 11,
+      "objectTypeReq": 170,
+      "objectToActivateList": [
+        "_Worker_Shelf2_Section_2",
+        "Mat_Activate__Worker_Shelf3_Section_2"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 135,
+      "matName": "Mat_Activate__Worker_Shelf2_Section_3",
+      "objectType": 11,
+      "objectTypeReq": 1000,
+      "objectToActivateList": [
+        "_Worker_Shelf2_Section_3"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 136,
+      "matName": "Mat_Activate__Worker_Shelf2_Section_4",
+      "objectType": 11,
+      "objectTypeReq": 1300,
+      "objectToActivateList": [
+        "_Worker_Shelf2_Section_4"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 137,
+      "matName": "Mat_Activate__Worker_Shelf3_Section_1",
+      "objectType": 11,
+      "objectTypeReq": 80,
+      "objectToActivateList": [
+        "_Worker_Shelf3_Section_1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 138,
+      "matName": "Mat_Activate__Worker_Shelf3_Section_2",
+      "objectType": 11,
+      "objectTypeReq": 200,
+      "objectToActivateList": [
+        "_Worker_Shelf3_Section_2",
+        "Mat_Activate__Worker_Shelf4_Section_2"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 139,
+      "matName": "Mat_Activate__Worker_Shelf4_Section_2",
+      "objectType": 11,
+      "objectTypeReq": 220,
+      "objectToActivateList": [
+        "_Worker_Shelf4_Section_2"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    },
+    {
+      "sourceIndex": 140,
+      "matName": "Mat_Activate__Worker_Shelf_Section_1",
+      "objectType": 11,
+      "objectTypeReq": 30,
+      "objectToActivateList": [
+        "_Worker_Shelf_Section_1",
+        "Mat_Activate_S1_Expansion_2",
+        "Mat_Activate__Worker_Shelf2_Section_1"
+      ],
+      "objectToActivateDelays": [],
+      "objectToHighlight": "null",
+      "secondObjectToHighlight": "null"
+    }
+  ],
+  "duplicatesIgnored": [
+    {
+      "matName": "Mat_Activate_Houses",
+      "selectedFirst": {
+        "sourceIndex": 20,
+        "matName": "Mat_Activate_Houses",
+        "objectType": 120,
+        "objectTypeReq": 1,
+        "objectToActivateList": [
+          "HousesUnlockable"
+        ],
+        "objectToActivateDelays": [],
+        "objectToHighlight": "null",
+        "secondObjectToHighlight": "null"
+      },
+      "ignoredLaterIndex": 21,
+      "ignoredLater": {
+        "matName": "Mat_Activate_Houses",
+        "objectType": 120,
+        "objectTypeReq": 5,
+        "objectToActivateList": [
+          "HousesUnlockable"
+        ],
+        "objectToActivateDelays": [],
+        "objectToHighlight": "null",
+        "secondObjectToHighlight": "null"
+      }
+    },
+    {
+      "matName": "Mat_Activate_Houses (1)",
+      "selectedFirst": {
+        "sourceIndex": 18,
+        "matName": "Mat_Activate_Houses (1)",
+        "objectType": 120,
+        "objectTypeReq": 12,
+        "objectToActivateList": [
+          "House4Unlockable"
+        ],
+        "objectToActivateDelays": [],
+        "objectToHighlight": "null",
+        "secondObjectToHighlight": "null"
+      },
+      "ignoredLaterIndex": 33,
+      "ignoredLater": {
+        "matName": "Mat_Activate_Houses (1)",
+        "objectType": 120,
+        "objectTypeReq": 15,
+        "objectToActivateList": [
+          "OasisUnlockable"
+        ],
+        "objectToActivateDelays": [],
+        "objectToHighlight": "null",
+        "secondObjectToHighlight": "null"
+      }
+    },
+    {
+      "matName": "Mat_Activate_Park",
+      "selectedFirst": {
+        "sourceIndex": 34,
+        "matName": "Mat_Activate_Park",
+        "objectType": 120,
+        "objectTypeReq": 1,
+        "objectToActivateList": [
+          "ParkUnlockable"
+        ],
+        "objectToActivateDelays": [],
+        "objectToHighlight": "null",
+        "secondObjectToHighlight": "null"
+      },
+      "ignoredLaterIndex": 35,
+      "ignoredLater": {
+        "matName": "Mat_Activate_Park",
+        "objectType": 120,
+        "objectTypeReq": 1,
+        "objectToActivateList": [
+          "ParkUnlockable"
+        ],
+        "objectToActivateDelays": [],
+        "objectToHighlight": "null",
+        "secondObjectToHighlight": "null"
+      }
+    },
+    {
+      "matName": "Mat_Activate_Playground",
+      "selectedFirst": {
+        "sourceIndex": 82,
+        "matName": "Mat_Activate_Playground",
+        "objectType": 120,
+        "objectTypeReq": 1,
+        "objectToActivateList": [
+          "PlaygroundUnlockable"
+        ],
+        "objectToActivateDelays": [],
+        "objectToHighlight": "null",
+        "secondObjectToHighlight": "null"
+      },
+      "ignoredLaterIndex": 83,
+      "ignoredLater": {
+        "matName": "Mat_Activate_Playground",
+        "objectType": 120,
+        "objectTypeReq": 3,
+        "objectToActivateList": [
+          "PlaygroundUnlockable"
+        ],
+        "objectToActivateDelays": [],
+        "objectToHighlight": "null",
+        "secondObjectToHighlight": "null"
+      }
+    },
+    {
+      "matName": "Mat_Activate_School",
+      "selectedFirst": {
+        "sourceIndex": 94,
+        "matName": "Mat_Activate_School",
+        "objectType": 120,
+        "objectTypeReq": 5,
+        "objectToActivateList": [
+          "SchoolUnlockable"
+        ],
+        "objectToActivateDelays": [],
+        "objectToHighlight": "null",
+        "secondObjectToHighlight": "null"
+      },
+      "ignoredLaterIndex": 95,
+      "ignoredLater": {
+        "matName": "Mat_Activate_School",
+        "objectType": 120,
+        "objectTypeReq": 1,
+        "objectToActivateList": [
+          "SchoolUnlockable"
+        ],
+        "objectToActivateDelays": [],
+        "objectToHighlight": "null",
+        "secondObjectToHighlight": "null"
+      }
+    },
+    {
+      "matName": "Mat_Activate_Park (2)",
+      "selectedFirst": {
+        "sourceIndex": 19,
+        "matName": "Mat_Activate_Park (2)",
+        "objectType": 120,
+        "objectTypeReq": 6,
+        "objectToActivateList": [
+          "HouseUnlockable"
+        ],
+        "objectToActivateDelays": [],
+        "objectToHighlight": "null",
+        "secondObjectToHighlight": "null"
+      },
+      "ignoredLaterIndex": 112,
+      "ignoredLater": {
+        "matName": "Mat_Activate_Park (2)",
+        "objectType": 120,
+        "objectTypeReq": 8,
+        "objectToActivateList": [
+          "Skyscraper2Unlockable"
+        ],
+        "objectToActivateDelays": [],
+        "objectToHighlight": "null",
+        "secondObjectToHighlight": "null"
+      }
+    }
+  ]
+}

@@ -33,7 +33,11 @@ export class CheckoutRenderer {
 
     if (!original) return null;
 
-    const rotation = this.space.rotation(stationId, Quat.fromEuler(new Quat(), 0, original.yaw, 0));
+    const originalRotation = original.rotation
+      ? new Quat(...original.rotation)
+      : Quat.fromEuler(new Quat(), 0, original.yaw, 0);
+
+    const rotation = this.space.rotation(stationId, originalRotation);
 
     return { position: this.space.point(stationId, original.position), rotation };
   }

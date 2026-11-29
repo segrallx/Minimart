@@ -8,6 +8,7 @@ import {
   characterAction,
   characterClipRate,
   characterTransitionDuration,
+  characterRootPosition,
   carriedPlacement,
   customerHat,
 } from '../cocos-first/assets/scripts/CharacterPresentation.ts';
@@ -25,6 +26,47 @@ const workers = JSON.parse(
 );
 
 const exportedAnimator = { worker1: 19384, worker2: 19434, worker3: 19441, worker4: 19378 };
+
+test(
+  'customer visual origin restores the original model-parent offset without resizing attachments',
+  /** 用原推车世界矩阵反推导航根，再对照模型根世界矩阵，防止整组附件前移半单位。 */ () => {
+    const source = JSON.parse(
+      readFileSync(
+        new URL('../fidelity-audit/full-run/carry-geometry-evidence.json', import.meta.url),
+      ),
+    ).trolley;
+
+    // 原顾客导航根 Y180°，推车本地 z=3；模型共同父层本地 z=-0.5。
+    const trolley = source.sourceTransform.worldMatrixUnity;
+    const originalModel = source.customerModelRoot.worldMatrixUnity;
+
+    const entity = {
+      role: 'customer',
+      x: trolley[0][3],
+      z: trolley[2][3] + source.sourceTransform.position[2],
+      yaw: Math.PI,
+    };
+
+    assert.deepEqual(characterRootPosition(entity), [
+      originalModel[0][3],
+      originalModel[1][3],
+      -originalModel[2][3],
+    ]);
+
+    for (const yaw of [0, Math.PI / 2, Math.PI, (Math.PI * 3) / 2]) {
+      const origin = characterRootPosition({ role: 'customer', x: 12, y: 2, z: -7 }, yaw);
+      const dx = origin[0] - 12;
+      const dz = origin[2] - 7;
+
+      assert(Math.abs(Math.hypot(dx, dz) - 0.5) < 1e-9);
+      assert(Math.abs(dx * Math.sin(yaw) - dz * Math.cos(yaw) + 0.5) < 1e-9);
+      assert.equal(origin[1], 2);
+    }
+
+    for (const role of ['player', 'worker'])
+      assert.deepEqual(characterRootPosition({ role, x: 12, z: -7, yaw: 1 }), [12, 0, 7]);
+  },
+);
 
 test(
   'normal carry/locomotion and cashier blends preserve original fixed transition durations',

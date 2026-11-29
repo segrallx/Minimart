@@ -92,30 +92,31 @@ const all = /** 逐步解锁并雇佣全部可用内容，为所有 APK 槽位�
   }
 
   const browsing = game.state.customers.filter(
-    /** 筛出已获得货架槽位的顾客，检查超过容量者是否等待。 */ (c) => c.phase === 'browse',
+    /** 筛出已分配站位的顾客，核对原生槽满后仍允许共享站位。 */ (c) => c.phase === 'browse',
   );
 
-  assert.equal(browsing.length, 4);
+  assert.equal(browsing.length, 5);
 
   assert.equal(
     new Set(
       browsing.map(/** 提取货架槽位标识，以去重验证顾客不会占用同一位置。 */ (c) => c.shelfSlotId),
     ).size,
     4,
-    'each customer reserves a distinct original slot',
+    'first four customers fill the original slots before the fifth shares one',
   );
 
   const first = browsing[0];
 
   assert(
-    Math.abs(first.target.x - 24) < 1e-4 && Math.abs(first.target.z - 18.5) < 1e-4,
-    'first tomato customer walks to original right-side slot',
+    Math.abs(first.shelfRequestedPoint.x - 24) <= 1.0001 &&
+      Math.abs(first.shelfRequestedPoint.z - 18.5) <= 1.0001,
+    'first tomato customer uses the original right-side slot with native world X/Z jitter',
   );
 
   assert.equal(
     game.state.customers[4].phase,
-    'waiting',
-    'fifth customer waits instead of sharing a transaction slot',
+    'browse',
+    'native GetSlotTransformCanOverlap allows the fifth customer to share a slot',
   );
 
   const sales = [];
@@ -142,8 +143,8 @@ const all = /** 逐步解锁并雇佣全部可用内容，为所有 APK 槽位�
 
   console.log(
     [
-      'PASS tomato customers reserve distinct slots, visit the right side ',
-      'first and transact there',
+      'PASS tomato customers prefer free slots, reuse a slot when full, ',
+      'and transact at their actual jittered navigation point',
     ].join(''),
   );
 }

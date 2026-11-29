@@ -1,0 +1,61 @@
+{
+  "source": "My Mini Mart 1.89.5 / scene21 Big_Store_1",
+  "classicPreserved": true,
+  "counts": {
+    "stages": 97,
+    "jobs": 27,
+    "storePads": 124,
+    "excludedCityMap": 17,
+    "products": 17,
+    "inputStations": 16,
+    "inputSlots": 19,
+    "maxSlots": 23,
+    "hiringArrows": 27,
+    "exactWorkerOwnerIcons": 23
+  },
+  "products": [
+    "wheat",
+    "tomato",
+    "flour",
+    "sauce",
+    "bread",
+    "pizza",
+    "coffee",
+    "egg",
+    "milk",
+    "carrot",
+    "coffeeBag",
+    "coffeeCup",
+    "cola",
+    "butter",
+    "waterBottle",
+    "ketchup",
+    "mozzarella"
+  ],
+  "sectionNames": {
+    "1": "Produce",
+    "2": "General",
+    "4": "Cafe",
+    "3": "Pizzeria"
+  },
+  "nativeLockedText": "SectionCounterHelper.GetSectionName(sectionId) + \"\\nLevel \" + expansionId",
+  "lockedUIRules": {
+    "visible": "activation prerequisites reached",
+    "lockedBySection": "visible and required Section expansion incomplete",
+    "payable": "available only",
+    "paymentPunch": "amount change only; section gate redraw does not punch"
+  },
+  "sourceScripts": [
+    "scripts/export_big_store_pad_visuals.py",
+    "scripts/export_big_world_ui.py",
+    "scripts/export_big_upgrade_icons.py"
+  ],
+  "checks": {
+    "descriptorAndIconJoin": true,
+    "allProductOriginalSprites": true,
+    "scopedTests": 13,
+    "chineseCommentFiles": 14,
+    "chineseCommentFunctions": 238
+  },
+  "remainingVerification": "由主线程在真实 Cocos 构建中执行普通版/大店场景切换和手机横屏游玩；此报告不冒充浏览器视觉验收。"
+}

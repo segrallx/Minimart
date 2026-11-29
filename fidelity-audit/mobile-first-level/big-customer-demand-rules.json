@@ -1,0 +1,270 @@
+{
+  "apkVersion": "1.89.5",
+  "scene": "Big_Store_1 / level21",
+  "scope": "只读原生和序列化核验；不修改产品代码；以APK内置默认配置为准",
+  "activation": {
+    "scene": "Big_Store_1 / level21",
+    "nativeLibrary": "work/native/lib/arm64-v8a/libil2cpp.so",
+    "nativeSHA256": "cc1f53c9e3f45c6b7a1b2744fef99b7a86487b451e240f5497438d1fd24a6707",
+    "method": "CustomerManager.SetNextCustomerDemand",
+    "rva": "0x2076c90",
+    "remoteConfigCall": {
+      "global": "0x48db7d0",
+      "metadataUsageKind": "MethodRef",
+      "methodSpecIndex": 10039,
+      "methodDefIndex": 40159,
+      "methodDefName": "get_Value",
+      "classInstIndex": 808,
+      "genericType": "__Funflare.Scripts.RemoteConfigsSO.RC_PatienceTimerData",
+      "genericTypeDefIndex": 5876,
+      "genericIl2CppType": "0x4aa9138"
+    },
+    "activation": "(RC_PatienceTimerData.isEnabled && martIndex >= reactivePatienceStartingMart) || DecorDatabase.IsDecorMenuEnabled(SceneName)",
+    "martIndex": "MartOrder.IndexOfSceneName(VirtualName)+1",
+    "apkDefault": {
+      "isEnabled": true,
+      "reactivePatienceStartingMart": 1,
+      "customerItemWaitTime": 3,
+      "customerItemPatienceTime": 10
+    },
+    "resultForFirstMart": "SetProceduralDemand from the first customer; serialized legacy thresholds do not control default branch",
+    "scope": "APK bundled default config; no claim about live server override",
+    "evidence": [
+      "../camera-state/remote-config-decoded.json",
+      "big-customer-demand-selection-native.txt",
+      "big-demand-activation-native.txt"
+    ]
+  },
+  "legacyOrders": {
+    "count": 61,
+    "defaultBranchUsesOrders": false,
+    "emptyAvailableListFallbackOrder": {
+      "types": [
+        1
+      ],
+      "required": [
+        1
+      ],
+      "componentId": 38456
+    },
+    "serializedThresholds": {
+      "basicDemandUpToIndex": 34,
+      "startProceduralFromIndex": 45,
+      "startCodeProceduralFromIndex": 61
+    },
+    "evidence": "big-legacy-authored-demands.json"
+  },
+  "eligibility": {
+    "rule": "exists unlocked registered FactoryController for type AND exists unlocked ShelfController for type",
+    "factoryOutputField": "FactoryController+0xa8",
+    "factoryUnlockedField": "+0xf0",
+    "shelfUnlockedField": "+0xa4",
+    "stockRequired": false,
+    "recipeRequired": false,
+    "directSectionGate": false,
+    "directProduceLevelGate": false,
+    "indirectSectionGate": "Section/expansion/produce unlocks determine whether source and shelf isUnlocked; no separate Section/ProduceLevel test in demand generation",
+    "periodicCacheSeconds": 10,
+    "periodicRefreshCondition": "cache null or empty or Time.time > cacheExpiry",
+    "periodicTypeOrder": "enum ascending 0..140",
+    "immediateRegistration": [
+      "RegisterFactoryUnlock",
+      "RegisterShelfUnlock"
+    ],
+    "immediateRegistrationRule": "if counterpart unlocked and type absent, append to cached list, do not sort",
+    "includeSubclassNote": "AutoProduce, InputProduce, Animal and AutoHarvester are factory sources, not recipe-only stations",
+    "soda59": {
+      "sourceComponentId": 41059,
+      "class": "FactoryAutoHarvester",
+      "path": "/BigMart01/Section_3/S3_Expansion_1/stations/DeliveryTruck_Cola",
+      "outputType": 59,
+      "note": "NPC agent identified serialized factory inheritance; earlier 63 Produce/Animal scan missed this subclass"
+    },
+    "coffeeCorrection": {
+      "type9": "FactoryAutoProduceController Coffee raw field",
+      "type20": "FactoryInputProduceController CoffeeGrinder input9"
+    },
+    "waterBottle77": "FactoryAutoProduceController42385 Plant_Water"
+  },
+  "proceduralSelection": {
+    "initialCount": "K = copied available list length",
+    "zeroCandidates": "copy original customerDemands[0] type/quantity arrays; no procedural counter increment",
+    "drawTypeCount": "n = Random.Range(1,min(K,5)+1), integer max exclusive",
+    "quantityUpperBoundExclusive": {
+      "n1": 3,
+      "n2": 3,
+      "n3": 4,
+      "n4": 4,
+      "n5": 3
+    },
+    "quantityBasedOn": "original drawn n before quota filtering, not final output type count",
+    "pressureLoop": "indices K-1 down to1; index0 always retained",
+    "pressureReset": "if failedRequests[type]>=6, set failedRequests[type]=0 and currentObjectTypeDemand[type]=0",
+    "quotaFilter": "if currentObjectTypeDemand[type]>=quota[type], remove type and increment failedRequests[type]",
+    "draw": "up to n draws: choose uniform remaining index, remove chosen type, increment currentObjectTypeDemand[type] by1, append type and Random.Range(1,quantityUpperBoundExclusive)",
+    "distinctTypes": true,
+    "actualCount": "min(n,remaining candidate count); break immediately when remaining list empty",
+    "counterUnit": "number of active assigned orders containing this type, not units requested",
+    "quantityBranchProof": [
+      "0x2075d94..0x2075da4 derives n>=3 upper4",
+      "0x2076010..0x2076018 overrides n==5 upper3",
+      "0x20760e0..0x20760ec draws quantity"
+    ]
+  },
+  "completion": {
+    "callSite": "CustomerAgentController.<PickUpBox>b__79_3 payment callback",
+    "paidFull": "decrement currentObjectTypeDemand once per original type",
+    "paidPartial": "RefreshRequiredDemandCount changes qty only; decrement all original types even qty0",
+    "emptyTurnBack": "no CompletedDemand and no counter decrement",
+    "counterClamp": false,
+    "fallbackBoundary": "fallback assignment adds no count, but native CompletedDemand still decrements; negative count is possible if such customer later pays",
+    "legacyIndex": "normal completed order advances currentDemandIndex; help/unachievable does not; unachievable completion decrements pressure and may reset temporaryDemandIndex"
+  },
+  "routing": {
+    "commodityOrder": "MatCustomer.GetNextObjectTypeDemand reads objectTypeList[currentDemandIndex], no random remaining commodity choice",
+    "shelfFilter": "matching type and isUnlocked",
+    "unequalStockAmongMultipleShelves": "RequestShelfWithTheMostItems selects greatest shelf.storage.Count",
+    "equalStockOrSingleShelf": "GetShelfControllerForObjectType default forCPIVideo=false selects first matching unlocked shelf in original serialized order",
+    "stockEligibility": "stock affects destination preference only, not procedural product availability"
+  },
+  "quotaCatalog": [
+    {
+      "runtimeIndex": 0,
+      "name": "Wheat",
+      "demandQuota": 6,
+      "componentId": 38434,
+      "rawSHA256": "fbabf242760c14a7b215c85e550069532976ae61c829e5ed7e1f2646939e1c71"
+    },
+    {
+      "runtimeIndex": 1,
+      "name": "Tomato",
+      "demandQuota": 6,
+      "componentId": 38372,
+      "rawSHA256": "75fc8246b73967c2c9249d750ea0a447377c263db5497b3977ba5fb7138cf666"
+    },
+    {
+      "runtimeIndex": 2,
+      "name": "FlourBag",
+      "demandQuota": 4,
+      "componentId": 38516,
+      "rawSHA256": "1d747ef488daaf354d09f1d7b715bcdb2762a637f526d0a66fc733e1e573b6a8"
+    },
+    {
+      "runtimeIndex": 3,
+      "name": "TomatoSauce",
+      "demandQuota": 4,
+      "componentId": 38504,
+      "rawSHA256": "29ad2ee44c9a455810ccc62db8a90b1415f279b2b07c62859018bbe6f03e1ed3"
+    },
+    {
+      "runtimeIndex": 6,
+      "name": "Bread",
+      "demandQuota": 3,
+      "componentId": 38422,
+      "rawSHA256": "4048bf52049145bb40b4016f43778b599296af12222062eb6a36703792fa117b"
+    },
+    {
+      "runtimeIndex": 7,
+      "name": "Pizza",
+      "demandQuota": 3,
+      "componentId": 38473,
+      "rawSHA256": "4741c6be14965b2dbf384149aee3461e7c300c51d52529464d012053b6cf9f56"
+    },
+    {
+      "runtimeIndex": 9,
+      "name": "Coffee",
+      "demandQuota": 6,
+      "componentId": 38419,
+      "rawSHA256": "82065a348e039ff3b9f76f677f7aecb35815b84b4c9e684992ee2941d7806941"
+    },
+    {
+      "runtimeIndex": 10,
+      "name": "Egg",
+      "demandQuota": 5,
+      "componentId": 38489,
+      "rawSHA256": "95accad0aaa4cbe5b13efcfd489505e6a1f1ea54e3ce1f66d696582d1507422a"
+    },
+    {
+      "runtimeIndex": 12,
+      "name": "Milk",
+      "demandQuota": 5,
+      "componentId": 38486,
+      "rawSHA256": "6066ef02047652dc080fb53982ddd1e0b0f5e591899e4ed7bfd51e91bbc0d0b7"
+    },
+    {
+      "runtimeIndex": 13,
+      "name": "Carrot",
+      "demandQuota": 6,
+      "componentId": 38453,
+      "rawSHA256": "3baf16f9d463468287728b5e9d6ffb73d9c4b28268139059ab19d09c5e43ac7e"
+    },
+    {
+      "runtimeIndex": 20,
+      "name": "CoffeeBag",
+      "demandQuota": 4,
+      "componentId": 38314,
+      "rawSHA256": "6383bc11471cf42c3c369f7950507e6659b0293408bc5f58c40801837cc418a9"
+    },
+    {
+      "runtimeIndex": 21,
+      "name": "CoffeeCup",
+      "demandQuota": 3,
+      "componentId": 38425,
+      "rawSHA256": "54545bf5e21a03fbd7c4e471d95ac86632425ba45f650ddd334dfa1d4ff75b42"
+    },
+    {
+      "runtimeIndex": 59,
+      "name": "Cola",
+      "demandQuota": 3,
+      "componentId": 42620,
+      "rawSHA256": "ce9c407d9ce3cd7fb1ab26005b64c9f5d961cebbff18130cb2ef507c14255f18"
+    },
+    {
+      "runtimeIndex": 75,
+      "name": "Butter",
+      "demandQuota": 4,
+      "componentId": 41877,
+      "rawSHA256": "4f941cb86a56f005bb10a252a7053845580576df0d3f3d08c14085e7f27a4c4f"
+    },
+    {
+      "runtimeIndex": 77,
+      "name": "WaterBottle",
+      "demandQuota": 5,
+      "componentId": 43520,
+      "rawSHA256": "6da16c51b30e10ffde93f340546c652bb19666caef639c5b923f9301f6035e31"
+    },
+    {
+      "runtimeIndex": 78,
+      "name": "Ketchup",
+      "demandQuota": 4,
+      "componentId": 39240,
+      "rawSHA256": "c0fc057db4bc52acb1afc556ff40355d64fe9f1ef8682d13661fcdd042a30ea7"
+    },
+    {
+      "runtimeIndex": 135,
+      "name": "Mozzarella",
+      "demandQuota": 5,
+      "componentId": 39226,
+      "rawSHA256": "0e97f007c5d90e4f200c1f01c5b6b2f05428b07e133886f047ddba266318f6e7"
+    }
+  ],
+  "quotaLookupRule": "MyObjectManager.GetDemandQuota uses myObjectList[objectType] runtime child order. Do not find by serialized MyObject.objectType because unused templates have duplicate enum fields.",
+  "evidence": [
+    "big-demand-activation-proof.json",
+    "big-customer-demand-selection-native.txt",
+    "big-demand-native.txt",
+    "big-factory-register-native.txt",
+    "big-shelf-register-native.txt",
+    "big-demand-completion-native.txt",
+    "big-shelf-choice-native.txt",
+    "big-product-quota-native.txt",
+    "big-product-demand-quotas.json",
+    "big-legacy-authored-demands.json",
+    "scene21-business-components.json"
+  ],
+  "limitations": [
+    "Does not prove active server remote-config override; bundled defaults audited.",
+    "FactoryAutoHarvester truck production/timing delegated to NPC auditor; this report covers demand eligibility.",
+    "Default shelf tie selection applies forCPIVideo=false; ad/CPI recording override not modeled."
+  ]
+}

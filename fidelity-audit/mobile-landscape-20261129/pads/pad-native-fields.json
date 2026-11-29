@@ -1,0 +1,1282 @@
+{
+  "MatActivateUI": {
+    "typeDef": 5202,
+    "parentTypeIndex": 25673,
+    "fields": [
+      {
+        "index": 20755,
+        "name": "IsMatActivateUIActive",
+        "typeIndex": 17224,
+        "typeBits": "0x80020016",
+        "attrs": 22,
+        "offset": "0x0"
+      },
+      {
+        "index": 20756,
+        "name": "cashTMP",
+        "typeIndex": 31674,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x20"
+      },
+      {
+        "index": 20757,
+        "name": "bindedController",
+        "typeIndex": 25184,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x28"
+      },
+      {
+        "index": 20758,
+        "name": "<previousStateBeforeHiding>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x30"
+      },
+      {
+        "index": 20759,
+        "name": "standardMat",
+        "typeIndex": 25230,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x38"
+      },
+      {
+        "index": 20760,
+        "name": "standardMat_v2",
+        "typeIndex": 25230,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x40"
+      },
+      {
+        "index": 20761,
+        "name": "detailedMat",
+        "typeIndex": 25230,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x48"
+      },
+      {
+        "index": 20762,
+        "name": "storeTileMat",
+        "typeIndex": 25230,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x50"
+      },
+      {
+        "index": 20763,
+        "name": "cityUnlockableMat",
+        "typeIndex": 25230,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x58"
+      },
+      {
+        "index": 20764,
+        "name": "currentMatUI",
+        "typeIndex": 25229,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x60"
+      },
+      {
+        "index": 20765,
+        "name": "completePurchaseGemRoot",
+        "typeIndex": 21421,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x68"
+      },
+      {
+        "index": 20766,
+        "name": "txtRequiredGemAmount",
+        "typeIndex": 31316,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x70"
+      },
+      {
+        "index": 20767,
+        "name": "_requiredGemAmount",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0x78"
+      },
+      {
+        "index": 20768,
+        "name": "_onPurchasedCallback",
+        "typeIndex": 15875,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x80"
+      }
+    ]
+  },
+  "MatUI": {
+    "typeDef": 5215,
+    "parentTypeIndex": 25673,
+    "fields": [
+      {
+        "index": 20855,
+        "name": "cashTMP",
+        "typeIndex": 31674,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x20"
+      },
+      {
+        "index": 20856,
+        "name": "_bindedController",
+        "typeIndex": 25183,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x28"
+      }
+    ]
+  },
+  "MatUINextMart": {
+    "typeDef": 5216,
+    "parentTypeIndex": 25228,
+    "fields": [
+      {
+        "index": 20857,
+        "name": "nextMartNameTMP",
+        "typeIndex": 31674,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x30"
+      }
+    ]
+  },
+  "MatUIText": {
+    "typeDef": 5217,
+    "parentTypeIndex": 25228,
+    "fields": [
+      {
+        "index": 20858,
+        "name": "matTypeTMP",
+        "typeIndex": 31674,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x30"
+      }
+    ]
+  },
+  "MatUI_V2": {
+    "typeDef": 5218,
+    "parentTypeIndex": 25228,
+    "fields": [
+      {
+        "index": 20859,
+        "name": "icon",
+        "typeIndex": 23795,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x30"
+      },
+      {
+        "index": 20860,
+        "name": "txtName",
+        "typeIndex": 31316,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x38"
+      }
+    ]
+  },
+  "MatActivateController": {
+    "typeDef": 5486,
+    "parentTypeIndex": 25181,
+    "fields": [
+      {
+        "index": 23138,
+        "name": "useV2MatUI",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0x6c"
+      },
+      {
+        "index": 23139,
+        "name": "hasVisualBlockedGround",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0x6d"
+      },
+      {
+        "index": 23140,
+        "name": "requirementTextSlot",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x70"
+      },
+      {
+        "index": 23141,
+        "name": "objectType",
+        "typeIndex": 25837,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x78"
+      },
+      {
+        "index": 23142,
+        "name": "objectTypeReq",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x7c"
+      },
+      {
+        "index": 23143,
+        "name": "objectToActivateList",
+        "typeIndex": 14732,
+        "typeBits": "0x1d0006",
+        "attrs": 6,
+        "offset": "0x80"
+      },
+      {
+        "index": 23144,
+        "name": "objectToDisableList",
+        "typeIndex": 14732,
+        "typeBits": "0x1d0006",
+        "attrs": 6,
+        "offset": "0x88"
+      },
+      {
+        "index": 23145,
+        "name": "delayForObjectToActivateList",
+        "typeIndex": 15079,
+        "typeBits": "0x1d0006",
+        "attrs": 6,
+        "offset": "0x90"
+      },
+      {
+        "index": 23146,
+        "name": "matActivateUIPos",
+        "typeIndex": 33078,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x98"
+      },
+      {
+        "index": 23147,
+        "name": "objectToHighlight",
+        "typeIndex": 21424,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0xa8"
+      },
+      {
+        "index": 23148,
+        "name": "secondObjectToHighlight",
+        "typeIndex": 21424,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0xb0"
+      },
+      {
+        "index": 23149,
+        "name": "matToBeCheckedList",
+        "typeIndex": 14913,
+        "typeBits": "0x1d0006",
+        "attrs": 6,
+        "offset": "0xb8"
+      },
+      {
+        "index": 23150,
+        "name": "arrowSlot",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0xc0"
+      },
+      {
+        "index": 23151,
+        "name": "arrowTransform",
+        "typeIndex": 32063,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0xc8"
+      },
+      {
+        "index": 23152,
+        "name": "enableArrowSlotWhenActivated",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0xd0"
+      },
+      {
+        "index": 23153,
+        "name": "matActivateIndex",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0xd4"
+      },
+      {
+        "index": 23154,
+        "name": "isUnlocked",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0xd8"
+      },
+      {
+        "index": 23155,
+        "name": "isCompletedAndShouldBeTurnedOff",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0xd9"
+      },
+      {
+        "index": 23156,
+        "name": "_theActivator",
+        "typeIndex": 21421,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0xe0"
+      },
+      {
+        "index": 23157,
+        "name": "CurrentScoreForAnim",
+        "typeIndex": 23989,
+        "typeBits": "0x80080004",
+        "attrs": 4,
+        "offset": "0xe8"
+      },
+      {
+        "index": 23158,
+        "name": "AnimDelay",
+        "typeIndex": 29050,
+        "typeBits": "0x800c0004",
+        "attrs": 4,
+        "offset": "0xec"
+      },
+      {
+        "index": 23159,
+        "name": "progressType",
+        "typeIndex": 27278,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0xf0"
+      },
+      {
+        "index": 23160,
+        "name": "matActivateUIInstance",
+        "typeIndex": 25172,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0xf8"
+      },
+      {
+        "index": 23161,
+        "name": "SaveKeyName",
+        "typeIndex": 29622,
+        "typeBits": "0xe0004",
+        "attrs": 4,
+        "offset": "0x100"
+      },
+      {
+        "index": 23162,
+        "name": "saveFileName",
+        "typeIndex": 29622,
+        "typeBits": "0xe0004",
+        "attrs": 4,
+        "offset": "0x108"
+      },
+      {
+        "index": 23163,
+        "name": "_vectorBelowGround",
+        "typeIndex": 33080,
+        "typeBits": "0x80110021",
+        "attrs": 33,
+        "offset": "0x110"
+      },
+      {
+        "index": 23164,
+        "name": "lastProgressNumber",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0x11c"
+      },
+      {
+        "index": 23165,
+        "name": "OriginalScale",
+        "typeIndex": 33077,
+        "typeBits": "0x80110004",
+        "attrs": 4,
+        "offset": "0x120"
+      },
+      {
+        "index": 23166,
+        "name": "currentSlotTransform",
+        "typeIndex": 32063,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x130"
+      },
+      {
+        "index": 23167,
+        "name": "enableTriggerEvent",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x138"
+      },
+      {
+        "index": 23168,
+        "name": "triggerEventName",
+        "typeIndex": 29620,
+        "typeBits": "0xe0001",
+        "attrs": 1,
+        "offset": "0x140"
+      },
+      {
+        "index": 23169,
+        "name": "triggerWaitingEventName",
+        "typeIndex": 29620,
+        "typeBits": "0xe0001",
+        "attrs": 1,
+        "offset": "0x148"
+      },
+      {
+        "index": 23170,
+        "name": "shouldUnlockEventEarly",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x150"
+      },
+      {
+        "index": 23171,
+        "name": "enableWaitingTriggerEvent",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x151"
+      },
+      {
+        "index": 23172,
+        "name": "isNewCashAnimActive",
+        "typeIndex": 17219,
+        "typeBits": "0x80020004",
+        "attrs": 4,
+        "offset": "0x152"
+      },
+      {
+        "index": 23173,
+        "name": "unlockSectionId",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x154"
+      },
+      {
+        "index": 23174,
+        "name": "unlockExpansionLevel",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x158"
+      },
+      {
+        "index": 23175,
+        "name": "forceDisableObjectToHighlight",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0x15c"
+      },
+      {
+        "index": 23176,
+        "name": "masterTemp",
+        "typeIndex": 25159,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x160"
+      },
+      {
+        "index": 23177,
+        "name": "<LastActivatedMatName>k__BackingField",
+        "typeIndex": 29625,
+        "typeBits": "0xe0011",
+        "attrs": 17,
+        "offset": "0x0"
+      }
+    ]
+  },
+  "MatController": {
+    "typeDef": 5490,
+    "parentTypeIndex": 25158,
+    "fields": [
+      {
+        "index": 23211,
+        "name": "SlotIndex",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x30"
+      },
+      {
+        "index": 23212,
+        "name": "<IsRequestingCash>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x34"
+      },
+      {
+        "index": 23213,
+        "name": "<IsRequestingBlueprints>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x35"
+      },
+      {
+        "index": 23214,
+        "name": "SlotControllerList",
+        "typeIndex": 15088,
+        "typeBits": "0x1d0004",
+        "attrs": 4,
+        "offset": "0x38"
+      },
+      {
+        "index": 23215,
+        "name": "currentProgress",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x40"
+      },
+      {
+        "index": 23216,
+        "name": "CurrentProgressForAnim",
+        "typeIndex": 23989,
+        "typeBits": "0x80080004",
+        "attrs": 4,
+        "offset": "0x44"
+      },
+      {
+        "index": 23217,
+        "name": "ObjectInputList",
+        "typeIndex": 10087,
+        "typeBits": "0x150006",
+        "attrs": 6,
+        "offset": "0x48"
+      },
+      {
+        "index": 23218,
+        "name": "<IsInputSlotFull>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x50"
+      },
+      {
+        "index": 23219,
+        "name": "OriginalScaleRequirementTMP",
+        "typeIndex": 33077,
+        "typeBits": "0x80110004",
+        "attrs": 4,
+        "offset": "0x54"
+      },
+      {
+        "index": 23220,
+        "name": "<matIndex>k__BackingField",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0x60"
+      },
+      {
+        "index": 23221,
+        "name": "<DisableCashReceiving>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x64"
+      },
+      {
+        "index": 23222,
+        "name": "InteractCanStartTime",
+        "typeIndex": 29050,
+        "typeBits": "0x800c0004",
+        "attrs": 4,
+        "offset": "0x68"
+      }
+    ]
+  },
+  "MatUnlockUpgradeController": {
+    "typeDef": 5503,
+    "parentTypeIndex": 25160,
+    "fields": [
+      {
+        "index": 23335,
+        "name": "cwRequirementInstance",
+        "typeIndex": 17461,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x168"
+      },
+      {
+        "index": 23336,
+        "name": "upgradeImage",
+        "typeIndex": 29298,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x170"
+      },
+      {
+        "index": 23337,
+        "name": "upgradeType",
+        "typeIndex": 29624,
+        "typeBits": "0xe0006",
+        "attrs": 6,
+        "offset": "0x178"
+      },
+      {
+        "index": 23338,
+        "name": "nextMartImageVariant",
+        "typeIndex": 29298,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x180"
+      },
+      {
+        "index": 23339,
+        "name": "isMartVariant",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x188"
+      }
+    ]
+  },
+  "MatActivateType": {
+    "typeDef": 5568,
+    "parentTypeIndex": 20461,
+    "fields": [
+      {
+        "index": 23994,
+        "name": "value__",
+        "typeIndex": 24007,
+        "typeBits": "0x80080606",
+        "attrs": 1542,
+        "offset": "0x10"
+      },
+      {
+        "index": 23995,
+        "name": "Standard",
+        "typeIndex": 25169,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 23996,
+        "name": "Plant",
+        "typeIndex": 25169,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 23997,
+        "name": "Shelf",
+        "typeIndex": 25169,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 23998,
+        "name": "Machine",
+        "typeIndex": 25169,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 23999,
+        "name": "Animal",
+        "typeIndex": 25169,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 24000,
+        "name": "StoreTile",
+        "typeIndex": 25169,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 24001,
+        "name": "NextMart",
+        "typeIndex": 25169,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 24002,
+        "name": "Cashier",
+        "typeIndex": 25169,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 24003,
+        "name": "Truck",
+        "typeIndex": 25169,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 24004,
+        "name": "CityUnlockable",
+        "typeIndex": 25169,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 24005,
+        "name": "StandartV2",
+        "typeIndex": 25169,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      }
+    ]
+  },
+  "<OnMatControllerUnlocked>d__35": {
+    "typeDef": 5704,
+    "parentTypeIndex": 33028,
+    "fields": [
+      {
+        "index": 24787,
+        "name": "<>1__state",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x10"
+      },
+      {
+        "index": 24788,
+        "name": "<>t__builder",
+        "typeIndex": 16630,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x18"
+      },
+      {
+        "index": 24789,
+        "name": "<>4__this",
+        "typeIndex": 32750,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x38"
+      },
+      {
+        "index": 24790,
+        "name": "<>u__1",
+        "typeIndex": 31414,
+        "typeBits": "0x80110001",
+        "attrs": 1,
+        "offset": "0x40"
+      }
+    ]
+  },
+  "<OnMatControllerUnlocked>d__11": {
+    "typeDef": 5715,
+    "parentTypeIndex": 33028,
+    "fields": [
+      {
+        "index": 24823,
+        "name": "<>1__state",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x10"
+      },
+      {
+        "index": 24824,
+        "name": "<>t__builder",
+        "typeIndex": 16630,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x18"
+      },
+      {
+        "index": 24825,
+        "name": "<>4__this",
+        "typeIndex": 32775,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x38"
+      },
+      {
+        "index": 24826,
+        "name": "<>u__1",
+        "typeIndex": 31414,
+        "typeBits": "0x80110001",
+        "attrs": 1,
+        "offset": "0x40"
+      }
+    ]
+  },
+  "ForwardShelfToCarMatController": {
+    "typeDef": 5721,
+    "parentTypeIndex": 28931,
+    "fields": []
+  },
+  "RC_MatActivateController": {
+    "typeDef": 5864,
+    "parentTypeIndex": 33028,
+    "fields": [
+      {
+        "index": 25411,
+        "name": "matName",
+        "typeIndex": 29624,
+        "typeBits": "0xe0006",
+        "attrs": 6,
+        "offset": "0x10"
+      },
+      {
+        "index": 25412,
+        "name": "objectType",
+        "typeIndex": 25837,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x18"
+      },
+      {
+        "index": 25413,
+        "name": "objectTypeReq",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x1c"
+      },
+      {
+        "index": 25414,
+        "name": "objectToActivateList",
+        "typeIndex": 15128,
+        "typeBits": "0x1d0006",
+        "attrs": 6,
+        "offset": "0x20"
+      },
+      {
+        "index": 25415,
+        "name": "objectToActivateDelays",
+        "typeIndex": 15079,
+        "typeBits": "0x1d0006",
+        "attrs": 6,
+        "offset": "0x28"
+      },
+      {
+        "index": 25416,
+        "name": "objectToHighlight",
+        "typeIndex": 29624,
+        "typeBits": "0xe0006",
+        "attrs": 6,
+        "offset": "0x30"
+      },
+      {
+        "index": 25417,
+        "name": "secondObjectToHighlight",
+        "typeIndex": 29624,
+        "typeBits": "0xe0006",
+        "attrs": 6,
+        "offset": "0x38"
+      }
+    ]
+  },
+  "<OnMatControllerUnlocked>d__31": {
+    "typeDef": 5946,
+    "parentTypeIndex": 33028,
+    "fields": [
+      {
+        "index": 25688,
+        "name": "<>1__state",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x10"
+      },
+      {
+        "index": 25689,
+        "name": "<>t__builder",
+        "typeIndex": 16630,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x18"
+      },
+      {
+        "index": 25690,
+        "name": "<>4__this",
+        "typeIndex": 26552,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x38"
+      },
+      {
+        "index": 25691,
+        "name": "matActivateController",
+        "typeIndex": 25162,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x40"
+      },
+      {
+        "index": 25692,
+        "name": "<condition>5__2",
+        "typeIndex": 26554,
+        "typeBits": "0x80110001",
+        "attrs": 1,
+        "offset": "0x48"
+      },
+      {
+        "index": 25693,
+        "name": "<endTime>5__3",
+        "typeIndex": 29048,
+        "typeBits": "0x800c0001",
+        "attrs": 1,
+        "offset": "0x68"
+      },
+      {
+        "index": 25694,
+        "name": "<>u__1",
+        "typeIndex": 41445,
+        "typeBits": "0x80110001",
+        "attrs": 1,
+        "offset": "0x6c"
+      }
+    ]
+  },
+  "<OnMatControllerUnlocked>d__6": {
+    "typeDef": 5968,
+    "parentTypeIndex": 33028,
+    "fields": [
+      {
+        "index": 25789,
+        "name": "<>1__state",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x10"
+      },
+      {
+        "index": 25790,
+        "name": "<>t__builder",
+        "typeIndex": 16630,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x18"
+      },
+      {
+        "index": 25791,
+        "name": "<waitFrame>5__2",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0x38"
+      },
+      {
+        "index": 25792,
+        "name": "<>u__1",
+        "typeIndex": 41445,
+        "typeBits": "0x80110001",
+        "attrs": 1,
+        "offset": "0x3c"
+      }
+    ]
+  },
+  "<OnMatControllerUnlocked>d__9": {
+    "typeDef": 6139,
+    "parentTypeIndex": 33028,
+    "fields": [
+      {
+        "index": 26413,
+        "name": "<>1__state",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x10"
+      },
+      {
+        "index": 26414,
+        "name": "<>t__builder",
+        "typeIndex": 16630,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x18"
+      },
+      {
+        "index": 26415,
+        "name": "<waitUntilFrame>5__2",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0x38"
+      },
+      {
+        "index": 26416,
+        "name": "<>u__1",
+        "typeIndex": 41445,
+        "typeBits": "0x80110001",
+        "attrs": 1,
+        "offset": "0x3c"
+      }
+    ]
+  },
+  "MatActivateIconFinder": {
+    "typeDef": 6165,
+    "parentTypeIndex": 26209,
+    "fields": []
+  },
+  "MatActivateIconSceneHandler": {
+    "typeDef": 6166,
+    "parentTypeIndex": 25673,
+    "fields": [
+      {
+        "index": 26466,
+        "name": "pfMatActivateIcon",
+        "typeIndex": 25166,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x20"
+      },
+      {
+        "index": 26467,
+        "name": "shelfSprite",
+        "typeIndex": 29297,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x28"
+      },
+      {
+        "index": 26468,
+        "name": "tileExpand",
+        "typeIndex": 29297,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x30"
+      },
+      {
+        "index": 26469,
+        "name": "workerSprite",
+        "typeIndex": 29297,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x38"
+      },
+      {
+        "index": 26470,
+        "name": "cashierSprite",
+        "typeIndex": 29297,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x40"
+      },
+      {
+        "index": 26471,
+        "name": "chefSprite",
+        "typeIndex": 29297,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x48"
+      }
+    ]
+  },
+  "MatActivateNewVisual": {
+    "typeDef": 6168,
+    "parentTypeIndex": 25673,
+    "fields": [
+      {
+        "index": 26472,
+        "name": "txtRemainingAmount",
+        "typeIndex": 31316,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x20"
+      },
+      {
+        "index": 26473,
+        "name": "txtUnlockZoneName",
+        "typeIndex": 31316,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x28"
+      },
+      {
+        "index": 26474,
+        "name": "txtSectionLockedText",
+        "typeIndex": 31316,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x30"
+      },
+      {
+        "index": 26475,
+        "name": "rootLocked",
+        "typeIndex": 21421,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x38"
+      },
+      {
+        "index": 26476,
+        "name": "rootActive",
+        "typeIndex": 21421,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x40"
+      },
+      {
+        "index": 26477,
+        "name": "image",
+        "typeIndex": 23795,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x48"
+      },
+      {
+        "index": 26478,
+        "name": "shelfIcon",
+        "typeIndex": 23795,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x50"
+      },
+      {
+        "index": 26479,
+        "name": "shelfBackground",
+        "typeIndex": 23795,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x58"
+      },
+      {
+        "index": 26480,
+        "name": "_matActivateController",
+        "typeIndex": 25161,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x60"
+      },
+      {
+        "index": 26481,
+        "name": "_prevRequiredMoneyCount",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0x68"
+      },
+      {
+        "index": 26482,
+        "name": "_sectionCounterHelper",
+        "typeIndex": 28639,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x70"
+      },
+      {
+        "index": 26483,
+        "name": "_isSectionLocked",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x78"
+      },
+      {
+        "index": 26484,
+        "name": "_nextSectionUpdateCheck",
+        "typeIndex": 29048,
+        "typeBits": "0x800c0001",
+        "attrs": 1,
+        "offset": "0x7c"
+      },
+      {
+        "index": 26485,
+        "name": "_validHighlightTime",
+        "typeIndex": 29048,
+        "typeBits": "0x800c0001",
+        "attrs": 1,
+        "offset": "0x80"
+      }
+    ]
+  },
+  "ES3UserType_MatActivateController": {
+    "typeDef": 6387,
+    "parentTypeIndex": 19828,
+    "fields": [
+      {
+        "index": 27194,
+        "name": "Instance",
+        "typeIndex": 19893,
+        "typeBits": "0x120016",
+        "attrs": 22,
+        "offset": "0x0"
+      }
+    ]
+  },
+  "ES3UserType_MatActivateControllerArray": {
+    "typeDef": 6388,
+    "parentTypeIndex": 19819,
+    "fields": [
+      {
+        "index": 27195,
+        "name": "Instance",
+        "typeIndex": 19893,
+        "typeBits": "0x120016",
+        "attrs": 22,
+        "offset": "0x0"
+      }
+    ]
+  },
+  "ES3UserType_MatUnlockUpgradeController": {
+    "typeDef": 6395,
+    "parentTypeIndex": 19828,
+    "fields": [
+      {
+        "index": 27202,
+        "name": "Instance",
+        "typeIndex": 19893,
+        "typeBits": "0x120016",
+        "attrs": 22,
+        "offset": "0x0"
+      }
+    ]
+  },
+  "ES3UserType_MatUnlockUpgradeControllerArray": {
+    "typeDef": 6396,
+    "parentTypeIndex": 19819,
+    "fields": [
+      {
+        "index": 27203,
+        "name": "Instance",
+        "typeIndex": 19893,
+        "typeBits": "0x120016",
+        "attrs": 22,
+        "offset": "0x0"
+      }
+    ]
+  }
+}

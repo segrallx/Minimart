@@ -1,5 +1,4 @@
 import type { SimulationContext } from './SimulationTypes.ts';
-import { PRODUCTS } from '../level/LevelDefaults.ts';
 
 /** 独立于渲染器和引擎的作物生长与配方生产规则。 */
 export class ProductionSystem {
@@ -10,6 +9,68 @@ export class ProductionSystem {
     this.game = game;
   }
 
+  /** 复现可乐车免费循环：首次等一秒、出车计入生产期、固定回程和逐件卸货，满地面槽暂停。 */
+  private updateDelivery(station: any, dt: number): void {
+    if (!station.deliveryPhase) {
+      station.deliveryPhase = 'hold';
+      station.deliveryPhaseClock = 0;
+      station.deliveryCycleClock = 0;
+      station.deliveryDropClock = 0;
+      station.deliveryLoad = 0;
+      station.deliveryLoadCapacity ??= 8 + 2 * (station.currentFactoryLevel || 0);
+    }
+
+    const phase = station.deliveryPhase;
+
+    station.deliveryPhaseClock += dt;
+
+    if (phase === 'hold' || phase === 'departure' || phase === 'producing')
+      station.deliveryCycleClock += dt;
+
+    if (phase === 'hold' && station.deliveryPhaseClock + 1e-7 >= 1) {
+      station.deliveryPhase = 'departure';
+      station.deliveryPhaseClock -= 1;
+    } else if (phase === 'departure' && station.deliveryPhaseClock + 1e-7 >= 2.5) {
+      station.deliveryLoad = station.deliveryLoadCapacity;
+      station.deliveryPhase = 'producing';
+      station.deliveryPhaseClock = 0;
+    } else if (phase === 'return' && station.deliveryPhaseClock + 1e-7 >= 2.5) {
+      station.deliveryPhase = 'ready';
+      station.deliveryPhaseClock = 0;
+      station.deliveryDropClock = 0;
+    } else if (phase === 'ready') {
+      if (station.deliveryLoad > 0 && station.stock < station.capacity) {
+        station.deliveryDropClock += dt;
+
+        if (station.deliveryDropClock + 1e-7 >= Math.fround(0.2)) {
+          station.deliveryDropClock = 0;
+          station.deliveryLoad--;
+          station.stock++;
+          this.game.state.stats.produced++;
+
+          this.game._emit('produced', `${this.game.product(station.product).name} 到货`, {
+            product: station.product,
+            to: station,
+          });
+        }
+      } else station.deliveryDropClock = 0;
+
+      if (station.deliveryLoad === 0) {
+        station.deliveryPhase = 'departure';
+        station.deliveryPhaseClock = 0;
+        station.deliveryCycleClock = 0;
+      }
+    }
+
+    if (
+      (station.deliveryPhase === 'departure' || station.deliveryPhase === 'producing') &&
+      station.deliveryCycleClock + 1e-7 >= station.duration
+    ) {
+      station.deliveryPhase = 'return';
+      station.deliveryPhaseClock = 0;
+    }
+  }
+
   /** 推进启用设施的生长和加工；满仓暂停补产，配方齐备后扣料并完成单次产出。 */
   updateProduction(dt: number) {
     const game = this.game;
@@ -17,12 +78,16 @@ export class ProductionSystem {
     for (const s of game.state.stations) {
       if (!s.active) continue;
 
-      if (s.kind === 'plant') {
+      if (s.kind === 'delivery') {
+        this.updateDelivery(s, dt);
+      } else if (s.kind === 'plant') {
         if (s.stock < s.capacity) {
           s.regrow += dt;
 
           if (
-            s.regrow >= (s.product === 'wheat' ? game.config.wheatRegrow : game.config.plantRegrow)
+            s.regrow >=
+            (s.regrowDuration ??
+              (s.product === 'wheat' ? game.config.wheatRegrow : game.config.plantRegrow))
           ) {
             s.regrow = 0;
             s.stock++;
@@ -52,7 +117,7 @@ export class ProductionSystem {
             s.processing = false;
             game.state.stats.produced++;
 
-            game._emit('produced', `${PRODUCTS[s.product].name} 完成`, {
+            game._emit('produced', `${game.product(s.product).name} 完成`, {
               product: s.product,
               to: s,
             });

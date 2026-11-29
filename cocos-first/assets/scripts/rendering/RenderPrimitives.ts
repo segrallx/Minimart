@@ -122,8 +122,33 @@ const FACILITY_NAMES: Record<string, string> = {
   Plant_Tomato: 'tomato1',
 };
 
-/** 把 APK 层级路径映射到模拟设施标识，支持带编号的番茄和小麦植株。 */
-export function sourceFacilityId(path: string): string | null {
+/** 优先按显式设施与完整源路径绑定；旧店缺少元数据时保留原短名规则。 */
+export function sourceFacilityId(
+  path: string,
+  extras?: { facilityId?: string | null; sourceRoot?: string },
+  sourceRoots: Record<string, string> = {},
+): string | null {
+  if (extras && Object.prototype.hasOwnProperty.call(extras, 'facilityId'))
+    return extras.facilityId || null;
+
+  const normalized = '/' + path.replace(/^\/+|\/+$/g, '');
+  let match: string | null = null;
+  let matchedLength = -1;
+
+  for (const [root, id] of Object.entries(sourceRoots)) {
+    const sourceRoot = '/' + root.replace(/^\/+|\/+$/g, '');
+
+    if (
+      sourceRoot.length > matchedLength &&
+      (normalized === sourceRoot || normalized.startsWith(sourceRoot + '/'))
+    ) {
+      match = id;
+      matchedLength = sourceRoot.length;
+    }
+  }
+
+  if (match) return match;
+
   const name = path.split('/')[2];
 
   if (FACILITY_NAMES[name]) return FACILITY_NAMES[name];

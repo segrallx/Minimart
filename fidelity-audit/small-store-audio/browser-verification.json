@@ -1,0 +1,60 @@
+{
+  "before": {
+    "scene": "store01-classic",
+    "audio": true,
+    "music": false,
+    "size": [
+      844,
+      390
+    ]
+  },
+  "playing": {
+    "state": "running",
+    "loop": true,
+    "duration": 120.048,
+    "rms": 0.030394518390966324,
+    "buffers": [
+      "tap",
+      "bgm"
+    ]
+  },
+  "musicOff": {
+    "source": false,
+    "sound": true,
+    "music": false
+  },
+  "soundOff": {
+    "gain": 0,
+    "music": true
+  },
+  "paused": {
+    "paused": true,
+    "music": false
+  },
+  "final": {
+    "scene": "store01-classic",
+    "buffers": [
+      "tap",
+      "bgm",
+      "collect",
+      "stock",
+      "payment",
+      "box-pop",
+      "cash",
+      "unlock"
+    ],
+    "context": "running",
+    "music": true,
+    "settings": {
+      "sound": true,
+      "music": true
+    },
+    "canvas": {
+      "width": 844,
+      "height": 390
+    }
+  },
+  "errors": [
+    "Failed to load resource: net::ERR_CONNECTION_RESET"
+  ]
+}

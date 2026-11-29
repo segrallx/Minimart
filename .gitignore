@@ -75,5 +75,8 @@ node_modules/
 /fidelity-audit/editor/runtime-fixture-snapshot.json
 # 一次性拆包探针留在本地；可维护导出工具统一放在 scripts 和 character-tools。
 /fidelity-audit/**/*.py
+/fidelity-audit/**/*.mjs
+/fidelity-audit/**/*.cjs
+/fidelity-audit/**/*.js
 
 .ruff_cache/

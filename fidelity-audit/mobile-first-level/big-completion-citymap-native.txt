@@ -1,0 +1,462 @@
+
+### .MatNextMartMenucontroller {'index': 35504, 'name': 'OnPressGoToNextMart', 'token': 100664464, 'nargs': 0, 'returnType': 33261, 'rva': 33713676, 'offset': 33697292}
+0x2026e0c stp x30, x19, [sp, #-0x10]! 
+0x2026e10 mov x19, x0 
+0x2026e14 ldr x0, [x0, #0x20] 
+0x2026e18 cbz x0, #0x2026e4c 
+0x2026e1c ldr x8, [x0] 
+0x2026e20 ldr x9, [x8, #0x238] 
+0x2026e24 ldr x1, [x8, #0x240] 
+0x2026e28 blr x9 
+0x2026e2c mov x0, x19 
+0x2026e30 mov x1, xzr 
+0x2026e34 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x2026e38 cbz x0, #0x2026e4c 
+0x2026e3c mov w1, wzr 
+0x2026e40 mov x2, xzr 
+0x2026e44 ldp x30, x19, [sp], #0x10 
+0x2026e48 b #0x436f57c UnityEngine.GameObject.SetActive
+0x2026e4c bl #0x1daefac 
+
+### .MatNextMartMenucontroller {'index': 35506, 'name': 'OnEnable', 'token': 100664466, 'nargs': 0, 'returnType': 33261, 'rva': 33713780, 'offset': 33697396}
+0x2026e74 str x30, [sp, #-0x20]! 
+0x2026e78 stp x20, x19, [sp, #0x10] 
+0x2026e7c adrp x20, #0x4bf2000 
+0x2026e80 mov x19, x0 
+0x2026e84 ldrb w8, [x20, #0x6e] 
+0x2026e88 tbnz w8, #0, #0x2026ea0 
+0x2026e8c adrp x0, #0x48d1000 
+0x2026e90 ldr x0, [x0, #0xee8] 
+0x2026e94 bl #0x1daed30 
+0x2026e98 mov w8, #1 
+0x2026e9c strb w8, [x20, #0x6e] 
+0x2026ea0 ldr x0, [x19, #0x28] 
+0x2026ea4 cbz x0, #0x2026ee4 
+0x2026ea8 movi d0, #0000000000000000 
+0x2026eac adrp x20, #0x48d1000 
+0x2026eb0 mov x1, xzr 
+0x2026eb4 ldr x20, [x20, #0xee8] 
+0x2026eb8 bl #0x463187c 
+0x2026ebc fmov s0, #1.00000000 
+0x2026ec0 fmov s1, #0.25000000 
+0x2026ec4 ldr x0, [x19, #0x28] 
+0x2026ec8 mov x1, xzr 
+0x2026ecc bl #0x1f05258 
+0x2026ed0 ldr x2, [x20] 
+0x2026ed4 ldp x20, x19, [sp, #0x10] 
+0x2026ed8 mov w1, #1 
+0x2026edc ldr x30, [sp], #0x20 
+0x2026ee0 b #0x27e9918 
+0x2026ee4 bl #0x1daefac 
+
+### .MatUINextMart {'index': 35575, 'name': 'Start', 'token': 100664535, 'nargs': 0, 'returnType': 33261, 'rva': 33719412, 'offset': 33703028}
+0x2028474 stp x30, x21, [sp, #-0x20]! 
+0x2028478 stp x20, x19, [sp, #0x10] 
+0x202847c adrp x20, #0x4bf2000 
+0x2028480 adrp x21, #0x48d1000 
+0x2028484 mov x19, x0 
+0x2028488 ldrb w8, [x20, #0x85] 
+0x202848c ldr x21, [x21, #0x2a8] 
+0x2028490 tbnz w8, #0, #0x20284a8 
+0x2028494 adrp x0, #0x48d1000 
+0x2028498 ldr x0, [x0, #0x2a8] 
+0x202849c bl #0x1daed30 
+0x20284a0 mov w8, #1 
+0x20284a4 strb w8, [x20, #0x85] 
+0x20284a8 ldr x8, [x21] 
+0x20284ac ldr x8, [x8, #0xb8] 
+0x20284b0 ldr x0, [x8] 
+0x20284b4 cbz x0, #0x20284e8 
+0x20284b8 ldr x19, [x19, #0x30] 
+0x20284bc mov x1, xzr 
+0x20284c0 bl #0x1f33c4c .GameManager.GetNextMartName
+0x20284c4 cbz x19, #0x20284e8 
+0x20284c8 ldr x8, [x19] 
+0x20284cc mov x1, x0 
+0x20284d0 mov x0, x19 
+0x20284d4 ldp x20, x19, [sp, #0x10] 
+0x20284d8 ldr x2, [x8, #0x560] 
+0x20284dc ldr x3, [x8, #0x558] 
+0x20284e0 ldp x30, x21, [sp], #0x20 
+0x20284e4 br x3 
+0x20284e8 bl #0x1daefac 
+
+### .CityMapActivateController {'index': 35747, 'name': 'SetUnlocked', 'token': 100664707, 'nargs': 1, 'returnType': 33261, 'rva': 33747748, 'offset': 33731364}
+0x202f324 stp x30, x19, [sp, #-0x10]! 
+0x202f328 mov w19, w1 
+0x202f32c strb w1, [x0, #0xd8] 
+0x202f330 strb w1, [x0, #0x20] 
+0x202f334 mov x1, xzr 
+0x202f338 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x202f33c cbz x0, #0x202f350 
+0x202f340 and w1, w19, #1 
+0x202f344 mov x2, xzr 
+0x202f348 ldp x30, x19, [sp], #0x10 
+0x202f34c b #0x436f57c UnityEngine.GameObject.SetActive
+0x202f350 bl #0x1daefac 
+
+### .CityMapActivateController {'index': 35748, 'name': 'OnExtraAwake', 'token': 100664708, 'nargs': 0, 'returnType': 33261, 'rva': 33747796, 'offset': 33731412}
+0x202f354 str x30, [sp, #-0x20]! 
+0x202f358 stp x20, x19, [sp, #0x10] 
+0x202f35c adrp x20, #0x4bf2000 
+0x202f360 mov x19, x0 
+0x202f364 ldrb w8, [x20, #0xd0] 
+0x202f368 tbnz w8, #0, #0x202f380 
+0x202f36c adrp x0, #0x48da000 
+0x202f370 ldr x0, [x0, #0x1b0] 
+0x202f374 bl #0x1daed30 
+0x202f378 mov w8, #1 
+0x202f37c strb w8, [x20, #0xd0] 
+0x202f380 mov x0, x19 
+0x202f384 mov x1, xzr 
+0x202f388 bl #0x436addc UnityEngine.Component.get_transform
+0x202f38c cbz x0, #0x202f45c 
+0x202f390 mov x1, xzr 
+0x202f394 bl #0x437e460 UnityEngine.Transform.get_parent
+0x202f398 cbz x0, #0x202f45c 
+0x202f39c adrp x20, #0x48da000 
+0x202f3a0 mov x1, xzr 
+0x202f3a4 ldr x20, [x20, #0x1b0] 
+0x202f3a8 bl #0x4375888 UnityEngine.Object.get_name
+0x202f3ac mov x1, x0 
+0x202f3b0 str x0, [x19, #0x100] 
+0x202f3b4 add x0, x19, #0x100 
+0x202f3b8 bl #0x1daecd4 
+0x202f3bc ldr x0, [x20] 
+0x202f3c0 ldr w8, [x0, #0xe4] 
+0x202f3c4 cbnz w8, #0x202f3d0 
+0x202f3c8 bl #0x1daee80 
+0x202f3cc ldr x0, [x20] 
+0x202f3d0 ldr x8, [x0, #0xb8] 
+0x202f3d4 add x0, x19, #0x108 
+0x202f3d8 ldr x1, [x8] 
+0x202f3dc str x1, [x19, #0x108] 
+0x202f3e0 bl #0x1daecd4 
+0x202f3e4 mov x0, x19 
+0x202f3e8 mov x1, xzr 
+0x202f3ec bl #0x436addc UnityEngine.Component.get_transform
+0x202f3f0 cbz x0, #0x202f45c 
+0x202f3f4 mov x1, xzr 
+0x202f3f8 bl #0x437f24c UnityEngine.Transform.get_localScale
+0x202f3fc ldr x8, [x19] 
+0x202f400 str s0, [x19, #0x120] 
+0x202f404 mov x0, x19 
+0x202f408 str s1, [x19, #0x124] 
+0x202f40c str s2, [x19, #0x128] 
+0x202f410 ldr x9, [x8, #0x218] 
+0x202f414 ldr x1, [x8, #0x220] 
+0x202f418 blr x9 
+0x202f41c ldr s0, [x19, #0x40] 
+0x202f420 ldr s1, [x19, #0x7c] 
+0x202f424 mov x0, x19 
+0x202f428 scvtf s0, s0 
+0x202f42c scvtf s1, s1 
+0x202f430 fdiv s0, s0, s1 
+0x202f434 bl #0x202f460 .CityMapActivateController.SetPercent
+0x202f438 ldr x0, [x19, #0x168] 
+0x202f43c cbz x0, #0x202f45c 
+0x202f440 ldr x8, [x0] 
+0x202f444 ldr x1, [x19, #0x178] 
+0x202f448 ldp x20, x19, [sp, #0x10] 
+0x202f44c ldr x2, [x8, #0x560] 
+0x202f450 ldr x3, [x8, #0x558] 
+0x202f454 ldr x30, [sp], #0x20 
+0x202f458 br x3 
+0x202f45c bl #0x1daefac 
+
+### .CityMapActivateController {'index': 35749, 'name': 'StartMethod', 'token': 100664709, 'nargs': 0, 'returnType': 33261, 'rva': 33748336, 'offset': 33731952}
+0x202f570 str x30, [sp, #-0x30]! 
+0x202f574 stp x22, x21, [sp, #0x10] 
+0x202f578 stp x20, x19, [sp, #0x20] 
+0x202f57c adrp x20, #0x4bf2000 
+0x202f580 adrp x21, #0x48d1000 
+0x202f584 mov x19, x0 
+0x202f588 ldrb w8, [x20, #0xd1] 
+0x202f58c ldr x21, [x21, #0xa98] 
+0x202f590 tbnz w8, #0, #0x202f5d8 
+0x202f594 adrp x0, #0x48cc000 
+0x202f598 ldr x0, [x0, #0x538] 
+0x202f59c bl #0x1daed30 
+0x202f5a0 adrp x0, #0x48d1000 
+0x202f5a4 ldr x0, [x0, #0x2a8] 
+0x202f5a8 bl #0x1daed30 
+0x202f5ac adrp x0, #0x48d1000 
+0x202f5b0 ldr x0, [x0, #0xa98] 
+0x202f5b4 bl #0x1daed30 
+0x202f5b8 adrp x0, #0x48da000 
+0x202f5bc ldr x0, [x0, #0x620] 
+0x202f5c0 bl #0x1daed30 
+0x202f5c4 adrp x0, #0x48d1000 
+0x202f5c8 ldr x0, [x0, #0xaa0] 
+0x202f5cc bl #0x1daed30 
+0x202f5d0 mov w8, #1 
+0x202f5d4 strb w8, [x20, #0xd1] 
+0x202f5d8 ldr x0, [x21] 
+0x202f5dc bl #0x1daef9c 
+0x202f5e0 cbz x19, #0x202f6b4 
+0x202f5e4 ldr x8, [x19] 
+0x202f5e8 adrp x21, #0x48d1000 
+0x202f5ec adrp x22, #0x48d1000 
+0x202f5f0 ldr x21, [x21, #0xaa0] 
+0x202f5f4 ldr x22, [x22, #0x2a8] 
+0x202f5f8 mov x1, x19 
+0x202f5fc ldr x2, [x8, #0x210] 
+0x202f600 mov x3, xzr 
+0x202f604 mov x20, x0 
+0x202f608 bl #0x4385c5c UnityEngine.Events.UnityAction..ctor
+0x202f60c ldr x0, [x21] 
+0x202f610 mov x1, x20 
+0x202f614 mov x2, xzr 
+0x202f618 bl #0x206e0c0 .EventManager.StartListening
+0x202f61c ldr x8, [x22] 
+0x202f620 ldr x8, [x8, #0xb8] 
+0x202f624 ldr x8, [x8] 
+0x202f628 cbz x8, #0x202f6b4 
+0x202f62c ldr x0, [x19, #0x70] 
+0x202f630 cbz x0, #0x202f6b4 
+0x202f634 ldr s2, [x8, #0x1e0] 
+0x202f638 ldr s1, [x8, #0x1dc] 
+0x202f63c mov x1, xzr 
+0x202f640 ldr s0, [x8, #0x1d8] 
+0x202f644 bl #0x437d5c0 UnityEngine.Transform.set_localPosition
+0x202f648 ldrb w8, [x19, #0xd8] 
+0x202f64c cbz w8, #0x202f6a4 
+0x202f650 adrp x8, #0x48cc000 
+0x202f654 adrp x20, #0x48da000 
+0x202f658 ldr x8, [x8, #0x538] 
+0x202f65c ldr x0, [x8] 
+0x202f660 ldr w8, [x0, #0xe4] 
+0x202f664 ldr x20, [x20, #0x620] 
+0x202f668 cbnz w8, #0x202f670 
+0x202f66c bl #0x1daee80 
+0x202f670 ldr x0, [x20] 
+0x202f674 mov x1, xzr 
+0x202f678 bl #0x431ae58 UnityEngine.Debug.Log
+0x202f67c mov w8, #0x100 
+0x202f680 ldr x9, [x19] 
+0x202f684 mov x0, x19 
+0x202f688 strh w8, [x19, #0x34] 
+0x202f68c ldp x20, x19, [sp, #0x20] 
+0x202f690 ldp x22, x21, [sp, #0x10] 
+0x202f694 ldr x1, [x9, #0x250] 
+0x202f698 ldr x2, [x9, #0x248] 
+0x202f69c ldr x30, [sp], #0x30 
+0x202f6a0 br x2 
+0x202f6a4 ldp x20, x19, [sp, #0x20] 
+0x202f6a8 ldp x22, x21, [sp, #0x10] 
+0x202f6ac ldr x30, [sp], #0x30 
+0x202f6b0 ret  
+0x202f6b4 bl #0x1daefac 
+
+### .CityMapActivateController {'index': 35750, 'name': 'InstantiateMatUI', 'token': 100664710, 'nargs': 0, 'returnType': 33261, 'rva': 33748664, 'offset': 33732280}
+0x202f6b8 stp x30, x21, [sp, #-0x20]! 
+0x202f6bc stp x20, x19, [sp, #0x10] 
+0x202f6c0 adrp x21, #0x4bf2000 
+0x202f6c4 adrp x20, #0x48cc000 
+0x202f6c8 mov x19, x0 
+0x202f6cc ldrb w8, [x21, #0xd2] 
+0x202f6d0 ldr x20, [x20, #0x528] 
+0x202f6d4 tbnz w8, #0, #0x202f6f8 
+0x202f6d8 adrp x0, #0x48d1000 
+0x202f6dc ldr x0, [x0, #0x2a8] 
+0x202f6e0 bl #0x1daed30 
+0x202f6e4 adrp x0, #0x48cc000 
+0x202f6e8 ldr x0, [x0, #0x528] 
+0x202f6ec bl #0x1daed30 
+0x202f6f0 mov w8, #1 
+0x202f6f4 strb w8, [x21, #0xd2] 
+0x202f6f8 ldr x0, [x20] 
+0x202f6fc mov x20, x19 
+0x202f700 ldr x21, [x20, #0xf8]! 
+0x202f704 ldr w8, [x0, #0xe4] 
+0x202f708 cbnz w8, #0x202f710 
+0x202f70c bl #0x1daee80 
+0x202f710 mov x0, x21 
+0x202f714 mov x1, xzr 
+0x202f718 mov x2, xzr 
+0x202f71c bl #0x4371838 UnityEngine.Object.op_Equality
+0x202f720 tbz w0, #0, #0x202f7c0 
+0x202f724 adrp x8, #0x48d1000 
+0x202f728 ldr x8, [x8, #0x2a8] 
+0x202f72c ldr x8, [x8] 
+0x202f730 ldr x8, [x8, #0xb8] 
+0x202f734 ldr x0, [x8] 
+0x202f738 cbz x0, #0x202f808 
+0x202f73c mov x1, xzr 
+0x202f740 bl #0x1f34014 .GameManager.GetCanvasWorldMatActivateUI
+0x202f744 mov x1, x0 
+0x202f748 str x0, [x20] 
+0x202f74c mov x0, x20 
+0x202f750 bl #0x1daecd4 
+0x202f754 ldr x0, [x20] 
+0x202f758 cbz x0, #0x202f808 
+0x202f75c mov x1, xzr 
+0x202f760 bl #0x436addc UnityEngine.Component.get_transform
+0x202f764 ldr x8, [x19, #0x70] 
+0x202f768 cbz x8, #0x202f808 
+0x202f76c mov x21, x0 
+0x202f770 mov x0, x8 
+0x202f774 mov x1, xzr 
+0x202f778 bl #0x437e530 UnityEngine.Transform.get_position
+0x202f77c cbz x21, #0x202f808 
+0x202f780 mov x0, x21 
+0x202f784 mov x1, xzr 
+0x202f788 bl #0x437e60c UnityEngine.Transform.set_position
+0x202f78c ldr x0, [x20] 
+0x202f790 cbz x0, #0x202f808 
+0x202f794 mov w1, #9 
+0x202f798 mov x2, xzr 
+0x202f79c bl #0x2022d80 .MatActivateUI.UpdateMatType
+0x202f7a0 ldr x0, [x20] 
+0x202f7a4 cbz x0, #0x202f808 
+0x202f7a8 mov x1, xzr 
+0x202f7ac bl #0x436aeac UnityEngine.Component.get_gameObject
+0x202f7b0 cbz x0, #0x202f808 
+0x202f7b4 mov w1, #1 
+0x202f7b8 mov x2, xzr 
+0x202f7bc bl #0x436f57c UnityEngine.GameObject.SetActive
+0x202f7c0 ldr x0, [x20] 
+0x202f7c4 cbz x0, #0x202f808 
+0x202f7c8 mov x1, xzr 
+0x202f7cc bl #0x436addc UnityEngine.Component.get_transform
+0x202f7d0 cbz x0, #0x202f808 
+0x202f7d4 mov x1, xzr 
+0x202f7d8 bl #0x437f24c UnityEngine.Transform.get_localScale
+0x202f7dc ldr x0, [x19, #0xf8] 
+0x202f7e0 stp s0, s1, [x19, #0x54] 
+0x202f7e4 str s2, [x19, #0x5c] 
+0x202f7e8 cbz x0, #0x202f808 
+0x202f7ec mov x1, xzr 
+0x202f7f0 bl #0x436addc UnityEngine.Component.get_transform
+0x202f7f4 ldp x20, x19, [sp, #0x10] 
+0x202f7f8 mov w1, wzr 
+0x202f7fc mov x2, xzr 
+0x202f800 ldp x30, x21, [sp], #0x20 
+0x202f804 b #0x2162230 
+0x202f808 bl #0x1daefac 
+
+### .CityMapActivateController {'index': 35751, 'name': 'ReceiveBlueprints', 'token': 100664711, 'nargs': 3, 'returnType': 33261, 'rva': 33749004, 'offset': 33732620}
+0x202f80c stp x30, x19, [sp, #-0x10]! 
+0x202f810 mov x4, xzr 
+0x202f814 mov x19, x0 
+0x202f818 bl #0x20878c4 .MatActivateController.ReceiveBlueprints
+0x202f81c ldr s0, [x19, #0x40] 
+0x202f820 ldr s1, [x19, #0x7c] 
+0x202f824 mov x0, x19 
+0x202f828 scvtf s0, s0 
+0x202f82c scvtf s1, s1 
+0x202f830 fdiv s0, s0, s1 
+0x202f834 ldp x30, x19, [sp], #0x10 
+0x202f838 b #0x202f460 .CityMapActivateController.SetPercent
+
+### .CityMapActivateController {'index': 35753, 'name': 'SetPercent', 'token': 100664713, 'nargs': 1, 'returnType': 33261, 'rva': 33748064, 'offset': 33731680}
+0x202f460 stp d9, d8, [sp, #-0x30]! 
+0x202f464 str x30, [sp, #0x10] 
+0x202f468 stp x20, x19, [sp, #0x20] 
+0x202f46c fmov s8, s0 
+0x202f470 adrp x20, #0x4bf2000 
+0x202f474 mov x19, x0 
+0x202f478 ldrb w8, [x20, #0xd3] 
+0x202f47c tbnz w8, #0, #0x202f494 
+0x202f480 adrp x0, #0x48d5000 
+0x202f484 ldr x0, [x0, #0x2f0] 
+0x202f488 bl #0x1daed30 
+0x202f48c mov w8, #1 
+0x202f490 strb w8, [x20, #0xd3] 
+0x202f494 mov w9, #0x42c80000 
+0x202f498 adrp x20, #0x4bf1000 
+0x202f49c ldr x19, [x19, #0x170] 
+0x202f4a0 fmov s9, w9 
+0x202f4a4 ldrb w8, [x20, #0x9f4] 
+0x202f4a8 str wzr, [sp, #0x1c] 
+0x202f4ac cbnz w8, #0x202f4c4 
+0x202f4b0 adrp x0, #0x48cf000 
+0x202f4b4 ldr x0, [x0, #0xc68] 
+0x202f4b8 bl #0x1daed30 
+0x202f4bc mov w8, #1 
+0x202f4c0 strb w8, [x20, #0x9f4] 
+0x202f4c4 adrp x8, #0x48cf000 
+0x202f4c8 fmul s8, s8, s9 
+0x202f4cc adrp x20, #0x48d5000 
+0x202f4d0 ldr x8, [x8, #0xc68] 
+0x202f4d4 ldr x0, [x8] 
+0x202f4d8 ldr w8, [x0, #0xe4] 
+0x202f4dc ldr x20, [x20, #0x2f0] 
+0x202f4e0 cbnz w8, #0x202f4e8 
+0x202f4e4 bl #0x1daee80 
+0x202f4e8 frintm s0, s8 
+0x202f4ec mov w8, #0x7f800000 
+0x202f4f0 fcvtms w9, s8 
+0x202f4f4 fmov s1, w8 
+0x202f4f8 mov w8, #-0x80000000 
+0x202f4fc add x0, sp, #0x1c 
+0x202f500 mov x1, xzr 
+0x202f504 fcmp s0, s1 
+0x202f508 csel w8, w8, w9, eq 
+0x202f50c str w8, [sp, #0x1c] 
+0x202f510 bl #0x38c51d0 
+0x202f514 ldr x1, [x20] 
+0x202f518 mov x2, xzr 
+0x202f51c bl #0x374ab54 
+0x202f520 cbz x19, #0x202f54c 
+0x202f524 ldr x8, [x19] 
+0x202f528 mov x1, x0 
+0x202f52c mov x0, x19 
+0x202f530 ldr x9, [x8, #0x558] 
+0x202f534 ldr x2, [x8, #0x560] 
+0x202f538 blr x9 
+0x202f53c ldp x20, x19, [sp, #0x20] 
+0x202f540 ldr x30, [sp, #0x10] 
+0x202f544 ldp d9, d8, [sp], #0x30 
+0x202f548 ret  
+0x202f54c bl #0x1daefac 
+
+### .CityMapActivateController {'index': 35754, 'name': 'OnMatCompleted', 'token': 100664714, 'nargs': 0, 'returnType': 33261, 'rva': 33749052, 'offset': 33732668}
+0x202f83c stp x30, x21, [sp, #-0x20]! 
+0x202f840 stp x20, x19, [sp, #0x10] 
+0x202f844 adrp x21, #0x4bf2000 
+0x202f848 adrp x20, #0x48d1000 
+0x202f84c mov x19, x0 
+0x202f850 ldrb w8, [x21, #0xd4] 
+0x202f854 ldr x20, [x20, #0x298] 
+0x202f858 tbnz w8, #0, #0x202f888 
+0x202f85c adrp x0, #0x48d1000 
+0x202f860 ldr x0, [x0, #0x298] 
+0x202f864 bl #0x1daed30 
+0x202f868 adrp x0, #0x48da000 
+0x202f86c ldr x0, [x0, #0x628] 
+0x202f870 bl #0x1daed30 
+0x202f874 adrp x0, #0x48cc000 
+0x202f878 ldr x0, [x0, #0x6a0] 
+0x202f87c bl #0x1daed30 
+0x202f880 mov w8, #1 
+0x202f884 strb w8, [x21, #0xd4] 
+0x202f888 ldr x0, [x20] 
+0x202f88c ldr w8, [x0, #0xe4] 
+0x202f890 cbnz w8, #0x202f89c 
+0x202f894 bl #0x1daee80 
+0x202f898 ldr x0, [x20] 
+0x202f89c ldr x8, [x0, #0xb8] 
+0x202f8a0 ldr w8, [x8, #0x2c] 
+0x202f8a4 cmp w8, #1 
+0x202f8a8 b.ne #0x202f8e0 
+0x202f8ac adrp x8, #0x48da000 
+0x202f8b0 adrp x9, #0x48cc000 
+0x202f8b4 mov x5, xzr 
+0x202f8b8 ldr x8, [x8, #0x628] 
+0x202f8bc ldr x9, [x9, #0x6a0] 
+0x202f8c0 ldr x1, [x19, #0x178] 
+0x202f8c4 ldp x20, x19, [sp, #0x10] 
+0x202f8c8 ldr x2, [x9] 
+0x202f8cc ldr x0, [x8] 
+0x202f8d0 mov x3, x2 
+0x202f8d4 mov x4, x2 
+0x202f8d8 ldp x30, x21, [sp], #0x20 
+0x202f8dc b #0x207fd20 .GameSingleton.SubmitDesignEvent
+0x202f8e0 ldp x20, x19, [sp, #0x10] 
+0x202f8e4 ldp x30, x21, [sp], #0x20 
+0x202f8e8 ret  
+
+### .CityMapActivateController {'index': 35755, 'name': '.ctor', 'token': 100664715, 'nargs': 0, 'returnType': 33261, 'rva': 33749228, 'offset': 33732844}
+0x202f8ec mov x1, xzr 
+0x202f8f0 b #0x20888b8 .MatActivateController..ctor

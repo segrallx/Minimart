@@ -10,7 +10,6 @@ import {
   Quat,
   Vec3,
 } from 'cc';
-import { createDefaultLevelDefinition } from '../level/LevelDefaults';
 import { FacilityAuthoring } from './FacilityAuthoring';
 import { StaticSourceAuthoring } from './StaticSourceAuthoring';
 import { UnlockPadAuthoring, UnlockPadKind } from './UnlockPadAuthoring';
@@ -68,7 +67,14 @@ function sourceStation(path: string): string | null {
 /** 在 Creator 场景进程内建立默认编辑层级，节点与引用由编辑器负责保存。 */
 
 export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
-  const defaults = createDefaultLevelDefinition();
+  const defaults = authoring.getDefaultDefinition();
+
+  authoring.levelId = defaults.id;
+  authoring.initialUnlockedStages = [...(defaults.initialUnlockedStages || [])];
+  authoring.minX = defaults.navigation.bounds.minX;
+  authoring.maxX = defaults.navigation.bounds.maxX;
+  authoring.minZ = defaults.navigation.bounds.minZ;
+  authoring.maxZ = defaults.navigation.bounds.maxZ;
 
   for (const child of [...authoring.node.children]) child.destroy();
 
@@ -97,7 +103,7 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
   for (const station of defaults.stations) {
     const node = makeNode(`${station.id} · ${station.name}`, facilityRoot);
 
-    node.setPosition(station.x, 0, -station.z);
+    node.setPosition(station.x, station.y || 0, -station.z);
     const component = node.addComponent(FacilityAuthoring);
 
     component.stationId = station.id;
@@ -141,11 +147,15 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
     };
 
   for (const binding of map.nodes) {
-    const id = sourceStation(binding.sourcePath),
+    const id =
+        binding.facilityId || binding.extras?.facilityId || sourceStation(binding.sourcePath),
       parent = id ? wrappers.get(id) || environment : environment;
 
     const node = makeNode(binding.sourcePath.split('/').slice(-1)[0], parent);
     const position = binding.translation || [0, 0, 0];
+
+    // 只消费原 Native 的新版视觉门；未来待解锁设施仍在 Editor 完整显示。
+    node.active = binding.extras?.runtimeVisible !== false;
 
     node.setPosition(
       position[0] - parent.worldPosition.x,
@@ -163,21 +173,24 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
     source.sourcePath = binding.sourcePath;
     source.sourceIndex = binding.sourceIndex;
 
-    if (id)
-      parent.getComponent(FacilityAuthoring)!.sourcePath = binding.sourcePath
-        .split('/')
-        .slice(0, 3)
-        .join('/');
+    if (id && parent.getComponent(FacilityAuthoring))
+      parent.getComponent(FacilityAuthoring)!.sourcePath =
+        binding.sourceRoot ||
+        binding.extras?.sourceRoot ||
+        map.facilityRoots?.[id] ||
+        binding.sourcePath.split('/').slice(0, 3).join('/');
 
     await mesh(node, binding);
   }
 
-  const ground = makeNode('原始多色地形 · 可编辑 Transform', environment);
-  const source = ground.addComponent(StaticSourceAuthoring);
+  if (map.ground) {
+    const ground = makeNode('原始多色地形 · 可编辑 Transform', environment);
+    const source = ground.addComponent(StaticSourceAuthoring);
 
-  source.sourcePath = '__originalGround';
-  source.sourceIndex = -1;
-  await mesh(ground, map.ground);
+    source.sourcePath = '__originalGround';
+    source.sourceIndex = -1;
+    await mesh(ground, map.ground);
+  }
 
   const pads = new Map<string, UnlockPadAuthoring>();
 
@@ -191,7 +204,8 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
         padRoot,
       );
 
-      node.setPosition(definition.x, 0.08, -definition.z);
+      // 0.08 只供 Editor 定位模型离地，不能覆盖 Big 原 MatRoot 的非零世界高度。
+      node.setPosition(definition.x, (definition.y || 0) + 0.08, -definition.z);
       const pad = node.addComponent(UnlockPadAuthoring);
 
       pad.unlockId = definition.id;
@@ -202,6 +216,9 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
       pad.baselinePosition.set(node.position);
       pad.stationIds = 'stations' in definition ? [...definition.stations] : [];
       pad.workerRole = 'role' in definition ? definition.role : '';
+      pad.hasSectionGate = !!definition.sectionGate;
+      pad.sectionGateSectionId = definition.sectionGate?.sectionId || 0;
+      pad.sectionGateExpansionId = definition.sectionGate?.expansionId || 0;
       pads.set(pad.key, pad);
       await editorMarker(node, map.editorPad);
     }
@@ -212,6 +229,13 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
 
     pads.get(key)!.prerequisites = definition.requires.map(
       /** 把前置 ID 还原成普通场景节点引用，支持 Inspector 拖放编辑。 */
+      (id) => pads.get(id)!.node,
+    );
+
+    pads.get(key)!.prerequisitesAny = (
+      (definition as { requiresAny?: string[] }).requiresAny || []
+    ).map(
+      /** Big 地贴入边为任一满足，不可合并进全部前置而变成错误的同时解锁。 */
       (id) => pads.get(id)!.node,
     );
   }
@@ -272,12 +296,13 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
     const job = defaults.jobs[i];
 
     const position =
-      job.role === 'cashier'
+      job.spawnPoint ||
+      (job.role === 'cashier'
         ? defaults.stations.find(
-            /** 查找收银岗位的工作点，保持其默认出生位置与 APK 规则一致。 */
-            (s) => s.id === job.id,
-          )!.usePoint
-        : job;
+            /** 收银岗位可显式关联设施；不要求新数据包的岗位与设施使用同一 ID。 */
+            (s) => s.id === job.id || job.stations?.includes(s.id),
+          )?.usePoint || job
+        : job);
 
     await addSpawn(`员工出生 · ${job.name}`, SpawnRole.Worker, i, position, job.id);
   }
@@ -314,15 +339,15 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
   const camera = cameraNode.addComponent(Camera);
 
   camera.projection = Camera.ProjectionType.ORTHO;
-  camera.orthoHeight = 35;
-  camera.near = 0.1;
-  camera.far = 1000;
+  camera.orthoHeight = defaults.camera?.orthoHeight || 35;
+  camera.near = Number(defaults.camera?.near ?? 0.1);
+  camera.far = Number(defaults.camera?.far ?? 1000);
   camera.clearColor = new Color(126, 188, 100, 255);
   camera.visibility = 0xffffffff;
   authoring.camera = camera;
 
   return {
-    sourceNodes: map.nodes.length + 1,
+    sourceNodes: map.nodes.length + (map.ground ? 1 : 0),
     facilities: wrappers.size,
     pads: pads.size,
     spawnMarkers: authoring.node.getComponentsInChildren(SpawnMarker).length,

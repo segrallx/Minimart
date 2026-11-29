@@ -3,6 +3,36 @@ import { Node, Quat } from 'cc';
 import type { RenderAssets } from './RenderAssets';
 import type { RenderableFactory } from './RenderableFactory';
 import type { RenderSpace } from './RenderSpace';
+import type { PropRenderer } from './PropRenderer';
+
+/** 按原输入组的商品绑定选槽，旧店缺少绑定元数据时沿用烤箱历史组名。 */
+export function productInputGroup(
+  entry: any,
+  station: any,
+  product: string,
+  objectType?: number,
+): any {
+  const groups = entry.inputGroups || [];
+
+  const explicit = groups.find(
+    /** 对齐导出的实际商品或原枚举，双输入机器不会把两种原料叠在同一位置。 */
+    (group: any) =>
+      group.productId === product || (objectType != null && group.objectType === objectType),
+  );
+
+  if (explicit) return explicit;
+
+  if (station.id === 'oven') {
+    const name = product === 'flour' ? 'Mat_Input_2' : 'Mat_Input_1';
+
+    return groups.find(
+      /** 兼容普通首店未导出商品标签的烤箱输入槽组。 */
+      (group: any) => group.name === name,
+    );
+  }
+
+  return groups[0];
+}
 
 /** 商品使用 APK 原始槽位，通过编辑后的设施父节点统一转换。 */
 export class StockRenderer {
@@ -13,6 +43,7 @@ export class StockRenderer {
     readonly assets: RenderAssets,
     readonly space: RenderSpace,
     readonly factory: RenderableFactory,
+    readonly props?: PropRenderer,
   ) {}
 
   /** 将设施库存与加工输入同步到各自原版槽位，区分烤箱的面粉和鸡蛋输入组。 */
@@ -29,18 +60,27 @@ export class StockRenderer {
         station,
       );
 
+      if (station.kind === 'delivery') {
+        const visible = station.active !== false && station.deliveryPhase !== 'producing';
+        const truckSlots = this.props?.deliverySlots.get(station.id) || entry.truckSlots || [];
+
+        this.syncSlots(
+          station.id + ':truck',
+          station.product,
+          visible ? station.deliveryLoad || 0 : 0,
+          truckSlots,
+          station,
+          true,
+        );
+      }
+
       for (const [product, amount] of Object.entries<any>(station.inputs || {})) {
-        let group = entry.inputGroups?.[0];
-
-        if (station.id === 'oven') {
-          // 原始 PPtr 对应关系：Mat_Input_2 为面粉，Mat_Input_1 为鸡蛋。
-          const name = product === 'flour' ? 'Mat_Input_2' : 'Mat_Input_1';
-
-          group = entry.inputGroups?.find(
-            /** 按 APK 输入组名称定位面粉或鸡蛋的真实槽位。 */
-            (input: any) => input.name === name,
-          );
-        }
+        const group = productInputGroup(
+          entry,
+          station,
+          product,
+          this.assets.productData[product]?.objectType,
+        );
 
         this.syncSlots(
           station.id + ':input:' + product,

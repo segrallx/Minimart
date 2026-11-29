@@ -1,0 +1,68 @@
+{
+  "file": "51131ed05d1aec44ebf82e157b051400",
+  "pathID": 1,
+  "class": "__Funflare.Scripts.RemoteConfigsSO.RC_ActionZoneRemoteConfig",
+  "rawSHA256": "88b966947f1dd402343b8daa01bf6e5f279d7cfad4d1c5a9471b2aeb1884bc73",
+  "data": {
+    "m_GameObject": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    },
+    "m_Enabled": 1,
+    "m_Script": {
+      "m_FileID": 16777216,
+      "m_PathID": 15988686848
+    },
+    "m_Name": "RC_ActionZoneRemoteConfig",
+    "isOverrideTestConfig": false,
+    "remoteKey": "rc_action_zone_config",
+    "useDefaultIfKeyNotPresent": false,
+    "useCachedValueIfPossible": false,
+    "defaultValue": {
+      "configs": [
+        {
+          "sceneName": "Store",
+          "isActive": false,
+          "useAlternateLayout": true,
+          "alternateLayoutName": "layout_alternate_Store",
+          "requiredFeatureToBeVisible": "Mat_Activate_Blender"
+        },
+        {
+          "sceneName": "Store_2",
+          "isActive": false,
+          "useAlternateLayout": true,
+          "alternateLayoutName": "layout_alternate_Store_2",
+          "requiredFeatureToBeVisible": "Mat_Activate_Cow"
+        },
+        {
+          "sceneName": "Store_3",
+          "isActive": false,
+          "useAlternateLayout": true,
+          "alternateLayoutName": "layout_alternate_Store_3",
+          "requiredFeatureToBeVisible": ""
+        },
+        {
+          "sceneName": "Store-bigmart",
+          "isActive": true,
+          "useAlternateLayout": false,
+          "alternateLayoutName": "",
+          "requiredFeatureToBeVisible": "Mat_Activate_Blender"
+        },
+        {
+          "sceneName": "Big_Store_1",
+          "isActive": true,
+          "useAlternateLayout": false,
+          "alternateLayoutName": "",
+          "requiredFeatureToBeVisible": "Mat_Activate__Worker_Shelf_Section_1"
+        },
+        {
+          "sceneName": "Big_Store_2",
+          "isActive": true,
+          "useAlternateLayout": false,
+          "alternateLayoutName": "",
+          "requiredFeatureToBeVisible": "Mat_Activate__Worker_Shelf_Section_1_A"
+        }
+      ]
+    }
+  }
+}

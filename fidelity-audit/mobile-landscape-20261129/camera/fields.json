@@ -1,0 +1,460 @@
+{
+  "CameraController": {
+    "typeDefIndex": 5421,
+    "namespace": "",
+    "parentTypeIndex": 25673,
+    "fields": [
+      {
+        "name": "cinemachineBrain",
+        "nativeOffset": "0x20",
+        "typeIndex": 17785
+      },
+      {
+        "name": "mainCam",
+        "nativeOffset": "0x28",
+        "typeIndex": 17847
+      },
+      {
+        "name": "highlightCam_1",
+        "nativeOffset": "0x30",
+        "typeIndex": 17847
+      },
+      {
+        "name": "adsBreakCam",
+        "nativeOffset": "0x38",
+        "typeIndex": 17847
+      },
+      {
+        "name": "cityMapHightlightCam",
+        "nativeOffset": "0x40",
+        "typeIndex": 17847
+      },
+      {
+        "name": "highlightCam_2",
+        "nativeOffset": "0x48",
+        "typeIndex": 17847
+      },
+      {
+        "name": "menuUpgradeCam",
+        "nativeOffset": "0x50",
+        "typeIndex": 17847
+      },
+      {
+        "name": "zoomOutCam",
+        "nativeOffset": "0x58",
+        "typeIndex": 17847
+      },
+      {
+        "name": "phoneOrderCam",
+        "nativeOffset": "0x60",
+        "typeIndex": 17847
+      },
+      {
+        "name": "mart3DCam",
+        "nativeOffset": "0x68",
+        "typeIndex": 17847
+      },
+      {
+        "name": "safeBoxCam",
+        "nativeOffset": "0x70",
+        "typeIndex": 17847
+      },
+      {
+        "name": "map3DCam",
+        "nativeOffset": "0x78",
+        "typeIndex": 17847
+      },
+      {
+        "name": "cityMapMetaCam",
+        "nativeOffset": "0x80",
+        "typeIndex": 17847
+      },
+      {
+        "name": "uiCam",
+        "nativeOffset": "0x88",
+        "typeIndex": 17527
+      },
+      {
+        "name": "secondHighlight",
+        "nativeOffset": "0x90",
+        "typeIndex": 32062
+      },
+      {
+        "name": "cam",
+        "nativeOffset": "0x98",
+        "typeIndex": 17525
+      },
+      {
+        "name": "highlight_duration",
+        "nativeOffset": "0xa0",
+        "typeIndex": 29052
+      },
+      {
+        "name": "shouldDisableUICam",
+        "nativeOffset": "0xa4",
+        "typeIndex": 17221
+      },
+      {
+        "name": "_isHighlighting",
+        "nativeOffset": "0xa5",
+        "typeIndex": 17217
+      }
+    ]
+  },
+  "MatActivateController": {
+    "typeDefIndex": 5486,
+    "namespace": "",
+    "parentTypeIndex": 25181,
+    "fields": [
+      {
+        "name": "useV2MatUI",
+        "nativeOffset": "0x6c",
+        "typeIndex": 17221
+      },
+      {
+        "name": "hasVisualBlockedGround",
+        "nativeOffset": "0x6d",
+        "typeIndex": 17221
+      },
+      {
+        "name": "requirementTextSlot",
+        "nativeOffset": "0x70",
+        "typeIndex": 32064
+      },
+      {
+        "name": "objectType",
+        "nativeOffset": "0x78",
+        "typeIndex": 25837
+      },
+      {
+        "name": "objectTypeReq",
+        "nativeOffset": "0x7c",
+        "typeIndex": 23991
+      },
+      {
+        "name": "objectToActivateList",
+        "nativeOffset": "0x80",
+        "typeIndex": 14732
+      },
+      {
+        "name": "objectToDisableList",
+        "nativeOffset": "0x88",
+        "typeIndex": 14732
+      },
+      {
+        "name": "delayForObjectToActivateList",
+        "nativeOffset": "0x90",
+        "typeIndex": 15079
+      },
+      {
+        "name": "matActivateUIPos",
+        "nativeOffset": "0x98",
+        "typeIndex": 33078
+      },
+      {
+        "name": "objectToHighlight",
+        "nativeOffset": "0xa8",
+        "typeIndex": 21424
+      },
+      {
+        "name": "secondObjectToHighlight",
+        "nativeOffset": "0xb0",
+        "typeIndex": 21424
+      },
+      {
+        "name": "matToBeCheckedList",
+        "nativeOffset": "0xb8",
+        "typeIndex": 14913
+      },
+      {
+        "name": "arrowSlot",
+        "nativeOffset": "0xc0",
+        "typeIndex": 32064
+      },
+      {
+        "name": "arrowTransform",
+        "nativeOffset": "0xc8",
+        "typeIndex": 32063
+      },
+      {
+        "name": "enableArrowSlotWhenActivated",
+        "nativeOffset": "0xd0",
+        "typeIndex": 17221
+      },
+      {
+        "name": "matActivateIndex",
+        "nativeOffset": "0xd4",
+        "typeIndex": 23991
+      },
+      {
+        "name": "isUnlocked",
+        "nativeOffset": "0xd8",
+        "typeIndex": 17221
+      },
+      {
+        "name": "isCompletedAndShouldBeTurnedOff",
+        "nativeOffset": "0xd9",
+        "typeIndex": 17221
+      },
+      {
+        "name": "_theActivator",
+        "nativeOffset": "0xe0",
+        "typeIndex": 21421
+      },
+      {
+        "name": "CurrentScoreForAnim",
+        "nativeOffset": "0xe8",
+        "typeIndex": 23989
+      },
+      {
+        "name": "AnimDelay",
+        "nativeOffset": "0xec",
+        "typeIndex": 29050
+      },
+      {
+        "name": "progressType",
+        "nativeOffset": "0xf0",
+        "typeIndex": 27278
+      },
+      {
+        "name": "matActivateUIInstance",
+        "nativeOffset": "0xf8",
+        "typeIndex": 25172
+      },
+      {
+        "name": "SaveKeyName",
+        "nativeOffset": "0x100",
+        "typeIndex": 29622
+      },
+      {
+        "name": "saveFileName",
+        "nativeOffset": "0x108",
+        "typeIndex": 29622
+      },
+      {
+        "name": "_vectorBelowGround",
+        "nativeOffset": "0x110",
+        "typeIndex": 33080
+      },
+      {
+        "name": "lastProgressNumber",
+        "nativeOffset": "0x11c",
+        "typeIndex": 23987
+      },
+      {
+        "name": "OriginalScale",
+        "nativeOffset": "0x120",
+        "typeIndex": 33077
+      },
+      {
+        "name": "currentSlotTransform",
+        "nativeOffset": "0x130",
+        "typeIndex": 32063
+      },
+      {
+        "name": "enableTriggerEvent",
+        "nativeOffset": "0x138",
+        "typeIndex": 17217
+      },
+      {
+        "name": "triggerEventName",
+        "nativeOffset": "0x140",
+        "typeIndex": 29620
+      },
+      {
+        "name": "triggerWaitingEventName",
+        "nativeOffset": "0x148",
+        "typeIndex": 29620
+      },
+      {
+        "name": "shouldUnlockEventEarly",
+        "nativeOffset": "0x150",
+        "typeIndex": 17217
+      },
+      {
+        "name": "enableWaitingTriggerEvent",
+        "nativeOffset": "0x151",
+        "typeIndex": 17217
+      },
+      {
+        "name": "isNewCashAnimActive",
+        "nativeOffset": "0x152",
+        "typeIndex": 17219
+      },
+      {
+        "name": "unlockSectionId",
+        "nativeOffset": "0x154",
+        "typeIndex": 23991
+      },
+      {
+        "name": "unlockExpansionLevel",
+        "nativeOffset": "0x158",
+        "typeIndex": 23991
+      },
+      {
+        "name": "forceDisableObjectToHighlight",
+        "nativeOffset": "0x15c",
+        "typeIndex": 17221
+      },
+      {
+        "name": "masterTemp",
+        "nativeOffset": "0x160",
+        "typeIndex": 25159
+      },
+      {
+        "name": "<LastActivatedMatName>k__BackingField",
+        "nativeOffset": "0x0",
+        "typeIndex": 29625
+      }
+    ]
+  },
+  "CinemachineBrain": {
+    "typeDefIndex": 11001,
+    "namespace": "Cinemachine",
+    "parentTypeIndex": 25673,
+    "fields": [
+      {
+        "name": "m_ShowDebugText",
+        "nativeOffset": "0x20",
+        "typeIndex": 17221
+      },
+      {
+        "name": "m_ShowCameraFrustum",
+        "nativeOffset": "0x21",
+        "typeIndex": 17221
+      },
+      {
+        "name": "m_IgnoreTimeScale",
+        "nativeOffset": "0x22",
+        "typeIndex": 17221
+      },
+      {
+        "name": "m_WorldUpOverride",
+        "nativeOffset": "0x28",
+        "typeIndex": 32064
+      },
+      {
+        "name": "m_UpdateMethod",
+        "nativeOffset": "0x30",
+        "typeIndex": 35314
+      },
+      {
+        "name": "m_BlendUpdateMethod",
+        "nativeOffset": "0x34",
+        "typeIndex": 35311
+      },
+      {
+        "name": "m_DefaultBlend",
+        "nativeOffset": "0x38",
+        "typeIndex": 17779
+      },
+      {
+        "name": "m_CustomBlends",
+        "nativeOffset": "0x48",
+        "typeIndex": 17783
+      },
+      {
+        "name": "m_OutputCamera",
+        "nativeOffset": "0x50",
+        "typeIndex": 17525
+      },
+      {
+        "name": "m_TargetOverride",
+        "nativeOffset": "0x58",
+        "typeIndex": 21421
+      },
+      {
+        "name": "m_CameraCutEvent",
+        "nativeOffset": "0x60",
+        "typeIndex": 35307
+      },
+      {
+        "name": "m_CameraActivatedEvent",
+        "nativeOffset": "0x68",
+        "typeIndex": 35317
+      },
+      {
+        "name": "mSoloCamera",
+        "nativeOffset": "0x0",
+        "typeIndex": 22354
+      },
+      {
+        "name": "mPhysicsCoroutine",
+        "nativeOffset": "0x70",
+        "typeIndex": 18632
+      },
+      {
+        "name": "m_LastFrameUpdated",
+        "nativeOffset": "0x78",
+        "typeIndex": 23987
+      },
+      {
+        "name": "mWaitForFixedUpdate",
+        "nativeOffset": "0x80",
+        "typeIndex": 33275
+      },
+      {
+        "name": "mFrameStack",
+        "nativeOffset": "0x88",
+        "typeIndex": 10510
+      },
+      {
+        "name": "mNextFrameId",
+        "nativeOffset": "0x90",
+        "typeIndex": 23987
+      },
+      {
+        "name": "mCurrentLiveCameras",
+        "nativeOffset": "0x98",
+        "typeIndex": 17776
+      },
+      {
+        "name": "mDefaultLinearAnimationCurve",
+        "nativeOffset": "0x8",
+        "typeIndex": 16224
+      },
+      {
+        "name": "mActiveCameraPreviousFrame",
+        "nativeOffset": "0xa0",
+        "typeIndex": 22352
+      },
+      {
+        "name": "mActiveCameraPreviousFrameGameObject",
+        "nativeOffset": "0xa8",
+        "typeIndex": 21421
+      },
+      {
+        "name": "<CurrentCameraState>k__BackingField",
+        "nativeOffset": "0xb0",
+        "typeIndex": 17547
+      }
+    ]
+  },
+  "CinemachineBlendDefinition": {
+    "typeDefIndex": 11085,
+    "namespace": "Cinemachine",
+    "parentTypeIndex": 33028,
+    "fields": [
+      {
+        "name": "m_Style",
+        "nativeOffset": "0x10",
+        "typeIndex": 35301
+      },
+      {
+        "name": "m_Time",
+        "nativeOffset": "0x14",
+        "typeIndex": 29052
+      },
+      {
+        "name": "m_CustomCurve",
+        "nativeOffset": "0x18",
+        "typeIndex": 16221
+      },
+      {
+        "name": "sStandardCurves",
+        "nativeOffset": "0x0",
+        "typeIndex": 14461
+      }
+    ]
+  }
+}

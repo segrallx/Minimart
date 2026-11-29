@@ -1,0 +1,537 @@
+
+### __Funflare.Scripts.MartStarPath.MartStarPathManager {'index': 40779, 'name': 'get_SceneName', 'token': 100669739, 'nargs': 0, 'returnType': 29619, 'rva': 33131180, 'offset': 33114796}
+0x1f98aac mov x0, xzr 
+0x1f98ab0 b #0x1f4bcac __Funflare.Scripts.FunflareSceneUtil.SceneName
+
+### __Funflare.Scripts.MartStarPath.MartStarPathManager {'index': 40780, 'name': 'IsStarPathActive', 'token': 100669740, 'nargs': 0, 'returnType': 17216, 'rva': 33131188, 'offset': 33114804}
+0x1f98ab4 sub sp, sp, #0x20 
+0x1f98ab8 stp x30, x19, [sp, #0x10] 
+0x1f98abc adrp x19, #0x4bf1000 
+0x1f98ac0 ldrb w8, [x19, #0xad5] 
+0x1f98ac4 tbnz w8, #0, #0x1f98adc 
+0x1f98ac8 adrp x0, #0x48d3000 
+0x1f98acc ldr x0, [x0, #0x378] 
+0x1f98ad0 bl #0x1daed30 
+0x1f98ad4 mov w8, #1 
+0x1f98ad8 strb w8, [x19, #0xad5] 
+0x1f98adc mov x0, xzr 
+0x1f98ae0 str xzr, [sp, #8] 
+0x1f98ae4 bl #0x1f4bcac __Funflare.Scripts.FunflareSceneUtil.SceneName
+0x1f98ae8 add x1, sp, #8 
+0x1f98aec bl #0x1f98010 __Funflare.Scripts.MartStarPath.MartStarPathDatabase.TryFindStarPathFor
+0x1f98af0 tbz w0, #0, #0x1f98b20 
+0x1f98af4 ldr x0, [sp, #8] 
+0x1f98af8 cbz x0, #0x1f98b30 
+0x1f98afc adrp x8, #0x48d3000 
+0x1f98b00 ldr x8, [x8, #0x378] 
+0x1f98b04 ldr x1, [x8] 
+0x1f98b08 bl #0x2d40c34 
+0x1f98b0c cbz x0, #0x1f98b30 
+0x1f98b10 ldrb w8, [x0, #0x10] 
+0x1f98b14 cmp w8, #0 
+0x1f98b18 cset w0, ne 
+0x1f98b1c b #0x1f98b24 
+0x1f98b20 mov w0, wzr 
+0x1f98b24 ldp x30, x19, [sp, #0x10] 
+0x1f98b28 add sp, sp, #0x20 
+0x1f98b2c ret  
+0x1f98b30 bl #0x1daefac 
+
+### __Funflare.Scripts.MartStarPath.MartStarPathManager {'index': 40787, 'name': 'CalculateMartMultiplier', 'token': 100669747, 'nargs': 0, 'returnType': 29047, 'rva': 33132196, 'offset': 33115812}
+0x1f98ea4 sub sp, sp, #0x40 
+0x1f98ea8 str d8, [sp, #0x10] 
+0x1f98eac str x30, [sp, #0x18] 
+0x1f98eb0 stp x22, x21, [sp, #0x20] 
+0x1f98eb4 stp x20, x19, [sp, #0x30] 
+0x1f98eb8 adrp x19, #0x4bf1000 
+0x1f98ebc ldrb w8, [x19, #0xada] 
+0x1f98ec0 tbnz w8, #0, #0x1f98ef0 
+0x1f98ec4 adrp x0, #0x48d3000 
+0x1f98ec8 ldr x0, [x0, #0x378] 
+0x1f98ecc bl #0x1daed30 
+0x1f98ed0 adrp x0, #0x48d5000 
+0x1f98ed4 ldr x0, [x0, #0x88] 
+0x1f98ed8 bl #0x1daed30 
+0x1f98edc adrp x0, #0x48d5000 
+0x1f98ee0 ldr x0, [x0, #0x90] 
+0x1f98ee4 bl #0x1daed30 
+0x1f98ee8 mov w8, #1 
+0x1f98eec strb w8, [x19, #0xada] 
+0x1f98ef0 str xzr, [sp, #8] 
+0x1f98ef4 bl #0x1f98ab4 __Funflare.Scripts.MartStarPath.MartStarPathManager.IsStarPathActive
+0x1f98ef8 movi d8, #0000000000000000 
+0x1f98efc tbz w0, #0, #0x1f99044 
+0x1f98f00 mov x0, xzr 
+0x1f98f04 bl #0x1f4bcac __Funflare.Scripts.FunflareSceneUtil.SceneName
+0x1f98f08 add x1, sp, #8 
+0x1f98f0c bl #0x1f98010 __Funflare.Scripts.MartStarPath.MartStarPathDatabase.TryFindStarPathFor
+0x1f98f10 fmov s8, #-1.00000000 
+0x1f98f14 tbz w0, #0, #0x1f99044 
+0x1f98f18 ldr x0, [sp, #8] 
+0x1f98f1c cbz x0, #0x1f99060 
+0x1f98f20 adrp x8, #0x48d3000 
+0x1f98f24 ldr x8, [x8, #0x378] 
+0x1f98f28 ldr x1, [x8] 
+0x1f98f2c bl #0x2d40c34 
+0x1f98f30 cbz x0, #0x1f99060 
+0x1f98f34 mov x1, xzr 
+0x1f98f38 bl #0x1f7c1e4 __Funflare.Scripts.RemoteConfigsSO.StartLevelPath.get_OrderedStarLevel
+0x1f98f3c mov x19, x0 
+0x1f98f40 mov x0, xzr 
+0x1f98f44 bl #0x1f9dd44 __Funflare.Scripts.MartStar.MartStarManager.StarLevel
+0x1f98f48 cbz x19, #0x1f99060 
+0x1f98f4c adrp x10, #0x48d5000 
+0x1f98f50 ldr x8, [x19] 
+0x1f98f54 mov w20, w0 
+0x1f98f58 ldr x10, [x10, #0x88] 
+0x1f98f5c ldrh w9, [x8, #0x12e] 
+0x1f98f60 ldr x1, [x10] 
+0x1f98f64 cbz x9, #0x1f98f88 
+0x1f98f68 ldr x10, [x8, #0xb0] 
+0x1f98f6c add x10, x10, #8 
+0x1f98f70 ldur x11, [x10, #-8] 
+0x1f98f74 cmp x11, x1 
+0x1f98f78 b.eq #0x1f98f98 
+0x1f98f7c subs x9, x9, #1 
+0x1f98f80 add x10, x10, #0x10 
+0x1f98f84 b.ne #0x1f98f70 
+0x1f98f88 mov x0, x19 
+0x1f98f8c mov w2, wzr 
+0x1f98f90 bl #0x1de7274 
+0x1f98f94 b #0x1f98fa4 
+0x1f98f98 ldrsw x9, [x10] 
+0x1f98f9c add x8, x8, x9, lsl #4 
+0x1f98fa0 add x0, x8, #0x138 
+0x1f98fa4 ldp x8, x1, [x0] 
+0x1f98fa8 mov x0, x19 
+0x1f98fac blr x8 
+0x1f98fb0 movi d8, #0000000000000000 
+0x1f98fb4 cmp w20, w0 
+0x1f98fb8 csel w21, w20, w0, lt 
+0x1f98fbc cmp w21, #1 
+0x1f98fc0 b.lt #0x1f99044 
+0x1f98fc4 adrp x22, #0x48d5000 
+0x1f98fc8 mov w20, wzr 
+0x1f98fcc ldr x22, [x22, #0x90] 
+0x1f98fd0 ldr x8, [x19] 
+0x1f98fd4 ldr x1, [x22] 
+0x1f98fd8 ldrh w9, [x8, #0x12e] 
+0x1f98fdc cbz x9, #0x1f99000 
+0x1f98fe0 ldr x10, [x8, #0xb0] 
+0x1f98fe4 add x10, x10, #8 
+0x1f98fe8 ldur x11, [x10, #-8] 
+0x1f98fec cmp x11, x1 
+0x1f98ff0 b.eq #0x1f99010 
+0x1f98ff4 subs x9, x9, #1 
+0x1f98ff8 add x10, x10, #0x10 
+0x1f98ffc b.ne #0x1f98fe8 
+0x1f99000 mov x0, x19 
+0x1f99004 mov w2, wzr 
+0x1f99008 bl #0x1de7274 
+0x1f9900c b #0x1f9901c 
+0x1f99010 ldrsw x9, [x10] 
+0x1f99014 add x8, x8, x9, lsl #4 
+0x1f99018 add x0, x8, #0x138 
+0x1f9901c ldp x8, x2, [x0] 
+0x1f99020 mov x0, x19 
+0x1f99024 mov w1, w20 
+0x1f99028 blr x8 
+0x1f9902c cbz x0, #0x1f99060 
+0x1f99030 ldr s0, [x0, #0x28] 
+0x1f99034 add w20, w20, #1 
+0x1f99038 cmp w20, w21 
+0x1f9903c fadd s8, s8, s0 
+0x1f99040 b.ne #0x1f98fd0 
+0x1f99044 ldp x20, x19, [sp, #0x30] 
+0x1f99048 fmov s0, s8 
+0x1f9904c ldp x22, x21, [sp, #0x20] 
+0x1f99050 ldr x30, [sp, #0x18] 
+0x1f99054 ldr d8, [sp, #0x10] 
+0x1f99058 add sp, sp, #0x40 
+0x1f9905c ret  
+0x1f99060 bl #0x1daefac 
+
+### __Funflare.Scripts.MartStarPath.MartStarPathSceneManager {'index': 40790, 'name': 'Awake', 'token': 100669750, 'nargs': 0, 'returnType': 33261, 'rva': 33133528, 'offset': 33117144}
+0x1f993d8 str x30, [sp, #-0x40]! 
+0x1f993dc stp x24, x23, [sp, #0x10] 
+0x1f993e0 stp x22, x21, [sp, #0x20] 
+0x1f993e4 stp x20, x19, [sp, #0x30] 
+0x1f993e8 adrp x20, #0x4bf1000 
+0x1f993ec adrp x22, #0x48d2000 
+0x1f993f0 adrp x23, #0x48d1000 
+0x1f993f4 adrp x21, #0x48d5000 
+0x1f993f8 ldr x22, [x22, #0xf00] 
+0x1f993fc ldrb w8, [x20, #0xadd] 
+0x1f99400 ldr x23, [x23, #0x8d0] 
+0x1f99404 ldr x21, [x21, #0x98] 
+0x1f99408 mov x19, x0 
+0x1f9940c tbnz w8, #0, #0x1f99490 
+0x1f99410 adrp x0, #0x48d2000 
+0x1f99414 ldr x0, [x0, #0xed8] 
+0x1f99418 bl #0x1daed30 
+0x1f9941c adrp x0, #0x48d1000 
+0x1f99420 ldr x0, [x0, #0x8d0] 
+0x1f99424 bl #0x1daed30 
+0x1f99428 adrp x0, #0x48d1000 
+0x1f9942c ldr x0, [x0, #0xa48] 
+0x1f99430 bl #0x1daed30 
+0x1f99434 adrp x0, #0x48d1000 
+0x1f99438 ldr x0, [x0, #0x480] 
+0x1f9943c bl #0x1daed30 
+0x1f99440 adrp x0, #0x48d4000 
+0x1f99444 ldr x0, [x0, #0xb50] 
+0x1f99448 bl #0x1daed30 
+0x1f9944c adrp x0, #0x48d2000 
+0x1f99450 ldr x0, [x0, #0xf00] 
+0x1f99454 bl #0x1daed30 
+0x1f99458 adrp x0, #0x48d5000 
+0x1f9945c ldr x0, [x0, #0xa0] 
+0x1f99460 bl #0x1daed30 
+0x1f99464 adrp x0, #0x48d5000 
+0x1f99468 ldr x0, [x0, #0x98] 
+0x1f9946c bl #0x1daed30 
+0x1f99470 adrp x0, #0x48d5000 
+0x1f99474 ldr x0, [x0, #0xa8] 
+0x1f99478 bl #0x1daed30 
+0x1f9947c adrp x0, #0x48cc000 
+0x1f99480 ldr x0, [x0, #0x528] 
+0x1f99484 bl #0x1daed30 
+0x1f99488 mov w8, #1 
+0x1f9948c strb w8, [x20, #0xadd] 
+0x1f99490 ldr x8, [x22] 
+0x1f99494 ldr x0, [x23] 
+0x1f99498 ldr x8, [x8, #0xb8] 
+0x1f9949c ldr x20, [x8] 
+0x1f994a0 bl #0x1daef9c 
+0x1f994a4 ldr x2, [x21] 
+0x1f994a8 mov x1, x19 
+0x1f994ac mov x3, xzr 
+0x1f994b0 mov x21, x0 
+0x1f994b4 bl #0x2e2350c 
+0x1f994b8 mov x0, x20 
+0x1f994bc mov x1, x21 
+0x1f994c0 mov x2, xzr 
+0x1f994c4 bl #0x390dde4 
+0x1f994c8 cbz x0, #0x1f99510 
+0x1f994cc ldr x21, [x23] 
+0x1f994d0 mov x20, x0 
+0x1f994d4 mov x1, x21 
+0x1f994d8 bl #0x1daee84 
+0x1f994dc cbz x0, #0x1f996ec 
+0x1f994e0 ldr x8, [x22] 
+0x1f994e4 ldr x8, [x8, #0xb8] 
+0x1f994e8 str x0, [x8] 
+0x1f994ec mov x0, x20 
+0x1f994f0 ldr x8, [x22] 
+0x1f994f4 ldr x22, [x23] 
+0x1f994f8 ldr x21, [x8, #0xb8] 
+0x1f994fc mov x1, x22 
+0x1f99500 bl #0x1daee84 
+0x1f99504 cbz x0, #0x1f996f8 
+0x1f99508 mov x1, x0 
+0x1f9950c b #0x1f99528 
+0x1f99510 ldr x8, [x22] 
+0x1f99514 mov x1, xzr 
+0x1f99518 ldr x8, [x8, #0xb8] 
+0x1f9951c str xzr, [x8] 
+0x1f99520 ldr x8, [x22] 
+0x1f99524 ldr x21, [x8, #0xb8] 
+0x1f99528 adrp x22, #0x48d1000 
+0x1f9952c adrp x23, #0x48d2000 
+0x1f99530 adrp x24, #0x48d5000 
+0x1f99534 ldr x22, [x22, #0x480] 
+0x1f99538 ldr x23, [x23, #0xed8] 
+0x1f9953c ldr x24, [x24, #0xa8] 
+0x1f99540 mov x0, x21 
+0x1f99544 bl #0x1daecd4 
+0x1f99548 ldr x8, [x22] 
+0x1f9954c ldr x0, [x23] 
+0x1f99550 ldr x8, [x8, #0xb8] 
+0x1f99554 ldr x20, [x8] 
+0x1f99558 bl #0x1daef9c 
+0x1f9955c ldr x2, [x24] 
+0x1f99560 mov x1, x19 
+0x1f99564 mov x3, xzr 
+0x1f99568 mov x21, x0 
+0x1f9956c bl #0x2e25438 
+0x1f99570 mov x0, x20 
+0x1f99574 mov x1, x21 
+0x1f99578 mov x2, xzr 
+0x1f9957c bl #0x390dde4 
+0x1f99580 cbz x0, #0x1f995c8 
+0x1f99584 ldr x21, [x23] 
+0x1f99588 mov x20, x0 
+0x1f9958c mov x1, x21 
+0x1f99590 bl #0x1daee84 
+0x1f99594 cbz x0, #0x1f996ec 
+0x1f99598 ldr x8, [x22] 
+0x1f9959c ldr x8, [x8, #0xb8] 
+0x1f995a0 str x0, [x8] 
+0x1f995a4 mov x0, x20 
+0x1f995a8 ldr x8, [x22] 
+0x1f995ac ldr x22, [x23] 
+0x1f995b0 ldr x21, [x8, #0xb8] 
+0x1f995b4 mov x1, x22 
+0x1f995b8 bl #0x1daee84 
+0x1f995bc cbz x0, #0x1f996f8 
+0x1f995c0 mov x1, x0 
+0x1f995c4 b #0x1f995e0 
+0x1f995c8 ldr x8, [x22] 
+0x1f995cc mov x1, xzr 
+0x1f995d0 ldr x8, [x8, #0xb8] 
+0x1f995d4 str xzr, [x8] 
+0x1f995d8 ldr x8, [x22] 
+0x1f995dc ldr x21, [x8, #0xb8] 
+0x1f995e0 adrp x22, #0x48d4000 
+0x1f995e4 adrp x23, #0x48d1000 
+0x1f995e8 adrp x24, #0x48d5000 
+0x1f995ec ldr x22, [x22, #0xb50] 
+0x1f995f0 ldr x23, [x23, #0xa48] 
+0x1f995f4 ldr x24, [x24, #0xa0] 
+0x1f995f8 mov x0, x21 
+0x1f995fc bl #0x1daecd4 
+0x1f99600 ldr x8, [x22] 
+0x1f99604 ldr x0, [x23] 
+0x1f99608 ldr x8, [x8, #0xb8] 
+0x1f9960c ldr x20, [x8, #0x18] 
+0x1f99610 bl #0x1daef9c 
+0x1f99614 ldr x2, [x24] 
+0x1f99618 mov x1, x19 
+0x1f9961c mov x3, xzr 
+0x1f99620 mov x21, x0 
+0x1f99624 bl #0x3843a74 
+0x1f99628 mov x0, x20 
+0x1f9962c mov x1, x21 
+0x1f99630 mov x2, xzr 
+0x1f99634 bl #0x390dde4 
+0x1f99638 mov x8, x0 
+0x1f9963c cbz x0, #0x1f99670 
+0x1f99640 ldr x1, [x23] 
+0x1f99644 ldr x9, [x8] 
+0x1f99648 cmp x9, x1 
+0x1f9964c b.ne #0x1f99668 
+0x1f99650 ldr x9, [x22] 
+0x1f99654 ldr x0, [x9, #0xb8] 
+0x1f99658 str x8, [x0, #0x18]! 
+0x1f9965c ldr x9, [x8] 
+0x1f99660 cmp x9, x1 
+0x1f99664 b.eq #0x1f9967c 
+0x1f99668 mov x0, x8 
+0x1f9966c bl #0x1daf32c 
+0x1f99670 ldr x9, [x22] 
+0x1f99674 ldr x0, [x9, #0xb8] 
+0x1f99678 str xzr, [x0, #0x18]! 
+0x1f9967c mov x1, x8 
+0x1f99680 bl #0x1daecd4 
+0x1f99684 bl #0x1f98ab4 __Funflare.Scripts.MartStarPath.MartStarPathManager.IsStarPathActive
+0x1f99688 tbz w0, #0, #0x1f996a4 
+0x1f9968c mov x0, x19 
+0x1f99690 ldp x20, x19, [sp, #0x30] 
+0x1f99694 ldp x22, x21, [sp, #0x20] 
+0x1f99698 ldp x24, x23, [sp, #0x10] 
+0x1f9969c ldr x30, [sp], #0x40 
+0x1f996a0 b #0x1f99704 __Funflare.Scripts.MartStarPath.MartStarPathSceneManager.Init
+0x1f996a4 mov x0, x19 
+0x1f996a8 mov x1, xzr 
+0x1f996ac bl #0x436aeac UnityEngine.Component.get_gameObject
+0x1f996b0 adrp x8, #0x48cc000 
+0x1f996b4 mov x19, x0 
+0x1f996b8 ldr x8, [x8, #0x528] 
+0x1f996bc ldr x8, [x8] 
+0x1f996c0 ldr w9, [x8, #0xe4] 
+0x1f996c4 cbnz w9, #0x1f996d0 
+0x1f996c8 mov x0, x8 
+0x1f996cc bl #0x1daee80 
+0x1f996d0 mov x0, x19 
+0x1f996d4 ldp x20, x19, [sp, #0x30] 
+0x1f996d8 ldp x22, x21, [sp, #0x20] 
+0x1f996dc mov x1, xzr 
+0x1f996e0 ldp x24, x23, [sp, #0x10] 
+0x1f996e4 ldr x30, [sp], #0x40 
+0x1f996e8 b #0x4376960 UnityEngine.Object.Destroy
+0x1f996ec mov x0, x20 
+0x1f996f0 mov x1, x21 
+0x1f996f4 bl #0x1daf32c 
+0x1f996f8 mov x0, x20 
+0x1f996fc mov x1, x22 
+0x1f99700 bl #0x1daf32c 
+
+### __Funflare.Scripts.MartStar.MartStarProgression {'index': 40896, 'name': 'IsActive', 'token': 100669856, 'nargs': 0, 'returnType': 17216, 'rva': 33158600, 'offset': 33142216}
+0x1f9f5c8 stp x30, x19, [sp, #-0x10]! 
+0x1f9f5cc adrp x19, #0x4bf1000 
+0x1f9f5d0 ldrb w8, [x19, #0xb16] 
+0x1f9f5d4 tbnz w8, #0, #0x1f9f5ec 
+0x1f9f5d8 adrp x0, #0x48d1000 
+0x1f9f5dc ldr x0, [x0, #0x360] 
+0x1f9f5e0 bl #0x1daed30 
+0x1f9f5e4 mov w8, #1 
+0x1f9f5e8 strb w8, [x19, #0xb16] 
+0x1f9f5ec mov x0, xzr 
+0x1f9f5f0 bl #0x1f98ab4 __Funflare.Scripts.MartStarPath.MartStarPathManager.IsStarPathActive
+0x1f9f5f4 tbz w0, #0, #0x1f9f630 
+0x1f9f5f8 adrp x19, #0x48d1000 
+0x1f9f5fc mov x0, xzr 
+0x1f9f600 ldr x19, [x19, #0x360] 
+0x1f9f604 bl #0x1f4bcac __Funflare.Scripts.FunflareSceneUtil.SceneName
+0x1f9f608 ldr x8, [x19] 
+0x1f9f60c mov x19, x0 
+0x1f9f610 ldr w9, [x8, #0xe4] 
+0x1f9f614 cbnz w9, #0x1f9f620 
+0x1f9f618 mov x0, x8 
+0x1f9f61c bl #0x1daee80 
+0x1f9f620 mov x0, x19 
+0x1f9f624 mov x1, xzr 
+0x1f9f628 ldp x30, x19, [sp], #0x10 
+0x1f9f62c b #0x1f8cf54 __Funflare.Scripts.Missions.MissionDatabase.IsNewProgressSystemActive
+0x1f9f630 mov w0, wzr 
+0x1f9f634 ldp x30, x19, [sp], #0x10 
+0x1f9f638 ret  
+
+### __Funflare.Scripts.MartStar.MartStarProgression {'index': 40897, 'name': 'IsActive', 'token': 100669857, 'nargs': 1, 'returnType': 17216, 'rva': 33158716, 'offset': 33142332}
+0x1f9f63c str x30, [sp, #-0x20]! 
+0x1f9f640 stp x20, x19, [sp, #0x10] 
+0x1f9f644 adrp x20, #0x4bf1000 
+0x1f9f648 mov x19, x0 
+0x1f9f64c ldrb w8, [x20, #0xb17] 
+0x1f9f650 tbnz w8, #0, #0x1f9f674 
+0x1f9f654 adrp x0, #0x48d3000 
+0x1f9f658 ldr x0, [x0, #0x378] 
+0x1f9f65c bl #0x1daed30 
+0x1f9f660 adrp x0, #0x48d1000 
+0x1f9f664 ldr x0, [x0, #0x360] 
+0x1f9f668 bl #0x1daed30 
+0x1f9f66c mov w8, #1 
+0x1f9f670 strb w8, [x20, #0xb17] 
+0x1f9f674 add x1, sp, #8 
+0x1f9f678 mov x0, x19 
+0x1f9f67c mov x2, xzr 
+0x1f9f680 str xzr, [sp, #8] 
+0x1f9f684 bl #0x1f98010 __Funflare.Scripts.MartStarPath.MartStarPathDatabase.TryFindStarPathFor
+0x1f9f688 tbz w0, #0, #0x1f9f6e8 
+0x1f9f68c ldr x0, [sp, #8] 
+0x1f9f690 cbz x0, #0x1f9f6fc 
+0x1f9f694 adrp x8, #0x48d3000 
+0x1f9f698 ldr x8, [x8, #0x378] 
+0x1f9f69c ldr x1, [x8] 
+0x1f9f6a0 bl #0x2d40c34 
+0x1f9f6a4 cbz x0, #0x1f9f6fc 
+0x1f9f6a8 ldrb w8, [x0, #0x10] 
+0x1f9f6ac cbz w8, #0x1f9f6e8 
+0x1f9f6b0 mov x0, xzr 
+0x1f9f6b4 bl #0x1f4bcac __Funflare.Scripts.FunflareSceneUtil.SceneName
+0x1f9f6b8 adrp x8, #0x48d1000 
+0x1f9f6bc mov x19, x0 
+0x1f9f6c0 ldr x8, [x8, #0x360] 
+0x1f9f6c4 ldr x8, [x8] 
+0x1f9f6c8 ldr w9, [x8, #0xe4] 
+0x1f9f6cc cbnz w9, #0x1f9f6d8 
+0x1f9f6d0 mov x0, x8 
+0x1f9f6d4 bl #0x1daee80 
+0x1f9f6d8 mov x0, x19 
+0x1f9f6dc mov x1, xzr 
+0x1f9f6e0 bl #0x1f8cf54 __Funflare.Scripts.Missions.MissionDatabase.IsNewProgressSystemActive
+0x1f9f6e4 b #0x1f9f6ec 
+0x1f9f6e8 mov w0, wzr 
+0x1f9f6ec ldp x20, x19, [sp, #0x10] 
+0x1f9f6f0 and w0, w0, #1 
+0x1f9f6f4 ldr x30, [sp], #0x20 
+0x1f9f6f8 ret  
+0x1f9f6fc bl #0x1daefac 
+
+### __Funflare.Scripts.MartStarPath.MartStarPathDatabase {'index': 40768, 'name': 'Init', 'token': 100669728, 'nargs': 0, 'returnType': 33261, 'rva': 33128320, 'offset': 33111936}
+0x1f97f80 str x30, [sp, #-0x30]! 
+0x1f97f84 stp x22, x21, [sp, #0x10] 
+0x1f97f88 stp x20, x19, [sp, #0x20] 
+0x1f97f8c adrp x20, #0x4bf1000 
+0x1f97f90 adrp x21, #0x48d5000 
+0x1f97f94 adrp x22, #0x48d5000 
+0x1f97f98 adrp x19, #0x48d5000 
+0x1f97f9c ldr x21, [x21, #0x50] 
+0x1f97fa0 ldrb w8, [x20, #0xace] 
+0x1f97fa4 ldr x22, [x22, #0x58] 
+0x1f97fa8 ldr x19, [x19, #0x60] 
+0x1f97fac tbnz w8, #0, #0x1f97fdc 
+0x1f97fb0 adrp x0, #0x48d5000 
+0x1f97fb4 ldr x0, [x0, #0x60] 
+0x1f97fb8 bl #0x1daed30 
+0x1f97fbc adrp x0, #0x48d5000 
+0x1f97fc0 ldr x0, [x0, #0x58] 
+0x1f97fc4 bl #0x1daed30 
+0x1f97fc8 adrp x0, #0x48d5000 
+0x1f97fcc ldr x0, [x0, #0x50] 
+0x1f97fd0 bl #0x1daed30 
+0x1f97fd4 mov w8, #1 
+0x1f97fd8 strb w8, [x20, #0xace] 
+0x1f97fdc ldr x0, [x21] 
+0x1f97fe0 ldr x1, [x22] 
+0x1f97fe4 bl #0x27a0110 
+0x1f97fe8 ldr x8, [x19] 
+0x1f97fec ldp x22, x21, [sp, #0x10] 
+0x1f97ff0 mov x1, x0 
+0x1f97ff4 ldr x8, [x8, #0xb8] 
+0x1f97ff8 str x0, [x8] 
+0x1f97ffc ldr x8, [x19] 
+0x1f98000 ldp x20, x19, [sp, #0x20] 
+0x1f98004 ldr x0, [x8, #0xb8] 
+0x1f98008 ldr x30, [sp], #0x30 
+0x1f9800c b #0x1daecd4 
+
+### __Funflare.Scripts.MartStarPath.MartStarPathDatabase {'index': 40769, 'name': 'TryFindStarPathFor', 'token': 100669729, 'nargs': 2, 'returnType': 17216, 'rva': 33128464, 'offset': 33112080}
+0x1f98010 stp x30, x25, [sp, #-0x40]! 
+0x1f98014 stp x24, x23, [sp, #0x10] 
+0x1f98018 stp x22, x21, [sp, #0x20] 
+0x1f9801c stp x20, x19, [sp, #0x30] 
+0x1f98020 adrp x21, #0x4bf1000 
+0x1f98024 adrp x22, #0x48d5000 
+0x1f98028 mov x19, x1 
+0x1f9802c ldrb w8, [x21, #0xacf] 
+0x1f98030 ldr x22, [x22, #0x60] 
+0x1f98034 mov x20, x0 
+0x1f98038 tbnz w8, #0, #0x1f98050 
+0x1f9803c adrp x0, #0x48d5000 
+0x1f98040 ldr x0, [x0, #0x60] 
+0x1f98044 bl #0x1daed30 
+0x1f98048 mov w8, #1 
+0x1f9804c strb w8, [x21, #0xacf] 
+0x1f98050 ldr x8, [x22] 
+0x1f98054 ldr x8, [x8, #0xb8] 
+0x1f98058 ldr x23, [x8] 
+0x1f9805c cbz x23, #0x1f980f0 
+0x1f98060 ldr w8, [x23, #0x18] 
+0x1f98064 cmp w8, #0 
+0x1f98068 cset w22, gt 
+0x1f9806c cmp w8, #1 
+0x1f98070 b.lt #0x1f980b8 
+0x1f98074 mov x24, xzr 
+0x1f98078 add x25, x23, #0x20 
+0x1f9807c cmp w24, w8 
+0x1f98080 b.hs #0x1f980f4 
+0x1f98084 ldr x21, [x25, x24, lsl #3] 
+0x1f98088 cbz x21, #0x1f980f0 
+0x1f9808c ldr x0, [x21, #0x40] 
+0x1f98090 cbz x0, #0x1f980f0 
+0x1f98094 mov x1, x20 
+0x1f98098 mov x2, xzr 
+0x1f9809c bl #0x3755ff0 
+0x1f980a0 tbnz w0, #0, #0x1f980c8 
+0x1f980a4 ldr w8, [x23, #0x18] 
+0x1f980a8 add x24, x24, #1 
+0x1f980ac cmp w24, w8 
+0x1f980b0 cset w22, lt 
+0x1f980b4 b.lt #0x1f9807c 
+0x1f980b8 mov x0, x19 
+0x1f980bc mov x1, xzr 
+0x1f980c0 str xzr, [x19] 
+0x1f980c4 b #0x1f980d4 
+0x1f980c8 str x21, [x19] 
+0x1f980cc mov x0, x19 
+0x1f980d0 mov x1, x21 
+0x1f980d4 bl #0x1daecd4 
+0x1f980d8 and w0, w22, #1 
+0x1f980dc ldp x20, x19, [sp, #0x30] 
+0x1f980e0 ldp x22, x21, [sp, #0x20] 
+0x1f980e4 ldp x24, x23, [sp, #0x10] 
+0x1f980e8 ldp x30, x25, [sp], #0x40 
+0x1f980ec ret  
+0x1f980f0 bl #0x1daefac 
+0x1f980f4 bl #0x1daefb4 

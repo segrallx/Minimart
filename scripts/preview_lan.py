@@ -9,6 +9,7 @@ import subprocess
 
 WEB = Path(__file__).resolve().parents[1] / "cocos-first" / "build" / "web-desktop"
 PORT = 8768
+ENTRY = "/?scene=store01-classic"
 
 
 class GameHandler(SimpleHTTPRequestHandler):
@@ -47,8 +48,8 @@ def lan_ip():
 if __name__ == "__main__":
     if not (WEB / "index.html").is_file():
         raise SystemExit("Build the Cocos project first: scripts/build.command")
-    print(f"Mac: http://127.0.0.1:{PORT}/", flush=True)
-    print(f"Phone (same Wi-Fi): http://{lan_ip()}:{PORT}/", flush=True)
+    print(f"Mac: http://127.0.0.1:{PORT}{ENTRY}", flush=True)
+    print(f"Phone (same Wi-Fi, landscape): http://{lan_ip()}:{PORT}{ENTRY}", flush=True)
     try:
         server = ThreadingHTTPServer(("0.0.0.0", PORT), partial(GameHandler, directory=str(WEB)))
     except OSError as error:

@@ -67,8 +67,8 @@ const assets = loadUiModule(new URL('ui/HudAssets.ts', uiRoot)),
 
 assert.equal(
   modules.size,
-  3,
-  'HUD logic, presentation styles, and generated assets load separately',
+  4,
+  'HUD logic, presentation styles, product presentation and generated assets load separately',
 );
 
 assert(
@@ -77,6 +77,19 @@ assert(
 );
 
 assert(Object.isFrozen(assets.HUD_UPGRADE_ICONS));
+assert(Object.isFrozen(assets.HUD_SIDE_ICONS));
+
+const originalSettings = readFileSync(
+  new URL('../character-export/ui-icons/settings.png', import.meta.url),
+);
+
+assert.equal(
+  assets.HUD_SIDE_ICONS.settings,
+  'data:image/png;base64,' + originalSettings.toString('base64'),
+  'mobile settings uses the original sharedassets0:67 Sprite bytes',
+);
+
+assert.equal(assets.HUD_SIDE_ICONS.upgrades, assets.HUD_UPGRADE_ICONS.upgrades);
 
 for (const key of ['blender', 'mill', 'chicken', 'cow']) {
   const original = readFileSync(
@@ -331,6 +344,98 @@ console.log(
     ' original bitmaps/font remain byte-identical;',
     ' modal state class tracks the landscape presentation.',
   ].join(''),
+);
+
+const sceneHud = Object.create(Hud.prototype);
+let selectedScene = '';
+let closedSceneDialog = 0;
+
+sceneHud.handlers = {
+  sceneOptions: [
+    { id: 'store01-classic', title: '第1店 · 普通版', current: true },
+    { id: 'store01-big', title: '第1店 · 手机版大店' },
+  ],
+  selectScene: /** 记录主场景入口收到的合法标识，测试中不加载场景或改写存档。 */ (id) => {
+    selectedScene = id;
+  },
+};
+
+sceneHud.closeOverlay = /** 记录选择后关闭弹窗，不在 HUD 中自行跳转 URL。 */ () => {
+  closedSceneDialog++;
+};
+
+assert(sceneHud.sceneChoices().includes('两个版本均为第1店'));
+assert(sceneHud.sceneChoices().includes('data-scene="store01-big"'));
+assert(sceneHud.sceneChoices().includes('disabled aria-current="true"'));
+
+sceneHud.onClick({
+  target: {
+    /** 将点击定位到一个真实提供的场景按钮。 */
+    closest() {
+      return { dataset: { scene: 'store01-big' } };
+    },
+  },
+});
+
+assert.equal(selectedScene, 'store01-big');
+assert.equal(closedSceneDialog, 1);
+selectedScene = '';
+
+sceneHud.onClick({
+  target: {
+    /** 模拟来自未登记标识的按钮，确保无法绕过场景目录。 */
+    closest() {
+      return { dataset: { scene: 'unregistered-scene' } };
+    },
+  },
+});
+
+assert.equal(selectedScene, '');
+sceneHud.handlers = {};
+assert.equal(sceneHud.sceneChoices(), '', 'legacy callers do not gain an unconfigured selector');
+
+const bigLevel = JSON.parse(
+  readFileSync(
+    new URL('../cocos-first/assets/resources/mm/big-store1/level-definition.json', import.meta.url),
+  ),
+);
+
+const bigIcons = JSON.parse(
+  readFileSync(
+    new URL('../cocos-first/assets/resources/mm/big-store1/ui-icons.json', import.meta.url),
+  ),
+);
+
+const bigGame = new Game({ levelDefinition: bigLevel });
+
+hud.game = bigGame;
+hud.state = bigGame.state;
+hud.upgradesOpen = true;
+hud.setProductIcons(bigIcons);
+
+let bigOwnerCount = 0;
+
+for (const category of ['workers', 'machines', 'animals']) {
+  hud.upgradeCategory = category;
+  hud.renderUpgrades();
+
+  const cards = panel.value.match(/data-upgrade-owner=/g) || [];
+  const images = panel.value.match(/class="mm-upgrade-owner-icon"/g) || [];
+
+  assert.equal(
+    images.length,
+    cards.length,
+    `${category}: every real Big owner has an original icon`,
+  );
+
+  assert(!panel.value.includes('src="undefined"'));
+  bigOwnerCount += cards.length;
+}
+
+assert.equal(
+  bigOwnerCount,
+  40,
+  'player, 22 mobile workers and 17 factories use real owner identities',
 );
 
 console.log(

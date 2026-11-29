@@ -1,0 +1,5810 @@
+{
+  "index": 2,
+  "file": "level2",
+  "scenePath": "Assets/Store_2.unity",
+  "objects": 28780,
+  "typeCounts": {
+    "Material": 15,
+    "Mesh": 1,
+    "GameObject": 8792,
+    "Transform": 7010,
+    "Camera": 2,
+    "MeshRenderer": 1458,
+    "MeshFilter": 1444,
+    "Rigidbody": 22,
+    "MeshCollider": 2,
+    "BoxCollider": 769,
+    "AudioListener": 1,
+    "AudioSource": 7,
+    "Animator": 215,
+    "RenderSettings": 1,
+    "Light": 1,
+    "SphereCollider": 18,
+    "CapsuleCollider": 2,
+    "SkinnedMeshRenderer": 254,
+    "LightmapSettings": 1,
+    "NavMeshAgent": 17,
+    "NavMeshSettings": 1,
+    "ParticleSystem": 228,
+    "ParticleSystemRenderer": 228,
+    "NavMeshObstacle": 313,
+    "SpriteRenderer": 12,
+    "CanvasRenderer": 1197,
+    "Canvas": 79,
+    "RectTransform": 1782,
+    "CanvasGroup": 17,
+    "VideoPlayer": 1,
+    "ParentConstraint": 2,
+    "RotationConstraint": 3,
+    "MonoBehaviour": 4885
+  },
+  "roots": [
+    {
+      "transformId": 8812,
+      "name": "CORE",
+      "activeSelf": true
+    },
+    {
+      "transformId": 8816,
+      "name": "ENVIRONMENT",
+      "activeSelf": true
+    },
+    {
+      "transformId": 8854,
+      "name": "CUSTOMERS",
+      "activeSelf": true
+    },
+    {
+      "transformId": 8891,
+      "name": "GameSingleton",
+      "activeSelf": true
+    },
+    {
+      "transformId": 8972,
+      "name": "Theme_Stuff_Start",
+      "activeSelf": true
+    },
+    {
+      "transformId": 8994,
+      "name": "Decor_Stuff",
+      "activeSelf": true
+    },
+    {
+      "transformId": 8999,
+      "name": "Easy Save 3 Manager",
+      "activeSelf": true
+    },
+    {
+      "transformId": 9039,
+      "name": "PROGRESS MANAGER",
+      "activeSelf": true
+    },
+    {
+      "transformId": 9071,
+      "name": "SoundManager",
+      "activeSelf": true
+    },
+    {
+      "transformId": 9103,
+      "name": "AdsBoxSpawner",
+      "activeSelf": true
+    },
+    {
+      "transformId": 9454,
+      "name": "DynamicRvManager",
+      "activeSelf": true
+    },
+    {
+      "transformId": 9478,
+      "name": "MyObjectManager",
+      "activeSelf": true
+    },
+    {
+      "transformId": 9677,
+      "name": "MyIronSourceManager",
+      "activeSelf": true
+    },
+    {
+      "transformId": 10036,
+      "name": "HatManager",
+      "activeSelf": true
+    },
+    {
+      "transformId": 10421,
+      "name": "OutfitManager",
+      "activeSelf": true
+    },
+    {
+      "transformId": 10763,
+      "name": "PetManager",
+      "activeSelf": true
+    },
+    {
+      "transformId": 11462,
+      "name": "MatRV_TurkeyCart",
+      "activeSelf": true
+    },
+    {
+      "transformId": 11717,
+      "name": "BlueprintSpawner",
+      "activeSelf": true
+    },
+    {
+      "transformId": 12132,
+      "name": "PumpkinCartTeleporter",
+      "activeSelf": true
+    },
+    {
+      "transformId": 12877,
+      "name": "TurkeySpawner",
+      "activeSelf": true
+    },
+    {
+      "transformId": 12994,
+      "name": "LIGHT",
+      "activeSelf": true
+    },
+    {
+      "transformId": 13936,
+      "name": "NavMesh Surface",
+      "activeSelf": true
+    },
+    {
+      "transformId": 14238,
+      "name": "-- RemoteConfigAdjusters --",
+      "activeSelf": true
+    },
+    {
+      "transformId": 15003,
+      "name": "PLAYER",
+      "activeSelf": true
+    },
+    {
+      "transformId": 15031,
+      "name": "SkinManager",
+      "activeSelf": true
+    },
+    {
+      "transformId": 15349,
+      "name": "CAMERA",
+      "activeSelf": true
+    },
+    {
+      "transformId": 15414,
+      "name": "MatRVSpawner",
+      "activeSelf": true
+    },
+    {
+      "transformId": 15751,
+      "name": "PurchaseManager",
+      "activeSelf": true
+    },
+    {
+      "transformId": 22097,
+      "name": "WORLD CANVAS",
+      "activeSelf": true
+    },
+    {
+      "transformId": 22311,
+      "name": "_CANVAS_Static",
+      "activeSelf": true
+    },
+    {
+      "transformId": 22681,
+      "name": "SwCrossPromoCanvas",
+      "activeSelf": true
+    }
+  ],
+  "candidateCount": 83,
+  "facilities": [
+    {
+      "transformId": 8810,
+      "gameObjectId": 18,
+      "name": "Mat_Activate_CoffeeBag_Shelf",
+      "path": "/PROGRESS MANAGER/Mat_Activate_CoffeeBag_Shelf",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        18.0,
+        0.0,
+        33.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8810,
+          "type": "Transform"
+        },
+        {
+          "id": 18747,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24340,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        18.0,
+        0.0,
+        33.0
+      ],
+      "worldPositionRender": [
+        18.0,
+        0.0,
+        -33.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        18.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        33.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8818,
+      "gameObjectId": 29,
+      "name": "Mat_Unlock_Worker_ShelfA",
+      "path": "/PROGRESS MANAGER/Mat_Unlock_Worker_ShelfA",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        0.0,
+        0.0,
+        -51.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8818,
+          "type": "Transform"
+        },
+        {
+          "id": 18751,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24348,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        0.0,
+        0.0,
+        -51.0
+      ],
+      "worldPositionRender": [
+        0.0,
+        0.0,
+        51.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -51.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8823,
+      "gameObjectId": 34,
+      "name": "Mat_Activate_Plant_Wheat1",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Wheat1",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -32.5,
+        0.0,
+        8.899999618530273
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8823,
+          "type": "Transform"
+        },
+        {
+          "id": 18753,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24352,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -32.5,
+        0.0,
+        8.899999618530273
+      ],
+      "worldPositionRender": [
+        -32.5,
+        0.0,
+        -8.899999618530273
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -32.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        8.899999618530273,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8825,
+      "gameObjectId": 36,
+      "name": "Mat_Activate_Plant_Carrot",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Carrot",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        13.5,
+        0.0,
+        -31.600000381469727
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8825,
+          "type": "Transform"
+        },
+        {
+          "id": 18755,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24353,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        13.5,
+        0.0,
+        -31.600000381469727
+      ],
+      "worldPositionRender": [
+        13.5,
+        0.0,
+        31.600000381469727
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        13.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -31.600000381469727,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8826,
+      "gameObjectId": 38,
+      "name": "Mat_Activate_Plant_Coffee2",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Coffee2",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -20.260000228881836,
+        0.0,
+        -30.260000228881836
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8826,
+          "type": "Transform"
+        },
+        {
+          "id": 18756,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24354,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -20.260000228881836,
+        0.0,
+        -30.260000228881836
+      ],
+      "worldPositionRender": [
+        -20.260000228881836,
+        0.0,
+        30.260000228881836
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -20.260000228881836,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -30.260000228881836,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8833,
+      "gameObjectId": 46,
+      "name": "Mat_Unlock_Worker_ChefB",
+      "path": "/PROGRESS MANAGER/Mat_Unlock_Worker_ChefB",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        60.0,
+        0.0,
+        -51.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8833,
+          "type": "Transform"
+        },
+        {
+          "id": 18758,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24356,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        60.0,
+        0.0,
+        -51.0
+      ],
+      "worldPositionRender": [
+        60.0,
+        0.0,
+        51.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        60.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -51.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8839,
+      "gameObjectId": 53,
+      "name": "Mat_Activate_Wheat_Shelf",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Wheat_Shelf",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -16.89999771118164,
+        0.0,
+        8.199999809265137
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8839,
+          "type": "Transform"
+        },
+        {
+          "id": 18761,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24363,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -16.89999771118164,
+        0.0,
+        8.199999809265137
+      ],
+      "worldPositionRender": [
+        -16.89999771118164,
+        0.0,
+        -8.199999809265137
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -16.89999771118164,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        8.199999809265137,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8844,
+      "gameObjectId": 57,
+      "name": "Mat_Activate_AppleGreen_Shelf",
+      "path": "/PROGRESS MANAGER/Mat_Activate_AppleGreen_Shelf",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        83.5,
+        0.0,
+        20.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8844,
+          "type": "Transform"
+        },
+        {
+          "id": 18763,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24366,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        83.5,
+        0.0,
+        20.0
+      ],
+      "worldPositionRender": [
+        83.5,
+        0.0,
+        -20.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        83.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        20.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8849,
+      "gameObjectId": 65,
+      "name": "Mat_Activate_Fridge_Shelf",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Fridge_Shelf",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -16.499998092651367,
+        0.0,
+        33.5
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8849,
+          "type": "Transform"
+        },
+        {
+          "id": 18766,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24372,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -16.499998092651367,
+        0.0,
+        33.5
+      ],
+      "worldPositionRender": [
+        -16.499998092651367,
+        0.0,
+        -33.5
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -16.499998092651367,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        33.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8851,
+      "gameObjectId": 68,
+      "name": "Mat_Activate_Store2_Tile2",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Store2_Tile2",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        63.0,
+        0.0,
+        8.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.5,
+        1.0,
+        1.5
+      ],
+      "components": [
+        {
+          "id": 8851,
+          "type": "Transform"
+        },
+        {
+          "id": 24374,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 18767,
+          "type": "BoxCollider"
+        }
+      ],
+      "worldPositionUnity": [
+        63.0,
+        0.0,
+        8.0
+      ],
+      "worldPositionRender": [
+        63.0,
+        0.0,
+        -8.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.5,
+        0.0,
+        0.0,
+        63.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.5,
+        8.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8859,
+      "gameObjectId": 77,
+      "name": "Mat_Activate_Plant_Wheat2",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Wheat2",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -37.5,
+        0.0,
+        8.896629333496094
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8859,
+          "type": "Transform"
+        },
+        {
+          "id": 18770,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24379,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -37.5,
+        0.0,
+        8.896629333496094
+      ],
+      "worldPositionRender": [
+        -37.5,
+        0.0,
+        -8.896629333496094
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -37.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        8.896629333496094,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8860,
+      "gameObjectId": 78,
+      "name": "Mat_Unlock_Worker_FarmerA",
+      "path": "/PROGRESS MANAGER/Mat_Unlock_Worker_FarmerA",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -20.0,
+        0.0,
+        -51.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8860,
+          "type": "Transform"
+        },
+        {
+          "id": 18771,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24380,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -20.0,
+        0.0,
+        -51.0
+      ],
+      "worldPositionRender": [
+        -20.0,
+        0.0,
+        51.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -20.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -51.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8861,
+      "gameObjectId": 79,
+      "name": "Mat_Activate_Plant_Coffee4",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Coffee4",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -28.389999389648438,
+        0.0,
+        -26.09000015258789
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8861,
+          "type": "Transform"
+        },
+        {
+          "id": 18772,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24381,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -28.389999389648438,
+        0.0,
+        -26.09000015258789
+      ],
+      "worldPositionRender": [
+        -28.389999389648438,
+        0.0,
+        26.09000015258789
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -28.389999389648438,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -26.09000015258789,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8870,
+      "gameObjectId": 88,
+      "name": "Mat_Activate_Plant_Coffee6",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Coffee6",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -31.090002059936523,
+        0.0,
+        -16.989999771118164
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8870,
+          "type": "Transform"
+        },
+        {
+          "id": 18775,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24386,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -31.090002059936523,
+        0.0,
+        -16.989999771118164
+      ],
+      "worldPositionRender": [
+        -31.090002059936523,
+        0.0,
+        16.989999771118164
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -31.090002059936523,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -16.989999771118164,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8873,
+      "gameObjectId": 91,
+      "name": "Mat_Activate_Plant_Coffee3",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Coffee3",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -24.680002212524414,
+        0.0,
+        -28.87998390197754
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8873,
+          "type": "Transform"
+        },
+        {
+          "id": 18778,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24388,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -24.680002212524414,
+        0.0,
+        -28.87998390197754
+      ],
+      "worldPositionRender": [
+        -24.680002212524414,
+        0.0,
+        28.87998390197754
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -24.680002212524414,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -28.87998390197754,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8884,
+      "gameObjectId": 104,
+      "name": "Mat_Activate_Coffee_Shelf",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Coffee_Shelf",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -0.5,
+        0.0,
+        4.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -3.7848949432373047e-06,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8884,
+          "type": "Transform"
+        },
+        {
+          "id": 18785,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24402,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -0.5,
+        0.0,
+        4.0
+      ],
+      "worldPositionRender": [
+        -0.5,
+        0.0,
+        -4.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        0.9999999999713491,
+        0.0,
+        -7.569789886366169e-06,
+        -0.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        7.569789886366169e-06,
+        0.0,
+        0.9999999999713491,
+        4.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8893,
+      "gameObjectId": 113,
+      "name": "Mat_Activate_Cow",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Cow",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -35.5,
+        0.0,
+        20.899999618530273
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8893,
+          "type": "Transform"
+        },
+        {
+          "id": 18788,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24408,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -35.5,
+        0.0,
+        20.899999618530273
+      ],
+      "worldPositionRender": [
+        -35.5,
+        0.0,
+        -20.899999618530273
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -35.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        20.899999618530273,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8900,
+      "gameObjectId": 119,
+      "name": "Mat_Activate_Juicer",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Juicer",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        75.29996490478516,
+        0.0,
+        -3.1000003814697266
+      ],
+      "localRotationUnity": [
+        -0.0,
+        2.7008354663848877e-06,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8900,
+          "type": "Transform"
+        },
+        {
+          "id": 18791,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24411,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        75.29996490478516,
+        0.0,
+        -3.1000003814697266
+      ],
+      "worldPositionRender": [
+        75.29996490478516,
+        0.0,
+        3.1000003814697266
+      ],
+      "worldMatrixUnityRowMajor": [
+        0.999999999985411,
+        0.0,
+        5.401670932730373e-06,
+        75.29996490478516,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -5.401670932730373e-06,
+        0.0,
+        0.999999999985411,
+        -3.1000003814697266,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8907,
+      "gameObjectId": 127,
+      "name": "Mat_Unlock_Worker_ShelfB",
+      "path": "/PROGRESS MANAGER/Mat_Unlock_Worker_ShelfB",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        40.0,
+        0.0,
+        -51.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8907,
+          "type": "Transform"
+        },
+        {
+          "id": 18796,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24417,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        40.0,
+        0.0,
+        -51.0
+      ],
+      "worldPositionRender": [
+        40.0,
+        0.0,
+        51.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        40.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -51.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8908,
+      "gameObjectId": 129,
+      "name": "Mat_Activate_Plant_Carrot3",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Carrot3",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        23.5,
+        0.0,
+        -31.600000381469727
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8908,
+          "type": "Transform"
+        },
+        {
+          "id": 18797,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24420,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        23.5,
+        0.0,
+        -31.600000381469727
+      ],
+      "worldPositionRender": [
+        23.5,
+        0.0,
+        31.600000381469727
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        23.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -31.600000381469727,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8913,
+      "gameObjectId": 134,
+      "name": "Mat_Activate_Plant_Coffee1",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Coffee1",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -15.399996757507324,
+        0.0,
+        -31.1299991607666
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8913,
+          "type": "Transform"
+        },
+        {
+          "id": 18799,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24424,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -15.399996757507324,
+        0.0,
+        -31.1299991607666
+      ],
+      "worldPositionRender": [
+        -15.399996757507324,
+        0.0,
+        31.1299991607666
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -15.399996757507324,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -31.1299991607666,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8918,
+      "gameObjectId": 139,
+      "name": "Mat_Activate_Plant_Carrot6",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Carrot6",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        18.5,
+        0.0,
+        -36.599998474121094
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8918,
+          "type": "Transform"
+        },
+        {
+          "id": 18801,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24427,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        18.5,
+        0.0,
+        -36.599998474121094
+      ],
+      "worldPositionRender": [
+        18.5,
+        0.0,
+        36.599998474121094
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        18.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -36.599998474121094,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8925,
+      "gameObjectId": 146,
+      "name": "Mat_Activate_LatteMachine",
+      "path": "/PROGRESS MANAGER/Mat_Activate_LatteMachine",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        44.0,
+        0.0,
+        3.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8925,
+          "type": "Transform"
+        },
+        {
+          "id": 18803,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24433,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        44.0,
+        0.0,
+        3.0
+      ],
+      "worldPositionRender": [
+        44.0,
+        0.0,
+        -3.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        44.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8930,
+      "gameObjectId": 151,
+      "name": "Mat_Unlock_Worker_ChefA",
+      "path": "/PROGRESS MANAGER/Mat_Unlock_Worker_ChefA",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        20.0,
+        0.0,
+        -51.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8930,
+          "type": "Transform"
+        },
+        {
+          "id": 18805,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24435,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        20.0,
+        0.0,
+        -51.0
+      ],
+      "worldPositionRender": [
+        20.0,
+        0.0,
+        51.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        20.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -51.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8932,
+      "gameObjectId": 153,
+      "name": "Mat_Activate_Plant_Wheat5",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Wheat5",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -32.5,
+        0.0,
+        -1.100000023841858
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8932,
+          "type": "Transform"
+        },
+        {
+          "id": 18806,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24436,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -32.5,
+        0.0,
+        -1.100000023841858
+      ],
+      "worldPositionRender": [
+        -32.5,
+        0.0,
+        1.100000023841858
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -32.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -1.100000023841858,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8934,
+      "gameObjectId": 156,
+      "name": "Mat_Activate_Plant_Wheat3",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Wheat3",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -32.5,
+        0.0,
+        3.9000000953674316
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8934,
+          "type": "Transform"
+        },
+        {
+          "id": 18807,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24437,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -32.5,
+        0.0,
+        3.9000000953674316
+      ],
+      "worldPositionRender": [
+        -32.5,
+        0.0,
+        -3.9000000953674316
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -32.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.9000000953674316,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8935,
+      "gameObjectId": 157,
+      "name": "Mat_Activate_Plant_Carrot2",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Carrot2",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        18.5,
+        0.0,
+        -31.600000381469727
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8935,
+          "type": "Transform"
+        },
+        {
+          "id": 18808,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24438,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        18.5,
+        0.0,
+        -31.600000381469727
+      ],
+      "worldPositionRender": [
+        18.5,
+        0.0,
+        31.600000381469727
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        18.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -31.600000381469727,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8938,
+      "gameObjectId": 160,
+      "name": "Mat_Activate_CoffeeGrinder",
+      "path": "/PROGRESS MANAGER/Mat_Activate_CoffeeGrinder",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        15.399999618530273,
+        0.0,
+        -19.399999618530273
+      ],
+      "localRotationUnity": [
+        -0.0,
+        4.470348358154297e-08,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8938,
+          "type": "Transform"
+        },
+        {
+          "id": 17298,
+          "type": "MeshFilter"
+        },
+        {
+          "id": 15837,
+          "type": "MeshRenderer"
+        },
+        {
+          "id": 18810,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24441,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        15.399999618530273,
+        0.0,
+        -19.399999618530273
+      ],
+      "worldPositionRender": [
+        15.399999618530273,
+        0.0,
+        19.399999618530273
+      ],
+      "worldMatrixUnityRowMajor": [
+        0.999999999999996,
+        0.0,
+        8.940696716308578e-08,
+        15.399999618530273,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -8.940696716308578e-08,
+        0.0,
+        0.999999999999996,
+        -19.399999618530273,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8945,
+      "gameObjectId": 166,
+      "name": "Mat_Unlock_Worker_CashierA",
+      "path": "/PROGRESS MANAGER/Mat_Unlock_Worker_CashierA",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        1.0,
+        0.0,
+        -20.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8945,
+          "type": "Transform"
+        },
+        {
+          "id": 18814,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24447,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        1.0,
+        0.0,
+        -20.0
+      ],
+      "worldPositionRender": [
+        1.0,
+        0.0,
+        20.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -20.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8950,
+      "gameObjectId": 170,
+      "name": "Mat_Activate_Plant_Wheat6",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Wheat6",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -37.4999885559082,
+        0.0,
+        -1.1033706665039062
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8950,
+          "type": "Transform"
+        },
+        {
+          "id": 18815,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24451,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -37.4999885559082,
+        0.0,
+        -1.1033706665039062
+      ],
+      "worldPositionRender": [
+        -37.4999885559082,
+        0.0,
+        1.1033706665039062
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -37.4999885559082,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -1.1033706665039062,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8962,
+      "gameObjectId": 183,
+      "name": "Mat_Activate_Shelf_CoffeeCup",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Shelf_CoffeeCup",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        19.5,
+        0.0,
+        4.0
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8962,
+          "type": "Transform"
+        },
+        {
+          "id": 18820,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24461,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        19.5,
+        0.0,
+        4.0
+      ],
+      "worldPositionRender": [
+        19.5,
+        0.0,
+        -4.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        19.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        4.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8967,
+      "gameObjectId": 189,
+      "name": "Mat_Activate_Plant_Wheat4",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Wheat4",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -37.5,
+        0.0,
+        3.9000000953674316
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8967,
+          "type": "Transform"
+        },
+        {
+          "id": 18822,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24464,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -37.5,
+        0.0,
+        3.9000000953674316
+      ],
+      "worldPositionRender": [
+        -37.5,
+        0.0,
+        -3.9000000953674316
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -37.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.9000000953674316,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8968,
+      "gameObjectId": 190,
+      "name": "Mat_Unlock_Worker_CashierB",
+      "path": "/PROGRESS MANAGER/Mat_Unlock_Worker_CashierB",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        59.0,
+        0.0,
+        -20.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8968,
+          "type": "Transform"
+        },
+        {
+          "id": 18823,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24465,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        59.0,
+        0.0,
+        -20.0
+      ],
+      "worldPositionRender": [
+        59.0,
+        0.0,
+        20.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        59.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -20.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8978,
+      "gameObjectId": 200,
+      "name": "Mat_Activate_Carrot_Shelf",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Carrot_Shelf",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        36.0,
+        0.0,
+        -19.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8978,
+          "type": "Transform"
+        },
+        {
+          "id": 18825,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24471,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        36.0,
+        0.0,
+        -19.0
+      ],
+      "worldPositionRender": [
+        36.0,
+        0.0,
+        19.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        36.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -19.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8982,
+      "gameObjectId": 204,
+      "name": "Mat_Activate_Plant_Coffee5",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Coffee5",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -30.260000228881836,
+        0.0,
+        -21.579999923706055
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8982,
+          "type": "Transform"
+        },
+        {
+          "id": 18829,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24475,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -30.260000228881836,
+        0.0,
+        -21.579999923706055
+      ],
+      "worldPositionRender": [
+        -30.260000228881836,
+        0.0,
+        21.579999923706055
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -30.260000228881836,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -21.579999923706055,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8989,
+      "gameObjectId": 211,
+      "name": "Mat_Activate_Store2_Tile1",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Store2_Tile1",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        35.0,
+        0.0,
+        2.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.5,
+        1.0,
+        1.5
+      ],
+      "components": [
+        {
+          "id": 8989,
+          "type": "Transform"
+        },
+        {
+          "id": 24481,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 18833,
+          "type": "BoxCollider"
+        }
+      ],
+      "worldPositionUnity": [
+        35.0,
+        0.0,
+        2.0
+      ],
+      "worldPositionRender": [
+        35.0,
+        0.0,
+        -2.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.5,
+        0.0,
+        0.0,
+        35.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.5,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 8996,
+      "gameObjectId": 220,
+      "name": "Mat_Activate_Cashier_Cafe",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Cashier_Cafe",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -14.369999885559082,
+        0.0,
+        -15.359999656677246
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.3826828598976135,
+        -0.0,
+        0.9238798022270203
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 8996,
+          "type": "Transform"
+        },
+        {
+          "id": 18836,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24486,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -14.369999885559082,
+        0.0,
+        -15.359999656677246
+      ],
+      "worldPositionRender": [
+        -14.369999885559082,
+        0.0,
+        15.359999656677246
+      ],
+      "worldMatrixUnityRowMajor": [
+        0.7071076751198617,
+        0.0,
+        -0.7071058872521032,
+        -14.369999885559082,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.7071058872521032,
+        0.0,
+        0.7071076751198617,
+        -15.359999656677246,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 9019,
+      "gameObjectId": 245,
+      "name": "Mat_Activate_Tree_Apple",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Tree_Apple",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        48.00080490112305,
+        0.0,
+        -33.95130157470703
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 9019,
+          "type": "Transform"
+        },
+        {
+          "id": 18845,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24506,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        48.00080490112305,
+        0.0,
+        -33.95130157470703
+      ],
+      "worldPositionRender": [
+        48.00080490112305,
+        0.0,
+        33.95130157470703
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        48.00080490112305,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -33.95130157470703,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 9022,
+      "gameObjectId": 248,
+      "name": "Mat_Activate_Plant_Carrot4",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Carrot4",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        28.5,
+        0.0,
+        -31.600000381469727
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 9022,
+          "type": "Transform"
+        },
+        {
+          "id": 18847,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24510,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        28.5,
+        0.0,
+        -31.600000381469727
+      ],
+      "worldPositionRender": [
+        28.5,
+        0.0,
+        31.600000381469727
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        28.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -31.600000381469727,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 9024,
+      "gameObjectId": 250,
+      "name": "Mat_Activate_Plant_Carrot7",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Carrot7",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        23.5,
+        0.0,
+        -36.599998474121094
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 9024,
+          "type": "Transform"
+        },
+        {
+          "id": 18849,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24513,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        23.5,
+        0.0,
+        -36.599998474121094
+      ],
+      "worldPositionRender": [
+        23.5,
+        0.0,
+        36.599998474121094
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        23.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -36.599998474121094,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 9029,
+      "gameObjectId": 255,
+      "name": "Mat_Activate_Tree_Apple2",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Tree_Apple2",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        69.0,
+        0.0,
+        -34.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 9029,
+          "type": "Transform"
+        },
+        {
+          "id": 18853,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24518,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        69.0,
+        0.0,
+        -34.0
+      ],
+      "worldPositionRender": [
+        69.0,
+        0.0,
+        34.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        69.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -34.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 9034,
+      "gameObjectId": 261,
+      "name": "Mat_Activate_Plant_Carrot8",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Carrot8",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        28.5,
+        0.0,
+        -36.599998474121094
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 9034,
+          "type": "Transform"
+        },
+        {
+          "id": 18855,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24521,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        28.5,
+        0.0,
+        -36.599998474121094
+      ],
+      "worldPositionRender": [
+        28.5,
+        0.0,
+        36.599998474121094
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        28.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -36.599998474121094,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 9038,
+      "gameObjectId": 266,
+      "name": "Mat_Activate_Cashier_Desk_2",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Cashier_Desk_2",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        68.0,
+        0.0,
+        -20.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 9038,
+          "type": "Transform"
+        },
+        {
+          "id": 18857,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24527,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        68.0,
+        0.0,
+        -20.0
+      ],
+      "worldPositionRender": [
+        68.0,
+        0.0,
+        20.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        68.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -20.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 9045,
+      "gameObjectId": 276,
+      "name": "Mat_Activate_Fridge_JuiceBox",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Fridge_JuiceBox",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        60.5,
+        0.0,
+        33.0
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 9045,
+          "type": "Transform"
+        },
+        {
+          "id": 18860,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24534,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        60.5,
+        0.0,
+        33.0
+      ],
+      "worldPositionRender": [
+        60.5,
+        0.0,
+        -33.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        60.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        33.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 9053,
+      "gameObjectId": 284,
+      "name": "Mat_Activate_Plant_Carrot5",
+      "path": "/PROGRESS MANAGER/Mat_Activate_Plant_Carrot5",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        13.5,
+        0.0,
+        -36.599998474121094
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 9053,
+          "type": "Transform"
+        },
+        {
+          "id": 18865,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24542,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        13.5,
+        0.0,
+        -36.599998474121094
+      ],
+      "worldPositionRender": [
+        13.5,
+        0.0,
+        36.599998474121094
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        13.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -36.599998474121094,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 9324,
+      "gameObjectId": 653,
+      "name": "Mat_Activate_Houses (1)",
+      "path": "/CORE/GameManager/Map_meta_art/Area3/House4/Mat_Activate_Houses (1)",
+      "parentId": 10854,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        -0.6000000238418579,
+        1.0,
+        4.699999809265137
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.9914448857307434,
+        0.0,
+        0.13052625954151154
+      ],
+      "localScale": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "components": [
+        {
+          "id": 9324,
+          "type": "Transform"
+        },
+        {
+          "id": 18881,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 26271,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -2039.4369209435501,
+        1.0,
+        209.8048577106538
+      ],
+      "worldPositionRender": [
+        -2039.4369209435501,
+        1.0,
+        -209.8048577106538
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.9999999999721416,
+        0.0,
+        1.0556268996982797e-05,
+        -2039.4369209435501,
+        0.0,
+        2.0,
+        0.0,
+        1.0,
+        -1.0556268996968423e-05,
+        0.0,
+        1.9999999999721418,
+        209.8048577106538,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 9803,
+      "gameObjectId": 1332,
+      "name": "Machine_Juicer",
+      "path": "/PROGRESS MANAGER/Machine_Juicer",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        75.30000305175781,
+        2.0,
+        3.9000000953674316
+      ],
+      "localRotationUnity": [
+        -0.0,
+        2.7008354663848877e-06,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 9803,
+          "type": "Transform"
+        },
+        {
+          "id": 19534,
+          "type": "Animator"
+        },
+        {
+          "id": 27988,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 26589,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        75.30000305175781,
+        2.0,
+        3.9000000953674316
+      ],
+      "worldPositionRender": [
+        75.30000305175781,
+        2.0,
+        -3.9000000953674316
+      ],
+      "worldMatrixUnityRowMajor": [
+        0.999999999985411,
+        0.0,
+        5.401670932730373e-06,
+        75.30000305175781,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        -5.401670932730373e-06,
+        0.0,
+        0.999999999985411,
+        3.9000000953674316,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 10008,
+      "gameObjectId": 1391,
+      "name": "Mat_Activate_Playground",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Playground/Mat_Activate_Playground",
+      "parentId": 12098,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "components": [
+        {
+          "id": 10008,
+          "type": "Transform"
+        },
+        {
+          "id": 18924,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 26453,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -2015.4300003051758,
+        0.0,
+        -124.41000366210938
+      ],
+      "worldPositionRender": [
+        -2015.4300003051758,
+        0.0,
+        124.41000366210938
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.3522959897005036,
+        0.0,
+        0.6490728435545083,
+        -2015.4300003051758,
+        0.0,
+        1.5,
+        0.0,
+        0.0,
+        -0.6490728435545083,
+        0.0,
+        1.3522959897005036,
+        -124.41000366210938,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 10098,
+      "gameObjectId": 1517,
+      "name": "Mat_Activate_School",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/School/Mat_Activate_School",
+      "parentId": 10944,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "components": [
+        {
+          "id": 10098,
+          "type": "Transform"
+        },
+        {
+          "id": 18929,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 25617,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -2058.900001525879,
+        0.0,
+        -89.80000305175781
+      ],
+      "worldPositionRender": [
+        -2058.900001525879,
+        0.0,
+        89.80000305175781
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.3567944764150504,
+        0.0,
+        -0.63961609483315,
+        -2058.900001525879,
+        0.0,
+        1.5,
+        0.0,
+        0.0,
+        0.63961609483315,
+        0.0,
+        1.3567944764150504,
+        -89.80000305175781,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 10466,
+      "gameObjectId": 2022,
+      "name": "Mat_Activate_Park (2)",
+      "path": "/CORE/GameManager/Map_meta_art/Area2/House3/Mat_Activate_Park (2)",
+      "parentId": 13431,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        0.0,
+        0.0,
+        3.5999999046325684
+      ],
+      "localRotationUnity": [
+        0.0,
+        -0.7071068286895752,
+        0.0,
+        0.7071068286895752
+      ],
+      "localScale": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "components": [
+        {
+          "id": 10466,
+          "type": "Transform"
+        },
+        {
+          "id": 18969,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 25851,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -2044.9300017356873,
+        0.0,
+        -47.29999828338623
+      ],
+      "worldPositionRender": [
+        -2044.9300017356873,
+        0.0,
+        47.29999828338623
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.9999999999999991,
+        0.0,
+        0.0,
+        -2044.9300017356873,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.9999999999999991,
+        -47.29999828338623,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 10521,
+      "gameObjectId": 2088,
+      "name": "Shelf07_Wheat",
+      "path": "/PROGRESS MANAGER/Shelf07_Wheat",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -16.899999618530273,
+        0.0,
+        16.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 10521,
+          "type": "Transform"
+        },
+        {
+          "id": 24326,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 26632,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -16.899999618530273,
+        0.0,
+        16.0
+      ],
+      "worldPositionRender": [
+        -16.899999618530273,
+        0.0,
+        -16.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -16.899999618530273,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        16.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 10551,
+      "gameObjectId": 2116,
+      "name": "Shelf05_Fridge_JuiceBox",
+      "path": "/PROGRESS MANAGER/Shelf05_Fridge_JuiceBox",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        60.5,
+        0.0,
+        40.5
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 10551,
+          "type": "Transform"
+        },
+        {
+          "id": 25506,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 18733,
+          "type": "Rigidbody"
+        },
+        {
+          "id": 28339,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        60.5,
+        0.0,
+        40.5
+      ],
+      "worldPositionRender": [
+        60.5,
+        0.0,
+        -40.5
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        60.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        40.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 10827,
+      "gameObjectId": 2446,
+      "name": "Shelf06_CoffeeCup",
+      "path": "/PROGRESS MANAGER/Shelf06_CoffeeCup",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        19.5,
+        0.0,
+        11.0
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 10827,
+          "type": "Transform"
+        },
+        {
+          "id": 24327,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 25448,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        19.5,
+        0.0,
+        11.0
+      ],
+      "worldPositionRender": [
+        19.5,
+        0.0,
+        -11.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        19.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        11.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 11002,
+      "gameObjectId": 2919,
+      "name": "Machine_CoffeeGrinder",
+      "path": "/PROGRESS MANAGER/Machine_CoffeeGrinder",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        15.399999618530273,
+        2.0,
+        -12.399999618530273
+      ],
+      "localRotationUnity": [
+        -0.0,
+        4.470348358154297e-08,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 11002,
+          "type": "Transform"
+        },
+        {
+          "id": 19567,
+          "type": "Animator"
+        },
+        {
+          "id": 25749,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 27138,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        15.399999618530273,
+        2.0,
+        -12.399999618530273
+      ],
+      "worldPositionRender": [
+        15.399999618530273,
+        2.0,
+        12.399999618530273
+      ],
+      "worldMatrixUnityRowMajor": [
+        0.999999999999996,
+        0.0,
+        8.940696716308578e-08,
+        15.399999618530273,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        -8.940696716308578e-08,
+        0.0,
+        0.999999999999996,
+        -12.399999618530273,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 11063,
+      "gameObjectId": 2716,
+      "name": "Mat_Activate_Bank",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Bank/Mat_Activate_Bank",
+      "parentId": 15130,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "components": [
+        {
+          "id": 11063,
+          "type": "Transform"
+        },
+        {
+          "id": 19044,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 25262,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -1935.1699981689453,
+        0.0,
+        -94.51000213623047
+      ],
+      "worldPositionRender": [
+        -1935.1699981689453,
+        0.0,
+        94.51000213623047
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.5,
+        0.0,
+        0.0,
+        -1935.1699981689453,
+        0.0,
+        1.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.5,
+        -94.51000213623047,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 11086,
+      "gameObjectId": 2747,
+      "name": "Shelf02_AppleGreen",
+      "path": "/PROGRESS MANAGER/Shelf02_AppleGreen",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        83.5,
+        0.0,
+        27.0
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 11086,
+          "type": "Transform"
+        },
+        {
+          "id": 24328,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 24760,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        83.5,
+        0.0,
+        27.0
+      ],
+      "worldPositionRender": [
+        83.5,
+        0.0,
+        -27.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        83.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        27.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 11135,
+      "gameObjectId": 2803,
+      "name": "Plant_Wheat2",
+      "path": "/PROGRESS MANAGER/Plant_Wheat2",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -37.75,
+        0.0,
+        8.5
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 11135,
+          "type": "Transform"
+        },
+        {
+          "id": 19559,
+          "type": "Animator"
+        },
+        {
+          "id": 25688,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -37.75,
+        0.0,
+        8.5
+      ],
+      "worldPositionRender": [
+        -37.75,
+        0.0,
+        -8.5
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -37.75,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        8.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 11147,
+      "gameObjectId": 2815,
+      "name": "Plant_Wheat4",
+      "path": "/PROGRESS MANAGER/Plant_Wheat4",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -37.75,
+        0.0,
+        4.00337028503418
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 11147,
+          "type": "Transform"
+        },
+        {
+          "id": 19560,
+          "type": "Animator"
+        },
+        {
+          "id": 25694,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -37.75,
+        0.0,
+        4.00337028503418
+      ],
+      "worldPositionRender": [
+        -37.75,
+        0.0,
+        -4.00337028503418
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -37.75,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        4.00337028503418,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 11153,
+      "gameObjectId": 2821,
+      "name": "Plant_Wheat6",
+      "path": "/PROGRESS MANAGER/Plant_Wheat6",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -37.75,
+        0.0,
+        -1.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 11153,
+          "type": "Transform"
+        },
+        {
+          "id": 19561,
+          "type": "Animator"
+        },
+        {
+          "id": 25696,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -37.75,
+        0.0,
+        -1.0
+      ],
+      "worldPositionRender": [
+        -37.75,
+        0.0,
+        1.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -37.75,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 11155,
+      "gameObjectId": 2823,
+      "name": "Plant_Wheat3",
+      "path": "/PROGRESS MANAGER/Plant_Wheat3",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -32.25,
+        0.0,
+        4.003363132476807
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 11155,
+          "type": "Transform"
+        },
+        {
+          "id": 19562,
+          "type": "Animator"
+        },
+        {
+          "id": 25698,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -32.25,
+        0.0,
+        4.003363132476807
+      ],
+      "worldPositionRender": [
+        -32.25,
+        0.0,
+        -4.003363132476807
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -32.25,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        4.003363132476807,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 11160,
+      "gameObjectId": 2828,
+      "name": "Plant_Wheat5",
+      "path": "/PROGRESS MANAGER/Plant_Wheat5",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -32.25,
+        0.0,
+        -1.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 11160,
+          "type": "Transform"
+        },
+        {
+          "id": 19563,
+          "type": "Animator"
+        },
+        {
+          "id": 25702,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -32.25,
+        0.0,
+        -1.0
+      ],
+      "worldPositionRender": [
+        -32.25,
+        0.0,
+        1.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -32.25,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 11164,
+      "gameObjectId": 2832,
+      "name": "Plant_Wheat1",
+      "path": "/PROGRESS MANAGER/Plant_Wheat1",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -32.25,
+        0.0,
+        8.5
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 11164,
+          "type": "Transform"
+        },
+        {
+          "id": 19564,
+          "type": "Animator"
+        },
+        {
+          "id": 25705,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -32.25,
+        0.0,
+        8.5
+      ],
+      "worldPositionRender": [
+        -32.25,
+        0.0,
+        -8.5
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -32.25,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        8.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 11304,
+      "gameObjectId": 3003,
+      "name": "Mat_Activate_Mart",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Mart/Mat_Activate_Mart",
+      "parentId": 9930,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "components": [
+        {
+          "id": 11304,
+          "type": "Transform"
+        },
+        {
+          "id": 19073,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 25386,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -2016.6900005340576,
+        0.0,
+        -154.69000244140625
+      ],
+      "worldPositionRender": [
+        -2016.6900005340576,
+        0.0,
+        154.69000244140625
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.293107536273736,
+        0.0,
+        -0.7601795180298325,
+        -2016.6900005340576,
+        0.0,
+        1.5,
+        0.0,
+        0.0,
+        0.7601795180298325,
+        0.0,
+        1.293107536273736,
+        -154.69000244140625,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 11581,
+      "gameObjectId": 3360,
+      "name": "Animal_Cow",
+      "path": "/PROGRESS MANAGER/Animal_Cow",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -39.150001525878906,
+        0.0,
+        28.514394760131836
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.9537149667739868,
+        -0.0,
+        0.30071210861206055
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 11581,
+          "type": "Transform"
+        },
+        {
+          "id": 18727,
+          "type": "Rigidbody"
+        },
+        {
+          "id": 19575,
+          "type": "Animator"
+        },
+        {
+          "id": 25978,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -39.150001525878906,
+        0.0,
+        28.514394760131836
+      ],
+      "worldPositionRender": [
+        -39.150001525878906,
+        0.0,
+        -28.514394760131836
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.8191444572974613,
+        0.0,
+        -0.5735872715453573,
+        -39.150001525878906,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.5735872715453573,
+        0.0,
+        -0.8191444572974613,
+        28.514394760131836,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 11678,
+      "gameObjectId": 3469,
+      "name": "Shelf08_Coffee",
+      "path": "/PROGRESS MANAGER/Shelf08_Coffee",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -0.5,
+        0.0,
+        11.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -3.7848949432373047e-06,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 11678,
+          "type": "Transform"
+        },
+        {
+          "id": 24329,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 24574,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -0.5,
+        0.0,
+        11.0
+      ],
+      "worldPositionRender": [
+        -0.5,
+        0.0,
+        -11.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        0.9999999999713491,
+        0.0,
+        -7.569789886366169e-06,
+        -0.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        7.569789886366169e-06,
+        0.0,
+        0.9999999999713491,
+        11.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 11705,
+      "gameObjectId": 3493,
+      "name": "Shelf01_CoffeeBag",
+      "path": "/PROGRESS MANAGER/Shelf01_CoffeeBag",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        18.0,
+        0.0,
+        40.5
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 11705,
+          "type": "Transform"
+        },
+        {
+          "id": 24330,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 26705,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        18.0,
+        0.0,
+        40.5
+      ],
+      "worldPositionRender": [
+        18.0,
+        0.0,
+        -40.5
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        18.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        40.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 12207,
+      "gameObjectId": 4084,
+      "name": "Mat_Activate_Playground",
+      "path": "/CORE/GameManager/Map_meta_art/Area1/Playground/Mat_Activate_Playground",
+      "parentId": 9110,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        4.699999809265137,
+        0.0,
+        -2.4000000953674316
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.285795658826828,
+        -0.0,
+        0.9582905769348145
+      ],
+      "localScale": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "components": [
+        {
+          "id": 12207,
+          "type": "Transform"
+        },
+        {
+          "id": 19161,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24948,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -1964.1413228144338,
+        0.0,
+        -175.9974382151922
+      ],
+      "worldPositionRender": [
+        -1964.1413228144338,
+        0.0,
+        175.9974382151922
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.982556288470906,
+        0.0,
+        -0.26357269024780494,
+        -1964.1413228144338,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.263572690247805,
+        0.0,
+        1.982556288470906,
+        -175.9974382151922,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 12319,
+      "gameObjectId": 4261,
+      "name": "Mat_Activate_Cafe",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Cafe/Mat_Activate_Cafe",
+      "parentId": 15525,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        0.0,
+        0.0,
+        -3.869999885559082
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "components": [
+        {
+          "id": 12319,
+          "type": "Transform"
+        },
+        {
+          "id": 19178,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 24892,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -1981.7299995422363,
+        0.0,
+        -121.0399980545044
+      ],
+      "worldPositionRender": [
+        -1981.7299995422363,
+        0.0,
+        121.0399980545044
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.5,
+        0.0,
+        0.0,
+        -1981.7299995422363,
+        0.0,
+        1.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.5,
+        -121.0399980545044,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 12555,
+      "gameObjectId": 4528,
+      "name": "Player_Chef",
+      "path": "/PLAYER/Player_Chef",
+      "parentId": 15003,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 12555,
+          "type": "Transform"
+        },
+        {
+          "id": 20023,
+          "type": "NavMeshAgent"
+        },
+        {
+          "id": 18742,
+          "type": "Rigidbody"
+        },
+        {
+          "id": 24325,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 19759,
+          "type": "CapsuleCollider"
+        },
+        {
+          "id": 19516,
+          "type": "AudioListener"
+        }
+      ],
+      "worldPositionUnity": [
+        -5.0,
+        0.0,
+        -34.0
+      ],
+      "worldPositionRender": [
+        -5.0,
+        0.0,
+        34.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -5.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -34.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 12808,
+      "gameObjectId": 4820,
+      "name": "Mat_Activate_Houses (1)",
+      "path": "/CORE/GameManager/Map_meta_art/Area3/Oasis/Mat_Activate_Houses (1)",
+      "parentId": 12259,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        -0.6000000238418579,
+        -0.6299999952316284,
+        3.799999952316284
+      ],
+      "localRotationUnity": [
+        -0.0,
+        1.0,
+        -0.0,
+        7.450580596923828e-08
+      ],
+      "localScale": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "components": [
+        {
+          "id": 12808,
+          "type": "Transform"
+        },
+        {
+          "id": 19215,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 28499,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -1982.480020082003,
+        0.06999999284744263,
+        199.5999936938798
+      ],
+      "worldPositionRender": [
+        -1982.480020082003,
+        0.06999999284744263,
+        -199.5999936938798
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.9999999999746336,
+        0.0,
+        1.0073184057480491e-05,
+        -1982.480020082003,
+        0.0,
+        2.0,
+        0.0,
+        0.06999999284744263,
+        -1.0073184057480491e-05,
+        0.0,
+        1.9999999999746336,
+        199.5999936938798,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 12849,
+      "gameObjectId": 4885,
+      "name": "Mat_Activate_Houses",
+      "path": "/CORE/GameManager/Map_meta_art/Area1/Houses/Mat_Activate_Houses",
+      "parentId": 12882,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        -3.700000047683716,
+        0.0,
+        -5.599999904632568
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.28020182251930237,
+        -0.0,
+        0.9599411487579346
+      ],
+      "localScale": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "components": [
+        {
+          "id": 12849,
+          "type": "Transform"
+        },
+        {
+          "id": 19220,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 28546,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -2043.5142926671306,
+        0.0,
+        -179.9997414382195
+      ],
+      "worldPositionRender": [
+        -2043.5142926671306,
+        0.0,
+        179.9997414382195
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.9980280956126688,
+        0.0,
+        -0.08879036627028972,
+        -2043.5142926671306,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.08879036627028966,
+        0.0,
+        1.9980280956126688,
+        -179.9997414382195,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 13283,
+      "gameObjectId": 5415,
+      "name": "Mat_Activate_NextMart",
+      "path": "/PROGRESS MANAGER/Mat_Activate_NextMart",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        77.0,
+        0.0,
+        35.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 13283,
+          "type": "Transform"
+        },
+        {
+          "id": 19244,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 27012,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        77.0,
+        0.0,
+        35.0
+      ],
+      "worldPositionRender": [
+        77.0,
+        0.0,
+        -35.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        77.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        35.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 13299,
+      "gameObjectId": 5434,
+      "name": "Mat_Activate_School",
+      "path": "/CORE/GameManager/Map_meta_art/Area1/School/Mat_Activate_School",
+      "parentId": 10443,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        -0.10000000149011612,
+        0.0,
+        -0.30000001192092896
+      ],
+      "localRotationUnity": [
+        -0.0,
+        0.1967633068561554,
+        -0.0,
+        0.9804510474205017
+      ],
+      "localScale": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "components": [
+        {
+          "id": 13299,
+          "type": "Transform"
+        },
+        {
+          "id": 19248,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 28685,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -2039.4625297423925,
+        0.0,
+        -221.2139938761745
+      ],
+      "worldPositionRender": [
+        -2039.4625297423925,
+        0.0,
+        221.2139938761745
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.9980280965241881,
+        0.0,
+        -0.08879034575858488,
+        -2039.4625297423925,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0887903457585849,
+        0.0,
+        1.9980280965241881,
+        -221.2139938761745,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 13846,
+      "gameObjectId": 6081,
+      "name": "Mat_Activate_Park (3)",
+      "path": "/CORE/GameManager/Map_meta_art/Area2/Skyscraper/Mat_Activate_Park (3)",
+      "parentId": 10085,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        0.0,
+        0.0,
+        -2.299999952316284
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "components": [
+        {
+          "id": 13846,
+          "type": "Transform"
+        },
+        {
+          "id": 19296,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 28130,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -2042.4999990463257,
+        0.0,
+        44.400004625320435
+      ],
+      "worldPositionRender": [
+        -2042.4999990463257,
+        0.0,
+        -44.400004625320435
+      ],
+      "worldMatrixUnityRowMajor": [
+        2.0,
+        0.0,
+        0.0,
+        -2042.4999990463257,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        44.400004625320435,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 14013,
+      "gameObjectId": 6372,
+      "name": "Mat_Activate_Park",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Park/Mat_Activate_Park",
+      "parentId": 12309,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "components": [
+        {
+          "id": 14013,
+          "type": "Transform"
+        },
+        {
+          "id": 19333,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 28249,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -1939.900001525879,
+        0.0,
+        -141.6699981689453
+      ],
+      "worldPositionRender": [
+        -1939.900001525879,
+        0.0,
+        141.6699981689453
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.5,
+        0.0,
+        0.0,
+        -1939.900001525879,
+        0.0,
+        1.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.5,
+        -141.6699981689453,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 14360,
+      "gameObjectId": 6873,
+      "name": "Shelf05_Fridge",
+      "path": "/PROGRESS MANAGER/Shelf05_Fridge",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -16.5,
+        0.0,
+        40.5
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 14360,
+          "type": "Transform"
+        },
+        {
+          "id": 27769,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 18726,
+          "type": "Rigidbody"
+        },
+        {
+          "id": 26204,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -16.5,
+        0.0,
+        40.5
+      ],
+      "worldPositionRender": [
+        -16.5,
+        0.0,
+        -40.5
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -16.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        40.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 14517,
+      "gameObjectId": 7213,
+      "name": "Shelf02_Carrot",
+      "path": "/PROGRESS MANAGER/Shelf02_Carrot",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        36.0,
+        0.0,
+        -12.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        0.7071068286895752,
+        -0.0,
+        0.7071067690849304
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 14517,
+          "type": "Transform"
+        },
+        {
+          "id": 24331,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 25757,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        36.0,
+        0.0,
+        -12.0
+      ],
+      "worldPositionRender": [
+        36.0,
+        0.0,
+        12.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        -8.429369491302907e-08,
+        0.0,
+        0.9999999999999963,
+        36.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -0.9999999999999963,
+        0.0,
+        -8.429369491302907e-08,
+        -12.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 14581,
+      "gameObjectId": 7352,
+      "name": "Mat_Activate_Pizzeria",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Pizzeria/Mat_Activate_Pizzeria",
+      "parentId": 12854,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "components": [
+        {
+          "id": 14581,
+          "type": "Transform"
+        },
+        {
+          "id": 19403,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 27364,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -2017.6000003814697,
+        0.0,
+        -93.5
+      ],
+      "worldPositionRender": [
+        -2017.6000003814697,
+        0.0,
+        93.5
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.3481910617800548,
+        0.0,
+        -0.6575567359067724,
+        -2017.6000003814697,
+        0.0,
+        1.5,
+        0.0,
+        0.0,
+        0.6575567359067724,
+        0.0,
+        1.3481910617800548,
+        -93.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 14710,
+      "gameObjectId": 7553,
+      "name": "Mat_Activate_Park",
+      "path": "/CORE/GameManager/Map_meta_art/Area1/Park/Mat_Activate_Park",
+      "parentId": 9925,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        2.0999999046325684,
+        0.0,
+        -2.799999952316284
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "components": [
+        {
+          "id": 14710,
+          "type": "Transform"
+        },
+        {
+          "id": 19417,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 27331,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -1964.4347763758253,
+        0.0,
+        -219.7595851977491
+      ],
+      "worldPositionRender": [
+        -1964.4347763758253,
+        0.0,
+        219.7595851977491
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.9958839958221044,
+        0.0,
+        -0.1282461509020434,
+        -1964.4347763758253,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.1282461509020434,
+        0.0,
+        1.9958839958221044,
+        -219.7595851977491,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 15061,
+      "gameObjectId": 8467,
+      "name": "CashierDesk",
+      "path": "/PROGRESS MANAGER/CashierDesk",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        68.0,
+        0.0,
+        -14.0
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 15061,
+          "type": "Transform"
+        },
+        {
+          "id": 27468,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 26109,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 18916,
+          "type": "BoxCollider"
+        }
+      ],
+      "worldPositionUnity": [
+        68.0,
+        0.0,
+        -14.0
+      ],
+      "worldPositionRender": [
+        68.0,
+        0.0,
+        14.0
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        68.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -14.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 15149,
+      "gameObjectId": 8013,
+      "name": "Mat_Activate_Houses",
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Houses/Mat_Activate_Houses",
+      "parentId": 14932,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "components": [
+        {
+          "id": 15149,
+          "type": "Transform"
+        },
+        {
+          "id": 19463,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 26598,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -2057.2999992370605,
+        0.0,
+        -137.39999389648438
+      ],
+      "worldPositionRender": [
+        -2057.2999992370605,
+        0.0,
+        137.39999389648438
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.2990380161730952,
+        0.0,
+        0.7500001550246964,
+        -2057.2999992370605,
+        0.0,
+        1.5,
+        0.0,
+        0.0,
+        -0.7500001550246964,
+        0.0,
+        1.2990380161730952,
+        -137.39999389648438,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 15327,
+      "gameObjectId": 8309,
+      "name": "Machine_LatteMachine",
+      "path": "/PROGRESS MANAGER/Machine_LatteMachine",
+      "parentId": 9039,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        44.0,
+        2.0,
+        10.5
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 15327,
+          "type": "Transform"
+        },
+        {
+          "id": 19729,
+          "type": "Animator"
+        },
+        {
+          "id": 25723,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 25739,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        44.0,
+        2.0,
+        10.5
+      ],
+      "worldPositionRender": [
+        44.0,
+        2.0,
+        -10.5
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        44.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        10.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "transformId": 15455,
+      "gameObjectId": 8398,
+      "name": "Mat_Activate_Park (2)",
+      "path": "/CORE/GameManager/Map_meta_art/Area2/Skyscraper2/Mat_Activate_Park (2)",
+      "parentId": 15428,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "components": [
+        {
+          "id": 15455,
+          "type": "Transform"
+        },
+        {
+          "id": 19485,
+          "type": "BoxCollider"
+        },
+        {
+          "id": 26895,
+          "type": "MonoBehaviour"
+        }
+      ],
+      "worldPositionUnity": [
+        -2068.100001335144,
+        0.0,
+        -1.5
+      ],
+      "worldPositionRender": [
+        -2068.100001335144,
+        0.0,
+        1.5
+      ],
+      "worldMatrixUnityRowMajor": [
+        2.0,
+        0.0,
+        0.0,
+        -2068.100001335144,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        -1.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

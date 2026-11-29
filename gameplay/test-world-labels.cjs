@@ -139,6 +139,55 @@ const cc = {
 
 const products = { PRODUCTS: { tomato: { price: 2 }, milk: { price: 4 } } };
 let worldLabelModule;
+let customerBubbleModule;
+let sceneCatalogModule;
+
+/** 组件字段初始化读取真实场景目录，测试不伪造或重定义普通版存档身份。 */
+function loadSceneCatalog() {
+  if (sceneCatalogModule) return sceneCatalogModule;
+
+  const source = fs.readFileSync(
+    require('path').join(__dirname, '../cocos-first/assets/scripts/level/SceneCatalog.ts'),
+    'utf8',
+  );
+
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS },
+    reportDiagnostics: true,
+  });
+
+  assert.equal(compiled.diagnostics.length, 0);
+  const moduleContext = { ...context, exports: {} };
+
+  vm.runInNewContext(compiled.outputText, moduleContext);
+
+  return (sceneCatalogModule = moduleContext.exports);
+}
+
+/** 加载真实的手机圆气泡模块，使长期复用检查覆盖背景及双尾点创建。 */
+function loadCustomerBubblePresentation() {
+  if (customerBubbleModule) return customerBubbleModule;
+
+  const source = fs.readFileSync(
+    require('path').join(
+      __dirname,
+      '../cocos-first/assets/scripts/runtime/CustomerBubblePresentation.ts',
+    ),
+    'utf8',
+  );
+
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS },
+    reportDiagnostics: true,
+  });
+
+  assert.equal(compiled.diagnostics.length, 0);
+  const moduleContext = { ...context, exports: {} };
+
+  vm.runInNewContext(compiled.outputText, moduleContext);
+
+  return (customerBubbleModule = moduleContext.exports);
+}
 
 /** 缓存并加载真实世界标签模块，使回归测试覆盖拆分后的实现。 */
 function loadWorldLabelOverlay() {
@@ -159,8 +208,14 @@ function loadWorldLabelOverlay() {
   const moduleContext = {
     ...context,
     exports: {},
-    require: /** 仅提供标签模块所需的引擎替身和商品配置，隔离其他运行依赖。 */ (id) =>
-      id === 'cc' ? cc : id === '../Game' ? products : {},
+    require: /** 装配引擎替身、商品配置及真实气泡模块，隔离其他运行依赖。 */ (id) =>
+      id === 'cc'
+        ? cc
+        : id === '../Game'
+          ? products
+          : id === './CustomerBubblePresentation'
+            ? loadCustomerBubblePresentation()
+            : {},
   };
 
   vm.runInNewContext(compiled.outputText, moduleContext);
@@ -177,7 +232,9 @@ const context = {
         ? products
         : id === './runtime/WorldLabelOverlay'
           ? loadWorldLabelOverlay()
-          : {},
+          : id === './level/SceneCatalog'
+            ? loadSceneCatalog()
+            : {},
   document: {
     createElement: /** 创建带分配计数的节点替身，检测标签更新是否产生额外节点。 */ (tag) =>
       new El(tag),
@@ -214,6 +271,7 @@ m.uiIcons = {
   angry: 'angry',
   checkout: 'checkout',
   smile: 'smile',
+  neutral: 'neutral',
 };
 
 m.ready = true;
@@ -319,6 +377,18 @@ customer.phase = 'exit';
 m.lateUpdate();
 assert.equal(entry.icon.src, 'smile');
 assert.equal(entry.text.nodeValue, '');
+customer.demandChanged = true;
+m.lateUpdate();
+
+assert.equal(
+  entry.icon.src,
+  'neutral',
+  'paid customer with a shortened order uses native SelectNewFace missing-order branch',
+);
+
+customer.demandChanged = false;
+m.lateUpdate();
+assert.equal(entry.icon.src, 'smile', 'fully satisfied paid customer keeps the happy face');
 
 m.worldUiAnchors = {
   inputs: { chicken1: { tomato: { x: 3, y: 8, z: 2 } } },

@@ -1,0 +1,135 @@
+{
+  "asset": "sharedassets1.assets:17922",
+  "name": "Main Camera Blends",
+  "sha256": "6245e749cd4a1ed4c40a7345c1f2091f9f64c3d267d447383bf2770b3888f7b5",
+  "blends": [
+    {
+      "offset": 56,
+      "from": "CM vcam_Main",
+      "to": "CM vcam_Highlight_1",
+      "style": 2,
+      "duration": 0.75,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 120,
+      "from": "CM vcam_Highlight_1",
+      "to": "CM vcam_Main",
+      "style": 1,
+      "duration": 0.75,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 184,
+      "from": "CM vcam_Highlight_1",
+      "to": "CM vcam_Highlight_2",
+      "style": 2,
+      "duration": 0.75,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 256,
+      "from": "CM vcam_Highlight_2",
+      "to": "CM vcam_Main",
+      "style": 1,
+      "duration": 0.75,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 320,
+      "from": "CM vcam_Main",
+      "to": "CM vcam_PhoneOrder",
+      "style": 1,
+      "duration": 0.5,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 384,
+      "from": "CM vcam_PhoneOrder",
+      "to": "CM vcam_Main",
+      "style": 1,
+      "duration": 0.5,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 448,
+      "from": "CM vcam_Main",
+      "to": "CM vcam_SafeBox",
+      "style": 1,
+      "duration": 0.75,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 508,
+      "from": "CM vcam_SafeBox",
+      "to": "CM vcam_Main",
+      "style": 1,
+      "duration": 0.75,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 568,
+      "from": "CM vcam_Main",
+      "to": "CM vcam_SkillUpgrade",
+      "style": 1,
+      "duration": 0.5,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 632,
+      "from": "CM vcam_SkillUpgrade",
+      "to": "**ANY CAMERA**",
+      "style": 1,
+      "duration": 0.5,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 700,
+      "from": "**ANY CAMERA**",
+      "to": "CM vcam_ZoomOut",
+      "style": 1,
+      "duration": 0.5,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 764,
+      "from": "CM vcam_ZoomOut",
+      "to": "**ANY CAMERA**",
+      "style": 1,
+      "duration": 0.5,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 828,
+      "from": "CM vcam_Main",
+      "to": "CM vcam_Mart3DCam",
+      "style": 1,
+      "duration": 0.5,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 892,
+      "from": "CM vcam_Mart3DCam",
+      "to": "CM vcam_Main",
+      "style": 1,
+      "duration": 0.5,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 956,
+      "from": "CM vcam_3DMap",
+      "to": "CM vcam_Main",
+      "style": 1,
+      "duration": 0.0,
+      "customCurveKeys": 0
+    },
+    {
+      "offset": 1016,
+      "from": "CM vcam_Main",
+      "to": "CM vcam_3DMap",
+      "style": 1,
+      "duration": 0.0,
+      "customCurveKeys": 0
+    }
+  ]
+}

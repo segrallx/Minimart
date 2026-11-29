@@ -1,0 +1,764 @@
+
+### .FactoryAutoHarvester {'index': 34791, 'name': 'SaveData', 'token': 100663751, 'nargs': 0, 'returnType': 33261, 'rva': 32685468, 'offset': 32669084}
+0x1f2bd9c stp x30, x21, [sp, #-0x20]! 
+0x1f2bda0 stp x20, x19, [sp, #0x10] 
+0x1f2bda4 adrp x21, #0x4bf1000 
+0x1f2bda8 adrp x20, #0x48d1000 
+0x1f2bdac mov x19, x0 
+0x1f2bdb0 ldrb w8, [x21, #0x591] 
+0x1f2bdb4 ldr x20, [x20, #0xa80] 
+0x1f2bdb8 tbnz w8, #0, #0x1f2bdd0 
+0x1f2bdbc adrp x0, #0x48d1000 
+0x1f2bdc0 ldr x0, [x0, #0xa80] 
+0x1f2bdc4 bl #0x1daed30 
+0x1f2bdc8 mov w8, #1 
+0x1f2bdcc strb w8, [x21, #0x591] 
+0x1f2bdd0 ldp x0, x2, [x19, #0x130] 
+0x1f2bdd4 mov x1, x19 
+0x1f2bdd8 ldr x3, [x20] 
+0x1f2bddc ldp x20, x19, [sp, #0x10] 
+0x1f2bde0 ldp x30, x21, [sp], #0x20 
+0x1f2bde4 b #0x240c404 
+
+### .FactoryAutoHarvester {'index': 34792, 'name': 'LoadData', 'token': 100663752, 'nargs': 0, 'returnType': 33261, 'rva': 32685544, 'offset': 32669160}
+0x1f2bde8 stp x30, x21, [sp, #-0x20]! 
+0x1f2bdec stp x20, x19, [sp, #0x10] 
+0x1f2bdf0 adrp x20, #0x4bf1000 
+0x1f2bdf4 mov x19, x0 
+0x1f2bdf8 ldrb w8, [x20, #0x592] 
+0x1f2bdfc tbnz w8, #0, #0x1f2be38 
+0x1f2be00 adrp x0, #0x48d1000 
+0x1f2be04 ldr x0, [x0, #0xa88] 
+0x1f2be08 bl #0x1daed30 
+0x1f2be0c adrp x0, #0x48d1000 
+0x1f2be10 ldr x0, [x0, #0xa90] 
+0x1f2be14 bl #0x1daed30 
+0x1f2be18 adrp x0, #0x48d1000 
+0x1f2be1c ldr x0, [x0, #0xa98] 
+0x1f2be20 bl #0x1daed30 
+0x1f2be24 adrp x0, #0x48d1000 
+0x1f2be28 ldr x0, [x0, #0xaa0] 
+0x1f2be2c bl #0x1daed30 
+0x1f2be30 mov w8, #1 
+0x1f2be34 strb w8, [x20, #0x592] 
+0x1f2be38 ldp x0, x1, [x19, #0x130] 
+0x1f2be3c mov x2, xzr 
+0x1f2be40 bl #0x1eb6bc4 
+0x1f2be44 tbz w0, #0, #0x1f2be60 
+0x1f2be48 adrp x8, #0x48d1000 
+0x1f2be4c mov x2, x19 
+0x1f2be50 ldr x8, [x8, #0xa88] 
+0x1f2be54 ldp x0, x1, [x19, #0x130] 
+0x1f2be58 ldr x3, [x8] 
+0x1f2be5c bl #0x240b190 
+0x1f2be60 ldrb w8, [x19, #0xf0] 
+0x1f2be64 cbz w8, #0x1f2beb0 
+0x1f2be68 adrp x8, #0x48d1000 
+0x1f2be6c adrp x20, #0x48d1000 
+0x1f2be70 adrp x21, #0x48d1000 
+0x1f2be74 ldr x8, [x8, #0xa98] 
+0x1f2be78 ldr x20, [x20, #0xa90] 
+0x1f2be7c ldr x21, [x21, #0xaa0] 
+0x1f2be80 ldr x0, [x8] 
+0x1f2be84 bl #0x1daef9c 
+0x1f2be88 ldr x2, [x20] 
+0x1f2be8c mov x1, x19 
+0x1f2be90 mov x3, xzr 
+0x1f2be94 mov x20, x0 
+0x1f2be98 bl #0x4385c5c UnityEngine.Events.UnityAction..ctor
+0x1f2be9c ldr x0, [x21] 
+0x1f2bea0 mov x1, x20 
+0x1f2bea4 mov x2, xzr 
+0x1f2bea8 bl #0x206e0c0 .EventManager.StartListening
+0x1f2beac ldrb w8, [x19, #0xf0] 
+0x1f2beb0 strb w8, [x19, #0x20] 
+0x1f2beb4 ldp x20, x19, [sp, #0x10] 
+0x1f2beb8 ldp x30, x21, [sp], #0x20 
+0x1f2bebc ret  
+
+### .FactoryAutoHarvester {'index': 34793, 'name': 'GetRemainingProductionTimer', 'token': 100663753, 'nargs': 0, 'returnType': 29047, 'rva': 32685760, 'offset': 32669376}
+0x1f2bec0 movi d0, #0000000000000000 
+0x1f2bec4 ldr w8, [x0, #0x128] 
+0x1f2bec8 cmp w8, #0 
+0x1f2becc b.le #0x1f2bed4 
+0x1f2bed0 ret  
+0x1f2bed4 ldr s0, [x0, #0x80] 
+0x1f2bed8 ldr s1, [x0, #0x1c8] 
+0x1f2bedc fsub s0, s0, s1 
+0x1f2bee0 ret  
+
+### .FactoryAutoHarvester {'index': 34794, 'name': 'UpdateUpgradePrice', 'token': 100663754, 'nargs': 1, 'returnType': 33261, 'rva': 32685796, 'offset': 32669412}
+0x1f2bee4 str w1, [x0, #0x178] 
+0x1f2bee8 ret  
+
+### .FactoryAutoHarvester {'index': 34795, 'name': 'GetPickedUp', 'token': 100663755, 'nargs': 0, 'returnType': 33261, 'rva': 32685804, 'offset': 32669420}
+0x1f2beec stp x30, x19, [sp, #-0x10]! 
+0x1f2bef0 ldr x9, [x0] 
+0x1f2bef4 ldr w8, [x0, #0x128] 
+0x1f2bef8 mov x19, x0 
+0x1f2befc ldr x10, [x9, #0x3b8] 
+0x1f2bf00 ldr x1, [x9, #0x3c0] 
+0x1f2bf04 sub w8, w8, #1 
+0x1f2bf08 str w8, [x0, #0x128] 
+0x1f2bf0c blr x10 
+0x1f2bf10 ldrb w8, [x19, #0x110] 
+0x1f2bf14 cbnz w8, #0x1f2bf38 
+0x1f2bf18 ldr x0, [x19, #0x190] 
+0x1f2bf1c cbz x0, #0x1f2bf40 
+0x1f2bf20 mov x1, xzr 
+0x1f2bf24 bl #0x20281ec .MatTruckOuput.GetOutputAmount
+0x1f2bf28 cmp w0, #1 
+0x1f2bf2c b.lt #0x1f2bf38 
+0x1f2bf30 mov w8, #1 
+0x1f2bf34 strb w8, [x19, #0x1a0] 
+0x1f2bf38 ldp x30, x19, [sp], #0x10 
+0x1f2bf3c ret  
+0x1f2bf40 bl #0x1daefac 
+
+### .FactoryAutoHarvester {'index': 34796, 'name': 'ActivateObject', 'token': 100663756, 'nargs': 2, 'returnType': 33261, 'rva': 32685892, 'offset': 32669508}
+0x1f2bf44 str d8, [sp, #-0x50]! 
+0x1f2bf48 stp x30, x25, [sp, #0x10] 
+0x1f2bf4c stp x24, x23, [sp, #0x20] 
+0x1f2bf50 stp x22, x21, [sp, #0x30] 
+0x1f2bf54 stp x20, x19, [sp, #0x40] 
+0x1f2bf58 fmov s8, s0 
+0x1f2bf5c adrp x25, #0x4bf1000 
+0x1f2bf60 adrp x24, #0x48d1000 
+0x1f2bf64 adrp x23, #0x48d1000 
+0x1f2bf68 adrp x22, #0x48d1000 
+0x1f2bf6c adrp x21, #0x48d1000 
+0x1f2bf70 ldr x24, [x24, #0xa98] 
+0x1f2bf74 ldr x23, [x23, #0xa90] 
+0x1f2bf78 ldrb w8, [x25, #0x593] 
+0x1f2bf7c ldr x22, [x22, #0xaa0] 
+0x1f2bf80 ldr x21, [x21, #0xaa8] 
+0x1f2bf84 mov x20, x1 
+0x1f2bf88 mov x19, x0 
+0x1f2bf8c tbnz w8, #0, #0x1f2bfc8 
+0x1f2bf90 adrp x0, #0x48d1000 
+0x1f2bf94 ldr x0, [x0, #0xa90] 
+0x1f2bf98 bl #0x1daed30 
+0x1f2bf9c adrp x0, #0x48d1000 
+0x1f2bfa0 ldr x0, [x0, #0xa98] 
+0x1f2bfa4 bl #0x1daed30 
+0x1f2bfa8 adrp x0, #0x48d1000 
+0x1f2bfac ldr x0, [x0, #0xaa8] 
+0x1f2bfb0 bl #0x1daed30 
+0x1f2bfb4 adrp x0, #0x48d1000 
+0x1f2bfb8 ldr x0, [x0, #0xaa0] 
+0x1f2bfbc bl #0x1daed30 
+0x1f2bfc0 mov w8, #1 
+0x1f2bfc4 strb w8, [x25, #0x593] 
+0x1f2bfc8 fmov s0, s8 
+0x1f2bfcc mov w8, #1 
+0x1f2bfd0 mov x0, x19 
+0x1f2bfd4 mov x1, x20 
+0x1f2bfd8 mov x2, xzr 
+0x1f2bfdc strb w8, [x19, #0x1cc] 
+0x1f2bfe0 bl #0x207b6c8 .FactoryController.ActivateObject
+0x1f2bfe4 ldr x0, [x24] 
+0x1f2bfe8 bl #0x1daef9c 
+0x1f2bfec ldr x2, [x23] 
+0x1f2bff0 mov x1, x19 
+0x1f2bff4 mov x3, xzr 
+0x1f2bff8 mov x20, x0 
+0x1f2bffc bl #0x4385c5c UnityEngine.Events.UnityAction..ctor
+0x1f2c000 ldr x0, [x22] 
+0x1f2c004 mov x1, x20 
+0x1f2c008 mov x2, xzr 
+0x1f2c00c bl #0x206e0c0 .EventManager.StartListening
+0x1f2c010 ldr x1, [x21] 
+0x1f2c014 mov x0, x19 
+0x1f2c018 fmov s0, #1.00000000 
+0x1f2c01c ldp x20, x19, [sp, #0x40] 
+0x1f2c020 mov x2, xzr 
+0x1f2c024 ldp x22, x21, [sp, #0x30] 
+0x1f2c028 ldp x24, x23, [sp, #0x20] 
+0x1f2c02c ldp x30, x25, [sp, #0x10] 
+0x1f2c030 ldr d8, [sp], #0x50 
+0x1f2c034 b #0x4371af8 UnityEngine.MonoBehaviour.Invoke
+
+### .FactoryAutoHarvester {'index': 34797, 'name': 'letGoOfTruckForFirstTime', 'token': 100663757, 'nargs': 0, 'returnType': 33261, 'rva': 32686136, 'offset': 32669752}
+0x1f2c038 strb wzr, [x0, #0x1cc] 
+0x1f2c03c ret  
+
+### .FactoryAutoHarvester {'index': 34798, 'name': 'CheckOnProductionOutputWhenStart', 'token': 100663758, 'nargs': 0, 'returnType': 33261, 'rva': 32686144, 'offset': 32669760}
+0x1f2c040 stp x30, x21, [sp, #-0x20]! 
+0x1f2c044 stp x20, x19, [sp, #0x10] 
+0x1f2c048 adrp x20, #0x4bf1000 
+0x1f2c04c adrp x21, #0x48d1000 
+0x1f2c050 mov x19, x0 
+0x1f2c054 ldrb w8, [x20, #0x594] 
+0x1f2c058 ldr x21, [x21, #0x2a8] 
+0x1f2c05c tbnz w8, #0, #0x1f2c074 
+0x1f2c060 adrp x0, #0x48d1000 
+0x1f2c064 ldr x0, [x0, #0x2a8] 
+0x1f2c068 bl #0x1daed30 
+0x1f2c06c mov w8, #1 
+0x1f2c070 strb w8, [x20, #0x594] 
+0x1f2c074 ldr x8, [x21] 
+0x1f2c078 ldr x8, [x8, #0xb8] 
+0x1f2c07c ldr x8, [x8] 
+0x1f2c080 cbz x8, #0x1f2c0c8 
+0x1f2c084 ldr x0, [x8, #0x168] 
+0x1f2c088 cbz x0, #0x1f2c0c8 
+0x1f2c08c ldr w1, [x19, #0x30] 
+0x1f2c090 mov x2, xzr 
+0x1f2c094 bl #0x20b54f4 .ProgressManager.GetFactoryAmount
+0x1f2c098 cmp w0, #1 
+0x1f2c09c str w0, [x19, #0x128] 
+0x1f2c0a0 b.lt #0x1f2c0bc 
+0x1f2c0a4 mov w1, w0 
+0x1f2c0a8 mov x0, x19 
+0x1f2c0ac mov x2, xzr 
+0x1f2c0b0 ldp x20, x19, [sp, #0x10] 
+0x1f2c0b4 ldp x30, x21, [sp], #0x20 
+0x1f2c0b8 b #0x2079958 .FactoryController.StartProductionManually
+0x1f2c0bc ldp x20, x19, [sp, #0x10] 
+0x1f2c0c0 ldp x30, x21, [sp], #0x20 
+0x1f2c0c4 ret  
+0x1f2c0c8 bl #0x1daefac 
+
+### .FactoryAutoHarvester {'index': 34799, 'name': 'UpdateAnimationSpeed', 'token': 100663759, 'nargs': 0, 'returnType': 33261, 'rva': 32686284, 'offset': 32669900}
+0x1f2c0cc ret  
+
+### .FactoryAutoHarvester {'index': 34800, 'name': 'UpdatePickUpWorkerShouldSkip', 'token': 100663760, 'nargs': 0, 'returnType': 33261, 'rva': 32686288, 'offset': 32669904}
+0x1f2c0d0 ldr w8, [x0, #0x128] 
+0x1f2c0d4 cmp w8, #1 
+0x1f2c0d8 cset w8, lt 
+0x1f2c0dc strb w8, [x0, #0x12d] 
+0x1f2c0e0 ret  
+
+### .FactoryAutoHarvester {'index': 34802, 'name': 'OnExtraAwake', 'token': 100663762, 'nargs': 0, 'returnType': 33261, 'rva': 32686316, 'offset': 32669932}
+0x1f2c0ec stp x30, x21, [sp, #-0x20]! 
+0x1f2c0f0 stp x20, x19, [sp, #0x10] 
+0x1f2c0f4 adrp x20, #0x4bf1000 
+0x1f2c0f8 adrp x21, #0x48d1000 
+0x1f2c0fc mov x19, x0 
+0x1f2c100 ldrb w8, [x20, #0x595] 
+0x1f2c104 ldr x21, [x21, #0xab0] 
+0x1f2c108 tbnz w8, #0, #0x1f2c12c 
+0x1f2c10c adrp x0, #0x48d1000 
+0x1f2c110 ldr x0, [x0, #0xab0] 
+0x1f2c114 bl #0x1daed30 
+0x1f2c118 adrp x0, #0x48d1000 
+0x1f2c11c ldr x0, [x0, #0x428] 
+0x1f2c120 bl #0x1daed30 
+0x1f2c124 mov w8, #1 
+0x1f2c128 strb w8, [x20, #0x595] 
+0x1f2c12c ldr x1, [x21] 
+0x1f2c130 mov x0, x19 
+0x1f2c134 bl #0x23d7640 
+0x1f2c138 mov x1, x0 
+0x1f2c13c str x0, [x19, #0xf8]! 
+0x1f2c140 mov x0, x19 
+0x1f2c144 bl #0x1daecd4 
+0x1f2c148 ldr x0, [x19, #0xb8] 
+0x1f2c14c cbz x0, #0x1f2c16c 
+0x1f2c150 adrp x8, #0x48d1000 
+0x1f2c154 mov x2, xzr 
+0x1f2c158 ldr x8, [x8, #0x428] 
+0x1f2c15c ldp x20, x19, [sp, #0x10] 
+0x1f2c160 ldr x1, [x8] 
+0x1f2c164 ldp x30, x21, [sp], #0x20 
+0x1f2c168 b #0x42f595c 
+0x1f2c16c bl #0x1daefac 
+
+### .FactoryAutoHarvester {'index': 34808, 'name': 'IsCurrentlyInProduction', 'token': 100663768, 'nargs': 0, 'returnType': 17216, 'rva': 32686892, 'offset': 32670508}
+0x1f2c32c ldrb w0, [x0, #0x110] 
+0x1f2c330 ret  
+
+### .FactoryAutoHarvester {'index': 34812, 'name': 'StartHarvesting', 'token': 100663772, 'nargs': 0, 'returnType': 33261, 'rva': 32687084, 'offset': 32670700}
+0x1f2c3ec stp x30, x27, [sp, #-0x50]! 
+0x1f2c3f0 stp x26, x25, [sp, #0x10] 
+0x1f2c3f4 stp x24, x23, [sp, #0x20] 
+0x1f2c3f8 stp x22, x21, [sp, #0x30] 
+0x1f2c3fc stp x20, x19, [sp, #0x40] 
+0x1f2c400 adrp x26, #0x48d1000 
+0x1f2c404 adrp x20, #0x48d1000 
+0x1f2c408 adrp x24, #0x48d0000 
+0x1f2c40c adrp x21, #0x48d1000 
+0x1f2c410 adrp x27, #0x4bf1000 
+0x1f2c414 adrp x25, #0x48d1000 
+0x1f2c418 adrp x23, #0x48d1000 
+0x1f2c41c adrp x22, #0x48d1000 
+0x1f2c420 ldr x26, [x26, #0x460] 
+0x1f2c424 ldr x20, [x20, #0x458] 
+0x1f2c428 ldr x24, [x24, #0x600] 
+0x1f2c42c ldr x21, [x21, #0xab8] 
+0x1f2c430 ldr x25, [x25, #0x450] 
+0x1f2c434 ldrb w8, [x27, #0x596] 
+0x1f2c438 ldr x23, [x23, #0xac0] 
+0x1f2c43c ldr x22, [x22, #0x448] 
+0x1f2c440 mov x19, x0 
+0x1f2c444 tbnz w8, #0, #0x1f2c4a4 
+0x1f2c448 adrp x0, #0x48d1000 
+0x1f2c44c ldr x0, [x0, #0xab8] 
+0x1f2c450 bl #0x1daed30 
+0x1f2c454 adrp x0, #0x48d1000 
+0x1f2c458 ldr x0, [x0, #0xac0] 
+0x1f2c45c bl #0x1daed30 
+0x1f2c460 adrp x0, #0x48d0000 
+0x1f2c464 ldr x0, [x0, #0x600] 
+0x1f2c468 bl #0x1daed30 
+0x1f2c46c adrp x0, #0x48d1000 
+0x1f2c470 ldr x0, [x0, #0x448] 
+0x1f2c474 bl #0x1daed30 
+0x1f2c478 adrp x0, #0x48d1000 
+0x1f2c47c ldr x0, [x0, #0x450] 
+0x1f2c480 bl #0x1daed30 
+0x1f2c484 adrp x0, #0x48d1000 
+0x1f2c488 ldr x0, [x0, #0x460] 
+0x1f2c48c bl #0x1daed30 
+0x1f2c490 adrp x0, #0x48d1000 
+0x1f2c494 ldr x0, [x0, #0x458] 
+0x1f2c498 bl #0x1daed30 
+0x1f2c49c mov w8, #1 
+0x1f2c4a0 strb w8, [x27, #0x596] 
+0x1f2c4a4 ldr x0, [x19, #0x188] 
+0x1f2c4a8 mov w1, wzr 
+0x1f2c4ac mov x2, xzr 
+0x1f2c4b0 bl #0x2162230 
+0x1f2c4b4 mov w8, #-0x3cea0000 
+0x1f2c4b8 fmov s1, #2.00000000 
+0x1f2c4bc ldr x0, [x19, #0x188] 
+0x1f2c4c0 fmov s0, w8 
+0x1f2c4c4 mov w1, wzr 
+0x1f2c4c8 mov x2, xzr 
+0x1f2c4cc bl #0x215ce74 
+0x1f2c4d0 fmov s0, #0.50000000 
+0x1f2c4d4 ldr x1, [x26] 
+0x1f2c4d8 bl #0x27e9028 
+0x1f2c4dc ldr x2, [x20] 
+0x1f2c4e0 mov w1, #0x14 
+0x1f2c4e4 bl #0x27e9238 
+0x1f2c4e8 ldr x8, [x24] 
+0x1f2c4ec mov x20, x0 
+0x1f2c4f0 mov x0, x8 
+0x1f2c4f4 bl #0x1daef9c 
+0x1f2c4f8 ldr x2, [x21] 
+0x1f2c4fc mov x1, x19 
+0x1f2c500 mov x3, xzr 
+0x1f2c504 mov x21, x0 
+0x1f2c508 bl #0x214ea28 
+0x1f2c50c ldr x2, [x25] 
+0x1f2c510 mov x0, x20 
+0x1f2c514 mov x1, x21 
+0x1f2c518 bl #0x27e8b74 
+0x1f2c51c ldr x8, [x24] 
+0x1f2c520 mov x20, x0 
+0x1f2c524 mov x0, x8 
+0x1f2c528 bl #0x1daef9c 
+0x1f2c52c ldr x2, [x23] 
+0x1f2c530 mov x1, x19 
+0x1f2c534 mov x3, xzr 
+0x1f2c538 mov x21, x0 
+0x1f2c53c bl #0x214ea28 
+0x1f2c540 ldr x2, [x22] 
+0x1f2c544 mov x0, x20 
+0x1f2c548 mov x1, x21 
+0x1f2c54c ldp x20, x19, [sp, #0x40] 
+0x1f2c550 ldp x22, x21, [sp, #0x30] 
+0x1f2c554 ldp x24, x23, [sp, #0x20] 
+0x1f2c558 ldp x26, x25, [sp, #0x10] 
+0x1f2c55c ldp x30, x27, [sp], #0x50 
+0x1f2c560 b #0x27e8a98 
+
+### .FactoryAutoHarvester {'index': 34814, 'name': 'StartDrivingBack', 'token': 100663774, 'nargs': 0, 'returnType': 33261, 'rva': 32688164, 'offset': 32671780}
+0x1f2c824 stp x30, x27, [sp, #-0x50]! 
+0x1f2c828 stp x26, x25, [sp, #0x10] 
+0x1f2c82c stp x24, x23, [sp, #0x20] 
+0x1f2c830 stp x22, x21, [sp, #0x30] 
+0x1f2c834 stp x20, x19, [sp, #0x40] 
+0x1f2c838 adrp x26, #0x48d1000 
+0x1f2c83c adrp x20, #0x48d1000 
+0x1f2c840 adrp x24, #0x48d0000 
+0x1f2c844 adrp x21, #0x48d1000 
+0x1f2c848 adrp x27, #0x4bf1000 
+0x1f2c84c adrp x25, #0x48d1000 
+0x1f2c850 adrp x23, #0x48d1000 
+0x1f2c854 adrp x22, #0x48d1000 
+0x1f2c858 ldr x26, [x26, #0x458] 
+0x1f2c85c ldr x20, [x20, #0x460] 
+0x1f2c860 ldr x24, [x24, #0x600] 
+0x1f2c864 ldr x21, [x21, #0xac8] 
+0x1f2c868 ldr x25, [x25, #0x450] 
+0x1f2c86c ldrb w8, [x27, #0x598] 
+0x1f2c870 ldr x23, [x23, #0xad0] 
+0x1f2c874 ldr x22, [x22, #0x448] 
+0x1f2c878 mov x19, x0 
+0x1f2c87c tbnz w8, #0, #0x1f2c8dc 
+0x1f2c880 adrp x0, #0x48d1000 
+0x1f2c884 ldr x0, [x0, #0xac8] 
+0x1f2c888 bl #0x1daed30 
+0x1f2c88c adrp x0, #0x48d1000 
+0x1f2c890 ldr x0, [x0, #0xad0] 
+0x1f2c894 bl #0x1daed30 
+0x1f2c898 adrp x0, #0x48d0000 
+0x1f2c89c ldr x0, [x0, #0x600] 
+0x1f2c8a0 bl #0x1daed30 
+0x1f2c8a4 adrp x0, #0x48d1000 
+0x1f2c8a8 ldr x0, [x0, #0x448] 
+0x1f2c8ac bl #0x1daed30 
+0x1f2c8b0 adrp x0, #0x48d1000 
+0x1f2c8b4 ldr x0, [x0, #0x450] 
+0x1f2c8b8 bl #0x1daed30 
+0x1f2c8bc adrp x0, #0x48d1000 
+0x1f2c8c0 ldr x0, [x0, #0x460] 
+0x1f2c8c4 bl #0x1daed30 
+0x1f2c8c8 adrp x0, #0x48d1000 
+0x1f2c8cc ldr x0, [x0, #0x458] 
+0x1f2c8d0 bl #0x1daed30 
+0x1f2c8d4 mov w8, #1 
+0x1f2c8d8 strb w8, [x27, #0x598] 
+0x1f2c8dc ldr x0, [x19, #0x188] 
+0x1f2c8e0 mov w1, wzr 
+0x1f2c8e4 mov x2, xzr 
+0x1f2c8e8 bl #0x2162230 
+0x1f2c8ec movi d0, #0000000000000000 
+0x1f2c8f0 fmov s1, #2.00000000 
+0x1f2c8f4 ldr x0, [x19, #0x188] 
+0x1f2c8f8 mov w1, wzr 
+0x1f2c8fc mov x2, xzr 
+0x1f2c900 bl #0x215ce74 
+0x1f2c904 ldr x2, [x26] 
+0x1f2c908 mov w1, #0x15 
+0x1f2c90c bl #0x27e9238 
+0x1f2c910 fmov s0, #0.50000000 
+0x1f2c914 ldr x1, [x20] 
+0x1f2c918 bl #0x27e9028 
+0x1f2c91c ldr x8, [x24] 
+0x1f2c920 mov x20, x0 
+0x1f2c924 mov x0, x8 
+0x1f2c928 bl #0x1daef9c 
+0x1f2c92c ldr x2, [x21] 
+0x1f2c930 mov x1, x19 
+0x1f2c934 mov x3, xzr 
+0x1f2c938 mov x21, x0 
+0x1f2c93c bl #0x214ea28 
+0x1f2c940 ldr x2, [x25] 
+0x1f2c944 mov x0, x20 
+0x1f2c948 mov x1, x21 
+0x1f2c94c bl #0x27e8b74 
+0x1f2c950 ldr x8, [x24] 
+0x1f2c954 mov x20, x0 
+0x1f2c958 mov x0, x8 
+0x1f2c95c bl #0x1daef9c 
+0x1f2c960 ldr x2, [x23] 
+0x1f2c964 mov x1, x19 
+0x1f2c968 mov x3, xzr 
+0x1f2c96c mov x21, x0 
+0x1f2c970 bl #0x214ea28 
+0x1f2c974 ldr x2, [x22] 
+0x1f2c978 mov x0, x20 
+0x1f2c97c mov x1, x21 
+0x1f2c980 ldp x20, x19, [sp, #0x40] 
+0x1f2c984 ldp x22, x21, [sp, #0x30] 
+0x1f2c988 ldp x24, x23, [sp, #0x20] 
+0x1f2c98c ldp x26, x25, [sp, #0x10] 
+0x1f2c990 ldp x30, x27, [sp], #0x50 
+0x1f2c994 b #0x27e8a98 
+
+### .FactoryAutoHarvester {'index': 34819, 'name': 'Update', 'token': 100663779, 'nargs': 0, 'returnType': 33261, 'rva': 32689116, 'offset': 32672732}
+0x1f2cbdc str d8, [sp, #-0x20]! 
+0x1f2cbe0 stp x30, x19, [sp, #0x10] 
+0x1f2cbe4 ldrb w8, [x0, #0xf0] 
+0x1f2cbe8 cbz w8, #0x1f2cc58 
+0x1f2cbec ldrb w8, [x0, #0x1a0] 
+0x1f2cbf0 mov x19, x0 
+0x1f2cbf4 cbz w8, #0x1f2cc28 
+0x1f2cbf8 ldr s8, [x19, #0x1a4] 
+0x1f2cbfc mov x0, xzr 
+0x1f2cc00 bl #0x437ad0c UnityEngine.Time.get_deltaTime
+0x1f2cc04 fadd s0, s8, s0 
+0x1f2cc08 ldr s1, [x19, #0x1a8] 
+0x1f2cc0c fcmp s0, s1 
+0x1f2cc10 str s0, [x19, #0x1a4] 
+0x1f2cc14 b.lt #0x1f2cc58 
+0x1f2cc18 mov x0, x19 
+0x1f2cc1c bl #0x1f2c564 .FactoryAutoHarvester.DroppingOff
+0x1f2cc20 str wzr, [x19, #0x1a4] 
+0x1f2cc24 b #0x1f2cc58 
+0x1f2cc28 ldrb w8, [x19, #0x110] 
+0x1f2cc2c cbnz w8, #0x1f2cc38 
+0x1f2cc30 ldrb w8, [x19, #0x1cc] 
+0x1f2cc34 cbz w8, #0x1f2cc78 
+0x1f2cc38 ldr s8, [x19, #0x1c8] 
+0x1f2cc3c mov x0, xzr 
+0x1f2cc40 bl #0x437ad0c UnityEngine.Time.get_deltaTime
+0x1f2cc44 fadd s0, s8, s0 
+0x1f2cc48 ldr s1, [x19, #0x80] 
+0x1f2cc4c fcmp s0, s1 
+0x1f2cc50 str s0, [x19, #0x1c8] 
+0x1f2cc54 b.ge #0x1f2cc64 
+0x1f2cc58 ldp x30, x19, [sp, #0x10] 
+0x1f2cc5c ldr d8, [sp], #0x20 
+0x1f2cc60 ret  
+0x1f2cc64 mov x0, x19 
+0x1f2cc68 str wzr, [x19, #0x1c8] 
+0x1f2cc6c ldp x30, x19, [sp, #0x10] 
+0x1f2cc70 ldr d8, [sp], #0x20 
+0x1f2cc74 b #0x1f2c824 .FactoryAutoHarvester.StartDrivingBack
+0x1f2cc78 ldr x0, [x19, #0x190] 
+0x1f2cc7c cbz x0, #0x1f2cca4 
+0x1f2cc80 mov x1, xzr 
+0x1f2cc84 bl #0x20281ec .MatTruckOuput.GetOutputAmount
+0x1f2cc88 cbnz w0, #0x1f2cc58 
+0x1f2cc8c mov w8, #1 
+0x1f2cc90 mov x0, x19 
+0x1f2cc94 strb w8, [x19, #0x110] 
+0x1f2cc98 ldp x30, x19, [sp, #0x10] 
+0x1f2cc9c ldr d8, [sp], #0x20 
+0x1f2cca0 b #0x1f2c3ec .FactoryAutoHarvester.StartHarvesting
+0x1f2cca4 bl #0x1daefac 
+
+### .FactoryAutoHarvester {'index': 34820, 'name': '.ctor', 'token': 100663780, 'nargs': 0, 'returnType': 33261, 'rva': 32689320, 'offset': 32672936}
+0x1f2cca8 mov w8, #0xcccd 
+0x1f2ccac mov x1, xzr 
+0x1f2ccb0 movk w8, #0x3e4c, lsl #16 
+0x1f2ccb4 str w8, [x0, #0x1a8] 
+0x1f2ccb8 mov w8, #0x3f800000 
+0x1f2ccbc str w8, [x0, #0x1b8] 
+0x1f2ccc0 b #0x207a6d0 .FactoryController..ctor
+
+### .FactoryAutoHarvester {'index': 34821, 'name': '<StartHarvesting>b__37_0', 'token': 100663781, 'nargs': 0, 'returnType': 33261, 'rva': 32689348, 'offset': 32672964}
+0x1f2ccc4 str x30, [sp, #-0x20]! 
+0x1f2ccc8 stp x20, x19, [sp, #0x10] 
+0x1f2cccc adrp x20, #0x4bf1000 
+0x1f2ccd0 mov x19, x0 
+0x1f2ccd4 ldrb w8, [x20, #0x59a] 
+0x1f2ccd8 tbnz w8, #0, #0x1f2ccf0 
+0x1f2ccdc adrp x0, #0x48d1000 
+0x1f2cce0 ldr x0, [x0, #0x4a0] 
+0x1f2cce4 bl #0x1daed30 
+0x1f2cce8 mov w8, #1 
+0x1f2ccec strb w8, [x20, #0x59a] 
+0x1f2ccf0 ldr x0, [x19, #0x1b0] 
+0x1f2ccf4 cbz x0, #0x1f2cd14 
+0x1f2ccf8 adrp x8, #0x48d1000 
+0x1f2ccfc mov x2, xzr 
+0x1f2cd00 ldr x8, [x8, #0x4a0] 
+0x1f2cd04 ldp x20, x19, [sp, #0x10] 
+0x1f2cd08 ldr x1, [x8] 
+0x1f2cd0c ldr x30, [sp], #0x20 
+0x1f2cd10 b #0x42f595c 
+0x1f2cd14 bl #0x1daefac 
+
+### .FactoryAutoHarvester {'index': 34822, 'name': '<StartHarvesting>b__37_1', 'token': 100663782, 'nargs': 0, 'returnType': 33261, 'rva': 32689432, 'offset': 32673048}
+0x1f2cd18 stp d9, d8, [sp, #-0x40]! 
+0x1f2cd1c stp x30, x23, [sp, #0x10] 
+0x1f2cd20 stp x22, x21, [sp, #0x20] 
+0x1f2cd24 stp x20, x19, [sp, #0x30] 
+0x1f2cd28 adrp x20, #0x4bf1000 
+0x1f2cd2c mov x19, x0 
+0x1f2cd30 ldrb w8, [x20, #0x59b] 
+0x1f2cd34 tbnz w8, #0, #0x1f2cd4c 
+0x1f2cd38 adrp x0, #0x48d1000 
+0x1f2cd3c ldr x0, [x0, #0x2a8] 
+0x1f2cd40 bl #0x1daed30 
+0x1f2cd44 mov w8, #1 
+0x1f2cd48 strb w8, [x20, #0x59b] 
+0x1f2cd4c ldr w8, [x19, #0x1ac] 
+0x1f2cd50 cmp w8, #1 
+0x1f2cd54 b.lt #0x1f2cf00 
+0x1f2cd58 mov w8, #0xfa35 
+0x1f2cd5c adrp x22, #0x48d1000 
+0x1f2cd60 mov w21, wzr 
+0x1f2cd64 movk w8, #0x3c8e, lsl #16 
+0x1f2cd68 ldr x22, [x22, #0x2a8] 
+0x1f2cd6c mov w23, #1 
+0x1f2cd70 dup v8.2s, w8 
+0x1f2cd74 adrp x8, #0xbab000 
+0x1f2cd78 ldr s9, [x8, #0x840] 
+0x1f2cd7c ldr x0, [x19, #0x190] 
+0x1f2cd80 cbz x0, #0x1f2cf60 
+0x1f2cd84 ldr x8, [x0] 
+0x1f2cd88 ldp x9, x1, [x8, #0x198] 
+0x1f2cd8c blr x9 
+0x1f2cd90 mov x1, x0 
+0x1f2cd94 str x0, [x19, #0x118] 
+0x1f2cd98 add x0, x19, #0x118 
+0x1f2cd9c bl #0x1daecd4 
+0x1f2cda0 ldr x8, [x22] 
+0x1f2cda4 ldr x8, [x8, #0xb8] 
+0x1f2cda8 ldr x8, [x8] 
+0x1f2cdac cbz x8, #0x1f2cf60 
+0x1f2cdb0 ldr x0, [x8, #0x208] 
+0x1f2cdb4 cbz x0, #0x1f2cf60 
+0x1f2cdb8 ldr w1, [x19, #0xa8] 
+0x1f2cdbc mov x2, xzr 
+0x1f2cdc0 bl #0x202b114 .MyObjectPool.Get
+0x1f2cdc4 mov x1, x0 
+0x1f2cdc8 str x0, [x19, #0x120] 
+0x1f2cdcc add x0, x19, #0x120 
+0x1f2cdd0 bl #0x1daecd4 
+0x1f2cdd4 ldr x0, [x19, #0x120] 
+0x1f2cdd8 cbz x0, #0x1f2cf60 
+0x1f2cddc mov x1, x19 
+0x1f2cde0 str x19, [x0, #0x60]! 
+0x1f2cde4 bl #0x1daecd4 
+0x1f2cde8 ldr x0, [x19, #0x120] 
+0x1f2cdec cbz x0, #0x1f2cf60 
+0x1f2cdf0 mov x1, xzr 
+0x1f2cdf4 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x1f2cdf8 cbz x0, #0x1f2cf60 
+0x1f2cdfc mov w1, wzr 
+0x1f2ce00 mov x2, xzr 
+0x1f2ce04 bl #0x436f340 UnityEngine.GameObject.set_layer
+0x1f2ce08 ldr x0, [x19, #0x120] 
+0x1f2ce0c cbz x0, #0x1f2cf60 
+0x1f2ce10 mov x1, xzr 
+0x1f2ce14 bl #0x436addc UnityEngine.Component.get_transform
+0x1f2ce18 ldr x8, [x19, #0x118] 
+0x1f2ce1c cbz x8, #0x1f2cf60 
+0x1f2ce20 mov x20, x0 
+0x1f2ce24 mov x0, x8 
+0x1f2ce28 mov x1, xzr 
+0x1f2ce2c bl #0x436addc UnityEngine.Component.get_transform
+0x1f2ce30 cbz x20, #0x1f2cf60 
+0x1f2ce34 mov x1, x0 
+0x1f2ce38 mov x0, x20 
+0x1f2ce3c mov w2, #1 
+0x1f2ce40 mov x3, xzr 
+0x1f2ce44 bl #0x437f58c UnityEngine.Transform.SetParent
+0x1f2ce48 ldr x0, [x19, #0x120] 
+0x1f2ce4c cbz x0, #0x1f2cf60 
+0x1f2ce50 mov x1, xzr 
+0x1f2ce54 bl #0x436addc UnityEngine.Component.get_transform
+0x1f2ce58 ldur d0, [x19, #0x24] 
+0x1f2ce5c ldr s1, [x19, #0x2c] 
+0x1f2ce60 mov x20, x0 
+0x1f2ce64 mov x0, xzr 
+0x1f2ce68 fmul v0.2s, v0.2s, v8.2s 
+0x1f2ce6c fmul s2, s1, s9 
+0x1f2ce70 mov s1, v0.s[1] 
+0x1f2ce74 bl #0x435e930 UnityEngine.Quaternion.Internal_FromEulerRad
+0x1f2ce78 cbz x20, #0x1f2cf60 
+0x1f2ce7c mov x0, x20 
+0x1f2ce80 mov x1, xzr 
+0x1f2ce84 bl #0x437ec94 UnityEngine.Transform.set_localRotation
+0x1f2ce88 ldr x0, [x19, #0x120] 
+0x1f2ce8c cbz x0, #0x1f2cf60 
+0x1f2ce90 ldr x1, [x19, #0x118] 
+0x1f2ce94 str x1, [x0, #0x58]! 
+0x1f2ce98 bl #0x1daecd4 
+0x1f2ce9c ldr x8, [x19, #0x118] 
+0x1f2cea0 cbz x8, #0x1f2cf60 
+0x1f2cea4 ldr x0, [x19, #0x120] 
+0x1f2cea8 strb w23, [x8, #0x24] 
+0x1f2ceac cbz x0, #0x1f2cf60 
+0x1f2ceb0 mov x1, xzr 
+0x1f2ceb4 bl #0x209290c .MyObjectController.ResetScale
+0x1f2ceb8 ldr x0, [x19, #0x120] 
+0x1f2cebc cbz x0, #0x1f2cf60 
+0x1f2cec0 mov x1, xzr 
+0x1f2cec4 bl #0x436addc UnityEngine.Component.get_transform
+0x1f2cec8 cbz x0, #0x1f2cf60 
+0x1f2cecc ldp s1, s2, [x19, #0x28] 
+0x1f2ced0 mov x1, xzr 
+0x1f2ced4 ldr s0, [x19, #0x24] 
+0x1f2ced8 bl #0x437d5c0 UnityEngine.Transform.set_localPosition
+0x1f2cedc ldr x0, [x19, #0x190] 
+0x1f2cee0 cbz x0, #0x1f2cf60 
+0x1f2cee4 ldr x1, [x19, #0x120] 
+0x1f2cee8 mov x2, xzr 
+0x1f2ceec bl #0x2028240 .MatTruckOuput.GiveObject
+0x1f2cef0 ldr w8, [x19, #0x1ac] 
+0x1f2cef4 add w21, w21, #1 
+0x1f2cef8 cmp w21, w8 
+0x1f2cefc b.lt #0x1f2cd7c 
+0x1f2cf00 ldr x0, [x19, #0x1b0] 
+0x1f2cf04 cbz x0, #0x1f2cf60 
+0x1f2cf08 mov w1, wzr 
+0x1f2cf0c mov x2, xzr 
+0x1f2cf10 bl #0x436a5d0 UnityEngine.Behaviour.set_enabled
+0x1f2cf14 ldp s0, s1, [x19, #0x24] 
+0x1f2cf18 adrp x8, #0xbab000 
+0x1f2cf1c ldr x0, [x19, #0x188] 
+0x1f2cf20 ldr s2, [x19, #0x2c] 
+0x1f2cf24 mov x1, xzr 
+0x1f2cf28 ldr s3, [x8, #0x790] 
+0x1f2cf2c bl #0x215d758 
+0x1f2cf30 ldr x0, [x19, #0x180] 
+0x1f2cf34 cbz x0, #0x1f2cf60 
+0x1f2cf38 mov x1, xzr 
+0x1f2cf3c bl #0x436aeac UnityEngine.Component.get_gameObject
+0x1f2cf40 cbz x0, #0x1f2cf60 
+0x1f2cf44 ldp x20, x19, [sp, #0x30] 
+0x1f2cf48 mov w1, wzr 
+0x1f2cf4c ldp x22, x21, [sp, #0x20] 
+0x1f2cf50 mov x2, xzr 
+0x1f2cf54 ldp x30, x23, [sp, #0x10] 
+0x1f2cf58 ldp d9, d8, [sp], #0x40 
+0x1f2cf5c b #0x436f57c UnityEngine.GameObject.SetActive
+0x1f2cf60 bl #0x1daefac 
+
+### .FactoryAutoHarvester {'index': 34823, 'name': '<StartDrivingBack>b__39_0', 'token': 100663783, 'nargs': 0, 'returnType': 33261, 'rva': 32690044, 'offset': 32673660}
+0x1f2cf7c str x30, [sp, #-0x20]! 
+0x1f2cf80 stp x20, x19, [sp, #0x10] 
+0x1f2cf84 adrp x20, #0x4bf1000 
+0x1f2cf88 mov x19, x0 
+0x1f2cf8c ldrb w8, [x20, #0x59c] 
+0x1f2cf90 tbnz w8, #0, #0x1f2cfa8 
+0x1f2cf94 adrp x0, #0x48d1000 
+0x1f2cf98 ldr x0, [x0, #0x498] 
+0x1f2cf9c bl #0x1daed30 
+0x1f2cfa0 mov w8, #1 
+0x1f2cfa4 strb w8, [x20, #0x59c] 
+0x1f2cfa8 ldp s0, s1, [x19, #0x38] 
+0x1f2cfac adrp x8, #0xbab000 
+0x1f2cfb0 ldr x0, [x19, #0x188] 
+0x1f2cfb4 ldr s2, [x19, #0x40] 
+0x1f2cfb8 mov x1, xzr 
+0x1f2cfbc ldr s3, [x8, #0x790] 
+0x1f2cfc0 bl #0x215d758 
+0x1f2cfc4 ldr x0, [x19, #0x1b0] 
+0x1f2cfc8 cbz x0, #0x1f2cffc 
+0x1f2cfcc mov w1, #1 
+0x1f2cfd0 mov x2, xzr 
+0x1f2cfd4 bl #0x436a5d0 UnityEngine.Behaviour.set_enabled
+0x1f2cfd8 ldr x0, [x19, #0x1b0] 
+0x1f2cfdc cbz x0, #0x1f2cffc 
+0x1f2cfe0 adrp x8, #0x48d1000 
+0x1f2cfe4 mov x2, xzr 
+0x1f2cfe8 ldr x8, [x8, #0x498] 
+0x1f2cfec ldp x20, x19, [sp, #0x10] 
+0x1f2cff0 ldr x1, [x8] 
+0x1f2cff4 ldr x30, [sp], #0x20 
+0x1f2cff8 b #0x42f595c 
+0x1f2cffc bl #0x1daefac 
+
+### .FactoryAutoHarvester {'index': 34824, 'name': '<StartDrivingBack>b__39_1', 'token': 100663784, 'nargs': 0, 'returnType': 33261, 'rva': 32690176, 'offset': 32673792}
+0x1f2d000 str x30, [sp, #-0x20]! 
+0x1f2d004 stp x20, x19, [sp, #0x10] 
+0x1f2d008 adrp x20, #0x4bf1000 
+0x1f2d00c mov x19, x0 
+0x1f2d010 ldrb w8, [x20, #0x59d] 
+0x1f2d014 tbnz w8, #0, #0x1f2d02c 
+0x1f2d018 adrp x0, #0x48d1000 
+0x1f2d01c ldr x0, [x0, #0x428] 
+0x1f2d020 bl #0x1daed30 
+0x1f2d024 mov w8, #1 
+0x1f2d028 strb w8, [x20, #0x59d] 
+0x1f2d02c ldr x0, [x19, #0x180] 
+0x1f2d030 cbz x0, #0x1f2d080 
+0x1f2d034 mov x1, xzr 
+0x1f2d038 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x1f2d03c cbz x0, #0x1f2d080 
+0x1f2d040 mov w1, #1 
+0x1f2d044 mov x2, xzr 
+0x1f2d048 mov w20, #1 
+0x1f2d04c bl #0x436f57c UnityEngine.GameObject.SetActive
+0x1f2d050 ldr x0, [x19, #0x1b0] 
+0x1f2d054 cbz x0, #0x1f2d080 
+0x1f2d058 adrp x8, #0x48d1000 
+0x1f2d05c mov x2, xzr 
+0x1f2d060 ldr x8, [x8, #0x428] 
+0x1f2d064 ldr x1, [x8] 
+0x1f2d068 bl #0x42f595c 
+0x1f2d06c strb w20, [x19, #0x1a0] 
+0x1f2d070 strb wzr, [x19, #0x110] 
+0x1f2d074 ldp x20, x19, [sp, #0x10] 
+0x1f2d078 ldr x30, [sp], #0x20 
+0x1f2d07c ret  
+0x1f2d080 bl #0x1daefac 

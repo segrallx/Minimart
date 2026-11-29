@@ -1,0 +1,250 @@
+{
+  "scene": "Big_Store_1 / level21",
+  "apkVersion": "1.89.5",
+  "scope": "只读原生、元数据及已导出场景；不修改源码/UI/存档",
+  "cityMapCurrency": {
+    "type": 120,
+    "runtimeProductName": "Blueprint",
+    "cash": false,
+    "playerBalanceField": "PlayerHumanController+0x4ac",
+    "getter": {
+      "method": "GetBlueprintAmount",
+      "rva": "0x20a0320"
+    },
+    "spend": {
+      "method": "HumanDroppingBlueprints",
+      "rva": "0x20a712c",
+      "pooledObjectType": 120,
+      "balanceSubtract": "0x20a72f4..0x20a730c"
+    },
+    "receive": {
+      "override": "CityMapActivateController.ReceiveBlueprints@0x202f80c",
+      "base": "MatActivateController.ReceiveBlueprints@0x20878c4",
+      "progressIncrementField": "+0x40",
+      "requiredField": "+0x7c",
+      "percentDisplay": "floor(currentProgress/objectTypeReq*100)"
+    }
+  },
+  "cityMats": [
+    {
+      "componentId": 38909,
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Cafe/Mat_Activate_Cafe",
+      "objectType": 120,
+      "required": 1,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 38969,
+      "path": "/CORE/GameManager/Map_meta_art/Area1/Playground/Mat_Activate_Playground",
+      "objectType": 120,
+      "required": 3,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 39393,
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Bank/Mat_Activate_Bank",
+      "objectType": 120,
+      "required": 1,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 39550,
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Mart/Mat_Activate_Mart",
+      "objectType": 120,
+      "required": 1,
+      "alreadyCompletedSerialized": true,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 39961,
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/School/Mat_Activate_School",
+      "objectType": 120,
+      "required": 1,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 40303,
+      "path": "/CORE/GameManager/Map_meta_art/Area2/House3/Mat_Activate_Park (2)",
+      "objectType": 120,
+      "required": 6,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 40916,
+      "path": "/CORE/GameManager/Map_meta_art/Area3/House4/Mat_Activate_Houses (1)",
+      "objectType": 120,
+      "required": 12,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 41119,
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Playground/Mat_Activate_Playground",
+      "objectType": 120,
+      "required": 1,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 41302,
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Houses/Mat_Activate_Houses",
+      "objectType": 120,
+      "required": 1,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 41671,
+      "path": "/CORE/GameManager/Map_meta_art/Area2/Skyscraper2/Mat_Activate_Park (2)",
+      "objectType": 120,
+      "required": 8,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 42238,
+      "path": "/CORE/GameManager/Map_meta_art/Area1/Park/Mat_Activate_Park",
+      "objectType": 120,
+      "required": 1,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 42276,
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Pizzeria/Mat_Activate_Pizzeria",
+      "objectType": 120,
+      "required": 1,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 43255,
+      "path": "/CORE/GameManager/Map_meta_art/Area2/Skyscraper/Mat_Activate_Park (3)",
+      "objectType": 120,
+      "required": 10,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 43433,
+      "path": "/CORE/GameManager/Map_meta_inGame/Area1/Park/Mat_Activate_Park",
+      "objectType": 120,
+      "required": 1,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 43777,
+      "path": "/CORE/GameManager/Map_meta_art/Area3/Oasis/Mat_Activate_Houses (1)",
+      "objectType": 120,
+      "required": 15,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 43826,
+      "path": "/CORE/GameManager/Map_meta_art/Area1/Houses/Mat_Activate_Houses",
+      "objectType": 120,
+      "required": 5,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    },
+    {
+      "componentId": 44010,
+      "path": "/CORE/GameManager/Map_meta_art/Area1/School/Mat_Activate_School",
+      "objectType": 120,
+      "required": 5,
+      "alreadyCompletedSerialized": false,
+      "matActivateIndexSerialized": 0
+    }
+  ],
+  "progressRecount": {
+    "includedInAuthoritativeDenominator": false,
+    "reason": "PM.Start primary GetComponentsInChildren<MatActivateController>(true) finds no cash mats in /PROGRESS MANAGER subtree; fallback FindObjectsOfType<MatActivateController>(true) filters GetComponentInParent<GameManager>() == null. All17City mats are under /CORE/GameManager and fail predicate.",
+    "filter": "ProgressManager.<Start>b__114_0@0x20b8968",
+    "genericSymbols": "big-completion-generic-symbols.json",
+    "includedLocalPadCount": 124,
+    "notArithmeticInference": true
+  },
+  "liveCompletionSideEffect": {
+    "cityOverridesAfterReceiveInput": false,
+    "inheritedMethod": "MatActivateController.AfterReceiveInput@0x2088420",
+    "calls": [
+      "0x2088558 ProgressManager.NextLevelMatUnlock(matActivateIndex,objectTypeReq)",
+      "0x20885a0 ProgressManager.NextLevel()"
+    ],
+    "consequence": "City completion can invoke live progress counter increment through the base callback even though excluded from authoritative recount; do not claim no numerator side effect. Parent audit owns PlayerHuman increment/recount details.",
+    "requiredForBigRoundCompletion": false,
+    "basis": "Excluded from authoritative progress pad list, and independent local NextMart activation chain targets Mat_NextMart directly; no City17 all-paid test in the inspected next-entry methods."
+  },
+  "nextStoreUnlock": {
+    "payMatComponentId": 40707,
+    "payMatClass": "MatSpecialConditionActivateController",
+    "path": "/BigMart01/Section_4/S4_Expansion_2/mat_activates/Mat_Activate_Mat_NextMart",
+    "serializedObjectType": 11,
+    "serializedRequired": 4,
+    "effectiveRcSourceIndex": 32,
+    "effectiveRcRequired": 2000,
+    "currencyType": 11,
+    "activateGameObjectId": 1340,
+    "activateName": "Mat_NextMart",
+    "evidence": "big-store1-effective-progression.json sourceIndex32; scene21-business-components.json40707/39514",
+    "gateNote": "Expansion and special Cafe2 prerequisite audited by parent, not inferred here."
+  },
+  "nextStore": {
+    "componentId": 39514,
+    "gameObjectId": 1340,
+    "path": "/PROGRESS MANAGER/Mat_NextMart",
+    "class": "MatNextStore",
+    "serializedIsUnlocked": false,
+    "holdTimerSeconds": 1.5,
+    "activationMethod": "ActivateObject@0x208c9b4",
+    "activationEffects": [
+      "enable collider",
+      "set isUnlocked(+0x69) and masterIsUnlocked(+0x20)",
+      "PlayerHumanController.UnlockVan",
+      "prepare next-mart UI",
+      "SendMartCompleteEvent stores trigger and completed mart history",
+      "save via virtual callback"
+    ],
+    "progressIsNotTravel": "Unlock/complete history is recorded before actual departure.",
+    "menu": {
+      "controller": "MatNextMartMenucontroller",
+      "show": "MatNextStore.ShowMenu@0x208d014 creates/binds menu matNextStore field0x20",
+      "nextName": "MatUINextMart.Start@0x2028474 reads GameManager.GetNextMartName",
+      "confirm": "OnPressGoToNextMart@0x2026e0c invokes virtual slot16 (metadata method37842 FillUpCompleted) and hides panel"
+    },
+    "hold": "MatFillUpController.Update@0x208afcc increments currentTimer and invokes slot16 when timer>=1.5; serialized hold timer is1.5",
+    "departure": "FillUpCompleted@0x208d134; first-entry PlayerPrefs zero is set1, then RC_ToggleSagaMap enabled may open CanvasManager.OnPressMapButton; ordinary branch hides player and runs van departure.",
+    "vanTween": {
+      "durationSeconds": 1.5,
+      "delaySeconds": 1,
+      "start": "b__20_1 starts animator/sound",
+      "finish": "b__20_2@0x208d670 calls CanvasManager.GoToNextMart@0x206ad70"
+    },
+    "destination": "RC_MartOrder.IndexOfMartType(CanvasManager+0x860) +1 then TryGetMartDataBy; load returned scene via CanvasManager.LoadScene. If next index absent, tries index0.",
+    "cityRequirementCheckFound": false
+  },
+  "evidence": [
+    "big-completion-generic-symbols.json",
+    "big-completion-citymap-native.txt",
+    "big-completion-currency-native.txt",
+    "big-completion-nextmart-native.txt",
+    "big-completion-nextmart-callback-native.txt",
+    "big-completion-entry-timer-native.txt",
+    "big-completion-citymap-adjuster-native.txt",
+    "scene21-business-components.json",
+    "big-product-demand-quotas.json",
+    "big-store1-effective-progression.json"
+  ],
+  "limits": [
+    "No actual UI/save changes or online config reads performed.",
+    "CityMap live counter side effect must not be confused with authoritative reload recount.",
+    "Special Cafe2/Section4/PM completed ratio details are separately audited by parent."
+  ]
+}

@@ -1,70 +1,152 @@
-// @ts-nocheck
 import { Node } from 'cc';
 import { createShape } from './RenderPrimitives';
 import type { RenderAssets } from './RenderAssets';
 import type { RenderSpace } from './RenderSpace';
+import { GroundPadTexture, GroundPadTextureSource } from './GroundPadTexture';
+import {
+  groundAmountScale,
+  groundPadKey,
+  groundPadLocalOffset,
+  groundPadRemaining,
+  groundPadScale,
+  groundPadVisible,
+  groundPadLockKey,
+  groundPadDescriptor,
+} from './PadPresentation';
+import type { PadVisualState } from './PadPresentation';
 
-/** 复用可编辑建造与雇佣锚点，以独立运行时子节点呈现脉冲。 */
+interface MarkerRecord {
+  anchor: Node;
+  visual: Node;
+  texture: GroundPadTexture;
+  bound: boolean;
+  initialActive: boolean;
+  appearedAt: number;
+  changedAt: number;
+  retiringAt: number | null;
+  remaining: number;
+  name: string;
+  lockKey: string;
+  pad: PadVisualState;
+}
+
+/** 把 APK 新版图文地贴平铺到三维地面，并复用可拖动的 Editor 地贴锚点。 */
 export class MarkerRenderer {
   readonly markers = new Map<string, Node>();
-  private records = new Map<string, any>();
+  private readonly records = new Map<string, MarkerRecord>();
+  private readonly source = new GroundPadTextureSource();
+  private ready = false;
+  private destroyed = false;
+  private mesh: ReturnType<RenderAssets['mesh']>;
 
-  /** 连接标记基础资源和编辑锚点，视觉脉冲由专用子节点承担。 */
+  /** 异步解码原图资源；未加载前不生成旧版悬浮卡片或虚构替代图案。 */
   constructor(
     readonly assets: RenderAssets,
     readonly space: RenderSpace,
-  ) {}
+  ) {
+    this.source.load(assets.datasetRoot || 'mm').then(
+      /** 等原图和字体就绪后只创建一份共享平面网格。 */
+      () => {
+        if (this.destroyed) return;
 
-  /** 只显示当前可用的建造、雇佣和升级点，并保持编辑锚点完整 TRS。 */
+        const { width, height } = this.source.data.runtimeLayout;
+
+        this.mesh = assets.mesh({
+          positions: [
+            -width / 2,
+            0,
+            -height / 2,
+            width / 2,
+            0,
+            -height / 2,
+            width / 2,
+            0,
+            height / 2,
+            -width / 2,
+            0,
+            height / 2,
+          ],
+          normals: [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0],
+          uvs: [0, 0, 1, 0, 1, 1, 0, 1],
+          colors: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+          indices: [0, 2, 1, 0, 3, 2],
+        });
+
+        this.ready = true;
+      },
+      /** 输出明确的资源错误，避免手机版看不到地贴却没有可诊断原因。 */
+      (error) => console.error('原版地贴资源载入失败', error),
+    );
+  }
+
+  /** 仅显示前置已满足且未完成的地贴，付款不足仍保留原图原色与已付进度。 */
   sync(state: any, game: any): void {
+    if (!this.ready || this.destroyed) return;
+
     const pads = [
       ...(game.unlocks || [])
         .filter(
-          /** 筛选尚未完成且当前可建造的解锁地贴。 */
-          (pad: any) => !pad.complete && pad.available !== false,
+          /** 激活关系决定显隐，Section 锁定仍保留原地贴；不按钱包余额隐藏。 */
+          (pad: any) => groundPadVisible(pad),
         )
         .map(
-          /** 标记为建造类型，与雇佣地贴统一进入显示列表。 */
+          /** 为建筑记录类型，保持招聘同名键与建筑相互独立。 */
           (pad: any) => ({ ...pad, kind: 'build' }),
         ),
       ...(game.jobs || [])
         .filter(
-          /** 筛选尚未完成且当前可雇佣的岗位地贴。 */
-          (pad: any) => !pad.complete && pad.available !== false,
+          /** 呈现已经激活的招聘地贴，包括尚未达到 Section 门槛的原锁定态。 */
+          (pad: any) => groundPadVisible(pad),
         )
         .map(
-          /** 标记为雇佣类型，便于绑定对应编辑锚点。 */
+          /** 让招聘图标与 Editor 招聘锚点使用同一命名空间。 */
           (pad: any) => ({ ...pad, kind: 'hire' }),
         ),
-      ...(state.upgradePads || []).map(
-        /** 把升级地贴作为建造类角标显示。 */
-        (pad: any) => ({ ...pad, kind: 'build' }),
-      ),
+      ...(state.upgradePads || [])
+        .filter(
+          /** 已完成或明确关闭的可选升级地贴不留在场景里。 */
+          (pad: any) => groundPadVisible(pad),
+        )
+        .map(
+          /** 可选升级仍沿用统一地面图文管线。 */
+          (pad: any) => ({ ...pad, kind: 'build' }),
+        ),
     ];
 
     const live = new Set(
       pads.map(
-        /** 为雇佣标记增加独立键空间，避免与建造标记冲突。 */
-        (pad) => (pad.kind === 'hire' ? 'job:' + pad.id : pad.id),
+        /** 仅以地贴唯一键判断生命周期，不能拿同名设施的 active 代替。 */
+        (pad) => groundPadKey(pad),
       ),
     );
+
+    const timing = this.source.data.timing;
 
     for (const [id, record] of this.records) {
       if (live.has(id)) continue;
 
-      record.visual.destroy();
+      if (record.retiringAt === null) {
+        record.retiringAt = state.time;
+        record.texture.draw(id, 0, record.name, record.pad);
+      }
 
-      if (record.bound) record.anchor.active = false;
-      else record.anchor.destroy();
+      const scale = groundPadScale(state.time, record.appearedAt, record.retiringAt, timing);
 
-      this.records.delete(id);
-      this.markers.delete(id);
+      record.visual.setScale(scale, 1, scale);
+
+      if (state.time - record.retiringAt >= timing.completionScaleToZeroSeconds) {
+        this.release(record, false);
+        this.records.delete(id);
+        this.markers.delete(id);
+      }
     }
 
     for (const pad of pads) {
       if (pad.x == null || pad.z == null) continue;
 
-      const id = pad.kind === 'hire' ? 'job:' + pad.id : pad.id;
+      const id = groundPadKey(pad);
+      const remaining = groundPadRemaining(pad);
+      const lockKey = groundPadLockKey(pad);
       let record = this.records.get(id);
 
       if (!record) {
@@ -76,77 +158,78 @@ export class MarkerRenderer {
           anchor.setPosition(pad.x, (pad.y || 0) + 0.08, -pad.z);
         }
 
-        const visual = new Node('Runtime original corner marker ' + id);
+        const texture = new GroundPadTexture(this.source);
+
+        const visual = createShape(
+          'APK mobile ground pad ' + id,
+          this.mesh,
+          texture.material,
+          groundPadLocalOffset(
+            this.source.data.runtimeLayout,
+            groundPadDescriptor(this.source.data, id, pad.nodeName)?.hasVisualBlockedGround,
+          ),
+        );
 
         anchor.addChild(visual);
-        this.addCorners(visual);
-        record = { anchor, visual, bound: !!bound, initialActive: anchor.active };
+        texture.draw(id, remaining, pad.name || pad.id, pad);
+
+        record = {
+          anchor,
+          visual,
+          texture,
+          bound: !!bound,
+          initialActive: anchor.active,
+          appearedAt: state.time,
+          changedAt: -Infinity,
+          retiringAt: null,
+          remaining,
+          name: pad.name || pad.id,
+          lockKey,
+          pad,
+        };
+
         this.records.set(id, record);
         this.markers.set(id, anchor);
       }
 
       record.anchor.active = true;
-      const pulse = 1 + Math.sin(state.time * 3) * 0.02;
+      record.retiringAt = null;
+      record.pad = pad;
 
-      // 父锚点保留 Editor 完整 TRS，仅对专用视觉子节点施加脉冲。
-      record.visual.setScale(pulse, 1, pulse);
-    }
-  }
+      if (remaining !== record.remaining || lockKey !== record.lockKey) {
+        const amountChanged = remaining !== record.remaining;
 
-  /** 在独立视觉节点下构造四组原版风格角标，避免动画缩放影响编辑锚点。 */
-  private addCorners(node: Node): void {
-    for (const x of [-2.7, 2.7])
-      for (const z of [-2.2, 2.2]) {
-        node.addChild(
-          createShape(
-            'corner outline',
-            this.assets.box,
-            this.assets.outlineMat,
-            [x - Math.sign(x) * 0.5, -0.015, z],
-            [1.58, 0.09, 0.34],
-          ),
-        );
+        record.remaining = remaining;
 
-        node.addChild(
-          createShape(
-            'corner outline',
-            this.assets.box,
-            this.assets.outlineMat,
-            [x, -0.015, z - Math.sign(z) * 0.5],
-            [0.34, 0.09, 1.58],
-          ),
-        );
+        if (amountChanged) record.changedAt = state.time;
 
-        node.addChild(
-          createShape(
-            'corner horizontal',
-            this.assets.box,
-            this.assets.white,
-            [x - Math.sign(x) * 0.5, 0, z],
-            [1.5, 0.1, 0.26],
-          ),
-        );
-
-        node.addChild(
-          createShape(
-            'corner vertical',
-            this.assets.box,
-            this.assets.white,
-            [x, 0, z - Math.sign(z) * 0.5],
-            [0.26, 0.1, 1.5],
-          ),
-        );
+        record.lockKey = lockKey;
+        record.texture.draw(id, remaining, pad.name || pad.id, pad);
       }
+
+      const scale =
+        groundPadScale(state.time, record.appearedAt, null, timing) *
+        groundAmountScale(state.time, record.changedAt, timing.remainingAmountPunchSeconds);
+
+      // 仅缩放视觉子节点，Editor 中的地贴平移、旋转和非均匀缩放完整保留。
+      record.visual.setScale(scale, 1, scale);
+    }
   }
 
-  /** 释放运行时角标并恢复编辑锚点原显隐，仅销毁本渲染器新建的锚点。 */
-  destroy(): void {
-    for (const record of this.records.values()) {
-      record.visual.destroy();
+  /** 释放某块地贴的独立 GPU 资源，退出预览时才恢复作者锚点原显隐。 */
+  private release(record: MarkerRecord, restore: boolean): void {
+    record.visual.destroy();
+    record.texture.destroy();
 
-      if (record.bound) record.anchor.active = record.initialActive;
-      else record.anchor.destroy();
-    }
+    if (record.bound) record.anchor.active = restore ? record.initialActive : false;
+    else record.anchor.destroy();
+  }
+
+  /** 使尚未返回的异步载入失效，并逐块释放动态地贴纹理与材质。 */
+  destroy(): void {
+    this.destroyed = true;
+
+    for (const record of this.records.values()) this.release(record, true);
 
     this.records.clear();
     this.markers.clear();

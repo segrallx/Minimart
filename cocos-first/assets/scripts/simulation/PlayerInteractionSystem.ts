@@ -1,6 +1,5 @@
 import type { SimulationContext } from './SimulationTypes.ts';
 import { distance } from './SimulationMath.ts';
-import { PRODUCTS } from '../level/LevelDefaults.ts';
 
 /** 独立于渲染器和引擎的玩家移动与站点交互规则。 */
 export class PlayerInteractionSystem {
@@ -55,7 +54,7 @@ export class PlayerInteractionSystem {
               ? s.stock >= s.capacity
                 ? '货架已满'
                 : '自动把背包商品放上货架'
-              : `需要 ${PRODUCTS[s.product].name}`,
+              : `需要 ${game.product(s.product).name}`,
           });
         }
       } else if (s.kind === 'machine' || s.kind === 'animal') {
@@ -66,7 +65,7 @@ export class PlayerInteractionSystem {
           );
 
           const need = Object.keys(s.recipe)
-            .map(/** 把配方商品转换成名称，用于说明缺失原料。 */ (p) => PRODUCTS[p].name)
+            .map(/** 把配方商品转换成名称，用于说明缺失原料。 */ (p) => game.product(p).name)
             .join(' + ');
 
           actions.push({
@@ -77,7 +76,7 @@ export class PlayerInteractionSystem {
             product,
             can: !!product,
             name: `投料 · ${s.name}`,
-            description: product ? `自动投入 ${PRODUCTS[product].name}` : `需要 ${need}`,
+            description: product ? `自动投入 ${game.product(product).name}` : `需要 ${need}`,
           });
         }
 
@@ -88,7 +87,7 @@ export class PlayerInteractionSystem {
             priority: s.stock && game._hasCapacity(actor) ? 80 : 3,
             kind: 'output',
             can: s.stock > 0 && game._hasCapacity(actor),
-            name: `取货 · ${PRODUCTS[s.product].name}`,
+            name: `取货 · ${game.product(s.product).name}`,
             description: s.stock
               ? game._hasCapacity(actor)
                 ? '自动收取加工成品'
@@ -97,19 +96,24 @@ export class PlayerInteractionSystem {
                 ? '正在制作'
                 : '先到另一侧投料',
           });
-      } else if (s.kind === 'plant' && distance(actor, s.usePoint) <= game.config.interactRange) {
+      } else if (
+        (s.kind === 'plant' || s.kind === 'delivery') &&
+        distance(actor, s.usePoint) <= game.config.interactRange
+      ) {
         actions.push({
           s,
           point: s.usePoint,
           priority: s.stock && game._hasCapacity(actor) ? 60 : 2,
-          kind: 'harvest',
+          kind: s.kind === 'delivery' ? 'output' : 'harvest',
           can: s.stock > 0 && game._hasCapacity(actor),
-          name: `采集 · ${PRODUCTS[s.product].name}`,
+          name: `${s.kind === 'delivery' ? '取货' : '采集'} · ${game.product(s.product).name}`,
           description: !game._hasCapacity(actor)
             ? '背包已满，先去补货'
             : s.stock
               ? '靠近自动采集'
-              : '等待生长',
+              : s.kind === 'delivery'
+                ? '等待配送'
+                : '等待生长',
         });
       } else if (s.kind === 'cashier' && distance(actor, s.usePoint) <= game.config.interactRange) {
         const ready = game._cashierReady(s);
@@ -143,7 +147,7 @@ export class PlayerInteractionSystem {
       s.stock++;
       game.state.stats.stocked++;
 
-      game._emit('stock', `${PRODUCTS[s.product].name} +1`, {
+      game._emit('stock', `${game.product(s.product).name} +1`, {
         product: s.product,
         from: actor,
         to: s,
@@ -153,7 +157,7 @@ export class PlayerInteractionSystem {
 
       s.inputs[action.product]++;
 
-      game._emit('input', `投入 ${PRODUCTS[action.product].name}`, {
+      game._emit('input', `投入 ${game.product(action.product).name}`, {
         product: action.product,
         from: actor,
         to: s,
@@ -164,7 +168,7 @@ export class PlayerInteractionSystem {
 
       if (kind === 'harvest') game.state.stats.harvested++;
 
-      game._emit('pickup', `+1 ${PRODUCTS[s.product].name}`, {
+      game._emit('pickup', `+1 ${game.product(s.product).name}`, {
         product: s.product,
         from: s,
         to: actor,

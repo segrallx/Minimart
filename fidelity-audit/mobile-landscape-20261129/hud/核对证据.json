@@ -1,0 +1,71 @@
+{
+  "sourceVideo": "/Users/yikangzhuo/Downloads/mmm-mobile.mp4",
+  "duration": 1167.570998,
+  "resolution": [
+    1440,
+    3128
+  ],
+  "fps": 30,
+  "coverage": "39个全片30秒概览帧+45/75秒原尺寸定点核验+1167.5秒末帧；广告/商店不当作经营画面",
+  "sourceVersion": "视频内版本未核实；经营数值以APK1.89.5为准",
+  "assets": [
+    {
+      "key": "settings",
+      "sourceFile": "sharedassets0.assets",
+      "sourcePathId": 67,
+      "png": "character-export/ui-icons/settings.png",
+      "sha256": "08bfb22fbdd6288d7f906e721c70839ec40510e16fc33207465190c380c08000"
+    },
+    {
+      "key": "customer-circle",
+      "sourceFile": "sharedassets0.assets",
+      "sourcePathId": 76,
+      "png": "character-export/ui-icons/customer-circle.png",
+      "sha256": "cb4f7adeb8379ed20c9e11fb47a6292a9528758665cdea1dcfb2e6ce19c1edb4"
+    }
+  ],
+  "originalUiReferences": {
+    "customerUiPrefab": "sharedassets1.assets:4826",
+    "legacyBubbleImageComponent": 19140,
+    "spritePPtrRawOffset": 84,
+    "spriteFileId": 319,
+    "spritePathId": 92,
+    "spriteName": "roundedThoughtBubble",
+    "note": "旧APK预制体的圆角矩形不能冒充新手机视频的圆形布局；手机视觉采用APK白色Circle原图，外观参考视频45/75秒"
+  },
+  "changes": [
+    "原settingsUI/upgradeIcon替换重画SVG",
+    "两个既有功能共用半透明长底，cash恢复半透明描边底",
+    "顾客气泡为圆形、双尾点，购物图标/数量竖排，收银/离场居中原图标",
+    "MAX/input/耐心状态和原费用不改，气泡稳态零DOM分配/样式改写"
+  ],
+  "checks": {
+    "customerBubbleFrames": 1200,
+    "worldLabelFrames": 600,
+    "upgradeUiOriginalAssets": true,
+    "typecheck": true,
+    "scopedChineseFunctionComments": true,
+    "originalIconRegeneration": true
+  },
+  "limitations": [
+    "视频有iOS通知、商店和广告画面，未作为Android版本差异修复依据",
+    "未伪造无后端的广告商店、宝石、金条功能",
+    "材质、接触阴影及部分粒子仍为已披露的Cocos近似",
+    "本子任务不操作UI，最终手机横屏截图和全关验证由主线程执行"
+  ],
+  "nativeExitFace": {
+    "featurePath": "PickUpBox b__79_3 calls SelectNewFace while patience feature enabled",
+    "selectNewFaceAddress": "0x2026c38",
+    "flag": {
+      "class": "MatCustomer",
+      "name": "_hasMissingOrder",
+      "offset": "0x100"
+    },
+    "flagSetter": "RefreshRequiredDemandCount 0x2026adc when taken quantity differs from required quantity",
+    "true": "CustomerUI.TurnOnNeutralFace 0x1f1e9c4",
+    "false": "CustomerUI.TurnOnHappyFace 0x1f1e638",
+    "simulationMapping": "customer.demandChanged",
+    "evidence": "exit-face-native.txt",
+    "regression": "paid shortened-order exits with neutral Sprite; full order retains happy Sprite"
+  }
+}

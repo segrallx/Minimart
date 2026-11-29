@@ -1,0 +1,60 @@
+
+### __Funflare.Scripts.Helper.SectionCounterHelper {'index': 41033, 'name': 'GetSectionName', 'token': 100669993, 'nargs': 1, 'returnType': 29619, 'rva': 33191932, 'offset': 33175548}
+0x1fa77fc str x30, [sp, #-0x40]! 
+0x1fa7800 stp x24, x23, [sp, #0x10] 
+0x1fa7804 stp x22, x21, [sp, #0x20] 
+0x1fa7808 stp x20, x19, [sp, #0x30] 
+0x1fa780c adrp x21, #0x4bf1000 
+0x1fa7810 mov w19, w1 
+0x1fa7814 mov x20, x0 
+0x1fa7818 ldrb w8, [x21, #0xb85] 
+0x1fa781c tbnz w8, #0, #0x1fa7834 
+0x1fa7820 adrp x0, #0x48cc000 
+0x1fa7824 ldr x0, [x0, #0x528] 
+0x1fa7828 bl #0x1daed30 
+0x1fa782c mov w8, #1 
+0x1fa7830 strb w8, [x21, #0xb85] 
+0x1fa7834 ldr x21, [x20, #0x20] 
+0x1fa7838 cbz x21, #0x1fa78e0 
+0x1fa783c ldr x8, [x21, #0x18] 
+0x1fa7840 cmp w8, #1 
+0x1fa7844 b.lt #0x1fa78ac 
+0x1fa7848 adrp x23, #0x48cc000 
+0x1fa784c mov x22, xzr 
+0x1fa7850 and x8, x8, #0xffffffff 
+0x1fa7854 ldr x23, [x23, #0x528] 
+0x1fa7858 add x24, x21, #0x20 
+0x1fa785c cmp x22, w8, uxtw 
+0x1fa7860 b.hs #0x1fa78dc 
+0x1fa7864 ldr x0, [x23] 
+0x1fa7868 ldr x20, [x24, x22, lsl #3] 
+0x1fa786c ldr w8, [x0, #0xe4] 
+0x1fa7870 cbnz w8, #0x1fa7878 
+0x1fa7874 bl #0x1daee80 
+0x1fa7878 mov x0, x20 
+0x1fa787c mov x1, xzr 
+0x1fa7880 mov x2, xzr 
+0x1fa7884 bl #0x4371838 UnityEngine.Object.op_Equality
+0x1fa7888 tbnz w0, #0, #0x1fa789c 
+0x1fa788c cbz x20, #0x1fa78e0 
+0x1fa7890 ldr w8, [x20, #0x78] 
+0x1fa7894 cmp w8, w19 
+0x1fa7898 b.eq #0x1fa78c0 
+0x1fa789c ldr w8, [x21, #0x18] 
+0x1fa78a0 add x22, x22, #1 
+0x1fa78a4 cmp x22, w8, sxtw 
+0x1fa78a8 b.lt #0x1fa785c 
+0x1fa78ac adrp x8, #0x48cc000 
+0x1fa78b0 ldr x8, [x8, #0x580] 
+0x1fa78b4 ldr x8, [x8, #0x90] 
+0x1fa78b8 ldr x8, [x8, #0xb8] 
+0x1fa78bc b #0x1fa78c4 
+0x1fa78c0 add x8, x20, #0x80 
+0x1fa78c4 ldp x20, x19, [sp, #0x30] 
+0x1fa78c8 ldr x0, [x8] 
+0x1fa78cc ldp x22, x21, [sp, #0x20] 
+0x1fa78d0 ldp x24, x23, [sp, #0x10] 
+0x1fa78d4 ldr x30, [sp], #0x40 
+0x1fa78d8 ret  
+0x1fa78dc bl #0x1daefb4 
+0x1fa78e0 bl #0x1daefac 

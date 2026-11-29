@@ -1,0 +1,504 @@
+[
+  {
+    "componentId": 37745,
+    "node": {
+      "transformId": 14013,
+      "gameObjectId": 152,
+      "name": "NavMesh_Pets",
+      "path": "/NavMesh_Pets",
+      "parentId": 0,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -59.0,
+        0.0,
+        8.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 14013,
+          "type": "Transform"
+        },
+        {
+          "id": 37745,
+          "type": "MonoBehaviour"
+        }
+      ]
+    },
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 152
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 33168556032
+      },
+      "m_Name": "",
+      "m_SerializedVersion": 0,
+      "m_AgentTypeID": 287145453,
+      "m_CollectObjects": 0,
+      "m_Size": {
+        "x": 10.0,
+        "y": 10.0,
+        "z": 10.0
+      },
+      "m_Center": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "m_LayerMask": {
+        "m_Mask": 16842752
+      },
+      "m_UseGeometry": 0,
+      "m_DefaultArea": 0,
+      "m_GenerateLinks": false,
+      "m_IgnoreNavMeshAgent": true,
+      "m_IgnoreNavMeshObstacle": true,
+      "m_OverrideTileSize": false,
+      "m_TileSize": 256,
+      "m_OverrideVoxelSize": false,
+      "m_VoxelSize": 0.1666666716337204,
+      "m_MinRegionArea": 2.0,
+      "m_NavMeshData": {
+        "m_FileID": 5,
+        "m_PathID": 114
+      },
+      "m_BuildHeightMesh": false
+    }
+  },
+  {
+    "componentId": 37746,
+    "node": {
+      "transformId": 14073,
+      "gameObjectId": 213,
+      "name": "NavMesh_Customer",
+      "path": "/NavMesh_Customer",
+      "parentId": 0,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -59.0,
+        0.0,
+        8.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 14073,
+          "type": "Transform"
+        },
+        {
+          "id": 37746,
+          "type": "MonoBehaviour"
+        }
+      ]
+    },
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 213
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 33168556032
+      },
+      "m_Name": "",
+      "m_SerializedVersion": 0,
+      "m_AgentTypeID": 0,
+      "m_CollectObjects": 0,
+      "m_Size": {
+        "x": 10.0,
+        "y": 10.0,
+        "z": 10.0
+      },
+      "m_Center": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "m_LayerMask": {
+        "m_Mask": 50331648
+      },
+      "m_UseGeometry": 0,
+      "m_DefaultArea": 0,
+      "m_GenerateLinks": false,
+      "m_IgnoreNavMeshAgent": true,
+      "m_IgnoreNavMeshObstacle": true,
+      "m_OverrideTileSize": false,
+      "m_TileSize": 256,
+      "m_OverrideVoxelSize": false,
+      "m_VoxelSize": 1.0,
+      "m_MinRegionArea": 2.0,
+      "m_NavMeshData": {
+        "m_FileID": 5,
+        "m_PathID": 113
+      },
+      "m_BuildHeightMesh": false
+    }
+  },
+  {
+    "componentId": 37747,
+    "node": {
+      "transformId": 14261,
+      "gameObjectId": 407,
+      "name": "NavMesh_Cars",
+      "path": "/NavMesh_Cars",
+      "parentId": 0,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -59.0,
+        0.0,
+        8.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 14261,
+          "type": "Transform"
+        },
+        {
+          "id": 37747,
+          "type": "MonoBehaviour"
+        }
+      ]
+    },
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 407
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 33168556032
+      },
+      "m_Name": "",
+      "m_SerializedVersion": 0,
+      "m_AgentTypeID": -902729914,
+      "m_CollectObjects": 0,
+      "m_Size": {
+        "x": 10.0,
+        "y": 10.0,
+        "z": 10.0
+      },
+      "m_Center": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "m_LayerMask": {
+        "m_Mask": 16842752
+      },
+      "m_UseGeometry": 0,
+      "m_DefaultArea": 0,
+      "m_GenerateLinks": false,
+      "m_IgnoreNavMeshAgent": true,
+      "m_IgnoreNavMeshObstacle": true,
+      "m_OverrideTileSize": false,
+      "m_TileSize": 256,
+      "m_OverrideVoxelSize": false,
+      "m_VoxelSize": 0.6666666865348816,
+      "m_MinRegionArea": 2.0,
+      "m_NavMeshData": {
+        "m_FileID": 5,
+        "m_PathID": 112
+      },
+      "m_BuildHeightMesh": false
+    }
+  },
+  {
+    "componentId": 37748,
+    "node": {
+      "transformId": 14505,
+      "gameObjectId": 655,
+      "name": "NavMesh_Workers",
+      "path": "/NavMesh_Workers",
+      "parentId": 0,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "localPositionUnity": [
+        -59.0,
+        0.0,
+        8.0
+      ],
+      "localRotationUnity": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 14505,
+          "type": "Transform"
+        },
+        {
+          "id": 37748,
+          "type": "MonoBehaviour"
+        }
+      ]
+    },
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 655
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 33168556032
+      },
+      "m_Name": "",
+      "m_SerializedVersion": 0,
+      "m_AgentTypeID": -1923039037,
+      "m_CollectObjects": 0,
+      "m_Size": {
+        "x": 10.0,
+        "y": 10.0,
+        "z": 10.0
+      },
+      "m_Center": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "m_LayerMask": {
+        "m_Mask": 16842752
+      },
+      "m_UseGeometry": 0,
+      "m_DefaultArea": 0,
+      "m_GenerateLinks": false,
+      "m_IgnoreNavMeshAgent": true,
+      "m_IgnoreNavMeshObstacle": true,
+      "m_OverrideTileSize": false,
+      "m_TileSize": 256,
+      "m_OverrideVoxelSize": false,
+      "m_VoxelSize": 0.25,
+      "m_MinRegionArea": 2.0,
+      "m_NavMeshData": {
+        "m_FileID": 5,
+        "m_PathID": 115
+      },
+      "m_BuildHeightMesh": false
+    }
+  },
+  {
+    "componentId": 37749,
+    "node": {
+      "transformId": 21706,
+      "gameObjectId": 7419,
+      "name": "Plane",
+      "path": "/CORE/GameManager/ENVIRONMENT_City/Plane",
+      "parentId": 16134,
+      "activeSelf": true,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        0.8537999987602234,
+        -0.0,
+        372.3316955566406
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        15.89086627960205,
+        1.0,
+        83.61354064941406
+      ],
+      "components": [
+        {
+          "id": 21706,
+          "type": "Transform"
+        },
+        {
+          "id": 28858,
+          "type": "MeshFilter"
+        },
+        {
+          "id": 27545,
+          "type": "MeshRenderer"
+        },
+        {
+          "id": 29713,
+          "type": "MeshCollider"
+        },
+        {
+          "id": 37749,
+          "type": "MonoBehaviour"
+        }
+      ]
+    },
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7419
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 33168556032
+      },
+      "m_Name": "",
+      "m_SerializedVersion": 0,
+      "m_AgentTypeID": -1923039037,
+      "m_CollectObjects": 2,
+      "m_Size": {
+        "x": 10.0,
+        "y": 10.0,
+        "z": 10.0
+      },
+      "m_Center": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "m_LayerMask": {
+        "m_Mask": -1
+      },
+      "m_UseGeometry": 0,
+      "m_DefaultArea": 0,
+      "m_GenerateLinks": false,
+      "m_IgnoreNavMeshAgent": true,
+      "m_IgnoreNavMeshObstacle": true,
+      "m_OverrideTileSize": false,
+      "m_TileSize": 256,
+      "m_OverrideVoxelSize": false,
+      "m_VoxelSize": 0.25,
+      "m_MinRegionArea": 2.0,
+      "m_NavMeshData": {
+        "m_FileID": 8,
+        "m_PathID": 1570
+      },
+      "m_BuildHeightMesh": false
+    }
+  },
+  {
+    "componentId": 37750,
+    "node": {
+      "transformId": 23681,
+      "gameObjectId": 2925,
+      "name": "Map_meta_art",
+      "path": "/CORE/GameManager/Map_meta_art",
+      "parentId": 14146,
+      "activeSelf": false,
+      "activeHierarchy": false,
+      "localPositionUnity": [
+        -2000.0,
+        0.0,
+        0.0
+      ],
+      "localRotationUnity": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "id": 23681,
+          "type": "Transform"
+        },
+        {
+          "id": 43114,
+          "type": "MonoBehaviour"
+        },
+        {
+          "id": 37750,
+          "type": "MonoBehaviour"
+        }
+      ]
+    },
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2925
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 33168556032
+      },
+      "m_Name": "",
+      "m_SerializedVersion": 0,
+      "m_AgentTypeID": -1923039037,
+      "m_CollectObjects": 2,
+      "m_Size": {
+        "x": 10.0,
+        "y": 10.0,
+        "z": 10.0
+      },
+      "m_Center": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "m_LayerMask": {
+        "m_Mask": 73729
+      },
+      "m_UseGeometry": 0,
+      "m_DefaultArea": 0,
+      "m_GenerateLinks": false,
+      "m_IgnoreNavMeshAgent": true,
+      "m_IgnoreNavMeshObstacle": true,
+      "m_OverrideTileSize": false,
+      "m_TileSize": 256,
+      "m_OverrideVoxelSize": false,
+      "m_VoxelSize": 0.25,
+      "m_MinRegionArea": 2.0,
+      "m_NavMeshData": {
+        "m_FileID": 8,
+        "m_PathID": 1567
+      },
+      "m_BuildHeightMesh": false
+    }
+  }
+]

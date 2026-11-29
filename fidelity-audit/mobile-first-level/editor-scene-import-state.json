@@ -1,0 +1,40 @@
+{
+  "classic": {
+    "url": "db://assets/scenes/Store01_Classic.scene",
+    "uuid": "65fa86aa-eac5-4dbc-9bae-9aad857e80b9",
+    "moveMethod": "Creator AssetDB via cocos_asset move",
+    "comparisonToOriginal": "954 serialized objects; only SceneAsset /0/_name changed; nodes/components/levelId/refs unchanged"
+  },
+  "big": {
+    "url": "db://assets/scenes/Store01_Big.scene",
+    "uuid": "5ade40ed-6a4c-4178-a4a0-de5e8712e1a4",
+    "creationMethod": "Creator cocos_scene create/save; default Canvas/Camera removed via cocos_node; shared MiniMart/LevelAuthoring added via engine API",
+    "status": "scaffold only; waiting exact definition and facility mapping before building model hierarchy",
+    "rootNodeUuid": "e6uWPKq9lOIo2gXB+yxhYa",
+    "authoringComponentUuid": "cblHvt8XlMVbFXk/bSQPd0",
+    "datasetRoot": "mm/big-store1"
+  },
+  "editorModels": {
+    "url": "db://assets/editor-models-big-store1/big-store1-original.glb",
+    "uuid": "2e43492c-8658-413c-9e68-7b60558c06ae",
+    "bytes": 5628156,
+    "sourceNodes": 439,
+    "originalMeshes": 239,
+    "gizmoMeshes": 2,
+    "nativeMaterials": 33,
+    "pendingImports": [],
+    "metadataMethod": "Creator generated all new .meta; generator second pass only reads actual UUIDs",
+    "meshMap": "../../cocos-first/assets/editor-models-big-store1/mesh-map.json"
+  },
+  "authoringChecks": {
+    "tests": 3,
+    "fullTestsAtCheckpoint": "137/137 PASS",
+    "typecheck": "PASS",
+    "chineseFunctionComments": "PASS"
+  },
+  "sceneScaffoldValidation": {
+    "brokenReferences": 0,
+    "assetReferences": 0,
+    "limitation": "Scaffold has no imported mesh refs yet; this is not claimed as final native-mesh validation."
+  }
+}

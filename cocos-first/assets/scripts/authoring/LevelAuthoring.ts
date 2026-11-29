@@ -1,4 +1,4 @@
-import { _decorator, Camera, CCString, Component, Mat4, Node, Vec3 } from 'cc';
+import { _decorator, Camera, CCString, Component, JsonAsset, Mat4, Node, Vec3 } from 'cc';
 import { EDITOR } from 'cc/env';
 import { createDefaultLevelDefinition } from '../level/LevelDefaults';
 import type { LevelDefinition, WorkerJobDefinition } from '../level/LevelDefinition';
@@ -21,6 +21,19 @@ export class LevelAuthoring extends Component {
   levelId = 'minimart-apk-1.89.5-level1';
 
   @property({
+    type: JsonAsset,
+    displayName: '原始关卡定义',
+    tooltip: '新关卡引用各自的纯数据 JSON；旧普通第一店留空，继续使用原有默认配置。',
+  })
+  baseDefinition: JsonAsset | null = null;
+
+  @property({
+    displayName: '原资源数据根',
+    tooltip: '普通第一店为 mm；Big 第一店为 mm/big-store1，各自模型、交互槽与进度相互独立。',
+  })
+  datasetRoot = 'mm';
+
+  @property({
     type: Camera,
     displayName: '游玩镜头',
     tooltip:
@@ -34,7 +47,7 @@ export class LevelAuthoring extends Component {
   @property({
     type: [CCString],
     displayName: '初始开放地贴',
-    tooltip: '默认留空。用于自定义起始场景，可填写地贴 ID。',
+    tooltip: '普通第一店默认留空；其他数据包由原始定义填入。可编辑地贴 ID 来自定义起点。',
   })
   initialUnlockedStages: string[] = [];
 
@@ -66,6 +79,13 @@ export class LevelAuthoring extends Component {
 
   getCamera(): Camera | null {
     return this.camera;
+  }
+
+  /** 每次返回独立纯数据，编辑编译不能修改共享 JsonAsset 或另一个关卡的默认值。 */
+  getDefaultDefinition(): LevelDefinition {
+    return this.baseDefinition
+      ? JSON.parse(JSON.stringify(this.baseDefinition.json))
+      : createDefaultLevelDefinition();
   }
 
   /** 按唯一设施 ID 查找可编辑父节点，供渲染层复用。 */
@@ -181,6 +201,13 @@ export class LevelAuthoring extends Component {
       if (!Number.isFinite(pad.cost) || pad.cost < 0) errors.push(`地贴价格无效：${pad.key}`);
 
       if (
+        pad.hasSectionGate &&
+        (!Number.isInteger(pad.sectionGateSectionId) ||
+          !Number.isInteger(pad.sectionGateExpansionId))
+      )
+        errors.push(`区域前置必须为整数：${pad.key}`);
+
+      if (
         pad.kind === UnlockPadKind.Hire &&
         !['cashier', 'shelf', 'feed'].includes(pad.workerRole)
       ) {
@@ -193,44 +220,64 @@ export class LevelAuthoring extends Component {
         if (!facilities.has(id)) errors.push(`${pad.key} 引用了不存在的设施 ${id}`);
     }
 
-    const edges = new Map<string, string[]>();
+    const edges = new Map<string, { all: string[]; any: string[] }>();
 
-    for (const pad of pads) {
-      const keys: string[] = [];
+    const references =
+      /** 保留 AND/OR 各自语义，检查跨关卡、失效与重复节点引用。 */
+      (pad: UnlockPadAuthoring, nodes: Node[], label: string): string[] => {
+        const keys: string[] = [];
 
-      for (const ref of pad.prerequisites) {
-        const target = ref?.getComponent(UnlockPadAuthoring);
+        for (const ref of nodes || []) {
+          const target = ref?.getComponent(UnlockPadAuthoring);
 
-        if (!target || !byKey.has(target.key)) errors.push(`${pad.key} 的前置地贴引用已丢失`);
-        else keys.push(target.key);
-      }
-
-      edges.set(pad.key, keys);
-    }
-
-    const visiting = new Set<string>(),
-      visited = new Set<string>();
-
-    const visit =
-      /** 用深度优先遍历记录当前依赖链，发现回边时报告具体循环路径。 */
-      (key: string, chain: string[]) => {
-        if (visiting.has(key)) {
-          errors.push(`解锁链循环：${[...chain, key].join(' → ')}`);
-
-          return;
+          if (!target || byKey.get(target.key) !== target)
+            errors.push(`${pad.key} 的${label}引用已丢失或属于其他关卡`);
+          else if (keys.includes(target.key))
+            errors.push(`${pad.key} 的${label}重复：${target.key}`);
+          else keys.push(target.key);
         }
 
-        if (visited.has(key)) return;
-
-        visiting.add(key);
-
-        for (const dep of edges.get(key) || []) visit(dep, [...chain, key]);
-
-        visiting.delete(key);
-        visited.add(key);
+        return keys;
       };
 
-    for (const key of edges.keys()) visit(key, []);
+    for (const pad of pads) {
+      edges.set(pad.key, {
+        all: references(pad, pad.prerequisites, '全部前置'),
+        any: references(pad, pad.prerequisitesAny, '任一前置'),
+      });
+    }
+
+    const reachable = new Set(this.initialUnlockedStages);
+    let changed = true;
+
+    // OR 分支可能存在可绕开的回边；按真实 AND/OR 条件传播可达性，避免误判合法解锁链。
+    while (changed) {
+      changed = false;
+
+      for (const [key, dependencies] of edges) {
+        if (reachable.has(key)) continue;
+
+        const all = dependencies.all.every(
+          /** 额外检查条件必须全部完成。 */
+          (id) => reachable.has(id),
+        );
+
+        const any =
+          !dependencies.any.length ||
+          dependencies.any.some(
+            /** 来自多个解锁入口的地贴只要求其中一个完成。 */
+            (id) => reachable.has(id),
+          );
+
+        if (all && any) {
+          reachable.add(key);
+          changed = true;
+        }
+      }
+    }
+
+    for (const key of edges.keys())
+      if (!reachable.has(key)) errors.push(`解锁链循环或无法从开局到达：${key}`);
 
     return errors;
   }
@@ -242,7 +289,7 @@ export class LevelAuthoring extends Component {
 
     if (errors.length) throw new Error(`关卡配置错误：\n${errors.join('\n')}`);
 
-    const defaults = createDefaultLevelDefinition();
+    const defaults = this.getDefaultDefinition();
     const pads = this.node.getComponentsInChildren(UnlockPadAuthoring);
 
     const markers = this.node.getComponentsInChildren(SpawnMarker).sort(
@@ -252,7 +299,11 @@ export class LevelAuthoring extends Component {
 
     const point =
       /** 将 Creator 世界平面坐标转换为模拟层逻辑坐标，反转 Z 轴。 */
-      (m: SpawnMarker) => ({ x: m.node.worldPosition.x, z: -m.node.worldPosition.z });
+      (m: SpawnMarker) => ({
+        x: m.node.worldPosition.x,
+        z: -m.node.worldPosition.z,
+        ...(m.node.worldPosition.y ? { y: m.node.worldPosition.y } : {}),
+      });
 
     const padData =
       /** 提取地贴位置、费用和条件；设施解锁内容由调用处补齐。 */
@@ -261,11 +312,19 @@ export class LevelAuthoring extends Component {
         name: pad.label,
         cost: pad.cost,
         x: pad.node.worldPosition.x,
+        y: Math.abs(pad.node.worldPosition.y - 0.08) > 1e-6 ? pad.node.worldPosition.y - 0.08 : 0,
         z: -pad.node.worldPosition.z,
         requires: pad.prerequisites.map(
           /** 把拖入的节点引用转换为模拟层使用的唯一前置键。 */
           (ref) => ref.getComponent(UnlockPadAuthoring)!.key,
         ),
+        requiresAny: (pad.prerequisitesAny || []).map(
+          /** 任一入边独立保存，不折叠成全部前置。 */
+          (ref) => ref.getComponent(UnlockPadAuthoring)!.key,
+        ),
+        sectionGate: pad.hasSectionGate
+          ? { sectionId: pad.sectionGateSectionId, expansionId: pad.sectionGateExpansionId }
+          : undefined,
         nodeName: pad.originalNodeName,
       });
 
@@ -285,7 +344,9 @@ export class LevelAuthoring extends Component {
     }
 
     const result: Partial<LevelDefinition> = {
+      ...(this.baseDefinition ? defaults : {}),
       id: this.levelId,
+      datasetRoot: this.datasetRoot,
       stages: pads
         .filter(
           /** 筛选建造地贴。 */
@@ -294,6 +355,10 @@ export class LevelAuthoring extends Component {
         .map(
           /** 把建造配置与解锁设施列表组合为关卡定义。 */
           (p) => ({
+            ...defaults.stages.find(
+              /** 保留新数据包独有的开锁业务字段，仅覆盖作者明确编辑的地贴属性。 */
+              (stage) => stage.id === p.unlockId,
+            ),
             ...padData(p),
             stations: [...p.stationIds],
           }),
@@ -402,6 +467,7 @@ export class LevelAuthoring extends Component {
       const position = this.camera.node.worldPosition;
 
       result.camera = {
+        ...defaults.camera,
         offset: {
           x: position.x - (playerPosition?.x || 0),
           y: position.y - (playerPosition?.y || 0),

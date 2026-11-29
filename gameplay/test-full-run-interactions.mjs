@@ -353,8 +353,8 @@ test(
     const shelf = g.station(buyer.shelf);
 
     Object.assign(buyer, {
-      x: shelf.customerSlots[buyer.shelfSlot].x,
-      z: shelf.customerSlots[buyer.shelfSlot].z,
+      x: buyer.shelfApproachPoint.x,
+      z: buyer.shelfApproachPoint.z,
     });
 
     buyer.path = [];

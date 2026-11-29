@@ -1,0 +1,162 @@
+{
+  "date": "2026-11-29",
+  "scope": "Read-only APK/native and only com.KisekiGames.smart authorized app save files; no UI automation, no prefs writes/reset/install/network change; no product source changes",
+  "verdict": {
+    "logicalMartIndex": 1,
+    "logicalSceneType": 1,
+    "legacyScene": {
+      "name": "Store",
+      "buildIndex": 1
+    },
+    "currentAPKDefaultScene": {
+      "name": "Big_Store_1",
+      "buildIndex": 21
+    },
+    "mumuLastRecordedActualScene": "Big_Store_1",
+    "mumuActualSceneEvidence": "mart_history.sceneName all Big_Store_1 + live progression cache + current Store1/Mat1 saved entities + original scene21 virtual-name metadata; no direct Unity SceneManager memory invocation",
+    "bothAreFirstMartVariants": true,
+    "notStore2OrLevel15": true,
+    "newIndependentSceneRequested": true,
+    "oldSceneMustRemainUnmodified": true
+  },
+  "apkDefaultOrder": {
+    "asset": "cb34123e69b5c41adb80b604428ad7a2",
+    "pathId": 1,
+    "enableBigMarts": true,
+    "firstMart": {
+      "sceneType": 1,
+      "sceneName": "Store",
+      "bigVersionSceneName": "Big_Store_1",
+      "isBigMartEnabled": true
+    },
+    "useDefaultIfKeyNotPresent": true,
+    "useCachedValueIfPossible": true
+  },
+  "nativeSelection": {
+    "entry": "GameSingleton.LoadSceneNormally.MoveNext@0x2080da0",
+    "playerPrefsKey": "LastSceneIndex_V15",
+    "keyReference": "LoadSceneNormally 0x2080f84..f98 usage0x48d1bb0→literal8923",
+    "privatePrefActualValueRead": false,
+    "firstMartDefault": "GetIndexOrders first item +1 used as PlayerPrefs.GetInt default",
+    "variantFlow": [
+      "LoadSceneWithIndex@0x20812a4 requested1",
+      "0x20813c0..13cc TryGetMartDataBy(index-1)",
+      "0x2081458 RC_MartOrder.GetBigVersion(sceneType)",
+      "GetBigVersion@0x1f7b308 returns bigVersionSceneName only if global enableBigMarts and matching isBigMartEnabled both true",
+      "0x2081494 FindSceneBuildIndexOfSceneName(Big_Store_1) returns21",
+      "0x2081518 replaces load index before coroutine LoadSceneAsync"
+    ],
+    "saveIdentity": [
+      "scene21 GameManager component38260 has sceneName Store and IsThisBigMart true",
+      "GameManager.Awake0x1f31f24 resolves declared sceneName Store to virtual sceneIndex1",
+      "GetFileSaveName0x1f33c6c reads field1f0, built using virtual index; GetMatFileSaveName reads field200",
+      "FunflareSceneUtil.SceneName0x1f4bcac uses actual active scene name, so history records Big_Store_1 while filenames remain Store1/Mat1/PMStore1"
+    ]
+  },
+  "mumuFilteredSnapshot": {
+    "package": "com.KisekiGames.smart",
+    "device": "127.0.0.1:16384",
+    "versionEvidence": "versionCode=26092803 minSdk=24 targetSdk=35\n    versionName=1.89.5",
+    "historyScenes": [
+      "Big_Store_1"
+    ],
+    "historyEntryCount": 21,
+    "completedStoreEntityCount": 16,
+    "numberOfProgressedLevel": 18,
+    "mart1Completion": 16,
+    "otherRegularMartCompletion": {
+      "mart2Completion": 0,
+      "mart3Completion": 0,
+      "mart4Completion": 0,
+      "mart5Completion": 0,
+      "mart6Completion": 0,
+      "mart7Completion": 0,
+      "mart8Completion": 0,
+      "mart9Completion": 0,
+      "mart10Completion": 0,
+      "mart11Completion": 0,
+      "mart12Completion": 0,
+      "mart13Completion": 0,
+      "mart14Completion": 0
+    },
+    "storeInternalCurrentLevel": 15,
+    "storeInternalCurrentMatUnlockLevel": 15,
+    "storeInternalLastActivatedIndex": 18,
+    "completedOpeningPadProgress": {
+      "Mat_Activate_CashierDesk": 2,
+      "Mat_Activate_Shelf02_Tomato": 4,
+      "Mat_Activate_Plant_Tomato": 3
+    },
+    "rawSaveLocalOnlyDirectory": "/tmp/minimart-mobile-first-save-20261129",
+    "rawSavesExcludedFromVersionedAudit": true,
+    "omitted": [
+      "ES3 instance/go reference IDs",
+      "purchase records and flags",
+      "wallet and currency balances",
+      "advertising/account IDs",
+      "server assignment IDs"
+    ]
+  },
+  "runtimeProgression": {
+    "cachedConfigFile": "mumu-active-big-store1-progression.json",
+    "effectiveFirstMatchFile": "big-store1-effective-progression.json",
+    "rawEntryCount": 141,
+    "uniqueMatNames": 135,
+    "duplicateLaterIgnoredCount": 6,
+    "sourceNative": "MartProgressionAdjuster.l_FindProgression@0x1f8369c scans ordered array and returns first name match; controllers use Object.get_name at0x1f841d0; target GameObjects get_name match0x1f83658",
+    "cachedStartingCashAmount": 20,
+    "APKDefaultStartingCashAmount": 10,
+    "APKDefaultPadCount": 124,
+    "APKDefaultPadPrices": [
+      4
+    ],
+    "openingCosts": {
+      "Mat_Activate_CashierDesk": 2,
+      "Mat_Activate_Shelf02_Tomato": 4,
+      "Mat_Activate_Plant_Tomato": 3,
+      "Mat_Activate_Plant_Tomato2": 10,
+      "Mat_Activate__Worker_Cashier_Section_1": 10
+    },
+    "initialAvailablePadsFromOriginalScene": [
+      {
+        "componentId": 40686,
+        "name": "Mat_Activate_CashierDesk",
+        "isUnlocked": true,
+        "completed": false
+      }
+    ],
+    "initialCashObjectCount": 10,
+    "startingCashAdjusterComponent": 37703,
+    "startingCashDistribution": "StartingCashAdjuster.Awake@0x1f84574 uses integer division/remainder to assign note amounts; cached20 across10 notes gives2 each, APKdefault10 gives1 each",
+    "startingCashIsConfiguredNotAClaimOfObservedFreshPickup": true,
+    "dependenciesWarning": "objectToActivateList contains activation notifications; matToBeCheckedList is a separate prerequisite gate. Multiple incoming activation edges must not automatically become an AND list."
+  },
+  "upgradeUI": {
+    "sourceFile": "apk-default-upgrade-ui-config.json",
+    "default": {
+      "IsConfigEnabled": true,
+      "IsActionZoneEnabled": true,
+      "IsNewUpgradeUIEnabled": true,
+      "CouponPrice": 1
+    },
+    "notTheSceneVariantSwitch": true,
+    "sharedPriceAlgorithm": "existing upgrade-native.txt FactoryInputProduceController CalculateStack/SpeedUpgradePrice and worker shared native classes have no IsThisBigMart branch; owner costs/base duration/capacities must be rebound from scene21 data",
+    "unresolved": "Big scene individual ProduceLevel and StarPath gates require component-level validation; do not assert old six owner base values apply to all Big facilities"
+  },
+  "video": {
+    "newMobile": "/Users/yikangzhuo/Downloads/mmm-mobile.mp4",
+    "comparisonEvidence": "video-first90-comparison.json",
+    "interpretation": "Independent video audit currently fingerprints Store legacy opening, cashier already built at0 seconds. The video does not establish identical APK build/RC assignment to current MuMu. Do not infer another scene solely from UI styling or partial progressed layout."
+  },
+  "files": {
+    "apk-default-mart-order.json": "d76480fe69e370a9ca3ff5d7e9a32384296f9910ba05a501425320ce440a8390",
+    "mumu-cached-mart-order.json": "6b0063581605a294aadb4abdb516e0235f56fbb18b8191e77fec1b826d2fb292",
+    "apk-default-big-store1-progression.json": "bd557cbd39bb6e8bade60c11847b16fd072102e451fa9c2d692f083032bc31c4",
+    "mumu-active-big-store1-progression.json": "017e33a51a0756fd530d4414b70bc618bc5f19bc585670a6b433c81450ec822a",
+    "big-store1-effective-progression.json": "8cc7e9b53feb83cbd7fa56c8e4ab41aab384ffa72273e59d4955f99b86d557f9",
+    "apk-default-upgrade-ui-config.json": "c3b87ce47f9668c82f745736973f3d87275014af5d43b462c8e842497a7813d0",
+    "selection-native.txt": "ceb2cf437a37cfb11ba42b736deddaeb0769b1de46a7810bdb0fc2fb9d2f3dfe",
+    "mart-order-native.txt": "010105a7b03171d8bc9cd83fb36a1a0fde0fd4933d824ea9ce6201da4f556d29",
+    "progression-adjuster-native.txt": "d1b9a5414dbfbe2446a04c14d96a2ff0d8b92265557a50651feec3ab67bf6e6b"
+  }
+}

@@ -19,7 +19,7 @@ export type { RenderSceneBindings } from './rendering/RenderBindings';
 
 /** 组织独立渲染模块与帧同步顺序；规则和关卡数据由 Game 与 LevelAuthoring 维护。 */
 export class SceneView {
-  readonly assets = new RenderAssets();
+  readonly assets: RenderAssets;
   readonly space: RenderSpace;
   readonly factory: RenderableFactory;
   readonly staticRenderer: StaticSceneRenderer;
@@ -34,12 +34,20 @@ export class SceneView {
   private lastTime: number | null = null;
 
   /** 组装各独立渲染器并共享资源与坐标空间，关卡规则仍由 Game 和 LevelAuthoring 维护。 */
-  constructor(parent: Node, bindings?: RenderSceneBindings) {
+  constructor(parent: Node, bindings?: RenderSceneBindings, datasetRoot = 'mm') {
+    this.assets = new RenderAssets(datasetRoot);
     this.space = new RenderSpace(parent, bindings);
     this.factory = new RenderableFactory(this.assets);
     this.staticRenderer = new StaticSceneRenderer(this.assets, this.space);
     this.propRenderer = new PropRenderer(this.assets, this.space);
-    this.stockRenderer = new StockRenderer(this.assets, this.space, this.factory);
+
+    this.stockRenderer = new StockRenderer(
+      this.assets,
+      this.space,
+      this.factory,
+      this.propRenderer,
+    );
+
     this.puffRenderer = new PuffRenderer(this.assets, this.space);
 
     this.actorRenderer = new ActorRenderer(
