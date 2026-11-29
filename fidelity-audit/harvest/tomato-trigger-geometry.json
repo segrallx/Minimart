@@ -1,0 +1,912 @@
+{
+  "sourceVersion": "My Mini Mart 1.89.5 level1 / level21",
+  "playerPhysicalRadius": 1,
+  "sourcePlayerCapsules": {
+    "level1": 19593,
+    "level21": 31787
+  },
+  "originalBoxSize": [
+    8,
+    8,
+    8
+  ],
+  "note": "触发盒随原骨架Y旋转，不能替换为WorkerSlot中心5.2圆。数据是原序列化静止姿态，玩家胶囊与盒水平接触包含半径1圆角。",
+  "trees": [
+    {
+      "scene": "level1",
+      "dataset": "mm",
+      "id": "tomato4",
+      "sourceRootTransformId": 9338,
+      "sourceOutputTransformId": 9337,
+      "sourceColliderId": 18748,
+      "sourcePath": "/PROGRESS MANAGER/Plant_Tomato4/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        26.0,
+        1.0,
+        -36.88999938964844
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          26.001621237328493,
+          3.9999997946287644,
+          -31.23152419067944
+        ],
+        [
+          20.344766062562485,
+          3.9999997946287644,
+          -36.88837853980824
+        ],
+        [
+          26.001620024439553,
+          3.9999997946287644,
+          -42.545233327322464
+        ],
+        [
+          31.65847519920556,
+          3.9999997946287644,
+          -36.88837897819367
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 10884,
+          "positionUnity": [
+            26.3464826304291,
+            0.10000002384185791,
+            -30.8866624606608
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level1",
+      "dataset": "mm",
+      "id": "tomato2",
+      "sourceRootTransformId": 12897,
+      "sourceOutputTransformId": 12894,
+      "sourceColliderId": 19075,
+      "sourcePath": "/PROGRESS MANAGER/Plant_Tomato2/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        26.0,
+        1.0,
+        -25.0
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          20.341525225569328,
+          3.9999997946287644,
+          -24.99837916401362
+        ],
+        [
+          25.998379551272052,
+          3.9999997946287644,
+          -30.655233513142413
+        ],
+        [
+          31.655233513149124,
+          3.9999997946287644,
+          -24.99837957469141
+        ],
+        [
+          25.9983791874464,
+          3.9999997946287644,
+          -19.341525225562616
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 13850,
+          "positionUnity": [
+            26.000000011068817,
+            0.10000002384185791,
+            -19.654272691603083
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level1",
+      "dataset": "mm",
+      "id": "tomato3",
+      "sourceRootTransformId": 14639,
+      "sourceOutputTransformId": 14636,
+      "sourceColliderId": 19257,
+      "sourcePath": "/PROGRESS MANAGER/Plant_Tomato3/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        16.0,
+        1.0,
+        -36.88999938964844
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          12.00000027413629,
+          3.9999997946287644,
+          -32.887706396668776
+        ],
+        [
+          11.999999199265439,
+          3.9999997946287644,
+          -40.887707471539635
+        ],
+        [
+          19.999999726479587,
+          3.9999997946287644,
+          -40.88770854641041
+        ],
+        [
+          20.00000080135044,
+          3.9999997946287644,
+          -32.88770747153956
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 15256,
+          "positionUnity": [
+            16.190000767492055,
+            0.10000002384185791,
+            -31.349998708975534
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level1",
+      "dataset": "mm",
+      "id": "tomato1",
+      "sourceRootTransformId": 14861,
+      "sourceOutputTransformId": 14859,
+      "sourceColliderId": 19295,
+      "sourcePath": "/PROGRESS MANAGER/Plant_Tomato/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        16.0,
+        1.0,
+        -25.0
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          11.997708082199097,
+          3.9999997946287644,
+          -28.999999726171687
+        ],
+        [
+          19.997708082199097,
+          3.9999997946287644,
+          -28.999999726171687
+        ],
+        [
+          19.997708082199097,
+          3.9999997946287644,
+          -21.000000273828313
+        ],
+        [
+          11.997708082199097,
+          3.9999997946287644,
+          -21.000000273828313
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 15133,
+          "positionUnity": [
+            16.46000000834465,
+            0.10000002384185791,
+            -19.80999994277954
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Plant_Tomato4",
+      "sourceRootTransformId": 14828,
+      "sourceOutputTransformId": 14827,
+      "sourceColliderId": 29753,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow02/Plant_Tomato4/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        -21.26648195333945,
+        0.7999999970197678,
+        -49.719999323504545
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          -16.77544475963532,
+          3.7999997320438874,
+          -46.27493043240088
+        ],
+        [
+          -24.706379005022868,
+          3.7999997320438874,
+          -45.225969369470405
+        ],
+        [
+          -25.755339996144528,
+          3.7999997320438874,
+          -53.156903071929364
+        ],
+        [
+          -17.82440575075698,
+          3.7999997320438874,
+          -54.20586413485983
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 17264,
+          "positionUnity": [
+            -25.26648188750364,
+            -0.09999997913837433,
+            -45.22999841167972
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Plant_Tomato10",
+      "sourceRootTransformId": 14832,
+      "sourceOutputTransformId": 14826,
+      "sourceColliderId": 29752,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow04/Plant_Tomato10/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        -21.196102628110232,
+        0.7999999970197678,
+        -63.4800014106206
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          -21.181900648227696,
+          3.7999997320438874,
+          -57.81912261775183
+        ],
+        [
+          -26.851981592824572,
+          3.7999997320438874,
+          -63.46272131461441
+        ],
+        [
+          -21.208383282306276,
+          3.7999997320438874,
+          -69.13280187105411
+        ],
+        [
+          -15.538302337709396,
+          3.7999997320438874,
+          -63.48920317419154
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 17263,
+          "positionUnity": [
+            -25.196102562274422,
+            -0.09999997913837433,
+            -58.99000049879578
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Plant_Tomato8",
+      "sourceRootTransformId": 20724,
+      "sourceOutputTransformId": 20721,
+      "sourceColliderId": 30661,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow03/Plant_Tomato8/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        -29.436101407282145,
+        0.8000001758337021,
+        -67.59840333792697
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          -34.38604858484107,
+          3.7999999704624665,
+          -64.72198977801703
+        ],
+        [
+          -32.12293821177736,
+          3.7999999704624665,
+          -72.39521260549782
+        ],
+        [
+          -24.44971590958298,
+          3.7999999704624665,
+          -70.13210238736004
+        ],
+        [
+          -26.71282628264669,
+          3.7999999704624665,
+          -62.45887955987924
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 22275,
+          "positionUnity": [
+            -25.656100420139428,
+            -0.09999980032444,
+            -63.8184033665372
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Plant_Tomato2",
+      "sourceRootTransformId": 20727,
+      "sourceOutputTransformId": 20720,
+      "sourceColliderId": 30660,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato2/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        -29.499898978133917,
+        0.7999999970197678,
+        -53.83839552964855
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          -34.9566063719209,
+          3.799999791648532,
+          -55.08972575541208
+        ],
+        [
+          -28.058869905065936,
+          3.799999791648532,
+          -59.14204052239276
+        ],
+        [
+          -24.006555415494887,
+          3.799999791648532,
+          -52.244304527736695
+        ],
+        [
+          -30.904291882349842,
+          3.799999791648532,
+          -48.191989760756016
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 22276,
+          "positionUnity": [
+            -25.7198979909912,
+            -0.09999997913837433,
+            -50.05839555825878
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Plant_Tomato9",
+      "sourceRootTransformId": 23919,
+      "sourceOutputTransformId": 23921,
+      "sourceColliderId": 31106,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow03/Plant_Tomato9/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        -29.43610540798987,
+        0.8000001758337021,
+        -72.31000141359831
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          -32.756680357547445,
+          3.7999999704624665,
+          -67.72713230806096
+        ],
+        [
+          -34.01479024012096,
+          3.7999999704624665,
+          -75.62758652458068
+        ],
+        [
+          -26.11433656444326,
+          3.7999999704624665,
+          -76.88569632102767
+        ],
+        [
+          -24.85622668186975,
+          3.7999999704624665,
+          -68.98524210450795
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 24957,
+          "positionUnity": [
+            -29.246104640497816,
+            -0.09999980032444,
+            -66.77000073292541
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Plant_Tomato3",
+      "sourceRootTransformId": 23929,
+      "sourceOutputTransformId": 23925,
+      "sourceColliderId": 31108,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato3/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        -29.49610021689597,
+        0.8000001758337021,
+        -58.5499993278775
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          -24.094045119486662,
+          3.7999999704624665,
+          -60.22664441741457
+        ],
+        [
+          -27.815414286494875,
+          3.7999999704624665,
+          -53.14487550624225
+        ],
+        [
+          -34.897182712869984,
+          3.7999999704624665,
+          -56.8662444184964
+        ],
+        [
+          -31.175813545861775,
+          3.7999999704624665,
+          -63.948013329668726
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 24958,
+          "positionUnity": [
+            -29.306099449403916,
+            -0.09999980032444,
+            -53.0099986472046
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Plant_Tomato5",
+      "sourceRootTransformId": 24412,
+      "sourceOutputTransformId": 24405,
+      "sourceColliderId": 31168,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow02/Plant_Tomato5/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        -21.266482557954305,
+        0.7999999970197678,
+        -54.2199999281194
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          -22.093761674815745,
+          3.7999997320438874,
+          -59.81408185993592
+        ],
+        [
+          -15.674220236649658,
+          3.7999997320438874,
+          -55.04024733424656
+        ],
+        [
+          -20.44805443553625,
+          3.7999997320438874,
+          -48.620706335543524
+        ],
+        [
+          -26.86759587370234,
+          3.7999997320438874,
+          -53.39454086123288
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 24784,
+          "positionUnity": [
+            -16.076481865216447,
+            -0.09999997913837433,
+            -54.680000695591595
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Plant_Tomato7",
+      "sourceRootTransformId": 24416,
+      "sourceOutputTransformId": 24404,
+      "sourceColliderId": 31167,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow03/Plant_Tomato7/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        -29.4361041154573,
+        0.7999999970197678,
+        -62.68999737448371
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          -33.51088435247941,
+          3.7999997320438874,
+          -66.61145343547537
+        ],
+        [
+          -25.51231072397698,
+          3.7999997320438874,
+          -66.76257224009451
+        ],
+        [
+          -25.361191929702983,
+          3.7999997320438874,
+          -58.76399915915107
+        ],
+        [
+          -33.35976555820541,
+          3.7999997320438874,
+          -58.612880354531924
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 24785,
+          "positionUnity": [
+            -24.246103422719443,
+            -0.09999997913837433,
+            -63.149998141955905
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Plant_Tomato12",
+      "sourceRootTransformId": 24422,
+      "sourceOutputTransformId": 24434,
+      "sourceColliderId": 31177,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow04/Plant_Tomato12/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        -21.196103897801017,
+        0.7999999970197678,
+        -72.92999962855357
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          -23.063970596083113,
+          3.7999997320438874,
+          -78.26693120037892
+        ],
+        [
+          -15.857795562542979,
+          3.7999997320438874,
+          -74.79258921837884
+        ],
+        [
+          -19.33213730669977,
+          3.7999997320438874,
+          -67.5864146781524
+        ],
+        [
+          -26.538312340239905,
+          3.7999997320438874,
+          -71.06075666015248
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 24787,
+          "positionUnity": [
+            -16.00610320506316,
+            -0.09999997913837433,
+            -73.39000039602577
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Plant_Tomato11",
+      "sourceRootTransformId": 24426,
+      "sourceOutputTransformId": 24430,
+      "sourceColliderId": 31173,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow04/Plant_Tomato11/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        -21.196103232725086,
+        0.7999999970197678,
+        -67.98000201523546
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          -17.30945173019323,
+          3.7999997320438874,
+          -72.08330914955903
+        ],
+        [
+          -17.094893341659976,
+          3.7999997320438874,
+          -64.08618425637499
+        ],
+        [
+          -25.092017687384203,
+          3.7999997320438874,
+          -63.87162588252978
+        ],
+        [
+          -25.30657607591746,
+          3.7999997320438874,
+          -71.8687507757138
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 24786,
+          "positionUnity": [
+            -16.00610253998723,
+            -0.09999997913837433,
+            -68.44000278270765
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Plant_Tomato",
+      "sourceRootTransformId": 24443,
+      "sourceOutputTransformId": 24440,
+      "sourceColliderId": 31183,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        -29.506483440686516,
+        0.7999999970197678,
+        -48.929995287367646
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          -33.506483166550225,
+          3.799999791648532,
+          -44.927702294387984
+        ],
+        [
+          -33.50648424142108,
+          3.799999791648532,
+          -52.92770336925884
+        ],
+        [
+          -25.50648371420693,
+          3.799999791648532,
+          -52.92770444412962
+        ],
+        [
+          -25.506482639336078,
+          3.799999791648532,
+          -44.927703369258765
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 24788,
+          "positionUnity": [
+            -24.31648274794866,
+            -0.09999997913837433,
+            -49.38999605483984
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Plant_Tomato6",
+      "sourceRootTransformId": 24450,
+      "sourceOutputTransformId": 24452,
+      "sourceColliderId": 31185,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow02/Plant_Tomato6/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "rootPositionUnity": [
+        -21.266483223030235,
+        0.7999999970197678,
+        -59.16999754143752
+      ],
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 8.0
+      },
+      "originalCenter": {
+        "x": -0.0022919178009033203,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "horizontalCornersUnity": [
+        [
+          -26.79169105814821,
+          3.7999997320438874,
+          -57.944899394230355
+        ],
+        [
+          -22.490192356271148,
+          3.7999997320438874,
+          -64.69005515709627
+        ],
+        [
+          -15.745037055158896,
+          3.7999997320438874,
+          -60.38855674968724
+        ],
+        [
+          -20.046535757035958,
+          3.7999997320438874,
+          -53.64340098682133
+        ]
+      ],
+      "workerSlots": [
+        {
+          "id": 24789,
+          "positionUnity": [
+            -16.076482530292378,
+            -0.09999997913837433,
+            -59.62999830890971
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -16,15 +16,15 @@ const body = json('../cocos-first/assets/resources/mm/characters/presentation.js
 
 test(
   [
-    'the exact PackagingBasket prefab open and sealed meshes and original ',
+    'the exact ordinary PackagingBox prefab open and sealed meshes and original ',
     'checkout slots are used',
   ].join(''),
-  /** 验证包装篮网格、收银员位置与槽位均沿用原始资源且几何索引有效。 */
+  /** 验证普通纸箱网格、收银员位置与槽位均沿用原始资源且几何索引有效。 */
   () => {
-    assert.equal(original.states.open.parts[0].sourceMeshId, 910);
-    assert.equal(original.states.closed.parts[0].sourceMeshId, 538);
-    assert.equal(original.states.open.parts[0].positions.length / 3, 468);
-    assert.equal(original.states.closed.parts[0].positions.length / 3, 270);
+    assert.equal(original.states.open.parts[0].sourceMeshId, 502);
+    assert.equal(original.states.closed.parts[0].sourceMeshId, 879);
+    assert.equal(original.states.open.parts[0].positions.length / 3, 72);
+    assert.equal(original.states.closed.parts[0].positions.length / 3, 48);
     assert.deepEqual(original.cashiers.cashierA.position, [10.75, 2.01, 2.999989]);
     assert.deepEqual(original.cashiers.cashierB.position, [83.25, 2.01, 2.9]);
     assert.deepEqual(original.cashSlot.position, [0, 1.9, 0.32]);

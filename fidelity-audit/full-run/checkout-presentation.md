@@ -1,5 +1,7 @@
 # 原生收银阶段的 Cocos 展示适配
 
+2026-11-29 更正：下文是旧活动篮实现的归档，不能作为普通首店包装物件的来源结论。新核对确认 `CashierController.boxPrefab` 不是实际装箱来源；`MatCustomer.Awake` 与 `GameManager.GetPooledBox` 在普通 sceneType1 选择 `PackagingBox:24370`，只有 sceneType4 选择 `PackagingBasket:24371`。普通小店和大店现均改用原纸箱 open mesh502 / sealed mesh879，并播放原0.6秒封盖骨骼片段。独立证据见 [包装物件重新核对](../checkout-container/container-evidence.json)。下文对篮体尺寸和普通首店归属的结论已被替代；经营时序的来源独立保留。
+
 日期：2026-11-29。只修改SceneView及纯展示辅助代码/原资源导出；Game状态机、经济与时间由独立APK审查任务维护。浏览器实测由主任务负责。
 
 ## 原模型与坐标

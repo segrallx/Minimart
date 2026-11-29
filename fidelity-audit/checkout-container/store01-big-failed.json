@@ -1,0 +1,18 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     error: {\n+       errorText: 'net::ERR_CONNECTION_RESET'\n+     },\n+     url: 'http://127.0.0.1:8768/assets/main/native/6f/6f01cf7f-81bf-4a7e-bd5d-0afc19696480@b47c0@e9a6d.png'\n+   },\n+   {\n+     error: {\n+       errorText: 'net::ERR_CONNECTION_RESET'\n+     },\n+     url: 'http://127.0.0.1:8768/assets/main/native/2e/2e43492c-8658-413c-9e68-7b60558c06ae@8fb09.bin'\n+   }\n+ ]\n- []\n\n    at auditScene (/private/tmp/minimart-checkout-container-browser.cjs:149:12)\n    at async main (/private/tmp/minimart-checkout-container-browser.cjs:168:74)",
+  "errors": [],
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:8768/assets/main/native/6f/6f01cf7f-81bf-4a7e-bd5d-0afc19696480@b47c0@e9a6d.png",
+      "error": {
+        "errorText": "net::ERR_CONNECTION_RESET"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8768/assets/main/native/2e/2e43492c-8658-413c-9e68-7b60558c06ae@8fb09.bin",
+      "error": {
+        "errorText": "net::ERR_CONNECTION_RESET"
+      }
+    }
+  ]
+}

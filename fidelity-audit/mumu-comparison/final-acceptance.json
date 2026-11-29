@@ -1,0 +1,138 @@
+{
+  "verifiedAt": "2026-11-29T17:27:45.745946+08:00",
+  "branch": "main",
+  "baseCommit": "928c3ef",
+  "scope": [
+    "两店番茄触发及拾取时序",
+    "原门组缩放动画",
+    "普通纸箱及封盖",
+    "LAN并发冷加载"
+  ],
+  "fullVerification": {
+    "command": "npm run verify",
+    "tests": 250,
+    "pass": 250,
+    "fail": 0,
+    "skipped": 0,
+    "logSha256": "cfaf2b0342765fa3911e8cb2165d626a04f2db4818c446083e049e7e3bacaf41"
+  },
+  "additionalFinalStaticChecks": {
+    "format": true,
+    "pythonFormat": true,
+    "chineseFunctionComments": true,
+    "typescript": true,
+    "reason": "预览服务 backlog 修正后再次检查最终源码；经营模拟源码未再变动。"
+  },
+  "creatorBuild": {
+    "command": "scripts/build.command",
+    "exitCode": 0,
+    "newScriptMetas": "由Creator自动导入生成，未手动编辑场景或meta"
+  },
+  "browser": {
+    "doors": "../doors/browser-verification.json",
+    "harvest": "../harvest/browser-verification.json",
+    "checkout": "../checkout-container/browser-verification.json",
+    "cameraFullscreenAudioSwitching": "../big-store-acceptance/browser-verification.json",
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "nativeMumu": "capture-evidence.json",
+  "bigNaturalRun": {
+    "done": true,
+    "gameSeconds": 33419.79999970135,
+    "configuredFacilities": 88,
+    "activeFacilities": 86,
+    "inactiveStationIds": [
+      "Plant_Coffee10",
+      "Plant_Coffee9"
+    ],
+    "buildPads": 97,
+    "jobPads": 27,
+    "unlocked": 97,
+    "hired": 27,
+    "served": 4795,
+    "initialCollected": 20,
+    "earned": 44504,
+    "spent": 44518,
+    "money": 6,
+    "stocked": [
+      "bread",
+      "butter",
+      "carrot",
+      "coffee",
+      "coffeeBag",
+      "coffeeCup",
+      "cola",
+      "egg",
+      "flour",
+      "ketchup",
+      "milk",
+      "mozzarella",
+      "pizza",
+      "sauce",
+      "tomato",
+      "waterBottle",
+      "wheat"
+    ],
+    "produced": [
+      "bread",
+      "butter",
+      "coffeeBag",
+      "coffeeCup",
+      "cola",
+      "egg",
+      "flour",
+      "ketchup",
+      "milk",
+      "mozzarella",
+      "pizza",
+      "sauce"
+    ],
+    "pickedUp": [
+      "bread",
+      "butter",
+      "carrot",
+      "coffee",
+      "coffeeBag",
+      "coffeeCup",
+      "cola",
+      "egg",
+      "flour",
+      "ketchup",
+      "milk",
+      "mozzarella",
+      "pizza",
+      "sauce",
+      "tomato",
+      "waterBottle",
+      "wheat"
+    ],
+    "inputProducts": [
+      "coffee",
+      "coffeeBag",
+      "egg",
+      "flour",
+      "milk",
+      "sauce",
+      "tomato",
+      "wheat"
+    ],
+    "paymentCount": 44518,
+    "paidPads": 124,
+    "routeTimeouts": 0,
+    "lastMission": null,
+    "lastGoal": null
+  },
+  "sourceSHA256": {
+    "cocos-first/assets/scripts/Game.ts": "2d6806421bc203bddf407066b53f98f8a56cd4d2799322992ab783ddc0fe1bfa",
+    "cocos-first/assets/scripts/MiniMart.ts": "7d53a69a90d219f660dd95f1d09442b843cc5d93af95df154104649a2eb67d7f",
+    "cocos-first/assets/scripts/SceneView.ts": "753e45c80c87836ac491cc0e001ce09a68c720deb5b71637262e922435664d13",
+    "cocos-first/assets/scripts/rendering/StaticSceneRenderer.ts": "adcfd5aba24da4c1bab2d61525761ea146570343280df66588b38f4513a49bf2",
+    "cocos-first/assets/scripts/rendering/SlidingDoor.ts": "62034676c7f812ea80263370885847a8f7baf8634140b7374fa523c3b4926257",
+    "cocos-first/assets/scripts/simulation/PlayerInteractionSystem.ts": "eaf5ef62e94af8d8c8d2176a09cf87bb7b031668add0e1340382774208c88b9e",
+    "cocos-first/assets/scripts/simulation/HarvestTriggerData.ts": "b2726e6bc40238663f131e0b2b7800be753c7800f9ddc8a4302d178048edcada",
+    "cocos-first/assets/scripts/qa/BigStoreRunDriver.ts": "b4d358e317498edcc3216aaef231cd7dfa56dedb73f0505df2ea893a328f2ac0",
+    "scripts/preview_lan.py": "10f797bc4d0f8c4c29cca5469436dc481d9dc373979a1ed68f0a5cae43deeadc"
+  },
+  "handoff": "按用户在可视化编排会话的后续要求保留电脑、Creator及8768预览服务运行；未执行休眠。"
+}

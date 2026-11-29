@@ -1,0 +1,3343 @@
+{
+  "source": "com.KisekiGames.smart 1.89.5 原 Unity 序列化与 ARM64 IL2CPP",
+  "libSha256": "cc1f53c9e3f45c6b7a1b2744fef99b7a86487b451e240f5497438d1fd24a6707",
+  "metadataSha256": "d75a1395987d2c0edec6aede6372dce1e3bfccc8858594559ddb08d62ff59b0d",
+  "reproduction": {
+    "unityData": "/Users/yikangzhuo/Documents/ChatGPT/rok/outputs/拆包项目归档/MyMiniMart/工作资料/全部关卡Unity数据",
+    "nativeLib": "work/native/lib/arm64-v8a/libil2cpp.so",
+    "metadata": "work/native/assets/bin/Data/Managed/Metadata/global-metadata.dat",
+    "types": "用 UnityPy TypeTreeGenerator(6000.0.58f2, AssetRipper).load_il2cpp，读取 Assembly-CSharp.DoorSlidingController 和 DOTween.DG.Tweening.Core.DOTweenSettings。",
+    "worldTransforms": "按 scene01/scene21-transforms.json 的 parentId 链相乘 local TRS；Render = diag(1,1,-1,1) * UnityWorld * diag(1,1,-1,1)。",
+    "nativeSymbolVerification": "DOTween.dll CodeGenModule 以 (methodToken & 0xffffff)-1 取 methodPointers；0x215da88=DOScaleX，0x2162230=DOKill；SetDelay泛型实例0x27e9028写Tween.delay(0xac)。"
+  },
+  "groups": [
+    {
+      "scene": "level1",
+      "componentId": 24615,
+      "rawSha256": "7ad18182e344bb144fe418a57b32d3d688c0353af8b02581c7985ee2837495d9",
+      "controller": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 3051
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 20015218688
+        },
+        "m_Name": "",
+        "leftDoor": {
+          "m_FileID": 0,
+          "m_PathID": 9472
+        },
+        "rightDoor": {
+          "m_FileID": 0,
+          "m_PathID": 13048
+        },
+        "numberOfPlayersOrCustomers": 0,
+        "originalLeftDoorXpos": 0.0,
+        "originalRightDoorXpos": 0.0,
+        "isDoorFullyOpen": false
+      },
+      "root": {
+        "transformId": 10539,
+        "gameObjectId": 3051,
+        "path": "/PROGRESS MANAGER/Door_Sliding",
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          -23.600000381469727,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          -0.0,
+          -0.7071067690849304,
+          -0.0,
+          0.7071068286895752
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          3.422854177870249e-08,
+          0.0,
+          -1.0000000500651538,
+          -23.600000381469727,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0000000500651538,
+          0.0,
+          3.422854177870249e-08,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          3.422854177870249e-08,
+          0.0,
+          1.0000000500651538,
+          -23.600000381469727,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0000000500651538,
+          0.0,
+          3.422854177870249e-08,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          -23.600000381469727,
+          0.0,
+          0.0
+        ],
+        "worldLocalXAxisRender": [
+          3.422854177870249e-08,
+          0.0,
+          -1.0000000500651538
+        ],
+        "renderSourceNode": null
+      },
+      "collider": {
+        "componentId": 19107,
+        "data": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3051
+          },
+          "m_Material": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_IncludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ExcludeLayers": {
+            "m_Bits": 0
+          },
+          "m_LayerOverridePriority": 0,
+          "m_IsTrigger": true,
+          "m_ProvidesContacts": false,
+          "m_Enabled": true,
+          "m_Size": {
+            "x": 30.0,
+            "y": 20.0,
+            "z": 30.0
+          },
+          "m_Center": {
+            "x": 0.0,
+            "y": 2.299999952316284,
+            "z": 0.0
+          }
+        }
+      },
+      "rigidbody": {
+        "componentId": 18638,
+        "data": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3051
+          },
+          "m_Mass": 1.0,
+          "m_Drag": 0.0,
+          "m_AngularDrag": 0.05000000074505806,
+          "m_CenterOfMass": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_InertiaTensor": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_InertiaRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_IncludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ExcludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ImplicitCom": true,
+          "m_ImplicitTensor": true,
+          "m_UseGravity": false,
+          "m_IsKinematic": true,
+          "m_Interpolate": 0,
+          "m_Constraints": 0,
+          "m_CollisionDetection": 0
+        }
+      },
+      "leaves": {
+        "left": {
+          "transformId": 9472,
+          "gameObjectId": 4799,
+          "path": "/PROGRESS MANAGER/Door_Sliding/door_Sliding/door_Sliding_Left",
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "localPositionUnity": [
+            -8.5,
+            0.0,
+            3.978610038757324e-06
+          ],
+          "localRotationUnity": [
+            0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "localScaleUnity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "worldMatrixUnityRowMajor": [
+            -8.498075374031041e-08,
+            0.0,
+            -1.0000000500651507,
+            -23.60000363774356,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0000000500651507,
+            0.0,
+            -8.498075374031041e-08,
+            -8.500000425554118,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldMatrixRenderRowMajor": [
+            -8.498075374031041e-08,
+            0.0,
+            1.0000000500651507,
+            -23.60000363774356,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            -1.0000000500651507,
+            0.0,
+            -8.498075374031041e-08,
+            8.500000425554118,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldPositionRender": [
+            -23.60000363774356,
+            0.0,
+            8.500000425554118
+          ],
+          "worldLocalXAxisRender": [
+            -8.498075374031041e-08,
+            0.0,
+            -1.0000000500651507
+          ],
+          "renderSourceNode": {
+            "extras": {
+              "source_node_id": 9472,
+              "source_mesh": "sharedassets1.assets:843",
+              "source_path": "/PROGRESS MANAGER/Door_Sliding/door_Sliding/door_Sliding_Left",
+              "source_renderer": "MeshRenderer",
+              "source_active": true,
+              "source_enabled": true,
+              "static_batch_first_submesh": 0,
+              "static_batch_submesh_count": 0,
+              "layout_visible": true
+            },
+            "mesh": 5,
+            "name": "/PROGRESS MANAGER/Door_Sliding/door_Sliding/door_Sliding_Left",
+            "rotation": [
+              0,
+              0.7071067094802856,
+              0,
+              0.7071068286895752
+            ],
+            "translation": [
+              -23.600004196166992,
+              0,
+              8.5
+            ]
+          }
+        },
+        "right": {
+          "transformId": 13048,
+          "gameObjectId": 2893,
+          "path": "/PROGRESS MANAGER/Door_Sliding/door_Sliding/door_Sliding_Right",
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "localPositionUnity": [
+            8.5,
+            0.0,
+            -8.791685104370117e-07
+          ],
+          "localRotationUnity": [
+            0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "localScaleUnity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "worldMatrixUnityRowMajor": [
+            -8.498075374031041e-08,
+            0.0,
+            -1.0000000500651507,
+            -23.60000022463758,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0000000500651507,
+            0.0,
+            -8.498075374031041e-08,
+            8.500000425553855,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldMatrixRenderRowMajor": [
+            -8.498075374031041e-08,
+            0.0,
+            1.0000000500651507,
+            -23.60000022463758,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            -1.0000000500651507,
+            0.0,
+            -8.498075374031041e-08,
+            -8.500000425553855,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldPositionRender": [
+            -23.60000022463758,
+            0.0,
+            -8.500000425553855
+          ],
+          "worldLocalXAxisRender": [
+            -8.498075374031041e-08,
+            0.0,
+            -1.0000000500651507
+          ],
+          "renderSourceNode": {
+            "extras": {
+              "source_node_id": 13048,
+              "source_mesh": "sharedassets1.assets:637",
+              "source_path": "/PROGRESS MANAGER/Door_Sliding/door_Sliding/door_Sliding_Right",
+              "source_renderer": "MeshRenderer",
+              "source_active": true,
+              "source_enabled": true,
+              "static_batch_first_submesh": 0,
+              "static_batch_submesh_count": 0,
+              "layout_visible": true
+            },
+            "mesh": 53,
+            "name": "/PROGRESS MANAGER/Door_Sliding/door_Sliding/door_Sliding_Right",
+            "rotation": [
+              0,
+              0.7071067094802856,
+              0,
+              0.7071068286895752
+            ],
+            "translation": [
+              -23.600000381469727,
+              0,
+              -8.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scene": "level1",
+      "componentId": 24616,
+      "rawSha256": "06d0cfdab6aa8c639d54e6f9c87099fdab390e90ced2928192b916c78d1ecf37",
+      "controller": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 3050
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 20015218688
+        },
+        "m_Name": "",
+        "leftDoor": {
+          "m_FileID": 0,
+          "m_PathID": 9471
+        },
+        "rightDoor": {
+          "m_FileID": 0,
+          "m_PathID": 13049
+        },
+        "numberOfPlayersOrCustomers": 0,
+        "originalLeftDoorXpos": 0.0,
+        "originalRightDoorXpos": 0.0,
+        "isDoorFullyOpen": false
+      },
+      "root": {
+        "transformId": 10538,
+        "gameObjectId": 3050,
+        "path": "/PROGRESS MANAGER/Door_Sliding (1)",
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          -6.0,
+          0.0,
+          43.5
+        ],
+        "localRotationUnity": [
+          -0.0,
+          -4.7683710135970614e-07,
+          -0.0,
+          1.0
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          0.9999999999995453,
+          0.0,
+          -9.536742027194123e-07,
+          -6.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          9.536742027194123e-07,
+          0.0,
+          0.9999999999995453,
+          43.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          0.9999999999995453,
+          0.0,
+          9.536742027194123e-07,
+          -6.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -9.536742027194123e-07,
+          0.0,
+          0.9999999999995453,
+          -43.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          -6.0,
+          0.0,
+          -43.5
+        ],
+        "worldLocalXAxisRender": [
+          0.9999999999995453,
+          0.0,
+          -9.536742027194123e-07
+        ],
+        "renderSourceNode": null
+      },
+      "collider": {
+        "componentId": 19106,
+        "data": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3050
+          },
+          "m_Material": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_IncludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ExcludeLayers": {
+            "m_Bits": 0
+          },
+          "m_LayerOverridePriority": 0,
+          "m_IsTrigger": true,
+          "m_ProvidesContacts": false,
+          "m_Enabled": true,
+          "m_Size": {
+            "x": 30.0,
+            "y": 20.0,
+            "z": 30.0
+          },
+          "m_Center": {
+            "x": 0.0,
+            "y": 2.299999952316284,
+            "z": 0.0
+          }
+        }
+      },
+      "rigidbody": {
+        "componentId": 18639,
+        "data": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 3050
+          },
+          "m_Mass": 1.0,
+          "m_Drag": 0.0,
+          "m_AngularDrag": 0.05000000074505806,
+          "m_CenterOfMass": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_InertiaTensor": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_InertiaRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_IncludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ExcludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ImplicitCom": true,
+          "m_ImplicitTensor": true,
+          "m_UseGravity": false,
+          "m_IsKinematic": true,
+          "m_Interpolate": 0,
+          "m_Constraints": 0,
+          "m_CollisionDetection": 0
+        }
+      },
+      "leaves": {
+        "left": {
+          "transformId": 9471,
+          "gameObjectId": 4798,
+          "path": "/PROGRESS MANAGER/Door_Sliding (1)/door_Sliding/door_Sliding_Left",
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "localPositionUnity": [
+            -8.5,
+            0.0,
+            3.978610038757324e-06
+          ],
+          "localRotationUnity": [
+            0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "localScaleUnity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "worldMatrixUnityRowMajor": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06,
+            -14.499999999999376,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            43.499994859100354,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldMatrixRenderRowMajor": [
+            0.9999999999994245,
+            0.0,
+            1.0728834922701325e-06,
+            -14.499999999999376,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            -1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            -43.499994859100354,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldPositionRender": [
+            -14.499999999999376,
+            0.0,
+            -43.499994859100354
+          ],
+          "worldLocalXAxisRender": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06
+          ],
+          "renderSourceNode": {
+            "extras": {
+              "source_node_id": 9471,
+              "source_mesh": "sharedassets1.assets:843",
+              "source_path": "/PROGRESS MANAGER/Door_Sliding (1)/door_Sliding/door_Sliding_Left",
+              "source_renderer": "MeshRenderer",
+              "source_active": true,
+              "source_enabled": true,
+              "static_batch_first_submesh": 0,
+              "static_batch_submesh_count": 0,
+              "layout_visible": true
+            },
+            "mesh": 5,
+            "name": "/PROGRESS MANAGER/Door_Sliding (1)/door_Sliding/door_Sliding_Left",
+            "translation": [
+              -14.5,
+              0,
+              -43.499996185302734
+            ]
+          }
+        },
+        "right": {
+          "transformId": 13049,
+          "gameObjectId": 2892,
+          "path": "/PROGRESS MANAGER/Door_Sliding (1)/door_Sliding/door_Sliding_Right",
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "localPositionUnity": [
+            8.5,
+            0.0,
+            -8.791685104370117e-07
+          ],
+          "localRotationUnity": [
+            0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "localScaleUnity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "worldMatrixUnityRowMajor": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06,
+            2.499999999996051,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            43.500008240341174,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldMatrixRenderRowMajor": [
+            0.9999999999994245,
+            0.0,
+            1.0728834922701325e-06,
+            2.499999999996051,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            -1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            -43.500008240341174,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldPositionRender": [
+            2.499999999996051,
+            0.0,
+            -43.500008240341174
+          ],
+          "worldLocalXAxisRender": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06
+          ],
+          "renderSourceNode": {
+            "extras": {
+              "source_node_id": 13049,
+              "source_mesh": "sharedassets1.assets:637",
+              "source_path": "/PROGRESS MANAGER/Door_Sliding (1)/door_Sliding/door_Sliding_Right",
+              "source_renderer": "MeshRenderer",
+              "source_active": true,
+              "source_enabled": true,
+              "static_batch_first_submesh": 0,
+              "static_batch_submesh_count": 0,
+              "layout_visible": true
+            },
+            "mesh": 53,
+            "name": "/PROGRESS MANAGER/Door_Sliding (1)/door_Sliding/door_Sliding_Right",
+            "translation": [
+              2.5,
+              0,
+              -43.50000762939453
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scene": "level1",
+      "componentId": 28257,
+      "rawSha256": "57a1e663e026aa481c1ac8c8999a9c5ca2f60586f1ca9f69b9755b91a589c8ec",
+      "controller": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 5982
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 20015218688
+        },
+        "m_Name": "",
+        "leftDoor": {
+          "m_FileID": 0,
+          "m_PathID": 15232
+        },
+        "rightDoor": {
+          "m_FileID": 0,
+          "m_PathID": 12403
+        },
+        "numberOfPlayersOrCustomers": 0,
+        "originalLeftDoorXpos": 0.0,
+        "originalRightDoorXpos": 0.0,
+        "isDoorFullyOpen": false
+      },
+      "root": {
+        "transformId": 14687,
+        "gameObjectId": 5982,
+        "path": "/PROGRESS MANAGER/StoreTile2/Door_Sliding (2)",
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          -1.1487723895697854e-05,
+          0.0,
+          29.5
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          1.0,
+          0.0,
+          0.0,
+          90.9999885122761,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          43.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          1.0,
+          0.0,
+          0.0,
+          90.9999885122761,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          -43.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          90.9999885122761,
+          0.0,
+          -43.5
+        ],
+        "worldLocalXAxisRender": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "renderSourceNode": null
+      },
+      "collider": {
+        "componentId": 19049,
+        "data": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 5982
+          },
+          "m_Material": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_IncludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ExcludeLayers": {
+            "m_Bits": 0
+          },
+          "m_LayerOverridePriority": 0,
+          "m_IsTrigger": true,
+          "m_ProvidesContacts": false,
+          "m_Enabled": true,
+          "m_Size": {
+            "x": 30.0,
+            "y": 20.0,
+            "z": 30.0
+          },
+          "m_Center": {
+            "x": 0.0,
+            "y": 2.299999952316284,
+            "z": 0.0
+          }
+        }
+      },
+      "rigidbody": {
+        "componentId": 18641,
+        "data": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 5982
+          },
+          "m_Mass": 1.0,
+          "m_Drag": 0.0,
+          "m_AngularDrag": 0.05000000074505806,
+          "m_CenterOfMass": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_InertiaTensor": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_InertiaRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_IncludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ExcludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ImplicitCom": true,
+          "m_ImplicitTensor": true,
+          "m_UseGravity": false,
+          "m_IsKinematic": true,
+          "m_Interpolate": 0,
+          "m_Constraints": 0,
+          "m_CollisionDetection": 0
+        }
+      },
+      "leaves": {
+        "left": {
+          "transformId": 15232,
+          "gameObjectId": 3705,
+          "path": "/PROGRESS MANAGER/StoreTile2/Door_Sliding (2)/door_Sliding/door_Sliding_Left",
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "localPositionUnity": [
+            -8.5,
+            0.0,
+            3.978610038757324e-06
+          ],
+          "localRotationUnity": [
+            0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "localScaleUnity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "worldMatrixUnityRowMajor": [
+            0.9999999999999929,
+            0.0,
+            -1.1920928955078125e-07,
+            82.49998851227569,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.1920928955078125e-07,
+            0.0,
+            0.9999999999999929,
+            43.50000296533108,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldMatrixRenderRowMajor": [
+            0.9999999999999929,
+            0.0,
+            1.1920928955078125e-07,
+            82.49998851227569,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            -1.1920928955078125e-07,
+            0.0,
+            0.9999999999999929,
+            -43.50000296533108,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldPositionRender": [
+            82.49998851227569,
+            0.0,
+            -43.50000296533108
+          ],
+          "worldLocalXAxisRender": [
+            0.9999999999999929,
+            0.0,
+            -1.1920928955078125e-07
+          ],
+          "renderSourceNode": {
+            "extras": {
+              "source_node_id": 15232,
+              "source_mesh": "sharedassets1.assets:843",
+              "source_path": "/PROGRESS MANAGER/StoreTile2/Door_Sliding (2)/door_Sliding/door_Sliding_Left",
+              "source_renderer": "MeshRenderer",
+              "source_active": true,
+              "source_enabled": true,
+              "static_batch_first_submesh": 0,
+              "static_batch_submesh_count": 0,
+              "layout_visible": true
+            },
+            "mesh": 5,
+            "name": "/PROGRESS MANAGER/StoreTile2/Door_Sliding (2)/door_Sliding/door_Sliding_Left",
+            "translation": [
+              82.49998474121094,
+              0,
+              -43.500003814697266
+            ]
+          }
+        },
+        "right": {
+          "transformId": 12403,
+          "gameObjectId": 6043,
+          "path": "/PROGRESS MANAGER/StoreTile2/Door_Sliding (2)/door_Sliding/door_Sliding_Right",
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "localPositionUnity": [
+            8.5,
+            0.0,
+            -8.791685104370117e-07
+          ],
+          "localRotationUnity": [
+            0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "localScaleUnity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "worldMatrixUnityRowMajor": [
+            0.9999999999999929,
+            0.0,
+            -1.1920928955078125e-07,
+            99.49998851227615,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.1920928955078125e-07,
+            0.0,
+            0.9999999999999929,
+            43.50000013411045,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldMatrixRenderRowMajor": [
+            0.9999999999999929,
+            0.0,
+            1.1920928955078125e-07,
+            99.49998851227615,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            -1.1920928955078125e-07,
+            0.0,
+            0.9999999999999929,
+            -43.50000013411045,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldPositionRender": [
+            99.49998851227615,
+            0.0,
+            -43.50000013411045
+          ],
+          "worldLocalXAxisRender": [
+            0.9999999999999929,
+            0.0,
+            -1.1920928955078125e-07
+          ],
+          "renderSourceNode": {
+            "extras": {
+              "source_node_id": 12403,
+              "source_mesh": "sharedassets1.assets:637",
+              "source_path": "/PROGRESS MANAGER/StoreTile2/Door_Sliding (2)/door_Sliding/door_Sliding_Right",
+              "source_renderer": "MeshRenderer",
+              "source_active": true,
+              "source_enabled": true,
+              "static_batch_first_submesh": 0,
+              "static_batch_submesh_count": 0,
+              "layout_visible": true
+            },
+            "mesh": 53,
+            "name": "/PROGRESS MANAGER/StoreTile2/Door_Sliding (2)/door_Sliding/door_Sliding_Right",
+            "translation": [
+              99.49998474121094,
+              0,
+              -43.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scene": "level21",
+      "componentId": 38653,
+      "rawSha256": "9c699640cfb0030efbe4b3e83207191b0a57f64ee16f76ff9c2738330f9f30ba",
+      "controller": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4608
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 20015218688
+        },
+        "m_Name": "",
+        "leftDoor": {
+          "m_FileID": 0,
+          "m_PathID": 15033
+        },
+        "rightDoor": {
+          "m_FileID": 0,
+          "m_PathID": 20934
+        },
+        "numberOfPlayersOrCustomers": 0,
+        "originalLeftDoorXpos": 0.0,
+        "originalRightDoorXpos": 0.0,
+        "isDoorFullyOpen": false
+      },
+      "root": {
+        "transformId": 16533,
+        "gameObjectId": 4608,
+        "path": "/BigMart01/Section_2/S2_Expansion_1/[visuals]/Mart-Store02/Walls/wall_door_on/Entrance/Door_Sliding",
+        "activeSelf": true,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          -33.852806091308594,
+          0.09000000357627869,
+          0.1511993408203125
+        ],
+        "localRotationUnity": [
+          -0.0,
+          -4.7683710135970614e-07,
+          -0.0,
+          1.0
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          0.9999999999995453,
+          0.0,
+          -9.536742027194123e-07,
+          70.50965881347656,
+          0.0,
+          1.0,
+          0.0,
+          0.10500000230967999,
+          9.536742027194123e-07,
+          0.0,
+          0.9999999999995453,
+          27.779098510742188,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          0.9999999999995453,
+          0.0,
+          9.536742027194123e-07,
+          70.50965881347656,
+          0.0,
+          1.0,
+          0.0,
+          0.10500000230967999,
+          -9.536742027194123e-07,
+          0.0,
+          0.9999999999995453,
+          -27.779098510742188,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          70.50965881347656,
+          0.10500000230967999,
+          -27.779098510742188
+        ],
+        "worldLocalXAxisRender": [
+          0.9999999999995453,
+          0.0,
+          -9.536742027194123e-07
+        ],
+        "renderSourceNode": null
+      },
+      "collider": {
+        "componentId": 30728,
+        "data": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4608
+          },
+          "m_Material": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_IncludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ExcludeLayers": {
+            "m_Bits": 0
+          },
+          "m_LayerOverridePriority": 0,
+          "m_IsTrigger": true,
+          "m_ProvidesContacts": false,
+          "m_Enabled": true,
+          "m_Size": {
+            "x": 30.0,
+            "y": 20.0,
+            "z": 30.0
+          },
+          "m_Center": {
+            "x": 0.0,
+            "y": 2.299999952316284,
+            "z": 0.0
+          }
+        }
+      },
+      "rigidbody": {
+        "componentId": 29686,
+        "data": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4608
+          },
+          "m_Mass": 1.0,
+          "m_Drag": 0.0,
+          "m_AngularDrag": 0.05000000074505806,
+          "m_CenterOfMass": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_InertiaTensor": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_InertiaRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_IncludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ExcludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ImplicitCom": true,
+          "m_ImplicitTensor": true,
+          "m_UseGravity": false,
+          "m_IsKinematic": true,
+          "m_Interpolate": 0,
+          "m_Constraints": 0,
+          "m_CollisionDetection": 0
+        }
+      },
+      "leaves": {
+        "left": {
+          "transformId": 15033,
+          "gameObjectId": 7447,
+          "path": "/BigMart01/Section_2/S2_Expansion_1/[visuals]/Mart-Store02/Walls/wall_door_on/Entrance/Door_Sliding/door_Sliding/door_Sliding_Left",
+          "activeSelf": true,
+          "activeHierarchy": false,
+          "localPositionUnity": [
+            -8.5,
+            0.0,
+            3.978610038757324e-06
+          ],
+          "localRotationUnity": [
+            0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "localScaleUnity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "worldMatrixUnityRowMajor": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06,
+            62.00965881347719,
+            0.0,
+            1.0,
+            0.0,
+            0.10500000230967999,
+            1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            27.779093369842542,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldMatrixRenderRowMajor": [
+            0.9999999999994245,
+            0.0,
+            1.0728834922701325e-06,
+            62.00965881347719,
+            0.0,
+            1.0,
+            0.0,
+            0.10500000230967999,
+            -1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            -27.779093369842542,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldPositionRender": [
+            62.00965881347719,
+            0.10500000230967999,
+            -27.779093369842542
+          ],
+          "worldLocalXAxisRender": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06
+          ],
+          "renderSourceNode": null
+        },
+        "right": {
+          "transformId": 20934,
+          "gameObjectId": 4386,
+          "path": "/BigMart01/Section_2/S2_Expansion_1/[visuals]/Mart-Store02/Walls/wall_door_on/Entrance/Door_Sliding/door_Sliding/door_Sliding_Right",
+          "activeSelf": true,
+          "activeHierarchy": false,
+          "localPositionUnity": [
+            8.5,
+            0.0,
+            -8.791685104370117e-07
+          ],
+          "localRotationUnity": [
+            0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "localScaleUnity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "worldMatrixUnityRowMajor": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06,
+            79.00965881347261,
+            0.0,
+            1.0,
+            0.0,
+            0.10500000230967999,
+            1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            27.77910675108336,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldMatrixRenderRowMajor": [
+            0.9999999999994245,
+            0.0,
+            1.0728834922701325e-06,
+            79.00965881347261,
+            0.0,
+            1.0,
+            0.0,
+            0.10500000230967999,
+            -1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            -27.77910675108336,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldPositionRender": [
+            79.00965881347261,
+            0.10500000230967999,
+            -27.77910675108336
+          ],
+          "worldLocalXAxisRender": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06
+          ],
+          "renderSourceNode": null
+        }
+      }
+    },
+    {
+      "scene": "level21",
+      "componentId": 38654,
+      "rawSha256": "1dae6a1386a31f913083b2c1d1e0a5659add386ec4eefe5c0d1a4f046048f389",
+      "controller": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4609
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 20015218688
+        },
+        "m_Name": "",
+        "leftDoor": {
+          "m_FileID": 0,
+          "m_PathID": 15032
+        },
+        "rightDoor": {
+          "m_FileID": 0,
+          "m_PathID": 20935
+        },
+        "numberOfPlayersOrCustomers": 0,
+        "originalLeftDoorXpos": 0.0,
+        "originalRightDoorXpos": 0.0,
+        "isDoorFullyOpen": false
+      },
+      "root": {
+        "transformId": 16534,
+        "gameObjectId": 4609,
+        "path": "/BigMart01/Section_1/S1_Expansion_1/visuals/Walls/Entrance/Door_Sliding",
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          -33.852806091308594,
+          0.09000000357627869,
+          0.1511993408203125
+        ],
+        "localRotationUnity": [
+          -0.0,
+          -4.7683710135970614e-07,
+          -0.0,
+          1.0
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          0.9999999999995453,
+          0.0,
+          -9.536742027194123e-07,
+          -43.265506744384766,
+          0.0,
+          1.0,
+          0.0,
+          0.10500000230967999,
+          9.536742027194123e-07,
+          0.0,
+          0.9999999999995453,
+          27.779098510742188,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          0.9999999999995453,
+          0.0,
+          9.536742027194123e-07,
+          -43.265506744384766,
+          0.0,
+          1.0,
+          0.0,
+          0.10500000230967999,
+          -9.536742027194123e-07,
+          0.0,
+          0.9999999999995453,
+          -27.779098510742188,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          -43.265506744384766,
+          0.10500000230967999,
+          -27.779098510742188
+        ],
+        "worldLocalXAxisRender": [
+          0.9999999999995453,
+          0.0,
+          -9.536742027194123e-07
+        ],
+        "renderSourceNode": null
+      },
+      "collider": {
+        "componentId": 30729,
+        "data": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4609
+          },
+          "m_Material": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_IncludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ExcludeLayers": {
+            "m_Bits": 0
+          },
+          "m_LayerOverridePriority": 0,
+          "m_IsTrigger": true,
+          "m_ProvidesContacts": false,
+          "m_Enabled": true,
+          "m_Size": {
+            "x": 30.0,
+            "y": 20.0,
+            "z": 30.0
+          },
+          "m_Center": {
+            "x": 0.0,
+            "y": 2.299999952316284,
+            "z": 0.0
+          }
+        }
+      },
+      "rigidbody": {
+        "componentId": 29685,
+        "data": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4609
+          },
+          "m_Mass": 1.0,
+          "m_Drag": 0.0,
+          "m_AngularDrag": 0.05000000074505806,
+          "m_CenterOfMass": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_InertiaTensor": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_InertiaRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_IncludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ExcludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ImplicitCom": true,
+          "m_ImplicitTensor": true,
+          "m_UseGravity": false,
+          "m_IsKinematic": true,
+          "m_Interpolate": 0,
+          "m_Constraints": 0,
+          "m_CollisionDetection": 0
+        }
+      },
+      "leaves": {
+        "left": {
+          "transformId": 15032,
+          "gameObjectId": 7448,
+          "path": "/BigMart01/Section_1/S1_Expansion_1/visuals/Walls/Entrance/Door_Sliding/door_Sliding/door_Sliding_Left",
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "localPositionUnity": [
+            -8.5,
+            0.0,
+            3.978610038757324e-06
+          ],
+          "localRotationUnity": [
+            0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "localScaleUnity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "worldMatrixUnityRowMajor": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06,
+            -51.76550674438414,
+            0.0,
+            1.0,
+            0.0,
+            0.10500000230967999,
+            1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            27.779093369842542,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldMatrixRenderRowMajor": [
+            0.9999999999994245,
+            0.0,
+            1.0728834922701325e-06,
+            -51.76550674438414,
+            0.0,
+            1.0,
+            0.0,
+            0.10500000230967999,
+            -1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            -27.779093369842542,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldPositionRender": [
+            -51.76550674438414,
+            0.10500000230967999,
+            -27.779093369842542
+          ],
+          "worldLocalXAxisRender": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06
+          ],
+          "renderSourceNode": {
+            "extras": {
+              "source_node_id": 15032,
+              "source_mesh": "sharedassets1.assets:843",
+              "source_path": "/BigMart01/Section_1/S1_Expansion_1/visuals/Walls/Entrance/Door_Sliding/door_Sliding/door_Sliding_Left",
+              "source_renderer": "MeshRenderer",
+              "source_active": true,
+              "source_enabled": true,
+              "static_batch_first_submesh": 0,
+              "static_batch_submesh_count": 0,
+              "layout_visible": true,
+              "facilityId": null,
+              "sourceRoot": null
+            },
+            "mesh": 64,
+            "name": "/BigMart01/Section_1/S1_Expansion_1/visuals/Walls/Entrance/Door_Sliding/door_Sliding/door_Sliding_Left",
+            "translation": [
+              -51.765506744384766,
+              0.10500000417232513,
+              -27.77909278869629
+            ]
+          }
+        },
+        "right": {
+          "transformId": 20935,
+          "gameObjectId": 4387,
+          "path": "/BigMart01/Section_1/S1_Expansion_1/visuals/Walls/Entrance/Door_Sliding/door_Sliding/door_Sliding_Right",
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "localPositionUnity": [
+            8.5,
+            0.0,
+            -8.791685104370117e-07
+          ],
+          "localRotationUnity": [
+            0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "localScaleUnity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "worldMatrixUnityRowMajor": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06,
+            -34.765506744388716,
+            0.0,
+            1.0,
+            0.0,
+            0.10500000230967999,
+            1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            27.77910675108336,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldMatrixRenderRowMajor": [
+            0.9999999999994245,
+            0.0,
+            1.0728834922701325e-06,
+            -34.765506744388716,
+            0.0,
+            1.0,
+            0.0,
+            0.10500000230967999,
+            -1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            -27.77910675108336,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldPositionRender": [
+            -34.765506744388716,
+            0.10500000230967999,
+            -27.77910675108336
+          ],
+          "worldLocalXAxisRender": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06
+          ],
+          "renderSourceNode": {
+            "extras": {
+              "source_node_id": 20935,
+              "source_mesh": "sharedassets1.assets:637",
+              "source_path": "/BigMart01/Section_1/S1_Expansion_1/visuals/Walls/Entrance/Door_Sliding/door_Sliding/door_Sliding_Right",
+              "source_renderer": "MeshRenderer",
+              "source_active": true,
+              "source_enabled": true,
+              "static_batch_first_submesh": 0,
+              "static_batch_submesh_count": 0,
+              "layout_visible": true,
+              "facilityId": null,
+              "sourceRoot": null
+            },
+            "mesh": 181,
+            "name": "/BigMart01/Section_1/S1_Expansion_1/visuals/Walls/Entrance/Door_Sliding/door_Sliding/door_Sliding_Right",
+            "translation": [
+              -34.765506744384766,
+              0.10500000417232513,
+              -27.77910614013672
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scene": "level21",
+      "componentId": 38655,
+      "rawSha256": "aa66d8c2144b308f488d830725bec3e9cce35982a2ad0bf77a2055526b3de7f5",
+      "controller": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4610
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 20015218688
+        },
+        "m_Name": "",
+        "leftDoor": {
+          "m_FileID": 0,
+          "m_PathID": 15031
+        },
+        "rightDoor": {
+          "m_FileID": 0,
+          "m_PathID": 20936
+        },
+        "numberOfPlayersOrCustomers": 0,
+        "originalLeftDoorXpos": 0.0,
+        "originalRightDoorXpos": 0.0,
+        "isDoorFullyOpen": false
+      },
+      "root": {
+        "transformId": 16535,
+        "gameObjectId": 4610,
+        "path": "/BigMart01/Section_2/S2_Expansion_3/visuals/Cafe-Store01/Walls/door_on/Entrance/Door_Sliding",
+        "activeSelf": true,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          -33.852806091308594,
+          0.09000000357627869,
+          0.1511993408203125
+        ],
+        "localRotationUnity": [
+          -0.0,
+          -4.7683710135970614e-07,
+          -0.0,
+          1.0
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          0.9999999999995453,
+          0.0,
+          -9.536742027194123e-07,
+          128.25965118408203,
+          0.0,
+          1.0,
+          0.0,
+          0.10500000230967999,
+          9.536742027194123e-07,
+          0.0,
+          0.9999999999995453,
+          27.779098510742188,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          0.9999999999995453,
+          0.0,
+          9.536742027194123e-07,
+          128.25965118408203,
+          0.0,
+          1.0,
+          0.0,
+          0.10500000230967999,
+          -9.536742027194123e-07,
+          0.0,
+          0.9999999999995453,
+          -27.779098510742188,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          128.25965118408203,
+          0.10500000230967999,
+          -27.779098510742188
+        ],
+        "worldLocalXAxisRender": [
+          0.9999999999995453,
+          0.0,
+          -9.536742027194123e-07
+        ],
+        "renderSourceNode": null
+      },
+      "collider": {
+        "componentId": 30727,
+        "data": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4610
+          },
+          "m_Material": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_IncludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ExcludeLayers": {
+            "m_Bits": 0
+          },
+          "m_LayerOverridePriority": 0,
+          "m_IsTrigger": true,
+          "m_ProvidesContacts": false,
+          "m_Enabled": true,
+          "m_Size": {
+            "x": 30.0,
+            "y": 20.0,
+            "z": 30.0
+          },
+          "m_Center": {
+            "x": 0.0,
+            "y": 2.299999952316284,
+            "z": 0.0
+          }
+        }
+      },
+      "rigidbody": {
+        "componentId": 29684,
+        "data": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 4610
+          },
+          "m_Mass": 1.0,
+          "m_Drag": 0.0,
+          "m_AngularDrag": 0.05000000074505806,
+          "m_CenterOfMass": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_InertiaTensor": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_InertiaRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_IncludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ExcludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ImplicitCom": true,
+          "m_ImplicitTensor": true,
+          "m_UseGravity": false,
+          "m_IsKinematic": true,
+          "m_Interpolate": 0,
+          "m_Constraints": 0,
+          "m_CollisionDetection": 0
+        }
+      },
+      "leaves": {
+        "left": {
+          "transformId": 15031,
+          "gameObjectId": 7446,
+          "path": "/BigMart01/Section_2/S2_Expansion_3/visuals/Cafe-Store01/Walls/door_on/Entrance/Door_Sliding/door_Sliding/door_Sliding_Left",
+          "activeSelf": true,
+          "activeHierarchy": false,
+          "localPositionUnity": [
+            -8.5,
+            0.0,
+            3.978610038757324e-06
+          ],
+          "localRotationUnity": [
+            0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "localScaleUnity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "worldMatrixUnityRowMajor": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06,
+            119.75965118408266,
+            0.0,
+            1.0,
+            0.0,
+            0.10500000230967999,
+            1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            27.779093369842542,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldMatrixRenderRowMajor": [
+            0.9999999999994245,
+            0.0,
+            1.0728834922701325e-06,
+            119.75965118408266,
+            0.0,
+            1.0,
+            0.0,
+            0.10500000230967999,
+            -1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            -27.779093369842542,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldPositionRender": [
+            119.75965118408266,
+            0.10500000230967999,
+            -27.779093369842542
+          ],
+          "worldLocalXAxisRender": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06
+          ],
+          "renderSourceNode": null
+        },
+        "right": {
+          "transformId": 20936,
+          "gameObjectId": 4385,
+          "path": "/BigMart01/Section_2/S2_Expansion_3/visuals/Cafe-Store01/Walls/door_on/Entrance/Door_Sliding/door_Sliding/door_Sliding_Right",
+          "activeSelf": true,
+          "activeHierarchy": false,
+          "localPositionUnity": [
+            8.5,
+            0.0,
+            -8.791685104370117e-07
+          ],
+          "localRotationUnity": [
+            0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "localScaleUnity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "worldMatrixUnityRowMajor": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06,
+            136.75965118407808,
+            0.0,
+            1.0,
+            0.0,
+            0.10500000230967999,
+            1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            27.77910675108336,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldMatrixRenderRowMajor": [
+            0.9999999999994245,
+            0.0,
+            1.0728834922701325e-06,
+            136.75965118407808,
+            0.0,
+            1.0,
+            0.0,
+            0.10500000230967999,
+            -1.0728834922701325e-06,
+            0.0,
+            0.9999999999994245,
+            -27.77910675108336,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "worldPositionRender": [
+            136.75965118407808,
+            0.10500000230967999,
+            -27.77910675108336
+          ],
+          "worldLocalXAxisRender": [
+            0.9999999999994245,
+            0.0,
+            -1.0728834922701325e-06
+          ],
+          "renderSourceNode": null
+        }
+      }
+    }
+  ],
+  "actorColliders": [
+    {
+      "scene": "level1",
+      "role": "worker",
+      "transform": {
+        "transformId": 10586,
+        "gameObjectId": 2206,
+        "path": "/PROGRESS MANAGER/_Worker_ChefA",
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          91.30000305175781,
+          0.0,
+          56.79999923706055
+        ],
+        "localRotationUnity": [
+          -0.0,
+          1.0,
+          -0.0,
+          0.0
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          -1.0,
+          0.0,
+          0.0,
+          91.30000305175781,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          56.79999923706055,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          -1.0,
+          0.0,
+          0.0,
+          91.30000305175781,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          -56.79999923706055,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          91.30000305175781,
+          0.0,
+          -56.79999923706055
+        ],
+        "worldLocalXAxisRender": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "renderSourceNode": null
+      },
+      "layer": 8,
+      "colliders": [
+        {
+          "componentId": 18851,
+          "type": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2206
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 6.0,
+              "y": 6.0,
+              "z": 6.0
+            },
+            "m_Center": {
+              "x": 2.3841855067985307e-07,
+              "y": 2.4501044750213623,
+              "z": -2.920752706359053e-07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "level1",
+      "role": "player",
+      "transform": {
+        "transformId": 12600,
+        "gameObjectId": 4611,
+        "path": "/PLAYER/Player_Chef",
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          -0.0,
+          -0.0,
+          -0.0,
+          1.0
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          1.0,
+          0.0,
+          0.0,
+          5.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          -45.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          1.0,
+          0.0,
+          0.0,
+          5.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          45.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          5.0,
+          0.0,
+          45.0
+        ],
+        "worldLocalXAxisRender": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "renderSourceNode": null
+      },
+      "layer": 8,
+      "colliders": [
+        {
+          "componentId": 19593,
+          "type": "CapsuleCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4611
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Radius": 1.0,
+            "m_Height": 5.099999904632568,
+            "m_Direction": 1,
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.5,
+              "z": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "level1",
+      "role": "customer",
+      "transform": {
+        "transformId": 13457,
+        "gameObjectId": 5640,
+        "path": "/CUSTOMERS/_CustomerAgent_1",
+        "activeSelf": false,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          -37.900001525878906,
+          0.0,
+          10.400001525878906
+        ],
+        "localRotationUnity": [
+          -0.0,
+          1.0,
+          -0.0,
+          0.0
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          -1.0,
+          0.0,
+          0.0,
+          -37.900001525878906,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          10.400001525878906,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          -1.0,
+          0.0,
+          0.0,
+          -37.900001525878906,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          -10.400001525878906,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          -37.900001525878906,
+          0.0,
+          -10.400001525878906
+        ],
+        "worldLocalXAxisRender": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "renderSourceNode": null
+      },
+      "layer": 12,
+      "colliders": [
+        {
+          "componentId": 19232,
+          "type": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 5640
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 1.0,
+              "y": 5.020838737487793,
+              "z": 6.009645462036133
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.2077383995056152,
+              "z": 1.9087839126586914
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "level1",
+      "role": "cashier",
+      "transform": {
+        "transformId": 14211,
+        "gameObjectId": 6747,
+        "path": "/PROGRESS MANAGER/_Worker_CashierB",
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          94.5,
+          0.0,
+          55.0
+        ],
+        "localRotationUnity": [
+          -0.0,
+          -1.0,
+          -0.0,
+          0.0
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          -1.0,
+          0.0,
+          0.0,
+          94.5,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          55.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          -1.0,
+          0.0,
+          0.0,
+          94.5,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          -55.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          94.5,
+          0.0,
+          -55.0
+        ],
+        "worldLocalXAxisRender": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "renderSourceNode": null
+      },
+      "layer": 8,
+      "colliders": [
+        {
+          "componentId": 19207,
+          "type": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 6747
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 3.799999237060547,
+              "y": 4.900209426879883,
+              "z": 2.573704719543457
+            },
+            "m_Center": {
+              "x": 2.3841855067985307e-07,
+              "y": 2.4501044750213623,
+              "z": -2.920752706359053e-07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "role": "worker",
+      "transform": {
+        "transformId": 16602,
+        "gameObjectId": 3177,
+        "path": "/BigMart01/Section_4/S4_Expansion_2/stations/_Worker_Chef1_Section_4",
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          58.81999969482422,
+          0.25,
+          66.13999938964844
+        ],
+        "localRotationUnity": [
+          -0.0,
+          1.0,
+          -0.0,
+          0.0
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          -1.0,
+          0.0,
+          0.0,
+          -3.6800003051757812,
+          0.0,
+          1.0,
+          0.0,
+          0.25,
+          0.0,
+          0.0,
+          -1.0,
+          86.41999816894531,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          -1.0,
+          0.0,
+          0.0,
+          -3.6800003051757812,
+          0.0,
+          1.0,
+          0.0,
+          0.25,
+          0.0,
+          0.0,
+          -1.0,
+          -86.41999816894531,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          -3.6800003051757812,
+          0.25,
+          -86.41999816894531
+        ],
+        "worldLocalXAxisRender": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "renderSourceNode": null
+      },
+      "layer": 8,
+      "colliders": [
+        {
+          "componentId": 29973,
+          "type": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 3177
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 6.0,
+              "y": 6.0,
+              "z": 6.0
+            },
+            "m_Center": {
+              "x": 2.3841855067985307e-07,
+              "y": 2.4501044750213623,
+              "z": -2.920752706359053e-07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "role": "player",
+      "transform": {
+        "transformId": 20382,
+        "gameObjectId": 7181,
+        "path": "/PLAYER/Player_Chef",
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          -0.0,
+          -0.0,
+          -0.0,
+          1.0
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          1.0,
+          0.0,
+          0.0,
+          -42.900001525878906,
+          0.0,
+          1.0,
+          0.0,
+          0.2240000069141388,
+          0.0,
+          0.0,
+          1.0,
+          49.70000076293945,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          1.0,
+          0.0,
+          0.0,
+          -42.900001525878906,
+          0.0,
+          1.0,
+          0.0,
+          0.2240000069141388,
+          0.0,
+          0.0,
+          1.0,
+          -49.70000076293945,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          -42.900001525878906,
+          0.2240000069141388,
+          -49.70000076293945
+        ],
+        "worldLocalXAxisRender": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "renderSourceNode": null
+      },
+      "layer": 8,
+      "colliders": [
+        {
+          "componentId": 31787,
+          "type": "CapsuleCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 7181
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Radius": 1.0,
+            "m_Height": 5.099999904632568,
+            "m_Direction": 1,
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.5,
+              "z": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "role": "customer",
+      "transform": {
+        "transformId": 21546,
+        "gameObjectId": 8849,
+        "path": "/CUSTOMERS/_CustomerAgent_1",
+        "activeSelf": false,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          -79.19999694824219,
+          0.0,
+          89.69999694824219
+        ],
+        "localRotationUnity": [
+          -0.0,
+          1.0,
+          -0.0,
+          0.0
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          -1.0,
+          0.0,
+          0.0,
+          -79.19999694824219,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          89.69999694824219,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          -1.0,
+          0.0,
+          0.0,
+          -79.19999694824219,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          -89.69999694824219,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          -79.19999694824219,
+          0.0,
+          -89.69999694824219
+        ],
+        "worldLocalXAxisRender": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "renderSourceNode": null
+      },
+      "layer": 12,
+      "colliders": [
+        {
+          "componentId": 31062,
+          "type": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 8849
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 1.0,
+              "y": 5.020838737487793,
+              "z": 6.009645462036133
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.2077383995056152,
+              "z": 1.9087839126586914
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "role": "cashier",
+      "transform": {
+        "transformId": 23137,
+        "gameObjectId": 10656,
+        "path": "/BigMart01/Section_1/S1_Expansion_4/stations/_Worker_Cashier2_Section_1",
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          -0.02390289306640625,
+          0.23399999737739563,
+          79.72000122070312
+        ],
+        "localRotationUnity": [
+          -0.0,
+          -1.0,
+          -0.0,
+          0.0
+        ],
+        "localScaleUnity": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldMatrixUnityRowMajor": [
+          -1.0,
+          0.0,
+          0.0,
+          -23.400001525878906,
+          0.0,
+          1.0,
+          0.0,
+          0.2499999962747097,
+          0.0,
+          0.0,
+          -1.0,
+          75.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldMatrixRenderRowMajor": [
+          -1.0,
+          0.0,
+          0.0,
+          -23.400001525878906,
+          0.0,
+          1.0,
+          0.0,
+          0.2499999962747097,
+          0.0,
+          0.0,
+          -1.0,
+          -75.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldPositionRender": [
+          -23.400001525878906,
+          0.2499999962747097,
+          -75.0
+        ],
+        "worldLocalXAxisRender": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "renderSourceNode": null
+      },
+      "layer": 8,
+      "colliders": [
+        {
+          "componentId": 30980,
+          "type": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 10656
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 3.799999237060547,
+              "y": 4.900209426879883,
+              "z": 2.573704719543457
+            },
+            "m_Center": {
+              "x": 2.3841855067985307e-07,
+              "y": 2.4501044750213623,
+              "z": -2.920752706359053e-07
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "thiefPrefab": {
+    "asset": "sharedassets1.assets",
+    "gameObjectPathId": 7808,
+    "name": "ThiefCashAgent_1",
+    "layer": 15,
+    "colliders": [
+      {
+        "componentId": 9263,
+        "data": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 7808
+          },
+          "m_Material": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_IncludeLayers": {
+            "m_Bits": 0
+          },
+          "m_ExcludeLayers": {
+            "m_Bits": 0
+          },
+          "m_LayerOverridePriority": 0,
+          "m_IsTrigger": true,
+          "m_ProvidesContacts": false,
+          "m_Enabled": true,
+          "m_Size": {
+            "x": 1.0,
+            "y": 5.020838737487793,
+            "z": 1.8100051879882812
+          },
+          "m_Center": {
+            "x": 1.3464489939662982e-14,
+            "y": 2.2077383995056152,
+            "z": -0.5460186004638672
+          }
+        }
+      }
+    ]
+  },
+  "layerNames": [
+    "Default",
+    "TransparentFX",
+    "Ignore Raycast",
+    "Momentum_ParticleUI",
+    "Water",
+    "UI",
+    "",
+    "",
+    "Player",
+    "PickUpObject",
+    "MatInput",
+    "MatOutput",
+    "Customer",
+    "Cashier",
+    "ManualFactory_Unused",
+    "Thief",
+    "Ground",
+    "MatFillUp",
+    "MatSafe",
+    "Mat3DRV",
+    "3DMap",
+    "AdsBreak",
+    "",
+    "UI_3D_Render",
+    "Walls",
+    "Ground_Customer",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "dotweenSettings": {
+    "asset": "5ae82a69488ab4ec1b1d046022c0e1dc",
+    "pathId": 1,
+    "rawSha256": "1460f7f88bce84aaf66eb6090d4ceefbfc3e99af709ca8e0d984b41c5c0b1d3d",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 69189238784
+      },
+      "m_Name": "DOTweenSettings",
+      "useSafeMode": true,
+      "safeModeOptions": {
+        "logBehaviour": 2,
+        "nestedTweenFailureBehaviour": 0
+      },
+      "timeScale": 1.0,
+      "useSmoothDeltaTime": false,
+      "maxSmoothUnscaledTime": 0.15000000596046448,
+      "rewindCallbackMode": 0,
+      "showUnityEditorReport": false,
+      "logBehaviour": 0,
+      "drawGizmos": true,
+      "defaultRecyclable": false,
+      "defaultAutoPlay": 3,
+      "defaultUpdateType": 0,
+      "defaultTimeScaleIndependent": true,
+      "defaultEaseType": 6,
+      "defaultEaseOvershootOrAmplitude": 1.7015800476074219,
+      "defaultEasePeriod": 0.0,
+      "defaultAutoKill": true,
+      "defaultLoopType": 0,
+      "debugMode": false,
+      "debugStoreTargetId": false,
+      "showPreviewPanel": true,
+      "storeSettingsLocation": 0,
+      "modules": {
+        "showPanel": false,
+        "audioEnabled": true,
+        "physicsEnabled": true,
+        "physics2DEnabled": true,
+        "spriteEnabled": true,
+        "uiEnabled": true,
+        "textMeshProEnabled": true,
+        "tk2DEnabled": false,
+        "deAudioEnabled": false,
+        "deUnityExtendedEnabled": false,
+        "epoOutlineEnabled": false
+      },
+      "createASMDEF": false,
+      "showPlayingTweens": true,
+      "showPausedTweens": true
+    }
+  },
+  "rules": {
+    "acceptedLayers": [
+      8,
+      12,
+      15
+    ],
+    "acceptedActors": [
+      "玩家及员工（Player层8）",
+      "顾客（Customer层12）",
+      "贼（Thief层15）"
+    ],
+    "trigger": "固定门根 BoxCollider(size30,20,30 center0,2.3,0)与角色碰撞体重叠，不读取移动门叶的位置或仅靠角色中心圆距。",
+    "entry": "每次合格OnTriggerEnter都递增引用数并调用OpenDoor，已有其他occupant时新进入同样重新开门。不是只有0到1调用。",
+    "exit": "每次合格OnTriggerExit递减引用数，剩余<=0时调用CloseDoor。",
+    "open": {
+      "killExistingTransformTweens": true,
+      "targetLocalScaleX": 0.1120000034570694,
+      "durationSeconds": 1,
+      "delaySeconds": 0,
+      "easeValue": 6,
+      "ease": "OutQuad",
+      "polynomial": "1-(1-t)^2"
+    },
+    "close": {
+      "killExistingTransformTweens": false,
+      "targetLocalScaleX": 1,
+      "durationSeconds": 2.5,
+      "delaySeconds": 2.5,
+      "easeValue": 6,
+      "ease": "OutQuad",
+      "polynomial": "1-(1-t)^2"
+    },
+    "position": "叶片localPosition保持原值，左X=-8.5右X=8.5；只缩放局部X而非世界X平移。旋转过的门沿各自原局部轴变化。",
+    "animator": "这6组原门的控制器及子门片未引用Animator；动作通过DOTween驱动。",
+    "timing": "原DOTweenSettings.defaultTimeScaleIndependent=true,timeScale=1；门代码没有另行覆盖。",
+    "fields": "Awake保存originalLeftDoorXpos/originalRightDoorXpos，但Open/Close实际没有读取这两个位置字段；isDoorFullyOpen在Open置true且Close未清，不应据它另造阻断规则。"
+  },
+  "nativeMethods": [
+    {
+      "metadata": {
+        "index": 37312,
+        "name": "Awake",
+        "token": 100666272,
+        "nargs": 0,
+        "returnType": 33261,
+        "rva": 34050756,
+        "offset": 34034372
+      },
+      "instructions": [
+        "0x20792c4 stp x30, x19, [sp, #-0x10]!",
+        "0x20792c8 mov x19, x0",
+        "0x20792cc ldr x0, [x0, #0x20]",
+        "0x20792d0 cbz x0, #0x20792fc",
+        "0x20792d4 mov x1, xzr",
+        "0x20792d8 bl #0x437d4f8 UnityEngine.Transform.get_localPosition",
+        "0x20792dc ldr x0, [x19, #0x28]",
+        "0x20792e0 str s0, [x19, #0x34]",
+        "0x20792e4 cbz x0, #0x20792fc",
+        "0x20792e8 mov x1, xzr",
+        "0x20792ec bl #0x437d4f8 UnityEngine.Transform.get_localPosition",
+        "0x20792f0 str s0, [x19, #0x38]",
+        "0x20792f4 ldp x30, x19, [sp], #0x10",
+        "0x20792f8 ret ",
+        "0x20792fc bl #0x1daefac"
+      ]
+    },
+    {
+      "metadata": {
+        "index": 37313,
+        "name": "OnTriggerEnter",
+        "token": 100666273,
+        "nargs": 1,
+        "returnType": 33261,
+        "rva": 34050816,
+        "offset": 34034432
+      },
+      "instructions": [
+        "0x2079300 stp x30, x19, [sp, #-0x10]!",
+        "0x2079304 cbz x1, #0x2079374",
+        "0x2079308 mov x19, x0",
+        "0x207930c mov x0, x1",
+        "0x2079310 mov x1, xzr",
+        "0x2079314 bl #0x436aeac UnityEngine.Component.get_gameObject",
+        "0x2079318 cbz x0, #0x2079374",
+        "0x207931c mov x1, xzr",
+        "0x2079320 bl #0x436f28c UnityEngine.GameObject.get_layer",
+        "0x2079324 cmp w0, #0xf",
+        "0x2079328 b.hi #0x207936c",
+        "0x207932c mov w8, #1",
+        "0x2079330 mov w9, #0x9100",
+        "0x2079334 lsl w8, w8, w0",
+        "0x2079338 tst w8, w9",
+        "0x207933c b.eq #0x207936c",
+        "0x2079340 ldr w8, [x19, #0x30]",
+        "0x2079344 mov w9, #0x7ffffffe",
+        "0x2079348 add w10, w8, #1",
+        "0x207934c cmp w8, w9",
+        "0x2079350 str w10, [x19, #0x30]",
+        "0x2079354 b.hi #0x207936c",
+        "0x2079358 ldr x8, [x19]",
+        "0x207935c mov x0, x19",
+        "0x2079360 ldp x2, x1, [x8, #0x178]",
+        "0x2079364 ldp x30, x19, [sp], #0x10",
+        "0x2079368 br x2",
+        "0x207936c ldp x30, x19, [sp], #0x10",
+        "0x2079370 ret ",
+        "0x2079374 bl #0x1daefac"
+      ]
+    },
+    {
+      "metadata": {
+        "index": 37314,
+        "name": "OnTriggerExit",
+        "token": 100666274,
+        "nargs": 1,
+        "returnType": 33261,
+        "rva": 34050936,
+        "offset": 34034552
+      },
+      "instructions": [
+        "0x2079378 stp x30, x19, [sp, #-0x10]!",
+        "0x207937c cbz x1, #0x20793e8",
+        "0x2079380 mov x19, x0",
+        "0x2079384 mov x0, x1",
+        "0x2079388 mov x1, xzr",
+        "0x207938c bl #0x436aeac UnityEngine.Component.get_gameObject",
+        "0x2079390 cbz x0, #0x20793e8",
+        "0x2079394 mov x1, xzr",
+        "0x2079398 bl #0x436f28c UnityEngine.GameObject.get_layer",
+        "0x207939c cmp w0, #0xf",
+        "0x20793a0 b.hi #0x20793cc",
+        "0x20793a4 mov w8, #1",
+        "0x20793a8 mov w9, #0x9100",
+        "0x20793ac lsl w8, w8, w0",
+        "0x20793b0 tst w8, w9",
+        "0x20793b4 b.eq #0x20793cc",
+        "0x20793b8 ldr w8, [x19, #0x30]",
+        "0x20793bc sub w8, w8, #1",
+        "0x20793c0 cmp w8, #0",
+        "0x20793c4 str w8, [x19, #0x30]",
+        "0x20793c8 b.le #0x20793d4",
+        "0x20793cc ldp x30, x19, [sp], #0x10",
+        "0x20793d0 ret ",
+        "0x20793d4 ldr x8, [x19]",
+        "0x20793d8 mov x0, x19",
+        "0x20793dc ldp x2, x1, [x8, #0x188]",
+        "0x20793e0 ldp x30, x19, [sp], #0x10",
+        "0x20793e4 br x2",
+        "0x20793e8 bl #0x1daefac"
+      ]
+    },
+    {
+      "metadata": {
+        "index": 37315,
+        "name": "OpenDoor",
+        "token": 100666275,
+        "nargs": 0,
+        "returnType": 33261,
+        "rva": 34051052,
+        "offset": 34034668
+      },
+      "instructions": [
+        "0x20793ec str d8, [sp, #-0x20]!",
+        "0x20793f0 stp x30, x19, [sp, #0x10]",
+        "0x20793f4 mov x19, x0",
+        "0x20793f8 ldr x0, [x0, #0x20]",
+        "0x20793fc mov w8, #1",
+        "0x2079400 mov w1, wzr",
+        "0x2079404 mov x2, xzr",
+        "0x2079408 strb w8, [x19, #0x3c]",
+        "0x207940c bl #0x2162230 DG.Tweening.ShortcutExtensions.DOKill",
+        "0x2079410 ldr x0, [x19, #0x28]",
+        "0x2079414 mov w1, wzr",
+        "0x2079418 mov x2, xzr",
+        "0x207941c bl #0x2162230 DG.Tweening.ShortcutExtensions.DOKill",
+        "0x2079420 adrp x8, #0xbab000",
+        "0x2079424 fmov s1, #1.00000000",
+        "0x2079428 ldr x0, [x19, #0x20]",
+        "0x207942c ldr s8, [x8, #0x670]",
+        "0x2079430 mov x1, xzr",
+        "0x2079434 fmov s0, s8",
+        "0x2079438 bl #0x215da88 DG.Tweening.ShortcutExtensions.DOScaleX",
+        "0x207943c ldr x0, [x19, #0x28]",
+        "0x2079440 ldp x30, x19, [sp, #0x10]",
+        "0x2079444 fmov s1, #1.00000000",
+        "0x2079448 fmov s0, s8",
+        "0x207944c mov x1, xzr",
+        "0x2079450 ldr d8, [sp], #0x20",
+        "0x2079454 b #0x215da88 DG.Tweening.ShortcutExtensions.DOScaleX"
+      ]
+    },
+    {
+      "metadata": {
+        "index": 37316,
+        "name": "CloseDoor",
+        "token": 100666276,
+        "nargs": 0,
+        "returnType": 33261,
+        "rva": 34051160,
+        "offset": 34034776
+      },
+      "instructions": [
+        "0x2079458 stp x30, x21, [sp, #-0x20]!",
+        "0x207945c stp x20, x19, [sp, #0x10]",
+        "0x2079460 adrp x21, #0x4bf2000",
+        "0x2079464 adrp x20, #0x48d1000",
+        "0x2079468 mov x19, x0",
+        "0x207946c ldrb w8, [x21, #0x414]",
+        "0x2079470 ldr x20, [x20, #0x460]",
+        "0x2079474 tbnz w8, #0, #0x207948c",
+        "0x2079478 adrp x0, #0x48d1000",
+        "0x207947c ldr x0, [x0, #0x460]",
+        "0x2079480 bl #0x1daed30",
+        "0x2079484 mov w8, #1",
+        "0x2079488 strb w8, [x21, #0x414]",
+        "0x207948c fmov s0, #1.00000000",
+        "0x2079490 fmov s1, #2.50000000",
+        "0x2079494 ldr x0, [x19, #0x20]",
+        "0x2079498 mov x1, xzr",
+        "0x207949c bl #0x215da88 DG.Tweening.ShortcutExtensions.DOScaleX",
+        "0x20794a0 fmov s0, #2.50000000",
+        "0x20794a4 ldr x1, [x20]",
+        "0x20794a8 bl #0x27e9028 DG.Tweening.TweenSettingsExtensions.SetDelay<T>",
+        "0x20794ac fmov s0, #1.00000000",
+        "0x20794b0 fmov s1, #2.50000000",
+        "0x20794b4 ldr x0, [x19, #0x28]",
+        "0x20794b8 mov x1, xzr",
+        "0x20794bc bl #0x215da88 DG.Tweening.ShortcutExtensions.DOScaleX",
+        "0x20794c0 ldr x1, [x20]",
+        "0x20794c4 ldp x20, x19, [sp, #0x10]",
+        "0x20794c8 fmov s0, #2.50000000",
+        "0x20794cc ldp x30, x21, [sp], #0x20",
+        "0x20794d0 b #0x27e9028 DG.Tweening.TweenSettingsExtensions.SetDelay<T>"
+      ]
+    },
+    {
+      "metadata": {
+        "index": 37317,
+        "name": ".ctor",
+        "token": 100666277,
+        "nargs": 0,
+        "returnType": 33261,
+        "rva": 34051284,
+        "offset": 34034900
+      },
+      "instructions": [
+        "0x20794d4 mov x1, xzr",
+        "0x20794d8 b #0x4373264 UnityEngine.MonoBehaviour..ctor"
+      ]
+    }
+  ]
+}

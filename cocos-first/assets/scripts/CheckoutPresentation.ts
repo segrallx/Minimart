@@ -1,5 +1,41 @@
 import { characterRootPosition } from './CharacterTransform.ts';
 
+/** 原 sceneType4 才使用活动篮；普通小店和大店均按原 MatCustomer 分支选择纸箱。 */
+export function checkoutPackageData(data: any, sceneType = 1): any {
+  const selection = data.packageSelection;
+  const key = selection?.sceneTypeOverrides?.[String(sceneType)] || selection?.defaultVariant;
+
+  return data.variants?.[key] || data;
+}
+
+/** 在实例自己的缓冲上采样原封盖骨骼，开放片段循环而封盖末帧保持，不跳回开箱。 */
+export function sampleCheckoutPackage(
+  clip: any,
+  time: number,
+  positions: Float32Array,
+  normals: Float32Array,
+): void {
+  const duration = clip.duration;
+  const elapsed = Math.max(0, Number.isFinite(time) ? time : 0);
+  const t = clip.loop && duration > 0 ? elapsed % duration : Math.min(duration, elapsed);
+  let left = 0;
+
+  while (left + 1 < clip.times.length && clip.times[left + 1] <= t) left++;
+
+  const right = Math.min(left + 1, clip.times.length - 1);
+  const span = clip.times[right] - clip.times[left];
+  const weight = span > 0 ? (t - clip.times[left]) / span : 0;
+  const from = clip.frames[left];
+  const to = clip.frames[right];
+  const fromNormals = clip.normalFrames[left];
+  const toNormals = clip.normalFrames[right];
+
+  for (let index = 0; index < positions.length; index++) {
+    positions[index] = from[index] + (to[index] - from[index]) * weight;
+    normals[index] = fromNormals[index] + (toNormals[index] - fromNormals[index]) * weight;
+  }
+}
+
 // 还原 APK 的结账阶段外观，模拟状态与阶段时序始终由 Game 决定。
 const clamp01 =
   /** 将结账动画进度限制在有效区间，避免阶段切换时轨迹外推。 */

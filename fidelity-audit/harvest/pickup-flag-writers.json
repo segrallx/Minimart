@@ -1,0 +1,146 @@
+[
+  {
+    "type": ".PlayerController",
+    "method": "OnTriggerExit",
+    "rva": "0x209af54",
+    "instructions": [
+      "0x209b1c0 mov w1, wzr",
+      "0x209b1c4 strb wzr, [x19, #0x105]",
+      "0x209b1c8 ldr x9, [x8, #0x528]",
+      "0x209b1cc ldr x2, [x8, #0x530]",
+      "0x209b1d0 blr x9",
+      "0x209b1d4 strb wzr, [x19, #0x107]",
+      "0x209b1d8 str xzr, [x19, #0x130]",
+      "0x209b1dc ldp x20, x19, [sp, #0x20]",
+      "0x209b1e0 ldp x22, x21, [sp, #0x10]",
+      "0x209b1e4 ldr x30, [sp], #0x30",
+      "0x209b1e8 ret "
+    ]
+  },
+  {
+    "type": ".PlayerController",
+    "method": "DropOff",
+    "rva": "0x209b4e0",
+    "instructions": [
+      "0x209b594 mov w20, wzr",
+      "0x209b598 mov w26, #1",
+      "0x209b59c ldr w8, [x8, #0x18]",
+      "0x209b5a0 cmp w20, w8",
+      "0x209b5a4 b.ge #0x209b828",
+      "0x209b5a8 ldr x8, [x23]",
+      "0x209b5ac strb w26, [x19, #0x102]",
+      "0x209b5b0 ldr x8, [x8, #0xb8]",
+      "0x209b5b4 ldr x8, [x8, #0x20]",
+      "0x209b5b8 cbz x8, #0x209b5cc",
+      "0x209b5bc ldr x9, [x8, #0x18]"
+    ]
+  },
+  {
+    "type": ".PlayerController",
+    "method": "DropOff",
+    "rva": "0x209b4e0",
+    "instructions": [
+      "0x209b814 adrp x8, #0x48da000",
+      "0x209b818 mov w1, w20",
+      "0x209b81c ldr x8, [x8, #0x2e0]",
+      "0x209b820 ldr x2, [x8]",
+      "0x209b824 bl #0x33ed064",
+      "0x209b828 ldr x8, [x23]",
+      "0x209b82c strb wzr, [x19, #0x102]",
+      "0x209b830 ldr x8, [x8, #0xb8]",
+      "0x209b834 ldr x8, [x8, #0x28]",
+      "0x209b838 cbz x8, #0x209b55c",
+      "0x209b83c ldp x20, x19, [sp, #0x40]"
+    ]
+  },
+  {
+    "type": ".PlayerHumanController",
+    "method": "Update",
+    "rva": "0x209be84",
+    "instructions": [
+      "0x209c7b0 ldr s8, [x19, #0x130]",
+      "0x209c7b4 mov x0, xzr",
+      "0x209c7b8 bl #0x437ad0c",
+      "0x209c7bc fadd s0, s8, s0",
+      "0x209c7c0 ldr s1, [x19, #0x11c]",
+      "0x209c7c4 fcmp s0, s1",
+      "0x209c7c8 str s0, [x19, #0x130]",
+      "0x209c7cc b.lt #0x209c4d0",
+      "0x209c7d0 ldr w8, [x19, #0xc8]",
+      "0x209c7d4 ldr w9, [x19, #0x430]",
+      "0x209c7d8 cmp w8, w9"
+    ]
+  },
+  {
+    "type": ".PlayerHumanController",
+    "method": "Update",
+    "rva": "0x209be84",
+    "instructions": [
+      "0x209ca70 ldr x2, [x8, #0x580]",
+      "0x209ca74 blr x9",
+      "0x209ca78 adrp x21, #0x48d1000",
+      "0x209ca7c mov w10, #1",
+      "0x209ca80 ldr x21, [x21, #0x480]",
+      "0x209ca84 strb w10, [x19, #0x5fa]",
+      "0x209ca88 str wzr, [x19, #0x130]",
+      "0x209ca8c ldr x8, [x21]",
+      "0x209ca90 ldr x8, [x8, #0xb8]",
+      "0x209ca94 ldr x9, [x8, #0x30]",
+      "0x209ca98 cbz x9, #0x209cab4"
+    ]
+  },
+  {
+    "type": ".PlayerHumanController",
+    "method": "DropOff",
+    "rva": "0x20a736c",
+    "instructions": [
+      "0x20a7440 mov w20, wzr",
+      "0x20a7444 mov w26, #1",
+      "0x20a7448 ldr w8, [x8, #0x18]",
+      "0x20a744c cmp w20, w8",
+      "0x20a7450 b.ge #0x20a77a4",
+      "0x20a7454 ldr x8, [x23]",
+      "0x20a7458 strb w26, [x19, #0x102]",
+      "0x20a745c ldr x8, [x8, #0xb8]",
+      "0x20a7460 ldr x8, [x8, #0x20]",
+      "0x20a7464 cbz x8, #0x20a7478",
+      "0x20a7468 ldr x9, [x8, #0x18]"
+    ]
+  },
+  {
+    "type": ".PlayerHumanController",
+    "method": "DropOff",
+    "rva": "0x20a736c",
+    "instructions": [
+      "0x20a7790 adrp x8, #0x48da000",
+      "0x20a7794 mov w1, w20",
+      "0x20a7798 ldr x8, [x8, #0x2e0]",
+      "0x20a779c ldr x2, [x8]",
+      "0x20a77a0 bl #0x33ed064",
+      "0x20a77a4 ldr x8, [x23]",
+      "0x20a77a8 strb wzr, [x19, #0x102]",
+      "0x20a77ac ldr x8, [x8, #0xb8]",
+      "0x20a77b0 ldr x8, [x8, #0x28]",
+      "0x20a77b4 cbz x8, #0x20a7404",
+      "0x20a77b8 ldp x20, x19, [sp, #0x40]"
+    ]
+  },
+  {
+    "type": ".PlayerHumanController",
+    "method": "CheckHumanFinger",
+    "rva": "0x20a7b34",
+    "instructions": [
+      "0x20a7b6c b #0x20a7b88",
+      "0x20a7b70 tbz w2, #0, #0x20a7b94",
+      "0x20a7b74 ldr s8, [x19, #0x130]",
+      "0x20a7b78 mov x0, xzr",
+      "0x20a7b7c bl #0x437ad0c",
+      "0x20a7b80 fadd s0, s8, s0",
+      "0x20a7b84 str s0, [x19, #0x130]",
+      "0x20a7b88 ldp x30, x19, [sp, #0x10]",
+      "0x20a7b8c ldr d8, [sp], #0x20",
+      "0x20a7b90 ret ",
+      "0x20a7b94 tbz w3, #0, #0x20a7c10"
+    ]
+  }
+]

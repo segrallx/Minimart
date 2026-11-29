@@ -99,8 +99,8 @@ export class SceneView {
     await this.assets.loadAccessories();
   }
 
-  /** 按依赖顺序同步一帧；先恢复转移动画目标，再同步库存和角色，最后叠加飞行动画。 */
-  sync(state: any, game: any): void {
+  /** 按依赖顺序同步一帧；门使用独立渲染时差，库存和飞行仍使用模拟时间。 */
+  sync(state: any, game: any, renderDt?: number): void {
     const dt = this.lastTime === null ? 0 : Math.max(0, Math.min(0.05, state.time - this.lastTime));
 
     this.lastTime = state.time;
@@ -108,7 +108,7 @@ export class SceneView {
     this.interactionRenderer.beforeSync(state.time);
     this.puffRenderer.update(dt);
     this.propRenderer.sync(state, game, dt);
-    this.staticRenderer.sync(state, game);
+    this.staticRenderer.sync(state, game, renderDt ?? dt);
     this.stockRenderer.sync(state);
     this.actorRenderer.sync(state, dt);
     this.interactionRenderer.sync(state);

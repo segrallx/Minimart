@@ -12,6 +12,12 @@ PORT = 8768
 ENTRY = "/?scene=store01-classic"
 
 
+class GameServer(ThreadingHTTPServer):
+    """容纳手机与桌面同时冷加载的资源连接，避免默认五个待接连接溢出后被重置。"""
+
+    request_queue_size = 64
+
+
 class GameHandler(SimpleHTTPRequestHandler):
     """沿用静态文件服务，只开放构建目录内资源并确保手机刷新能取得新版本。"""
 
@@ -51,7 +57,7 @@ if __name__ == "__main__":
     print(f"Mac: http://127.0.0.1:{PORT}{ENTRY}", flush=True)
     print(f"Phone (same Wi-Fi, landscape): http://{lan_ip()}:{PORT}{ENTRY}", flush=True)
     try:
-        server = ThreadingHTTPServer(("0.0.0.0", PORT), partial(GameHandler, directory=str(WEB)))
+        server = GameServer(("0.0.0.0", PORT), partial(GameHandler, directory=str(WEB)))
     except OSError as error:
         if error.errno == 48:
             raise SystemExit("Port 8768 is already running. Use the address above.")

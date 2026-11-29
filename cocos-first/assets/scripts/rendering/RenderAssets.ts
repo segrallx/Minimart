@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { Mesh, Material, Color, Vec3, utils, primitives, JsonAsset, Texture2D } from 'cc';
 import { animationBounds } from '../AnimationPlayback';
+import { checkoutPackageData } from '../CheckoutPresentation';
 import { loadResource, flatMaterial, shadedGeometry, expandedGeometry } from './RenderPrimitives';
 
 /** 共享不可变几何与材质；各渲染器独立管理实例节点和动态网格。 */
@@ -44,7 +45,10 @@ export class RenderAssets {
   private floorMaterials = new Map<Material, Material>();
 
   /** 建立可复用的基础形状、轮廓及备用商品材质，并统一登记资源所有权。 */
-  constructor(readonly datasetRoot = 'mm') {
+  constructor(
+    readonly datasetRoot = 'mm',
+    readonly sourceSceneType = 1,
+  ) {
     this.outlineMat = this.material('#141817', undefined, true);
     this.shadowMat = this.material('#789280');
     this.box = this.mesh(primitives.box());
@@ -334,6 +338,11 @@ export class RenderAssets {
     }
 
     this.checkoutData = (await loadResource<JsonAsset>('mm/characters/checkout', JsonAsset)).json;
+
+    this.checkoutData = {
+      ...this.checkoutData,
+      ...checkoutPackageData(this.checkoutData, this.sourceSceneType),
+    };
 
     if (this.datasetRoot !== 'mm') {
       const anchors = (

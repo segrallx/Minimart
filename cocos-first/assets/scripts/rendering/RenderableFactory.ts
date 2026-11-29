@@ -1,6 +1,9 @@
 // @ts-nocheck
-import { Mat4, Node, Quat, Vec3 } from 'cc';
+import { Mat4, Node, Quat, Vec3, MeshRenderer } from 'cc';
 import { createShape } from './RenderPrimitives';
+import { AnimatedPart } from './AnimatedMesh';
+import { animationBounds } from '../AnimationPlayback';
+import { sampleCheckoutPackage } from '../CheckoutPresentation';
 import type { RenderAssets } from './RenderAssets';
 
 /** 复用 APK 共享资源创建实例，模拟规则和布局由上层维护。 */
@@ -110,31 +113,83 @@ export class RenderableFactory {
     return node;
   }
 
-  /** 同时建立原版开箱与封箱模型组，供结账流程切换显示状态。 */
+  /** 建立原版纸箱开合模型，封盖蒙皮按实例独立分配，避免多台收银共享动画姿态。 */
   package(): Node {
-    const node = new Node('Original PackagingBasket prefab');
+    const node = new Node('Original ' + (this.assets.checkoutData?.sourcePrefab || 'PackagingBox'));
+    const animations = this.assets.checkoutData?.animations;
+    const dynamicParts = [];
 
     for (const state of ['open', 'closed']) {
       const group = new Node('Original ' + state + ' packaging');
 
-      for (const part of this.assets.checkoutModels[state]) {
-        group.addChild(createShape('original package mesh', part.mesh, part.material, [0, 0, 0]));
+      for (const [index, part] of this.assets.checkoutModels[state].entries()) {
+        const shape = createShape('original package mesh', part.mesh, part.material, [0, 0, 0]);
 
-        group.addChild(
-          createShape(
-            'original package silhouette',
-            part.outline,
-            this.assets.outlineMat,
-            [0, 0, 0],
-          ),
+        const outline = createShape(
+          'original package silhouette',
+          part.outline,
+          this.assets.outlineMat,
+          [0, 0, 0],
         );
+
+        group.addChild(shape);
+        group.addChild(outline);
+
+        if (state === 'open' && index === 0 && animations?.closing) {
+          const geometry = this.assets.checkoutData.states.open.parts[index];
+
+          const dynamic = new AnimatedPart(
+            shape.getComponent(MeshRenderer),
+            outline.getComponent(MeshRenderer),
+            geometry,
+            animationBounds(animations, 0, true),
+            0.045,
+          );
+
+          dynamicParts.push({
+            dynamic,
+            positions: new Float32Array(geometry.positions),
+            normals: new Float32Array(geometry.normals),
+          });
+        }
       }
 
       node.addChild(group);
       node[state + 'State'] = group;
     }
 
+    node.packageAnimations = dynamicParts;
+
+    node.on?.(
+      'node-destroyed',
+      /** 包装随离场顾客或临时结账销毁时，释放该实例专有的动态网格。 */ () => {
+        for (const part of dynamicParts) part.dynamic.destroy();
+      },
+    );
+
     return node;
+  }
+
+  /** 封盖使用原零点六秒片段并停在末帧，柜台等待阶段继续播放原开放片段。 */
+  animatePackage(node: any, phase: string, timer: number, time: number): void {
+    const clips = this.assets.checkoutData?.animations;
+
+    if (!clips?.closing || ['pickup', 'payment-wait', 'cash-flight', 'complete'].includes(phase))
+      return;
+
+    const clip = phase === 'closing' ? clips.closing : clips.opened;
+
+    for (const part of node.packageAnimations || []) {
+      sampleCheckoutPackage(clip, phase === 'closing' ? timer : time, part.positions, part.normals);
+      part.dynamic.normals = part.normals;
+      part.dynamic.update(part.positions);
+
+      part.dynamic.mesh.updateSubMesh(0, {
+        positions: part.dynamic.positions,
+        normals: part.normals,
+        indices16: part.dynamic.indices,
+      });
+    }
   }
 
   /** 互斥显示开箱或封箱模型，保留包装节点的现有挂载与变换。 */

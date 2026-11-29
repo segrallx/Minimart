@@ -1,6 +1,7 @@
 // @ts-nocheck
-import { Node, MeshRenderer, Quat, Vec3, isValid } from 'cc';
+import { Node, MeshRenderer, Mat4, Quat, Vec3, isValid } from 'cc';
 import { createShape, expandedGeometry } from './RenderPrimitives';
+import { NATIVE_DOOR, overlapsDoor, SlidingDoorMotion } from './SlidingDoor';
 import type { RenderAssets } from './RenderAssets';
 import type { RenderSpace } from './RenderSpace';
 
@@ -9,6 +10,7 @@ export class StaticSceneRenderer {
   readonly sourceNodes: any[] = [];
   private ownedNodes: Node[] = [];
   private groundBinding: any;
+  private doors = new Map<string, any>();
 
   /** 接入共享资源及编辑坐标空间，并单独追踪运行时创建的节点。 */
   constructor(
@@ -83,18 +85,32 @@ export class StaticSceneRenderer {
         },
       );
 
-      this.sourceNodes.push({
+      const record = {
         node,
         name: source.name,
         extras: source.extras,
         base: node.position.clone(),
+        baseScale: node.scale.clone(),
         baseActive: node.active,
         bound: !!bound,
         nativeRenderer,
         originalMaterials,
         originalRendererEnabled,
         visualNodes,
-      });
+      };
+
+      this.sourceNodes.push(record);
+
+      const doorMatch = source.name.match(
+        /^(.*\/Door_Sliding[^/]*\/door_Sliding)\/door_Sliding_(Left|Right)$/,
+      );
+
+      if (doorMatch) {
+        const group = this.doors.get(doorMatch[1]) || { motion: new SlidingDoorMotion() };
+
+        group[doorMatch[2].toLowerCase()] = record;
+        this.doors.set(doorMatch[1], group);
+      }
     }
 
     const bound = this.space.bindings?.getSourceNode('__originalGround');
@@ -118,8 +134,8 @@ export class StaticSceneRenderer {
     }
   }
 
-  /** 按设施与阶段状态同步可见性，并以编辑后的关门位置驱动自动门。 */
-  sync(state: any, game: any): void {
+  /** 按设施与阶段状态同步可见性，门组单独使用原触发盒和缩放补间。 */
+  sync(state: any, game: any, dt = 0): void {
     for (const source of this.sourceNodes) {
       const facilityId = this.space.facilityId(source.name, source.extras);
       const station = facilityId && game.station(facilityId);
@@ -154,15 +170,68 @@ export class StaticSceneRenderer {
         source.nativeRenderer.enabled = !animated && source.originalRendererEnabled;
 
       for (const visual of source.visualNodes) visual.active = !animated;
+    }
 
-      if (source.name.includes('Door_Sliding')) {
-        const position = source.node.worldPosition;
-        const near = Math.hypot(state.player.x - position.x, -state.player.z - position.z) < 15;
-        const offset = near ? (source.name.includes('Left') ? -3 : 3) : 0;
+    this.syncDoors(state, dt);
+  }
 
-        // 自动门以编辑后的关闭位置为基准，避免运行时退回 APK 原始坐标。
-        source.node.setPosition(source.base.x + offset, source.base.y, source.base.z);
-      }
+  /** 从关门时的作者变换重建原门组触发盒，不让活动门片的缩放反过来改变触发范围。 */
+  private closedDoorMatrix(source: any): Mat4 {
+    const local = Mat4.fromRTS(new Mat4(), source.node.rotation, source.base, source.baseScale);
+
+    return source.node.parent
+      ? Mat4.multiply(new Mat4(), source.node.parent.worldMatrix, local)
+      : local;
+  }
+
+  /** 两叶共用固定的三十单位触发盒，玩家、顾客与员工均按原角色碰撞体触发开门。 */
+  private syncDoors(state: any, dt: number): void {
+    const actors = [
+      { ...state.player, id: 'player', kind: 'player' },
+      ...(state.customers || []).map(
+        /** 原 Customer 层参与门触发，不能等玩家靠近才给购物顾客开门。 */
+        (actor: any) => ({ ...actor, id: `customer:${actor.id}`, kind: 'customer' }),
+      ),
+      ...(state.workers || []).map(
+        /** Player 层也包含员工；固定收银员保留较小的原盒体尺寸。 */
+        (actor: any) => ({
+          ...actor,
+          id: `worker:${actor.id}`,
+          kind: actor.role === 'cashier' && this.assets.datasetRoot !== 'mm' ? 'cashier' : 'worker',
+        }),
+      ),
+    ];
+
+    for (const group of this.doors.values()) {
+      if (!group.left || !group.right) continue;
+
+      const leftMatrix = this.closedDoorMatrix(group.left);
+      const rightMatrix = this.closedDoorMatrix(group.right);
+      const left = Vec3.transformMat4(new Vec3(), new Vec3(), leftMatrix);
+      const right = Vec3.transformMat4(new Vec3(), new Vec3(), rightMatrix);
+      const xPoint = Vec3.transformMat4(new Vec3(), new Vec3(1, 0, 0), leftMatrix);
+      const zPoint = Vec3.transformMat4(new Vec3(), new Vec3(0, 0, 1), leftMatrix);
+      const xLength = Math.hypot(xPoint.x - left.x, xPoint.z - left.z);
+      const zLength = Math.hypot(zPoint.x - left.x, zPoint.z - left.z);
+
+      const trigger = {
+        x: (left.x + right.x) / 2,
+        z: -(left.z + right.z) / 2,
+        axisX: { x: (xPoint.x - left.x) / xLength, z: -(xPoint.z - left.z) / xLength },
+        axisZ: { x: (zPoint.x - left.x) / zLength, z: -(zPoint.z - left.z) / zLength },
+        halfX: NATIVE_DOOR.halfSize * xLength,
+        halfZ: NATIVE_DOOR.halfSize * zLength,
+      };
+
+      const occupants = new Set<string>();
+
+      if (group.left.node.active && group.right.node.active)
+        for (const actor of actors) if (overlapsDoor(trigger, actor)) occupants.add(actor.id);
+
+      const scale = group.motion.sync(occupants, dt);
+
+      for (const source of [group.left, group.right])
+        source.node.setScale(source.baseScale.x * scale, source.baseScale.y, source.baseScale.z);
     }
   }
 
@@ -171,7 +240,10 @@ export class StaticSceneRenderer {
     for (const source of this.sourceNodes) {
       if (!isValid(source.node, true)) continue;
 
-      if (source.bound) source.node.active = source.baseActive;
+      if (source.bound) {
+        source.node.active = source.baseActive;
+        source.node.setScale(source.baseScale);
+      }
 
       if (isValid(source.nativeRenderer, true) && source.originalMaterials)
         source.nativeRenderer.sharedMaterials = source.originalMaterials;
@@ -186,6 +258,7 @@ export class StaticSceneRenderer {
     for (const node of this.ownedNodes) if (isValid(node, true)) node.destroy();
 
     this.sourceNodes.length = 0;
+    this.doors.clear();
     this.ownedNodes.length = 0;
     this.groundBinding = null;
   }

@@ -1,0 +1,29 @@
+{
+  "范围": "只读审核 SlidingDoor.ts、StaticSceneRenderer.ts 的 syncDoors/closedDoorMatrix，以及 MiniMart.update 的 renderDt；未修改源码。",
+  "通过": [
+    "客户盒采用 yaw 对应逻辑 forward=(sin(yaw),cos(yaw))，正前偏移1.9087839126586914、halfX=.5、halfZ=3.0048227310180664；与 ActorRenderer 的 render yaw=180-yaw 和逻辑反Z一致。",
+    "大小店收银员按 datasetRoot 分支：小店与移动员工均6×6×6；大店收银员为3.799999237×4.900209427×2.57370472。",
+    "平铺双叶的关门基准矩阵重建固定触发盒：双叶pivot中点与原root水平中心仅有约2e-6误差，左叶坐标基与原门组坐标轴一致；活动scale不影响判距。",
+    "Editor父变换保留在矩阵中，触发轴和半尺寸跟随变换；原位旋转小店侧门被涵盖。",
+    "每个新增occupant重开，而非只零到一；最后退出才开始关门延迟；Open .112/1s、Close 1/2.5s+2.5s Delay、OutQuad参数一致。",
+    "MiniMart捕获原renderDt再截断经营dt，门同步吃renderDt，符合已解码DOTween全局时间独立设置。"
+  ],
+  "确证偏差": [
+    {
+      "位置": "SlidingDoorMotion.sync/start",
+      "现状": "最后一个occupant退出时start(close)立即替换未完成open，导致快速穿过时停在半开状态等待2.5s。",
+      "原版": "OpenDoor 先 DOKill 后创建open；CloseDoor只创建2.5s延迟的close，不DOKill。因此离开早于open结束时，open仍继续直到.112，再由延迟close关闭。",
+      "证据": [
+        "apk-door-evidence.json 中 nativeMethods 的 OpenDoor 0x20793ec",
+        "CloseDoor 0x2079458，只有DOScaleX+SetDelay，没有DOKill"
+      ],
+      "修正契约": "保留当前open并独立排队close；close延时结束才使用届时scale作为起点；任一新Enter清除所有活动和延迟补间，然后按当前scale重开。"
+    }
+  ],
+  "边界": "未操作浏览器；未增加未证实门导航碰撞；本审核基于现有两店导出内门节点，未要求新增尚未导出的扩建门。",
+  "修复复核": {
+    "状态": "已修复",
+    "实现": "pendingClose 独立排队，延迟期间继续 advance 当前开门；延迟结束读取当前scale启动关门；任何进入清掉待播关门。",
+    "回归": "gameplay/test-sliding-doors.cjs：快速穿门不会把开门补间冻结；原8项门回归全部通过。"
+  }
+}

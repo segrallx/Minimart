@@ -120,6 +120,7 @@ export class CheckoutRenderer {
       const slot = this.assets.presentation.anchors.customer.box;
       const target = this.actorRenderer.actorPoint(actor, slot.position);
 
+      this.factory.animatePackage?.(visual.box, checkout.phase, checkout.timer, state.time);
       this.factory.setPackageClosed(visual.box, late);
       visual.box.active = true;
 

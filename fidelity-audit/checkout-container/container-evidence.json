@@ -1,0 +1,346 @@
+{
+  "sourceVersion": "My Mini Mart APK 1.89.5",
+  "conclusion": "普通小店与大店 sceneType1 均应使用原 PackagingBox 纸箱；现有实现误用了仅 sceneType4 分支的 PackagingBasket 活动篮。此处的包装篮不是购买过程中手托商品或购物车。",
+  "selection": {
+    "normalSceneType": 1,
+    "basketSceneType": 4,
+    "smallMatCustomer": {
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24370
+      },
+      "boxValPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      }
+    },
+    "bigMatCustomers": [
+      {
+        "componentId": 41026,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      },
+      {
+        "componentId": 41027,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      },
+      {
+        "componentId": 41028,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      },
+      {
+        "componentId": 41029,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      },
+      {
+        "componentId": 41030,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      },
+      {
+        "componentId": 41031,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      },
+      {
+        "componentId": 41032,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      },
+      {
+        "componentId": 41033,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      },
+      {
+        "componentId": 41034,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      },
+      {
+        "componentId": 41035,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      },
+      {
+        "componentId": 41036,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      },
+      {
+        "componentId": 41037,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      },
+      {
+        "componentId": 41038,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      },
+      {
+        "componentId": 43244,
+        "boxPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24370
+        },
+        "boxValPrefab": {
+          "m_FileID": 8,
+          "m_PathID": 24371
+        }
+      }
+    ],
+    "bigGameManager": {
+      "componentId": 38260,
+      "boxPrefab": {
+        "m_FileID": 8,
+        "m_PathID": 24370
+      },
+      "boxValPrefab": {
+        "m_FileID": 8,
+        "m_PathID": 24371
+      }
+    },
+    "warning": "CashierController.boxPrefab 指向活动篮，但实际收银从 MatCustomer.box 取模型，不能用该静态字段代替实际选择链。"
+  },
+  "native": {
+    "MatCustomer.Awake": "0x20256b8: sceneType==4 selects +0xd0 boxValPrefab, otherwise +0xc8 boxPrefab; cloned object saved +0xd8",
+    "GameManager.GetPooledBox": "0x1f34938: sceneType==4 selects +0x178 boxValPrefab, otherwise +0x170 boxPrefab",
+    "CashierController.StartPackingToPaymentProcess": "0x206f670 reads MatCustomer.box+0xd8, not CashierController.boxPrefab",
+    "BoxController.CloseBox": "0x205cfe4 uses original Animator only when isUsingAnimator=true",
+    "BoxController.SwapBox": "0x205ce48 open inactive; 0x205ce5c closed active; no scaling"
+  },
+  "models": {
+    "box": {
+      "controllerId": 24370,
+      "prefabName": "PackagingBox",
+      "controller": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4059
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 4949278720
+        },
+        "m_Name": "",
+        "slotInputList": [],
+        "packingRate": 0.30000001192092896,
+        "boxAnimator": {
+          "m_FileID": 0,
+          "m_PathID": 9316
+        },
+        "closedBoxObj": {
+          "m_FileID": 0,
+          "m_PathID": 6539
+        },
+        "openBoxObj": {
+          "m_FileID": 0,
+          "m_PathID": 3354
+        },
+        "objectInputList": [],
+        "isUsingAnimator": true
+      },
+      "states": {
+        "open": {
+          "gameObjectId": 3354,
+          "gameObjectName": "packagingBox",
+          "meshId": 502,
+          "meshName": "packagingBox",
+          "vertices": 72,
+          "triangles": 36,
+          "material": "sharedassets0.assets:4",
+          "sourceMeshRawSHA256": "db1aef40cae57f532acdb56e37b97f30e896901a683c26892a1e385cc0b68f35"
+        },
+        "closed": {
+          "gameObjectId": 6539,
+          "gameObjectName": "packagingBox_Sealed",
+          "meshId": 879,
+          "meshName": "packagingBox_Sealed",
+          "vertices": 48,
+          "triangles": 28,
+          "material": "sharedassets0.assets:4",
+          "sourceMeshRawSHA256": "538d83206d4660e4971f056c069cbe1bc52620452e5a5730e3941e4ead4bdfe1"
+        }
+      }
+    },
+    "basket": {
+      "controllerId": 24371,
+      "prefabName": "PackagingBasket",
+      "controller": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4060
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 4949278720
+        },
+        "m_Name": "",
+        "slotInputList": [],
+        "packingRate": 0.30000001192092896,
+        "boxAnimator": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "closedBoxObj": {
+          "m_FileID": 0,
+          "m_PathID": 5826
+        },
+        "openBoxObj": {
+          "m_FileID": 0,
+          "m_PathID": 2734
+        },
+        "objectInputList": [],
+        "isUsingAnimator": false
+      },
+      "states": {
+        "open": {
+          "gameObjectId": 2734,
+          "gameObjectName": "packagingBasket",
+          "meshId": 910,
+          "meshName": "packagingBasket",
+          "vertices": 468,
+          "triangles": 556,
+          "material": "sharedassets0.assets:4",
+          "sourceMeshRawSHA256": "ed845fb40b68e092fe4c94dae839b96809759ff65d8147a3c21e7f7e7294e21b"
+        },
+        "closed": {
+          "gameObjectId": 5826,
+          "gameObjectName": "packagingBasket_Sealed",
+          "meshId": 538,
+          "meshName": "packagingBasket_Sealed",
+          "vertices": 270,
+          "triangles": 376,
+          "material": "sharedassets0.assets:4",
+          "sourceMeshRawSHA256": "9e1a9e0e77a488268e270af46883328fc962b5fdcea462ac3cb2f6e6fa0f7f69"
+        }
+      }
+    }
+  },
+  "animation": {
+    "animatorId": 9316,
+    "controllerId": 1188,
+    "opened": {
+      "clipId": 1077,
+      "duration": 0.6666666865348816,
+      "loop": true
+    },
+    "closing": {
+      "clipId": 1063,
+      "duration": 0.6000000238418579,
+      "loop": false
+    },
+    "closedGeometryIncludesTape": true,
+    "material": "原palette材质 sharedassets0.assets:4；胶带为封箱原mesh879的原UV区域，不是程序添加贴纸"
+  },
+  "visualEvidence": [
+    {
+      "path": "fidelity-audit/mobile-landscape-20261129/mobile-package-197.2s.png",
+      "origin": "/Users/yikangzhuo/Downloads/mmm-mobile.mp4",
+      "timeSeconds": 197.2,
+      "observation": "手机版原片为棕色矩形纸箱，顶面蓝色与绿色区域，中间浅色封箱胶带"
+    },
+    {
+      "path": "fidelity-audit/editor/actions/packageSide.jpg",
+      "origin": "本项目先前浏览器归档截图，非当前现场",
+      "observation": "旧实现是圆角活动篮容器，顶边分色，外形与手机原片纸箱不同"
+    }
+  ],
+  "supersedes": [
+    "fidelity-audit/full-run/checkout-presentation.md 的普通首店 PackagingBasket 模型来源结论",
+    "fidelity-audit/mobile-landscape-20261129/包裹核对.md 的原模型归属及篮体大小等同纸箱结论"
+  ],
+  "scope": "纠正模型选择及原封盖动画；不改变收银阶段经济和原模拟时序，不添加购物篮UI。",
+  "closingAppearance": {
+    "nativeClosingFrame": "fidelity-audit/mumu-comparison/native-20261129T171845-068667.png",
+    "nativeClosingCapturedAt": "2026-11-29T17:18:45.068667+08:00",
+    "nativeSealedFrame": "fidelity-audit/mumu-comparison/native-20261129T171845-245905.png",
+    "nativeSealedCapturedAt": "2026-11-29T17:18:45.245905+08:00",
+    "visualInspection": "已由 root 与 audio_tests 分别使用 view_image 实看：原版收银台封盖瞬间两块外侧翻盖同样呈大黑面，后一原帧已换为中央白胶带的封箱；与当前两店 closing 截图形态一致。",
+    "decision": "保留当前原始法线、轮廓、封盖动画和模型。不得采用去轮廓或改几何法线的美化方案。",
+    "discardedQaComparisons": "关闭轮廓和改轮廓几何法线只用于诊断，未写入产品源码；4张临时对照PNG已清除。"
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "fixture": "isolated mature trees and placement; flight is a frozen actual render moment, not natural progress",
+  "results": [
+    {
+      "scene": "store01-classic",
+      "setup": {
+        "scene": "store01-classic",
+        "fixture": "isolated mature tree and empty-hand placement; not natural game progress",
+        "id": "tomato1",
+        "start": {
+          "x": 6,
+          "z": -25
+        },
+        "target": {
+          "x": 16,
+          "z": -25
+        },
+        "stock": 3,
+        "inventory": [],
+        "nativeTrigger": true,
+        "viewport": [
+          844,
+          390
+        ],
+        "canvas": [
+          1688,
+          780
+        ]
+      },
+      "frames": [
+        {
+          "label": "before",
+          "capturedAt": "2026-11-29T09:17:40.677Z",
+          "file": "/Users/yikangzhuo/Source/MyMinimart/fidelity-audit/harvest/browser/store01-classic-before-1795943860677.png",
+          "state": {
+            "time": 0,
+            "inventory": [],
+            "moving": false,
+            "transfers": [],
+            "carryChildren": [],
+            "pickups": []
+          }
+        },
+        {
+          "label": "flight",
+          "capturedAt": "2026-11-29T09:17:41.069Z",
+          "file": "/Users/yikangzhuo/Source/MyMinimart/fidelity-audit/harvest/browser/store01-classic-flight-1795943861069.png",
+          "state": {
+            "time": 0.3338999999761582,
+            "inventory": [
+              "tomato",
+              "tomato"
+            ],
+            "moving": true,
+            "transfers": [
+              {
+                "kind": "pickup",
+                "product": "tomato",
+                "progress": 0.7968995357374976,
+                "active": true,
+                "position": {
+                  "x": 15.05209914621058,
+                  "y": 2.482384177050272,
+                  "z": 25.170167055672987
+                }
+              },
+              {
+                "kind": "pickup",
+                "product": "tomato",
+                "progress": 0.2090862143298612,
+                "active": true,
+                "position": {
+                  "x": 16.801583395882208,
+                  "y": 2.4049292021456763,
+                  "z": 25.252444760763098
+                }
+              }
+            ],
+            "carryChildren": [
+              {
+                "name": "tomato",
+                "active": false
+              },
+              {
+                "name": "tomato",
+                "active": false
+              }
+            ],
+            "pickups": [
+              {
+                "time": 0.2515,
+                "product": "tomato",
+                "from": "tomato1",
+                "to": "player"
+              },
+              {
+                "time": 0.31729999998211866,
+                "product": "tomato",
+                "from": "tomato1",
+                "to": "player"
+              }
+            ]
+          }
+        },
+        {
+          "label": "held",
+          "capturedAt": "2026-11-29T09:17:41.658Z",
+          "file": "/Users/yikangzhuo/Source/MyMinimart/fidelity-audit/harvest/browser/store01-classic-held-1795943861658.png",
+          "state": {
+            "time": 0.8833999999761583,
+            "inventory": [
+              "tomato",
+              "tomato",
+              "tomato"
+            ],
+            "moving": false,
+            "transfers": [],
+            "carryChildren": [
+              {
+                "name": "tomato",
+                "active": true
+              },
+              {
+                "name": "tomato",
+                "active": true
+              },
+              {
+                "name": "tomato",
+                "active": true
+              }
+            ],
+            "pickups": [
+              {
+                "time": 0.2515,
+                "product": "tomato",
+                "from": "tomato1",
+                "to": "player"
+              },
+              {
+                "time": 0.31729999998211866,
+                "product": "tomato",
+                "from": "tomato1",
+                "to": "player"
+              },
+              {
+                "time": 0.38319999995827686,
+                "product": "tomato",
+                "from": "tomato1",
+                "to": "player"
+              }
+            ]
+          }
+        }
+      ],
+      "errors": [],
+      "failedRequests": [],
+      "passed": true
+    },
+    {
+      "scene": "store01-big",
+      "setup": {
+        "scene": "store01-big",
+        "fixture": "isolated mature tree and empty-hand placement; not natural game progress",
+        "id": "Plant_Tomato",
+        "start": {
+          "x": -39.50648355484009,
+          "z": -48.929998397827156
+        },
+        "target": {
+          "x": -27.506483554840088,
+          "z": -48.929998397827156
+        },
+        "stock": 3,
+        "inventory": [],
+        "nativeTrigger": true,
+        "viewport": [
+          844,
+          390
+        ],
+        "canvas": [
+          1688,
+          780
+        ]
+      },
+      "frames": [
+        {
+          "label": "before",
+          "capturedAt": "2026-11-29T09:17:43.940Z",
+          "file": "/Users/yikangzhuo/Source/MyMinimart/fidelity-audit/harvest/browser/store01-big-before-1795943863940.png",
+          "state": {
+            "time": 0,
+            "inventory": [],
+            "moving": false,
+            "transfers": [],
+            "carryChildren": [],
+            "pickups": []
+          }
+        },
+        {
+          "label": "flight",
+          "capturedAt": "2026-11-29T09:17:44.348Z",
+          "file": "/Users/yikangzhuo/Source/MyMinimart/fidelity-audit/harvest/browser/store01-big-flight-1795943864348.png",
+          "state": {
+            "time": 0.3515,
+            "inventory": [
+              "tomato",
+              "tomato"
+            ],
+            "moving": true,
+            "transfers": [
+              {
+                "kind": "pickup",
+                "product": "tomato",
+                "progress": 0.7033382023827062,
+                "active": true,
+                "position": {
+                  "x": -30.577326731753605,
+                  "y": 2.6646176824693546,
+                  "z": 46.34908878635303
+                }
+              },
+              {
+                "kind": "pickup",
+                "product": "tomato",
+                "progress": 0.22794488027650395,
+                "active": true,
+                "position": {
+                  "x": -30.01886739948969,
+                  "y": 2.330073332937385,
+                  "z": 49.15674618796003
+                }
+              }
+            ],
+            "carryChildren": [
+              {
+                "name": "tomato",
+                "active": false
+              },
+              {
+                "name": "tomato",
+                "active": false
+              }
+            ],
+            "pickups": [
+              {
+                "time": 0.28320000001788137,
+                "product": "tomato",
+                "from": "Plant_Tomato",
+                "to": "player"
+              },
+              {
+                "time": 0.3333000000119209,
+                "product": "tomato",
+                "from": "Plant_Tomato",
+                "to": "player"
+              }
+            ]
+          }
+        },
+        {
+          "label": "held",
+          "capturedAt": "2026-11-29T09:17:44.937Z",
+          "file": "/Users/yikangzhuo/Source/MyMinimart/fidelity-audit/harvest/browser/store01-big-held-1795943864937.png",
+          "state": {
+            "time": 0.8847999999821183,
+            "inventory": [
+              "tomato",
+              "tomato",
+              "tomato"
+            ],
+            "moving": false,
+            "transfers": [],
+            "carryChildren": [
+              {
+                "name": "tomato",
+                "active": true
+              },
+              {
+                "name": "tomato",
+                "active": true
+              },
+              {
+                "name": "tomato",
+                "active": true
+              }
+            ],
+            "pickups": [
+              {
+                "time": 0.28320000001788137,
+                "product": "tomato",
+                "from": "Plant_Tomato",
+                "to": "player"
+              },
+              {
+                "time": 0.3333000000119209,
+                "product": "tomato",
+                "from": "Plant_Tomato",
+                "to": "player"
+              },
+              {
+                "time": 0.38479999998211856,
+                "product": "tomato",
+                "from": "Plant_Tomato",
+                "to": "player"
+              }
+            ]
+          }
+        }
+      ],
+      "errors": [],
+      "failedRequests": [],
+      "passed": true
+    }
+  ],
+  "visualReview": {
+    "method": "实际用view_image逐一打开两店before/flight/held共6张新截图",
+    "observations": [
+      "进入前玩家空手且成熟植株可见3枚番茄。",
+      "飞行帧实际启用2个原番茄交接节点，对应手部目标节点暂时隐藏，没有把背包数值误当已落手。",
+      "最终两店玩家均显示3枚番茄堆叠与MAX，植株无旧果实，飞行记录归零、3个持物节点全部可见。"
+    ],
+    "unexpectedVisualIssueFound": false
+  }
+}

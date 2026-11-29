@@ -1,0 +1,32 @@
+{
+  "sourceMaterial": {
+    "file": "sharedassets0.assets",
+    "pathID": 4,
+    "name": "aToon_Palette_Outline",
+    "_Cull": 2,
+    "_UseOutline": 1,
+    "_NormalsSource": 0,
+    "_OutlineWidth": 2
+  },
+  "scope": "已结束的只读诊断。原版同形黑面获得连续实拍证据，去轮廓及几何法线替换均不采用。",
+  "screenshots": {
+    "store01-classic": {
+      "runtime": "store01-classic-closing-late.png",
+      "carried": "store01-classic-carried.png"
+    },
+    "store01-big": {
+      "runtime": "store01-big-closing-late.png",
+      "carried": "store01-big-carried.png"
+    }
+  },
+  "diagnosis": "封盖末段部分法线与几何面方向不同可以解释黑壳显露，但原版同样存在对应大黑面；这不是可据当前证据修正的还原错误。不得用几何法线把原版短暂黑面美化掉。",
+  "nativeImages": [
+    "fidelity-audit/mumu-comparison/native-20261129T171845-068667.png",
+    "fidelity-audit/mumu-comparison/native-20261129T171845-245905.png"
+  ],
+  "rootDecision": "保留现有原始纸箱封盖及轮廓，拒绝去轮廓或法线美化；Root与audio_tests已分别实看连续原帧。",
+  "discardedComparisons": {
+    "disabledOutline": "仅QA关闭原轮廓，未写入源码，对照PNG已删除",
+    "geometricOutline": "仅QA替换轮廓偏移法线，未写入源码，对照PNG已删除"
+  }
+}

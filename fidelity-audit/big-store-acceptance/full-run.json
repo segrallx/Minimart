@@ -1,9 +1,9 @@
 {
-  "source": "最终唯一 npm run verify 中的 gameplay/test-big-store-full-playthrough.mjs",
-  "logSha256": "adf7eddafcdd9d2007b01d82670e60556db147149866e7260b2c778ec4a2aae1",
+  "source": "本轮 npm run verify 中的 gameplay/test-big-store-full-playthrough.mjs（包含番茄原触发盒修复）",
+  "logSha256": "cfaf2b0342765fa3911e8cb2165d626a04f2db4818c446083e049e7e3bacaf41",
   "validation": {
-    "tests": 228,
-    "passed": 228,
+    "tests": 250,
+    "passed": 250,
     "failed": 0,
     "skipped": 0,
     "bigStoreTestPassed": true,
@@ -15,7 +15,7 @@
   },
   "result": {
     "done": true,
-    "gameSeconds": 32550.79999966657,
+    "gameSeconds": 33419.79999970135,
     "configuredFacilities": 88,
     "activeFacilities": 86,
     "inactiveStationIds": [
@@ -26,11 +26,11 @@
     "jobPads": 27,
     "unlocked": 97,
     "hired": 27,
-    "served": 4687,
+    "served": 4795,
     "initialCollected": 20,
-    "earned": 44501,
+    "earned": 44504,
     "spent": 44518,
-    "money": 3,
+    "money": 6,
     "stocked": [
       "bread",
       "butter",

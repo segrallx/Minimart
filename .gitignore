@@ -73,6 +73,16 @@ node_modules/
 /fidelity-audit/original-runtime/
 /fidelity-audit/full-run/*before-service-timing.json
 /fidelity-audit/editor/runtime-fixture-snapshot.json
+# 本轮模拟器高频观测原帧留本机，只提交核对结论使用的七张唯一时间戳证据。
+/fidelity-audit/mumu-comparison/burst*/
+/fidelity-audit/mumu-comparison/native-*.png
+!/fidelity-audit/mumu-comparison/native-20261129T171013-879000.png
+!/fidelity-audit/mumu-comparison/native-20261129T171030-646663.png
+!/fidelity-audit/mumu-comparison/native-20261129T171037-968990.png
+!/fidelity-audit/mumu-comparison/native-20261129T171337-971382.png
+!/fidelity-audit/mumu-comparison/native-20261129T171344-103104.png
+!/fidelity-audit/mumu-comparison/native-20261129T171845-068667.png
+!/fidelity-audit/mumu-comparison/native-20261129T171845-245905.png
 # 一次性拆包探针留在本地；可维护导出工具统一放在 scripts 和 character-tools。
 /fidelity-audit/**/*.py
 /fidelity-audit/**/*.mjs

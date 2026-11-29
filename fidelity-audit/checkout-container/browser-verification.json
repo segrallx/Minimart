@@ -1,0 +1,83 @@
+{
+  "checkedAt": "2026-11-29T09:17:25.044Z",
+  "viewport": [
+    1280,
+    720
+  ],
+  "contextsIsolated": true,
+  "scenes": [
+    {
+      "scene": "store01-classic",
+      "sourcePrefab": "sharedassets1.assets:24370 BoxController PackagingBox",
+      "completion": {
+        "served": 1,
+        "revenue": 3,
+        "checkoutReleased": true,
+        "cashNotes": 3,
+        "exitMoved": true,
+        "customerStillInExit": "exit",
+        "naturalExitCompleted": false,
+        "cleanupMode": "explicit fixture removes any remaining exiting customer to verify real ActorRenderer and Cocos node destruction; not a full navigation acceptance"
+      },
+      "cleanup": {
+        "packageValid": false,
+        "dynamicMeshValid": false,
+        "outlineValid": false
+      },
+      "errors": []
+    },
+    {
+      "scene": "store01-big",
+      "sourcePrefab": "sharedassets1.assets:24370 BoxController PackagingBox",
+      "completion": {
+        "served": 1,
+        "revenue": 3,
+        "checkoutReleased": true,
+        "cashNotes": 3,
+        "exitMoved": true,
+        "customerStillInExit": "exit",
+        "naturalExitCompleted": false,
+        "cleanupMode": "explicit fixture removes any remaining exiting customer to verify real ActorRenderer and Cocos node destruction; not a full navigation acceptance"
+      },
+      "cleanup": {
+        "packageValid": false,
+        "dynamicMeshValid": false,
+        "outlineValid": false
+      },
+      "errors": []
+    }
+  ],
+  "runtimeChecks": {
+    "failedRequests": {
+      "store01-classic": 0,
+      "store01-big": 0
+    },
+    "pageErrors": {
+      "store01-classic": 0,
+      "store01-big": 0
+    }
+  },
+  "visualInspection": {
+    "performedWith": "view_image on both stores carried/closing screenshots",
+    "carried": "两店都可见棕色矩形纸箱、蓝绿顶面、中央浅色胶带；顾客双手接取与持箱姿态合理，不再是活动篮",
+    "closing": "两店封盖原状截图已与MuMu原版17:18:45.068667实拍对照，外侧翻盖同形大黑面属于原版短暂表现；随后纸箱切为带浅色胶带封箱。保持原状通过。",
+    "qaComparison": "去轮廓及几何法线替换均只用于QA诊断，原生连续帧已确认不采用，两种对照PNG已清除。",
+    "nativeClosingFrame": "fidelity-audit/mumu-comparison/native-20261129T171845-068667.png",
+    "nativeSealedFrame": "fidelity-audit/mumu-comparison/native-20261129T171845-245905.png",
+    "status": "accepted-with-original-native-closing-appearance"
+  },
+  "limits": "独立浏览器上下文及明确摆位的一笔真实收银流程；离场前段确有移动，后续为夹具清理以验证销毁，不声称自然经营通关或完整离店导航验收。",
+  "finalAcceptanceAt": "2026-11-29T09:20:22.243024+00:00",
+  "sourceFrozenSHA256": {
+    "character-tools/export_checkout_assets.py": "ebe9e747b89d1cc3e88309042b5bee8deddc810b653302d88076231cc8d1969c",
+    "cocos-first/assets/resources/mm/characters/checkout.json": "c5165fa65a14bff194fad2d5c277639ad44109d10ce2b00890f6eea9a68b14bd",
+    "cocos-first/assets/scripts/CheckoutPresentation.ts": "28491054008625a2d84ca752b1f3766bfc85eed8e4ddb6571e45bd4b5dbb50a6",
+    "cocos-first/assets/scripts/rendering/RenderAssets.ts": "c510e9de7a683bab5786f4dd9469902be1e26954d81d89bbac1b1db080576e95",
+    "cocos-first/assets/scripts/rendering/RenderableFactory.ts": "7a92a5d32086818cb71bce6955c8787ccfd792fdc09549998444867cc1c18652",
+    "cocos-first/assets/scripts/rendering/CheckoutRenderer.ts": "95792cc4186980988d353b2f3bee103e0a98a99f2c722cd77dbb0adf37dab83b",
+    "gameplay/test-checkout-container.mjs": "76d79a14d770797fb07398fc1b37dffc3ec5272c32ed4d3942539349b17650fb",
+    "gameplay/test-checkout-presentation.mjs": "998f2510bc4eb8776781283df01157a96d82b9eebc05e92123c40f7c65133ee7"
+  },
+  "sourceDecision": "包装资产和渲染源码冻结；原生黑面证据后的决定仅更新审核材料，没有再修改产品代码或重新构建。",
+  "previewNetwork": "8768 backlog修复重启后，两店最终严格failedRequests=[]及pageErrors=[]；先前服务连接复位记录留在store01-big-failed.json归档，不混为最后一次通过。"
+}

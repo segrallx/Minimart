@@ -1,0 +1,82 @@
+{
+  "版本": "APK 1.89.5 ARM64，level1 小店和 level21 大店",
+  "原始文件": {
+    "work/native/lib/arm64-v8a/libil2cpp.so": "cc1f53c9e3f45c6b7a1b2744fef99b7a86487b451e240f5497438d1fd24a6707",
+    "work/native/assets/bin/Data/Managed/Metadata/global-metadata.dat": "d75a1395987d2c0edec6aede6372dce1e3bfccc8858594559ddb08d62ff59b0d"
+  },
+  "证据": {
+    "指令": "player-pickup-native.json",
+    "序列化": "player-pickup-serialized.json",
+    "虚方法校验": "output-vtable.json",
+    "写入点": "pickup-flag-writers.json",
+    "碰撞体几何": "由 mobile_preview 并行导出 /tmp/minimart-tomato-geometry.json"
+  },
+  "规则": [
+    {
+      "结论": "Mat_Output 属于 layer 11；进入时附加到玩家输出列表末尾，未立即取货或重置计时。",
+      "方法": "PlayerController.OnTriggerEnter",
+      "rva": "0x209a5f4"
+    },
+    {
+      "结论": "两店序列化 pickupRate 与 dropOffRate 均为 float32 0.05000000074505806 秒。",
+      "组件": {
+        "level1": 24190,
+        "level21": 38265
+      }
+    },
+    {
+      "结论": "在任一输出碰撞体内，输出共享计时器 += deltaTime；达到 pickupRate 才开始尝试。满栈与空树不清零，成功取得一件后清零，不保留超额时间。",
+      "rva": [
+        "0x209c7a8-0x209c7dc",
+        "0x209ca3c-0x209ca88"
+      ]
+    },
+    {
+      "结论": "先逆序清除离玩家超过 30 世界单位的过期输出，再从输出进入顺序索引 0 开始尝试；遇到空输出继续后一个；第一份可用输出就绪时结束本帧收取。不是按 usePoint 距离排序。",
+      "rva": [
+        "0x209c7e0-0x209c8ec",
+        "0x209c91c-0x209c9ec"
+      ]
+    },
+    {
+      "结论": "虚方法校验：MatOutput 槽6即 RemoveLastObject，槽8即 GetObject；Human 槽68即 PickUp。GetObject 读该输出独立列表的最后一件，RemoveLastObject 同步从该列表移除，随后才调用玩家飞行动画/背包处理；多人依先执行 Update 的角色先得，不会让同一对象在飞行期间重复领取。",
+      "rva": [
+        "0x208db14",
+        "0x208da98",
+        "0x209ca3c-0x209ca74"
+      ]
+    },
+    {
+      "结论": "PickUp 入口只阻塞满容量或正在 DropOff 同步调用中的标志；不要求空手、不检查持物同类、不因上一件仍在飞行动画而阻塞。",
+      "rva": "0x209e0b8-0x209e0dc"
+    },
+    {
+      "结论": "输入与输出在同一次 Update 顺次执行：先输入投料，再现金，再产品输出。isDroppingOffObjects 在 DropOff 循环期间置 true，结束时置 false，不是输入触发区内持续为 true。正常一次 Update 可能先投料再收取。",
+      "rva": [
+        "0x209c4fc-0x209c578",
+        "0x209c7a8",
+        "0x20a7458",
+        "0x20a77a8"
+      ]
+    },
+    {
+      "结论": "退出一棵输出时从进入顺序列表移除该项；只要列表未空，不清空共享计时；最后一个输出退出才清 isOnOutputMat 和产品/现金收取计时。",
+      "rva": "0x209b17c-0x209b1d8"
+    },
+    {
+      "结论": "isControlTakenAway 或追贼模式时直接在自动输入/输出之前 return，输出计时不会推进；触发器仍在，可在锁解除后继续。",
+      "rva": "0x209c4c0-0x209c4fc"
+    },
+    {
+      "结论": "独立掉落物 layer 9 的 OnTriggerEnter 是另一条直接调用 PickUp 路径，不能用它推断 Mat_Output 首件立即。",
+      "rva": "0x209a5f4"
+    }
+  ],
+  "边界": [
+    "CheckHumanFinger(w2=true) 也可额外推进产品输出计时，但其触摸回调调用点本轮未确认，不把它强接到摇杆或移动逻辑。",
+    "每棵番茄的具体 Mat_Output 引用和碰撞盒世界矩阵由并行几何证据校验。",
+    "几何修复前的现实现使用 WorkerSlot/usePoint 半径 5.2；大店 WorkerSlot 可距树根超过5.2，导致站在树根也永不产生动作；小店则在原旋转方盒边角漏判。",
+    "本轮只读证据：未改经营源码、场景或资源；实现由 mobile_preview 负责。"
+  ],
+  "复现": "对 types-native.json 中上述 RVA 使用 Capstone ARM64 反汇编（offset=rva-0x4000）；使用 player-unitypy-typetree.json 对 level1/24190 与 level21/38265 read_typetree；metadata vtableMethods 是 header[36]，每槽编码 (value & 0x1fffffff)>>1 得 method index。"
+}

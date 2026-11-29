@@ -606,9 +606,11 @@ export class MiniMart extends Component {
     this.save();
   }
 
-  /** 按游戏时间推进普通输入、经营和场景，再更新跟随镜头；加速只用于独立 QA。 */
+  /** 经营使用限幅时差，原门补间保留真实渲染时差；加速只用于独立 QA。 */
   update(dt: number) {
     if (!this.ready) return;
+
+    const renderDt = dt;
 
     dt = Math.min(dt, 0.05);
 
@@ -648,7 +650,7 @@ export class MiniMart extends Component {
     this.hud.setUpgradeCameraHidden(!!this.storeCamera?.hidesUpgradeMenu);
     this.hud.setCameraTask(this.storeCamera?.currentTask);
     this.audio?.setPaused(s.paused);
-    this.sceneView.sync(s, this.simulation);
+    this.sceneView.sync(s, this.simulation, renderDt);
     const focus = this.unlockCamera.update(s.paused ? 0 : dt, s.player);
 
     if (this.unlockCamera.blocksMovement) {
