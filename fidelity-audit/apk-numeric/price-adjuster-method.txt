@@ -1,0 +1,61 @@
+
+### __Funflare.Scripts.RemoteConfigAdjuster.ItemPricesAdjuster {'index': 40401, 'name': 'Awake', 'token': 100669361, 'nargs': 0, 'returnType': 33261, 'rva': 33043548, 'offset': 33027164}
+0x1f8345c sub sp, sp, #0x30 
+0x1f83460 stp x30, x21, [sp, #0x10] 
+0x1f83464 stp x20, x19, [sp, #0x20] 
+0x1f83468 adrp x20, #0x4bf1000 
+0x1f8346c mov x19, x0 
+0x1f83470 ldrb w8, [x20, #0xa01] 
+0x1f83474 tbnz w8, #0, #0x1f83498 
+0x1f83478 adrp x0, #0x48d4000 
+0x1f8347c ldr x0, [x0, #0x648] 
+0x1f83480 bl #0x1daed30 
+0x1f83484 adrp x0, #0x48d4000 
+0x1f83488 ldr x0, [x0, #0x650] 
+0x1f8348c bl #0x1daed30 
+0x1f83490 mov w8, #1 
+0x1f83494 strb w8, [x20, #0xa01] 
+0x1f83498 ldr x20, [x19, #0x20] 
+0x1f8349c mov x0, xzr 
+0x1f834a0 str xzr, [sp, #8] 
+0x1f834a4 bl #0x1f4bcac __Funflare.Scripts.FunflareSceneUtil.SceneName
+0x1f834a8 cbz x20, #0x1f83544 
+0x1f834ac adrp x21, #0x48d4000 
+0x1f834b0 mov x1, x0 
+0x1f834b4 add x2, sp, #8 
+0x1f834b8 ldr x21, [x21, #0x648] 
+0x1f834bc mov x0, x20 
+0x1f834c0 mov x3, xzr 
+0x1f834c4 bl #0x1f79b44 __Funflare.Scripts.RemoteConfigsSO.ItemPricesRemoteConfigHolder.TryPriceConfigForSceneName
+0x1f834c8 tbz w0, #0, #0x1f834f8 
+0x1f834cc ldr x0, [sp, #8] 
+0x1f834d0 cbz x0, #0x1f83544 
+0x1f834d4 ldr x1, [x21] 
+0x1f834d8 bl #0x2d4087c 
+0x1f834dc ldr x20, [sp, #8] 
+0x1f834e0 tbz w0, #0, #0x1f834ec 
+0x1f834e4 cbnz x20, #0x1f83528 
+0x1f834e8 b #0x1f83544 
+0x1f834ec cbz x20, #0x1f83544 
+0x1f834f0 ldrb w8, [x20, #0x28] 
+0x1f834f4 cbnz w8, #0x1f83528 
+0x1f834f8 ldr x8, [x19, #0x20] 
+0x1f834fc cbz x8, #0x1f83544 
+0x1f83500 ldr x20, [x8, #0x18] 
+0x1f83504 cbz x20, #0x1f83544 
+0x1f83508 ldr x1, [x21] 
+0x1f8350c mov x0, x20 
+0x1f83510 bl #0x2d4087c 
+0x1f83514 tbnz w0, #0, #0x1f83528 
+0x1f83518 ldr x8, [sp, #8] 
+0x1f8351c cbz x8, #0x1f83544 
+0x1f83520 ldrb w8, [x8, #0x28] 
+0x1f83524 cbz w8, #0x1f83534 
+0x1f83528 mov x0, x20 
+0x1f8352c mov x1, xzr 
+0x1f83530 bl #0x1f7af5c __Funflare.Scripts.RemoteConfigsSO.RC_ItemPrices.ApplyRemoteConfig
+0x1f83534 ldp x20, x19, [sp, #0x20] 
+0x1f83538 ldp x30, x21, [sp, #0x10] 
+0x1f8353c add sp, sp, #0x30 
+0x1f83540 ret  
+0x1f83544 bl #0x1daefac 

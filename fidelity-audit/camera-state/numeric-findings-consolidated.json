@@ -1,0 +1,173 @@
+{
+  "source": "Original com.KisekiGames.smart1.89.5 APK; original Unity serialized assets and ARM64 IL2CPP, not remake README/video-derived values",
+  "player": {
+    "initialStackLevel": 0,
+    "initialCapacity": 3,
+    "capacityFormula": "min(currentStackLevel+3,7)",
+    "capacityUpgradePrices": [
+      15,
+      50,
+      250,
+      999
+    ],
+    "capacityUpgradeCount": 4,
+    "moveSpeed": 23,
+    "permanentSpeedUpgrades": 0,
+    "cashPickupRate": 0.0182,
+    "cashDropOffRate": 0.1,
+    "cashDelayDropOff": 0.3,
+    "itemPickupRate": 0.05,
+    "itemDropOffRate": 0.05,
+    "evidence": [
+      "player-serialized-decoded.json",
+      "upgrade-disassembly.txt",
+      "player-upgrade-limits.txt",
+      "player-upgrade-menu.txt"
+    ]
+  },
+  "upgradeGating": {
+    "legacyRankRequirements": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "legacyRankFormula": "playerLevelXP+1 >= rankRequirement[currentStackLevel]",
+    "legacyXPThresholdsFirst": [
+      9,
+      18,
+      27,
+      36,
+      45,
+      63,
+      5000000
+    ],
+    "legacyXPGrowthSource": "unresolved; do not invent XP or rank progress",
+    "activeDefaultUI": "RC_ImprovedUpgradesRemoteConfig.defaultValue IsConfigEnabled=true,IsActionZoneEnabled=true,IsNewUpgradeUIEnabled=true,CouponPrice=1",
+    "newPlayerMenu": "GetCashPrice=virtual slot25 GetWorkerStackUpgradePrice; UpgradeItem=slot44 UpgradeCarryingLimit; UpdateUI unlock state=slot31 IsUnlocked. No AbleToUpgradeBasedOnRank call.",
+    "newGate": "UpgradeMenuSlotUI.OverrideUpgradeButtonsActivation calls MartStarPathManager.IsUpgradeLocked, not legacy rank gate.",
+    "starPathDefault": "RC_StarPath_Store.defaultValues.IsActive=false; IsUpgradeLocked returnsfalse when IsStarPathActive=false. Same inactive default for Store_2/Store_3/Store-bigmart.",
+    "offlineDefaultConclusion": "Four cash capacity upgrades enabled subject to funds and upper limit; legacy rank must not permanently lock second upgrade. Actual remote overrides may differ.",
+    "evidence": [
+      "remote-config-decoded.json",
+      "new-player-upgrade-flow.txt",
+      "new-player-upgrade-purchase.txt",
+      "star-config-decoded.json",
+      "star-upgrade-gate.txt"
+    ]
+  },
+  "cash": {
+    "freshWallet": 0,
+    "noteAmount": 1,
+    "worldBoxSize": [
+      16,
+      8,
+      16
+    ],
+    "playerCapsuleRadius": 1,
+    "playerCapsuleHeight": 5.1,
+    "playerCapsuleCenter": [
+      0,
+      2.5,
+      0
+    ],
+    "planeOverlap": "max(abs(px-cx)-8,0)^2+max(abs(pz-cz)-8,0)^2 <= 1",
+    "nativeHumanPickUpInitialCash": "0x20a1efc",
+    "perItemCooldownInMethod": false,
+    "triggerChain": "PlayerHumanController.OnTriggerEnter(0x209cbf0) calls PlayerController.OnTriggerEnter(0x209a5f4); layer9 MyObject enum11 dispatches virtual HumanPickUpInitialCash; method checks already-moved flag before granting amount."
+  },
+  "customers": {
+    "navMeshSpeed": 10,
+    "navMeshRadius": 3,
+    "navMeshAcceleration": 100,
+    "navMeshAngularSpeed": 1000,
+    "authoredDemandCount": 61,
+    "authoredOrderSource": "Section1 Transform9109 child order (not pathID/name/numeric suffix order)",
+    "authoredOrdersFile": "customer-authored-demands-ordered.json",
+    "first19Products": "tomato only",
+    "selector": {
+      "currentDemandIndexInitial": 0,
+      "temporaryDemandIndexInitial": 0,
+      "basicDemandUpToIndex": 34,
+      "startProceduralFromIndex": 45,
+      "startCodeProceduralFromIndex": 61,
+      "temporary45Plus": "While current<61, draw authored temp index from [45,61).",
+      "helpFallback": "Unachievable customer fraction >=0.4 and currentDemandIndex>24: select authored [0,34), mark help demand.",
+      "normalCompletion": "currentDemandIndex increments in CompletedDemand reached from PickUpBox payment/box callback for normal achievable non-help order.",
+      "proceduralDistinctTypes": "Random.Range(1,min(availableTypeCount,5)+1), choose distinct withoutreplacement.",
+      "proceduralQuantities": "k3 or4: Random.Range(1,4), otherwise Random.Range(1,3).",
+      "quotaMeaning": "MyObject demandQuota controls aggregate demand pressure, not per-order random quantity bound."
+    },
+    "patience": {
+      "defaultEnabled": true,
+      "startingMart": 1,
+      "waitSeconds": 3,
+      "patienceSeconds": 10,
+      "start": "Update after enqueue at a shelf -> StartWaitTimer. Wait3s -> open progress bar; then10s timer.",
+      "notPerItemReset": true,
+      "resetPoints": [
+        "switch demanded product",
+        "DemandMet and proceed checkout",
+        "CompletedLoop",
+        "switch to a better shelf"
+      ],
+      "expiry": "Mark current timer complete; if active demand incomplete show angry face then GoToNext. RefreshRequiredDemandCount changes required=current product actually taken quantity. Continue remaining product / checkout if carrying goods / TurnBack if empty final product.",
+      "limit": "Unactivated shelf routing semantics not exhaustively verified; do not claim all unavailable orders universally leave after13s."
+    },
+    "evidence": [
+      "navmesh-agent-numerics.json",
+      "customer-demand-runtime.txt",
+      "customer-unavailable-path.txt",
+      "remote-config-decoded.json",
+      "customer-patience-disassembly.txt",
+      "customer-patience-coroutines.txt",
+      "customer-patience-xrefs.json",
+      "customer-patience-item-reset.txt"
+    ],
+    "trolley": {
+      "condition": "sum(customerDemand.objectTypeReqList)>limitToCarryByHand",
+      "limitToCarryByHand": 3,
+      "allEightSerializedCustomersSame": true,
+      "currentBubbleQtyNotSufficientForMultiProductOrder": true,
+      "probabilityOrCustomerTypeBranch": false,
+      "evidence": [
+        "customer-serialized-decoded.json",
+        "customer-demand-runtime.txt",
+        "trolley-demand-total.txt"
+      ]
+    }
+  },
+  "knownLimits": [
+    "No proof remote MartAlternateLayout was enabled in the reference video; existence/conditional code only.",
+    "Legacy XP growth source not found; new UI default path was separately verified to avoid false old-rank gate.",
+    "No original app fresh-start execution was performed by this read-only audit; fresh values are serialized/default/constructor/load-path evidence."
+  ],
+  "workers": {
+    "originalMovingWorkers": [
+      "ChefA",
+      "FarmerA",
+      "ShelfA",
+      "ShelfB"
+    ],
+    "serializedCurrentStackLevel": 0,
+    "serializedCurrentSpeedLevel": 0,
+    "serializedSpeed": 9,
+    "initialCapacity": 3,
+    "capacityFormula": "min(currentStackLevel+3,6); clamp stackLevel to3",
+    "speedPerLevel": [
+      9,
+      11,
+      13,
+      15
+    ],
+    "nativeSpeedTableAddress": "0xbaca7c (threefloat32 values9,11,13); level>=3 hardcoded15",
+    "speedRelativeToPlayer": false,
+    "cashiers": "CashierA/B use independent WorkerCashierController; no transport capacity/speed upgrade fields; fixed workstation role.",
+    "navMeshStaticCaution": "Movingworker static NavMeshAgent serialized speed7 differs from PlayerWorker runtime speed9; use runtime script values.",
+    "evidence": [
+      "worker-serialized-decoded.json",
+      "worker-base-parameters-native.txt",
+      "worker-initialization-native.txt"
+    ]
+  }
+}

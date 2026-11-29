@@ -1,0 +1,16 @@
+{
+  "result": "PASS full fresh-account ordinary-input playthrough; no injected money/items/unlocks",
+  "gameSeconds": 8257.70000002008,
+  "facilities": 31,
+  "hires": 6,
+  "buildPads": 34,
+  "served": 1008,
+  "earned": 8130,
+  "spent": 8140,
+  "money": 0,
+  "allSevenProductsStocked": true,
+  "routeTimeouts": 0,
+  "resourceReplans": 21,
+  "command": "node gameplay/test-full-playthrough.mjs",
+  "postNativeCashSchedulingCorrection": true
+}

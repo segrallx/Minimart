@@ -1,0 +1,58 @@
+import { _decorator, CCString, Component, Enum, Node, Vec3 } from 'cc';
+
+const { ccclass, property, menu } = _decorator;
+
+export enum UnlockPadKind {
+  Build = 0,
+  Hire = 1,
+}
+
+/** 前置条件采用普通节点引用，可在 Inspector 中手动拖放编辑。 */
+
+@ccclass('UnlockPadAuthoring')
+@menu('MiniMart/解锁地贴')
+export class UnlockPadAuthoring extends Component {
+  @property({ displayName: '地贴 ID' })
+  unlockId = '';
+
+  @property({ type: Enum(UnlockPadKind), displayName: '类型' })
+  kind = UnlockPadKind.Build;
+
+  @property({ displayName: '显示名称' })
+  label = '';
+
+  @property({ min: 0, step: 1, displayName: '解锁价格' })
+  cost = 0;
+
+  @property({
+    type: [Node],
+    displayName: '前置地贴',
+    tooltip: '把其他解锁地贴节点拖到此数组。所有前置均完成后开放；不允许循环。',
+  })
+  prerequisites: Node[] = [];
+
+  @property({
+    type: [CCString],
+    displayName: '解锁设施 ID',
+    tooltip: '此地贴解锁的设施，可填多个。扩地地贴保持原有列表。',
+  })
+  stationIds: string[] = [];
+
+  @property({
+    displayName: '员工职责',
+    tooltip: '招聘地贴使用 cashier（收银）/ shelf（补货）/ feed（饲养或加工），默认保持 APK 值。',
+  })
+  workerRole = '';
+
+  @property({ visible: false })
+  originalNodeName = '';
+
+  @property({ visible: false })
+  baselinePosition = new Vec3();
+
+  /** 给招聘 ID 加前缀，避免与同名建造地贴冲突。 */
+
+  get key(): string {
+    return this.kind === UnlockPadKind.Hire ? `job:${this.unlockId}` : this.unlockId;
+  }
+}

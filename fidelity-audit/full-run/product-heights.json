@@ -1,0 +1,20 @@
+{
+  "source": "APK1.89.5 MyObjectManager level1 component24188 inputItemPrefab serializedOffset48 points to external6/sharedassets1 component18144 Input_Item",
+  "field": "MyObjectController.objectHeight nativeOffset0x40 serializedOffset40",
+  "height": 1.2999999523162842,
+  "products": {
+    "tomato": 1.2999999523162842,
+    "wheat": 1.2999999523162842,
+    "egg": 1.2999999523162842,
+    "milk": 1.2999999523162842,
+    "sauce": 1.2999999523162842,
+    "flour": 1.2999999523162842,
+    "bread": 1.2999999523162842
+  },
+  "runtimeEvidence": "SetType RVA0x2092838 updates object enum and mesh only. Worker.Update RVA0x20ac2b4 reads objectHeight at0x20acc90 and stores previousHeightObject; next stack placement carryingCount * previousHeightObject.",
+  "evidenceFiles": [
+    "product-height-components.json",
+    "product-height-and-popups.txt",
+    "interaction-methods.txt"
+  ]
+}

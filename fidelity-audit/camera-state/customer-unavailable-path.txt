@@ -1,0 +1,274 @@
+
+### .CustomerAgentController {'index': 37119, 'name': 'GetTheNextObjectTypeAndGo', 'token': 100666079, 'nargs': 0, 'returnType': 33261, 'rva': 34020600, 'offset': 34004216}
+0x2071cf8 str x30, [sp, #-0x30]! 
+0x2071cfc stp x22, x21, [sp, #0x10] 
+0x2071d00 stp x20, x19, [sp, #0x20] 
+0x2071d04 adrp x20, #0x4bf2000 
+0x2071d08 adrp x22, #0x48cc000 
+0x2071d0c mov x19, x0 
+0x2071d10 ldrb w8, [x20, #0x3c7] 
+0x2071d14 ldr x22, [x22, #0x528] 
+0x2071d18 tbnz w8, #0, #0x2071d3c 
+0x2071d1c adrp x0, #0x48db000 
+0x2071d20 ldr x0, [x0, #0x7c0] 
+0x2071d24 bl #0x1daed30 
+0x2071d28 adrp x0, #0x48cc000 
+0x2071d2c ldr x0, [x0, #0x528] 
+0x2071d30 bl #0x1daed30 
+0x2071d34 mov w8, #1 
+0x2071d38 strb w8, [x20, #0x3c7] 
+0x2071d3c ldr x0, [x22] 
+0x2071d40 mov x20, x19 
+0x2071d44 ldr x21, [x20, #0xb8]! 
+0x2071d48 ldr w8, [x0, #0xe4] 
+0x2071d4c cbnz w8, #0x2071d54 
+0x2071d50 bl #0x1daee80 
+0x2071d54 mov x0, x21 
+0x2071d58 mov x1, xzr 
+0x2071d5c mov x2, xzr 
+0x2071d60 bl #0x4371838 UnityEngine.Object.op_Equality
+0x2071d64 tbz w0, #0, #0x2071d8c 
+0x2071d68 adrp x8, #0x48db000 
+0x2071d6c mov x0, x19 
+0x2071d70 ldr x8, [x8, #0x7c0] 
+0x2071d74 ldr x1, [x8] 
+0x2071d78 bl #0x23d7640 
+0x2071d7c mov x1, x0 
+0x2071d80 str x0, [x19, #0xb8] 
+0x2071d84 mov x0, x20 
+0x2071d88 bl #0x1daecd4 
+0x2071d8c ldr x0, [x20] 
+0x2071d90 cbz x0, #0x2071e50 
+0x2071d94 mov x1, xzr 
+0x2071d98 bl #0x20266b4 .MatCustomer.GetNextObjectTypeDemand
+0x2071d9c str w0, [x19, #0x12c] 
+0x2071da0 mov x0, x19 
+0x2071da4 strb wzr, [x19, #0x109] 
+0x2071da8 bl #0x207164c .CustomerAgentController.DequeueShelfList
+0x2071dac ldr x0, [x19, #0xa0] 
+0x2071db0 cbz x0, #0x2071e50 
+0x2071db4 ldr w1, [x19, #0x12c] 
+0x2071db8 mov x2, xzr 
+0x2071dbc bl #0x1f42538 .ShelfManager.HasMoreThanOneShelfOfType
+0x2071dc0 tbz w0, #0, #0x2071ddc 
+0x2071dc4 ldr x0, [x19, #0xa0] 
+0x2071dc8 cbz x0, #0x2071e50 
+0x2071dcc ldr w1, [x19, #0x12c] 
+0x2071dd0 mov x2, xzr 
+0x2071dd4 bl #0x1f42620 .ShelfManager.AllHasSameAmountOfItemOfType
+0x2071dd8 tbz w0, #0, #0x2071e34 
+0x2071ddc ldr x0, [x19, #0xa0] 
+0x2071de0 cbz x0, #0x2071e50 
+0x2071de4 ldr w1, [x19, #0x12c] 
+0x2071de8 mov x2, xzr 
+0x2071dec bl #0x1f4234c .ShelfManager.GetShelfControllerForObjectType
+0x2071df0 mov x1, x0 
+0x2071df4 str x0, [x19, #0x110] 
+0x2071df8 add x0, x19, #0x110 
+0x2071dfc bl #0x1daecd4 
+0x2071e00 ldr x0, [x22] 
+0x2071e04 ldr x20, [x19, #0x110] 
+0x2071e08 ldr w8, [x0, #0xe4] 
+0x2071e0c cbnz w8, #0x2071e14 
+0x2071e10 bl #0x1daee80 
+0x2071e14 mov x0, x20 
+0x2071e18 mov x1, xzr 
+0x2071e1c mov x2, xzr 
+0x2071e20 bl #0x436e0b4 UnityEngine.Object.op_Inequality
+0x2071e24 tbz w0, #0, #0x2071e3c 
+0x2071e28 mov x0, x19 
+0x2071e2c bl #0x2071a7c .CustomerAgentController.RequestShelfSlot
+0x2071e30 b #0x2071e3c 
+0x2071e34 mov x0, x19 
+0x2071e38 bl #0x2071e54 .CustomerAgentController.RequestShelfWithTheMostItems
+0x2071e3c mov x0, x19 
+0x2071e40 ldp x20, x19, [sp, #0x20] 
+0x2071e44 ldp x22, x21, [sp, #0x10] 
+0x2071e48 ldr x30, [sp], #0x30 
+0x2071e4c b #0x2071ef4 .CustomerAgentController.StopTimersAndResetBar_PatienceTimer
+0x2071e50 bl #0x1daefac 
+
+### .CustomerAgentController {'index': 37158, 'name': 'TurnBack', 'token': 100666118, 'nargs': 0, 'returnType': 33261, 'rva': 34025988, 'offset': 34009604}
+0x2073204 stp x30, x21, [sp, #-0x20]! 
+0x2073208 stp x20, x19, [sp, #0x10] 
+0x207320c ldr s0, [x0, #0x16c] 
+0x2073210 mov x19, x0 
+0x2073214 fcmp s0, #0.0 
+0x2073218 b.eq #0x2073230 
+0x207321c mov x0, xzr 
+0x2073220 bl #0x437ad34 UnityEngine.Time.get_unscaledTime
+0x2073224 ldr s1, [x19, #0x16c] 
+0x2073228 fcmp s0, s1 
+0x207322c b.pl #0x2073240 
+0x2073230 ldr x0, [x19, #0x30] 
+0x2073234 cbz x0, #0x20732e0 
+0x2073238 ldr w1, [x19, #0x40] 
+0x207323c bl #0x207342c .CustomerManager.SpawnNewCustomer
+0x2073240 mov x0, x19 
+0x2073244 bl #0x207164c .CustomerAgentController.DequeueShelfList
+0x2073248 ldr x0, [x19, #0x100] 
+0x207324c cbz x0, #0x20732e0 
+0x2073250 ldr w1, [x19, #0x15c] 
+0x2073254 mov x2, xzr 
+0x2073258 bl #0x42f5afc 
+0x207325c mov w8, #1 
+0x2073260 mov x0, x19 
+0x2073264 strb w8, [x19, #0x108] 
+0x2073268 bl #0x2071ca0 .CustomerAgentController.JustStartedWalking
+0x207326c ldr x0, [x19, #0xb8] 
+0x2073270 cbz x0, #0x20732e0 
+0x2073274 mov x1, xzr 
+0x2073278 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x207327c cbz x0, #0x20732e0 
+0x2073280 mov w1, wzr 
+0x2073284 mov x2, xzr 
+0x2073288 bl #0x436f57c UnityEngine.GameObject.SetActive
+0x207328c ldr x20, [x19, #0xc8] 
+0x2073290 ldr x21, [x19, #0x30] 
+0x2073294 mov x0, x19 
+0x2073298 mov x1, xzr 
+0x207329c bl #0x436addc UnityEngine.Component.get_transform
+0x20732a0 cbz x0, #0x20732e0 
+0x20732a4 mov x1, xzr 
+0x20732a8 bl #0x437e530 UnityEngine.Transform.get_position
+0x20732ac cbz x21, #0x20732e0 
+0x20732b0 mov x0, x21 
+0x20732b4 bl #0x207351c .CustomerManager.GetExitPoint
+0x20732b8 cbz x20, #0x20732e0 
+0x20732bc mov x0, x20 
+0x20732c0 mov x1, xzr 
+0x20732c4 bl #0x42d90c8 
+0x20732c8 mov w8, #0xa 
+0x20732cc strb wzr, [x19, #0xac] 
+0x20732d0 str w8, [x19, #0xc0] 
+0x20732d4 ldp x20, x19, [sp, #0x10] 
+0x20732d8 ldp x30, x21, [sp], #0x20 
+0x20732dc ret  
+0x20732e0 bl #0x1daefac 
+
+### .CustomerAgentController {'index': 37159, 'name': 'GetTheNextObject', 'token': 100666119, 'nargs': 0, 'returnType': 33261, 'rva': 34027092, 'offset': 34010708}
+0x2073654 str x30, [sp, #-0x30]! 
+0x2073658 stp x22, x21, [sp, #0x10] 
+0x207365c stp x20, x19, [sp, #0x20] 
+0x2073660 adrp x20, #0x4bf2000 
+0x2073664 mov x19, x0 
+0x2073668 ldrb w8, [x20, #0x3d6] 
+0x207366c tbnz w8, #0, #0x2073690 
+0x2073670 adrp x0, #0x48db000 
+0x2073674 ldr x0, [x0, #0x7c0] 
+0x2073678 bl #0x1daed30 
+0x207367c adrp x0, #0x48cc000 
+0x2073680 ldr x0, [x0, #0x528] 
+0x2073684 bl #0x1daed30 
+0x2073688 mov w8, #1 
+0x207368c strb w8, [x20, #0x3d6] 
+0x2073690 mov x20, x19 
+0x2073694 ldr x0, [x20, #0xb8]! 
+0x2073698 cbz x0, #0x20737c0 
+0x207369c adrp x22, #0x48cc000 
+0x20736a0 mov x1, xzr 
+0x20736a4 ldr x22, [x22, #0x528] 
+0x20736a8 bl #0x2026c6c .MatCustomer.UpdateDemandIndex
+0x20736ac ldr x0, [x22] 
+0x20736b0 ldr x21, [x20] 
+0x20736b4 ldr w8, [x0, #0xe4] 
+0x20736b8 cbnz w8, #0x20736c0 
+0x20736bc bl #0x1daee80 
+0x20736c0 mov x0, x21 
+0x20736c4 mov x1, xzr 
+0x20736c8 mov x2, xzr 
+0x20736cc bl #0x4371838 UnityEngine.Object.op_Equality
+0x20736d0 tbz w0, #0, #0x20736f8 
+0x20736d4 adrp x8, #0x48db000 
+0x20736d8 mov x0, x19 
+0x20736dc ldr x8, [x8, #0x7c0] 
+0x20736e0 ldr x1, [x8] 
+0x20736e4 bl #0x23d7640 
+0x20736e8 mov x1, x0 
+0x20736ec str x0, [x19, #0xb8] 
+0x20736f0 mov x0, x20 
+0x20736f4 bl #0x1daecd4 
+0x20736f8 ldr x0, [x20] 
+0x20736fc cbz x0, #0x20737c0 
+0x2073700 mov x1, xzr 
+0x2073704 bl #0x20266b4 .MatCustomer.GetNextObjectTypeDemand
+0x2073708 str w0, [x19, #0x12c] 
+0x207370c mov x0, x19 
+0x2073710 strb wzr, [x19, #0x109] 
+0x2073714 bl #0x207164c .CustomerAgentController.DequeueShelfList
+0x2073718 ldr x0, [x19, #0xa0] 
+0x207371c cbz x0, #0x20737c0 
+0x2073720 ldr w1, [x19, #0x12c] 
+0x2073724 mov x2, xzr 
+0x2073728 bl #0x1f42538 .ShelfManager.HasMoreThanOneShelfOfType
+0x207372c tbz w0, #0, #0x2073748 
+0x2073730 ldr x0, [x19, #0xa0] 
+0x2073734 cbz x0, #0x20737c0 
+0x2073738 ldr w1, [x19, #0x12c] 
+0x207373c mov x2, xzr 
+0x2073740 bl #0x1f42620 .ShelfManager.AllHasSameAmountOfItemOfType
+0x2073744 tbz w0, #0, #0x20737a0 
+0x2073748 ldr x0, [x19, #0xa0] 
+0x207374c cbz x0, #0x20737c0 
+0x2073750 ldr w1, [x19, #0x12c] 
+0x2073754 mov x2, xzr 
+0x2073758 bl #0x1f4234c .ShelfManager.GetShelfControllerForObjectType
+0x207375c mov x1, x0 
+0x2073760 str x0, [x19, #0x110] 
+0x2073764 add x0, x19, #0x110 
+0x2073768 bl #0x1daecd4 
+0x207376c ldr x0, [x22] 
+0x2073770 ldr x20, [x19, #0x110] 
+0x2073774 ldr w8, [x0, #0xe4] 
+0x2073778 cbnz w8, #0x2073780 
+0x207377c bl #0x1daee80 
+0x2073780 mov x0, x20 
+0x2073784 mov x1, xzr 
+0x2073788 mov x2, xzr 
+0x207378c bl #0x436e0b4 UnityEngine.Object.op_Inequality
+0x2073790 tbz w0, #0, #0x20737a8 
+0x2073794 mov x0, x19 
+0x2073798 bl #0x2071a7c .CustomerAgentController.RequestShelfSlot
+0x207379c b #0x20737a8 
+0x20737a0 mov x0, x19 
+0x20737a4 bl #0x2071e54 .CustomerAgentController.RequestShelfWithTheMostItems
+0x20737a8 strb wzr, [x19, #0x1a8] 
+0x20737ac ldp x22, x21, [sp, #0x10] 
+0x20737b0 strb wzr, [x19, #0xad] 
+0x20737b4 ldp x20, x19, [sp, #0x20] 
+0x20737b8 ldr x30, [sp], #0x30 
+0x20737bc ret  
+0x20737c0 bl #0x1daefac 
+
+### .CustomerAgentController {'index': 37160, 'name': 'CheckSuitableShelfController', 'token': 100666120, 'nargs': 0, 'returnType': 33261, 'rva': 34023836, 'offset': 34007452}
+0x207299c stp x30, x19, [sp, #-0x10]! 
+0x20729a0 mov x19, x0 
+0x20729a4 ldr x0, [x0, #0xa0] 
+0x20729a8 cbz x0, #0x2072a14 
+0x20729ac ldr w1, [x19, #0x12c] 
+0x20729b0 mov x2, xzr 
+0x20729b4 bl #0x1f42538 .ShelfManager.HasMoreThanOneShelfOfType
+0x20729b8 tbz w0, #0, #0x2072a0c 
+0x20729bc ldr x0, [x19, #0xa0] 
+0x20729c0 cbz x0, #0x2072a14 
+0x20729c4 ldr w1, [x19, #0x12c] 
+0x20729c8 mov x2, xzr 
+0x20729cc bl #0x1f42620 .ShelfManager.AllHasSameAmountOfItemOfType
+0x20729d0 tbnz w0, #0, #0x2072a0c 
+0x20729d4 ldr x0, [x19, #0xb8] 
+0x20729d8 cbz x0, #0x2072a14 
+0x20729dc mov x1, xzr 
+0x20729e0 bl #0x2026a54 .MatCustomer.IsActiveDemandCompleted
+0x20729e4 tbnz w0, #0, #0x2072a0c 
+0x20729e8 mov x0, x19 
+0x20729ec bl #0x207164c .CustomerAgentController.DequeueShelfList
+0x20729f0 mov x0, x19 
+0x20729f4 bl #0x2071e54 .CustomerAgentController.RequestShelfWithTheMostItems
+0x20729f8 ldrb w8, [x19, #0x1a9] 
+0x20729fc cbz w8, #0x2072a0c 
+0x2072a00 mov x0, x19 
+0x2072a04 ldp x30, x19, [sp], #0x10 
+0x2072a08 b #0x2071ef4 .CustomerAgentController.StopTimersAndResetBar_PatienceTimer
+0x2072a0c ldp x30, x19, [sp], #0x10 
+0x2072a10 ret  
+0x2072a14 bl #0x1daefac 

@@ -1,0 +1,500 @@
+import { copy, clamp } from './SimulationMath.ts';
+import type { SimulationContext, SimulationState } from './SimulationTypes.ts';
+import { normalizeOwnerUpgrades, FACTORY_SPEEDS } from '../UpgradeRules.ts';
+
+interface StorageAdapter {
+  setItem(key: string, value: string): void;
+  getItem(key: string): string | null;
+}
+
+/** 保存动态经营进度，并按当前关卡重建静态布局和依赖关系。 */
+export class PersistenceSystem {
+  game: SimulationContext;
+
+  /** 接入当前关卡的共享模拟状态，使存档可重绑编辑后的静态配置。 */
+  constructor(game: SimulationContext) {
+    this.game = game;
+  }
+
+  /** 序列化动态进度、随机序列和布局指纹，以便确定性继续经营。 */
+  serialize(): string {
+    const game = this.game;
+
+    return JSON.stringify({
+      format: 'minimart-first-cocos',
+      version: 1,
+      levelId: game.levelDefinition.id,
+      layoutHash: this.layoutHash(),
+      state: game.state,
+      random: game._seed,
+      nextId: game._nextId,
+      nextCoinId: game._nextCoinId,
+      spawnClock: game._spawnClock,
+      config: game.config,
+    });
+  }
+
+  /** 通过存储适配器写入存档；不可用或写入失败时返回失败而不中断游戏。 */
+  save(storage: StorageAdapter, key: any = 'minimart-first-cocos-v1'): boolean {
+    if (!storage?.setItem) return false;
+
+    try {
+      storage.setItem(key, this.serialize());
+
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /** 对影响寻路和任务绑定的静态布局计算指纹，不把库存等经营进度纳入。 */
+  private layoutHash(): string {
+    const definition = this.game.levelDefinition;
+
+    const json = JSON.stringify({
+      navigation: definition.navigation,
+      facilityTransforms: definition.facilityTransforms,
+      customerExits: definition.customerExits,
+      customerActivationSlots: definition.customerActivationSlots,
+      stations: definition.stations.map(
+        /** 提取设施位置与交互槽位，检测编辑器布局变化对旧路径的影响。 */ (station) => ({
+          id: station.id,
+          x: station.x,
+          z: station.z,
+          width: station.width,
+          depth: station.depth,
+          use: station.usePoint,
+          input: station.inputPoint,
+          output: station.outputPoint,
+          customer: station.customerSlots,
+          queue: station.queueSlots,
+        }),
+      ),
+      jobs: definition.jobs.map(
+        /** 提取岗位职责和设施绑定，检测旧员工任务是否需要重新绑定。 */ (job) => ({
+          id: job.id,
+          role: job.role,
+          products: job.products,
+          stations: job.stations,
+        }),
+      ),
+    });
+
+    let hash = 2166136261;
+
+    for (let i = 0; i < json.length; i++)
+      hash = Math.imul(hash ^ json.charCodeAt(i), 16777619) >>> 0;
+
+    return hash.toString(16);
+  }
+
+  /** 先校验存档结构与标识，再恢复动态进度并以当前关卡重建静态布局和依赖。 */
+  load(data: unknown): boolean {
+    const game = this.game,
+      definition = game.levelDefinition;
+
+    try {
+      const save = typeof data === 'string' ? JSON.parse(data) : (data as any);
+      const state = save?.state;
+
+      if (
+        save?.format !== 'minimart-first-cocos' ||
+        save.version !== 1 ||
+        !state ||
+        !Array.isArray(state.stations)
+      )
+        return false;
+
+      if (
+        !Number.isFinite(state.money) ||
+        state.money < 0 ||
+        !Number.isInteger(state.stage) ||
+        state.stage < 0 ||
+        state.stage > definition.stages.length
+      )
+        return false;
+
+      if (
+        state.stations.length !== definition.stations.length ||
+        !Array.isArray(state.player?.inventory)
+      )
+        return false;
+
+      if (
+        !['unlockedStages', 'hired', 'customers', 'workers', 'cashPickups', 'upgradePads'].every(
+          /** 确认后续恢复流程依赖的集合均为数组，拒绝缺损存档。 */ (key) =>
+            Array.isArray(state[key]),
+        ) ||
+        !state.upgrades ||
+        !state.stats
+      )
+        return false;
+
+      if (
+        !Number.isFinite(state.player.x) ||
+        !Number.isFinite(state.player.z) ||
+        !Number.isFinite(state.player.capacity) ||
+        state.player.capacity < 1
+      )
+        return false;
+
+      const products = new Set(['tomato', 'wheat', 'egg', 'milk', 'sauce', 'flour', 'bread']);
+
+      if (
+        state.player.inventory.some(
+          /** 拒绝背包中当前规则不支持的商品，避免恢复后出现未知库存。 */ (product: string) =>
+            !products.has(product),
+        )
+      )
+        return false;
+
+      if (
+        state.unlockedStages.some(
+          /** 查找存档中已不属于当前关卡的解锁阶段。 */ (id: string) =>
+            !definition.stages.some(
+              /** 按标识核对当前关卡仍存在该解锁阶段。 */ (stage) => stage.id === id,
+            ),
+        ) ||
+        new Set(state.unlockedStages).size !== state.unlockedStages.length ||
+        state.stage !== state.unlockedStages.length
+      )
+        return false;
+
+      if (
+        state.hired.some(
+          /** 查找当前关卡已不再提供的已雇佣岗位。 */ (id: string) =>
+            !definition.jobs.some(/** 按标识核对当前关卡仍存在该岗位。 */ (job) => job.id === id),
+        )
+      )
+        return false;
+
+      const expected = new Set(
+        definition.stations.map(
+          /** 收集当前设施标识，作为存档设施完整性校验的待匹配集合。 */ (station) => station.id,
+        ),
+      );
+
+      if (
+        state.stations.some(
+          /** 逐项消耗合法设施标识，重复或未知标识都会使存档无效。 */ (station: { id: string }) =>
+            !expected.delete(station.id),
+        ) ||
+        expected.size
+      )
+        return false;
+
+      const layoutChanged =
+        save.layoutHash !== undefined
+          ? save.layoutHash !== this.layoutHash()
+          : state.stations.some(
+              /** 兼容无布局指纹的旧存档，比较关键位置来判断是否必须重建路线。 */ (
+                previous: any,
+              ) => {
+                const next = definition.stations.find(
+                  /** 为旧存档设施找到同标识的当前静态定义。 */ (station) =>
+                    station.id === previous.id,
+                );
+
+                return (
+                  next.x !== previous.x ||
+                  next.z !== previous.z ||
+                  JSON.stringify(next.usePoint) !== JSON.stringify(previous.usePoint) ||
+                  JSON.stringify(next.customerSlots) !== JSON.stringify(previous.customerSlots)
+                );
+              },
+            );
+
+      const rebindWorkers: any[] = [];
+
+      game.state = copy(state);
+      const loaded = game.state;
+
+      // 剩余初始现金保留身份，位置和金额使用当前编辑配置。
+      const remainingCash = new Set(
+        Array.isArray(state.initialCash)
+          ? state.initialCash.map(
+              /** 保留未领取初始现金的身份，不沿用存档中可能过期的摆放参数。 */ (cash: {
+                id: string;
+              }) => cash.id,
+            )
+          : [],
+      );
+
+      loaded.initialCash = definition.initialCash
+        .filter(
+          /** 仅恢复尚未领取的初始现金，金额和位置仍以当前关卡定义为准。 */ (cash) =>
+            remainingCash.has(cash.id),
+        )
+        .map(/** 复制当前现金定义，避免领取时修改关卡源数据。 */ (cash) => ({ ...cash }));
+
+      loaded.upgradePads = [];
+
+      loaded.playerLevelXP = Number.isFinite(loaded.playerLevelXP)
+        ? Math.max(0, loaded.playerLevelXP)
+        : 0;
+
+      loaded.upgrades.speed = 0;
+      loaded.upgrades.capacity = Math.min(loaded.upgrades.capacity, 4);
+      loaded.currentDemandIndex = loaded.currentDemandIndex || 0;
+      loaded.temporaryDemandIndex = loaded.temporaryDemandIndex || 0;
+
+      loaded.unlockedStages = Array.from(
+        new Set([...loaded.unlockedStages, ...definition.initialUnlockedStages]),
+      );
+
+      loaded.stage = loaded.unlockedStages.length;
+      const activated = new Set(loaded.unlockedStages);
+
+      for (const station of definition.stations) {
+        const owner = definition.stages.find(
+          /** 根据可编辑的设施归属关系查找解锁阶段，不依赖阶段和设施同名。 */ (stage) =>
+            stage.stations.includes(station.id),
+        );
+
+        if (owner && activated.has(owner.id)) activated.add(station.id);
+      }
+
+      if (!Array.isArray(loaded.customerActivatedSlots))
+        loaded.customerActivatedSlots = definition.customerActivationSlots
+          .filter(
+            /** 筛选所属阶段或设施已经激活的顾客出生槽。 */ (slot) => activated.has(slot.stage),
+          )
+          .map(/** 记录已激活出生槽的标识，用于兼容旧存档的顾客解锁进度。 */ (slot) => slot.id);
+
+      const defaults = game._createStations();
+
+      for (const station of loaded.stations) {
+        const source = defaults.find(
+          /** 为存档设施找到重建后的默认设施，以覆盖旧静态配置并保留动态字段。 */ (candidate: {
+            id: string;
+          }) => candidate.id === station.id,
+        );
+
+        const dynamic: Record<string, any> = {};
+
+        for (const key of [
+          'stock',
+          'regrow',
+          'inputs',
+          'processing',
+          'processingProgress',
+          'queue',
+          'progress',
+          'currentFactoryLevel',
+          'currentFactorySpeedLevel',
+          'checkout',
+        ]) {
+          if (station[key] !== undefined) dynamic[key] = copy(station[key]);
+        }
+
+        Object.assign(station, copy(source), dynamic);
+
+        station.active = station.unlocked =
+          definition.stages.some(
+            /** 依据当前设施归属及已解锁阶段恢复启用状态，兼容手动编辑的解锁链。 */ (stage) =>
+              stage.stations.includes(station.id) && loaded.unlockedStages.includes(stage.id),
+          ) ||
+          (!definition.stages.some(
+            /** 识别当前未归属任何解锁阶段的设施，使其沿用关卡默认启用状态。 */ (stage) =>
+              stage.stations.includes(station.id),
+          ) &&
+            !!source.active);
+
+        // 归一化前先按当前基础配置推导有效升级时长，
+        // 使正在加工的进度保留已消耗秒数，而不沿用旧存档的过期时长。
+        if (station.recipe)
+          station.duration = Math.fround(
+            source.duration /
+              Math.fround(
+                FACTORY_SPEEDS[clamp(Math.trunc(station.currentFactorySpeedLevel || 0), 0, 4)],
+              ),
+          );
+      }
+
+      for (const worker of loaded.workers) {
+        const job = definition.jobs.find(
+          /** 按岗位标识读取当前职责配置，覆盖旧存档中的岗位静态字段。 */ (candidate) =>
+            candidate.id === worker.jobId,
+        );
+
+        if (job) {
+          for (const key of ['name', 'role', 'products', 'stations'])
+            if (job[key] !== undefined) worker[key] = copy(job[key]);
+        }
+
+        if (worker.role === 'cashier') {
+          delete worker.capacity;
+          delete worker.speed;
+          delete worker.currentStackLevel;
+          delete worker.currentSpeedLevel;
+        } else {
+          worker.currentStackLevel = clamp(Math.trunc(worker.currentStackLevel || 0), 0, 3);
+          worker.currentSpeedLevel = clamp(Math.trunc(worker.currentSpeedLevel || 0), 0, 3);
+          worker.capacity = Math.min(worker.currentStackLevel + 3, 6);
+          worker.speed = [9, 11, 13, 15][worker.currentSpeedLevel];
+        }
+
+        if (layoutChanged) {
+          worker.target = null;
+          worker.path = [];
+          rebindWorkers.push(worker);
+        }
+
+        if (worker.delivery) {
+          const destination = game.station(worker.delivery.id);
+
+          if (destination)
+            worker.delivery.point = copy(
+              destination.kind === 'shelf' ? destination.usePoint : destination.inputPoint,
+            );
+          else worker.delivery = null;
+        }
+      }
+
+      game._seed = save.random >>> 0;
+      game._nextId = save.nextId || 1;
+      game._nextCoinId = save.nextCoinId || 1;
+      game._spawnClock = save.spawnClock || 1;
+      game._resetTransientState();
+      game.obstacles = game.navigation.buildObstacles();
+
+      if (!game.isWalkable(loaded.player.x, loaded.player.z)) {
+        const safe = game._nearestFree(loaded.player);
+
+        loaded.player.x = safe.x;
+        loaded.player.z = safe.z;
+      }
+
+      for (const worker of loaded.workers)
+        if (!game.isWalkable(worker.x, worker.z)) {
+          const safe = game._nearestFree(worker);
+
+          worker.x = safe.x;
+          worker.z = safe.z;
+        }
+
+      for (const worker of rebindWorkers) {
+        if (worker.task) {
+          const source = game.station(worker.task.source),
+            destination = game.station(worker.task.dest);
+
+          if (!destination || (worker.task.phase === 'fetch' && !source)) worker.task = null;
+          else {
+            worker.task.point = copy(
+              worker.task.phase === 'fetch'
+                ? source.usePoint
+                : destination.kind === 'shelf'
+                  ? destination.usePoint
+                  : destination.inputPoint,
+            );
+
+            if (worker.task.phase === 'fetch')
+              worker.task.delivery = copy(
+                destination.kind === 'shelf' ? destination.usePoint : destination.inputPoint,
+              );
+
+            game._go(worker, game._nearestFree(worker.task.point));
+          }
+        }
+      }
+
+      if (
+        !loaded.stations.some(
+          /** 确认至少有启用货架可供购物，否则清理失去经营场所的顾客。 */ (station) =>
+            station.active && station.kind === 'shelf',
+        )
+      ) {
+        loaded.customers = [];
+
+        for (const station of loaded.stations.filter(
+          /** 找出需要清空失效顾客队列和结账状态的收银台。 */ (station) =>
+            station.kind === 'cashier',
+        )) {
+          station.queue = [];
+          station.progress = 0;
+          station.checkout = null;
+        }
+
+        loaded.temporaryDemandIndex = loaded.currentDemandIndex;
+      }
+
+      for (const cashier of loaded.stations.filter(
+        /** 逐个恢复收银台的队列容量约束和现金堆布局。 */ (station) => station.kind === 'cashier',
+      )) {
+        const overflow = cashier.queue.splice(cashier.queueSlots.length);
+
+        for (const id of overflow) {
+          const customer = loaded.customers.find(
+            /** 找到溢出排队槽的顾客，使其重新等待空位。 */ (customer) => customer.id === id,
+          );
+
+          if (customer) {
+            customer.phase = 'checkout-wait';
+            customer.wait = 0;
+            customer.path = [];
+          }
+        }
+
+        game._cashSlotLayout(cashier);
+      }
+
+      for (const customer of loaded.customers) {
+        if (customer.phase === 'browse' || (layoutChanged && customer.phase === 'waiting'))
+          game._selectShelf(customer);
+        else if (customer.phase === 'queue') {
+          customer.target = null;
+          game._queueTarget(customer, game.station(customer.cashier));
+        } else if (layoutChanged && customer.phase === 'checkout') {
+          const cashier = game.station(customer.cashier),
+            slot = cashier?.queueSlots[0];
+
+          if (slot) {
+            customer.x = slot.x;
+            customer.z = slot.z;
+            customer.path = [];
+            customer.target = null;
+          }
+        } else if (layoutChanged && customer.phase === 'exit')
+          game._go(customer, game._exitPoint(customer));
+        else if (layoutChanged && customer.phase === 'entering') {
+          const slot = definition.customerActivationSlots.find(
+            /** 为正在入场的顾客找到当前出生槽，跟随编辑后的初始位置。 */ (slot) =>
+              slot.id === customer.populationSlot,
+          );
+
+          if (slot) {
+            customer.x = slot.initialPosition.x;
+            customer.z = slot.initialPosition.z;
+
+            if (slot.initialPosition.y !== undefined) customer.y = slot.initialPosition.y;
+          }
+        }
+      }
+
+      normalizeOwnerUpgrades(game);
+      game._syncUpgradePads();
+
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /** 读取指定存档并走统一校验恢复流程，存储异常时安全返回失败。 */
+  restore(storage: StorageAdapter, key: any = 'minimart-first-cocos-v1'): boolean {
+    try {
+      return this.load(storage?.getItem(key));
+    } catch {
+      return false;
+    }
+  }
+
+  /** 深拷贝状态、交互和配置供诊断使用，防止调用方直接修改运行状态。 */
+  snapshot(): SimulationState {
+    return copy({
+      ...this.game.state,
+      interaction: this.game.interaction,
+      config: this.game.config,
+    });
+  }
+}

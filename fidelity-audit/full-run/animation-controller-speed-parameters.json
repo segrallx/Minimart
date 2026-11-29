@@ -1,0 +1,202 @@
+{
+  "customer": {
+    "controller": "Stickman",
+    "states": [
+      {
+        "name": "Idle",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "Walking",
+        "speedParam": "PlayerSpeedMultiplier",
+        "speed": 1.0
+      },
+      {
+        "name": "Idle_Carry",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "WalkingCarry",
+        "speedParam": "PlayerSpeedMultiplier",
+        "speed": 1.0
+      },
+      {
+        "name": "IdleState",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "Cashier",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "RunningWithNet",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "CatchThief",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "GotCaught",
+        "speedParam": "",
+        "speed": 1.0
+      }
+    ]
+  },
+  "player": {
+    "controller": "StickmanMainPlayer",
+    "states": [
+      {
+        "name": "Idle",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "Walking",
+        "speedParam": "PlayerSpeedMultiplier",
+        "speed": 1.0
+      },
+      {
+        "name": "Idle_Carry",
+        "speedParam": "PlayerSpeedMultiplier",
+        "speed": 1.0
+      },
+      {
+        "name": "WalkingCarry",
+        "speedParam": "PlayerSpeedMultiplier",
+        "speed": 1.0
+      },
+      {
+        "name": "IdleState",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "Cashier",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "RunningWithNet",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "CatchThief",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "GotCaught",
+        "speedParam": "",
+        "speed": 1.0
+      }
+    ]
+  },
+  "cashier": {
+    "controller": "Stickman",
+    "states": [
+      {
+        "name": "Idle",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "Walking",
+        "speedParam": "PlayerSpeedMultiplier",
+        "speed": 1.0
+      },
+      {
+        "name": "Idle_Carry",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "WalkingCarry",
+        "speedParam": "PlayerSpeedMultiplier",
+        "speed": 1.0
+      },
+      {
+        "name": "IdleState",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "Cashier",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "RunningWithNet",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "CatchThief",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "GotCaught",
+        "speedParam": "",
+        "speed": 1.0
+      }
+    ]
+  },
+  "shelver": {
+    "controller": "Stickman",
+    "states": [
+      {
+        "name": "Idle",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "Walking",
+        "speedParam": "PlayerSpeedMultiplier",
+        "speed": 1.0
+      },
+      {
+        "name": "Idle_Carry",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "WalkingCarry",
+        "speedParam": "PlayerSpeedMultiplier",
+        "speed": 1.0
+      },
+      {
+        "name": "IdleState",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "Cashier",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "RunningWithNet",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "CatchThief",
+        "speedParam": "",
+        "speed": 1.0
+      },
+      {
+        "name": "GotCaught",
+        "speedParam": "",
+        "speed": 1.0
+      }
+    ]
+  }
+}

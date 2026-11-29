@@ -1,0 +1,37 @@
+{
+  "package_version": 2,
+  "name": "minimart-editor-camera",
+  "version": "1.0.0",
+  "description": "Project-local Scene View clipping for the original MiniMart world scale.",
+  "editor": ">=3.8.0",
+  "main": "./main.cjs",
+  "contributions": {
+    "scene": {
+      "script": "./scene.cjs",
+      "methods": [
+        "applyClipping",
+        "inspectView",
+        "frameView"
+      ]
+    },
+    "messages": {
+      "apply": {
+        "methods": [
+          "apply"
+        ]
+      },
+      "status": {
+        "methods": [
+          "status"
+        ]
+      }
+    },
+    "menu": [
+      {
+        "path": "i18n:menu.extension/MiniMart",
+        "label": "Apply project Scene View clipping",
+        "message": "apply"
+      }
+    ]
+  }
+}

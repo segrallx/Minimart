@@ -1,0 +1,412 @@
+const fs = require('fs'),
+  vm = require('vm'),
+  assert = require('assert/strict');
+
+const ts = require(
+  [
+    '/Applications/Cocos/Creator/3.8.6/CocosCreator.app/Contents/Resources/',
+    'app.asar.unpacked/node_modules/typescript/lib/typescript.js',
+  ].join(''),
+);
+
+const source = fs.readFileSync(
+  require('path').join(__dirname, '../cocos-first/assets/scripts/MiniMart.ts'),
+  'utf8',
+);
+
+const compiled = ts.transpileModule(source, {
+  compilerOptions: {
+    target: ts.ScriptTarget.ES2020,
+    module: ts.ModuleKind.CommonJS,
+    experimentalDecorators: true,
+  },
+  reportDiagnostics: true,
+});
+
+assert.equal(compiled.diagnostics.length, 0);
+
+let creates = 0,
+  srcWrites = 0,
+  textWrites = 0,
+  styleWrites = 0,
+  events = [];
+
+class El {
+  /** 建立可统计分配与写入的 DOM 替身，用于检查标签是否重复创建。 */
+  constructor(tag) {
+    creates++;
+    this.tag = tag;
+    this.children = [];
+    this.dataset = {};
+    this.hidden = false;
+
+    this.style = new Proxy(
+      { cssText: '' },
+      {
+        /** 记录每次样式写入及先后顺序，以发现布局读写交错。 */
+        set(o, k, v) {
+          styleWrites++;
+          events.push('write');
+          o[k] = v;
+
+          return true;
+        },
+      },
+    );
+  }
+
+  /** 模拟挂载子节点并保留父节点关系，供标签复用与删除断言使用。 */
+  appendChild(child) {
+    this.children.push(child);
+    child.parent = this;
+
+    return child;
+  }
+
+  /** 模拟指定位置插入，确保图标和文字节点的顺序可被验证。 */
+  insertBefore(child, before) {
+    const i = this.children.indexOf(before);
+
+    if (i < 0) return this.appendChild(child);
+
+    this.children.splice(i, 0, child);
+    child.parent = this;
+
+    return child;
+  }
+
+  /** 从父节点移除当前标签，验证实体消失时不会遗留 DOM。 */
+  remove() {
+    if (this.parent)
+      this.parent.children = this.parent.children.filter(
+        /** 保留其他子节点，仅剔除正在删除的标签。 */ (x) => x !== this,
+      );
+  }
+
+  /** 统计图片地址写入，检测每帧重复设置相同图标的问题。 */
+  set src(v) {
+    srcWrites++;
+    this._src = v;
+  }
+
+  /** 返回当前图片地址，供图标切换断言读取。 */
+  get src() {
+    return this._src;
+  }
+}
+
+class V3 {
+  /** 以平移矩阵替身验证局部 MAX 锚点确实转换到世界坐标。 */
+  static transformMat4(out, p, m) {
+    return out.set(p.x + m.x, p.y + m.y, p.z + m.z);
+  }
+
+  /** 初始化测试向量，统一提供投影与锚点计算所需的坐标。 */
+  constructor(x = 0, y = 0, z = 0) {
+    this.set(x, y, z);
+  }
+
+  /** 更新并返回同一向量，模拟引擎复用输出对象的接口。 */
+  set(x, y, z) {
+    this.x = x;
+    this.y = y;
+    this.z = z;
+
+    return this;
+  }
+}
+
+const canvas = {
+  width: 1280,
+  height: 720,
+  /** 记录布局读取并提供固定画布边界，检查读取发生在样式写入之前。 */
+  getBoundingClientRect() {
+    events.push('read');
+
+    return { left: 0, bottom: 720, width: 1280, height: 720 };
+  },
+};
+
+const cc = {
+  _decorator: {
+    ccclass: /** 提供无需引擎运行的类装饰器工厂，使真实组件能在测试中加载。 */ () =>
+      /** 原样保留被装饰的类，避免测试装饰器改变组件行为。 */ (x) =>
+        x,
+  },
+  Component: class {},
+  Vec3: V3,
+};
+
+const products = { PRODUCTS: { tomato: { price: 2 }, milk: { price: 4 } } };
+let worldLabelModule;
+
+/** 缓存并加载真实世界标签模块，使回归测试覆盖拆分后的实现。 */
+function loadWorldLabelOverlay() {
+  if (worldLabelModule) return worldLabelModule;
+
+  const source = fs.readFileSync(
+    require('path').join(__dirname, '../cocos-first/assets/scripts/runtime/WorldLabelOverlay.ts'),
+    'utf8',
+  );
+
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS },
+    reportDiagnostics: true,
+  });
+
+  assert.equal(compiled.diagnostics.length, 0);
+
+  const moduleContext = {
+    ...context,
+    exports: {},
+    require: /** 仅提供标签模块所需的引擎替身和商品配置，隔离其他运行依赖。 */ (id) =>
+      id === 'cc' ? cc : id === '../Game' ? products : {},
+  };
+
+  vm.runInNewContext(compiled.outputText, moduleContext);
+
+  return (worldLabelModule = moduleContext.exports);
+}
+
+const context = {
+  exports: {},
+  require: /** 按模块标识装配真实标签实现与测试依赖，供组件转译代码运行。 */ (id) =>
+    id === 'cc'
+      ? cc
+      : id === './Game'
+        ? products
+        : id === './runtime/WorldLabelOverlay'
+          ? loadWorldLabelOverlay()
+          : {},
+  document: {
+    createElement: /** 创建带分配计数的节点替身，检测标签更新是否产生额外节点。 */ (tag) =>
+      new El(tag),
+    createTextNode: /** 生成可统计文字变更的文本节点，检查数量显示是否按需刷新。 */ (value) => ({
+      /** 读取文本节点当前内容，用于数量与状态文案断言。 */
+      get nodeValue() {
+        return value;
+      },
+      /** 记录文本内容写入，以识别无变化帧中的冗余更新。 */
+      set nodeValue(v) {
+        textWrites++;
+        value = v;
+      },
+    }),
+    querySelector: /** 将画布查询固定到测试画布，保证投影尺寸稳定。 */ () => canvas,
+  },
+  window: { innerWidth: 1280, innerHeight: 720 },
+  location: { search: '' },
+  URLSearchParams,
+  innerWidth: 1280,
+  innerHeight: 720,
+  console,
+};
+
+vm.runInNewContext(compiled.outputText, context);
+const m = new context.exports.MiniMart();
+
+m.labels = new El('div');
+m.cashIcon = 'cash';
+
+m.uiIcons = {
+  tomato: 'tomato',
+  milk: 'milk',
+  angry: 'angry',
+  checkout: 'checkout',
+  smile: 'smile',
+};
+
+m.ready = true;
+
+let updates = 0,
+  worldPoints = [];
+
+m.camera = {
+  camera: {
+    /** 统计相机矩阵更新次数，验证每帧只执行必要的更新。 */
+    update() {
+      updates++;
+    },
+  },
+  /** 记录投影输入并输出确定性屏幕坐标，验证标签跟随正确世界锚点。 */
+  worldToScreen(p, out) {
+    events.push('read');
+    worldPoints.push([p.x, p.y, p.z]);
+
+    return out.set(p.x + 600, 400 - p.z, 0);
+  },
+};
+
+const actor = { node: { worldPosition: new V3(2, 0, 3) } };
+
+m.sceneView = { actors: new Map([['c1', actor]]) };
+
+const customer = {
+  id: 'c1',
+  x: 0,
+  z: 0,
+  phase: 'shop',
+  currentProduct: 'tomato',
+  currentCollected: 0,
+  currentRequired: 2,
+  patienceVisible: true,
+  patienceProgress: 0,
+};
+
+m.simulation = {
+  state: { player: { x: 0, z: 0 }, money: 0, initialCash: [], customers: [customer] },
+  unlocks: [{ id: 'a', available: true, cost: 10, x: 0, z: 0 }],
+  jobs: [],
+};
+
+m.lateUpdate();
+assert.equal(m.labelNodes.size, 2);
+assert.deepEqual(worldPoints.at(-1), [2, 8, 3]);
+
+const entry = m.labelNodes.get('customer:c1'),
+  initialCreates = creates,
+  initialSources = srcWrites,
+  initialTextWrites = textWrites;
+
+const transforms = new Set();
+
+for (let i = 0; i < 600; i++) {
+  actor.node.worldPosition.x += 0.01;
+  events = [];
+  m.lateUpdate();
+  transforms.add(entry.el.style.transform);
+  const firstWrite = events.indexOf('write');
+
+  if (firstWrite >= 0)
+    assert(!events.slice(firstWrite).includes('read'), 'layout read after DOM write');
+
+  assert.equal(m.labelNodes.get('customer:c1'), entry);
+}
+
+assert.equal(transforms.size, 600);
+assert.equal(creates, initialCreates);
+assert.equal(srcWrites, initialSources);
+assert.equal(textWrites, initialTextWrites);
+assert.equal(updates, 601);
+styleWrites = 0;
+m.lateUpdate();
+assert.equal(styleWrites, 0, 'unchanged frame should not mutate styles');
+customer.currentCollected = 1;
+m.lateUpdate();
+assert.equal(entry.text.nodeValue, '1/2');
+assert.equal(srcWrites, initialSources);
+customer.currentProduct = 'milk';
+m.lateUpdate();
+assert.equal(srcWrites, initialSources + 1);
+customer.angry = true;
+m.lateUpdate();
+assert.equal(entry.icon.src, 'angry');
+assert.equal(entry.text.nodeValue, '');
+customer.x = 100;
+m.lateUpdate();
+assert.equal(entry.el.style.display, 'none');
+assert.equal(m.labelNodes.get('customer:c1'), entry);
+customer.x = 0;
+m.lateUpdate();
+assert.equal(entry.el.style.display, 'flex');
+assert.equal(creates, initialCreates);
+customer.angry = false;
+customer.phase = 'queue';
+m.lateUpdate();
+assert.equal(entry.icon.src, 'checkout');
+assert.equal(entry.text.nodeValue, '');
+customer.phase = 'exit';
+m.lateUpdate();
+assert.equal(entry.icon.src, 'smile');
+assert.equal(entry.text.nodeValue, '');
+
+m.worldUiAnchors = {
+  inputs: { chicken1: { tomato: { x: 3, y: 8, z: 2 } } },
+  maxSlots: { player: { localPosition: [0, 8, 1.35] } },
+};
+
+const station = {
+  id: 'chicken1',
+  active: true,
+  recipe: { tomato: 1 },
+  inputs: { tomato: 2 },
+  inputCapacity: 4,
+};
+
+m.simulation.state.stations = [station];
+m.lateUpdate();
+const input = m.labelNodes.get('input:chicken1:tomato');
+
+assert.equal(input.text.nodeValue, '2/4');
+assert.equal(input.icon.src, 'tomato');
+station.inputs.tomato = 3;
+m.lateUpdate();
+assert.equal(input.text.nodeValue, '3/4');
+assert.equal(m.labelNodes.get('input:chicken1:tomato'), input);
+
+m.sceneView.actors.set('player', {
+  node: { worldPosition: new V3(2, 0, 3), worldMatrix: { x: 2, y: 0, z: 3 } },
+});
+
+m.simulation.state.player.inventory = ['tomato', 'tomato', 'tomato'];
+m.simulation.state.player.capacity = 3;
+m.lateUpdate();
+assert.equal(m.labelNodes.get('max:player').text.nodeValue, 'MAX');
+assert.deepEqual(worldPoints.at(-1), [2, 8, 4.35]);
+m.simulation.state.player.inventory.pop();
+m.lateUpdate();
+assert(!m.labelNodes.has('max:player'));
+station.active = false;
+m.lateUpdate();
+assert(!m.labelNodes.has('input:chicken1:tomato'));
+m.simulation.state.customers = [];
+m.lateUpdate();
+assert(!m.labelNodes.has('customer:c1'));
+assert(!m.labels.children.includes(entry.el));
+
+m.simulation.state.stations = [
+  { id: 'tomato1', active: true, x: 0, z: 0, usePoint: { x: 0, z: 0 } },
+  { id: 'tomatoShelf', active: true, usePoint: { x: 1, z: 1 } },
+  { id: 'cashierA', active: true, usePoint: { x: 2, z: 2 } },
+];
+
+m.simulation.state.stats = { stocked: 0 };
+m.simulation.state.earned = 0;
+m.simulation.state.player.inventory = [];
+m.lateUpdate();
+assert(m.labelNodes.get('build:guide:harvest').showArrow);
+m.simulation.state.player.inventory = ['tomato'];
+m.lateUpdate();
+assert(m.labelNodes.get('build:guide:stock').showArrow);
+assert(!m.labelNodes.has('build:guide:harvest'));
+m.simulation.state.player.inventory = [];
+m.simulation.state.stats.stocked = 3;
+m.lateUpdate();
+assert(m.labelNodes.get('build:guide:checkout').showArrow);
+m.simulation.state.earned = 1;
+m.lateUpdate();
+assert(!m.labelNodes.has('build:guide:checkout'));
+m.simulation.unlocks = [{ id: 'cashierA', available: true, cost: 4, x: 0, z: 0 }];
+m.simulation.jobs = [{ id: 'cashierA', role: 'cashier', available: true, cost: 20, x: 2, z: 0 }];
+m.lateUpdate();
+assert(m.labelNodes.has('build:cashierA'));
+
+assert(
+  m.labelNodes.has('build:job:cashierA'),
+  'editable chains can expose matching build/hire IDs together without label collision',
+);
+
+m.clearLabels();
+assert.equal(m.labelNodes.size, 0);
+assert.equal(m.labels.children.length, 0);
+
+console.log(
+  [
+    'PASS: TypeScript transpile; 600 consecutive per-frame positions;',
+    ' stable node/image/text identity; no steady-state DOM allocations, ',
+    'src/text/style rewrites; batched projections;',
+    ' correct visual actor/MAX anchors; checkout/smile/input counts and ',
+    'opening harvest-stock-checkout guide; offscreen reuse;',
+    ' state/icon changes; entity removal and cache cleanup.',
+  ].join(''),
+);

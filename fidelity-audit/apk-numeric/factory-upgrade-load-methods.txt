@@ -1,0 +1,134 @@
+
+### .FactoryController {'index': 37412, 'name': 'UpgradeFactory', 'token': 100666372, 'nargs': 0, 'returnType': 33261, 'rva': 34062092, 'offset': 34045708}
+0x207bf0c stp x30, x23, [sp, #-0x30]! 
+0x207bf10 stp x22, x21, [sp, #0x10] 
+0x207bf14 stp x20, x19, [sp, #0x20] 
+0x207bf18 adrp x20, #0x4bf2000 
+0x207bf1c adrp x21, #0x48d1000 
+0x207bf20 mov x19, x0 
+0x207bf24 ldrb w8, [x20, #0x43c] 
+0x207bf28 ldr x21, [x21, #0x2a8] 
+0x207bf2c tbnz w8, #0, #0x207bf5c 
+0x207bf30 adrp x0, #0x48d1000 
+0x207bf34 ldr x0, [x0, #0x2a8] 
+0x207bf38 bl #0x1daed30 
+0x207bf3c adrp x0, #0x48db000 
+0x207bf40 ldr x0, [x0, #0x9e0] 
+0x207bf44 bl #0x1daed30 
+0x207bf48 adrp x0, #0x48db000 
+0x207bf4c ldr x0, [x0, #0x9e8] 
+0x207bf50 bl #0x1daed30 
+0x207bf54 mov w8, #1 
+0x207bf58 strb w8, [x20, #0x43c] 
+0x207bf5c ldr x8, [x21] 
+0x207bf60 ldr w9, [x19, #0x60] 
+0x207bf64 ldr x8, [x8, #0xb8] 
+0x207bf68 add w9, w9, #1 
+0x207bf6c str w9, [x19, #0x60] 
+0x207bf70 ldr x8, [x8] 
+0x207bf74 cbz x8, #0x207c03c 
+0x207bf78 ldr x0, [x8, #0x90] 
+0x207bf7c cbz x0, #0x207c03c 
+0x207bf80 mov w1, #1 
+0x207bf84 mov w2, #1 
+0x207bf88 mov x3, xzr 
+0x207bf8c bl #0x2099f3c .PlayerHumanController.IncreaseNumberOfProgressLevel
+0x207bf90 ldr x8, [x21] 
+0x207bf94 ldr x8, [x8, #0xb8] 
+0x207bf98 ldr x8, [x8] 
+0x207bf9c cbz x8, #0x207c03c 
+0x207bfa0 ldr x20, [x8, #0x98] 
+0x207bfa4 mov x0, x19 
+0x207bfa8 mov x1, xzr 
+0x207bfac bl #0x436addc UnityEngine.Component.get_transform
+0x207bfb0 cbz x20, #0x207c03c 
+0x207bfb4 adrp x22, #0x48db000 
+0x207bfb8 adrp x23, #0x48db000 
+0x207bfbc mov x1, x0 
+0x207bfc0 ldr x22, [x22, #0x9e8] 
+0x207bfc4 ldr x23, [x23, #0x9e0] 
+0x207bfc8 mov x0, x20 
+0x207bfcc mov x2, xzr 
+0x207bfd0 bl #0x205abbc .CameraController.ImmediateHighlightAfterUpgradeFor
+0x207bfd4 fmov s0, #1.00000000 
+0x207bfd8 ldr x1, [x22] 
+0x207bfdc mov x0, x19 
+0x207bfe0 mov x2, xzr 
+0x207bfe4 bl #0x4371af8 UnityEngine.MonoBehaviour.Invoke
+0x207bfe8 fmov s0, #1.00000000 
+0x207bfec ldr x1, [x23] 
+0x207bff0 mov x0, x19 
+0x207bff4 mov x2, xzr 
+0x207bff8 bl #0x4371af8 UnityEngine.MonoBehaviour.Invoke
+0x207bffc ldr x8, [x19] 
+0x207c000 mov x0, x19 
+0x207c004 ldr x9, [x8, #0x208] 
+0x207c008 ldr x1, [x8, #0x210] 
+0x207c00c blr x9 
+0x207c010 ldr x8, [x21] 
+0x207c014 ldr x8, [x8, #0xb8] 
+0x207c018 ldr x8, [x8] 
+0x207c01c cbz x8, #0x207c03c 
+0x207c020 ldr x0, [x8, #0x168] 
+0x207c024 cbz x0, #0x207c03c 
+0x207c028 ldp x20, x19, [sp, #0x20] 
+0x207c02c mov x1, xzr 
+0x207c030 ldp x22, x21, [sp, #0x10] 
+0x207c034 ldp x30, x23, [sp], #0x30 
+0x207c038 b #0x20a9bfc .ProgressManager.SaveSceneGame
+0x207c03c bl #0x1daefac 
+
+### .FactoryInputProduceController {'index': 37444, 'name': 'LoadData', 'token': 100666404, 'nargs': 0, 'returnType': 33261, 'rva': 34068576, 'offset': 34052192}
+0x207d860 stp x30, x21, [sp, #-0x20]! 
+0x207d864 stp x20, x19, [sp, #0x10] 
+0x207d868 adrp x20, #0x4bf2000 
+0x207d86c mov x19, x0 
+0x207d870 ldrb w8, [x20, #0x44b] 
+0x207d874 tbnz w8, #0, #0x207d8b0 
+0x207d878 adrp x0, #0x48db000 
+0x207d87c ldr x0, [x0, #0xa28] 
+0x207d880 bl #0x1daed30 
+0x207d884 adrp x0, #0x48d1000 
+0x207d888 ldr x0, [x0, #0xa90] 
+0x207d88c bl #0x1daed30 
+0x207d890 adrp x0, #0x48d1000 
+0x207d894 ldr x0, [x0, #0xa98] 
+0x207d898 bl #0x1daed30 
+0x207d89c adrp x0, #0x48d1000 
+0x207d8a0 ldr x0, [x0, #0xaa0] 
+0x207d8a4 bl #0x1daed30 
+0x207d8a8 mov w8, #1 
+0x207d8ac strb w8, [x20, #0x44b] 
+0x207d8b0 ldp x0, x1, [x19, #0x130] 
+0x207d8b4 mov x2, xzr 
+0x207d8b8 bl #0x1eb6bc4 
+0x207d8bc tbz w0, #0, #0x207d8d8 
+0x207d8c0 adrp x8, #0x48db000 
+0x207d8c4 mov x2, x19 
+0x207d8c8 ldr x8, [x8, #0xa28] 
+0x207d8cc ldp x0, x1, [x19, #0x130] 
+0x207d8d0 ldr x3, [x8] 
+0x207d8d4 bl #0x240b190 
+0x207d8d8 ldrb w8, [x19, #0xf0] 
+0x207d8dc cbz w8, #0x207d924 
+0x207d8e0 adrp x8, #0x48d1000 
+0x207d8e4 adrp x20, #0x48d1000 
+0x207d8e8 adrp x21, #0x48d1000 
+0x207d8ec ldr x8, [x8, #0xa98] 
+0x207d8f0 ldr x20, [x20, #0xa90] 
+0x207d8f4 ldr x21, [x21, #0xaa0] 
+0x207d8f8 ldr x0, [x8] 
+0x207d8fc bl #0x1daef9c 
+0x207d900 ldr x2, [x20] 
+0x207d904 mov x1, x19 
+0x207d908 mov x3, xzr 
+0x207d90c mov x20, x0 
+0x207d910 bl #0x4385c5c UnityEngine.Events.UnityAction..ctor
+0x207d914 ldr x0, [x21] 
+0x207d918 mov x1, x20 
+0x207d91c bl #0x206e0c0 .EventManager.StartListening
+0x207d920 ldrb w8, [x19, #0xf0] 
+0x207d924 strb w8, [x19, #0x20] 
+0x207d928 ldp x20, x19, [sp, #0x10] 
+0x207d92c ldp x30, x21, [sp], #0x20 
+0x207d930 ret  

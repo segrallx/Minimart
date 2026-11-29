@@ -1,0 +1,4 @@
+# 原始反汇编及取证文本保留原空白，不按人工源码检查。
+fidelity-audit/** -whitespace
+# Creator 生成的共享设置允许其原 CRLF 换行。
+cocos-first/settings/** whitespace=cr-at-eol

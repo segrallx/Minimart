@@ -1,0 +1,1 @@
+../cocos-first/assets/scripts/Game.ts

@@ -1,0 +1,536 @@
+[
+  {
+    "file": "ddfbbf027d8214c46835de037295dce0",
+    "pathID": 1,
+    "cls": "__Funflare.Scripts.RemoteConfigsSO.RC_StarPath",
+    "name": "RC_StarPath_Store_3",
+    "length": 116,
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 53334769664
+      },
+      "m_Name": "RC_StarPath_Store_3",
+      "isOverrideTestConfig": false,
+      "remoteKey": "rc_start_path_store_3",
+      "useDefaultIfKeyNotPresent": false,
+      "useCachedValueIfPossible": false,
+      "sceneName": "Store_3",
+      "defaultValues": {
+        "IsActive": false,
+        "increasedRewardLevelInterval": 0,
+        "starLevels": []
+      }
+    }
+  },
+  {
+    "file": "b236c45cad9b49d4590ce91bd117c2b0",
+    "pathID": 1,
+    "cls": "__Funflare.Scripts.RemoteConfigsSO.RC_StarPath",
+    "name": "RC_StarPath_Store_2",
+    "length": 116,
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 53334769664
+      },
+      "m_Name": "RC_StarPath_Store_2",
+      "isOverrideTestConfig": false,
+      "remoteKey": "rc_start_path_store_2",
+      "useDefaultIfKeyNotPresent": false,
+      "useCachedValueIfPossible": false,
+      "sceneName": "Store_2",
+      "defaultValues": {
+        "IsActive": false,
+        "increasedRewardLevelInterval": 0,
+        "starLevels": []
+      }
+    }
+  },
+  {
+    "file": "f2ceefcad9c048c4ab55cb92952332ba",
+    "pathID": 1,
+    "cls": "__Funflare.Scripts.RemoteConfigsSO.RC_StarPath",
+    "name": "RC_StarPath_BigMarts_Store",
+    "length": 1056,
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 53334769664
+      },
+      "m_Name": "RC_StarPath_BigMarts_Store",
+      "isOverrideTestConfig": false,
+      "remoteKey": "rc_start_path_bigmarts_store",
+      "useDefaultIfKeyNotPresent": false,
+      "useCachedValueIfPossible": false,
+      "sceneName": "Store-bigmart",
+      "defaultValues": {
+        "IsActive": false,
+        "increasedRewardLevelInterval": 2,
+        "starLevels": [
+          {
+            "level": 1,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 2,
+            "featureUnlock": [
+              "Mat_Activate_Egg_Shelf",
+              "Mat_Activate_Chicken",
+              "Mat_Unlock_Worker_ShelfA",
+              "Mat_Activate_TomatoSauce_Shelf",
+              "Mat_Activate_Plant_Tomato2"
+            ],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 1,
+            "multiplierBonus": 0.25,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": [
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 3,
+            "featureUnlock": [
+              "Mat_Activate_Blender",
+              "Mat_Unlock_Worker_CashierA",
+              "Mat_Activate_Chicken2"
+            ],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 4,
+            "featureUnlock": [
+              "Mat_Activate_StoreTile1",
+              "Mat_Activate_Wheat_Shelf"
+            ],
+            "customerUnlock": 0,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.25,
+            "upgradeName": [
+              "Machine_Blender"
+            ],
+            "upgradeLevel": [
+              4
+            ],
+            "startLevelRewards": [
+              {
+                "rewardType": "Ticket",
+                "rewardAmount": 1.0
+              },
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 5,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 6,
+            "featureUnlock": [
+              "Mat_Activate_NextMart"
+            ],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.25,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": [
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 7,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 8,
+            "featureUnlock": [],
+            "customerUnlock": 0,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.25,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": [
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 9,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 10,
+            "featureUnlock": [],
+            "customerUnlock": 0,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.25,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": [
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 11,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 12,
+            "featureUnlock": [],
+            "customerUnlock": 0,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.25,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": [
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 13,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 14,
+            "featureUnlock": [],
+            "customerUnlock": 0,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.25,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": [
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 15,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "f15c208e0e2551648a54fc0e0dff94f2",
+    "pathID": 1,
+    "cls": "__Funflare.Scripts.RemoteConfigsSO.RC_StarPath",
+    "name": "RC_StarPath_Store",
+    "length": 1032,
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 53334769664
+      },
+      "m_Name": "RC_StarPath_Store",
+      "isOverrideTestConfig": false,
+      "remoteKey": "rc_start_path_store",
+      "useDefaultIfKeyNotPresent": false,
+      "useCachedValueIfPossible": false,
+      "sceneName": "Store",
+      "defaultValues": {
+        "IsActive": false,
+        "increasedRewardLevelInterval": 2,
+        "starLevels": [
+          {
+            "level": 1,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 2,
+            "featureUnlock": [
+              "Mat_Activate_Egg_Shelf",
+              "Mat_Activate_Chicken",
+              "Mat_Unlock_Worker_ShelfA",
+              "Mat_Activate_TomatoSauce_Shelf",
+              "Mat_Activate_Plant_Tomato2"
+            ],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 1,
+            "multiplierBonus": 0.25,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": [
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 3,
+            "featureUnlock": [
+              "Mat_Activate_Blender",
+              "Mat_Unlock_Worker_CashierA",
+              "Mat_Activate_Chicken2"
+            ],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 4,
+            "featureUnlock": [
+              "Mat_Activate_StoreTile1",
+              "Mat_Activate_Wheat_Shelf"
+            ],
+            "customerUnlock": 0,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.25,
+            "upgradeName": [
+              "Machine_Blender"
+            ],
+            "upgradeLevel": [
+              4
+            ],
+            "startLevelRewards": [
+              {
+                "rewardType": "Ticket",
+                "rewardAmount": 1.0
+              },
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 5,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 6,
+            "featureUnlock": [
+              "Mat_Activate_NextMart"
+            ],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.25,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": [
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 7,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 8,
+            "featureUnlock": [],
+            "customerUnlock": 0,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.25,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": [
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 9,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 10,
+            "featureUnlock": [],
+            "customerUnlock": 0,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.25,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": [
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 11,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 12,
+            "featureUnlock": [],
+            "customerUnlock": 0,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.25,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": [
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 13,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          },
+          {
+            "level": 14,
+            "featureUnlock": [],
+            "customerUnlock": 0,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.25,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": [
+              {
+                "rewardType": "Cash",
+                "rewardAmount": 25.0
+              }
+            ]
+          },
+          {
+            "level": 15,
+            "featureUnlock": [],
+            "customerUnlock": 1,
+            "carCustomerUnlock": 0,
+            "multiplierBonus": 0.0,
+            "upgradeName": [],
+            "upgradeLevel": [],
+            "startLevelRewards": []
+          }
+        ]
+      }
+    }
+  }
+]

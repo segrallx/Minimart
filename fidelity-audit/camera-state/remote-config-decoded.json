@@ -1,0 +1,54 @@
+[
+  {
+    "file": "fe51123639992430e891c9031d7c6092",
+    "cls": "__Funflare.Scripts.RemoteConfigsSO.RC_PatienceTimer",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 39325794304
+      },
+      "m_Name": "RC_PatienceTimer",
+      "isOverrideTestConfig": false,
+      "remoteKey": "rc_patience_timer",
+      "useDefaultIfKeyNotPresent": false,
+      "useCachedValueIfPossible": false,
+      "defaultValue": {
+        "isEnabled": true,
+        "reactivePatienceStartingMart": 1,
+        "customerItemWaitTime": 3,
+        "customerItemPatienceTime": 10
+      }
+    }
+  },
+  {
+    "file": "37bab5c49dead2044972d64361fbf3a1",
+    "cls": "__Funflare.Scripts.RemoteConfigsSO.RC_ImprovedUpgradesRemoteConfig",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 10401873920
+      },
+      "m_Name": "RC_ImprovedUpgradesRemoteConfig",
+      "isOverrideTestConfig": false,
+      "remoteKey": "rc_improved_upgrades",
+      "useDefaultIfKeyNotPresent": false,
+      "useCachedValueIfPossible": false,
+      "defaultValue": {
+        "IsConfigEnabled": true,
+        "IsActionZoneEnabled": true,
+        "IsNewUpgradeUIEnabled": true,
+        "CouponPrice": 1
+      }
+    }
+  }
+]

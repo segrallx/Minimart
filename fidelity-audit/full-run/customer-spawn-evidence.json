@@ -1,0 +1,359 @@
+{
+  "source": "com.KisekiGames.smart 1.89.5 APK level1 plus ARM64 native code; no video-derived numeric timing",
+  "manager": {
+    "pathId": 24189,
+    "rawSha256": "31b8a9a682e9433dc1772d48cb2927a93d3d7690e55a70eab1eeebd217e40d37",
+    "numberOfCustomerForTesting": 0,
+    "currentNumberOfCustomers": 0,
+    "forCPIVideo": false,
+    "allowVIPOnGame": false,
+    "normalCustomerSpawnInterval": null,
+    "maxTotalVisibleCustomers": null
+  },
+  "normalPopulationActivations": [
+    {
+      "stageId": "tomatoShelf",
+      "activationComponentId": 24414,
+      "activationClass": "MatSpecialConditionActivateController",
+      "pad": "Mat_Activate_Tomato_Shelf",
+      "activationRawSha256": "056055cf53b5c53993c835e1dc430bd352e45e2bd850d0459c6171b4f390feef",
+      "activationListCountOffset": 80,
+      "activationTargetGo": 5640,
+      "customerName": "_CustomerAgent_1",
+      "customerComponentId": 27034,
+      "customerInitiallyActive": false,
+      "initialWorldPosition": {
+        "x": -37.900001525878906,
+        "y": 0.0,
+        "z": 10.400001525878906
+      },
+      "navMeshAgentId": 19854,
+      "navMesh": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 5640
+        },
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 3.0,
+        "m_Speed": 10.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 1000.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 2.0,
+        "m_BaseOffset": 0.0,
+        "m_WalkableMask": 7,
+        "m_ObstacleAvoidanceType": 0
+      }
+    },
+    {
+      "stageId": "tomato1",
+      "activationComponentId": 24361,
+      "activationClass": "MatActivateController",
+      "pad": "Mat_Activate_Plant_Tomato",
+      "activationRawSha256": "5cc10a3ebb676c22313cbc9d7913dcfdc5e06cb7db2be988646671f716033d98",
+      "activationListCountOffset": 80,
+      "activationTargetGo": 573,
+      "customerName": "_CustomerAgent_2",
+      "customerComponentId": 24569,
+      "customerInitiallyActive": false,
+      "initialWorldPosition": {
+        "x": -15.400001525878906,
+        "y": 0.0,
+        "z": 57.80000305175781
+      },
+      "navMeshAgentId": 19848,
+      "navMesh": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 573
+        },
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 3.0,
+        "m_Speed": 10.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 1000.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 2.0,
+        "m_BaseOffset": 0.0,
+        "m_WalkableMask": 7,
+        "m_ObstacleAvoidanceType": 0
+      }
+    },
+    {
+      "stageId": "tomato2",
+      "activationComponentId": 24243,
+      "activationClass": "MatActivateController",
+      "pad": "Mat_Activate_Plant_Tomato2",
+      "activationRawSha256": "edecdd73029197910179a57c02ff4e6aa3b72e00f95625617dccba264bd41788",
+      "activationListCountOffset": 80,
+      "activationTargetGo": 562,
+      "customerName": "_CustomerAgent_3",
+      "customerComponentId": 24564,
+      "customerInitiallyActive": false,
+      "initialWorldPosition": {
+        "x": -52.30000305175781,
+        "y": 0.0,
+        "z": -8.599998474121094
+      },
+      "navMeshAgentId": 19843,
+      "navMesh": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 562
+        },
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 3.0,
+        "m_Speed": 10.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 1000.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 2.0,
+        "m_BaseOffset": 0.0,
+        "m_WalkableMask": 7,
+        "m_ObstacleAvoidanceType": 0
+      }
+    },
+    {
+      "stageId": "chicken1",
+      "activationComponentId": 24382,
+      "activationClass": "MatActivateController",
+      "pad": "Mat_Activate_Chicken",
+      "activationRawSha256": "1eee47b86c7c7cfe129afe58bdd35a3d7ba4305348fe6ae82d2f337a74ae8074",
+      "activationListCountOffset": 80,
+      "activationTargetGo": 561,
+      "customerName": "_CustomerAgent_4",
+      "customerComponentId": 24563,
+      "customerInitiallyActive": false,
+      "initialWorldPosition": {
+        "x": 23.099998474121094,
+        "y": 0.0,
+        "z": 71.0
+      },
+      "navMeshAgentId": 19842,
+      "navMesh": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 561
+        },
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 3.0,
+        "m_Speed": 10.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 1000.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 2.0,
+        "m_BaseOffset": 0.0,
+        "m_WalkableMask": 7,
+        "m_ObstacleAvoidanceType": 0
+      }
+    },
+    {
+      "stageId": "wheat1",
+      "activationComponentId": 24517,
+      "activationClass": "MatActivateController",
+      "pad": "Mat_Activate_Plant_Wheat1",
+      "activationRawSha256": "adcd36c55022857ee13c52ecb24696c93c94127015cdf5551b4ecc956f374ffb",
+      "activationListCountOffset": 80,
+      "activationTargetGo": 563,
+      "customerName": "_CustomerAgent_5",
+      "customerComponentId": 24565,
+      "customerInitiallyActive": false,
+      "initialWorldPosition": {
+        "x": -80.39999389648438,
+        "y": 0.0,
+        "z": -2.5999984741210938
+      },
+      "navMeshAgentId": 19844,
+      "navMesh": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 563
+        },
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 3.0,
+        "m_Speed": 10.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 1000.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 2.0,
+        "m_BaseOffset": 0.0,
+        "m_WalkableMask": 7,
+        "m_ObstacleAvoidanceType": 0
+      }
+    },
+    {
+      "stageId": "tile2",
+      "activationComponentId": 24249,
+      "activationClass": "MatActivateController",
+      "pad": "Mat_Activate_StoreTile2",
+      "activationRawSha256": "de86231eef4b0711b01090f609e6aa5c8763b3c0526e5196ac6367f12f0854f0",
+      "activationListCountOffset": 80,
+      "activationTargetGo": 572,
+      "customerName": "_CustomerAgent_6",
+      "customerComponentId": 24568,
+      "customerInitiallyActive": false,
+      "initialWorldPosition": {
+        "x": -15.900001525878906,
+        "y": 0.0,
+        "z": 76.83000183105469
+      },
+      "navMeshAgentId": 19847,
+      "navMesh": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 572
+        },
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 3.0,
+        "m_Speed": 10.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 1000.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 2.0,
+        "m_BaseOffset": 0.0,
+        "m_WalkableMask": 7,
+        "m_ObstacleAvoidanceType": 0
+      }
+    },
+    {
+      "stageId": "cashierB",
+      "activationComponentId": 24500,
+      "activationClass": "MatActivateController",
+      "pad": "Mat_Activate_Cashier_Desk_2",
+      "activationRawSha256": "22a4318305b4a5b60c97baabb423560c29ce2f46887b8051b1e5346fba367045",
+      "activationListCountOffset": 80,
+      "activationTargetGo": 567,
+      "customerName": "_CustomerAgent_7",
+      "customerComponentId": 24566,
+      "customerInitiallyActive": false,
+      "initialWorldPosition": {
+        "x": 54.600006103515625,
+        "y": 0.0,
+        "z": 70.4000015258789
+      },
+      "navMeshAgentId": 19845,
+      "navMesh": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 567
+        },
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 3.0,
+        "m_Speed": 10.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 1000.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 2.0,
+        "m_BaseOffset": 0.0,
+        "m_WalkableMask": 7,
+        "m_ObstacleAvoidanceType": 0
+      }
+    }
+  ],
+  "baseSpeed": {
+    "value": 10,
+    "radius": 3,
+    "acceleration": 100,
+    "angularSpeed": 1000,
+    "navMeshAgents": 8,
+    "unchangedBySynchroniseSpeedAnim": true,
+    "walkingAnimationSpeedParameter": "NavMeshAgent.speed/23 at CustomerAgentController.SynchroniseSpeedAnim 0x20717bc; state bindings independently verified by character agent"
+  },
+  "replacement": {
+    "successfulCheckout": "CustomerAgentController.<PickUpBox>b__79_3 0x20739c4, calls SpawnNewCustomer at0x2073a3c before computing ProduceCash and exit destination",
+    "turnback": "CustomerAgentController.TurnBack 0x2073204 calls SpawnNewCustomer at0x207323c before starting exit walk",
+    "whileExiting": "Exiting original actor remains alive until CompletedLoop deactivates it. New arrival therefore coexists with the old leaving actor.",
+    "activationWarmup": "First CustomerAgentController.Start invokes string GetTheNextObjectTypeAndGo after exactly1 second at0x2071798/0x20717b4. Invoke name decoded through0x48db7b0 ->0x4a45188 ->encoded0xa0003a4b ->metadata string literal7461. Reused pooled SpawnNewCustomer calls GetTheNextObjectTypeAndGo immediately at0x20734f0.",
+    "noGlobalDelay": "CustomerManager.Update only handles phone car/VIP/thief timers. There is no six-second ordinary spawn timer.",
+    "simultaneousUnlocks": "Each newly activated original agent independently increases saved normal-population count. Filling newly unlocked slots in one frame is consistent."
+  },
+  "originalSpawnPoints": [
+    {
+      "transformId": 8960,
+      "name": "SpawnPoint1",
+      "localPosition": {
+        "x": 117.80000305175781,
+        "y": 0.0,
+        "z": 52.20000076293945
+      }
+    },
+    {
+      "transformId": 9100,
+      "name": "SpawnPoint1 (1)",
+      "localPosition": {
+        "x": 106.19999694824219,
+        "y": 0.0,
+        "z": 87.5
+      }
+    },
+    {
+      "transformId": 8920,
+      "name": "SpawnPoint1 (2)",
+      "localPosition": {
+        "x": 96.0,
+        "y": 0.0,
+        "z": -17.0
+      }
+    },
+    {
+      "transformId": 8835,
+      "name": "SpawnPoint1 (3)",
+      "localPosition": {
+        "x": 43.599998474121094,
+        "y": 0.0,
+        "z": -16.5
+      }
+    }
+  ],
+  "unusedSceneCustomer": {
+    "name": "_CustomerAgent_8",
+    "initiallyActive": false,
+    "normalConstructionReferenceFound": false,
+    "note": "All level1 MonoBehaviour references scanned; only self/own attached data and EasySave manager refer to its game object. Do not infer an eighth slot from pool reserve alone."
+  },
+  "implementationRecommendation": {
+    "target": "count unlocked slot activations (0..7), exclude exit actors from active count, immediately fill shortages; do not delete surplus legacy live actors",
+    "testOverride": "finite config.maxCustomers may only lower target for tests, null default has no extra hard cap",
+    "initialActors": "Original first activation starts at each authored scene position, distinct from subsequent four randomized respawn points",
+    "preserve": "legacy money/items/transactions/active customers; only hold extra new arrivals until active count returns to target"
+  },
+  "limits": [
+    "Special paid extra-customer buffs, boost/VIP/customerType branches are not normal default population and can exceed it. They remain explicitly excluded.",
+    "Original Unity pooled object lifecycle / NavMesh acceleration need equivalent lifecycle implementation, not a guessed fixed cadence."
+  ]
+}

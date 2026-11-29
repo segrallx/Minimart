@@ -1,0 +1,203 @@
+
+### .<PatienceTimerRoutine>d__110 {'index': 37175, 'name': 'MoveNext', 'token': 100666135, 'nargs': 0, 'returnType': 17216, 'rva': 34029784, 'offset': 34013400}
+0x20740d8 str d8, [sp, #-0x20]! 
+0x20740dc str x30, [sp, #8] 
+0x20740e0 stp x20, x19, [sp, #0x10] 
+0x20740e4 ldr w8, [x0, #0x10] 
+0x20740e8 ldr x20, [x0, #0x28] 
+0x20740ec mov x19, x0 
+0x20740f0 cmp w8, #1 
+0x20740f4 b.eq #0x207411c 
+0x20740f8 cbnz w8, #0x20741d4 
+0x20740fc mov w8, #-1 
+0x2074100 mov x0, xzr 
+0x2074104 str w8, [x19, #0x10] 
+0x2074108 bl #0x437ac3c UnityEngine.Time.get_time
+0x207410c ldr s1, [x19, #0x20] 
+0x2074110 fadd s0, s0, s1 
+0x2074114 str s0, [x19, #0x38] 
+0x2074118 b #0x2074124 
+0x207411c mov w8, #-1 
+0x2074120 str w8, [x19, #0x10] 
+0x2074124 mov x0, xzr 
+0x2074128 bl #0x437ac3c UnityEngine.Time.get_time
+0x207412c ldr s8, [x19, #0x38] 
+0x2074130 fcmp s0, s8 
+0x2074134 b.pl #0x20741a8 
+0x2074138 mov x0, xzr 
+0x207413c bl #0x437ac3c UnityEngine.Time.get_time
+0x2074140 fsub s0, s8, s0 
+0x2074144 ldr s1, [x19, #0x20] 
+0x2074148 movi d2, #0000000000000000 
+0x207414c fdiv s0, s0, s1 
+0x2074150 fmov s1, #1.00000000 
+0x2074154 fsub s0, s1, s0 
+0x2074158 fcmp s0, s1 
+0x207415c fcsel s1, s1, s0, gt 
+0x2074160 fcmp s0, #0.0 
+0x2074164 fcsel s8, s2, s1, mi 
+0x2074168 cbz x20, #0x20741e8 
+0x207416c ldr x0, [x20, #0xb8] 
+0x2074170 cbz x0, #0x20741e8 
+0x2074174 mov x1, xzr 
+0x2074178 bl #0x20269ec .MatCustomer.get_PatienceProgressBarUI
+0x207417c cbz x0, #0x20741e8 
+0x2074180 fmov s0, s8 
+0x2074184 mov x1, xzr 
+0x2074188 bl #0x1fcfa24 __Funflare.Game.Scripts.PatienceTimer.PatienceProgressBarUI.SetFillAmount
+0x207418c str xzr, [x19, #0x18]! 
+0x2074190 mov x0, x19 
+0x2074194 mov x1, xzr 
+0x2074198 bl #0x1daecd4 
+0x207419c mov w0, #1 
+0x20741a0 stur w0, [x19, #-8] 
+0x20741a4 b #0x20741d8 
+0x20741a8 ldr x8, [x19, #0x30] 
+0x20741ac cbz x8, #0x20741c0 
+0x20741b0 ldr x9, [x8, #0x18] 
+0x20741b4 ldr x0, [x8, #0x40] 
+0x20741b8 ldr x1, [x8, #0x28] 
+0x20741bc blr x9 
+0x20741c0 cbz x20, #0x20741e8 
+0x20741c4 add x0, x20, #0x1b8 
+0x20741c8 mov x1, xzr 
+0x20741cc str xzr, [x20, #0x1b8] 
+0x20741d0 bl #0x1daecd4 
+0x20741d4 mov w0, wzr 
+0x20741d8 ldp x20, x19, [sp, #0x10] 
+0x20741dc ldr x30, [sp, #8] 
+0x20741e0 ldr d8, [sp], #0x20 
+0x20741e4 ret  
+0x20741e8 bl #0x1daefac 
+
+### .<WaitTimerRoutine>d__108 {'index': 37181, 'name': 'MoveNext', 'token': 100666141, 'nargs': 0, 'returnType': 17216, 'rva': 34030136, 'offset': 34013752}
+0x2074238 str d8, [sp, #-0x30]! 
+0x207423c stp x30, x21, [sp, #0x10] 
+0x2074240 stp x20, x19, [sp, #0x20] 
+0x2074244 adrp x20, #0x4bf2000 
+0x2074248 mov x19, x0 
+0x207424c ldrb w8, [x20, #0x3e0] 
+0x2074250 tbnz w8, #0, #0x2074268 
+0x2074254 adrp x0, #0x48d1000 
+0x2074258 ldr x0, [x0, #0x378] 
+0x207425c bl #0x1daed30 
+0x2074260 mov w8, #1 
+0x2074264 strb w8, [x20, #0x3e0] 
+0x2074268 ldr w21, [x19, #0x10] 
+0x207426c cbz w21, #0x20742b0 
+0x2074270 cmp w21, #1 
+0x2074274 b.ne #0x20742f4 
+0x2074278 ldp x8, x20, [x19, #0x28] 
+0x207427c mov w9, #-1 
+0x2074280 str w9, [x19, #0x10] 
+0x2074284 cbz x8, #0x2074298 
+0x2074288 ldr x9, [x8, #0x18] 
+0x207428c ldr x0, [x8, #0x40] 
+0x2074290 ldr x1, [x8, #0x28] 
+0x2074294 blr x9 
+0x2074298 cbz x20, #0x207430c 
+0x207429c add x0, x20, #0x1b0 
+0x20742a0 mov x1, xzr 
+0x20742a4 str xzr, [x20, #0x1b0] 
+0x20742a8 bl #0x1daecd4 
+0x20742ac b #0x20742f4 
+0x20742b0 adrp x8, #0x48d1000 
+0x20742b4 mov w9, #-1 
+0x20742b8 ldr x8, [x8, #0x378] 
+0x20742bc ldr s8, [x19, #0x20] 
+0x20742c0 str w9, [x19, #0x10] 
+0x20742c4 ldr x0, [x8] 
+0x20742c8 bl #0x1daef9c 
+0x20742cc fmov s0, s8 
+0x20742d0 mov x1, xzr 
+0x20742d4 mov x20, x0 
+0x20742d8 bl #0x4378d50 UnityEngine.WaitForSeconds..ctor
+0x20742dc mov x0, x19 
+0x20742e0 mov x1, x20 
+0x20742e4 str x20, [x0, #0x18]! 
+0x20742e8 bl #0x1daecd4 
+0x20742ec mov w8, #1 
+0x20742f0 str w8, [x19, #0x10] 
+0x20742f4 cmp w21, #0 
+0x20742f8 ldp x20, x19, [sp, #0x20] 
+0x20742fc ldp x30, x21, [sp, #0x10] 
+0x2074300 cset w0, eq 
+0x2074304 ldr d8, [sp], #0x30 
+0x2074308 ret  
+0x207430c bl #0x1daefac 
+
+### .CustomerAgentController {'index': 37171, 'name': '<GoToNext>b__114_0', 'token': 100666131, 'nargs': 0, 'returnType': 33261, 'rva': 34029492, 'offset': 34013108}
+0x2073fb4 str x30, [sp, #-0x30]! 
+0x2073fb8 stp x22, x21, [sp, #0x10] 
+0x2073fbc stp x20, x19, [sp, #0x20] 
+0x2073fc0 adrp x21, #0x4bf2000 
+0x2073fc4 adrp x22, #0x48d1000 
+0x2073fc8 adrp x20, #0x48db000 
+0x2073fcc ldrb w8, [x21, #0x3de] 
+0x2073fd0 ldr x22, [x22, #0xa48] 
+0x2073fd4 ldr x20, [x20, #0x820] 
+0x2073fd8 mov x19, x0 
+0x2073fdc tbnz w8, #0, #0x2074000 
+0x2073fe0 adrp x0, #0x48d1000 
+0x2073fe4 ldr x0, [x0, #0xa48] 
+0x2073fe8 bl #0x1daed30 
+0x2073fec adrp x0, #0x48db000 
+0x2073ff0 ldr x0, [x0, #0x820] 
+0x2073ff4 bl #0x1daed30 
+0x2073ff8 mov w8, #1 
+0x2073ffc strb w8, [x21, #0x3de] 
+0x2074000 ldr x0, [x22] 
+0x2074004 bl #0x1daef9c 
+0x2074008 ldr x2, [x20] 
+0x207400c mov x1, x19 
+0x2074010 mov x3, xzr 
+0x2074014 mov x20, x0 
+0x2074018 bl #0x3843a74 
+0x207401c cbz x20, #0x2074030 
+0x2074020 ldr x8, [x20, #0x18] 
+0x2074024 ldr x0, [x20, #0x40] 
+0x2074028 ldr x1, [x20, #0x28] 
+0x207402c blr x8 
+0x2074030 mov x0, x19 
+0x2074034 ldp x20, x19, [sp, #0x20] 
+0x2074038 ldp x22, x21, [sp, #0x10] 
+0x207403c ldr x30, [sp], #0x30 
+0x2074040 b #0x207333c .CustomerAgentController.OpenDefaultCanvas
+
+### .CustomerAgentController {'index': 37172, 'name': '<GoToNext>b__114_1', 'token': 100666132, 'nargs': 0, 'returnType': 33261, 'rva': 34029636, 'offset': 34013252}
+0x2074044 str x30, [sp, #-0x30]! 
+0x2074048 stp x22, x21, [sp, #0x10] 
+0x207404c stp x20, x19, [sp, #0x20] 
+0x2074050 adrp x21, #0x4bf2000 
+0x2074054 adrp x22, #0x48d1000 
+0x2074058 adrp x20, #0x48db000 
+0x207405c ldrb w8, [x21, #0x3df] 
+0x2074060 ldr x22, [x22, #0xa48] 
+0x2074064 ldr x20, [x20, #0x828] 
+0x2074068 mov x19, x0 
+0x207406c tbnz w8, #0, #0x2074090 
+0x2074070 adrp x0, #0x48d1000 
+0x2074074 ldr x0, [x0, #0xa48] 
+0x2074078 bl #0x1daed30 
+0x207407c adrp x0, #0x48db000 
+0x2074080 ldr x0, [x0, #0x828] 
+0x2074084 bl #0x1daed30 
+0x2074088 mov w8, #1 
+0x207408c strb w8, [x21, #0x3df] 
+0x2074090 ldr x0, [x22] 
+0x2074094 bl #0x1daef9c 
+0x2074098 ldr x2, [x20] 
+0x207409c mov x1, x19 
+0x20740a0 mov x3, xzr 
+0x20740a4 mov x20, x0 
+0x20740a8 bl #0x3843a74 
+0x20740ac cbz x20, #0x20740c0 
+0x20740b0 ldr x8, [x20, #0x18] 
+0x20740b4 ldr x0, [x20, #0x40] 
+0x20740b8 ldr x1, [x20, #0x28] 
+0x20740bc blr x8 
+0x20740c0 mov x0, x19 
+0x20740c4 ldp x20, x19, [sp, #0x20] 
+0x20740c8 ldp x22, x21, [sp, #0x10] 
+0x20740cc ldr x30, [sp], #0x30 
+0x20740d0 b #0x207333c .CustomerAgentController.OpenDefaultCanvas

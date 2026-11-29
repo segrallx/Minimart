@@ -1,0 +1,142 @@
+
+### .CustomerManager {'index': 37229, 'name': 'GetPooledCustomer', 'token': 100666189, 'nargs': 0, 'returnType': 18794, 'rva': 34040404, 'offset': 34024020}
+0x2076a54 stp x30, x21, [sp, #-0x20]! 
+0x2076a58 stp x20, x19, [sp, #0x10] 
+0x2076a5c adrp x21, #0x4bf2000 
+0x2076a60 adrp x20, #0x48cc000 
+0x2076a64 mov x19, x0 
+0x2076a68 ldrb w8, [x21, #0x3f5] 
+0x2076a6c ldr x20, [x20, #0x528] 
+0x2076a70 tbnz w8, #0, #0x2076a94 
+0x2076a74 adrp x0, #0x48db000 
+0x2076a78 ldr x0, [x0, #0x8b8] 
+0x2076a7c bl #0x1daed30 
+0x2076a80 adrp x0, #0x48cc000 
+0x2076a84 ldr x0, [x0, #0x528] 
+0x2076a88 bl #0x1daed30 
+0x2076a8c mov w8, #1 
+0x2076a90 strb w8, [x21, #0x3f5] 
+0x2076a94 ldr x0, [x20] 
+0x2076a98 mov x20, x19 
+0x2076a9c ldr x21, [x20, #0x28]! 
+0x2076aa0 ldr w8, [x0, #0xe4] 
+0x2076aa4 cbnz w8, #0x2076aac 
+0x2076aa8 bl #0x1daee80 
+0x2076aac mov x0, x21 
+0x2076ab0 mov x1, xzr 
+0x2076ab4 mov x2, xzr 
+0x2076ab8 bl #0x4371838 UnityEngine.Object.op_Equality
+0x2076abc tbz w0, #0, #0x2076ae4 
+0x2076ac0 adrp x8, #0x48db000 
+0x2076ac4 mov x0, x19 
+0x2076ac8 ldr x8, [x8, #0x8b8] 
+0x2076acc ldr x1, [x8] 
+0x2076ad0 bl #0x23d7464 
+0x2076ad4 mov x1, x0 
+0x2076ad8 str x0, [x19, #0x28] 
+0x2076adc mov x0, x20 
+0x2076ae0 bl #0x1daecd4 
+0x2076ae4 ldr x0, [x20] 
+0x2076ae8 cbz x0, #0x2076afc 
+0x2076aec ldp x20, x19, [sp, #0x10] 
+0x2076af0 mov x1, xzr 
+0x2076af4 ldp x30, x21, [sp], #0x20 
+0x2076af8 b #0x20af488 .CustomerPool.Get
+0x2076afc bl #0x1daefac 
+
+### .CustomerManager {'index': 37230, 'name': 'ResumeNormal', 'token': 100666190, 'nargs': 0, 'returnType': 33261, 'rva': 34040576, 'offset': 34024192}
+0x2076b00 strb wzr, [x0, #0xe8] 
+0x2076b04 ret  
+
+### .CustomerManager {'index': 37235, 'name': 'Testing_SetDemand', 'token': 100666195, 'nargs': 1, 'returnType': 33261, 'rva': 34040788, 'offset': 34024404}
+0x2076bd4 stp x30, x21, [sp, #-0x20]! 
+0x2076bd8 stp x20, x19, [sp, #0x10] 
+0x2076bdc adrp x20, #0x4bf2000 
+0x2076be0 adrp x21, #0x48d3000 
+0x2076be4 mov x19, x1 
+0x2076be8 ldrb w8, [x20, #0x3f8] 
+0x2076bec ldr x21, [x21, #0x1a0] 
+0x2076bf0 tbnz w8, #0, #0x2076c14 
+0x2076bf4 adrp x0, #0x48cd000 
+0x2076bf8 ldr x0, [x0, #0x6f8] 
+0x2076bfc bl #0x1daed30 
+0x2076c00 adrp x0, #0x48d3000 
+0x2076c04 ldr x0, [x0, #0x1a0] 
+0x2076c08 bl #0x1daed30 
+0x2076c0c mov w8, #1 
+0x2076c10 strb w8, [x20, #0x3f8] 
+0x2076c14 ldr x0, [x21] 
+0x2076c18 mov w1, #1 
+0x2076c1c bl #0x1daedf0 
+0x2076c20 cbz x0, #0x2076c88 
+0x2076c24 ldr w8, [x0, #0x18] 
+0x2076c28 mov x1, x0 
+0x2076c2c cbz w8, #0x2076c8c 
+0x2076c30 mov w8, #1 
+0x2076c34 str w8, [x1, #0x20] 
+0x2076c38 cbz x19, #0x2076c88 
+0x2076c3c adrp x20, #0x48cd000 
+0x2076c40 mov x0, x19 
+0x2076c44 ldr x20, [x20, #0x6f8] 
+0x2076c48 str x1, [x0, #0x20]! 
+0x2076c4c bl #0x1daecd4 
+0x2076c50 ldr x0, [x20] 
+0x2076c54 mov w1, #1 
+0x2076c58 bl #0x1daedf0 
+0x2076c5c cbz x0, #0x2076c88 
+0x2076c60 ldr w8, [x0, #0x18] 
+0x2076c64 mov x1, x0 
+0x2076c68 cbz w8, #0x2076c8c 
+0x2076c6c str x1, [x19, #0x28]! 
+0x2076c70 mov x0, x19 
+0x2076c74 ldp x20, x19, [sp, #0x10] 
+0x2076c78 mov w8, #1 
+0x2076c7c str w8, [x1, #0x20] 
+0x2076c80 ldp x30, x21, [sp], #0x20 
+0x2076c84 b #0x1daecd4 
+0x2076c88 bl #0x1daefac 
+0x2076c8c bl #0x1daefb4 
+
+### .PlayerWorkerChefController {'index': 38530, 'name': 'DonePickingUp', 'token': 100667490, 'nargs': 0, 'returnType': 17216, 'rva': 34266328, 'offset': 34249944}
+0x20adcd8 stp x30, x19, [sp, #-0x10]! 
+0x20adcdc ldr w19, [x0, #0xc8] 
+0x20adce0 ldr w8, [x0, #0x8c] 
+0x20adce4 cmp w19, w8 
+0x20adce8 b.ge #0x20add18 
+0x20adcec ldr x8, [x0, #0x320] 
+0x20adcf0 cbz x8, #0x20add24 
+0x20adcf4 ldr x9, [x8] 
+0x20adcf8 ldr w1, [x0, #0x240] 
+0x20adcfc mov x0, x8 
+0x20add00 ldr x10, [x9, #0x228] 
+0x20add04 ldr x2, [x9, #0x230] 
+0x20add08 blr x10 
+0x20add0c cmp w19, w0 
+0x20add10 cset w0, ge 
+0x20add14 b #0x20add1c 
+0x20add18 mov w0, #1 
+0x20add1c ldp x30, x19, [sp], #0x10 
+0x20add20 ret  
+0x20add24 bl #0x1daefac 
+
+### .PlayerWorkerFarmController {'index': 38542, 'name': 'DonePickingUp', 'token': 100667502, 'nargs': 0, 'returnType': 17216, 'rva': 34269664, 'offset': 34253280}
+0x20ae9e0 stp x30, x19, [sp, #-0x10]! 
+0x20ae9e4 ldr w19, [x0, #0xc8] 
+0x20ae9e8 ldr w8, [x0, #0x8c] 
+0x20ae9ec cmp w19, w8 
+0x20ae9f0 b.ge #0x20aea20 
+0x20ae9f4 ldr x8, [x0, #0x320] 
+0x20ae9f8 cbz x8, #0x20aea2c 
+0x20ae9fc ldr x9, [x8] 
+0x20aea00 ldr w1, [x0, #0x240] 
+0x20aea04 mov x0, x8 
+0x20aea08 ldr x10, [x9, #0x228] 
+0x20aea0c ldr x2, [x9, #0x230] 
+0x20aea10 blr x10 
+0x20aea14 cmp w19, w0 
+0x20aea18 cset w0, ge 
+0x20aea1c b #0x20aea24 
+0x20aea20 mov w0, #1 
+0x20aea24 ldp x30, x19, [sp], #0x10 
+0x20aea28 ret  
+0x20aea2c bl #0x1daefac 

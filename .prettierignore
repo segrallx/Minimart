@@ -1,0 +1,43 @@
+# 导入数据和 Creator 生成资源不属于手写源码。
+cocos-first/assets/resources/
+cocos-first/assets/editor-models/
+**/*.meta
+**/*.scene
+**/*.prefab
+**/*.anim
+**/*.glb
+**/*.fbx
+
+# 本地输出、核验材料和原始导出使用各自的数据格式。
+fidelity-audit/
+character-export/
+scene-export/
+delivery/
+build-first.log
+package-lock.json
+
+# 可选第三方工具的本地安装和缓存。
+node_modules/
+.venv/
+cocos-first/extensions/*
+!cocos-first/extensions/minimart-editor-camera/
+cocos-first/library/
+cocos-first/temp/
+cocos-first/build/
+cocos-first/profiles/
+cocos-first/.creator/
+template/
+tools/
+work
+packages
+output
+
+# 说明与核验文档不纳入代码格式检查。
+**/*.md
+cocos-first/settings/mcp-*
+cocos-first/settings/.mcp*
+cocos-first/settings/tool-manager.json
+cocos-first/settings/v2/packages/cocos-service.json
+cocos-first/settings/v2/packages/information.json
+
+.ruff_cache/

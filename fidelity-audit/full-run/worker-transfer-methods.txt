@@ -1,0 +1,656 @@
+
+### .CustomerAgentController {'index': 37113, 'name': 'SynchroniseSpeedAnim', 'token': 100666073, 'nargs': 0, 'returnType': 33261, 'rva': 34019260, 'offset': 34002876}
+0x20717bc str x30, [sp, #-0x20]! 
+0x20717c0 stp x20, x19, [sp, #0x10] 
+0x20717c4 adrp x20, #0x4bf2000 
+0x20717c8 mov x19, x0 
+0x20717cc ldrb w8, [x20, #0x3c2] 
+0x20717d0 tbnz w8, #0, #0x20717e8 
+0x20717d4 adrp x0, #0x48d2000 
+0x20717d8 ldr x0, [x0, #0x388] 
+0x20717dc bl #0x1daed30 
+0x20717e0 mov w8, #1 
+0x20717e4 strb w8, [x20, #0x3c2] 
+0x20717e8 ldr x0, [x19, #0xc8] 
+0x20717ec cbz x0, #0x2071828 
+0x20717f0 ldr x19, [x19, #0x100] 
+0x20717f4 mov x1, xzr 
+0x20717f8 bl #0x42d974c 
+0x20717fc cbz x19, #0x2071828 
+0x2071800 adrp x8, #0x48d2000 
+0x2071804 fmov s1, #23.00000000 
+0x2071808 mov x0, x19 
+0x207180c ldr x8, [x8, #0x388] 
+0x2071810 ldp x20, x19, [sp, #0x10] 
+0x2071814 mov x2, xzr 
+0x2071818 ldr x1, [x8] 
+0x207181c fdiv s0, s0, s1 
+0x2071820 ldr x30, [sp], #0x20 
+0x2071824 b #0x42f4ba8 
+0x2071828 bl #0x1daefac 
+
+### .CustomerManager {'index': 37203, 'name': 'Update', 'token': 100666163, 'nargs': 0, 'returnType': 33261, 'rva': 34033240, 'offset': 34016856}
+0x2074e58 str d8, [sp, #-0x30]! 
+0x2074e5c str x30, [sp, #8] 
+0x2074e60 stp x22, x21, [sp, #0x10] 
+0x2074e64 stp x20, x19, [sp, #0x20] 
+0x2074e68 ldr w8, [x0, #0x84] 
+0x2074e6c mov x19, x0 
+0x2074e70 cmp w8, #1 
+0x2074e74 b.lt #0x2074eb0 
+0x2074e78 ldr w8, [x19, #0x168] 
+0x2074e7c cmp w8, #0 
+0x2074e80 b.gt #0x2074eb0 
+0x2074e84 ldr s8, [x19, #0x178] 
+0x2074e88 mov x0, xzr 
+0x2074e8c bl #0x437ad0c UnityEngine.Time.get_deltaTime
+0x2074e90 fadd s0, s8, s0 
+0x2074e94 ldr s1, [x19, #0x174] 
+0x2074e98 fcmp s0, s1 
+0x2074e9c str s0, [x19, #0x178] 
+0x2074ea0 b.lt #0x2074eb0 
+0x2074ea4 mov x0, x19 
+0x2074ea8 bl #0x2074ff0 .CustomerManager.SpawnNewCar
+0x2074eac str wzr, [x19, #0x178] 
+0x2074eb0 ldrb w8, [x19, #0x98] 
+0x2074eb4 cbz w8, #0x2074eec 
+0x2074eb8 ldr w8, [x19, #0x9c] 
+0x2074ebc cbnz w8, #0x2074eec 
+0x2074ec0 ldr s8, [x19, #0xac] 
+0x2074ec4 mov x0, xzr 
+0x2074ec8 bl #0x437ad0c UnityEngine.Time.get_deltaTime
+0x2074ecc fadd s0, s8, s0 
+0x2074ed0 ldr s1, [x19, #0xa8] 
+0x2074ed4 fcmp s0, s1 
+0x2074ed8 str s0, [x19, #0xac] 
+0x2074edc b.lt #0x2074eec 
+0x2074ee0 mov x0, x19 
+0x2074ee4 bl #0x2075340 .CustomerManager.SpawnNewVIPCustomer
+0x2074ee8 str wzr, [x19, #0xac] 
+0x2074eec ldr w8, [x19, #0x80] 
+0x2074ef0 cmp w8, #1 
+0x2074ef4 b.lt #0x2074f24 
+0x2074ef8 ldr w8, [x19, #0x148] 
+0x2074efc cmp w8, #0 
+0x2074f00 b.gt #0x2074f24 
+0x2074f04 ldr s8, [x19, #0x134] 
+0x2074f08 mov x0, xzr 
+0x2074f0c bl #0x437ad0c UnityEngine.Time.get_deltaTime
+0x2074f10 fadd s0, s8, s0 
+0x2074f14 ldr s1, [x19, #0x130] 
+0x2074f18 fcmp s0, s1 
+0x2074f1c str s0, [x19, #0x134] 
+0x2074f20 b.ge #0x2074f38 
+0x2074f24 ldp x20, x19, [sp, #0x20] 
+0x2074f28 ldr x30, [sp, #8] 
+0x2074f2c ldp x22, x21, [sp, #0x10] 
+0x2074f30 ldr d8, [sp], #0x30 
+0x2074f34 ret  
+0x2074f38 ldr x8, [x19, #0x140] 
+0x2074f3c cbz x8, #0x2074fe8 
+0x2074f40 mov w20, wzr 
+0x2074f44 ldr w9, [x8, #0x18] 
+0x2074f48 cmp w20, w9 
+0x2074f4c b.ge #0x2074f24 
+0x2074f50 cmp w20, w9 
+0x2074f54 b.hs #0x2074fec 
+0x2074f58 sxtw x21, w20 
+0x2074f5c add x9, x8, x21, lsl #3 
+0x2074f60 ldr x9, [x9, #0x20] 
+0x2074f64 cbz x9, #0x2074fe8 
+0x2074f68 ldr w10, [x9, #0x88] 
+0x2074f6c cmp w10, #0xb 
+0x2074f70 b.ge #0x2074f7c 
+0x2074f74 mov w9, wzr 
+0x2074f78 b #0x2074f84 
+0x2074f7c ldrb w9, [x9, #0xe0] 
+0x2074f80 eor w9, w9, #1 
+0x2074f84 ldrb w22, [x19, #0x138] 
+0x2074f88 orr w9, w9, w22 
+0x2074f8c cbz w9, #0x2074fe0 
+0x2074f90 movi d0, #0000000000000000 
+0x2074f94 fmov s1, #1.00000000 
+0x2074f98 mov x0, xzr 
+0x2074f9c bl #0x436642c UnityEngine.Random.Range
+0x2074fa0 ldr s1, [x19, #0xb0] 
+0x2074fa4 fcmp s0, s1 
+0x2074fa8 cset w8, gt 
+0x2074fac orr w8, w8, w22 
+0x2074fb0 cbz w8, #0x2074fd8 
+0x2074fb4 ldr x8, [x19, #0x140] 
+0x2074fb8 cbz x8, #0x2074fe8 
+0x2074fbc ldr w9, [x8, #0x18] 
+0x2074fc0 cmp w20, w9 
+0x2074fc4 b.hs #0x2074fec 
+0x2074fc8 add x8, x8, x21, lsl #3 
+0x2074fcc mov x0, x19 
+0x2074fd0 ldr x1, [x8, #0x20] 
+0x2074fd4 bl #0x207544c .CustomerManager.SpawnNewThief
+0x2074fd8 ldr x8, [x19, #0x140] 
+0x2074fdc str wzr, [x19, #0x134] 
+0x2074fe0 add w20, w20, #1 
+0x2074fe4 cbnz x8, #0x2074f44 
+0x2074fe8 bl #0x1daefac 
+0x2074fec bl #0x1daefb4 
+
+### .CustomerManager {'index': 37209, 'name': 'GetExitPoint', 'token': 100666169, 'nargs': 1, 'returnType': 33074, 'rva': 34026780, 'offset': 34010396}
+0x207351c str d14, [sp, #-0x70]! 
+0x2073520 stp d13, d12, [sp, #8] 
+0x2073524 stp d11, d10, [sp, #0x18] 
+0x2073528 stp d9, d8, [sp, #0x28] 
+0x207352c str x30, [sp, #0x38] 
+0x2073530 stp x24, x23, [sp, #0x40] 
+0x2073534 stp x22, x21, [sp, #0x50] 
+0x2073538 stp x20, x19, [sp, #0x60] 
+0x207353c ldr x8, [x0, #0xc8] 
+0x2073540 cbz x8, #0x2073610 
+0x2073544 adrp x9, #0xbab000 
+0x2073548 adrp x20, #0x48cf000 
+0x207354c fmov s8, s2 
+0x2073550 ldr s14, [x9, #0x714] 
+0x2073554 ldr x20, [x20, #0xc68] 
+0x2073558 fmov s9, s1 
+0x207355c mov x19, x0 
+0x2073560 fmov s10, s0 
+0x2073564 mov w21, wzr 
+0x2073568 mov w22, wzr 
+0x207356c adrp x23, #0x4bf1000 
+0x2073570 mov w24, #1 
+0x2073574 ldr w9, [x8, #0x18] 
+0x2073578 cmp w22, w9 
+0x207357c b.ge #0x2073614 
+0x2073580 b.hs #0x2073650 
+0x2073584 add x8, x8, w22, sxtw #3 
+0x2073588 ldr x0, [x8, #0x20] 
+0x207358c cbz x0, #0x2073610 
+0x2073590 mov x1, xzr 
+0x2073594 bl #0x436addc UnityEngine.Component.get_transform
+0x2073598 cbz x0, #0x2073610 
+0x207359c mov x1, xzr 
+0x20735a0 bl #0x437e530 UnityEngine.Transform.get_position
+0x20735a4 fmov s11, s0 
+0x20735a8 fmov s12, s1 
+0x20735ac ldrb w8, [x23, #0x7b0] 
+0x20735b0 fmov s13, s2 
+0x20735b4 cbnz w8, #0x20735c4 
+0x20735b8 mov x0, x20 
+0x20735bc bl #0x1daed30 
+0x20735c0 strb w24, [x23, #0x7b0] 
+0x20735c4 ldr x0, [x20] 
+0x20735c8 ldr w8, [x0, #0xe4] 
+0x20735cc cbnz w8, #0x20735d4 
+0x20735d0 bl #0x1daee80 
+0x20735d4 fsub s0, s12, s9 
+0x20735d8 fsub s1, s11, s10 
+0x20735dc ldr x8, [x19, #0xc8] 
+0x20735e0 fsub s2, s13, s8 
+0x20735e4 fmul s1, s1, s1 
+0x20735e8 fmul s0, s0, s0 
+0x20735ec fadd s0, s1, s0 
+0x20735f0 fmul s1, s2, s2 
+0x20735f4 fadd s0, s1, s0 
+0x20735f8 fsqrt s0, s0 
+0x20735fc fcmp s0, s14 
+0x2073600 fcsel s14, s0, s14, mi 
+0x2073604 csel w21, w22, w21, mi 
+0x2073608 add w22, w22, #1 
+0x207360c cbnz x8, #0x2073574 
+0x2073610 bl #0x1daefac 
+0x2073614 cmp w21, w9 
+0x2073618 b.hs #0x2073650 
+0x207361c add x8, x8, w21, sxtw #3 
+0x2073620 ldr x0, [x8, #0x20] 
+0x2073624 cbz x0, #0x2073610 
+0x2073628 ldp x20, x19, [sp, #0x60] 
+0x207362c mov x1, xzr 
+0x2073630 ldp x22, x21, [sp, #0x50] 
+0x2073634 ldr x30, [sp, #0x38] 
+0x2073638 ldp x24, x23, [sp, #0x40] 
+0x207363c ldp d9, d8, [sp, #0x28] 
+0x2073640 ldp d11, d10, [sp, #0x18] 
+0x2073644 ldp d13, d12, [sp, #8] 
+0x2073648 ldr d14, [sp], #0x70 
+0x207364c b #0x437e530 UnityEngine.Transform.get_position
+0x2073650 bl #0x1daefb4 
+
+### .CustomerManager {'index': 37227, 'name': 'GetCustomerSpawnPoint', 'token': 100666187, 'nargs': 0, 'returnType': 32061, 'rva': 34040044, 'offset': 34023660}
+0x20768ec stp x30, x21, [sp, #-0x20]! 
+0x20768f0 stp x20, x19, [sp, #0x10] 
+0x20768f4 adrp x21, #0x4bf2000 
+0x20768f8 adrp x20, #0x48cc000 
+0x20768fc mov x19, x0 
+0x2076900 ldrb w8, [x21, #0x3f3] 
+0x2076904 ldr x20, [x20, #0x528] 
+0x2076908 tbnz w8, #0, #0x2076920 
+0x207690c adrp x0, #0x48cc000 
+0x2076910 ldr x0, [x0, #0x528] 
+0x2076914 bl #0x1daed30 
+0x2076918 mov w8, #1 
+0x207691c strb w8, [x21, #0x3f3] 
+0x2076920 ldr x0, [x20] 
+0x2076924 ldr x20, [x19, #0x48] 
+0x2076928 ldr w8, [x0, #0xe4] 
+0x207692c cbnz w8, #0x2076934 
+0x2076930 bl #0x1daee80 
+0x2076934 mov x0, x20 
+0x2076938 mov x1, xzr 
+0x207693c mov x2, xzr 
+0x2076940 bl #0x4371838 UnityEngine.Object.op_Equality
+0x2076944 tbnz w0, #0, #0x2076980 
+0x2076948 ldr x8, [x19, #0x48] 
+0x207694c cbz x8, #0x207697c 
+0x2076950 ldrb w8, [x8, #0x31] 
+0x2076954 cbz w8, #0x2076980 
+0x2076958 movi d0, #0000000000000000 
+0x207695c fmov s1, #1.00000000 
+0x2076960 mov x0, xzr 
+0x2076964 bl #0x436642c UnityEngine.Random.Range
+0x2076968 fmov s1, #0.50000000 
+0x207696c fcmp s0, s1 
+0x2076970 b.ls #0x2076980 
+0x2076974 ldr x19, [x19, #0xc0] 
+0x2076978 cbnz x19, #0x2076988 
+0x207697c bl #0x1daefac 
+0x2076980 ldr x19, [x19, #0xb8] 
+0x2076984 cbz x19, #0x207697c 
+0x2076988 ldr w1, [x19, #0x18] 
+0x207698c mov w0, wzr 
+0x2076990 mov x2, xzr 
+0x2076994 bl #0x436646c UnityEngine.Random.Range
+0x2076998 ldr w8, [x19, #0x18] 
+0x207699c cmp w0, w8 
+0x20769a0 b.hs #0x20769b8 
+0x20769a4 add x8, x19, w0, sxtw #3 
+0x20769a8 ldp x20, x19, [sp, #0x10] 
+0x20769ac ldr x0, [x8, #0x20] 
+0x20769b0 ldp x30, x21, [sp], #0x20 
+0x20769b4 ret  
+0x20769b8 bl #0x1daefb4 
+
+### .PlayerWorkerAgentController {'index': 38472, 'name': 'DecideDemandToFill', 'token': 100667432, 'nargs': 0, 'returnType': 28931, 'rva': 34253972, 'offset': 34237588}
+0x20aac94 str d8, [sp, #-0x50]! 
+0x20aac98 stp x30, x25, [sp, #0x10] 
+0x20aac9c stp x24, x23, [sp, #0x20] 
+0x20aaca0 stp x22, x21, [sp, #0x30] 
+0x20aaca4 stp x20, x19, [sp, #0x40] 
+0x20aaca8 adrp x20, #0x4bf2000 
+0x20aacac mov x19, x0 
+0x20aacb0 ldrb w8, [x20, #0x63b] 
+0x20aacb4 tbnz w8, #0, #0x20aaccc 
+0x20aacb8 adrp x0, #0x48cc000 
+0x20aacbc ldr x0, [x0, #0x528] 
+0x20aacc0 bl #0x1daed30 
+0x20aacc4 mov w8, #1 
+0x20aacc8 strb w8, [x20, #0x63b] 
+0x20aaccc ldr x8, [x19, #0x280] 
+0x20aacd0 cbz x8, #0x20aad94 
+0x20aacd4 adrp x25, #0x48cc000 
+0x20aacd8 mov w23, wzr 
+0x20aacdc mov w24, wzr 
+0x20aace0 ldr x25, [x25, #0x528] 
+0x20aace4 movi d8, #0000000000000000 
+0x20aace8 add x20, x19, #0x2e8 
+0x20aacec ldr w9, [x8, #0x18] 
+0x20aacf0 cmp w24, w9 
+0x20aacf4 b.ge #0x20aad98 
+0x20aacf8 b.hs #0x20aae04 
+0x20aacfc add x8, x8, w24, sxtw #3 
+0x20aad00 ldr x21, [x8, #0x20] 
+0x20aad04 cbz x21, #0x20aad94 
+0x20aad08 ldrb w8, [x21, #0xa4] 
+0x20aad0c cbz w8, #0x20aad88 
+0x20aad10 ldrb w8, [x21, #0xe8] 
+0x20aad14 cbnz w8, #0x20aad88 
+0x20aad18 ldr w1, [x21, #0x68] 
+0x20aad1c mov x0, x19 
+0x20aad20 bl #0x20aae08 .PlayerWorkerAgentController.FindTheProduceFactoryFor
+0x20aad24 mov x1, x0 
+0x20aad28 str x0, [x19, #0x2e8] 
+0x20aad2c mov x0, x20 
+0x20aad30 bl #0x1daecd4 
+0x20aad34 ldr x0, [x25] 
+0x20aad38 ldr x22, [x19, #0x2e8] 
+0x20aad3c ldr w8, [x0, #0xe4] 
+0x20aad40 cbnz w8, #0x20aad48 
+0x20aad44 bl #0x1daee80 
+0x20aad48 mov x0, x22 
+0x20aad4c mov x1, xzr 
+0x20aad50 mov x2, xzr 
+0x20aad54 bl #0x436e0b4 UnityEngine.Object.op_Inequality
+0x20aad58 tbz w0, #0, #0x20aad88 
+0x20aad5c ldr x8, [x20] 
+0x20aad60 cbz x8, #0x20aad94 
+0x20aad64 ldrb w8, [x8, #0x12d] 
+0x20aad68 cbnz w8, #0x20aad88 
+0x20aad6c mov x0, x21 
+0x20aad70 mov x1, xzr 
+0x20aad74 bl #0x1f40c6c .ShelfController.GetDemandRatio
+0x20aad78 fcmp s0, s8 
+0x20aad7c b.lt #0x20aad88 
+0x20aad80 fmov s8, s0 
+0x20aad84 mov w23, w24 
+0x20aad88 ldr x8, [x19, #0x280] 
+0x20aad8c add w24, w24, #1 
+0x20aad90 cbnz x8, #0x20aacec 
+0x20aad94 bl #0x1daefac 
+0x20aad98 fcmp s8, #0.0 
+0x20aad9c b.lt #0x20aade8 
+0x20aada0 cmp w23, w9 
+0x20aada4 b.hs #0x20aae04 
+0x20aada8 sxtw x20, w23 
+0x20aadac add x8, x8, x20, lsl #3 
+0x20aadb0 ldr x0, [x8, #0x20] 
+0x20aadb4 cbz x0, #0x20aad94 
+0x20aadb8 mov x1, xzr 
+0x20aadbc bl #0x1f40ab8 .ShelfController.GetShelfRemainingSpot
+0x20aadc0 cmp w0, #1 
+0x20aadc4 b.lt #0x20aade8 
+0x20aadc8 ldr x8, [x19, #0x280] 
+0x20aadcc cbz x8, #0x20aad94 
+0x20aadd0 ldr w9, [x8, #0x18] 
+0x20aadd4 cmp w23, w9 
+0x20aadd8 b.hs #0x20aae04 
+0x20aaddc add x8, x8, x20, lsl #3 
+0x20aade0 ldr x0, [x8, #0x20] 
+0x20aade4 b #0x20aadec 
+0x20aade8 mov x0, xzr 
+0x20aadec ldp x20, x19, [sp, #0x40] 
+0x20aadf0 ldp x22, x21, [sp, #0x30] 
+0x20aadf4 ldp x24, x23, [sp, #0x20] 
+0x20aadf8 ldp x30, x25, [sp, #0x10] 
+0x20aadfc ldr d8, [sp], #0x50 
+0x20aae00 ret  
+0x20aae04 bl #0x1daefb4 
+
+### .PlayerWorkerAgentController {'index': 38473, 'name': 'NewPickUpLogic', 'token': 100667433, 'nargs': 0, 'returnType': 33261, 'rva': 34254732, 'offset': 34238348}
+0x20aaf8c str x30, [sp, #-0x40]! 
+0x20aaf90 stp x24, x23, [sp, #0x10] 
+0x20aaf94 stp x22, x21, [sp, #0x20] 
+0x20aaf98 stp x20, x19, [sp, #0x30] 
+0x20aaf9c adrp x20, #0x4bf2000 
+0x20aafa0 mov x19, x0 
+0x20aafa4 ldrb w8, [x20, #0x63c] 
+0x20aafa8 tbnz w8, #0, #0x20aafc0 
+0x20aafac adrp x0, #0x48cc000 
+0x20aafb0 ldr x0, [x0, #0x528] 
+0x20aafb4 bl #0x1daed30 
+0x20aafb8 mov w8, #1 
+0x20aafbc strb w8, [x20, #0x63c] 
+0x20aafc0 ldrb w9, [x19, #0x1f8] 
+0x20aafc4 ldr x8, [x19] 
+0x20aafc8 cbnz w9, #0x20ab1b4 
+0x20aafcc ldr x9, [x8, #0x658] 
+0x20aafd0 ldr x1, [x8, #0x660] 
+0x20aafd4 mov x0, x19 
+0x20aafd8 blr x9 
+0x20aafdc add x22, x19, #0x2a8 
+0x20aafe0 mov x1, x0 
+0x20aafe4 str x0, [x19, #0x2a8] 
+0x20aafe8 mov x0, x22 
+0x20aafec bl #0x1daecd4 
+0x20aaff0 add x21, x19, #0x2a0 
+0x20aaff4 mov x1, xzr 
+0x20aaff8 str xzr, [x19, #0x2a0] 
+0x20aaffc mov x0, x21 
+0x20ab000 bl #0x1daecd4 
+0x20ab004 add x20, x19, #0x308 
+0x20ab008 mov x1, xzr 
+0x20ab00c str xzr, [x19, #0x308] 
+0x20ab010 mov x0, x20 
+0x20ab014 bl #0x1daecd4 
+0x20ab018 adrp x24, #0x48cc000 
+0x20ab01c ldr x24, [x24, #0x528] 
+0x20ab020 ldr x23, [x19, #0x2a8] 
+0x20ab024 ldr x0, [x24] 
+0x20ab028 ldr w8, [x0, #0xe4] 
+0x20ab02c cbnz w8, #0x20ab034 
+0x20ab030 bl #0x1daee80 
+0x20ab034 mov x0, x23 
+0x20ab038 mov x1, xzr 
+0x20ab03c mov x2, xzr 
+0x20ab040 bl #0x4371838 UnityEngine.Object.op_Equality
+0x20ab044 tbnz w0, #0, #0x20ab1b0 
+0x20ab048 ldr x8, [x22] 
+0x20ab04c cbz x8, #0x20ab1e8 
+0x20ab050 ldr w1, [x8, #0x68] 
+0x20ab054 mov x0, x19 
+0x20ab058 bl #0x20aae08 .PlayerWorkerAgentController.FindTheProduceFactoryFor
+0x20ab05c mov x1, x0 
+0x20ab060 str x0, [x19, #0x2a0] 
+0x20ab064 mov x0, x21 
+0x20ab068 bl #0x1daecd4 
+0x20ab06c ldr x0, [x24] 
+0x20ab070 ldr x23, [x19, #0x2a0] 
+0x20ab074 ldr w8, [x0, #0xe4] 
+0x20ab078 cbnz w8, #0x20ab080 
+0x20ab07c bl #0x1daee80 
+0x20ab080 mov x0, x23 
+0x20ab084 mov x1, xzr 
+0x20ab088 mov x2, xzr 
+0x20ab08c bl #0x436e0b4 UnityEngine.Object.op_Inequality
+0x20ab090 tbz w0, #0, #0x20ab1b0 
+0x20ab094 ldr x8, [x22] 
+0x20ab098 cbz x8, #0x20ab1e8 
+0x20ab09c ldr x1, [x8, #0x60] 
+0x20ab0a0 add x0, x19, #0x2f0 
+0x20ab0a4 str x1, [x19, #0x2f0] 
+0x20ab0a8 bl #0x1daecd4 
+0x20ab0ac ldr x8, [x19, #0x2a0] 
+0x20ab0b0 cbz x8, #0x20ab1e8 
+0x20ab0b4 ldrb w8, [x8, #0x12d] 
+0x20ab0b8 cbnz w8, #0x20ab1b0 
+0x20ab0bc ldrb w8, [x19, #0x265] 
+0x20ab0c0 cbz w8, #0x20ab0cc 
+0x20ab0c4 mov x0, x19 
+0x20ab0c8 bl #0x20ab1ec .PlayerWorkerAgentController.ResumeWorking
+0x20ab0cc ldr x8, [x22] 
+0x20ab0d0 cbz x8, #0x20ab1e8 
+0x20ab0d4 ldr x0, [x24] 
+0x20ab0d8 ldr w8, [x8, #0x68] 
+0x20ab0dc ldr x22, [x19, #0x2a0] 
+0x20ab0e0 ldr w9, [x0, #0xe4] 
+0x20ab0e4 str w8, [x19, #0x240] 
+0x20ab0e8 cbnz w9, #0x20ab0f0 
+0x20ab0ec bl #0x1daee80 
+0x20ab0f0 mov x0, x22 
+0x20ab0f4 mov x1, xzr 
+0x20ab0f8 mov x2, xzr 
+0x20ab0fc bl #0x436e0b4 UnityEngine.Object.op_Inequality
+0x20ab100 tbz w0, #0, #0x20ab1b0 
+0x20ab104 ldr x0, [x21] 
+0x20ab108 cbz x0, #0x20ab1e8 
+0x20ab10c ldr x8, [x0] 
+0x20ab110 ldr x9, [x8, #0x308] 
+0x20ab114 ldr x1, [x8, #0x310] 
+0x20ab118 blr x9 
+0x20ab11c mov x1, x0 
+0x20ab120 str x0, [x19, #0x218] 
+0x20ab124 add x0, x19, #0x218 
+0x20ab128 bl #0x1daecd4 
+0x20ab12c ldr x0, [x19, #0x218] 
+0x20ab130 cbz x0, #0x20ab1e8 
+0x20ab134 mov x1, xzr 
+0x20ab138 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x20ab13c cbz x0, #0x20ab1e8 
+0x20ab140 mov x1, xzr 
+0x20ab144 bl #0x436f6f4 UnityEngine.GameObject.get_activeInHierarchy
+0x20ab148 tbz w0, #0, #0x20ab1d4 
+0x20ab14c ldr x0, [x19, #0x218] 
+0x20ab150 strb wzr, [x19, #0x228] 
+0x20ab154 cbz x0, #0x20ab1e8 
+0x20ab158 mov x1, xzr 
+0x20ab15c bl #0x437e530 UnityEngine.Transform.get_position
+0x20ab160 ldr x8, [x19, #0x2a0] 
+0x20ab164 str s0, [x19, #0x22c] 
+0x20ab168 str s1, [x19, #0x230] 
+0x20ab16c str s2, [x19, #0x234] 
+0x20ab170 cbz x8, #0x20ab1e8 
+0x20ab174 ldr w8, [x8, #0xa8] 
+0x20ab178 mov x0, x19 
+0x20ab17c mov w1, #2 
+0x20ab180 str w8, [x19, #0x240] 
+0x20ab184 bl #0x20ab228 .PlayerWorkerAgentController.GoToDestination
+0x20ab188 ldr x8, [x19, #0x2a0] 
+0x20ab18c cbz x8, #0x20ab1e8 
+0x20ab190 ldr x1, [x8, #0x100] 
+0x20ab194 mov x0, x20 
+0x20ab198 ldp x22, x21, [sp, #0x20] 
+0x20ab19c str x1, [x20] 
+0x20ab1a0 ldp x20, x19, [sp, #0x30] 
+0x20ab1a4 ldp x24, x23, [sp, #0x10] 
+0x20ab1a8 ldr x30, [sp], #0x40 
+0x20ab1ac b #0x1daecd4 
+0x20ab1b0 ldr x8, [x19] 
+0x20ab1b4 mov x0, x19 
+0x20ab1b8 ldp x20, x19, [sp, #0x30] 
+0x20ab1bc ldp x22, x21, [sp, #0x20] 
+0x20ab1c0 ldr x1, [x8, #0x6a0] 
+0x20ab1c4 ldp x24, x23, [sp, #0x10] 
+0x20ab1c8 ldr x2, [x8, #0x698] 
+0x20ab1cc ldr x30, [sp], #0x40 
+0x20ab1d0 br x2 
+0x20ab1d4 ldp x20, x19, [sp, #0x30] 
+0x20ab1d8 ldp x22, x21, [sp, #0x20] 
+0x20ab1dc ldp x24, x23, [sp, #0x10] 
+0x20ab1e0 ldr x30, [sp], #0x40 
+0x20ab1e4 ret  
+0x20ab1e8 bl #0x1daefac 
+
+### .PlayerWorkerAgentController {'index': 38481, 'name': 'DropOffInput', 'token': 100667441, 'nargs': 1, 'returnType': 33261, 'rva': 34256660, 'offset': 34240276}
+0x20ab714 ldr x0, [x0, #0xd0] 
+0x20ab718 cbz x0, #0x20ab730 
+0x20ab71c ldr x8, [x0] 
+0x20ab720 mov w2, wzr 
+0x20ab724 ldr x3, [x8, #0x330] 
+0x20ab728 ldr x4, [x8, #0x328] 
+0x20ab72c br x4 
+0x20ab730 str x30, [sp, #-0x10]! 
+0x20ab734 bl #0x1daefac 
+
+### .PlayerWorkerAgentController {'index': 38504, 'name': 'AdviseAgentOnObjectPickUp', 'token': 100667464, 'nargs': 1, 'returnType': 33261, 'rva': 34258640, 'offset': 34242256}
+0x20abed0 cbz x1, #0x20abee0 
+0x20abed4 ldr w8, [x1, #0x28] 
+0x20abed8 str w8, [x0, #0x23c] 
+0x20abedc ret  
+0x20abee0 str x30, [sp, #-0x10]! 
+0x20abee4 bl #0x1daefac 
+
+### .PlayerWorkerAgentController {'index': 38505, 'name': 'NewDropOffLogic', 'token': 100667465, 'nargs': 0, 'returnType': 33261, 'rva': 34258664, 'offset': 34242280}
+0x20abee8 str x30, [sp, #-0x20]! 
+0x20abeec stp x20, x19, [sp, #0x10] 
+0x20abef0 ldrb w8, [x0, #0x265] 
+0x20abef4 mov x19, x0 
+0x20abef8 cbz w8, #0x20abf04 
+0x20abefc mov x0, x19 
+0x20abf00 bl #0x20ab1ec .PlayerWorkerAgentController.ResumeWorking
+0x20abf04 ldr w9, [x19, #0xc8] 
+0x20abf08 ldr x8, [x19] 
+0x20abf0c cmp w9, #1 
+0x20abf10 b.lt #0x20abf9c 
+0x20abf14 ldr x9, [x8, #0x648] 
+0x20abf18 ldr x1, [x8, #0x650] 
+0x20abf1c mov x0, x19 
+0x20abf20 blr x9 
+0x20abf24 mov x1, x0 
+0x20abf28 str x0, [x19, #0x220] 
+0x20abf2c add x0, x19, #0x220 
+0x20abf30 bl #0x1daecd4 
+0x20abf34 ldr x0, [x19, #0x220] 
+0x20abf38 cbz x0, #0x20abfc0 
+0x20abf3c mov x1, xzr 
+0x20abf40 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x20abf44 cbz x0, #0x20abfc0 
+0x20abf48 mov x1, xzr 
+0x20abf4c bl #0x436f6f4 UnityEngine.GameObject.get_activeInHierarchy
+0x20abf50 tbz w0, #0, #0x20abfb4 
+0x20abf54 mov x20, x19 
+0x20abf58 mov x1, xzr 
+0x20abf5c str xzr, [x20, #0xd0]! 
+0x20abf60 mov x0, x20 
+0x20abf64 bl #0x1daecd4 
+0x20abf68 ldr x0, [x20, #0x150] 
+0x20abf6c strb wzr, [x20, #0x158] 
+0x20abf70 cbz x0, #0x20abfc0 
+0x20abf74 mov x1, xzr 
+0x20abf78 bl #0x437e530 UnityEngine.Transform.get_position
+0x20abf7c str s0, [x19, #0x22c] 
+0x20abf80 mov x0, x19 
+0x20abf84 mov w1, #3 
+0x20abf88 str s1, [x19, #0x230] 
+0x20abf8c str s2, [x19, #0x234] 
+0x20abf90 ldp x20, x19, [sp, #0x10] 
+0x20abf94 ldr x30, [sp], #0x20 
+0x20abf98 b #0x20ab228 .PlayerWorkerAgentController.GoToDestination
+0x20abf9c mov x0, x19 
+0x20abfa0 ldp x20, x19, [sp, #0x10] 
+0x20abfa4 ldr x1, [x8, #0x670] 
+0x20abfa8 ldr x2, [x8, #0x668] 
+0x20abfac ldr x30, [sp], #0x20 
+0x20abfb0 br x2 
+0x20abfb4 ldp x20, x19, [sp, #0x10] 
+0x20abfb8 ldr x30, [sp], #0x20 
+0x20abfbc ret  
+0x20abfc0 bl #0x1daefac 
+
+### .PlayerWorkerAgentController {'index': 38509, 'name': 'DonePickingUp', 'token': 100667469, 'nargs': 0, 'returnType': 17216, 'rva': 34259400, 'offset': 34243016}
+0x20ac1c8 stp x30, x19, [sp, #-0x10]! 
+0x20ac1cc ldr w19, [x0, #0xc8] 
+0x20ac1d0 ldr w8, [x0, #0x8c] 
+0x20ac1d4 cmp w19, w8 
+0x20ac1d8 b.ge #0x20ac1f0 
+0x20ac1dc ldr x0, [x0, #0x2a8] 
+0x20ac1e0 cbz x0, #0x20ac1f8 
+0x20ac1e4 mov x1, xzr 
+0x20ac1e8 bl #0x1f40ab8 .ShelfController.GetShelfRemainingSpot
+0x20ac1ec b #0x20ac1fc 
+0x20ac1f0 mov w0, #1 
+0x20ac1f4 b #0x20ac204 
+0x20ac1f8 mov w0, #-1 
+0x20ac1fc cmp w19, w0 
+0x20ac200 cset w0, ge 
+0x20ac204 ldp x30, x19, [sp], #0x10 
+0x20ac208 ret  
+
+### .PlayerWorkerAgentController {'index': 38510, 'name': 'CheckOtherFactories', 'token': 100667470, 'nargs': 0, 'returnType': 20882, 'rva': 34259468, 'offset': 34243084}
+0x20ac20c stp x30, x21, [sp, #-0x20]! 
+0x20ac210 stp x20, x19, [sp, #0x10] 
+0x20ac214 adrp x20, #0x4bf2000 
+0x20ac218 mov x19, x0 
+0x20ac21c ldrb w8, [x20, #0x647] 
+0x20ac220 tbnz w8, #0, #0x20ac244 
+0x20ac224 adrp x0, #0x48db000 
+0x20ac228 ldr x0, [x0, #0x118] 
+0x20ac22c bl #0x1daed30 
+0x20ac230 adrp x0, #0x48db000 
+0x20ac234 ldr x0, [x0, #0x120] 
+0x20ac238 bl #0x1daed30 
+0x20ac23c mov w8, #1 
+0x20ac240 strb w8, [x20, #0x647] 
+0x20ac244 adrp x21, #0x48db000 
+0x20ac248 ldr x21, [x21, #0x120] 
+0x20ac24c ldr w20, [x19, #0x298] 
+0x20ac250 ldr x0, [x19, #0x290] 
+0x20ac254 cbz x0, #0x20ac2b0 
+0x20ac258 ldr w8, [x0, #0x18] 
+0x20ac25c add w20, w20, #1 
+0x20ac260 cmp w20, w8 
+0x20ac264 b.ge #0x20ac2a0 
+0x20ac268 ldr x2, [x21] 
+0x20ac26c mov w1, w20 
+0x20ac270 bl #0x33eb6d0 
+0x20ac274 cbz x0, #0x20ac2b0 
+0x20ac278 ldrb w8, [x0, #0x12c] 
+0x20ac27c cbnz w8, #0x20ac250 
+0x20ac280 ldr x0, [x19, #0x290] 
+0x20ac284 str w20, [x19, #0x298] 
+0x20ac288 cbz x0, #0x20ac2b0 
+0x20ac28c mov w1, w20 
+0x20ac290 ldp x20, x19, [sp, #0x10] 
+0x20ac294 ldr x2, [x21] 
+0x20ac298 ldp x30, x21, [sp], #0x20 
+0x20ac29c b #0x33eb6d0 
+0x20ac2a0 ldp x20, x19, [sp, #0x10] 
+0x20ac2a4 mov x0, xzr 
+0x20ac2a8 ldp x30, x21, [sp], #0x20 
+0x20ac2ac ret  
+0x20ac2b0 bl #0x1daefac 

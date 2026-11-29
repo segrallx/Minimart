@@ -1,0 +1,3640 @@
+{
+  "source_blend": "/Users/yikangzhuo/Documents/ChatGPT/rok/outputs/minimart-all/常规01_Store/独立场景.blend",
+  "source_blend_sha256": "795f38384c9fe9b51a3328cd95ce3d70c2f0011245551a46f0b5fe30cbd8e12c",
+  "glb": "/Users/yikangzhuo/Source/MyMinimart/scene-export/level1.glb",
+  "glb_sha256": "e7561e7bdb252b5e784cf89097b2e419d5c881016512ab792dd3227994376821",
+  "glb_bytes": 2184200,
+  "coordinate_basis": "glTF Y-up: (x,y,z) = (Unity X,Unity Y,-Unity Z)",
+  "source_pipeline": "staticbatch-v5",
+  "scope": "full expansion geometry, runtime unlock controls visibility; excludes source-hidden alternatives, backdrop, workers, queue helpers",
+  "mesh_nodes": 117,
+  "vertices": 25313,
+  "triangles": 21502,
+  "images": [
+    {
+      "name": "0001.png",
+      "width": 256,
+      "height": 256,
+      "packed": true
+    },
+    {
+      "name": "0002.png",
+      "width": 64,
+      "height": 64,
+      "packed": true
+    },
+    {
+      "name": "0003.png",
+      "width": 512,
+      "height": 512,
+      "packed": true
+    },
+    {
+      "name": "0004.png",
+      "width": 1024,
+      "height": 1024,
+      "packed": true
+    }
+  ],
+  "materials_note": "Packaged palette/base texture and BaseColor exported through Principled glTF PBR. Original Unity custom shader, lighting and runtime animation are not transferred.",
+  "nodes": [
+    {
+      "name": "src_9180",
+      "source_node_id": 9180,
+      "source_path": "/PROGRESS MANAGER/Shelf02_Tomato/shelf02/shelf02_Mat",
+      "source_mesh": "sharedassets1.assets:690",
+      "vertices": 9,
+      "triangles": 8,
+      "blender_bounds": [
+        [
+          10.0,
+          11.003053665161133,
+          0.10635387152433395
+        ],
+        [
+          23.0,
+          21.004032135009766,
+          0.10635387152433395
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9204",
+      "source_node_id": 9204,
+      "source_path": "/PROGRESS MANAGER/StoreTile2/store_Tile02",
+      "source_mesh": "sharedassets1.assets:769",
+      "vertices": 28,
+      "triangles": 14,
+      "blender_bounds": [
+        [
+          74.00032043457031,
+          -16.00041961669922,
+          2.670330650289543e-05
+        ],
+        [
+          103.99893188476562,
+          44.00041580200195,
+          0.09999233484268188
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9205",
+      "source_node_id": 9205,
+      "source_path": "/PROGRESS MANAGER/StoreTile2/store_Tile02_Wall",
+      "source_mesh": "sharedassets1.assets:659",
+      "vertices": 192,
+      "triangles": 124,
+      "blender_bounds": [
+        [
+          74.00029754638672,
+          42.943756103515625,
+          1.2716504897980485e-05
+        ],
+        [
+          104.0,
+          48.00002670288086,
+          12.000020980834961
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9226",
+      "source_node_id": 9226,
+      "source_path": "/PROGRESS MANAGER/Shelf01_TomatoSauce/shelf01/shelf01.001",
+      "source_mesh": "sharedassets1.assets:792",
+      "vertices": 168,
+      "triangles": 96,
+      "blender_bounds": [
+        [
+          6.394131183624268,
+          38.54804611206055,
+          0.20293183624744415
+        ],
+        [
+          14.400001525878906,
+          44.15216064453125,
+          9.199999809265137
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9466",
+      "source_node_id": 9466,
+      "source_path": "/PROGRESS MANAGER/Machine_Oven_Tabletop/oven_Tabletop/oven_Tabletop",
+      "source_mesh": "sharedassets1.assets:583",
+      "vertices": 240,
+      "triangles": 172,
+      "blender_bounds": [
+        [
+          60.59550476074219,
+          15.475337982177734,
+          2.0011701583862305
+        ],
+        [
+          64.80683898925781,
+          18.998090744018555,
+          5.0
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9471",
+      "source_node_id": 9471,
+      "source_path": "/PROGRESS MANAGER/Door_Sliding (1)/door_Sliding/door_Sliding_Left",
+      "source_mesh": "sharedassets1.assets:843",
+      "vertices": 24,
+      "triangles": 12,
+      "blender_bounds": [
+        [
+          -14.5,
+          43.24999237060547,
+          -9.5367431640625e-07
+        ],
+        [
+          -6.049999713897705,
+          43.75000762939453,
+          8.0
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Transparent"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9472",
+      "source_node_id": 9472,
+      "source_path": "/PROGRESS MANAGER/Door_Sliding/door_Sliding/door_Sliding_Left",
+      "source_mesh": "sharedassets1.assets:843",
+      "vertices": 24,
+      "triangles": 12,
+      "blender_bounds": [
+        [
+          -23.850006103515625,
+          -8.5,
+          -9.5367431640625e-07
+        ],
+        [
+          -23.350000381469727,
+          -0.050000179558992386,
+          8.0
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Transparent"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9567",
+      "source_node_id": 9567,
+      "source_path": "/ENVIRONMENT/Store01/wall.018",
+      "source_mesh": "sharedassets1.assets:711",
+      "vertices": 188,
+      "triangles": 122,
+      "blender_bounds": [
+        [
+          -28.049034118652344,
+          -16.000015258789062,
+          -4.068991984240711e-06
+        ],
+        [
+          -22.999387741088867,
+          15.999972343444824,
+          12.000004768371582
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9583",
+      "source_node_id": 9583,
+      "source_path": "/PROGRESS MANAGER/Shelf05_Fridge/fridge01/door_Fridge_Left",
+      "source_mesh": "sharedassets1.assets:504",
+      "vertices": 80,
+      "triangles": 48,
+      "blender_bounds": [
+        [
+          58.702606201171875,
+          38.89791488647461,
+          2.8445627689361572
+        ],
+        [
+          62.44847869873047,
+          39.1981315612793,
+          9.619888305664062
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline",
+        "aToon_Palette_Transparent"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9603",
+      "source_node_id": 9603,
+      "source_path": "/PROGRESS MANAGER/TrashBin/trashBin",
+      "source_mesh": "sharedassets1.assets:593",
+      "vertices": 133,
+      "triangles": 80,
+      "blender_bounds": [
+        [
+          -18.000879287719727,
+          38.45000076293945,
+          -0.001685936120338738
+        ],
+        [
+          -13.997579574584961,
+          42.502418518066406,
+          2.9750006198883057
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline",
+        "aToon_IconAtlas"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9612",
+      "source_node_id": 9612,
+      "source_path": "/ENVIRONMENT/Store01/HR Area",
+      "source_mesh": "sharedassets1.assets:446",
+      "vertices": 5168,
+      "triangles": 5541,
+      "blender_bounds": [
+        [
+          -39.50602722167969,
+          34.82687759399414,
+          -0.038592629134655
+        ],
+        [
+          -23.493968963623047,
+          42.88468933105469,
+          4.717857360839844
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9637",
+      "source_node_id": 9637,
+      "source_path": "/ENVIRONMENT/plant_Box01",
+      "source_mesh": "sharedassets1.assets:956",
+      "vertices": 48,
+      "triangles": 28,
+      "blender_bounds": [
+        [
+          14.0,
+          -26.0058650970459,
+          0.006842619739472866
+        ],
+        [
+          28.0,
+          -23.9941349029541,
+          1.0058650970458984
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9639",
+      "source_node_id": 9639,
+      "source_path": "/PROGRESS MANAGER/Machine_Oven_Tabletop/tray (1)",
+      "source_mesh": "sharedassets1.assets:693",
+      "vertices": 144,
+      "triangles": 92,
+      "blender_bounds": [
+        [
+          55.95000076293945,
+          19.650001525878906,
+          2.102003812789917
+        ],
+        [
+          60.04999923706055,
+          23.75,
+          2.598973512649536
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9651",
+      "source_node_id": 9651,
+      "source_path": "/ENVIRONMENT/ATM",
+      "source_mesh": "sharedassets1.assets:894",
+      "vertices": 484,
+      "triangles": 292,
+      "blender_bounds": [
+        [
+          -22.922698974609375,
+          10.191272735595703,
+          0.0019243370043113828
+        ],
+        [
+          -18.95170021057129,
+          13.804802894592285,
+          5.651464462280273
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9655",
+      "source_node_id": 9655,
+      "source_path": "/ENVIRONMENT/plant_Field02",
+      "source_mesh": "sharedassets1.assets:737",
+      "vertices": 52,
+      "triangles": 26,
+      "blender_bounds": [
+        [
+          43.78238296508789,
+          -43.21728515625,
+          0.00022544442617800087
+        ],
+        [
+          58.77761459350586,
+          -23.217195510864258,
+          0.058877136558294296
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9660",
+      "source_node_id": 9660,
+      "source_path": "/ENVIRONMENT/plant_Box01 (1)",
+      "source_mesh": "sharedassets1.assets:956",
+      "vertices": 48,
+      "triangles": 28,
+      "blender_bounds": [
+        [
+          14.0,
+          -38.00586700439453,
+          0.006842619739472866
+        ],
+        [
+          28.0,
+          -35.99413299560547,
+          1.0058650970458984
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9666",
+      "source_node_id": 9666,
+      "source_path": "/ENVIRONMENT/fence_Round01 (1)",
+      "source_mesh": "sharedassets1.assets:496",
+      "vertices": 160,
+      "triangles": 88,
+      "blender_bounds": [
+        [
+          -25.751461029052734,
+          -39.45713806152344,
+          -0.1472649872303009
+        ],
+        [
+          -18.107776641845703,
+          -30.745370864868164,
+          2.199207305908203
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9675",
+      "source_node_id": 9675,
+      "source_path": "/ENVIRONMENT/sandwichBoard",
+      "source_mesh": "sharedassets1.assets:906",
+      "vertices": 144,
+      "triangles": 96,
+      "blender_bounds": [
+        [
+          -37.66964340209961,
+          -17.66008186340332,
+          0.0008462258265353739
+        ],
+        [
+          -34.33155059814453,
+          -14.321989059448242,
+          3.8342583179473877
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9678",
+      "source_node_id": 9678,
+      "source_path": "/ENVIRONMENT/fence_Round01",
+      "source_mesh": "sharedassets1.assets:496",
+      "vertices": 160,
+      "triangles": 88,
+      "blender_bounds": [
+        [
+          -22.374971389770508,
+          -27.20592498779297,
+          -0.1472649872303009
+        ],
+        [
+          -13.908763885498047,
+          -18.739717483520508,
+          2.199207305908203
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9679",
+      "source_node_id": 9679,
+      "source_path": "/PROGRESS MANAGER/Machine_Oven_Tabletop/tray (2)",
+      "source_mesh": "sharedassets1.assets:693",
+      "vertices": 144,
+      "triangles": 92,
+      "blender_bounds": [
+        [
+          55.95000076293945,
+          15.449999809265137,
+          2.102003812789917
+        ],
+        [
+          60.04999923706055,
+          19.549999237060547,
+          2.598973512649536
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9693",
+      "source_node_id": 9693,
+      "source_path": "/ENVIRONMENT/ATM/ATM_new",
+      "source_mesh": "sharedassets1.assets:893",
+      "vertices": 795,
+      "triangles": 881,
+      "blender_bounds": [
+        [
+          -22.750003814697266,
+          10.217379570007324,
+          0.0
+        ],
+        [
+          -19.54636001586914,
+          13.78261661529541,
+          6.255616188049316
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9721",
+      "source_node_id": 9721,
+      "source_path": "/ENVIRONMENT/Store01/computer",
+      "source_mesh": "sharedassets1.assets:670",
+      "vertices": 160,
+      "triangles": 84,
+      "blender_bounds": [
+        [
+          -33.94537353515625,
+          39.43180847167969,
+          1.9999992847442627
+        ],
+        [
+          -28.774709701538086,
+          42.2854118347168,
+          5.232244968414307
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9822",
+      "source_node_id": 9822,
+      "source_path": "/PROGRESS MANAGER/Plant_Wheat12/plant_Wheat/plant_Wheat",
+      "source_mesh": "sharedassets1.assets:730",
+      "vertices": 98,
+      "triangles": 38,
+      "blender_bounds": [
+        [
+          54.442020416259766,
+          -42.88008117675781,
+          0.0014866988640278578
+        ],
+        [
+          58.19793701171875,
+          -38.94052505493164,
+          3.2649874687194824
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9823",
+      "source_node_id": 9823,
+      "source_path": "/PROGRESS MANAGER/Plant_Wheat8/plant_Wheat/plant_Wheat",
+      "source_mesh": "sharedassets1.assets:730",
+      "vertices": 98,
+      "triangles": 38,
+      "blender_bounds": [
+        [
+          49.32844543457031,
+          -37.90216827392578,
+          0.0014866988640278578
+        ],
+        [
+          53.311912536621094,
+          -33.918701171875,
+          3.2649874687194824
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9824",
+      "source_node_id": 9824,
+      "source_path": "/PROGRESS MANAGER/Plant_Wheat1/plant_Wheat/plant_Wheat",
+      "source_mesh": "sharedassets1.assets:730",
+      "vertices": 98,
+      "triangles": 38,
+      "blender_bounds": [
+        [
+          44.505123138427734,
+          -27.547609329223633,
+          0.0014866988640278578
+        ],
+        [
+          48.13229751586914,
+          -24.275203704833984,
+          3.2649874687194824
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9825",
+      "source_node_id": 9825,
+      "source_path": "/PROGRESS MANAGER/Plant_Wheat11/plant_Wheat/plant_Wheat",
+      "source_mesh": "sharedassets1.assets:730",
+      "vertices": 98,
+      "triangles": 38,
+      "blender_bounds": [
+        [
+          49.505096435546875,
+          -42.54713439941406,
+          0.0014866988640278578
+        ],
+        [
+          53.13227081298828,
+          -39.27471923828125,
+          3.2649874687194824
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9826",
+      "source_node_id": 9826,
+      "source_path": "/PROGRESS MANAGER/Plant_Wheat5/plant_Wheat/plant_Wheat",
+      "source_mesh": "sharedassets1.assets:730",
+      "vertices": 98,
+      "triangles": 38,
+      "blender_bounds": [
+        [
+          49.70370101928711,
+          -32.2448844909668,
+          0.0014866988640278578
+        ],
+        [
+          52.97611999511719,
+          -28.61771011352539,
+          3.2649874687194824
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9827",
+      "source_node_id": 9827,
+      "source_path": "/PROGRESS MANAGER/Plant_Wheat3/plant_Wheat/plant_Wheat",
+      "source_mesh": "sharedassets1.assets:730",
+      "vertices": 98,
+      "triangles": 38,
+      "blender_bounds": [
+        [
+          55.005123138427734,
+          -27.044235229492188,
+          0.0014866988640278578
+        ],
+        [
+          58.632293701171875,
+          -23.77182960510254,
+          3.2649874687194824
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9828",
+      "source_node_id": 9828,
+      "source_path": "/PROGRESS MANAGER/Plant_Wheat10/plant_Wheat/plant_Wheat",
+      "source_mesh": "sharedassets1.assets:730",
+      "vertices": 98,
+      "triangles": 38,
+      "blender_bounds": [
+        [
+          44.68308639526367,
+          -42.72384262084961,
+          0.0014866988640278578
+        ],
+        [
+          47.95549011230469,
+          -39.09667205810547,
+          3.2649874687194824
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9829",
+      "source_node_id": 9829,
+      "source_path": "/PROGRESS MANAGER/Plant_Wheat9/plant_Wheat/plant_Wheat",
+      "source_mesh": "sharedassets1.assets:730",
+      "vertices": 98,
+      "triangles": 38,
+      "blender_bounds": [
+        [
+          54.5068359375,
+          -37.54703903198242,
+          0.0014866988640278578
+        ],
+        [
+          58.134010314941406,
+          -34.274627685546875,
+          3.2649874687194824
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9830",
+      "source_node_id": 9830,
+      "source_path": "/PROGRESS MANAGER/Plant_Wheat2/plant_Wheat/plant_Wheat",
+      "source_mesh": "sharedassets1.assets:730",
+      "vertices": 98,
+      "triangles": 38,
+      "blender_bounds": [
+        [
+          49.441192626953125,
+          -27.88170051574707,
+          0.0014866988640278578
+        ],
+        [
+          53.19711685180664,
+          -23.942140579223633,
+          3.2649874687194824
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9831",
+      "source_node_id": 9831,
+      "source_path": "/PROGRESS MANAGER/Plant_Wheat7/plant_Wheat/plant_Wheat",
+      "source_mesh": "sharedassets1.assets:730",
+      "vertices": 98,
+      "triangles": 38,
+      "blender_bounds": [
+        [
+          44.32715606689453,
+          -37.90224075317383,
+          0.0014866988640278578
+        ],
+        [
+          48.31062316894531,
+          -33.91877365112305,
+          3.2649874687194824
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9832",
+      "source_node_id": 9832,
+      "source_path": "/PROGRESS MANAGER/Plant_Wheat6/plant_Wheat/plant_Wheat",
+      "source_mesh": "sharedassets1.assets:730",
+      "vertices": 98,
+      "triangles": 38,
+      "blender_bounds": [
+        [
+          54.44119644165039,
+          -32.37833786010742,
+          0.0014866988640278578
+        ],
+        [
+          58.19711685180664,
+          -28.438777923583984,
+          3.2649874687194824
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_9833",
+      "source_node_id": 9833,
+      "source_path": "/PROGRESS MANAGER/Plant_Wheat4/plant_Wheat/plant_Wheat",
+      "source_mesh": "sharedassets1.assets:730",
+      "vertices": 98,
+      "triangles": 38,
+      "blender_bounds": [
+        [
+          44.17716979980469,
+          -32.330806732177734,
+          0.0014866988640278578
+        ],
+        [
+          48.116729736328125,
+          -28.574886322021484,
+          3.2649874687194824
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10072",
+      "source_node_id": 10072,
+      "source_path": "/PROGRESS MANAGER/CashierDesk2/cashierDesk (1)/cashier",
+      "source_mesh": "sharedassets1.assets:954",
+      "vertices": 248,
+      "triangles": 156,
+      "blender_bounds": [
+        [
+          75.99308776855469,
+          -4.399937629699707,
+          2.0008554458618164
+        ],
+        [
+          81.13877868652344,
+          -1.1647099256515503,
+          5.494063854217529
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10271",
+      "source_node_id": 10271,
+      "source_path": "/ENVIRONMENT/Store01/floor",
+      "source_mesh": "sharedassets1.assets:498",
+      "vertices": 13,
+      "triangles": 9,
+      "blender_bounds": [
+        [
+          -48.00001907348633,
+          -16.001707077026367,
+          -5.841220172442263e-06
+        ],
+        [
+          44.000030517578125,
+          43.99999237060547,
+          5.841537586093182e-06
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10377",
+      "source_node_id": 10377,
+      "source_path": "/PROGRESS MANAGER/StoreTile1/TrashBin (2)/Rubbish Bin",
+      "source_mesh": "sharedassets1.assets:571",
+      "vertices": 782,
+      "triangles": 716,
+      "blender_bounds": [
+        [
+          46.540321350097656,
+          39.143680572509766,
+          -2.847186439526308e-17
+        ],
+        [
+          49.459678649902344,
+          41.856319427490234,
+          3.94525408744812
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10453",
+      "source_node_id": 10453,
+      "source_path": "/ENVIRONMENT/Store01/billboardSign",
+      "source_mesh": "sharedassets1.assets:716",
+      "vertices": 76,
+      "triangles": 66,
+      "blender_bounds": [
+        [
+          -74.30841827392578,
+          48.69883728027344,
+          -0.09999945014715195
+        ],
+        [
+          -65.70610809326172,
+          57.3011474609375,
+          18.94306182861328
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10523",
+      "source_node_id": 10523,
+      "source_path": "/ENVIRONMENT/Store01/wall.008",
+      "source_mesh": "sharedassets1.assets:572",
+      "vertices": 210,
+      "triangles": 134,
+      "blender_bounds": [
+        [
+          -47.99502944946289,
+          15.999961853027344,
+          6.251185823202832e-06
+        ],
+        [
+          44.0000114440918,
+          48.00004577636719,
+          12.000014305114746
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10606",
+      "source_node_id": 10606,
+      "source_path": "/PROGRESS MANAGER/Shelf06_Bread/shelf06_Bread/shelf06.003",
+      "source_mesh": "sharedassets1.assets:667",
+      "vertices": 750,
+      "triangles": 484,
+      "blender_bounds": [
+        [
+          80.979248046875,
+          17.355758666992188,
+          0.0246024951338768
+        ],
+        [
+          89.01577758789062,
+          22.78226661682129,
+          11.069291114807129
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline",
+        "aToon_IconAtlas"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10760",
+      "source_node_id": 10760,
+      "source_path": "/PROGRESS MANAGER/CashierDesk/cashierDesk (1)/cashier",
+      "source_mesh": "sharedassets1.assets:954",
+      "vertices": 248,
+      "triangles": 156,
+      "blender_bounds": [
+        [
+          3.49308705329895,
+          -4.499939441680908,
+          2.0008552074432373
+        ],
+        [
+          8.638776779174805,
+          -1.2647035121917725,
+          5.494063377380371
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10772",
+      "source_node_id": 10772,
+      "source_path": "/PROGRESS MANAGER/Machine_WheatMill/kitchenCounter/kitchenCounter",
+      "source_mesh": "sharedassets1.assets:877",
+      "vertices": 72,
+      "triangles": 44,
+      "blender_bounds": [
+        [
+          28.200000762939453,
+          -6.40000057220459,
+          0.00586510356515646
+        ],
+        [
+          40.20000076293945,
+          -2.3999998569488525,
+          2.000000238418579
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10818",
+      "source_node_id": 10818,
+      "source_path": "/PROGRESS MANAGER/Animal_Chicken2/chicken/chicken1",
+      "source_mesh": "sharedassets1.assets:526",
+      "vertices": 699,
+      "triangles": 1300,
+      "blender_bounds": [
+        [
+          -14.972064018249512,
+          -36.118804931640625,
+          0.10441797226667404
+        ],
+        [
+          -12.742425918579102,
+          -34.59524917602539,
+          2.7184972763061523
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10828",
+      "source_node_id": 10828,
+      "source_path": "/PROGRESS MANAGER/Animal_Cow/cow/cow",
+      "source_mesh": "sharedassets1.assets:481",
+      "vertices": 864,
+      "triangles": 566,
+      "blender_bounds": [
+        [
+          73.02485656738281,
+          -31.692310333251953,
+          0.010415366850793362
+        ],
+        [
+          81.35951232910156,
+          -21.015613555908203,
+          4.9934210777282715
+        ]
+      ],
+      "materials": [
+        "aToon_Cow_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10831",
+      "source_node_id": 10831,
+      "source_path": "/PROGRESS MANAGER/Animal_Chicken2/chicken/chicken",
+      "source_mesh": "sharedassets1.assets:581",
+      "vertices": 438,
+      "triangles": 310,
+      "blender_bounds": [
+        [
+          -14.996651649475098,
+          -36.200801849365234,
+          0.11529053002595901
+        ],
+        [
+          -12.716513633728027,
+          -34.5098876953125,
+          2.7487878799438477
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10904",
+      "source_node_id": 10904,
+      "source_path": "/PROGRESS MANAGER/Machine_Oven_Tabletop/kitchenCounter03/kitchenCounter.005",
+      "source_mesh": "sharedassets1.assets:872",
+      "vertices": 102,
+      "triangles": 60,
+      "blender_bounds": [
+        [
+          55.79999923706055,
+          15.501367568969727,
+          -0.0005869599990546703
+        ],
+        [
+          69.80000305175781,
+          23.999902725219727,
+          1.9974584579467773
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10909",
+      "source_node_id": 10909,
+      "source_path": "/ENVIRONMENT/Store01/fence.003",
+      "source_mesh": "sharedassets1.assets:969",
+      "vertices": 416,
+      "triangles": 208,
+      "blender_bounds": [
+        [
+          139.93333435058594,
+          -11.59999942779541,
+          -1.0430094334878959e-05
+        ],
+        [
+          140.7333526611328,
+          52.400001525878906,
+          2.499999761581421
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_10954",
+      "source_node_id": 10954,
+      "source_path": "/PROGRESS MANAGER/CashierDesk/cashierDesk (1)/cashierDesk",
+      "source_mesh": "sharedassets1.assets:493",
+      "vertices": 72,
+      "triangles": 44,
+      "blender_bounds": [
+        [
+          -4.000003814697266,
+          -4.997085094451904,
+          0.008797653950750828
+        ],
+        [
+          14.000003814697266,
+          -1.0029149055480957,
+          1.9970674514770508
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_11055",
+      "source_node_id": 11055,
+      "source_path": "/PROGRESS MANAGER/Machine_Blender/tray",
+      "source_mesh": "sharedassets1.assets:693",
+      "vertices": 144,
+      "triangles": 92,
+      "blender_bounds": [
+        [
+          33.45000076293945,
+          37.95000076293945,
+          2.102003812789917
+        ],
+        [
+          37.54999923706055,
+          42.04999923706055,
+          2.598973512649536
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_11455",
+      "source_node_id": 11455,
+      "source_path": "/PROGRESS MANAGER/CashierDesk2/cashierDesk (1)/Cashier Props",
+      "source_mesh": "sharedassets1.assets:568",
+      "vertices": 835,
+      "triangles": 902,
+      "blender_bounds": [
+        [
+          75.13561248779297,
+          -4.523651599884033,
+          2.0899999141693115
+        ],
+        [
+          80.74575805664062,
+          -1.0853756666183472,
+          7.486325263977051
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_11462",
+      "source_node_id": 11462,
+      "source_path": "/PROGRESS MANAGER/Animal_Chicken/chicken/chicken1",
+      "source_mesh": "sharedassets1.assets:526",
+      "vertices": 699,
+      "triangles": 1300,
+      "blender_bounds": [
+        [
+          -12.368902206420898,
+          -25.794570922851562,
+          0.10441798716783524
+        ],
+        [
+          -9.908570289611816,
+          -23.906980514526367,
+          2.7184972763061523
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_11467",
+      "source_node_id": 11467,
+      "source_path": "/PROGRESS MANAGER/Animal_Chicken/chicken/chicken",
+      "source_mesh": "sharedassets1.assets:581",
+      "vertices": 438,
+      "triangles": 310,
+      "blender_bounds": [
+        [
+          -12.407355308532715,
+          -25.879825592041016,
+          0.115290567278862
+        ],
+        [
+          -9.868228912353516,
+          -23.818641662597656,
+          2.748788595199585
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_11613",
+      "source_node_id": 11613,
+      "source_path": "/PROGRESS MANAGER/TrashBin/Rubbish Bin",
+      "source_mesh": "sharedassets1.assets:571",
+      "vertices": 782,
+      "triangles": 716,
+      "blender_bounds": [
+        [
+          -17.45967674255371,
+          39.143680572509766,
+          -2.847186439526308e-17
+        ],
+        [
+          -14.540323257446289,
+          41.856319427490234,
+          3.94525408744812
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_11688",
+      "source_node_id": 11688,
+      "source_path": "/PROGRESS MANAGER/Machine_Blender/kitchenCounter/kitchenCounter",
+      "source_mesh": "sharedassets1.assets:877",
+      "vertices": 72,
+      "triangles": 44,
+      "blender_bounds": [
+        [
+          25.999998092651367,
+          38.0,
+          0.00586510356515646
+        ],
+        [
+          38.0,
+          42.0,
+          2.000000238418579
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_11918",
+      "source_node_id": 11918,
+      "source_path": "/PROGRESS MANAGER/CashierDesk2/cashierDesk (1)/cashierDesk",
+      "source_mesh": "sharedassets1.assets:493",
+      "vertices": 72,
+      "triangles": 44,
+      "blender_bounds": [
+        [
+          68.5,
+          -4.897068023681641,
+          0.008797653950750828
+        ],
+        [
+          86.5,
+          -0.9029324054718018,
+          1.9970674514770508
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_11989",
+      "source_node_id": 11989,
+      "source_path": "/PROGRESS MANAGER/Plant_Tomato4/plant_Tomato/plant_Tomato",
+      "source_mesh": "sharedassets1.assets:778",
+      "vertices": 76,
+      "triangles": 90,
+      "blender_bounds": [
+        [
+          24.156028747558594,
+          -38.68024444580078,
+          0.6570829749107361
+        ],
+        [
+          27.38133430480957,
+          -35.45494079589844,
+          6.280758857727051
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12106",
+      "source_node_id": 12106,
+      "source_path": "/ENVIRONMENT/Store01/officeDesk",
+      "source_mesh": "sharedassets1.assets:650",
+      "vertices": 48,
+      "triangles": 28,
+      "blender_bounds": [
+        [
+          -39.441917419433594,
+          38.9937629699707,
+          -2.0663281929955701e-07
+        ],
+        [
+          -23.441917419433594,
+          42.9937629699707,
+          2.0000007152557373
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12118",
+      "source_node_id": 12118,
+      "source_path": "/ENVIRONMENT/Store01/fence.002",
+      "source_mesh": "sharedassets1.assets:585",
+      "vertices": 156,
+      "triangles": 78,
+      "blender_bounds": [
+        [
+          -74.73332214355469,
+          34.399993896484375,
+          -3.913268756150501e-06
+        ],
+        [
+          -73.93331909179688,
+          58.399993896484375,
+          2.499999761581421
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12153",
+      "source_node_id": 12153,
+      "source_path": "/PROGRESS MANAGER/Animal_Cow/crate_Milk_Small/crate_Milk_Small_4x4",
+      "source_mesh": "sharedassets1.assets:944",
+      "vertices": 144,
+      "triangles": 92,
+      "blender_bounds": [
+        [
+          78.26753997802734,
+          -32.97344207763672,
+          -0.14395000040531158
+        ],
+        [
+          85.1493148803711,
+          -26.09053611755371,
+          1.3439500331878662
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12219",
+      "source_node_id": 12219,
+      "source_path": "/PROGRESS MANAGER/Animal_Cow/crate_Milk_Small",
+      "source_mesh": "sharedassets1.assets:682",
+      "vertices": 96,
+      "triangles": 68,
+      "blender_bounds": [
+        [
+          78.29336547851562,
+          -32.94705581665039,
+          0.1001955047249794
+        ],
+        [
+          85.12348937988281,
+          -26.116926193237305,
+          1.102150559425354
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12264",
+      "source_node_id": 12264,
+      "source_path": "/PROGRESS MANAGER/Shelf04_FlourBag/shelf04/shelf04_Mat.004",
+      "source_mesh": "sharedassets1.assets:757",
+      "vertices": 9,
+      "triangles": 8,
+      "blender_bounds": [
+        [
+          33.5,
+          11.003047943115234,
+          0.10635387152433395
+        ],
+        [
+          46.50000762939453,
+          21.004037857055664,
+          0.10635387152433395
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12286",
+      "source_node_id": 12286,
+      "source_path": "/ENVIRONMENT/Store01/fence.006",
+      "source_mesh": "sharedassets1.assets:964",
+      "vertices": 104,
+      "triangles": 52,
+      "blender_bounds": [
+        [
+          123.93331909179688,
+          51.60000228881836,
+          -2.6099005481228232e-06
+        ],
+        [
+          139.93331909179688,
+          52.4000129699707,
+          2.499999761581421
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12373",
+      "source_node_id": 12373,
+      "source_path": "/PROGRESS MANAGER/CashierDesk/cashierDesk (1)/Cashier Props",
+      "source_mesh": "sharedassets1.assets:568",
+      "vertices": 835,
+      "triangles": 902,
+      "blender_bounds": [
+        [
+          2.635605573654175,
+          -4.623656272888184,
+          2.0899999141693115
+        ],
+        [
+          8.245759963989258,
+          -1.1853692531585693,
+          7.486325263977051
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12403",
+      "source_node_id": 12403,
+      "source_path": "/PROGRESS MANAGER/StoreTile2/Door_Sliding (2)/door_Sliding/door_Sliding_Right",
+      "source_mesh": "sharedassets1.assets:637",
+      "vertices": 24,
+      "triangles": 12,
+      "blender_bounds": [
+        [
+          91.04998779296875,
+          43.25,
+          -9.5367431640625e-07
+        ],
+        [
+          99.49998474121094,
+          43.75,
+          8.0
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Transparent"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12448",
+      "source_node_id": 12448,
+      "source_path": "/PROGRESS MANAGER/StoreTile1/store_Tile01_Wall",
+      "source_mesh": "sharedassets1.assets:939",
+      "vertices": 28,
+      "triangles": 14,
+      "blender_bounds": [
+        [
+          44.0,
+          42.94439697265625,
+          6.132321232144022e-06
+        ],
+        [
+          74.00029754638672,
+          44.00124740600586,
+          12.000001907348633
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12470",
+      "source_node_id": 12470,
+      "source_path": "/ENVIRONMENT/Store01/parkingSpot01",
+      "source_mesh": "sharedassets1.assets:856",
+      "vertices": 12,
+      "triangles": 10,
+      "blender_bounds": [
+        [
+          -38.0,
+          -6.000001430511475,
+          -1.7078978089557495e-06
+        ],
+        [
+          -30.5,
+          6.000001430511475,
+          1.7078976952689118e-06
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12492",
+      "source_node_id": 12492,
+      "source_path": "/ENVIRONMENT/Store01/fence.001",
+      "source_mesh": "sharedassets1.assets:719",
+      "vertices": 104,
+      "triangles": 52,
+      "blender_bounds": [
+        [
+          -74.73332214355469,
+          57.600006103515625,
+          -2.6099023671122268e-06
+        ],
+        [
+          -58.73332214355469,
+          58.40001678466797,
+          2.499999761581421
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12528",
+      "source_node_id": 12528,
+      "source_path": "/PROGRESS MANAGER/Machine_Oven_Tabletop/tray_Cookie",
+      "source_mesh": "sharedassets1.assets:638",
+      "vertices": 224,
+      "triangles": 124,
+      "blender_bounds": [
+        [
+          64.92713165283203,
+          15.298233985900879,
+          2.0022215843200684
+        ],
+        [
+          69.47286224365234,
+          19.701765060424805,
+          2.2777199745178223
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12571",
+      "source_node_id": 12571,
+      "source_path": "/PROGRESS MANAGER/StoreTile1/TrashBin (2)/trashBin",
+      "source_mesh": "sharedassets1.assets:593",
+      "vertices": 133,
+      "triangles": 80,
+      "blender_bounds": [
+        [
+          45.99911880493164,
+          38.45000076293945,
+          -0.001685936120338738
+        ],
+        [
+          50.002418518066406,
+          42.502418518066406,
+          2.9750006198883057
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline",
+        "aToon_IconAtlas"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12610",
+      "source_node_id": 12610,
+      "source_path": "/ENVIRONMENT/Store01/welcomeMat",
+      "source_mesh": "sharedassets1.assets:679",
+      "vertices": 48,
+      "triangles": 24,
+      "blender_bounds": [
+        [
+          -23.0,
+          -7.599994659423828,
+          -1.3709761333302595e-05
+        ],
+        [
+          1.5981183052062988,
+          42.99378967285156,
+          0.10000056028366089
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12636",
+      "source_node_id": 12636,
+      "source_path": "/PROGRESS MANAGER/CashierDesk/cashierDesk (1)/cashierDesk_Mat",
+      "source_mesh": "sharedassets1.assets:989",
+      "vertices": 8,
+      "triangles": 6,
+      "blender_bounds": [
+        [
+          -1.9669532775878906e-06,
+          -9.000009536743164,
+          0.09677419066429138
+        ],
+        [
+          10.000011444091797,
+          -1.9999902248382568,
+          0.09677419066429138
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12656",
+      "source_node_id": 12656,
+      "source_path": "/ENVIRONMENT/Store01/fencePole.001",
+      "source_mesh": "sharedassets1.assets:629",
+      "vertices": 100,
+      "triangles": 50,
+      "blender_bounds": [
+        [
+          -74.73332214355469,
+          -62.40007781982422,
+          -1.968400101759471e-05
+        ],
+        [
+          140.73333740234375,
+          58.40007781982422,
+          2.5000193119049072
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12660",
+      "source_node_id": 12660,
+      "source_path": "/PROGRESS MANAGER/Shelf05_Fridge/fridge01/fridge01_Mat",
+      "source_mesh": "sharedassets1.assets:731",
+      "vertices": 9,
+      "triangles": 8,
+      "blender_bounds": [
+        [
+          56.0,
+          33.0030517578125,
+          0.10635387152433395
+        ],
+        [
+          69.0,
+          43.0040283203125,
+          0.10635387152433395
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12703",
+      "source_node_id": 12703,
+      "source_path": "/ENVIRONMENT/Store01/fence",
+      "source_mesh": "sharedassets1.assets:466",
+      "vertices": 416,
+      "triangles": 208,
+      "blender_bounds": [
+        [
+          62.59999465942383,
+          -62.400001525878906,
+          -1.0430088877910748e-05
+        ],
+        [
+          126.59999084472656,
+          -61.59995651245117,
+          2.499999761581421
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12715",
+      "source_node_id": 12715,
+      "source_path": "/PROGRESS MANAGER/Shelf03_Egg_Small/shelfEgg_Small/shelf03.005",
+      "source_mesh": "sharedassets1.assets:940",
+      "vertices": 164,
+      "triangles": 102,
+      "blender_bounds": [
+        [
+          -7.690003871917725,
+          14.409998893737793,
+          -4.334883385581634e-08
+        ],
+        [
+          -2.6900017261505127,
+          19.410001754760742,
+          3.000000476837158
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12842",
+      "source_node_id": 12842,
+      "source_path": "/PROGRESS MANAGER/Animal_Chicken/chicken_Nest",
+      "source_mesh": "sharedassets1.assets:492",
+      "vertices": 75,
+      "triangles": 94,
+      "blender_bounds": [
+        [
+          -19.49618911743164,
+          -29.847244262695312,
+          -0.005143359303474426
+        ],
+        [
+          -3.5237388610839844,
+          -20.067005157470703,
+          0.33057036995887756
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_12914",
+      "source_node_id": 12914,
+      "source_path": "/PROGRESS MANAGER/Machine_WheatMill/wheatMill/wheatMill",
+      "source_mesh": "sharedassets1.assets:560",
+      "vertices": 358,
+      "triangles": 212,
+      "blender_bounds": [
+        [
+          32.1216926574707,
+          -5.899999618530273,
+          2.0
+        ],
+        [
+          36.1298828125,
+          -2.8672351837158203,
+          7.029935359954834
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13048",
+      "source_node_id": 13048,
+      "source_path": "/PROGRESS MANAGER/Door_Sliding/door_Sliding/door_Sliding_Right",
+      "source_mesh": "sharedassets1.assets:637",
+      "vertices": 24,
+      "triangles": 12,
+      "blender_bounds": [
+        [
+          -23.85000228881836,
+          0.050000179558992386,
+          -9.5367431640625e-07
+        ],
+        [
+          -23.350000381469727,
+          8.5,
+          8.0
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Transparent"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13049",
+      "source_node_id": 13049,
+      "source_path": "/PROGRESS MANAGER/Door_Sliding (1)/door_Sliding/door_Sliding_Right",
+      "source_mesh": "sharedassets1.assets:637",
+      "vertices": 24,
+      "triangles": 12,
+      "blender_bounds": [
+        [
+          -5.950000286102295,
+          43.25,
+          -9.5367431640625e-07
+        ],
+        [
+          2.500000238418579,
+          43.75000762939453,
+          8.0
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Transparent"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13095",
+      "source_node_id": 13095,
+      "source_path": "/ENVIRONMENT/Store01/fence.010",
+      "source_mesh": "sharedassets1.assets:756",
+      "vertices": 416,
+      "triangles": 208,
+      "blender_bounds": [
+        [
+          -32.399986267089844,
+          -62.39999771118164,
+          -6.6153938860225026e-06
+        ],
+        [
+          31.60000991821289,
+          -61.599952697753906,
+          2.5000035762786865
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13096",
+      "source_node_id": 13096,
+      "source_path": "/PROGRESS MANAGER/Shelf07_Wheat/shelf07/shelf07",
+      "source_mesh": "sharedassets1.assets:702",
+      "vertices": 148,
+      "triangles": 82,
+      "blender_bounds": [
+        [
+          50.40391159057617,
+          -6.756792068481445,
+          -0.0019586007110774517
+        ],
+        [
+          55.600006103515625,
+          -1.7347943782806396,
+          11.100000381469727
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline",
+        "aToon_IconAtlas"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13132",
+      "source_node_id": 13132,
+      "source_path": "/PROGRESS MANAGER/Animal_Cow/grassPatch04",
+      "source_mesh": "sharedassets1.assets:1002",
+      "vertices": 9,
+      "triangles": 8,
+      "blender_bounds": [
+        [
+          66.88748168945312,
+          -41.14344024658203,
+          0.009999789297580719
+        ],
+        [
+          89.81649017333984,
+          -18.176849365234375,
+          0.010000212118029594
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13383",
+      "source_node_id": 13383,
+      "source_path": "/PROGRESS MANAGER/Shelf06_Bread/shelf06_Bread/shelf06_Mat.006",
+      "source_mesh": "sharedassets1.assets:766",
+      "vertices": 9,
+      "triangles": 8,
+      "blender_bounds": [
+        [
+          78.49999237060547,
+          13.003046035766602,
+          0.10635386407375336
+        ],
+        [
+          91.50000762939453,
+          23.00403594970703,
+          0.10635386407375336
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13385",
+      "source_node_id": 13385,
+      "source_path": "/ENVIRONMENT/Store01/shelves03",
+      "source_mesh": "sharedassets1.assets:937",
+      "vertices": 60,
+      "triangles": 32,
+      "blender_bounds": [
+        [
+          -46.94270324707031,
+          26.689828872680664,
+          9.132619425145094e-07
+        ],
+        [
+          -44.25714874267578,
+          33.81239700317383,
+          7.846330642700195
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13445",
+      "source_node_id": 13445,
+      "source_path": "/ENVIRONMENT/Store01/potPlant01",
+      "source_mesh": "sharedassets1.assets:573",
+      "vertices": 230,
+      "triangles": 168,
+      "blender_bounds": [
+        [
+          -46.819480895996094,
+          16.403732299804688,
+          0.0033303762320429087
+        ],
+        [
+          -43.441925048828125,
+          42.59626007080078,
+          4.92115592956543
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13454",
+      "source_node_id": 13454,
+      "source_path": "/PROGRESS MANAGER/StoreTile1/store_Tile01",
+      "source_mesh": "sharedassets1.assets:633",
+      "vertices": 4,
+      "triangles": 2,
+      "blender_bounds": [
+        [
+          43.99785614013672,
+          -16.00041961669922,
+          2.670330650289543e-05
+        ],
+        [
+          73.9981918334961,
+          44.00041580200195,
+          2.670330650289543e-05
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13551",
+      "source_node_id": 13551,
+      "source_path": "/PROGRESS MANAGER/Shelf03_Egg_Small/shelfEgg_Small/shelf03.008",
+      "source_mesh": "sharedassets1.assets:781",
+      "vertices": 52,
+      "triangles": 30,
+      "blender_bounds": [
+        [
+          -7.109848499298096,
+          19.051164627075195,
+          2.993520736694336
+        ],
+        [
+          -2.870157241821289,
+          19.3122615814209,
+          5.994044303894043
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline",
+        "aToon_IconAtlas"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13570",
+      "source_node_id": 13570,
+      "source_path": "/PROGRESS MANAGER/CashierDesk2/cashierDesk (1)/cashierDesk_Mat",
+      "source_mesh": "sharedassets1.assets:989",
+      "vertices": 8,
+      "triangles": 6,
+      "blender_bounds": [
+        [
+          72.5,
+          -8.90000057220459,
+          0.09677419066429138
+        ],
+        [
+          82.5,
+          -1.899999976158142,
+          0.09677419066429138
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13584",
+      "source_node_id": 13584,
+      "source_path": "/ENVIRONMENT/Store01/fence.007",
+      "source_mesh": "sharedassets1.assets:510",
+      "vertices": 260,
+      "triangles": 130,
+      "blender_bounds": [
+        [
+          -32.39999771118164,
+          -61.599998474121094,
+          -6.519997896248242e-06
+        ],
+        [
+          -31.5999813079834,
+          -21.599998474121094,
+          2.499999761581421
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13681",
+      "source_node_id": 13681,
+      "source_path": "/ENVIRONMENT/Store01/shelves03.001",
+      "source_mesh": "sharedassets1.assets:603",
+      "vertices": 280,
+      "triangles": 140,
+      "blender_bounds": [
+        [
+          -46.160282135009766,
+          27.04886817932129,
+          0.5248298048973083
+        ],
+        [
+          -44.36684036254883,
+          33.01518249511719,
+          7.005380153656006
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13795",
+      "source_node_id": 13795,
+      "source_path": "/ENVIRONMENT/Store01/officeChair",
+      "source_mesh": "sharedassets1.assets:797",
+      "vertices": 166,
+      "triangles": 98,
+      "blender_bounds": [
+        [
+          -37.50026321411133,
+          30.498220443725586,
+          -0.00010258045222144574
+        ],
+        [
+          -34.20039367675781,
+          33.82962417602539,
+          3.2164604663848877
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13870",
+      "source_node_id": 13870,
+      "source_path": "/PROGRESS MANAGER/Machine_Blender/blender/blender",
+      "source_mesh": "sharedassets1.assets:867",
+      "vertices": 200,
+      "triangles": 180,
+      "blender_bounds": [
+        [
+          30.751235961914062,
+          38.572593688964844,
+          1.9352587461471558
+        ],
+        [
+          33.248802185058594,
+          41.546329498291016,
+          5.711513996124268
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13879",
+      "source_node_id": 13879,
+      "source_path": "/PROGRESS MANAGER/Machine_Blender/kitchenCounter/kitchenCounter_Mat",
+      "source_mesh": "sharedassets1.assets:819",
+      "vertices": 9,
+      "triangles": 8,
+      "blender_bounds": [
+        [
+          25.0,
+          32.95698928833008,
+          0.10684262216091156
+        ],
+        [
+          39.0,
+          42.960899353027344,
+          0.10684262216091156
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13977",
+      "source_node_id": 13977,
+      "source_path": "/PROGRESS MANAGER/Plant_Tomato3/plant_Tomato/plant_Tomato",
+      "source_mesh": "sharedassets1.assets:778",
+      "vertices": 76,
+      "triangles": 90,
+      "blender_bounds": [
+        [
+          14.902121543884277,
+          -38.399898529052734,
+          0.6570832133293152
+        ],
+        [
+          17.021892547607422,
+          -35.95838928222656,
+          6.280758857727051
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_13979",
+      "source_node_id": 13979,
+      "source_path": "/PROGRESS MANAGER/StoreTile2/TrashBin (2)/Rubbish Bin",
+      "source_mesh": "sharedassets1.assets:571",
+      "vertices": 782,
+      "triangles": 716,
+      "blender_bounds": [
+        [
+          76.54032135009766,
+          39.143680572509766,
+          -2.847186439526308e-17
+        ],
+        [
+          79.45967864990234,
+          41.856319427490234,
+          3.94525408744812
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14085",
+      "source_node_id": 14085,
+      "source_path": "/PROGRESS MANAGER/Shelf04_FlourBag/shelf04/shelf04",
+      "source_mesh": "sharedassets1.assets:993",
+      "vertices": 148,
+      "triangles": 80,
+      "blender_bounds": [
+        [
+          35.999996185302734,
+          16.999019622802734,
+          0.0029325513169169426
+        ],
+        [
+          44.00586700439453,
+          20.60801887512207,
+          9.0
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline",
+        "aToon_IconAtlas"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14105",
+      "source_node_id": 14105,
+      "source_path": "/PROGRESS MANAGER/Plant_Tomato/plant_Tomato/plant_Tomato",
+      "source_mesh": "sharedassets1.assets:778",
+      "vertices": 76,
+      "triangles": 90,
+      "blender_bounds": [
+        [
+          15.068388938903809,
+          -26.097875595092773,
+          0.6570830941200256
+        ],
+        [
+          17.50989532470703,
+          -23.978105545043945,
+          6.280758857727051
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14215",
+      "source_node_id": 14215,
+      "source_path": "/PROGRESS MANAGER/Machine_WheatMill/tray",
+      "source_mesh": "sharedassets1.assets:693",
+      "vertices": 144,
+      "triangles": 92,
+      "blender_bounds": [
+        [
+          28.25,
+          -6.449999809265137,
+          2.0020039081573486
+        ],
+        [
+          32.349998474121094,
+          -2.3500001430511475,
+          2.4989736080169678
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14399",
+      "source_node_id": 14399,
+      "source_path": "/PROGRESS MANAGER/Shelf06_Bread/shelf06_Bread/shelf06.006",
+      "source_mesh": "sharedassets1.assets:565",
+      "vertices": 44,
+      "triangles": 32,
+      "blender_bounds": [
+        [
+          81.06094360351562,
+          17.52373504638672,
+          -0.018327567726373672
+        ],
+        [
+          88.94078063964844,
+          22.726972579956055,
+          7.861504554748535
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Transparent"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14561",
+      "source_node_id": 14561,
+      "source_path": "/PROGRESS MANAGER/Shelf05_Fridge/fridge01/fridge01.001",
+      "source_mesh": "sharedassets1.assets:671",
+      "vertices": 257,
+      "triangles": 131,
+      "blender_bounds": [
+        [
+          58.45000076293945,
+          38.823020935058594,
+          0.0035189238842576742
+        ],
+        [
+          66.55703735351562,
+          42.60630416870117,
+          10.5
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline",
+        "aToon_IconAtlas"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14568",
+      "source_node_id": 14568,
+      "source_path": "/ENVIRONMENT/Store01/potPlant02",
+      "source_mesh": "sharedassets1.assets:926",
+      "vertices": 143,
+      "triangles": 98,
+      "blender_bounds": [
+        [
+          -25.45123291015625,
+          41.45535659790039,
+          2.000000238418579
+        ],
+        [
+          -24.367725372314453,
+          42.503074645996094,
+          3.9360029697418213
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14614",
+      "source_node_id": 14614,
+      "source_path": "/PROGRESS MANAGER/Shelf07_Wheat/shelf07/shelf07_Mat",
+      "source_mesh": "sharedassets1.assets:920",
+      "vertices": 9,
+      "triangles": 8,
+      "blender_bounds": [
+        [
+          47.997596740722656,
+          -11.500001907348633,
+          0.10370627045631409
+        ],
+        [
+          58.0,
+          -1.4975972175598145,
+          0.10370627045631409
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14688",
+      "source_node_id": 14688,
+      "source_path": "/PROGRESS MANAGER/Machine_WheatMill/kitchenCounter/kitchenCounter_Mat",
+      "source_mesh": "sharedassets1.assets:819",
+      "vertices": 9,
+      "triangles": 8,
+      "blender_bounds": [
+        [
+          27.200000762939453,
+          -11.443010330200195,
+          0.10684262216091156
+        ],
+        [
+          41.20000076293945,
+          -1.439100742340088,
+          0.10684262216091156
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14741",
+      "source_node_id": 14741,
+      "source_path": "/PROGRESS MANAGER/Shelf03_Egg_Small/shelfEgg_Small/shelf03.007",
+      "source_mesh": "sharedassets1.assets:907",
+      "vertices": 64,
+      "triangles": 58,
+      "blender_bounds": [
+        [
+          -7.562201023101807,
+          14.477954864501953,
+          2.0476584434509277
+        ],
+        [
+          -2.6979548931121826,
+          19.39021873474121,
+          2.3741822242736816
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14824",
+      "source_node_id": 14824,
+      "source_path": "/PROGRESS MANAGER/Shelf05_Fridge/fridge01/door_Fridge_Right",
+      "source_mesh": "sharedassets1.assets:504",
+      "vertices": 80,
+      "triangles": 48,
+      "blender_bounds": [
+        [
+          62.48484802246094,
+          38.897911071777344,
+          2.84195613861084
+        ],
+        [
+          66.23072814941406,
+          39.1981315612793,
+          9.617281913757324
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline",
+        "aToon_Palette_Transparent"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14870",
+      "source_node_id": 14870,
+      "source_path": "/PROGRESS MANAGER/Machine_Oven_Tabletop/kitchenCounter03/kitchenCounter_Mat.002",
+      "source_mesh": "sharedassets1.assets:497",
+      "vertices": 8,
+      "triangles": 6,
+      "blender_bounds": [
+        [
+          54.79999923706055,
+          11.451516151428223,
+          0.09697040170431137
+        ],
+        [
+          70.30000305175781,
+          24.496971130371094,
+          0.09697040170431137
+        ]
+      ],
+      "materials": [
+        "aToon_Palette"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14886",
+      "source_node_id": 14886,
+      "source_path": "/ENVIRONMENT/Store01/deskLamp",
+      "source_mesh": "sharedassets1.assets:941",
+      "vertices": 80,
+      "triangles": 46,
+      "blender_bounds": [
+        [
+          -37.63640213012695,
+          39.60758972167969,
+          1.9999998807907104
+        ],
+        [
+          -35.607601165771484,
+          41.63639450073242,
+          4.276040554046631
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14891",
+      "source_node_id": 14891,
+      "source_path": "/PROGRESS MANAGER/Animal_Chicken2/chicken_Nest",
+      "source_mesh": "sharedassets1.assets:492",
+      "vertices": 75,
+      "triangles": 94,
+      "blender_bounds": [
+        [
+          -21.67034912109375,
+          -39.17528533935547,
+          -0.005143366754055023
+        ],
+        [
+          -6.7383832931518555,
+          -31.877159118652344,
+          0.33057036995887756
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_14932",
+      "source_node_id": 14932,
+      "source_path": "/PROGRESS MANAGER/StoreTile2/TrashBin (2)/trashBin",
+      "source_mesh": "sharedassets1.assets:593",
+      "vertices": 133,
+      "triangles": 80,
+      "blender_bounds": [
+        [
+          75.9991226196289,
+          38.45000076293945,
+          -0.001685936120338738
+        ],
+        [
+          80.0024185180664,
+          42.502418518066406,
+          2.9750006198883057
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline",
+        "aToon_IconAtlas"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_15166",
+      "source_node_id": 15166,
+      "source_path": "/PROGRESS MANAGER/Shelf03_Egg_Small/shelfEgg_Small/shelf03_Mat.001",
+      "source_mesh": "sharedassets1.assets:703",
+      "vertices": 9,
+      "triangles": 8,
+      "blender_bounds": [
+        [
+          -9.990004539489746,
+          10.549262046813965,
+          0.10370626300573349
+        ],
+        [
+          0.012403445318341255,
+          20.55167007446289,
+          0.10370626300573349
+        ]
+      ],
+      "materials": [
+        "BigMart_Mart_Shelf_Floor"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_15196",
+      "source_node_id": 15196,
+      "source_path": "/PROGRESS MANAGER/Plant_Tomato2/plant_Tomato/plant_Tomato",
+      "source_mesh": "sharedassets1.assets:778",
+      "vertices": 76,
+      "triangles": 90,
+      "blender_bounds": [
+        [
+          24.56493377685547,
+          -26.843969345092773,
+          0.6570829749107361
+        ],
+        [
+          27.790245056152344,
+          -23.6186580657959,
+          6.280758857727051
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_15232",
+      "source_node_id": 15232,
+      "source_path": "/PROGRESS MANAGER/StoreTile2/Door_Sliding (2)/door_Sliding/door_Sliding_Left",
+      "source_mesh": "sharedassets1.assets:843",
+      "vertices": 24,
+      "triangles": 12,
+      "blender_bounds": [
+        [
+          82.49998474121094,
+          43.25,
+          -9.5367431640625e-07
+        ],
+        [
+          90.94998168945312,
+          43.75000762939453,
+          8.0
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Transparent"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_15434",
+      "source_node_id": 15434,
+      "source_path": "/PROGRESS MANAGER/Shelf01_TomatoSauce/shelf01/shelf01_Mat",
+      "source_mesh": "sharedassets1.assets:602",
+      "vertices": 9,
+      "triangles": 8,
+      "blender_bounds": [
+        [
+          3.999995231628418,
+          35.46138381958008,
+          0.10635385662317276
+        ],
+        [
+          17.0000057220459,
+          45.462371826171875,
+          0.10635385662317276
+        ]
+      ],
+      "materials": [
+        "BigMart_Mart_Shelf_Floor"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_15457",
+      "source_node_id": 15457,
+      "source_path": "/PROGRESS MANAGER/Shelf02_Tomato/shelf02/shelf02.002",
+      "source_mesh": "sharedassets1.assets:434",
+      "vertices": 52,
+      "triangles": 30,
+      "blender_bounds": [
+        [
+          14.380155563354492,
+          20.166259765625,
+          3.843095302581787
+        ],
+        [
+          18.61984634399414,
+          20.427356719970703,
+          6.843619346618652
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline",
+        "aToon_IconAtlas"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_15647",
+      "source_node_id": 15647,
+      "source_path": "/PROGRESS MANAGER/Shelf01_TomatoSauce/shelf01/shelf01.003",
+      "source_mesh": "sharedassets1.assets:751",
+      "vertices": 4,
+      "triangles": 2,
+      "blender_bounds": [
+        [
+          8.979021072387695,
+          43.89689636230469,
+          6.124814033508301
+        ],
+        [
+          11.816051483154297,
+          43.89690017700195,
+          8.961844444274902
+        ]
+      ],
+      "materials": [
+        "aToon_IconAtlas"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_15652",
+      "source_node_id": 15652,
+      "source_path": "/ENVIRONMENT/Store01/streetLamp.003",
+      "source_mesh": "sharedassets1.assets:494",
+      "vertices": 68,
+      "triangles": 50,
+      "blender_bounds": [
+        [
+          -59.04618835449219,
+          -20.81120491027832,
+          -0.09999965876340866
+        ],
+        [
+          -56.95381546020508,
+          -13.19384479522705,
+          15.96252727508545
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    },
+    {
+      "name": "src_15673",
+      "source_node_id": 15673,
+      "source_path": "/PROGRESS MANAGER/Shelf02_Tomato/shelf02/shelf02.001",
+      "source_mesh": "sharedassets1.assets:632",
+      "vertices": 72,
+      "triangles": 46,
+      "blender_bounds": [
+        [
+          12.502978324890137,
+          15.835813522338867,
+          -0.0014881892129778862
+        ],
+        [
+          20.499998092651367,
+          20.667348861694336,
+          4.116024494171143
+        ]
+      ],
+      "materials": [
+        "aToon_Palette_Outline"
+      ],
+      "static_batch_first_submesh": 0,
+      "static_batch_submesh_count": 0
+    }
+  ],
+  "excluded": [
+    {
+      "name": "CashierQueuingSlot (2) #8919:0",
+      "source_path": "/PROGRESS MANAGER/CashierDesk/CashierQueuingSlot (2)",
+      "reason": "navigation-queue-helper"
+    },
+    {
+      "name": "CashierQueuingSlot (7) #9785:0",
+      "source_path": "/PROGRESS MANAGER/CashierDesk/CashierQueuingSlot (7)",
+      "reason": "navigation-queue-helper"
+    },
+    {
+      "name": "CashierQueuingSlot #9892:0",
+      "source_path": "/PROGRESS MANAGER/CashierDesk/CashierQueuingSlot",
+      "reason": "navigation-queue-helper"
+    },
+    {
+      "name": "CashierQueuingSlot (2) #10236:0",
+      "source_path": "/PROGRESS MANAGER/CashierDesk2/CashierQueuingSlot (2)",
+      "reason": "navigation-queue-helper"
+    },
+    {
+      "name": "CashierQueuingSlot #10619:0",
+      "source_path": "/PROGRESS MANAGER/CashierDesk2/CashierQueuingSlot",
+      "reason": "navigation-queue-helper"
+    },
+    {
+      "name": "CashierQueuingSlot (7) #10724:0",
+      "source_path": "/PROGRESS MANAGER/CashierDesk2/CashierQueuingSlot (7)",
+      "reason": "navigation-queue-helper"
+    },
+    {
+      "name": "CashierQueuingSlot (5) #11112:0",
+      "source_path": "/PROGRESS MANAGER/CashierDesk/CashierQueuingSlot (5)",
+      "reason": "navigation-queue-helper"
+    },
+    {
+      "name": "CashierQueuingSlot (5) #11854:0",
+      "source_path": "/PROGRESS MANAGER/CashierDesk2/CashierQueuingSlot (5)",
+      "reason": "navigation-queue-helper"
+    },
+    {
+      "name": "CashierQueuingSlot (8) #14496:0",
+      "source_path": "/PROGRESS MANAGER/CashierDesk2/CashierQueuingSlot (8)",
+      "reason": "navigation-queue-helper"
+    },
+    {
+      "name": "CashierQueuingSlot (6) #14584:0",
+      "source_path": "/PROGRESS MANAGER/CashierDesk/CashierQueuingSlot (6)",
+      "reason": "navigation-queue-helper"
+    },
+    {
+      "name": "CashierQueuingSlot (8) #15197:0",
+      "source_path": "/PROGRESS MANAGER/CashierDesk/CashierQueuingSlot (8)",
+      "reason": "navigation-queue-helper"
+    },
+    {
+      "name": "CashierQueuingSlot (6) #15536:0",
+      "source_path": "/PROGRESS MANAGER/CashierDesk2/CashierQueuingSlot (6)",
+      "reason": "navigation-queue-helper"
+    },
+    {
+      "name": "OfficeWall #9019:0",
+      "source_path": "/ENVIRONMENT/OfficeWall",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "StoreWall (1) #9080:0",
+      "source_path": "/ENVIRONMENT/StoreWall (1)",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "StoreWall #9127:0",
+      "source_path": "/ENVIRONMENT/StoreWall",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Mat_Input_Trash #9158:0",
+      "source_path": "/PROGRESS MANAGER/TrashBin/Mat_Input_Trash",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "stickman_Worker1 #9308:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_ShelfB/Vehicle/stickman_Worker1/stickman_Worker1",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Santa Hat #9413:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_ChefA/Vehicle/stickman_Worker3/Rig_Stickman/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/Santa Hat",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Chain Lights (3) #9606:0",
+      "source_path": "/PROGRESS MANAGER/StoreTile2/store_Tile02_Wall/theme-xmas/Chain Lights (3)",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Reindeer Horns Hat #9623:0",
+      "source_path": "/PROGRESS MANAGER/StoreTile1/store_Tile01_Wall/theme-xmas/Reindeer Horns Hat",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Christmas Tree (8) #9627:0",
+      "source_path": "/PROGRESS MANAGER/StoreTile2/store_Tile02_Wall/theme-xmas/Christmas Tree (8)",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Gift_Green (1) #9633:0",
+      "source_path": "/PROGRESS MANAGER/StoreTile2/store_Tile02_Wall/theme-xmas/Gift_Green (1)",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Chain Lights (4) #9634:0",
+      "source_path": "/PROGRESS MANAGER/StoreTile2/store_Tile02_Wall/theme-xmas/Chain Lights (4)",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Sleight #9642:0",
+      "source_path": "/PROGRESS MANAGER/Mat_NextMart/Van/Sleight",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Chain Lights (5) #9645:0",
+      "source_path": "/PROGRESS MANAGER/StoreTile2/store_Tile02_Wall/theme-xmas/Chain Lights (5)",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Gift_Red (1) #9656:0",
+      "source_path": "/PROGRESS MANAGER/StoreTile2/store_Tile02_Wall/theme-xmas/Gift_Red (1)",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "grassPatch01 #9661:0",
+      "source_path": "/ENVIRONMENT/grassPatch01",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "palm_tree_01 #9672:0",
+      "source_path": "/ENVIRONMENT/palm_tree_01",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Reindeer Horns Hat (1) #9673:0",
+      "source_path": "/PROGRESS MANAGER/StoreTile1/store_Tile01_Wall/theme-xmas/Reindeer Horns Hat (1)",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Paper Snow Flakes #9685:0",
+      "source_path": "/PROGRESS MANAGER/StoreTile1/store_Tile01_Wall/theme-xmas/Paper Snow Flakes",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "stickman_Worker2 #9715:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_CashierB/Vehicle/stickman_Worker2/stickman_Worker2",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "pickupTruck_Wheels #9781:0",
+      "source_path": "/PROGRESS MANAGER/Mat_NextMart/Van/van_Mart/pickupTruck_Wheels",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "van_Mart #9864:0",
+      "source_path": "/PROGRESS MANAGER/Mat_NextMart/Van/van_Mart/van_Mart",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Reindeer Horns Hat #9882:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_CashierA/Vehicle/stickman_Worker2/Rig_Stickman/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/mixamorig:Head_end/Reindeer Horns Hat",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "stickman_Worker3 #10141:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_ChefA/Vehicle/stickman_Worker3/stickman_Worker3",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "bread_oven_vintage #10182:0",
+      "source_path": "/PROGRESS MANAGER/Machine_Oven_Tabletop/Decors/oven_deluxe/BreadOvenVintage/bread_oven_vintage",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "stickman_Worker3_Hat #10218:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_ChefA/Vehicle/stickman_Worker3/stickman_Worker3_Hat",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "stickman_Worker1_Hat #10301:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_ShelfA/Vehicle/stickman_Worker1/stickman_Worker1_Hat",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10309:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Wheat11/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10310:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Wheat3/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10311:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Bread_Shelf/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10312:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Wheat10/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10313:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Unlock_Worker_ShelfA/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10314:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_StoreTile1/mat_Gray (1)/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10315:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Wheat7/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10316:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Tomato3/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10317:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Wheat9/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10318:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_TomatoSauce_Shelf/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10319:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Tomato2/mat_Gray (1)/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10320:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_FlourBag_Shelf/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10321:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Wheat1/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10322:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Wheat_Shelf/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10323:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Tomato4/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10324:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Unlock_Worker_CashierA/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10325:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Wheat12/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10326:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Tomato/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10327:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Unlock_Worker_CashierB/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10328:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Wheat4/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10329:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Chicken/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10330:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Tomato_Shelf/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10331:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Unlock_Worker_ShelfB/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10332:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_StoreTile2/mat_Gray (1)/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10333:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Wheat8/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10334:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Egg_Shelf/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10335:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Cashier_Desk_2/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10336:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Wheat2/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10337:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Wheat6/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10338:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Wheat5/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10339:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Unlock_Worker_FarmerA/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10340:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Oven_Tabletop/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10341:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Cashier/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10342:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Fridge_Shelf/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10343:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_WheatMill/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10344:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Blender/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10345:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Cow/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10346:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Unlock_Worker_ChefA/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10347:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Chicken2/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Reindeer Horns Hat #10486:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_CashierB/Vehicle/stickman_Worker2/Rig_Stickman/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/mixamorig:Head_end/Reindeer Horns Hat",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #10508:0",
+      "source_path": "/PROGRESS MANAGER/Mat_NextMart/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "stickman_Worker2 #10731:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_CashierA/Vehicle/stickman_Worker2/stickman_Worker2",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "wheatMill_traditional #11611:0",
+      "source_path": "/PROGRESS MANAGER/Machine_WheatMill/Decors/wheatmill_traditional/wheatMillTraditional/wheatMill_traditional",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "ChristmasUniform #12020:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_ShelfB/Vehicle/stickman_Worker1/ChristmasUniform",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Mat_Input_Trash #12213:0",
+      "source_path": "/PROGRESS MANAGER/StoreTile1/TrashBin (2)/Mat_Input_Trash",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "pickupTruck_Wheels2 #12351:0",
+      "source_path": "/PROGRESS MANAGER/Mat_NextMart/Van/van_Mart/pickupTruck_Wheels2",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "ground_CityMap #12457:0",
+      "source_path": "/ENVIRONMENT/Store01/ground_CityMap",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Reindeer Horns Hat #12486:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_ShelfB/Vehicle/stickman_Worker1/Rig_Stickman/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/Reindeer Horns Hat",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "UpgradeZone #12597:0",
+      "source_path": "/PROGRESS MANAGER/Animal_Cow/UpgradeZone",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "UpgradeZone #12603:0",
+      "source_path": "/PROGRESS MANAGER/Animal_Chicken2/UpgradeZone",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #12666:0",
+      "source_path": "/PROGRESS MANAGER/CURRENT/Mat_Activate_NextMart/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "cash #12877:0",
+      "source_path": "/PROGRESS MANAGER/Input_Coin (9)/cash",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "cash #12878:0",
+      "source_path": "/PROGRESS MANAGER/Input_Coin/cash",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "cash #12879:0",
+      "source_path": "/PROGRESS MANAGER/Input_Coin (1)/cash",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "cash #12880:0",
+      "source_path": "/PROGRESS MANAGER/Input_Coin (3)/cash",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "cash #12881:0",
+      "source_path": "/PROGRESS MANAGER/Input_Coin (4)/cash",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "cash #12882:0",
+      "source_path": "/PROGRESS MANAGER/Input_Coin (6)/cash",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "cash #12883:0",
+      "source_path": "/PROGRESS MANAGER/Input_Coin (2)/cash",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "cash #12884:0",
+      "source_path": "/PROGRESS MANAGER/Input_Coin (5)/cash",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "cash #12885:0",
+      "source_path": "/PROGRESS MANAGER/Input_Coin (8)/cash",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "cash #12886:0",
+      "source_path": "/PROGRESS MANAGER/Input_Coin (7)/cash",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "blender_pink #12970:0",
+      "source_path": "/PROGRESS MANAGER/Machine_Blender/Decors/blender_pink/blender_pink/blender_pink",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Reindeer Horns Hat #12998:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_FarmerA/Vehicle/stickman_Worker4/Rig_Stickman/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/Reindeer Horns Hat",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #13314:0",
+      "source_path": "/PROGRESS MANAGER/Machine_WheatMill/UpgradeZone/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Reindeer Horns Hat #13485:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_ShelfA/Vehicle/stickman_Worker1/Rig_Stickman/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/Reindeer Horns Hat",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "ChristmasUniform #13546:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_FarmerA/Vehicle/stickman_Worker4/ChristmasUniform",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Van_Mart2 #13603:0",
+      "source_path": "/PROGRESS MANAGER/Mat_NextMart/Van/van_Mart/Van_Mart2",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #13629:0",
+      "source_path": "/PROGRESS MANAGER/Animal_Cow/UpgradeZone/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #13635:0",
+      "source_path": "/PROGRESS MANAGER/Animal_Chicken2/UpgradeZone/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "ChristmasUniform #13857:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_ShelfA/Vehicle/stickman_Worker1/ChristmasUniform",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "UpgradeZone #13896:0",
+      "source_path": "/PROGRESS MANAGER/Machine_WheatMill/UpgradeZone",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #14149:0",
+      "source_path": "/PROGRESS MANAGER/Animal_Chicken/UpgradeZone/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "stickman_Worker4_Hat #14243:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_FarmerA/Vehicle/stickman_Worker4/stickman_Worker4_Hat",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "ChristmasUniform #14287:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_ChefA/Vehicle/stickman_Worker3/ChristmasUniform",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "bowl #14301:0",
+      "source_path": "/PROGRESS MANAGER/Machine_Oven_Tabletop/bowl",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "stickman_Worker2_Hat #14354:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_CashierB/Vehicle/stickman_Worker2/stickman_Worker2_Hat",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "ChristmasUniform #14412:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_CashierB/Vehicle/stickman_Worker2/ChristmasUniform",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "UpgradeZone #14526:0",
+      "source_path": "/PROGRESS MANAGER/Machine_Blender/UpgradeZone",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "wheatMill_fancy #14643:0",
+      "source_path": "/PROGRESS MANAGER/Machine_WheatMill/Decors/wheatmill_fancy/wheatMillFancy/wheatMill_fancy",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "stickman_Worker4 #14704:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_FarmerA/Vehicle/stickman_Worker4/stickman_Worker4",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #14782:0",
+      "source_path": "/PROGRESS MANAGER/Machine_Oven_Tabletop/UpgradeZone/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "stickman_Worker1 #14816:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_ShelfA/Vehicle/stickman_Worker1/stickman_Worker1",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "UpgradeZone #15143:0",
+      "source_path": "/PROGRESS MANAGER/Animal_Chicken/UpgradeZone",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "blender_deluxe #15152:0",
+      "source_path": "/PROGRESS MANAGER/Machine_Blender/Decors/blender_deluxe/blender_deluxe/blender_deluxe",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "Mat_Input_Trash #15279:0",
+      "source_path": "/PROGRESS MANAGER/StoreTile2/TrashBin (2)/Mat_Input_Trash",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "stickman_Worker2_Hat #15413:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_CashierA/Vehicle/stickman_Worker2/stickman_Worker2_Hat",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "bread_oven_fancy #15424:0",
+      "source_path": "/PROGRESS MANAGER/Machine_Oven_Tabletop/Decors/oven_fancy/BreadOvenFancy/bread_oven_fancy",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "ChristmasUniform #15429:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_CashierA/Vehicle/stickman_Worker2/ChristmasUniform",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "UpgradeZone #15465:0",
+      "source_path": "/PROGRESS MANAGER/Machine_Oven_Tabletop/UpgradeZone",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "ground_christmas #15490:0",
+      "source_path": "/ENVIRONMENT/Store01/ground_christmas",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "ground #15499:0",
+      "source_path": "/ENVIRONMENT/Store01/ground",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "mat_Gray #15583:0",
+      "source_path": "/PROGRESS MANAGER/Machine_Blender/UpgradeZone/mat_Gray/mat_Gray",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "stickman_Worker1_Hat #15737:0",
+      "source_path": "/PROGRESS MANAGER/_Worker_ShelfB/Vehicle/stickman_Worker1/stickman_Worker1_Hat",
+      "reason": "source-hidden-or-presentation"
+    },
+    {
+      "name": "展示底面_非原场景设施",
+      "source_path": "",
+      "reason": "source-hidden-or-presentation"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "minimart-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "scripts": {
+    "format": "eslint --fix . && prettier --write .",
+    "format:check": "prettier --check . && eslint . && node scripts/check_source_lines.mjs",
+    "typecheck": "tsc --project cocos-first/tsconfig.json --noEmit",
+    "test": "npm --prefix cocos-first test",
+    "format:python": "python3 scripts/format_python.py",
+    "format:python:check": "python3 scripts/format_python.py --check",
+    "format:lines": "node scripts/check_source_lines.mjs",
+    "check:comments": "node scripts/check_function_comments.mjs",
+    "verify": "npm run format:check && npm run format:python:check && npm run check:comments && npm run typecheck && npm test",
+    "format:spacing": "eslint --fix .",
+    "format:spacing:check": "eslint ."
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "6.0.1",
+    "@typescript-eslint/parser": "8.74.0",
+    "eslint": "10.16.0",
+    "prettier": "3.10.1",
+    "typescript": "5.9.3"
+  }
+}

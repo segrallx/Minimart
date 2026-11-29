@@ -1,0 +1,187 @@
+
+### .MatCustomer {'index': 35469, 'name': 'UpdateMatUI', 'token': 100664429, 'nargs': 1, 'returnType': 33261, 'rva': 33710448, 'offset': 33694064}
+0x2026170 sub sp, sp, #0x50 
+0x2026174 stp x30, x25, [sp, #0x10] 
+0x2026178 stp x24, x23, [sp, #0x20] 
+0x202617c stp x22, x21, [sp, #0x30] 
+0x2026180 stp x20, x19, [sp, #0x40] 
+0x2026184 adrp x20, #0x4bf2000 
+0x2026188 mov x19, x0 
+0x202618c ldrb w8, [x20, #0x63] 
+0x2026190 tbnz w8, #0, #0x20261c0 
+0x2026194 adrp x0, #0x48d1000 
+0x2026198 ldr x0, [x0, #0x788] 
+0x202619c bl #0x1daed30 
+0x20261a0 adrp x0, #0x48d1000 
+0x20261a4 ldr x0, [x0, #0x790] 
+0x20261a8 bl #0x1daed30 
+0x20261ac adrp x0, #0x48d1000 
+0x20261b0 ldr x0, [x0, #0x770] 
+0x20261b4 bl #0x1daed30 
+0x20261b8 mov w8, #1 
+0x20261bc strb w8, [x20, #0x63] 
+0x20261c0 ldr x8, [x19, #0x68] 
+0x20261c4 cbz x8, #0x2026314 
+0x20261c8 adrp x23, #0x48d1000 
+0x20261cc adrp x24, #0x48d1000 
+0x20261d0 adrp x25, #0x48cc000 
+0x20261d4 ldr x23, [x23, #0x790] 
+0x20261d8 ldr x24, [x24, #0x770] 
+0x20261dc ldr x25, [x25, #0x580] 
+0x20261e0 mov x20, xzr 
+0x20261e4 ldrsw x8, [x8, #0x18] 
+0x20261e8 cmp x20, x8 
+0x20261ec b.ge #0x2026318 
+0x20261f0 ldr x0, [x19, #0xe8] 
+0x20261f4 cbz x0, #0x2026314 
+0x20261f8 mov x1, xzr 
+0x20261fc bl #0x37653f8 
+0x2026200 ldr x0, [x19, #0x68] 
+0x2026204 cbz x0, #0x2026314 
+0x2026208 ldr x2, [x23] 
+0x202620c ldr x21, [x19, #0xe8] 
+0x2026210 mov w1, w20 
+0x2026214 bl #0x33b1d5c 
+0x2026218 ldr x8, [x25, #0x48] 
+0x202621c str w0, [sp, #0xc] 
+0x2026220 add x1, sp, #0xc 
+0x2026224 mov x0, x8 
+0x2026228 bl #0x1daee88 
+0x202622c ldr x8, [x19, #0xb8] 
+0x2026230 cbz x8, #0x2026314 
+0x2026234 ldr x8, [x8, #0x28] 
+0x2026238 cbz x8, #0x2026314 
+0x202623c ldr w9, [x8, #0x18] 
+0x2026240 cmp x20, x9 
+0x2026244 b.hs #0x2026330 
+0x2026248 add x8, x8, x20, lsl #2 
+0x202624c mov x22, x0 
+0x2026250 ldr x0, [x25, #0x48] 
+0x2026254 add x1, sp, #8 
+0x2026258 ldr w8, [x8, #0x20] 
+0x202625c str w8, [sp, #8] 
+0x2026260 bl #0x1daee88 
+0x2026264 cbz x21, #0x2026314 
+0x2026268 ldr x1, [x24] 
+0x202626c mov x3, x0 
+0x2026270 mov x0, x21 
+0x2026274 mov x2, x22 
+0x2026278 mov x4, xzr 
+0x202627c bl #0x37675e8 
+0x2026280 ldr x0, [x19, #0xe8] 
+0x2026284 cbz x0, #0x2026314 
+0x2026288 ldr x8, [x0] 
+0x202628c ldr x21, [x19, #0x80] 
+0x2026290 ldp x9, x1, [x8, #0x168] 
+0x2026294 blr x9 
+0x2026298 cbz x21, #0x2026314 
+0x202629c mov x2, x0 
+0x20262a0 mov x0, x21 
+0x20262a4 mov w1, w20 
+0x20262a8 mov x3, xzr 
+0x20262ac bl #0x1f1e738 .CustomerUI.UpdateDemand
+0x20262b0 ldr x8, [x19, #0xb8] 
+0x20262b4 cbz x8, #0x2026314 
+0x20262b8 ldr x8, [x8, #0x28] 
+0x20262bc cbz x8, #0x2026314 
+0x20262c0 ldr w9, [x8, #0x18] 
+0x20262c4 cmp x20, x9 
+0x20262c8 b.hs #0x2026330 
+0x20262cc ldr x0, [x19, #0x68] 
+0x20262d0 cbz x0, #0x2026314 
+0x20262d4 add x8, x8, x20, lsl #2 
+0x20262d8 ldr x2, [x23] 
+0x20262dc mov w1, w20 
+0x20262e0 ldr w21, [x8, #0x20] 
+0x20262e4 bl #0x33b1d5c 
+0x20262e8 sub w8, w21, w0 
+0x20262ec cmp w8, #0 
+0x20262f0 b.gt #0x2026308 
+0x20262f4 ldr x0, [x19, #0x80] 
+0x20262f8 cbz x0, #0x2026314 
+0x20262fc mov w1, w20 
+0x2026300 mov x2, xzr 
+0x2026304 bl #0x1f1e53c .CustomerUI.TurnOffIndex
+0x2026308 ldr x8, [x19, #0x68] 
+0x202630c add x20, x20, #1 
+0x2026310 cbnz x8, #0x20261e4 
+0x2026314 bl #0x1daefac 
+0x2026318 ldp x20, x19, [sp, #0x40] 
+0x202631c ldp x22, x21, [sp, #0x30] 
+0x2026320 ldp x24, x23, [sp, #0x20] 
+0x2026324 ldp x30, x25, [sp, #0x10] 
+0x2026328 add sp, sp, #0x50 
+0x202632c ret  
+0x2026330 bl #0x1daefb4 
+
+### .MatCustomer {'index': 35470, 'name': 'ReduceInput', 'token': 100664430, 'nargs': 1, 'returnType': 33261, 'rva': 33710900, 'offset': 33694516}
+0x2026334 str x30, [sp, #-0x20]! 
+0x2026338 stp x20, x19, [sp, #0x10] 
+0x202633c adrp x20, #0x4bf2000 
+0x2026340 mov x19, x0 
+0x2026344 ldrb w8, [x20, #0x64] 
+0x2026348 tbnz w8, #0, #0x202636c 
+0x202634c adrp x0, #0x48da000 
+0x2026350 ldr x0, [x0, #0x2e0] 
+0x2026354 bl #0x1daed30 
+0x2026358 adrp x0, #0x48d2000 
+0x202635c ldr x0, [x0, #0x3c0] 
+0x2026360 bl #0x1daed30 
+0x2026364 mov w8, #1 
+0x2026368 strb w8, [x20, #0x64] 
+0x202636c mov x0, x19 
+0x2026370 bl #0x20263b4 .MatCustomer.ReduceCarryingObjectForMatCustomerAgent
+0x2026374 ldr x0, [x19, #0x60] 
+0x2026378 cbz x0, #0x20263b0 
+0x202637c adrp x8, #0x48da000 
+0x2026380 ldr x8, [x8, #0x2e0] 
+0x2026384 ldr w9, [x0, #0x18] 
+0x2026388 ldr x2, [x8] 
+0x202638c sub w1, w9, #1 
+0x2026390 bl #0x33ed064 
+0x2026394 ldr w8, [x19, #0x50] 
+0x2026398 strb wzr, [x19, #0x70] 
+0x202639c sub w8, w8, #1 
+0x20263a0 str w8, [x19, #0x50] 
+0x20263a4 ldp x20, x19, [sp, #0x10] 
+0x20263a8 ldr x30, [sp], #0x20 
+0x20263ac ret  
+0x20263b0 bl #0x1daefac 
+
+### .CustomerAgentController {'index': 37124, 'name': 'DemandMet', 'token': 100666084, 'nargs': 0, 'returnType': 33261, 'rva': 34021672, 'offset': 34005288}
+0x2072128 str x30, [sp, #-0x20]! 
+0x207212c stp x20, x19, [sp, #0x10] 
+0x2072130 ldrb w8, [x0, #0xf8] 
+0x2072134 cbz w8, #0x2072144 
+0x2072138 ldp x20, x19, [sp, #0x10] 
+0x207213c ldr x30, [sp], #0x20 
+0x2072140 ret  
+0x2072144 mov x19, x0 
+0x2072148 bl #0x207164c .CustomerAgentController.DequeueShelfList
+0x207214c mov x0, x19 
+0x2072150 strb wzr, [x19, #0x109] 
+0x2072154 bl #0x2071ca0 .CustomerAgentController.JustStartedWalking
+0x2072158 ldr x20, [x19, #0xa0] 
+0x207215c mov x0, x19 
+0x2072160 mov x1, xzr 
+0x2072164 bl #0x436addc UnityEngine.Component.get_transform
+0x2072168 cbz x0, #0x20721b4 
+0x207216c mov x1, xzr 
+0x2072170 bl #0x437e530 UnityEngine.Transform.get_position
+0x2072174 cbz x20, #0x20721b4 
+0x2072178 mov x0, x20 
+0x207217c mov x1, xzr 
+0x2072180 bl #0x1f41fd4 .ShelfManager.GetCashier
+0x2072184 mov x1, x0 
+0x2072188 mov x0, x19 
+0x207218c str x1, [x0, #0xe8]! 
+0x2072190 bl #0x1daecd4 
+0x2072194 mov x0, x19 
+0x2072198 bl #0x206f430 .CustomerAgentController.RequestCashierQueueSlot
+0x207219c mov w8, #1 
+0x20721a0 mov x0, x19 
+0x20721a4 strb w8, [x19, #0xf8] 
+0x20721a8 ldp x20, x19, [sp, #0x10] 
+0x20721ac ldr x30, [sp], #0x20 
+0x20721b0 b #0x2071ef4 .CustomerAgentController.StopTimersAndResetBar_PatienceTimer
+0x20721b4 bl #0x1daefac 

@@ -1,0 +1,502 @@
+{
+  ".BoxController": [
+    {
+      "name": "slotInputList",
+      "offset": "0x20",
+      "typeIndex": 15091
+    },
+    {
+      "name": "shouldStartPacking",
+      "offset": "0x28",
+      "typeIndex": 17217
+    },
+    {
+      "name": "packingRate",
+      "offset": "0x2c",
+      "typeIndex": 29052
+    },
+    {
+      "name": "modifiedPackingRate",
+      "offset": "0x30",
+      "typeIndex": 29048
+    },
+    {
+      "name": "currentPackingRate",
+      "offset": "0x34",
+      "typeIndex": 29048
+    },
+    {
+      "name": "matAgentInstance",
+      "offset": "0x38",
+      "typeIndex": 25186
+    },
+    {
+      "name": "slotIndex",
+      "offset": "0x40",
+      "typeIndex": 23987
+    },
+    {
+      "name": "slotLength",
+      "offset": "0x44",
+      "typeIndex": 23987
+    },
+    {
+      "name": "boxAnimator",
+      "offset": "0x48",
+      "typeIndex": 16263
+    },
+    {
+      "name": "closedBoxObj",
+      "offset": "0x50",
+      "typeIndex": 21424
+    },
+    {
+      "name": "openBoxObj",
+      "offset": "0x58",
+      "typeIndex": 21424
+    },
+    {
+      "name": "<cashierInstance>k__BackingField",
+      "offset": "0x60",
+      "typeIndex": 17653
+    },
+    {
+      "name": "currentSpeedMultiplier",
+      "offset": "0x68",
+      "typeIndex": 29048
+    },
+    {
+      "name": "isStillAnimating",
+      "offset": "0x6c",
+      "typeIndex": 17217
+    },
+    {
+      "name": "objectInputList",
+      "offset": "0x70",
+      "typeIndex": 10087
+    },
+    {
+      "name": "isCashierWorkerExisted",
+      "offset": "0x78",
+      "typeIndex": 17217
+    },
+    {
+      "name": "isUsingAnimator",
+      "offset": "0x79",
+      "typeIndex": 17221
+    },
+    {
+      "name": "_triggerStartProduction",
+      "offset": "0x7c",
+      "typeIndex": 23987
+    },
+    {
+      "name": "_triggerStopProduction",
+      "offset": "0x80",
+      "typeIndex": 23987
+    },
+    {
+      "name": "tempObject",
+      "offset": "0x88",
+      "typeIndex": 25826
+    },
+    {
+      "name": "currentSlotTransform",
+      "offset": "0x90",
+      "typeIndex": 32062
+    }
+  ],
+  ".MatCashOutputController": [
+    {
+      "name": "MoneyCollectedEvent",
+      "offset": "0x58",
+      "typeIndex": 15878
+    },
+    {
+      "name": "cashierInstance",
+      "offset": "0x60",
+      "typeIndex": 17655
+    },
+    {
+      "name": "CashMultiplier",
+      "offset": "0x68",
+      "typeIndex": 23991
+    },
+    {
+      "name": "maxHeight",
+      "offset": "0x6c",
+      "typeIndex": 23989
+    },
+    {
+      "name": "slotPerHeight",
+      "offset": "0x70",
+      "typeIndex": 23989
+    },
+    {
+      "name": "slotHeight",
+      "offset": "0x74",
+      "typeIndex": 23989
+    },
+    {
+      "name": "cashierMesh",
+      "offset": "0x78",
+      "typeIndex": 25442
+    },
+    {
+      "name": "_cashLimitOnDesk",
+      "offset": "0x80",
+      "typeIndex": 23996
+    },
+    {
+      "name": "cashReceiveDelay",
+      "offset": "0x84",
+      "typeIndex": 29052
+    },
+    {
+      "name": "cashPerFrameForLargePile",
+      "offset": "0x88",
+      "typeIndex": 23987
+    },
+    {
+      "name": "_nextValidCashReceive",
+      "offset": "0x8c",
+      "typeIndex": 29048
+    },
+    {
+      "name": "_lastCashCollectionFrame",
+      "offset": "0x90",
+      "typeIndex": 23987
+    },
+    {
+      "name": "_isNewCashAnimActive",
+      "offset": "0x94",
+      "typeIndex": 17217
+    },
+    {
+      "name": "_cashObj",
+      "offset": "0x98",
+      "typeIndex": 25826
+    },
+    {
+      "name": "outputSlot",
+      "offset": "0xa0",
+      "typeIndex": 29136
+    },
+    {
+      "name": "tempCash",
+      "offset": "0xa8",
+      "typeIndex": 25826
+    },
+    {
+      "name": "cashIndex",
+      "offset": "0xb0",
+      "typeIndex": 23987
+    },
+    {
+      "name": "indexToReturn",
+      "offset": "0xb4",
+      "typeIndex": 23987
+    }
+  ],
+  "DG.Tweening.Tween": [
+    {
+      "name": "timeScale",
+      "offset": "0x28",
+      "typeIndex": 29052
+    },
+    {
+      "name": "isBackwards",
+      "offset": "0x2c",
+      "typeIndex": 17221
+    },
+    {
+      "name": "isInverted",
+      "offset": "0x2d",
+      "typeIndex": 17218
+    },
+    {
+      "name": "id",
+      "offset": "0x30",
+      "typeIndex": 26213
+    },
+    {
+      "name": "stringId",
+      "offset": "0x38",
+      "typeIndex": 29624
+    },
+    {
+      "name": "intId",
+      "offset": "0x40",
+      "typeIndex": 23991
+    },
+    {
+      "name": "target",
+      "offset": "0x48",
+      "typeIndex": 26213
+    },
+    {
+      "name": "updateType",
+      "offset": "0x50",
+      "typeIndex": 32742
+    },
+    {
+      "name": "isIndependentUpdate",
+      "offset": "0x54",
+      "typeIndex": 17218
+    },
+    {
+      "name": "onPlay",
+      "offset": "0x58",
+      "typeIndex": 32174
+    },
+    {
+      "name": "onPause",
+      "offset": "0x60",
+      "typeIndex": 32174
+    },
+    {
+      "name": "onRewind",
+      "offset": "0x68",
+      "typeIndex": 32174
+    },
+    {
+      "name": "onUpdate",
+      "offset": "0x70",
+      "typeIndex": 32174
+    },
+    {
+      "name": "onStepComplete",
+      "offset": "0x78",
+      "typeIndex": 32174
+    },
+    {
+      "name": "onComplete",
+      "offset": "0x80",
+      "typeIndex": 32174
+    },
+    {
+      "name": "onKill",
+      "offset": "0x88",
+      "typeIndex": 32174
+    },
+    {
+      "name": "onWaypointChange",
+      "offset": "0x90",
+      "typeIndex": 12237
+    },
+    {
+      "name": "isFrom",
+      "offset": "0x98",
+      "typeIndex": 17218
+    },
+    {
+      "name": "isBlendable",
+      "offset": "0x99",
+      "typeIndex": 17218
+    },
+    {
+      "name": "isRecyclable",
+      "offset": "0x9a",
+      "typeIndex": 17218
+    },
+    {
+      "name": "isSpeedBased",
+      "offset": "0x9b",
+      "typeIndex": 17218
+    },
+    {
+      "name": "autoKill",
+      "offset": "0x9c",
+      "typeIndex": 17218
+    },
+    {
+      "name": "duration",
+      "offset": "0xa0",
+      "typeIndex": 29049
+    },
+    {
+      "name": "loops",
+      "offset": "0xa4",
+      "typeIndex": 23988
+    },
+    {
+      "name": "loopType",
+      "offset": "0xa8",
+      "typeIndex": 24986
+    },
+    {
+      "name": "delay",
+      "offset": "0xac",
+      "typeIndex": 29049
+    },
+    {
+      "name": "<isRelative>k__BackingField",
+      "offset": "0xb0",
+      "typeIndex": 17217
+    },
+    {
+      "name": "easeType",
+      "offset": "0xb4",
+      "typeIndex": 20269
+    },
+    {
+      "name": "customEase",
+      "offset": "0xb8",
+      "typeIndex": 20286
+    },
+    {
+      "name": "easeOvershootOrAmplitude",
+      "offset": "0xc0",
+      "typeIndex": 29052
+    },
+    {
+      "name": "easePeriod",
+      "offset": "0xc4",
+      "typeIndex": 29052
+    },
+    {
+      "name": "debugTargetId",
+      "offset": "0xc8",
+      "typeIndex": 29624
+    },
+    {
+      "name": "typeofT1",
+      "offset": "0xd0",
+      "typeIndex": 32212
+    },
+    {
+      "name": "typeofT2",
+      "offset": "0xd8",
+      "typeIndex": 32212
+    },
+    {
+      "name": "typeofTPlugOptions",
+      "offset": "0xe0",
+      "typeIndex": 32212
+    },
+    {
+      "name": "<active>k__BackingField",
+      "offset": "0xe8",
+      "typeIndex": 17217
+    },
+    {
+      "name": "isSequenced",
+      "offset": "0xe9",
+      "typeIndex": 17218
+    },
+    {
+      "name": "sequenceParent",
+      "offset": "0xf0",
+      "typeIndex": 28699
+    },
+    {
+      "name": "activeId",
+      "offset": "0xf8",
+      "typeIndex": 23988
+    },
+    {
+      "name": "specialStartupMode",
+      "offset": "0xfc",
+      "typeIndex": 29271
+    },
+    {
+      "name": "creationLocked",
+      "offset": "0x100",
+      "typeIndex": 17218
+    },
+    {
+      "name": "startupDone",
+      "offset": "0x101",
+      "typeIndex": 17218
+    },
+    {
+      "name": "<playedOnce>k__BackingField",
+      "offset": "0x102",
+      "typeIndex": 17217
+    },
+    {
+      "name": "<position>k__BackingField",
+      "offset": "0x104",
+      "typeIndex": 29048
+    },
+    {
+      "name": "fullDuration",
+      "offset": "0x108",
+      "typeIndex": 29049
+    },
+    {
+      "name": "completedLoops",
+      "offset": "0x10c",
+      "typeIndex": 23988
+    },
+    {
+      "name": "isPlaying",
+      "offset": "0x110",
+      "typeIndex": 17218
+    },
+    {
+      "name": "isComplete",
+      "offset": "0x111",
+      "typeIndex": 17218
+    },
+    {
+      "name": "elapsedDelay",
+      "offset": "0x114",
+      "typeIndex": 29049
+    },
+    {
+      "name": "delayComplete",
+      "offset": "0x118",
+      "typeIndex": 17218
+    },
+    {
+      "name": "miscInt",
+      "offset": "0x11c",
+      "typeIndex": 23988
+    }
+  ],
+  "DG.Tweening.Core.ABSSequentiable": [
+    {
+      "name": "tweenType",
+      "offset": "0x10",
+      "typeIndex": 32196
+    },
+    {
+      "name": "sequencedPosition",
+      "offset": "0x14",
+      "typeIndex": 29049
+    },
+    {
+      "name": "sequencedEndPosition",
+      "offset": "0x18",
+      "typeIndex": 29049
+    },
+    {
+      "name": "onStart",
+      "offset": "0x20",
+      "typeIndex": 32173
+    }
+  ],
+  "PrimeTween.Tween": [
+    {
+      "name": "minMaxExpected",
+      "offset": "0x0",
+      "typeIndex": 29640
+    },
+    {
+      "name": "localScaleRenamed",
+      "offset": "0x0",
+      "typeIndex": 29640
+    },
+    {
+      "name": "id",
+      "offset": "0x10",
+      "typeIndex": 24024
+    },
+    {
+      "name": "tween",
+      "offset": "0x18",
+      "typeIndex": 28180
+    }
+  ]
+}

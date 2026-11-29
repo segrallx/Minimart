@@ -1,0 +1,158 @@
+
+### __Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI {'index': 41805, 'name': 'get_UpgradeLevel', 'token': 100670765, 'nargs': 0, 'returnType': 23986, 'rva': 33349952, 'offset': 33333568}
+0x1fce140 ldr x0, [x0, #0x58] 
+0x1fce144 cbz x0, #0x1fce158 
+0x1fce148 ldr x8, [x0] 
+0x1fce14c ldr x1, [x8, #0x340] 
+0x1fce150 ldr x2, [x8, #0x338] 
+0x1fce154 br x2 
+0x1fce158 str x30, [sp, #-0x10]! 
+0x1fce15c bl #0x1daefac 
+
+### __Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI {'index': 41806, 'name': 'Initialize', 'token': 100670766, 'nargs': 1, 'returnType': 33261, 'rva': 33349984, 'offset': 33333600}
+0x1fce160 stp x30, x21, [sp, #-0x20]! 
+0x1fce164 stp x20, x19, [sp, #0x10] 
+0x1fce168 adrp x21, #0x4bf1000 
+0x1fce16c mov x20, x1 
+0x1fce170 mov x19, x0 
+0x1fce174 ldrb w8, [x21, #0xd11] 
+0x1fce178 tbnz w8, #0, #0x1fce190 
+0x1fce17c adrp x0, #0x48d5000 
+0x1fce180 ldr x0, [x0, #0x408] 
+0x1fce184 bl #0x1daed30 
+0x1fce188 mov w8, #1 
+0x1fce18c strb w8, [x21, #0xd11] 
+0x1fce190 mov x21, x19 
+0x1fce194 mov x1, x20 
+0x1fce198 str x20, [x21, #0x58]! 
+0x1fce19c mov x0, x21 
+0x1fce1a0 bl #0x1daecd4 
+0x1fce1a4 ldur x0, [x21, #-0x38] 
+0x1fce1a8 cbz x0, #0x1fce1e0 
+0x1fce1ac adrp x8, #0x48d5000 
+0x1fce1b0 ldr x8, [x8, #0x408] 
+0x1fce1b4 ldr x1, [x8] 
+0x1fce1b8 bl #0x1fcccb8 __Funflare.Game.Scripts.UpgradeMenu.UpgradeSlotUIMainController.SetButtonTexts
+0x1fce1bc mov x0, x19 
+0x1fce1c0 bl #0x1fce1e4 __Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI.SetName
+0x1fce1c4 ldr x8, [x19] 
+0x1fce1c8 mov x0, x19 
+0x1fce1cc ldp x20, x19, [sp, #0x10] 
+0x1fce1d0 ldr x1, [x8, #0x230] 
+0x1fce1d4 ldr x2, [x8, #0x228] 
+0x1fce1d8 ldp x30, x21, [sp], #0x20 
+0x1fce1dc br x2 
+0x1fce1e0 bl #0x1daefac 
+
+### __Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI {'index': 41808, 'name': 'GetCashPrice', 'token': 100670768, 'nargs': 0, 'returnType': 23986, 'rva': 33350372, 'offset': 33333988}
+0x1fce2e4 ldr x0, [x0, #0x58] 
+0x1fce2e8 cbz x0, #0x1fce2fc 
+0x1fce2ec ldr x8, [x0] 
+0x1fce2f0 ldr x1, [x8, #0x2d0] 
+0x1fce2f4 ldr x2, [x8, #0x2c8] 
+0x1fce2f8 br x2 
+0x1fce2fc str x30, [sp, #-0x10]! 
+0x1fce300 bl #0x1daefac 
+
+### __Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI {'index': 41809, 'name': 'UpgradeItem', 'token': 100670769, 'nargs': 0, 'returnType': 33261, 'rva': 33350404, 'offset': 33334020}
+0x1fce304 str x30, [sp, #-0x20]! 
+0x1fce308 stp x20, x19, [sp, #0x10] 
+0x1fce30c adrp x20, #0x4bf1000 
+0x1fce310 mov x19, x0 
+0x1fce314 ldrb w8, [x20, #0xd13] 
+0x1fce318 tbnz w8, #0, #0x1fce330 
+0x1fce31c adrp x0, #0x48d1000 
+0x1fce320 ldr x0, [x0, #0x480] 
+0x1fce324 bl #0x1daed30 
+0x1fce328 mov w8, #1 
+0x1fce32c strb w8, [x20, #0xd13] 
+0x1fce330 ldr x0, [x19, #0x58] 
+0x1fce334 cbz x0, #0x1fce3b4 
+0x1fce338 ldr x8, [x0] 
+0x1fce33c ldr x9, [x8, #0x2c8] 
+0x1fce340 ldr x1, [x8, #0x2d0] 
+0x1fce344 blr x9 
+0x1fce348 mov w8, #0xe0fe 
+0x1fce34c movk w8, #0x5f5, lsl #16 
+0x1fce350 cmp w0, w8 
+0x1fce354 b.gt #0x1fce3a8 
+0x1fce358 mov x0, x19 
+0x1fce35c bl #0x1fce3b8 __Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI.StopIndicatorAnim
+0x1fce360 ldr x0, [x19, #0x58] 
+0x1fce364 cbz x0, #0x1fce3b4 
+0x1fce368 ldr x8, [x0] 
+0x1fce36c ldr x9, [x8, #0x3f8] 
+0x1fce370 ldr x1, [x8, #0x400] 
+0x1fce374 blr x9 
+0x1fce378 adrp x8, #0x48d1000 
+0x1fce37c ldr x8, [x8, #0x480] 
+0x1fce380 ldr x8, [x8] 
+0x1fce384 ldr x8, [x8, #0xb8] 
+0x1fce388 ldr x8, [x8, #0x108] 
+0x1fce38c cbz x8, #0x1fce3a8 
+0x1fce390 ldp x20, x19, [sp, #0x10] 
+0x1fce394 ldr x0, [x8, #0x40] 
+0x1fce398 ldr x1, [x8, #0x28] 
+0x1fce39c ldr x2, [x8, #0x18] 
+0x1fce3a0 ldr x30, [sp], #0x20 
+0x1fce3a4 br x2 
+0x1fce3a8 ldp x20, x19, [sp, #0x10] 
+0x1fce3ac ldr x30, [sp], #0x20 
+0x1fce3b0 ret  
+0x1fce3b4 bl #0x1daefac 
+
+### __Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI {'index': 41810, 'name': 'UpdateUI', 'token': 100670770, 'nargs': 0, 'returnType': 33261, 'rva': 33350716, 'offset': 33334332}
+0x1fce43c stp x30, x19, [sp, #-0x10]! 
+0x1fce440 mov x19, x0 
+0x1fce444 ldr x0, [x0, #0x58] 
+0x1fce448 cbz x0, #0x1fce4bc 
+0x1fce44c ldr x8, [x0] 
+0x1fce450 ldr x9, [x8, #0x328] 
+0x1fce454 ldr x1, [x8, #0x330] 
+0x1fce458 blr x9 
+0x1fce45c ldr x8, [x19] 
+0x1fce460 and w1, w0, #1 
+0x1fce464 mov x0, x19 
+0x1fce468 ldr x9, [x8, #0x238] 
+0x1fce46c ldr x2, [x8, #0x240] 
+0x1fce470 blr x9 
+0x1fce474 ldr x8, [x19, #0x58] 
+0x1fce478 cbz x8, #0x1fce4bc 
+0x1fce47c ldr x0, [x19, #0x20] 
+0x1fce480 cbz x0, #0x1fce4bc 
+0x1fce484 ldr w8, [x8, #0x58] 
+0x1fce488 add w1, w8, #1 
+0x1fce48c bl #0x1fccdc0 __Funflare.Game.Scripts.UpgradeMenu.UpgradeSlotUIMainController.SetLevel
+0x1fce490 ldr x8, [x19, #0x58] 
+0x1fce494 cbz x8, #0x1fce4bc 
+0x1fce498 ldr x0, [x19, #0x30] 
+0x1fce49c cbz x0, #0x1fce4bc 
+0x1fce4a0 ldr w1, [x8, #0x58] 
+0x1fce4a4 bl #0x1fc879c __Funflare.Game.Scripts.UpgradeMenu.UpgradeSegmentBarController.MarkPins
+0x1fce4a8 mov x0, x19 
+0x1fce4ac bl #0x1fce4c0 __Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI.PlayIndicatorAnim
+0x1fce4b0 mov x0, x19 
+0x1fce4b4 ldp x30, x19, [sp], #0x10 
+0x1fce4b8 b #0x1fc795c __Funflare.Game.Scripts.UpgradeMenu.UpgradeMenuSlotUI.SetAndCheckUpgradeOnLimit
+0x1fce4bc bl #0x1daefac 
+
+### __Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI {'index': 41813, 'name': 'UnlockItem', 'token': 100670773, 'nargs': 1, 'returnType': 33261, 'rva': 33351248, 'offset': 33334864}
+0x1fce650 str x30, [sp, #-0x20]! 
+0x1fce654 stp x20, x19, [sp, #0x10] 
+0x1fce658 mov w19, w1 
+0x1fce65c mov x20, x0 
+0x1fce660 bl #0x1fc7538 __Funflare.Game.Scripts.UpgradeMenu.UpgradeMenuSlotUI.UnlockItem
+0x1fce664 ldr x8, [x20, #0x50] 
+0x1fce668 cbz x8, #0x1fce698 
+0x1fce66c ldr x9, [x20, #0x20] 
+0x1fce670 cbz x9, #0x1fce698 
+0x1fce674 ldr x0, [x9, #0x20] 
+0x1fce678 cbz x0, #0x1fce698 
+0x1fce67c ldp x9, x8, [x8, #0x18] 
+0x1fce680 tst w19, #1 
+0x1fce684 ldp x20, x19, [sp, #0x10] 
+0x1fce688 mov x2, xzr 
+0x1fce68c csel x1, x9, x8, ne 
+0x1fce690 ldr x30, [sp], #0x20 
+0x1fce694 b #0x4464000 
+0x1fce698 bl #0x1daefac 

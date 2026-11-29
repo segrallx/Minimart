@@ -1,0 +1,2906 @@
+{
+  "MyObject": {
+    "typeDef": 5224,
+    "parentTypeIndex": 25673,
+    "fields": [
+      {
+        "index": 20866,
+        "name": "objectType",
+        "typeIndex": 25837,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x20"
+      },
+      {
+        "index": 20867,
+        "name": "objectMesh",
+        "typeIndex": 25397,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x28"
+      },
+      {
+        "index": 20868,
+        "name": "icon",
+        "typeIndex": 29298,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x30"
+      },
+      {
+        "index": 20869,
+        "name": "unused",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0x38"
+      },
+      {
+        "index": 20870,
+        "name": "queingImageList",
+        "typeIndex": 9988,
+        "typeBits": "0x150001",
+        "attrs": 1,
+        "offset": "0x40"
+      },
+      {
+        "index": 20871,
+        "name": "queingSpriteRendererList",
+        "typeIndex": 10284,
+        "typeBits": "0x150001",
+        "attrs": 1,
+        "offset": "0x48"
+      },
+      {
+        "index": 20872,
+        "name": "meshFilterList",
+        "typeIndex": 10069,
+        "typeBits": "0x150001",
+        "attrs": 1,
+        "offset": "0x50"
+      },
+      {
+        "index": 20873,
+        "name": "addressableSprite",
+        "typeIndex": 16537,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x58"
+      },
+      {
+        "index": 20874,
+        "name": "rewardPrize",
+        "typeIndex": 29052,
+        "typeBits": "0x800c0006",
+        "attrs": 6,
+        "offset": "0x60"
+      },
+      {
+        "index": 20875,
+        "name": "demandQuota",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x64"
+      },
+      {
+        "index": 20876,
+        "name": "handleSprite",
+        "typeIndex": 4799,
+        "typeBits": "0x80150001",
+        "attrs": 1,
+        "offset": "0x68"
+      },
+      {
+        "index": 20877,
+        "name": "handle",
+        "typeIndex": 4792,
+        "typeBits": "0x80150001",
+        "attrs": 1,
+        "offset": "0x80"
+      },
+      {
+        "index": 20878,
+        "name": "objectMeshAddressable",
+        "typeIndex": 16538,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x98"
+      }
+    ]
+  },
+  "MyObjectType": {
+    "typeDef": 5226,
+    "parentTypeIndex": 20461,
+    "fields": [
+      {
+        "index": 20881,
+        "name": "value__",
+        "typeIndex": 24007,
+        "typeBits": "0x80080606",
+        "attrs": 1542,
+        "offset": "0x10"
+      },
+      {
+        "index": 20882,
+        "name": "Wheat",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20883,
+        "name": "Tomato",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20884,
+        "name": "FlourBag",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20885,
+        "name": "TomatoSauce",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20886,
+        "name": "JuiceBox",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20887,
+        "name": "Noodle",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20888,
+        "name": "Bread",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20889,
+        "name": "Pizza",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20890,
+        "name": "Cookie",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20891,
+        "name": "Coffee",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20892,
+        "name": "Egg",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20893,
+        "name": "Coin",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20894,
+        "name": "Milk",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20895,
+        "name": "Carrot",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20896,
+        "name": "Corn",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20897,
+        "name": "Broccoli",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20898,
+        "name": "Cucumber",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20899,
+        "name": "Fish",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20900,
+        "name": "Sushi",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20901,
+        "name": "Banana",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20902,
+        "name": "CoffeeBag",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20903,
+        "name": "CoffeeCup",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20904,
+        "name": "AppleGreen",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20905,
+        "name": "AppleRed",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20906,
+        "name": "Orange",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20907,
+        "name": "Lemon",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20908,
+        "name": "FlowerRose",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20909,
+        "name": "FlowerTulip",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20910,
+        "name": "FlowerDaisy",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20911,
+        "name": "FlowerBouquet",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20912,
+        "name": "OrangeJuice",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20913,
+        "name": "EggEaster01",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20914,
+        "name": "EggEaster02",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20915,
+        "name": "EggEaster03",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20916,
+        "name": "Egg_Golden",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20917,
+        "name": "Aubergine",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20918,
+        "name": "FlowerJasmine",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20919,
+        "name": "Honey",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20920,
+        "name": "Perfume",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20921,
+        "name": "Grape",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20922,
+        "name": "GrapeJam",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20923,
+        "name": "WineRed",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20924,
+        "name": "WineWhite",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20925,
+        "name": "Potato",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20926,
+        "name": "PotatoFries",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20927,
+        "name": "Lettuce",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20928,
+        "name": "Salad",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20929,
+        "name": "Burger",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20930,
+        "name": "Cacao",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20931,
+        "name": "Chocolate",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20932,
+        "name": "ChocPudding",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20933,
+        "name": "Blueberry",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20934,
+        "name": "Cheese",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20935,
+        "name": "BlueberryJam",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20936,
+        "name": "BlueberryYoghurt",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20937,
+        "name": "TeaBag",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20938,
+        "name": "SweetTea",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20939,
+        "name": "Sugarcane",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20940,
+        "name": "Sugar",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20941,
+        "name": "Cola",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20942,
+        "name": "Meat",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20943,
+        "name": "Avocado",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20944,
+        "name": "RiceGrass",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20945,
+        "name": "Rice",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20946,
+        "name": "Nigiri",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20947,
+        "name": "Sake",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20948,
+        "name": "Nacho",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20949,
+        "name": "Guacamole",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20950,
+        "name": "Burrito",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20951,
+        "name": "Strawberry",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20952,
+        "name": "Pancakes",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20953,
+        "name": "StrawberrySundae",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20954,
+        "name": "StrawberryShortcake",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20955,
+        "name": "BananaSplit",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20956,
+        "name": "JellyBeans",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20957,
+        "name": "Butter",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20958,
+        "name": "Popcorn",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20959,
+        "name": "WaterBottle",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20960,
+        "name": "Ketchup",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20961,
+        "name": "Sausage",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20962,
+        "name": "SausageRoll",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20963,
+        "name": "FlowerMustard",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20964,
+        "name": "Mustard",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20965,
+        "name": "Hotdog",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20966,
+        "name": "Pumpkin",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20967,
+        "name": "JackOLantern",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20968,
+        "name": "CandyCorn",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20969,
+        "name": "CottonCandy",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20970,
+        "name": "CandiedApple",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20971,
+        "name": "GlazedBacon",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20972,
+        "name": "ApplePie",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20973,
+        "name": "CornDog",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20974,
+        "name": "CandyCane",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20975,
+        "name": "Gingerbread",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20976,
+        "name": "Eggnog",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20977,
+        "name": "ChristmasPudding",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20978,
+        "name": "Seaweed",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20979,
+        "name": "Clam",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20980,
+        "name": "ClamChowder",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20981,
+        "name": "Prawn",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20982,
+        "name": "FriedPrawn",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20983,
+        "name": "Crab",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20984,
+        "name": "CrabCake",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20985,
+        "name": "SugarBrown",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20986,
+        "name": "NianGao",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20987,
+        "name": "FaGao",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20988,
+        "name": "FlourBag_Rice",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20989,
+        "name": "Zucchini",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20990,
+        "name": "Olive",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20991,
+        "name": "OliveOil",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20992,
+        "name": "Ratatouille",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20993,
+        "name": "Donut",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20994,
+        "name": "IceCream",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20995,
+        "name": "BirthdayCake",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20996,
+        "name": "Mushroom",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20997,
+        "name": "Bean",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20998,
+        "name": "SteakAndEggs",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 20999,
+        "name": "CannedBeans",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21000,
+        "name": "Stew",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21001,
+        "name": "Coupon",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21002,
+        "name": "Blueprint",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21003,
+        "name": "HalloweenPumpkin",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21004,
+        "name": "ThanksgivingTurkey",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21005,
+        "name": "Basil",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21006,
+        "name": "BreadLoaf",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21007,
+        "name": "BreadBrioche",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21008,
+        "name": "BreadBaguette",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21009,
+        "name": "FlavoredSodaWater",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21010,
+        "name": "MineralSodaWater",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21011,
+        "name": "SodaWater",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21012,
+        "name": "BakedCalzone",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21013,
+        "name": "Focaccia",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21014,
+        "name": "MozzarellaStick",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21015,
+        "name": "GreenCoffeeBean",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21016,
+        "name": "PizzaSauce",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21017,
+        "name": "Mozzarella",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21018,
+        "name": "Cappuccino",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21019,
+        "name": "Latte",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21020,
+        "name": "IcedCoffee",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21021,
+        "name": "Dough",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21022,
+        "name": "PreBakedPizza",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      },
+      {
+        "index": 21023,
+        "name": "NumberOfTypes",
+        "typeIndex": 25838,
+        "typeBits": "0x80118056",
+        "attrs": 32854,
+        "offset": "0x0"
+      }
+    ]
+  },
+  "MyObjectManager": {
+    "typeDef": 5227,
+    "parentTypeIndex": 25673,
+    "fields": [
+      {
+        "index": 21024,
+        "name": "<myObjectList>k__BackingField",
+        "typeIndex": 14945,
+        "typeBits": "0x1d0001",
+        "attrs": 1,
+        "offset": "0x20"
+      },
+      {
+        "index": 21025,
+        "name": "instance",
+        "typeIndex": 25831,
+        "typeBits": "0x120016",
+        "attrs": 22,
+        "offset": "0x0"
+      },
+      {
+        "index": 21026,
+        "name": "objectTypeSoldList",
+        "typeIndex": 9999,
+        "typeBits": "0x150006",
+        "attrs": 6,
+        "offset": "0x28"
+      },
+      {
+        "index": 21027,
+        "name": "saveKeyName",
+        "typeIndex": 29628,
+        "typeBits": "0xe0021",
+        "attrs": 33,
+        "offset": "0x30"
+      },
+      {
+        "index": 21028,
+        "name": "thiefObjectCash",
+        "typeIndex": 25824,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x38"
+      },
+      {
+        "index": 21029,
+        "name": "inputItemPrefab",
+        "typeIndex": 25828,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x40"
+      },
+      {
+        "index": 21030,
+        "name": "anyUnclaimed",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x48"
+      },
+      {
+        "index": 21031,
+        "name": "currentSceneType",
+        "typeIndex": 25840,
+        "typeBits": "0x80110001",
+        "attrs": 1,
+        "offset": "0x4c"
+      },
+      {
+        "index": 21032,
+        "name": "valObjectTypeRequirementDict",
+        "typeIndex": 5444,
+        "typeBits": "0x150001",
+        "attrs": 1,
+        "offset": "0x50"
+      },
+      {
+        "index": 21033,
+        "name": "easterObjectTypeRequirementDict",
+        "typeIndex": 5444,
+        "typeBits": "0x150001",
+        "attrs": 1,
+        "offset": "0x58"
+      },
+      {
+        "index": 21034,
+        "name": "<isValEventNotificationOn>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x60"
+      },
+      {
+        "index": 21035,
+        "name": "<isEasterEventNotificationOn>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x61"
+      },
+      {
+        "index": 21036,
+        "name": "martObjectList",
+        "typeIndex": 14945,
+        "typeBits": "0x1d0001",
+        "attrs": 1,
+        "offset": "0x68"
+      },
+      {
+        "index": 21037,
+        "name": "martAssetReferenceList",
+        "typeIndex": 14473,
+        "typeBits": "0x1d0001",
+        "attrs": 1,
+        "offset": "0x70"
+      },
+      {
+        "index": 21038,
+        "name": "martAddressables",
+        "typeIndex": 14911,
+        "typeBits": "0x1d0001",
+        "attrs": 1,
+        "offset": "0x78"
+      }
+    ]
+  },
+  "FactoryAutoProduceController": {
+    "typeDef": 5459,
+    "parentTypeIndex": 20882,
+    "fields": [
+      {
+        "index": 22893,
+        "name": "navMeshObstacles",
+        "typeIndex": 25974,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x168"
+      },
+      {
+        "index": 22894,
+        "name": "currentProductionTimer",
+        "typeIndex": 29048,
+        "typeBits": "0x800c0001",
+        "attrs": 1,
+        "offset": "0x170"
+      },
+      {
+        "index": 22895,
+        "name": "lerpDurationForOutput",
+        "typeIndex": 29052,
+        "typeBits": "0x800c0006",
+        "attrs": 6,
+        "offset": "0x174"
+      },
+      {
+        "index": 22896,
+        "name": "pickUpParticlePS",
+        "typeIndex": 26658,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x178"
+      },
+      {
+        "index": 22897,
+        "name": "_outputObjTransform",
+        "typeIndex": 32062,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x180"
+      }
+    ]
+  },
+  "FactoryController": {
+    "typeDef": 5461,
+    "parentTypeIndex": 25158,
+    "fields": [
+      {
+        "index": 22902,
+        "name": "<factoryIndex>k__BackingField",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0x30"
+      },
+      {
+        "index": 22903,
+        "name": "unlockForDesign",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0x34"
+      },
+      {
+        "index": 22904,
+        "name": "VectorOne",
+        "typeIndex": 33082,
+        "typeBits": "0x80110024",
+        "attrs": 36,
+        "offset": "0x38"
+      },
+      {
+        "index": 22905,
+        "name": "factoryIcon",
+        "typeIndex": 29298,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x48"
+      },
+      {
+        "index": 22906,
+        "name": "factoryVisualName",
+        "typeIndex": 29624,
+        "typeBits": "0xe0006",
+        "attrs": 6,
+        "offset": "0x50"
+      },
+      {
+        "index": 22907,
+        "name": "iconConfig",
+        "typeIndex": 29335,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x58"
+      },
+      {
+        "index": 22908,
+        "name": "currentFactoryLevel",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x60"
+      },
+      {
+        "index": 22909,
+        "name": "currentFactorySpeedLevel",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x64"
+      },
+      {
+        "index": 22910,
+        "name": "currentInputAndOutputLimit",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x68"
+      },
+      {
+        "index": 22911,
+        "name": "factoryType",
+        "typeIndex": 20894,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x6c"
+      },
+      {
+        "index": 22912,
+        "name": "modelTransformList",
+        "typeIndex": 15240,
+        "typeBits": "0x1d0006",
+        "attrs": 6,
+        "offset": "0x70"
+      },
+      {
+        "index": 22913,
+        "name": "particleTypeList",
+        "typeIndex": 14985,
+        "typeBits": "0x1d0006",
+        "attrs": 6,
+        "offset": "0x78"
+      },
+      {
+        "index": 22914,
+        "name": "desiredProductionLength",
+        "typeIndex": 29052,
+        "typeBits": "0x800c0006",
+        "attrs": 6,
+        "offset": "0x80"
+      },
+      {
+        "index": 22915,
+        "name": "OriginalDesiredProductionLength",
+        "typeIndex": 29050,
+        "typeBits": "0x800c0004",
+        "attrs": 4,
+        "offset": "0x84"
+      },
+      {
+        "index": 22916,
+        "name": "FactoryProductionSpeedUpgrade",
+        "typeIndex": 29050,
+        "typeBits": "0x800c0004",
+        "attrs": 4,
+        "offset": "0x88"
+      },
+      {
+        "index": 22917,
+        "name": "OriginalProductionSpeed",
+        "typeIndex": 29050,
+        "typeBits": "0x800c0004",
+        "attrs": 4,
+        "offset": "0x8c"
+      },
+      {
+        "index": 22918,
+        "name": "factorySpeedMultiplier",
+        "typeIndex": 29052,
+        "typeBits": "0x800c0006",
+        "attrs": 6,
+        "offset": "0x90"
+      },
+      {
+        "index": 22919,
+        "name": "factoryStackMultiplier",
+        "typeIndex": 29052,
+        "typeBits": "0x800c0006",
+        "attrs": 6,
+        "offset": "0x94"
+      },
+      {
+        "index": 22920,
+        "name": "factoryOutputSlot",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x98"
+      },
+      {
+        "index": 22921,
+        "name": "factoryMatTransform",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0xa0"
+      },
+      {
+        "index": 22922,
+        "name": "outputObjectTypeToProduce",
+        "typeIndex": 25837,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0xa8"
+      },
+      {
+        "index": 22923,
+        "name": "boostedPS",
+        "typeIndex": 26658,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0xb0"
+      },
+      {
+        "index": 22924,
+        "name": "workerSlot",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0xb8"
+      },
+      {
+        "index": 22925,
+        "name": "inputWorkerSlot",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0xc0"
+      },
+      {
+        "index": 22926,
+        "name": "showInterstitialForVariant1",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0xc8"
+      },
+      {
+        "index": 22927,
+        "name": "<assignedWorker>k__BackingField",
+        "typeIndex": 27020,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0xd0"
+      },
+      {
+        "index": 22928,
+        "name": "showArrowOnce",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0xd8"
+      },
+      {
+        "index": 22929,
+        "name": "dontShowArrowInAB",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0xd9"
+      },
+      {
+        "index": 22930,
+        "name": "arrowSlot",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0xe0"
+      },
+      {
+        "index": 22931,
+        "name": "arrowTransform",
+        "typeIndex": 32063,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0xe8"
+      },
+      {
+        "index": 22932,
+        "name": "isUnlocked",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0xf0"
+      },
+      {
+        "index": 22933,
+        "name": "MyAnimator",
+        "typeIndex": 16263,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0xf8"
+      },
+      {
+        "index": 22934,
+        "name": "matOutputInstance",
+        "typeIndex": 25198,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x100"
+      },
+      {
+        "index": 22935,
+        "name": "outputTransform",
+        "typeIndex": 32063,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x108"
+      },
+      {
+        "index": 22936,
+        "name": "<isInProduction>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x110"
+      },
+      {
+        "index": 22937,
+        "name": "currentOutputSlotController",
+        "typeIndex": 29137,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x118"
+      },
+      {
+        "index": 22938,
+        "name": "outputObject",
+        "typeIndex": 25827,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x120"
+      },
+      {
+        "index": 22939,
+        "name": "currentOutputAmount",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x128"
+      },
+      {
+        "index": 22940,
+        "name": "<dropOffWorkerShouldSkip>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x12c"
+      },
+      {
+        "index": 22941,
+        "name": "<pickUpWorkerShouldSkip>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x12d"
+      },
+      {
+        "index": 22942,
+        "name": "forCPIVideo",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0x12e"
+      },
+      {
+        "index": 22943,
+        "name": "saveKeyName",
+        "typeIndex": 29622,
+        "typeBits": "0xe0004",
+        "attrs": 4,
+        "offset": "0x130"
+      },
+      {
+        "index": 22944,
+        "name": "saveFileName",
+        "typeIndex": 29622,
+        "typeBits": "0xe0004",
+        "attrs": 4,
+        "offset": "0x138"
+      },
+      {
+        "index": 22945,
+        "name": "isBoosted",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x140"
+      },
+      {
+        "index": 22946,
+        "name": "boostedSpeed",
+        "typeIndex": 29050,
+        "typeBits": "0x800c0004",
+        "attrs": 4,
+        "offset": "0x144"
+      },
+      {
+        "index": 22947,
+        "name": "TriggerStartProduction",
+        "typeIndex": 23989,
+        "typeBits": "0x80080004",
+        "attrs": 4,
+        "offset": "0x148"
+      },
+      {
+        "index": 22948,
+        "name": "TriggerStopProduction",
+        "typeIndex": 23989,
+        "typeBits": "0x80080004",
+        "attrs": 4,
+        "offset": "0x14c"
+      },
+      {
+        "index": 22949,
+        "name": "BoolIsInProduction",
+        "typeIndex": 23989,
+        "typeBits": "0x80080004",
+        "attrs": 4,
+        "offset": "0x150"
+      },
+      {
+        "index": 22950,
+        "name": "speedAnim",
+        "typeIndex": 29052,
+        "typeBits": "0x800c0006",
+        "attrs": 6,
+        "offset": "0x154"
+      },
+      {
+        "index": 22951,
+        "name": "speedMultiplier",
+        "typeIndex": 29050,
+        "typeBits": "0x800c0004",
+        "attrs": 4,
+        "offset": "0x158"
+      },
+      {
+        "index": 22952,
+        "name": "upgradeSpeedTextObj",
+        "typeIndex": 21423,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x160"
+      }
+    ]
+  },
+  "FactoryDualInputController": {
+    "typeDef": 5462,
+    "parentTypeIndex": 20889,
+    "fields": [
+      {
+        "index": 22953,
+        "name": "inputObjectType_2",
+        "typeIndex": 25837,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x1f0"
+      },
+      {
+        "index": 22954,
+        "name": "factoryInputSlot_2",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x1f8"
+      },
+      {
+        "index": 22955,
+        "name": "inputTransform_2",
+        "typeIndex": 32063,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x200"
+      },
+      {
+        "index": 22956,
+        "name": "matInputInstance_2",
+        "typeIndex": 25190,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x208"
+      },
+      {
+        "index": 22957,
+        "name": "inputObject_2",
+        "typeIndex": 25827,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x210"
+      },
+      {
+        "index": 22958,
+        "name": "currentObjectToProcess_2",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x218"
+      },
+      {
+        "index": 22959,
+        "name": "InputObjTransform2",
+        "typeIndex": 32063,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x220"
+      }
+    ]
+  },
+  "FactoryInputProduceController": {
+    "typeDef": 5463,
+    "parentTypeIndex": 20882,
+    "fields": [
+      {
+        "index": 22960,
+        "name": "VectorHalf",
+        "typeIndex": 33082,
+        "typeBits": "0x80110024",
+        "attrs": 36,
+        "offset": "0x168"
+      },
+      {
+        "index": 22961,
+        "name": "productionSFXVolume",
+        "typeIndex": 29052,
+        "typeBits": "0x800c0006",
+        "attrs": 6,
+        "offset": "0x174"
+      },
+      {
+        "index": 22962,
+        "name": "startProductionSFXClip",
+        "typeIndex": 14482,
+        "typeBits": "0x1d0006",
+        "attrs": 6,
+        "offset": "0x178"
+      },
+      {
+        "index": 22963,
+        "name": "productionPS",
+        "typeIndex": 26658,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x180"
+      },
+      {
+        "index": 22964,
+        "name": "factoryName",
+        "typeIndex": 29624,
+        "typeBits": "0xe0006",
+        "attrs": 6,
+        "offset": "0x188"
+      },
+      {
+        "index": 22965,
+        "name": "factorySpriteIcon",
+        "typeIndex": 29298,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x190"
+      },
+      {
+        "index": 22966,
+        "name": "factoryPriceForUpgrade",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0x198"
+      },
+      {
+        "index": 22967,
+        "name": "inputAndOutputLimitList",
+        "typeIndex": 14854,
+        "typeBits": "0x1d0006",
+        "attrs": 6,
+        "offset": "0x1a0"
+      },
+      {
+        "index": 22968,
+        "name": "navMeshObstacles",
+        "typeIndex": 14955,
+        "typeBits": "0x1d0006",
+        "attrs": 6,
+        "offset": "0x1a8"
+      },
+      {
+        "index": 22969,
+        "name": "factoryInputSlot",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x1b0"
+      },
+      {
+        "index": 22970,
+        "name": "inputTransform",
+        "typeIndex": 32063,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x1b8"
+      },
+      {
+        "index": 22971,
+        "name": "inputObjectType",
+        "typeIndex": 25837,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x1c0"
+      },
+      {
+        "index": 22972,
+        "name": "matInputInstance",
+        "typeIndex": 25190,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x1c8"
+      },
+      {
+        "index": 22973,
+        "name": "inputObject",
+        "typeIndex": 25827,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x1d0"
+      },
+      {
+        "index": 22974,
+        "name": "currentObjectToProcess",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x1d8"
+      },
+      {
+        "index": 22975,
+        "name": "currentProductionTimer",
+        "typeIndex": 29048,
+        "typeBits": "0x800c0001",
+        "attrs": 1,
+        "offset": "0x1dc"
+      },
+      {
+        "index": 22976,
+        "name": "InputObjTransform",
+        "typeIndex": 32063,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x1e0"
+      },
+      {
+        "index": 22977,
+        "name": "OutputObjTransform",
+        "typeIndex": 32063,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x1e8"
+      }
+    ]
+  },
+  "MatInputController": {
+    "typeDef": 5493,
+    "parentTypeIndex": 25181,
+    "fields": [
+      {
+        "index": 23235,
+        "name": "requirementTextSlot",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x70"
+      },
+      {
+        "index": 23236,
+        "name": "<objectType>k__BackingField",
+        "typeIndex": 25835,
+        "typeBits": "0x80110001",
+        "attrs": 1,
+        "offset": "0x78"
+      },
+      {
+        "index": 23237,
+        "name": "<objectTypeReq>k__BackingField",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0x7c"
+      },
+      {
+        "index": 23238,
+        "name": "jumpHeight",
+        "typeIndex": 29048,
+        "typeBits": "0x800c0001",
+        "attrs": 1,
+        "offset": "0x80"
+      },
+      {
+        "index": 23239,
+        "name": "animDuration",
+        "typeIndex": 29048,
+        "typeBits": "0x800c0001",
+        "attrs": 1,
+        "offset": "0x84"
+      },
+      {
+        "index": 23240,
+        "name": "<factoryInstance>k__BackingField",
+        "typeIndex": 20883,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x88"
+      },
+      {
+        "index": 23241,
+        "name": "originalFactoryScale",
+        "typeIndex": 33075,
+        "typeBits": "0x80110001",
+        "attrs": 1,
+        "offset": "0x90"
+      },
+      {
+        "index": 23242,
+        "name": "enableTriggerEvent",
+        "typeIndex": 17219,
+        "typeBits": "0x80020004",
+        "attrs": 4,
+        "offset": "0x9c"
+      },
+      {
+        "index": 23243,
+        "name": "triggerEventName",
+        "typeIndex": 29622,
+        "typeBits": "0xe0004",
+        "attrs": 4,
+        "offset": "0xa0"
+      },
+      {
+        "index": 23244,
+        "name": "matInputIndex",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0xa8"
+      },
+      {
+        "index": 23245,
+        "name": "factoryUIInstance",
+        "typeIndex": 20897,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0xb0"
+      },
+      {
+        "index": 23246,
+        "name": "currentSlot",
+        "typeIndex": 29137,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0xb8"
+      },
+      {
+        "index": 23247,
+        "name": "factorySB",
+        "typeIndex": 29648,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0xc0"
+      },
+      {
+        "index": 23248,
+        "name": "cheatInputType",
+        "typeIndex": 25835,
+        "typeBits": "0x80110001",
+        "attrs": 1,
+        "offset": "0xc8"
+      },
+      {
+        "index": 23249,
+        "name": "_myObjectTemp",
+        "typeIndex": 25826,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0xd0"
+      }
+    ]
+  },
+  "MatOutputController": {
+    "typeDef": 5496,
+    "parentTypeIndex": 25673,
+    "fields": [
+      {
+        "index": 23267,
+        "name": "outputSlotControllerList",
+        "typeIndex": 15088,
+        "typeBits": "0x1d0004",
+        "attrs": 4,
+        "offset": "0x20"
+      },
+      {
+        "index": 23268,
+        "name": "<isCashOnly>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x28"
+      },
+      {
+        "index": 23269,
+        "name": "matIndex",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x2c"
+      },
+      {
+        "index": 23270,
+        "name": "myObjectList",
+        "typeIndex": 10087,
+        "typeBits": "0x150006",
+        "attrs": 6,
+        "offset": "0x30"
+      },
+      {
+        "index": 23271,
+        "name": "<outputLimit>k__BackingField",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0x38"
+      },
+      {
+        "index": 23272,
+        "name": "outputSlotLength",
+        "typeIndex": 23989,
+        "typeBits": "0x80080004",
+        "attrs": 4,
+        "offset": "0x3c"
+      },
+      {
+        "index": 23273,
+        "name": "enableWaitingForPlatesTriggerEvent",
+        "typeIndex": 17219,
+        "typeBits": "0x80020004",
+        "attrs": 4,
+        "offset": "0x40"
+      },
+      {
+        "index": 23274,
+        "name": "enableTriggerEvent",
+        "typeIndex": 17219,
+        "typeBits": "0x80020004",
+        "attrs": 4,
+        "offset": "0x41"
+      },
+      {
+        "index": 23275,
+        "name": "triggerEventName",
+        "typeIndex": 29622,
+        "typeBits": "0xe0004",
+        "attrs": 4,
+        "offset": "0x48"
+      },
+      {
+        "index": 23276,
+        "name": "cashTempObj",
+        "typeIndex": 25826,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x50"
+      }
+    ]
+  },
+  "MyObjectController": {
+    "typeDef": 5515,
+    "parentTypeIndex": 25673,
+    "fields": [
+      {
+        "index": 23390,
+        "name": "PickedUpEvent",
+        "typeIndex": 15878,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x20"
+      },
+      {
+        "index": 23391,
+        "name": "myObjectType",
+        "typeIndex": 25837,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x28"
+      },
+      {
+        "index": 23392,
+        "name": "Amount",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x2c"
+      },
+      {
+        "index": 23393,
+        "name": "<pickedUp>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x30"
+      },
+      {
+        "index": 23394,
+        "name": "<originalScale>k__BackingField",
+        "typeIndex": 33075,
+        "typeBits": "0x80110001",
+        "attrs": 1,
+        "offset": "0x34"
+      },
+      {
+        "index": 23395,
+        "name": "objectHeight",
+        "typeIndex": 29052,
+        "typeBits": "0x800c0006",
+        "attrs": 6,
+        "offset": "0x40"
+      },
+      {
+        "index": 23396,
+        "name": "<isObjectVisible>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x44"
+      },
+      {
+        "index": 23397,
+        "name": "mesh_filter",
+        "typeIndex": 25409,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x48"
+      },
+      {
+        "index": 23398,
+        "name": "mesh_renderer",
+        "typeIndex": 25442,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x50"
+      },
+      {
+        "index": 23399,
+        "name": "<slotControllerInstance>k__BackingField",
+        "typeIndex": 29136,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x58"
+      },
+      {
+        "index": 23400,
+        "name": "<producedFactoryInstance>k__BackingField",
+        "typeIndex": 20883,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x60"
+      },
+      {
+        "index": 23401,
+        "name": "<matInstance>k__BackingField",
+        "typeIndex": 25182,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x68"
+      },
+      {
+        "index": 23402,
+        "name": "isDroppedFromThief",
+        "typeIndex": 17219,
+        "typeBits": "0x80020004",
+        "attrs": 4,
+        "offset": "0x70"
+      },
+      {
+        "index": 23403,
+        "name": "vectorZero",
+        "typeIndex": 33077,
+        "typeBits": "0x80110004",
+        "attrs": 4,
+        "offset": "0x74"
+      },
+      {
+        "index": 23404,
+        "name": "vectorOne",
+        "typeIndex": 33077,
+        "typeBits": "0x80110004",
+        "attrs": 4,
+        "offset": "0x80"
+      },
+      {
+        "index": 23405,
+        "name": "scaleSequence",
+        "typeIndex": 28698,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x90"
+      },
+      {
+        "index": 23406,
+        "name": "matCashOutputInstance",
+        "typeIndex": 25179,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x98"
+      },
+      {
+        "index": 23407,
+        "name": "shouldHideCashMesh",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0xa0"
+      },
+      {
+        "index": 23408,
+        "name": "shouldDisableCash",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0xa1"
+      },
+      {
+        "index": 23409,
+        "name": "factoryInstance",
+        "typeIndex": 20883,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0xa8"
+      },
+      {
+        "index": 23410,
+        "name": "customerObjectIndex",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0xb0"
+      },
+      {
+        "index": 23411,
+        "name": "matCustomerInstance",
+        "typeIndex": 25186,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0xb8"
+      },
+      {
+        "index": 23412,
+        "name": "playerInstance",
+        "typeIndex": 26960,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0xc0"
+      },
+      {
+        "index": 23413,
+        "name": "shouldDestroyCashAfterAnim",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0xc8"
+      },
+      {
+        "index": 23414,
+        "name": "_isNewCashAnimActive",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0xc9"
+      }
+    ]
+  },
+  "ShelfController": {
+    "typeDef": 5584,
+    "parentTypeIndex": 25158,
+    "fields": [
+      {
+        "index": 24322,
+        "name": "<shelfIndex>k__BackingField",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0x30"
+      },
+      {
+        "index": 24323,
+        "name": "unlockForDesign",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0x34"
+      },
+      {
+        "index": 24324,
+        "name": "shelfIcon",
+        "typeIndex": 29298,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x38"
+      },
+      {
+        "index": 24325,
+        "name": "itemIcon",
+        "typeIndex": 29298,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x40"
+      },
+      {
+        "index": 24326,
+        "name": "shelfModelTransform",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x48"
+      },
+      {
+        "index": 24327,
+        "name": "navMeshObstacle",
+        "typeIndex": 25974,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x50"
+      },
+      {
+        "index": 24328,
+        "name": "shelfMatForScalingTransform",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x58"
+      },
+      {
+        "index": 24329,
+        "name": "<matShelfInstance>k__BackingField",
+        "typeIndex": 25221,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x60"
+      },
+      {
+        "index": 24330,
+        "name": "shelfObjectType",
+        "typeIndex": 25837,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x68"
+      },
+      {
+        "index": 24331,
+        "name": "workerSlot",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x70"
+      },
+      {
+        "index": 24332,
+        "name": "particleType",
+        "typeIndex": 26724,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x78"
+      },
+      {
+        "index": 24333,
+        "name": "showArrowOnce",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0x7c"
+      },
+      {
+        "index": 24334,
+        "name": "dontShowArrowInAB",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0x7d"
+      },
+      {
+        "index": 24335,
+        "name": "arrowTransform",
+        "typeIndex": 32062,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x80"
+      },
+      {
+        "index": 24336,
+        "name": "arrowSlot",
+        "typeIndex": 32064,
+        "typeBits": "0x120006",
+        "attrs": 6,
+        "offset": "0x88"
+      },
+      {
+        "index": 24337,
+        "name": "timerToStartAskingPlayer",
+        "typeIndex": 29052,
+        "typeBits": "0x800c0006",
+        "attrs": 6,
+        "offset": "0x90"
+      },
+      {
+        "index": 24338,
+        "name": "forCPIVideo",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0x94"
+      },
+      {
+        "index": 24339,
+        "name": "smokePuff",
+        "typeIndex": 26657,
+        "typeBits": "0x120004",
+        "attrs": 4,
+        "offset": "0x98"
+      },
+      {
+        "index": 24340,
+        "name": "shelfAmount",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0xa0"
+      },
+      {
+        "index": 24341,
+        "name": "<isUnlocked>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0xa4"
+      },
+      {
+        "index": 24342,
+        "name": "<shelfCurrentCapacity>k__BackingField",
+        "typeIndex": 29048,
+        "typeBits": "0x800c0001",
+        "attrs": 1,
+        "offset": "0xa8"
+      },
+      {
+        "index": 24343,
+        "name": "<shelfMaxAmount>k__BackingField",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0xac"
+      },
+      {
+        "index": 24344,
+        "name": "<shelfQueueList>k__BackingField",
+        "typeIndex": 15094,
+        "typeBits": "0x1d0001",
+        "attrs": 1,
+        "offset": "0xb0"
+      },
+      {
+        "index": 24345,
+        "name": "originalScale",
+        "typeIndex": 33077,
+        "typeBits": "0x80110004",
+        "attrs": 4,
+        "offset": "0xb8"
+      },
+      {
+        "index": 24346,
+        "name": "afterPopulateFromStart",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0xc4"
+      },
+      {
+        "index": 24347,
+        "name": "saveKeyName",
+        "typeIndex": 29622,
+        "typeBits": "0xe0004",
+        "attrs": 4,
+        "offset": "0xc8"
+      },
+      {
+        "index": 24348,
+        "name": "saveFileName",
+        "typeIndex": 29622,
+        "typeBits": "0xe0004",
+        "attrs": 4,
+        "offset": "0xd0"
+      },
+      {
+        "index": 24349,
+        "name": "currentParticleType",
+        "typeIndex": 26723,
+        "typeBits": "0x80110001",
+        "attrs": 1,
+        "offset": "0xd8"
+      },
+      {
+        "index": 24350,
+        "name": "<numberOfCustomersInShelf>k__BackingField",
+        "typeIndex": 23987,
+        "typeBits": "0x80080001",
+        "attrs": 1,
+        "offset": "0xdc"
+      },
+      {
+        "index": 24351,
+        "name": "<assignedWorkerAgent>k__BackingField",
+        "typeIndex": 27020,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0xe0"
+      },
+      {
+        "index": 24352,
+        "name": "<workerShouldSkip>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0xe8"
+      },
+      {
+        "index": 24353,
+        "name": "featureRendererControllers",
+        "typeIndex": 9835,
+        "typeBits": "0x150001",
+        "attrs": 1,
+        "offset": "0xf0"
+      },
+      {
+        "index": 24354,
+        "name": "<QueueHandler>k__BackingField",
+        "typeIndex": 27521,
+        "typeBits": "0x120021",
+        "attrs": 33,
+        "offset": "0xf8"
+      },
+      {
+        "index": 24355,
+        "name": "<OutOfUse>k__BackingField",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x100"
+      }
+    ]
+  },
+  "SlotController": {
+    "typeDef": 5597,
+    "parentTypeIndex": 25673,
+    "fields": [
+      {
+        "index": 24391,
+        "name": "slotIndex",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x20"
+      },
+      {
+        "index": 24392,
+        "name": "isSlotOccupied",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0x24"
+      }
+    ]
+  },
+  "SlotInputController": {
+    "typeDef": 5599,
+    "parentTypeIndex": 29135,
+    "fields": []
+  },
+  "SlotOutputController": {
+    "typeDef": 5601,
+    "parentTypeIndex": 29135,
+    "fields": []
+  },
+  "ItemPricesRemoteConfigHolder": {
+    "typeDef": 5811,
+    "parentTypeIndex": 28588,
+    "fields": [
+      {
+        "index": 25265,
+        "name": "pricesGlobal",
+        "typeIndex": 27575,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x18"
+      },
+      {
+        "index": 25266,
+        "name": "prices",
+        "typeIndex": 15014,
+        "typeBits": "0x1d0001",
+        "attrs": 1,
+        "offset": "0x20"
+      }
+    ]
+  },
+  "RC_ItemPrices": {
+    "typeDef": 5856,
+    "parentTypeIndex": 4927,
+    "fields": [
+      {
+        "index": 25391,
+        "name": "martSceneName",
+        "typeIndex": 29620,
+        "typeBits": "0xe0001",
+        "attrs": 1,
+        "offset": "0x40"
+      },
+      {
+        "index": 25392,
+        "name": "isGlobalConfig",
+        "typeIndex": 17217,
+        "typeBits": "0x80020001",
+        "attrs": 1,
+        "offset": "0x48"
+      },
+      {
+        "index": 25393,
+        "name": "defaultPrices",
+        "typeIndex": 27572,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x50"
+      }
+    ]
+  },
+  "RC_ItemPriceList": {
+    "typeDef": 5857,
+    "parentTypeIndex": 26209,
+    "fields": [
+      {
+        "index": 25394,
+        "name": "priceList",
+        "typeIndex": 15012,
+        "typeBits": "0x1d0006",
+        "attrs": 6,
+        "offset": "0x10"
+      }
+    ]
+  },
+  "RC_ItemPricePair": {
+    "typeDef": 5858,
+    "parentTypeIndex": 33028,
+    "fields": [
+      {
+        "index": 25395,
+        "name": "objectType",
+        "typeIndex": 25837,
+        "typeBits": "0x80110006",
+        "attrs": 6,
+        "offset": "0x10"
+      },
+      {
+        "index": 25396,
+        "name": "price",
+        "typeIndex": 29052,
+        "typeBits": "0x800c0006",
+        "attrs": 6,
+        "offset": "0x14"
+      },
+      {
+        "index": 25397,
+        "name": "demandQuota",
+        "typeIndex": 23991,
+        "typeBits": "0x80080006",
+        "attrs": 6,
+        "offset": "0x18"
+      },
+      {
+        "index": 25398,
+        "name": "unused",
+        "typeIndex": 17221,
+        "typeBits": "0x80020006",
+        "attrs": 6,
+        "offset": "0x1c"
+      }
+    ]
+  },
+  "ItemPricesAdjuster": {
+    "typeDef": 5936,
+    "parentTypeIndex": 25673,
+    "fields": [
+      {
+        "index": 25662,
+        "name": "remoteConfigHolder",
+        "typeIndex": 24237,
+        "typeBits": "0x120001",
+        "attrs": 1,
+        "offset": "0x20"
+      }
+    ]
+  }
+}

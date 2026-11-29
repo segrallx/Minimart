@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-29T06:05:52.512Z",
+  "mode": "Actual ordinary-input QA gameplay; normal dt; no currency/items/unlocks injected; paused at observed flight midpoints",
+  "revision": "visual integration build before final cash-pickup cadence rebuild",
+  "events": [
+    {
+      "capturedAt": "2026-11-29T06:02:11.251Z",
+      "type": "pickup",
+      "time": 133.31079999995112,
+      "eventTime": 133.22819999995707,
+      "progress": 0.7980995358556795,
+      "from": [
+        17.269999980926514,
+        2.0889999269999624,
+        25.31999997094118
+      ],
+      "current": [
+        16.267098790343038,
+        2.2573989873268068,
+        24.30832469199178
+      ],
+      "scale": [
+        1.470062091835394,
+        1.470062071263142,
+        1.470062073665974
+      ],
+      "action": "Run_Carry",
+      "inventory": [
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "capturedAt": "2026-11-29T06:02:37.521Z",
+      "type": "stock",
+      "time": 142.04459999996297,
+      "eventTime": 141.8778999999451,
+      "progress": 0.7257233554880462,
+      "from": [
+        16.395306600691864,
+        4.899999904632568,
+        -7.253920485062544
+      ],
+      "current": [
+        14.294115947203041,
+        6.388178033782332,
+        -12.104157952750622
+      ],
+      "scale": [
+        1,
+        1.000000008465655,
+        1.000000008465655
+      ],
+      "action": "Run",
+      "inventory": []
+    },
+    {
+      "capturedAt": "2026-11-29T06:04:32.576Z",
+      "type": "coin-collected",
+      "time": 147.91139999997512,
+      "eventTime": 147.74489999997513,
+      "progress": 0.33299999999997,
+      "from": [
+        2.5500032056945763,
+        2.449999988079071,
+        4.000006135747978
+      ],
+      "current": [
+        3.5519386325383753,
+        9.341101976169762,
+        5.417299161649304
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "action": "Run_Carry",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    }
+  ],
+  "package": {
+    "actorId": "customer15",
+    "slot": [
+      -0.450001,
+      2.15,
+      1.86
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "shots": {
+    "pickup": "pickup.jpg",
+    "stock": "stock.jpg",
+    "cash": "cash.jpg",
+    "packageSide": "packageSide.jpg"
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "m_GameObject": {
+    "m_FileID": 0,
+    "m_PathID": 220
+  },
+  "m_Enabled": 1,
+  "m_Script": {
+    "m_FileID": 16777216,
+    "m_PathID": 46204452864
+  },
+  "m_Name": "",
+  "adBoxesSpawner": {
+    "m_FileID": 0,
+    "m_PathID": 24550
+  },
+  "mapPosition": {
+    "x": -1000.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "mapEarningPercentage": 0.05000000074505806,
+  "martNameList": [
+    "Loading Scene",
+    "Grocer Mart",
+    "Cafe Mart",
+    "Pizza Mart",
+    "Easter Mart",
+    "Blueberry Mart",
+    "Burger Mart",
+    "Sushi Mart",
+    "Mexican Mart",
+    "Dessert Mart",
+    "Cinema Mart",
+    "Hotdog Mart",
+    "Halloween Mart",
+    "Fairground Mart",
+    "Christmas Mart",
+    "Seafood Mart",
+    "Chinese New Year Mart",
+    "Ratatouille Mart",
+    "Anniversary Mart",
+    "Campsite Mart",
+    "City Mart"
+  ],
+  "martIconList": [
+    {
+      "m_FileID": 6,
+      "m_PathID": 1296
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1498
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1203
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1234
+    },
+    {
+      "m_FileID": 5,
+      "m_PathID": 81
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1257
+    },
+    {
+      "m_FileID": 31,
+      "m_PathID": 2
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1392
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1525
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1332
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1251
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1240
+    },
+    {
+      "m_FileID": 5,
+      "m_PathID": 81
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1506
+    },
+    {
+      "m_FileID": 5,
+      "m_PathID": 81
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1499
+    },
+    {
+      "m_FileID": 5,
+      "m_PathID": 81
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1454
+    },
+    {
+      "m_FileID": 5,
+      "m_PathID": 81
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1203
+    },
+    {
+      "m_FileID": 5,
+      "m_PathID": 81
+    }
+  ],
+  "martColorList": [
+    {
+      "r": 1.0,
+      "g": 1.0,
+      "b": 1.0,
+      "a": 1.0
+    },
+    {
+      "r": 0.6431372761726379,
+      "g": 0.9254902601242065,
+      "b": 0.45098042488098145,
+      "a": 1.0
+    },
+    {
+      "r": 0.9254902601242065,
+      "g": 0.6980392336845398,
+      "b": 0.501960813999176,
+      "a": 1.0
+    },
+    {
+      "r": 1.0,
+      "g": 0.5764706134796143,
+      "b": 0.5529412031173706,
+      "a": 1.0
+    },
+    {
+      "r": 1.0,
+      "g": 0.5764706134796143,
+      "b": 0.5529412031173706,
+      "a": 1.0
+    },
+    {
+      "r": 0.7215686440467834,
+      "g": 1.0,
+      "b": 0.917647123336792,
+      "a": 1.0
+    },
+    {
+      "r": 0.49803924560546875,
+      "g": 0.7529412508010864,
+      "b": 0.9490196704864502,
+      "a": 1.0
+    },
+    {
+      "r": 0.9450981020927429,
+      "g": 0.7960785031318665,
+      "b": 0.46666669845581055,
+      "a": 1.0
+    },
+    {
+      "r": 0.43529415130615234,
+      "g": 0.8117647767066956,
+      "b": 0.4235294461250305,
+      "a": 1.0
+    },
+    {
+      "r": 0.9803922176361084,
+      "g": 0.960784375667572,
+      "b": 0.6627451181411743,
+      "a": 1.0
+    },
+    {
+      "r": 1.0,
+      "g": 0.6941176652908325,
+      "b": 0.9490196704864502,
+      "a": 1.0
+    },
+    {
+      "r": 0.7882353663444519,
+      "g": 0.686274528503418,
+      "b": 0.34117648005485535,
+      "a": 1.0
+    },
+    {
+      "r": 0.9254902601242065,
+      "g": 0.5882353186607361,
+      "b": 0.33725491166114807,
+      "a": 1.0
+    },
+    {
+      "r": 0.8901961445808411,
+      "g": 0.6000000238418579,
+      "b": 1.0,
+      "a": 1.0
+    },
+    {
+      "r": 1.0,
+      "g": 0.6941176652908325,
+      "b": 0.9490196704864502,
+      "a": 1.0
+    },
+    {
+      "r": 0.8784314393997192,
+      "g": 0.9960784912109375,
+      "b": 1.0,
+      "a": 1.0
+    },
+    {
+      "r": 0.6470588445663452,
+      "g": 0.9058824181556702,
+      "b": 1.0,
+      "a": 1.0
+    },
+    {
+      "r": 0.9803922176361084,
+      "g": 0.7254902124404907,
+      "b": 0.27843138575553894,
+      "a": 1.0
+    },
+    {
+      "r": 0.9803922176361084,
+      "g": 0.960784375667572,
+      "b": 0.6627451181411743,
+      "a": 1.0
+    },
+    {
+      "r": 0.43529415130615234,
+      "g": 0.8117647767066956,
+      "b": 0.4235294461250305,
+      "a": 1.0
+    },
+    {
+      "r": 0.43529415130615234,
+      "g": 0.8117647767066956,
+      "b": 0.4235294461250305,
+      "a": 1.0
+    }
+  ],
+  "cashIconList": [
+    {
+      "m_FileID": 32,
+      "m_PathID": 2
+    },
+    {
+      "m_FileID": 5,
+      "m_PathID": 116
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1319
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1365
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1235
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1207
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1316
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1256
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1527
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1206
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1269
+    }
+  ],
+  "mapInstanceMap3d": {
+    "m_FileID": 0,
+    "m_PathID": 25376
+  },
+  "mapInstanceCityMeta": {
+    "m_FileID": 0,
+    "m_PathID": 27967
+  },
+  "mapInstance": {
+    "m_FileID": 0,
+    "m_PathID": 25376
+  },
+  "doNotLoadSaveFile": false,
+  "shelfCapacityForDebug": 0.0,
+  "matInputCapacityForDebug": 0.0,
+  "swCrossPromo": {
+    "m_FileID": 0,
+    "m_PathID": 26920
+  },
+  "playerHumanInstance": {
+    "m_FileID": 0,
+    "m_PathID": 24190
+  },
+  "cameraInstance": {
+    "m_FileID": 0,
+    "m_PathID": 28482
+  },
+  "particleList": [
+    {
+      "m_FileID": 6,
+      "m_PathID": 9383
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 9380
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 9381
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 9382
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 9382
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 9385
+    }
+  ],
+  "cwCommUIList": [
+    {
+      "m_FileID": 6,
+      "m_PathID": 18466
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 24558
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 18220
+    }
+  ],
+  "NextMartVariantUI": {
+    "m_FileID": 6,
+    "m_PathID": 20212
+  },
+  "gotoNextMartVariantUI": {
+    "m_FileID": 6,
+    "m_PathID": 18816
+  },
+  "canvasWorldPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 4736
+  },
+  "factoryUIPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 24293
+  },
+  "safeBoxUIPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 24294
+  },
+  "harvesterUIPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 24149
+  },
+  "matActivateUIPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 20275
+  },
+  "customerAgentVIPPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 3907
+  },
+  "playerMaxPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 4194
+  },
+  "upgradeSpeedTextPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 7116
+  },
+  "upgradeCarryTextPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 2991
+  },
+  "matUICanvasHolderTransform": {
+    "m_FileID": 0,
+    "m_PathID": 21936
+  },
+  "maxCanvasHolderTransform": {
+    "m_FileID": 0,
+    "m_PathID": 21935
+  },
+  "RVCanvasHolderTransform": {
+    "m_FileID": 0,
+    "m_PathID": 21941
+  },
+  "cwRequirementTextPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 7512
+  },
+  "unlockNewSkinCanvas": {
+    "m_FileID": 6,
+    "m_PathID": 22123
+  },
+  "cwCustomerTextPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 4826
+  },
+  "cwUpgradeRequirementPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 6918
+  },
+  "cwUnlockWorkerPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 6701
+  },
+  "cwFactoryUpgradePrefab": {
+    "m_FileID": 6,
+    "m_PathID": 5042
+  },
+  "cwMatActivateTextPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 5041
+  },
+  "progressManagerInstance": {
+    "m_FileID": 0,
+    "m_PathID": 24187
+  },
+  "boxPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 24370
+  },
+  "boxValPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 24371
+  },
+  "objectTypeJustForReferenceOnly": 0,
+  "poolingList": [],
+  "poolingPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 17981
+  },
+  "canvasManagerInstance": {
+    "m_FileID": 0,
+    "m_PathID": 25081
+  },
+  "arrowPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 3399
+  },
+  "shelfManagerInstance": {
+    "m_FileID": 0,
+    "m_PathID": 24185
+  },
+  "customerManagerInstance": {
+    "m_FileID": 0,
+    "m_PathID": 24189
+  },
+  "sceneName": "",
+  "sceneIndex": 0,
+  "cash": 0,
+  "globalPosForMatActivateUI": {
+    "x": 0.800000011920929,
+    "y": 8.0,
+    "z": -2.0
+  },
+  "globalPosForArrowUI": {
+    "x": 0.0,
+    "y": 15.0,
+    "z": 0.0
+  },
+  "itemPool": {
+    "m_FileID": 0,
+    "m_PathID": 25221
+  },
+  "IsThisBigMart": false
+}

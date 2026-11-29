@@ -1,0 +1,83 @@
+{
+  "source": "APK1.89.5 ARM64 native code plus original Box/Cashier serialization; video not used for numbers",
+  "defaults": {
+    "boxPackingRate": 0.30000001192092896,
+    "cashierSpeedMultiplierBoost": 3,
+    "cashierCurrentSpeedMultiplier": 1,
+    "ctorConstantAddress": "0xb5c6f8"
+  },
+  "timeline": [
+    {
+      "phase": "boxAppear",
+      "start": "ready customer with player or cashier employee present",
+      "duration": "0.25/currentSpeedMultiplier",
+      "evidence": "Cashier.StartPackingToPaymentProcess RVA0x206f548: 0x206f848 fmov .25; fdiv0x206f858; OnComplete callback0x2070460"
+    },
+    {
+      "phase": "packing",
+      "duration": "(N+1)*packingRate/currentSpeedMultiplier",
+      "details": "Box.Update accumulates float32 deltaTime and clears currentPackingRate each pickup. Each tick pops the last carried object and sends it to box; the extra empty GetObject tick closes box.",
+      "evidence": "Box.StartPacking0x205cf30; Update0x205d244; AnimatePickUp0x205d010; MatCustomer.GetObject0x20267ec"
+    },
+    {
+      "phase": "itemFlight",
+      "duration": "0.5/currentSpeedMultiplier",
+      "details": "Overlaps the packing cadence; do not serialize packing after flight completion.",
+      "evidence": "Box.AnimatePickUp0x205d1f4–0x205d228"
+    },
+    {
+      "phase": "pickupDelay",
+      "duration": 0.75,
+      "details": "Relative to CloseBoxAndAskCustomerToPickUp. Trolley shrink to zero runs .2 seconds immediately and is hidden.",
+      "evidence": "Customer.PickUpBox0x206fd98 SetDelay(.75); trolley0xbab6b0=.20000000298"
+    },
+    {
+      "phase": "pickup",
+      "duration": 0.5,
+      "details": "OnStart b__79_1 swaps closed box and selects IdleCarry. OnComplete b__79_2 starts delayed body-parent rotation.",
+      "evidence": "Customer.PickUpBox0x206fd6c; OnStart0x27e8b74 writes ABSSequentiable.onStart0x20; OnComplete0x27e8a98 writes Tween.onComplete0x80"
+    },
+    {
+      "phase": "paymentDelay",
+      "duration": 0.5,
+      "details": "b__79_2 starts .25 rotation with .5 delay; its OnStart b__79_3 produces cash and starts leaving. Payment fires at start of that rotation, not after .25 duration.",
+      "evidence": "b__79_2 0x207395c=.25, 0x2073974=.5 SetDelay, tail0x20739c0 OnStart"
+    },
+    {
+      "phase": "payment",
+      "duration": 0,
+      "details": "b__79_3 produces cash, updates demand/revenue, chooses exit, starts walking. Fixed total is retained independently of now-empty carry list.",
+      "evidence": "b__79_3 0x2073c2c ProduceCash; 0x2073ccc customerState7; 0x2073cf4 CompletedDemand"
+    },
+    {
+      "phase": "cashFlight",
+      "duration": 0.3499999940395355,
+      "details": "Visible cash gets pooled as each value1 note at customer cash slot and flies to cash output. Only flight completion calls GiveObject, making cash collectable. Offscreen branch skips flight and gives object immediately.",
+      "evidence": "MatCashOutput.CustomerGiveCash0x208a1cc; constant0xbab71c at0x208a45c; MyObject.OnCompleteMoveCashLocallyTo0x20937b0"
+    },
+    {
+      "phase": "releaseQueueAndIdle",
+      "duration": 0.5,
+      "details": "Relative to ProduceCash; invokes FinishDroppingOffCash, releases queue slot, cashier employee AnimateIdle.",
+      "evidence": "ProduceCash0x2071918 Invoke(.5); Cashier.FinishDroppingOffCash0x206feb8 and0x206fef8"
+    }
+  ],
+  "idealUnboostedForThreeItems": {
+    "paymentTimeFromStart": 3.2,
+    "visibleCashCollectableTime": 3.55,
+    "queueReleasedTime": 3.7,
+    "note": "Actual engine updates/tweens quantize to frame boundaries."
+  },
+  "proofFiles": [
+    "cashier-timing-native.txt",
+    "cashier-timing-fields.json",
+    "cashier-support-native.txt",
+    "cashier-give-cash-native.txt",
+    "cashier-cash-flight-native.txt",
+    "cashier-box-serialized.json"
+  ],
+  "limits": [
+    "Temporary boosts and offscreen animation optimization should remain explicitly separated from default presentation.",
+    "Particle curves and exact Unity easing are not required for these timing facts."
+  ]
+}

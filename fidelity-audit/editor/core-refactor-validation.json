@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "date": "2026-11-29",
+  "coreFiles": 14,
+  "gameFacadeLines": 387,
+  "typescriptSemanticErrors": 0,
+  "typescriptPolicy": "Cocos bundled TypeScript, noEmit ES2020, project-compatible strict=false; TS2691 for existing explicit .ts module style excluded",
+  "tsNoCheckFiles": [],
+  "ccImportFiles": [],
+  "regressions": {
+    "legacyGameplay": 25,
+    "fullRunInteractions": 8,
+    "upgradeRules": 6,
+    "customerPopulation": 4,
+    "nativeCheckout": 5,
+    "levelDefinitionAndRealEditorFixtures": 9,
+    "total": 57
+  },
+  "differential": {
+    "frames": 7200,
+    "saveReloadFrame": 2400,
+    "events": 1373,
+    "served": 42,
+    "dynamicStateEqual": true,
+    "eventSequenceEqual": true,
+    "excludedStaticMetadata": [
+      "cashPickupArea",
+      "cashStackStep",
+      "spawnPoint"
+    ],
+    "baselineSha256": "e5569758e4a577d4fe0c36343c101679ef55079d8caad009a78cc3fdb6097a90",
+    "baselineTemporaryPath": "/tmp/minimart-Game-before-core-refactor.ts"
+  },
+  "realEditorFixtures": [
+    "fidelity-audit/editor/final-authored-definition.json",
+    "fidelity-audit/editor/editor-authoring-verification.json",
+    "fidelity-audit/editor/editor-spawns-camera-verification.json"
+  ],
+  "naturalPlaythrough": "fidelity-audit/editor/natural-authored-playthrough.json",
+  "files": {
+    "cocos-first/assets/scripts/Game.ts": "95e398f4dd21d79eda4783f8ead780d3cf2de3fab88966e54daede2c8d275328",
+    "cocos-first/assets/scripts/level/LevelDefaults.ts": "e4b277e4c4469c227f48c9d2ee4a0eff910d4e444c4a390103df856294572853",
+    "cocos-first/assets/scripts/level/LevelDefinition.ts": "1f0029bb821d1649f0f0bb8ca145d502a25f4202ea72b3559ad48c09747212f5",
+    "cocos-first/assets/scripts/simulation/CashSystem.ts": "61cac9ab0b8b7bb28bb400acc9dda80cfa8fc38955235cb5d332fef5c5ad7f0d",
+    "cocos-first/assets/scripts/simulation/CheckoutSystem.ts": "ebfe14f7615b0dec0c3883bd4dc0b719d198688cde179226648d1c0cdf183fc3",
+    "cocos-first/assets/scripts/simulation/Navigation.ts": "20cdbe10ea0b512f774b652d706e3e2703cc79f6457e2b6d4a195fce8da642df",
+    "cocos-first/assets/scripts/simulation/PersistenceSystem.ts": "dc2393c18aa6e701bf90c8ebff0e8ad2e90ecec4dc80d0d13495b548690579a3",
+    "cocos-first/assets/scripts/simulation/PlayerInteractionSystem.ts": "9418290f66ab7441e943bc7f4d2271295d3187c893353af3ee8e5b97ece5e8be",
+    "cocos-first/assets/scripts/simulation/ProductionSystem.ts": "925c1ad70f311bbc07b864609b808deb11ce72490a01cedcd461be8d19bacbb3",
+    "cocos-first/assets/scripts/simulation/SimulationMath.ts": "e528e1590cb84898ace31d36798edc78407ff23c6947989ca1a02fa7bf0c7ff5",
+    "cocos-first/assets/scripts/simulation/SimulationTypes.ts": "fd5f4f170d81cc3abba021ed99cdd36f7cfcbc6fb7051587f6c0562ef19fe24e",
+    "cocos-first/assets/scripts/progression/UnlockSystem.ts": "8ac4e4dda4de7f65460b01bb43e44cba172c3b6501da8353163f719b600ebcfd",
+    "cocos-first/assets/scripts/ai/CustomerAI.ts": "d7553aed5a3e3f804953c69b4f37ccd6739e807ad470cc6b05a937aa6146ef7c",
+    "cocos-first/assets/scripts/ai/WorkerAI.ts": "75e97e5b2c526d6da44a2d7f19de2b7c780183abda510524d73dfba024f8eddf"
+  },
+  "snapshotNote": "Original core refactor hashes/differential and 57-case result above are historical. Later changes add display-only event.to.yaw/rootY plus original default cash pickup scheduling correction; see postRefactorChanges/currentFiles.",
+  "postRefactorChanges": {
+    "eventVisualMetadata": "initial-cash-collected and coin-collected destination adds yaw/rootY only; no financial/timing change from that metadata alone",
+    "nativeCashPickup": {
+      "report": "fidelity-audit/full-run/cash-pickup-implementation.md",
+      "newRegressionGroups": 6,
+      "relatedTapCasesPassed": 31,
+      "naturalPlaythrough": "fidelity-audit/full-run/cash-pickup-natural-playthrough.json",
+      "changedProductFiles": [
+        "cocos-first/assets/scripts/simulation/CashSystem.ts"
+      ]
+    },
+    "eventTimestamp": "Game._emit adds authoritative game.state.time after extra; GameEvent.time:number. Display-only event timing metadata, not simulation economics.",
+    "creatorLooseIterationFix": {
+      "productFiles": [
+        "cocos-first/assets/scripts/simulation/CashSystem.ts",
+        "cocos-first/assets/scripts/simulation/PersistenceSystem.ts"
+      ],
+      "reason": "Creator production loose spread treats Set as non-array; replace iterable spread with Array.from(new Set(...))",
+      "regression": "gameplay/test-core-creator-loose.mjs",
+      "newRegressionGroups": 2,
+      "relatedTapCasesPassed": 34,
+      "economicParametersChanged": false,
+      "nativePurePlaythroughRepeated": false,
+      "browserPublicationValidation": "Parent rebuilding and verifying the actual Creator publication; prior pure natural full-run remains numerical evidence, not proof of production compilation."
+    }
+  },
+  "currentFiles": {
+    "cocos-first/assets/scripts/Game.ts": "24639a0e019dda1d43fb55f45cc59fda2be1c0987ea99ea3da8fd99f8ab7de92",
+    "cocos-first/assets/scripts/level/LevelDefaults.ts": "e4b277e4c4469c227f48c9d2ee4a0eff910d4e444c4a390103df856294572853",
+    "cocos-first/assets/scripts/level/LevelDefinition.ts": "1f0029bb821d1649f0f0bb8ca145d502a25f4202ea72b3559ad48c09747212f5",
+    "cocos-first/assets/scripts/simulation/CashSystem.ts": "65378214db35f0afb40740b9a13051439f36e5900c9ba01e8f18d7e22a845c75",
+    "cocos-first/assets/scripts/simulation/CheckoutSystem.ts": "ebfe14f7615b0dec0c3883bd4dc0b719d198688cde179226648d1c0cdf183fc3",
+    "cocos-first/assets/scripts/simulation/Navigation.ts": "20cdbe10ea0b512f774b652d706e3e2703cc79f6457e2b6d4a195fce8da642df",
+    "cocos-first/assets/scripts/simulation/PersistenceSystem.ts": "4e61c153bb4c596eba60641fdda89032d5bb6e446cd98b0a61fe33f03339de4c",
+    "cocos-first/assets/scripts/simulation/PlayerInteractionSystem.ts": "9418290f66ab7441e943bc7f4d2271295d3187c893353af3ee8e5b97ece5e8be",
+    "cocos-first/assets/scripts/simulation/ProductionSystem.ts": "925c1ad70f311bbc07b864609b808deb11ce72490a01cedcd461be8d19bacbb3",
+    "cocos-first/assets/scripts/simulation/SimulationMath.ts": "e528e1590cb84898ace31d36798edc78407ff23c6947989ca1a02fa7bf0c7ff5",
+    "cocos-first/assets/scripts/simulation/SimulationTypes.ts": "4e608a889793307aa3cbf921da137975dee281223ea611b16acd287b4e863d53",
+    "cocos-first/assets/scripts/progression/UnlockSystem.ts": "8ac4e4dda4de7f65460b01bb43e44cba172c3b6501da8353163f719b600ebcfd",
+    "cocos-first/assets/scripts/ai/CustomerAI.ts": "d7553aed5a3e3f804953c69b4f37ccd6739e807ad470cc6b05a937aa6146ef7c",
+    "cocos-first/assets/scripts/ai/WorkerAI.ts": "75e97e5b2c526d6da44a2d7f19de2b7c780183abda510524d73dfba024f8eddf",
+    "gameplay/test-cash-pickup-native.mjs": "fd8da2d449851fcdc82bf6f1bdb19b9141ce372d1853df79b71a53a69a40a8e8",
+    "gameplay/test-core-creator-loose.mjs": "0e894aa92e9db64b1e80850b604f4c13097ae8b543270ed289c4f26de554f18f"
+  }
+}

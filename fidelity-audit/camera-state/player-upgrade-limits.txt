@@ -1,0 +1,81 @@
+
+### .PlayerController {'index': 38138, 'name': 'UpdateWorkerSpeed', 'token': 100667098, 'nargs': 0, 'returnType': 33261, 'rva': 34183884, 'offset': 34167500}
+0x2099acc ret  
+
+### .PlayerController {'index': 38185, 'name': '.ctor', 'token': 100667145, 'nargs': 0, 'returnType': 33261, 'rva': 34192376, 'offset': 34175992}
+0x209bbf8 str x30, [sp, #-0x30]! 
+0x209bbfc stp x22, x21, [sp, #0x10] 
+0x209bc00 stp x20, x19, [sp, #0x20] 
+0x209bc04 adrp x22, #0x4bf2000 
+0x209bc08 adrp x21, #0x48d2000 
+0x209bc0c adrp x20, #0x48d2000 
+0x209bc10 ldrb w8, [x22, #0x5b3] 
+0x209bc14 ldr x21, [x21, #0x440] 
+0x209bc18 ldr x20, [x20, #0x448] 
+0x209bc1c mov x19, x0 
+0x209bc20 tbnz w8, #0, #0x209bc44 
+0x209bc24 adrp x0, #0x48d2000 
+0x209bc28 ldr x0, [x0, #0x448] 
+0x209bc2c bl #0x1daed30 
+0x209bc30 adrp x0, #0x48d2000 
+0x209bc34 ldr x0, [x0, #0x440] 
+0x209bc38 bl #0x1daed30 
+0x209bc3c mov w8, #1 
+0x209bc40 strb w8, [x22, #0x5b3] 
+0x209bc44 ldr x0, [x21] 
+0x209bc48 mov w22, #0x3f800000 
+0x209bc4c str w22, [x19, #0x78] 
+0x209bc50 bl #0x1daef9c 
+0x209bc54 ldr x1, [x20] 
+0x209bc58 mov x20, x0 
+0x209bc5c bl #0x33eb138 
+0x209bc60 mov x0, x19 
+0x209bc64 mov x1, x20 
+0x209bc68 str x20, [x0, #0xc0]! 
+0x209bc6c bl #0x1daecd4 
+0x209bc70 adrp x8, #0xbab000 
+0x209bc74 adrp x9, #0xbac000 
+0x209bc78 str w22, [x19, #0xe0] 
+0x209bc7c ldr q0, [x8, #0xc00] 
+0x209bc80 add x8, x19, #0x10c 
+0x209bc84 ldr q1, [x9, #0x4a0] 
+0x209bc88 mov x9, #0xd70a 
+0x209bc8c mov x0, x19 
+0x209bc90 mov x1, xzr 
+0x209bc94 str q0, [x8] 
+0x209bc98 fmov v0.2s, #1.50000000 
+0x209bc9c movk x9, #0x3ca3, lsl #16 
+0x209bca0 add x8, x19, #0x11c 
+0x209bca4 movk x9, #0x3f80, lsl #48 
+0x209bca8 str q1, [x19, #0x1d0] 
+0x209bcac str x9, [x8] 
+0x209bcb0 mov w8, #0x40400000 
+0x209bcb4 str w8, [x19, #0x17c] 
+0x209bcb8 ldp x22, x21, [sp, #0x10] 
+0x209bcbc str d0, [x19, #0x1e0] 
+0x209bcc0 ldp x20, x19, [sp, #0x20] 
+0x209bcc4 ldr x30, [sp], #0x30 
+0x209bcc8 b #0x208515c .MasterController..ctor
+
+### __Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI {'index': 41799, 'name': 'get_BackgroundSizeOnUpgradeDisabled', 'token': 100670759, 'nargs': 0, 'returnType': 29047, 'rva': 33349812, 'offset': 33333428}
+0x1fce0b4 mov w8, #0x433e0000 
+0x1fce0b8 fmov s0, w8 
+0x1fce0bc ret  
+
+### __Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI {'index': 41800, 'name': 'get_StackPinAmount', 'token': 100670760, 'nargs': 0, 'returnType': 23986, 'rva': 33349824, 'offset': 33333440}
+0x1fce0c0 mov w0, #4 
+0x1fce0c4 ret  
+
+### __Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI {'index': 41801, 'name': 'get_SpeedPinAmount', 'token': 100670761, 'nargs': 0, 'returnType': 23986, 'rva': 33349832, 'offset': 33333448}
+0x1fce0c8 mov w0, wzr 
+0x1fce0cc ret  
+
+### __Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI {'index': 41805, 'name': 'get_UpgradeLevel', 'token': 100670765, 'nargs': 0, 'returnType': 23986, 'rva': 33349952, 'offset': 33333568}
+0x1fce140 ldr x0, [x0, #0x58] 
+0x1fce144 cbz x0, #0x1fce158 
+0x1fce148 ldr x8, [x0] 
+0x1fce14c ldr x1, [x8, #0x340] 
+0x1fce150 ldr x2, [x8, #0x338] 
+0x1fce154 br x2 
+0x1fce158 str x30, [sp, #-0x10]! 
+0x1fce15c bl #0x1daefac 

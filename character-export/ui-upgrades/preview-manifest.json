@@ -1,0 +1,53 @@
+{
+  "sourceGeometry": "cocos-first/assets/resources/mm/props.json",
+  "sourceGeometrySha256": "69db39f4e3e19ab551b364b7412757beb1fd801d2d01fefcc29dcbe92250cea6",
+  "renderer": "character-tools/render_upgrade_previews.py",
+  "rendererSha256": "4cf122bd6dc1823cff4c1cbbc2e63e858fbecec066d74372a67bf179aa1937a2",
+  "method": "Orthographic CPU rasterization of original baked topology, first idle pose, original UV/palette, simplified flat lighting and silhouette. No image generation or video crops.",
+  "textureSha256": {
+    "prop-texture-0.png": "c6569034ef2cd4c5fe0ba17ca3471a1ac5cf4f534e1d7c359f41318fad4e576f",
+    "prop-texture-1.png": "672ac5fa5106be8bade97fc70c29fd85352a56a7f265401913f3854fb43f2c80"
+  },
+  "previews": [
+    {
+      "key": "blender",
+      "sourceItem": "Machine_Blender",
+      "sourceClip": "Machine_Idle",
+      "frame": 0,
+      "file": "blender-model-preview.png",
+      "sha256": "7d1276bb6cd1a726e0f66f826db1d12b9cfc905df3f7fc07a39afe4ce627696f"
+    },
+    {
+      "key": "mill",
+      "sourceItem": "Machine_WheatMill",
+      "sourceClip": "WheatMill_Idle",
+      "frame": 0,
+      "file": "mill-model-preview.png",
+      "sha256": "1f5bda492c4b79c384417167ddbfc90da4ec911c7c2f2bd9b25634a4f76ca450"
+    },
+    {
+      "key": "chicken",
+      "sourceItem": "Animal_Chicken",
+      "sourceClip": "chicken_TurnHead",
+      "frame": 0,
+      "file": "chicken-model-preview.png",
+      "sha256": "adf488ee71dac97deda2bcc52ce70c72c9c003774ddf3c06ed39d8494605d198"
+    },
+    {
+      "key": "cow",
+      "sourceItem": "Animal_Cow",
+      "sourceClip": "Cow_LookLeftRight",
+      "frame": 0,
+      "file": "cow-model-preview.png",
+      "sha256": "2389486ea2bad1c9b590366dbc31545d77d47f3e6855366c5e89bec568a91582"
+    }
+  ],
+  "font": {
+    "name": "LondrinaSolid-Regular",
+    "sourceFile": "sharedassets0.assets",
+    "sourcePathId": 65,
+    "file": "LondrinaSolid-Regular.ttf",
+    "bytes": 30792,
+    "sha256": "9c46c3a1f75c050df5668d0b2bf78b54a69e695cd21fb2c02204ab75f7e71b90"
+  }
+}

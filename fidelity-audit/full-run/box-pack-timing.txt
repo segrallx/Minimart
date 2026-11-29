@@ -1,0 +1,100 @@
+
+### .BoxController {'index': 36732, 'name': 'StartPacking', 'token': 100665692, 'nargs': 3, 'returnType': 33261, 'rva': 33935152, 'offset': 33918768}
+0x205cf30 str d8, [sp, #-0x30]! 
+0x205cf34 str x30, [sp, #8] 
+0x205cf38 stp x22, x21, [sp, #0x10] 
+0x205cf3c stp x20, x19, [sp, #0x20] 
+0x205cf40 fmov s8, s0 
+0x205cf44 adrp x22, #0x4bf2000 
+0x205cf48 mov w21, w2 
+0x205cf4c ldrb w8, [x22, #0x2be] 
+0x205cf50 mov x20, x1 
+0x205cf54 mov x19, x0 
+0x205cf58 tbnz w8, #0, #0x205cf70 
+0x205cf5c adrp x0, #0x48d2000 
+0x205cf60 ldr x0, [x0, #0x3b8] 
+0x205cf64 bl #0x1daed30 
+0x205cf68 mov w8, #1 
+0x205cf6c strb w8, [x22, #0x2be] 
+0x205cf70 ldr x8, [x19, #0x70] 
+0x205cf74 cbz x8, #0x205cfe0 
+0x205cf78 ldp w2, w9, [x8, #0x18] 
+0x205cf7c add w9, w9, #1 
+0x205cf80 cmp w2, #1 
+0x205cf84 stp wzr, w9, [x8, #0x18] 
+0x205cf88 b.lt #0x205cf9c 
+0x205cf8c ldr x0, [x8, #0x10] 
+0x205cf90 mov w1, wzr 
+0x205cf94 mov x3, xzr 
+0x205cf98 bl #0x38eadf8 
+0x205cf9c str x20, [x19, #0x38]! 
+0x205cfa0 ldur s0, [x19, #-0xc] 
+0x205cfa4 mov x0, x19 
+0x205cfa8 mov x1, x20 
+0x205cfac str s8, [x19, #0x30] 
+0x205cfb0 fdiv s0, s0, s8 
+0x205cfb4 and w21, w21, #1 
+0x205cfb8 stur s0, [x19, #-8] 
+0x205cfbc bl #0x1daecd4 
+0x205cfc0 mov w8, #1 
+0x205cfc4 strb w21, [x19, #0x40] 
+0x205cfc8 ldr x30, [sp, #8] 
+0x205cfcc sturb w8, [x19, #-0x10] 
+0x205cfd0 ldp x20, x19, [sp, #0x20] 
+0x205cfd4 ldp x22, x21, [sp, #0x10] 
+0x205cfd8 ldr d8, [sp], #0x30 
+0x205cfdc ret  
+0x205cfe0 bl #0x1daefac 
+
+### .BoxController {'index': 36735, 'name': 'Update', 'token': 100665695, 'nargs': 0, 'returnType': 33261, 'rva': 33935940, 'offset': 33919556}
+0x205d244 ldrb w8, [x0, #0x28] 
+0x205d248 cbz w8, #0x205d28c 
+0x205d24c str d8, [sp, #-0x20]! 
+0x205d250 stp x30, x19, [sp, #0x10] 
+0x205d254 mov x19, x0 
+0x205d258 ldr s8, [x0, #0x34] 
+0x205d25c mov x0, xzr 
+0x205d260 bl #0x437ad0c UnityEngine.Time.get_deltaTime
+0x205d264 fadd s0, s8, s0 
+0x205d268 ldr s1, [x19, #0x30] 
+0x205d26c fcmp s0, s1 
+0x205d270 str s0, [x19, #0x34] 
+0x205d274 b.lt #0x205d284 
+0x205d278 mov x0, x19 
+0x205d27c bl #0x205d010 .BoxController.AnimatePickUp
+0x205d280 str wzr, [x19, #0x34] 
+0x205d284 ldp x30, x19, [sp, #0x10] 
+0x205d288 ldr d8, [sp], #0x20 
+0x205d28c ret  
+
+### .<>c__DisplayClass72_0 {'index': 37073, 'name': '<StartPackingToPaymentProcess>b__0', 'token': 100666033, 'nargs': 0, 'returnType': 33261, 'rva': 34014304, 'offset': 33997920}
+0x2070460 str x30, [sp, #-0x20]! 
+0x2070464 stp x20, x19, [sp, #0x10] 
+0x2070468 adrp x20, #0x4bf2000 
+0x207046c mov x19, x0 
+0x2070470 ldrb w8, [x20, #0x3b1] 
+0x2070474 tbnz w8, #0, #0x207048c 
+0x2070478 adrp x0, #0x48db000 
+0x207047c ldr x0, [x0, #0x770] 
+0x2070480 bl #0x1daed30 
+0x2070484 mov w8, #1 
+0x2070488 strb w8, [x20, #0x3b1] 
+0x207048c ldr x8, [x19, #0x10] 
+0x2070490 cbz x8, #0x20704d4 
+0x2070494 ldr x0, [x8, #0x120] 
+0x2070498 cbz x0, #0x20704d4 
+0x207049c adrp x8, #0x48db000 
+0x20704a0 ldr x8, [x8, #0x770] 
+0x20704a4 ldr x1, [x8] 
+0x20704a8 bl #0x23d7464 
+0x20704ac ldr x8, [x19, #0x10] 
+0x20704b0 cbz x8, #0x20704d4 
+0x20704b4 cbz x0, #0x20704d4 
+0x20704b8 ldr x1, [x19, #0x18] 
+0x20704bc ldp x20, x19, [sp, #0x10] 
+0x20704c0 ldrb w2, [x8, #0x98] 
+0x20704c4 mov x3, xzr 
+0x20704c8 ldr s0, [x8, #0xfc] 
+0x20704cc ldr x30, [sp], #0x20 
+0x20704d0 b #0x205cf30 .BoxController.StartPacking
+0x20704d4 bl #0x1daefac 

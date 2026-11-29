@@ -1,0 +1,1557 @@
+{
+  "time": "2026-11-29T06:38:12.183Z",
+  "camera": {
+    "far": 2000,
+    "near": 1,
+    "view": {
+      "contentRect": {
+        "height": 1832,
+        "width": 2782,
+        "x": 0,
+        "y": 0
+      },
+      "position": {
+        "x": 76.53680180007942,
+        "y": 66.79475257426708,
+        "z": 109.58286183310636
+      },
+      "rotation": {
+        "w": 0.9470627989405224,
+        "x": -0.2580745542963102,
+        "y": 0.18425167257151093,
+        "z": 0.05020856941106461
+      },
+      "scale": 1,
+      "viewCenter": {
+        "x": 34,
+        "y": 0,
+        "z": 4.4
+      }
+    }
+  },
+  "levelComponent": {
+    "enabled": true,
+    "properties": {
+      "__scriptAsset": {
+        "animatable": false,
+        "displayName": "Script",
+        "displayOrder": -999,
+        "extends": [
+          "cc.Asset",
+          "Eventified",
+          "cc.Object"
+        ],
+        "name": "__scriptAsset",
+        "readonly": true,
+        "tooltip": "i18n:ENGINE.INSPECTOR.component.script",
+        "type": "cc.Script",
+        "value": {
+          "uuid": "1b31f846-2209-4ecf-98d4-db01416ec2bb"
+        },
+        "visible": true
+      },
+      "_enabled": {
+        "animatable": true,
+        "default": true,
+        "extends": [],
+        "name": "_enabled",
+        "readonly": false,
+        "type": "Boolean",
+        "value": true,
+        "visible": false
+      },
+      "_name": {
+        "animatable": true,
+        "default": "",
+        "extends": [],
+        "name": "_name",
+        "readonly": false,
+        "type": "String",
+        "value": "",
+        "visible": false
+      },
+      "_objFlags": {
+        "animatable": true,
+        "default": 0,
+        "extends": [],
+        "name": "_objFlags",
+        "readonly": false,
+        "type": "Number",
+        "value": 63488,
+        "visible": false
+      },
+      "camera": {
+        "animatable": true,
+        "default": null,
+        "displayName": "游玩镜头",
+        "extends": [
+          "cc.Component",
+          "cc.Object"
+        ],
+        "name": "camera",
+        "readonly": false,
+        "tooltip": "直接编辑此相机的 Transform / Projection / Ortho Height，运行保留设置并跟随玩家。手机横屏自动拉近，可用双指运行时缩放。",
+        "type": "cc.Camera",
+        "value": {
+          "uuid": "dd1S8UXDpBYJOEWGqD1roJ"
+        },
+        "visible": true
+      },
+      "editorOnlyNodes": {
+        "animatable": true,
+        "default": [],
+        "elementTypeData": {
+          "animatable": true,
+          "default": null,
+          "extends": [
+            "cc.Object"
+          ],
+          "readonly": false,
+          "type": "cc.Node",
+          "value": {
+            "uuid": ""
+          },
+          "visible": true
+        },
+        "extends": [
+          "cc.Object"
+        ],
+        "isArray": true,
+        "name": "editorOnlyNodes",
+        "readonly": false,
+        "type": "cc.Node",
+        "value": [
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "13oaPyvYxBqaJGrh7BvcOA"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "b48XH0icJKhqsEz48dLRwy"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "6cJr/+4gFFa6EzNambhMC6"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "41VNL2M8VHAavgu8vo65VZ"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "fa7in3kqhID6QiAuZUzcme"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "47jD8rRGJMkJ73/jjISb67"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "51iujdzTpIQKknANvvEPB9"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "5bxC3yedNC+6XQBi11HrBC"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "96qNl3OzlK76LZllqYolm0"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "25xbOwkq9PbbHVFC9VpwIU"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "edvl/9gE1NCYn++0I1yey6"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "f7SAt7JepOIZmoMTtj8l4m"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "58FrdfkWtMkokt1yj29mB5"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "04yCguywZAi75jAn4J1kzk"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "6eVbAg8qlL35gvAW3aInGT"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "dcpBoxeIRGW71anS2PeiKb"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "99UJh7vW9Lb4xiCIemLyvR"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "22xi1/vLVHBqQ7JMmwUz+h"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "ff2Zp0RWZABbnxmnlk4+5A"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "b3l/FWMJtMxqqRiiIh2MkM"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "1bN8tuJFdF4Yzs2K7ccxNZ"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "53zpfKYpdHZqwXDeau+LOH"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "f9ugVGy+xOyLiF+6r6e5wf"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "26dTaAix9Ji7OxZrGpdL58"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "e9M5atzlBDG5d/uNFHVESD"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "0bittspr9Jd7cgl9M67xSr"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "37uFMfSjVFf4MxEwIwnpX3"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "47LejlgpZLDpCXwEOgIkGj"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "6d7+gmV9JO7r6QQTumTIg4"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "bcRPPDiS5GPJZyQRBYgNui"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "093NdD2l9EN5n17mgN11Qi"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "8ayHbzICFJIbbnFO6pw8Vn"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "26A5og9D9IEbyBn+0QCMwA"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "eanCraCQpFKoKxTVdgQKoc"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "a01MNDV5pC44XlzSaZA2K+"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "4f8MHcf1VCzKnNYUplfxJO"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "f94cho2pVOV4MarPLpDvLN"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "c2pz+BAqxCRY2GrRO8LlVT"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "e24ukOMdtMxbHTdbBTj0pS"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "d452zAPQZGo5xK2Av271gu"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "beOmI1HiZC84VNryP+auUT"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "603eEcIoZLIKsg7MJ3NZYd"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "23tqoFbn5Lt7uGuCd++LZa"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "c8bTCijj5K5L0QJ+5S5udi"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "92GWeC705H0Yolcq0G1AvA"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "aadjHgYABB+7SYRhskZbvL"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "0bC1ZauqNC+YcV3LrbAAa7"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "d2MApVBjdCuKT+EQCQaNC+"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "6eulMTMiBFkYfeaCviPOmg"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "fdOBIxFRROFpMlvlH6Gsot"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "04dqo+eJlE+Lzc32bHbf6H"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "b9ZVa90o5H9ZWO/cPN7omg"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "b6X31R5DhBm4z4yIY5Kkx1"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "34ZbMI0eNLTofl3gA+XvIp"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "7ayAIexzRP+4EFreuwUZ0r"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "42R2b1TgxFrYBfDrH8F6/G"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "8bYbsEoWFE+ZB5X1NgQZxu"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "89RMwEV1hND7XNF5ZqyOHa"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "d3v/F218pHk4K33/UAEp2h"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "48y8rLNTxAoY+9pe/uKSIa"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "64fAJMqcFGDY7sV8e4wEA2"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "advzaKcbNK9K4Ncfwx+66H"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "c4SU9GGnBFcb1dtPpXOaUC"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "63z99SxzBABITdwzuIuwnk"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "91DfEr24VAeZCinrNuHi3W"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "f90gDxnldN5YIkvuGIeQbz"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "14L/Jt0/9GbJqtXqfbH0bS"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "21i0aL7TRP4pNjoWbYER04"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "c9h379IIlCwoEp8Y/CFXaN"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "8dfiBeO9tHK5Z3gp5EPBe8"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "29K7ToqnBK16Wg0B8jaP5P"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "0drf2MIj5DLrpRvM5yJVD+"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "0eEacxJ4RA+4g/MWqKidwJ"
+            },
+            "visible": true
+          },
+          {
+            "animatable": true,
+            "default": null,
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "type": "cc.Node",
+            "value": {
+              "uuid": "e3uUv9tTlKoLDN2gPdw2b7"
+            },
+            "visible": true
+          }
+        ],
+        "visible": false
+      },
+      "enabled": {
+        "animatable": true,
+        "default": null,
+        "extends": [],
+        "readonly": false,
+        "type": "Boolean",
+        "value": true,
+        "visible": false
+      },
+      "initialUnlockedStages": {
+        "animatable": true,
+        "default": [],
+        "displayName": "初始开放地贴",
+        "elementTypeData": {
+          "animatable": true,
+          "default": "",
+          "displayName": "初始开放地贴",
+          "extends": [],
+          "readonly": false,
+          "tooltip": "默认留空。用于自定义起始场景，可填写地贴 ID。",
+          "type": "String",
+          "value": "",
+          "visible": true
+        },
+        "extends": [],
+        "isArray": true,
+        "name": "initialUnlockedStages",
+        "readonly": false,
+        "tooltip": "默认留空。用于自定义起始场景，可填写地贴 ID。",
+        "type": "String",
+        "value": [],
+        "visible": true
+      },
+      "levelId": {
+        "animatable": true,
+        "default": "minimart-apk-1.89.5-level1",
+        "displayName": "关卡 ID",
+        "extends": [],
+        "name": "levelId",
+        "readonly": false,
+        "type": "String",
+        "value": "minimart-apk-1.89.5-level1",
+        "visible": true
+      },
+      "maxX": {
+        "animatable": true,
+        "default": 137,
+        "displayName": "可行走范围 · 最大 X",
+        "extends": [],
+        "name": "maxX",
+        "readonly": false,
+        "type": "Number",
+        "value": 137,
+        "visible": true
+      },
+      "maxZ": {
+        "animatable": true,
+        "default": 94,
+        "displayName": "可行走范围 · 最大逻辑 Z",
+        "extends": [],
+        "name": "maxZ",
+        "readonly": false,
+        "type": "Number",
+        "value": 94,
+        "visible": true
+      },
+      "minX": {
+        "animatable": true,
+        "default": -84,
+        "displayName": "可行走范围 · 最小 X",
+        "extends": [],
+        "name": "minX",
+        "readonly": false,
+        "type": "Number",
+        "value": -84,
+        "visible": true
+      },
+      "minZ": {
+        "animatable": true,
+        "default": -72,
+        "displayName": "可行走范围 · 最小逻辑 Z",
+        "extends": [],
+        "name": "minZ",
+        "readonly": false,
+        "tooltip": "逻辑 Z 与 Creator 世界 Z 符号相反。",
+        "type": "Number",
+        "value": -72,
+        "visible": true
+      },
+      "name": {
+        "animatable": true,
+        "default": null,
+        "extends": [],
+        "readonly": false,
+        "type": "String",
+        "value": "关卡编辑 · Level<LevelAuthoring>",
+        "visible": false
+      },
+      "node": {
+        "animatable": true,
+        "default": null,
+        "extends": [
+          "cc.Object"
+        ],
+        "name": "node",
+        "readonly": false,
+        "type": "cc.Node",
+        "value": {
+          "uuid": "56+Kha2JBL1ostAjeaIaCr"
+        },
+        "visible": false
+      },
+      "uuid": {
+        "animatable": true,
+        "default": null,
+        "extends": [],
+        "readonly": false,
+        "type": "String",
+        "value": "d19zJcwKJABLBYchkoOT6g",
+        "visible": false
+      }
+    },
+    "type": "1b31fhGIglOz5jU2wFBbsK7",
+    "uuid": "d19zJcwKJABLBYchkoOT6g"
+  },
+  "unlockPadComponent": {
+    "enabled": true,
+    "properties": {
+      "__scriptAsset": {
+        "animatable": false,
+        "displayName": "Script",
+        "displayOrder": -999,
+        "extends": [
+          "cc.Asset",
+          "Eventified",
+          "cc.Object"
+        ],
+        "name": "__scriptAsset",
+        "readonly": true,
+        "tooltip": "i18n:ENGINE.INSPECTOR.component.script",
+        "type": "cc.Script",
+        "value": {
+          "uuid": "0f686713-22c5-4837-a04b-a782a27bb7cb"
+        },
+        "visible": true
+      },
+      "_enabled": {
+        "animatable": true,
+        "default": true,
+        "extends": [],
+        "name": "_enabled",
+        "readonly": false,
+        "type": "Boolean",
+        "value": true,
+        "visible": false
+      },
+      "_name": {
+        "animatable": true,
+        "default": "",
+        "extends": [],
+        "name": "_name",
+        "readonly": false,
+        "type": "String",
+        "value": "",
+        "visible": false
+      },
+      "_objFlags": {
+        "animatable": true,
+        "default": 0,
+        "extends": [],
+        "name": "_objFlags",
+        "readonly": false,
+        "type": "Number",
+        "value": 4096,
+        "visible": false
+      },
+      "baselinePosition": {
+        "animatable": true,
+        "default": {
+          "type": "cc.Vec3",
+          "value": {
+            "x": {
+              "animatable": true,
+              "default": 0,
+              "displayName": "i18n:ENGINE.classes.cc.Vec3.properties.x.displayName",
+              "extends": [],
+              "name": "x",
+              "readonly": false,
+              "tooltip": "i18n:ENGINE.classes.cc.Vec3.properties.x.tooltip",
+              "type": "Number",
+              "value": 0,
+              "visible": false
+            },
+            "y": {
+              "animatable": true,
+              "default": 0,
+              "displayName": "i18n:ENGINE.classes.cc.Vec3.properties.y.displayName",
+              "extends": [],
+              "name": "y",
+              "readonly": false,
+              "tooltip": "i18n:ENGINE.classes.cc.Vec3.properties.y.tooltip",
+              "type": "Number",
+              "value": 0,
+              "visible": false
+            },
+            "z": {
+              "animatable": true,
+              "default": 0,
+              "displayName": "i18n:ENGINE.classes.cc.Vec3.properties.z.displayName",
+              "extends": [],
+              "name": "z",
+              "readonly": false,
+              "tooltip": "i18n:ENGINE.classes.cc.Vec3.properties.z.tooltip",
+              "type": "Number",
+              "value": 0,
+              "visible": false
+            }
+          }
+        },
+        "extends": [
+          "cc.ValueType"
+        ],
+        "name": "baselinePosition",
+        "readonly": false,
+        "type": "cc.Vec3",
+        "value": {
+          "x": 16.5,
+          "y": 0.08,
+          "z": -10.5
+        },
+        "visible": false
+      },
+      "cost": {
+        "animatable": true,
+        "default": 0,
+        "displayName": "解锁价格",
+        "extends": [],
+        "min": 0,
+        "name": "cost",
+        "readonly": false,
+        "step": 1,
+        "type": "Number",
+        "value": 3,
+        "visible": true
+      },
+      "enabled": {
+        "animatable": true,
+        "default": null,
+        "extends": [],
+        "readonly": false,
+        "type": "Boolean",
+        "value": true,
+        "visible": false
+      },
+      "kind": {
+        "animatable": true,
+        "default": 0,
+        "displayName": "类型",
+        "enumList": [
+          {
+            "name": "Build",
+            "value": 0
+          },
+          {
+            "name": "Hire",
+            "value": 1
+          }
+        ],
+        "extends": [],
+        "name": "kind",
+        "readonly": false,
+        "type": "Enum",
+        "value": 0,
+        "visible": true
+      },
+      "label": {
+        "animatable": true,
+        "default": "",
+        "displayName": "显示名称",
+        "extends": [],
+        "name": "label",
+        "readonly": false,
+        "type": "String",
+        "value": "番茄货架",
+        "visible": true
+      },
+      "name": {
+        "animatable": true,
+        "default": null,
+        "extends": [],
+        "readonly": false,
+        "type": "String",
+        "value": "建造 · tomatoShelf · 番茄货架<UnlockPadAuthoring>",
+        "visible": false
+      },
+      "node": {
+        "animatable": true,
+        "default": null,
+        "extends": [
+          "cc.Object"
+        ],
+        "name": "node",
+        "readonly": false,
+        "type": "cc.Node",
+        "value": {
+          "uuid": "b48dhM+3VG8YhL+qx7Cxsy"
+        },
+        "visible": false
+      },
+      "originalNodeName": {
+        "animatable": true,
+        "default": "",
+        "extends": [],
+        "name": "originalNodeName",
+        "readonly": false,
+        "type": "String",
+        "value": "Mat_Activate_Tomato_Shelf",
+        "visible": false
+      },
+      "prerequisites": {
+        "animatable": true,
+        "default": [],
+        "displayName": "前置地贴",
+        "elementTypeData": {
+          "animatable": true,
+          "default": null,
+          "displayName": "前置地贴",
+          "extends": [
+            "cc.Object"
+          ],
+          "readonly": false,
+          "tooltip": "把其他解锁地贴节点拖到此数组。所有前置均完成后开放；不允许循环。",
+          "type": "cc.Node",
+          "value": {
+            "uuid": ""
+          },
+          "visible": true
+        },
+        "extends": [
+          "cc.Object"
+        ],
+        "isArray": true,
+        "name": "prerequisites",
+        "readonly": false,
+        "tooltip": "把其他解锁地贴节点拖到此数组。所有前置均完成后开放；不允许循环。",
+        "type": "cc.Node",
+        "value": [
+          {
+            "animatable": true,
+            "default": null,
+            "displayName": "前置地贴",
+            "extends": [
+              "cc.Object"
+            ],
+            "readonly": false,
+            "tooltip": "把其他解锁地贴节点拖到此数组。所有前置均完成后开放；不允许循环。",
+            "type": "cc.Node",
+            "value": {
+              "uuid": "4d9LrvbW5AWrx34e5Ip3Fp"
+            },
+            "visible": true
+          }
+        ],
+        "visible": true
+      },
+      "stationIds": {
+        "animatable": true,
+        "default": [],
+        "displayName": "解锁设施 ID",
+        "elementTypeData": {
+          "animatable": true,
+          "default": "",
+          "displayName": "解锁设施 ID",
+          "extends": [],
+          "readonly": false,
+          "tooltip": "此地贴解锁的设施，可填多个。扩地地贴保持原有列表。",
+          "type": "String",
+          "value": "",
+          "visible": true
+        },
+        "extends": [],
+        "isArray": true,
+        "name": "stationIds",
+        "readonly": false,
+        "tooltip": "此地贴解锁的设施，可填多个。扩地地贴保持原有列表。",
+        "type": "String",
+        "value": [
+          {
+            "animatable": true,
+            "default": "",
+            "displayName": "解锁设施 ID",
+            "extends": [],
+            "readonly": false,
+            "tooltip": "此地贴解锁的设施，可填多个。扩地地贴保持原有列表。",
+            "type": "String",
+            "value": "tomatoShelf",
+            "visible": true
+          }
+        ],
+        "visible": true
+      },
+      "unlockId": {
+        "animatable": true,
+        "default": "",
+        "displayName": "地贴 ID",
+        "extends": [],
+        "name": "unlockId",
+        "readonly": false,
+        "type": "String",
+        "value": "tomatoShelf",
+        "visible": true
+      },
+      "uuid": {
+        "animatable": true,
+        "default": null,
+        "extends": [],
+        "readonly": false,
+        "type": "String",
+        "value": "538wVqLfVCaJXXsD7JPjcZ",
+        "visible": false
+      },
+      "workerRole": {
+        "animatable": true,
+        "default": "",
+        "displayName": "员工职责",
+        "extends": [],
+        "name": "workerRole",
+        "readonly": false,
+        "tooltip": "招聘地贴使用 cashier（收银）/ shelf（补货）/ feed（饲养或加工），默认保持 APK 值。",
+        "type": "String",
+        "value": "",
+        "visible": true
+      }
+    },
+    "type": "0f686cTIsVIN6BLp4Kie7fL",
+    "uuid": "538wVqLfVCaJXXsD7JPjcZ"
+  },
+  "layout": {
+    "stages": 34,
+    "jobs": 6,
+    "facilityTransforms": {},
+    "employeeSpawns": [
+      {
+        "x": 5,
+        "z": -7.36
+      },
+      {
+        "x": -5,
+        "z": -51
+      },
+      {
+        "x": 65,
+        "z": -51
+      },
+      {
+        "x": 20,
+        "z": -51
+      },
+      {
+        "x": 35,
+        "z": -51
+      },
+      {
+        "x": 77.5,
+        "z": -7.260000100000001
+      }
+    ]
+  }
+}

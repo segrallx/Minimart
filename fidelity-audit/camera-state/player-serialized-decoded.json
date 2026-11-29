@@ -1,0 +1,403 @@
+{
+  "m_GameObject": {
+    "m_FileID": 0,
+    "m_PathID": 4611
+  },
+  "m_Enabled": 1,
+  "m_Script": {
+    "m_FileID": 16777216,
+    "m_PathID": 64340623360
+  },
+  "m_Name": "",
+  "masterIsUnlocked": false,
+  "masterIsCompletedAndShouldBeTurnedOff": false,
+  "workerName": "Player",
+  "workerStackSpriteIcon": {
+    "m_FileID": 5,
+    "m_PathID": 78
+  },
+  "rankRequirementForUpgrade": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "animator": {
+    "m_FileID": 0,
+    "m_PathID": 19542
+  },
+  "currentStackLevel": 0,
+  "currentSpeedLevel": 0,
+  "navMeshAgent": {
+    "m_FileID": 0,
+    "m_PathID": 0
+  },
+  "speed": 23.0,
+  "vehicleTransform": {
+    "m_FileID": 0,
+    "m_PathID": 12630
+  },
+  "carryingSlotTransform": {
+    "m_FileID": 0,
+    "m_PathID": 12599
+  },
+  "maxSlotTransform": {
+    "m_FileID": 0,
+    "m_PathID": 9389
+  },
+  "upgradeTextSlotTransform": {
+    "m_FileID": 0,
+    "m_PathID": 9397
+  },
+  "cashDelayDropOff": 0.30000001192092896,
+  "cashDropOffRate": 0.10000000149011612,
+  "cashPickUpRate": 0.018200000748038292,
+  "dropOffRate": 0.05000000074505806,
+  "pickupRate": 0.05000000074505806,
+  "cashDropOffMultiplyOneSecondBy": 1.0,
+  "currentPickUpRateForCash": 0.0,
+  "upgradePS": {
+    "m_FileID": 0,
+    "m_PathID": 19867
+  },
+  "boostedPS": {
+    "m_FileID": 0,
+    "m_PathID": 20007
+  },
+  "isChasingThiefMode": false,
+  "_currentEvent": {
+    "m_FileID": 6,
+    "m_PathID": 17923
+  },
+  "carrySmallPetSlotTransform": {
+    "m_FileID": 0,
+    "m_PathID": 9855
+  },
+  "carryMediumPetSlotTransform": {
+    "m_FileID": 0,
+    "m_PathID": 15030
+  },
+  "carryBigPetSlotTransform": {
+    "m_FileID": 0,
+    "m_PathID": 11450
+  },
+  "petSlotTransform": {
+    "m_FileID": 0,
+    "m_PathID": 12514
+  },
+  "vanSpeed": 23.0,
+  "vanSpeedCityMapMeta": 40.0,
+  "vanRotatonSpeed": 720.0,
+  "vanWheelsPoints": [
+    {
+      "m_FileID": 0,
+      "m_PathID": 10037
+    },
+    {
+      "m_FileID": 0,
+      "m_PathID": 14018
+    },
+    {
+      "m_FileID": 0,
+      "m_PathID": 13981
+    },
+    {
+      "m_FileID": 0,
+      "m_PathID": 13752
+    }
+  ],
+  "stickmanObj": {
+    "m_FileID": 0,
+    "m_PathID": 8038
+  },
+  "vanCarObj": {
+    "m_FileID": 0,
+    "m_PathID": 3078
+  },
+  "vanSmokePS": {
+    "m_FileID": 0,
+    "m_PathID": 20016
+  },
+  "xpLevel": [
+    9,
+    18,
+    27,
+    36,
+    45,
+    63,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000,
+    5000000
+  ],
+  "speedBoostLeft": {
+    "m_FileID": 0,
+    "m_PathID": 8113
+  },
+  "speedBoostRight": {
+    "m_FileID": 0,
+    "m_PathID": 6216
+  },
+  "stackUpgradePrice": [
+    15,
+    50,
+    250,
+    999
+  ],
+  "stackVarUpgradePrice": [
+    10,
+    1000,
+    100000,
+    1000000
+  ],
+  "hatMesh": {
+    "m_FileID": 0,
+    "m_PathID": 18346
+  },
+  "skinnedMesh": {
+    "m_FileID": 0,
+    "m_PathID": 19647
+  },
+  "outfitMesh": {
+    "m_FileID": 0,
+    "m_PathID": 19677
+  },
+  "petView": {
+    "m_FileID": 0,
+    "m_PathID": 26243
+  },
+  "thiefRadarInstance": {
+    "m_FileID": 0,
+    "m_PathID": 27991
+  },
+  "numberOfProgressedLevel": 0,
+  "objectiveRadarInstance": {
+    "m_FileID": 0,
+    "m_PathID": 27990
+  },
+  "martIncomeMultiplier": [
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0
+  ],
+  "goldBarPrestige": [
+    20,
+    30,
+    40,
+    50
+  ],
+  "prestigeCashMultiplier": [
+    1.5,
+    1.5,
+    1.5,
+    1.5
+  ],
+  "martStarList": [],
+  "martMaxIdleIncomeList": [
+    300,
+    600,
+    900,
+    1200,
+    1500,
+    2000,
+    2600,
+    3300,
+    4200,
+    5500,
+    7000,
+    8000,
+    9000,
+    10000
+  ],
+  "cashPrefabs": {
+    "m_FileID": 6,
+    "m_PathID": 1712
+  },
+  "handTransform": {
+    "m_FileID": 0,
+    "m_PathID": 0
+  },
+  "cashSlotTransform": {
+    "m_FileID": 0,
+    "m_PathID": 12507
+  },
+  "rotateControlBy": -12.0,
+  "isNoTouchTimerActive": false,
+  "timerToStartNoTouchTimer": 180.0,
+  "noTouchTime": 7.0,
+  "currentDropCashAmount": 1,
+  "increaseDropAmountRate": 0.009999999776482582,
+  "shouldStopIncreaseDropAmount": false,
+  "netTransform": {
+    "m_FileID": 0,
+    "m_PathID": 11880
+  },
+  "dottedIndicatorObj": {
+    "m_FileID": 0,
+    "m_PathID": 1378
+  },
+  "freezeThiefCaughtDuration": 2.0,
+  "distanceToThief": 6.5,
+  "hasReceivedNoAdsCashIAP": false,
+  "hasReceivedOneOffCashIAP": false,
+  "hasReceivedOneOffCashBestDealIAP": false,
+  "hasReceivedSpecialOfferIAP": false,
+  "hasUnlockedVan": false,
+  "hasUnlockedVanMart2": false,
+  "hasUnlockedVanMart3": false,
+  "hasUnlockedVanMart4": false,
+  "hasUnlockedVanMart5": false,
+  "hasUnlockedVanMart6": false,
+  "hasUnlockedVanMart7": false,
+  "hasUnlockedVanMart8": false,
+  "hasUnlockedVanMart9": false,
+  "hasUnlockedVanMart10": false,
+  "hasUnlockedVanMart11": false,
+  "hasUnlockedVanMart12": false,
+  "hasUnlockedVanMart13": false,
+  "objectPickUpVolume": 0.800000011920929,
+  "objectDropOffVolume": 0.6000000238418579,
+  "pickingUpSFXList": [
+    {
+      "m_FileID": 6,
+      "m_PathID": 1124
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1123
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1120
+    }
+  ],
+  "droppingOffSFXList": [
+    {
+      "m_FileID": 6,
+      "m_PathID": 1117
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1116
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1114
+    }
+  ],
+  "cashDropOffVolume": 0.5,
+  "cashPickUpVolume": 0.30000001192092896,
+  "cashDropOffSFX": [
+    {
+      "m_FileID": 6,
+      "m_PathID": 1110
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1125
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1108
+    }
+  ],
+  "cashPickUpSFX": [
+    {
+      "m_FileID": 6,
+      "m_PathID": 1109
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1119
+    },
+    {
+      "m_FileID": 6,
+      "m_PathID": 1111
+    }
+  ],
+  "hasCoffeeBeenRefunded": false,
+  "speedUpVisuals": [
+    {
+      "animatorOverrideController": {
+        "m_FileID": 6,
+        "m_PathID": 1564
+      },
+      "speedUpRvType": 1,
+      "visualRoot": {
+        "m_FileID": 0,
+        "m_PathID": 2822
+      },
+      "animatorOffset": -180.0
+    },
+    {
+      "animatorOverrideController": {
+        "m_FileID": 6,
+        "m_PathID": 1566
+      },
+      "speedUpRvType": 3,
+      "visualRoot": {
+        "m_FileID": 0,
+        "m_PathID": 5415
+      },
+      "animatorOffset": -180.0
+    },
+    {
+      "animatorOverrideController": {
+        "m_FileID": 6,
+        "m_PathID": 1565
+      },
+      "speedUpRvType": 2,
+      "visualRoot": {
+        "m_FileID": 0,
+        "m_PathID": 3288
+      },
+      "animatorOffset": -180.0
+    }
+  ],
+  "counterInstance": {
+    "m_FileID": 0,
+    "m_PathID": 0
+  },
+  "couponCounterInstance": {
+    "m_FileID": 0,
+    "m_PathID": 0
+  },
+  "gemCounterInstance": {
+    "m_FileID": 0,
+    "m_PathID": 0
+  },
+  "firstDropOff": false,
+  "firstPickUp": false
+}

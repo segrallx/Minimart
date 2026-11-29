@@ -1,0 +1,142 @@
+{
+  "source": "/Users/yikangzhuo/Downloads/MINIMART(1).mp4",
+  "sourceVersion": "not visible/unverified",
+  "durationSeconds": 1920,
+  "analysisScope": "per-second 0..40; 5-second 45..180; sparse later spatial checks",
+  "events": [
+    {
+      "seconds": 0,
+      "type": "opening",
+      "observed": {
+        "wallet": 10,
+        "cashierBuilt": false,
+        "visibleEmptyChickenNests": 2,
+        "buildPrice": 4
+      }
+    },
+    {
+      "seconds": 4,
+      "type": "cashierBuilt",
+      "observed": {
+        "wallet": 6,
+        "nextBuild": "tomatoShelf",
+        "nextPrice": 3
+      }
+    },
+    {
+      "seconds": 8,
+      "type": "tomatoShelfBuilt",
+      "observed": {
+        "wallet": 3,
+        "nextBuild": "tomato1",
+        "nextPrice": 3
+      }
+    },
+    {
+      "seconds": 12,
+      "type": "tomato1NotYetBuilt",
+      "observed": {
+        "wallet": 3,
+        "buildPrice": 3
+      }
+    },
+    {
+      "seconds": 13,
+      "type": "tomato1Built",
+      "observed": {
+        "wallet": 0
+      }
+    },
+    {
+      "seconds": 19,
+      "type": "firstStock",
+      "observed": {
+        "tomatoesVisibleOnShelf": 3,
+        "capacityInferenceOnly": true
+      }
+    },
+    {
+      "seconds": 23,
+      "type": "firstCustomerQueue",
+      "observed": {
+        "carriedTomatoCount": 1,
+        "wallet": 0
+      }
+    },
+    {
+      "seconds": 29,
+      "type": "firstBox",
+      "observed": {
+        "wallet": 0
+      }
+    },
+    {
+      "seconds": 30,
+      "type": "firstIncome",
+      "observed": {
+        "wallet": 1,
+        "initialTomatoPriceSupported": 1
+      }
+    },
+    {
+      "seconds": 33,
+      "type": "secondBox",
+      "observed": {
+        "wallet": 1,
+        "carriedTomatoCount": 1
+      }
+    },
+    {
+      "seconds": 36,
+      "type": "secondIncome",
+      "observed": {
+        "wallet": 2
+      }
+    },
+    {
+      "seconds": 95,
+      "type": "upgradeMenu",
+      "observed": {
+        "playerStackLevel": 1,
+        "nextUpgradePrice": 15,
+        "tabs": [
+          "Workers",
+          "Machines",
+          "Animals"
+        ]
+      }
+    },
+    {
+      "seconds": 120,
+      "type": "chickenStillUnbuilt",
+      "observed": {
+        "chickenBuildPrice": 20,
+        "eggPrice": "unverified",
+        "customerDemandExamples": [
+          5,
+          6
+        ]
+      }
+    }
+  ],
+  "confirmedFidelityGaps": [
+    "camera angle and scale",
+    "omitted colored terrain",
+    "hidden empty chicken nests",
+    "solid-yellow build pads",
+    "invented large HUD and fixed joystick",
+    "missing outline/projected shadows",
+    "plain customer appearance and no carts/boxes",
+    "no demand/status bubbles",
+    "uniform shelf stock grid",
+    "initial tomato price4 vs video1",
+    "first capacity upgrade35 vs video15"
+  ],
+  "unknowns": [
+    "egg price before 2min unavailable because chicken unbuilt",
+    "exact capacity numeric is not displayed in sampled opening",
+    "video game version",
+    "remote configuration differences",
+    "all later gameplay timings"
+  ]
+}

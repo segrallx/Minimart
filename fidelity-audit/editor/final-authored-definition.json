@@ -1,0 +1,883 @@
+{
+  "data": {
+    "camera": {
+      "offset": {
+        "x": 77.379997,
+        "y": 253.929993,
+        "z": 310.619995
+      },
+      "orthoHeight": 35
+    },
+    "customerActivationSlots": [
+      {
+        "componentId": 27034,
+        "id": "customer-slot-1",
+        "initialPosition": {
+          "x": -37.900001525878906,
+          "z": 10.400001525878906
+        },
+        "originalName": "_CustomerAgent_1",
+        "stage": "tomatoShelf"
+      },
+      {
+        "componentId": 24569,
+        "id": "customer-slot-2",
+        "initialPosition": {
+          "x": -15.400001525878906,
+          "z": 57.80000305175781
+        },
+        "originalName": "_CustomerAgent_2",
+        "stage": "tomato1"
+      },
+      {
+        "componentId": 24564,
+        "id": "customer-slot-3",
+        "initialPosition": {
+          "x": -52.30000305175781,
+          "z": -8.599998474121094
+        },
+        "originalName": "_CustomerAgent_3",
+        "stage": "tomato2"
+      },
+      {
+        "componentId": 24563,
+        "id": "customer-slot-4",
+        "initialPosition": {
+          "x": 23.099998474121097,
+          "z": 71
+        },
+        "originalName": "_CustomerAgent_4",
+        "stage": "chicken1"
+      },
+      {
+        "componentId": 24565,
+        "id": "customer-slot-5",
+        "initialPosition": {
+          "x": -80.39999389648438,
+          "z": -2.5999984741210938
+        },
+        "originalName": "_CustomerAgent_5",
+        "stage": "wheat1"
+      },
+      {
+        "componentId": 24568,
+        "id": "customer-slot-6",
+        "initialPosition": {
+          "x": -15.900001525878906,
+          "z": 76.83000183105469
+        },
+        "originalName": "_CustomerAgent_6",
+        "stage": "tile2"
+      },
+      {
+        "componentId": 24566,
+        "id": "customer-slot-7",
+        "initialPosition": {
+          "x": 54.600006103515625,
+          "z": 70.4000015258789
+        },
+        "originalName": "_CustomerAgent_7",
+        "stage": "cashierB"
+      }
+    ],
+    "customerExits": [
+      {
+        "x": -75.8,
+        "z": -8.1
+      },
+      {
+        "x": -81.8,
+        "z": 16.5
+      },
+      {
+        "x": -14.8,
+        "z": 91.1
+      },
+      {
+        "x": 46.5,
+        "z": 78.2
+      },
+      {
+        "x": 137.2,
+        "z": 80.5
+      }
+    ],
+    "customerSpawns": [
+      {
+        "x": -60.3,
+        "z": 7.3
+      },
+      {
+        "x": -48.7,
+        "z": -28
+      },
+      {
+        "x": -38.5,
+        "z": 76.5
+      },
+      {
+        "x": 13.9,
+        "z": 76
+      }
+    ],
+    "facilityTransforms": {},
+    "id": "minimart-apk-1.89.5-level1",
+    "initialCash": [
+      {
+        "id": "initial-cash-0",
+        "value": 1,
+        "x": 1.6,
+        "y": 1.1,
+        "z": -24.6
+      },
+      {
+        "id": "initial-cash-1",
+        "value": 1,
+        "x": 3.4,
+        "y": 1.1,
+        "z": -24.6
+      },
+      {
+        "id": "initial-cash-2",
+        "value": 1,
+        "x": 5.2,
+        "y": 1.1,
+        "z": -24.6
+      },
+      {
+        "id": "initial-cash-3",
+        "value": 1,
+        "x": 7,
+        "y": 1.1,
+        "z": -24.6
+      },
+      {
+        "id": "initial-cash-4",
+        "value": 1,
+        "x": 8.8,
+        "y": 1.1,
+        "z": -24.6
+      },
+      {
+        "id": "initial-cash-5",
+        "value": 1,
+        "x": 1.6,
+        "y": 1.1,
+        "z": -22.3
+      },
+      {
+        "id": "initial-cash-6",
+        "value": 1,
+        "x": 3.4,
+        "y": 1.1,
+        "z": -22.3
+      },
+      {
+        "id": "initial-cash-7",
+        "value": 1,
+        "x": 5.2,
+        "y": 1.1,
+        "z": -22.3
+      },
+      {
+        "id": "initial-cash-8",
+        "value": 1,
+        "x": 7,
+        "y": 1.1,
+        "z": -22.3
+      },
+      {
+        "id": "initial-cash-9",
+        "value": 1,
+        "x": 8.8,
+        "y": 1.1,
+        "z": -22.3
+      }
+    ],
+    "initialUnlockedStages": [],
+    "jobs": [
+      {
+        "cost": 40,
+        "id": "cashierA",
+        "name": "收银员 A",
+        "nodeName": "Mat_Unlock_Worker_CashierA",
+        "requires": [
+          "blender"
+        ],
+        "role": "cashier",
+        "spawnPoint": {
+          "x": 5,
+          "z": -7.36
+        },
+        "x": -3,
+        "z": -10
+      },
+      {
+        "cost": 30,
+        "id": "shelfA",
+        "name": "补货员 A",
+        "nodeName": "Mat_Unlock_Worker_ShelfA",
+        "products": [
+          "tomato",
+          "egg",
+          "sauce"
+        ],
+        "requires": [
+          "chicken1"
+        ],
+        "role": "shelf",
+        "spawnPoint": {
+          "x": -5,
+          "z": -51
+        },
+        "x": -5,
+        "z": -51
+      },
+      {
+        "cost": 315,
+        "id": "farmerA",
+        "name": "饲养员",
+        "nodeName": "Mat_Unlock_Worker_FarmerA",
+        "requires": [
+          "cow"
+        ],
+        "role": "feed",
+        "spawnPoint": {
+          "x": 65,
+          "z": -51
+        },
+        "stations": [
+          "chicken1",
+          "chicken2",
+          "cow"
+        ],
+        "x": 65,
+        "z": -51
+      },
+      {
+        "cost": 750,
+        "id": "chefA",
+        "name": "加工师",
+        "nodeName": "Mat_Unlock_Worker_ChefA",
+        "requires": [
+          "wheat9"
+        ],
+        "role": "feed",
+        "spawnPoint": {
+          "x": 20,
+          "z": -51
+        },
+        "stations": [
+          "blender",
+          "mill",
+          "oven"
+        ],
+        "x": 20,
+        "z": -51
+      },
+      {
+        "cost": 250,
+        "id": "shelfB",
+        "name": "补货员 B",
+        "nodeName": "Mat_Unlock_Worker_ShelfB",
+        "products": [
+          "wheat",
+          "flour",
+          "bread",
+          "milk"
+        ],
+        "requires": [
+          "cashierB"
+        ],
+        "role": "shelf",
+        "spawnPoint": {
+          "x": 35,
+          "z": -51
+        },
+        "x": 35,
+        "z": -51
+      },
+      {
+        "cost": 565,
+        "id": "cashierB",
+        "name": "收银员 B",
+        "nodeName": "Mat_Unlock_Worker_CashierB",
+        "requires": [
+          "cashierB"
+        ],
+        "role": "cashier",
+        "spawnPoint": {
+          "x": 77.5,
+          "z": -7.260000100000001
+        },
+        "x": 69.5,
+        "z": -10
+      }
+    ],
+    "navigation": {
+      "bounds": {
+        "maxX": 137,
+        "maxZ": 94,
+        "minX": -84,
+        "minZ": -72
+      },
+      "obstacles": [
+        {
+          "id": "wall-right",
+          "x1": 103.3,
+          "x2": 105,
+          "z1": -16,
+          "z2": 44
+        },
+        {
+          "id": "wall-back-left",
+          "x1": -48,
+          "x2": -13,
+          "z1": 43.3,
+          "z2": 45
+        },
+        {
+          "id": "wall-back-middle",
+          "x1": 1,
+          "x2": 84,
+          "z1": 44.3,
+          "z2": 45
+        },
+        {
+          "id": "wall-back-right",
+          "x1": 98,
+          "x2": 105,
+          "z1": 43.3,
+          "z2": 45
+        },
+        {
+          "id": "office-left",
+          "x1": -49,
+          "x2": -47,
+          "z1": 16,
+          "z2": 44
+        },
+        {
+          "id": "office-bottom",
+          "x1": -48,
+          "x2": -24,
+          "z1": 15.3,
+          "z2": 17
+        },
+        {
+          "id": "office-divider",
+          "x1": -25,
+          "x2": -23,
+          "z1": 16,
+          "z2": 44
+        },
+        {
+          "id": "side-low",
+          "x1": -25,
+          "x2": -23,
+          "z1": -16,
+          "z2": -7
+        },
+        {
+          "id": "side-high",
+          "x1": -25,
+          "x2": -23,
+          "z1": 7,
+          "z2": 16
+        },
+        {
+          "id": "office-desk",
+          "x1": -41,
+          "x2": -28,
+          "z1": 38,
+          "z2": 42
+        },
+        {
+          "id": "office-chair",
+          "x1": -40,
+          "x2": -34,
+          "z1": 22,
+          "z2": 27
+        }
+      ]
+    },
+    "playerSpawn": {
+      "x": 5,
+      "z": -45
+    },
+    "stages": [
+      {
+        "cost": 4,
+        "id": "cashierA",
+        "name": "收银台 A",
+        "nodeName": "Mat_Activate_Cashier",
+        "requires": [],
+        "stations": [
+          "cashierA"
+        ],
+        "x": 5,
+        "z": -10
+      },
+      {
+        "cost": 3,
+        "id": "tomatoShelf",
+        "name": "番茄货架",
+        "nodeName": "Mat_Activate_Tomato_Shelf",
+        "requires": [
+          "cashierA"
+        ],
+        "stations": [
+          "tomatoShelf"
+        ],
+        "x": 16.5,
+        "z": 10.5
+      },
+      {
+        "cost": 3,
+        "id": "tomato1",
+        "name": "番茄田 1",
+        "nodeName": "Mat_Activate_Plant_Tomato",
+        "requires": [
+          "tomatoShelf"
+        ],
+        "stations": [
+          "tomato1"
+        ],
+        "x": 16,
+        "z": -25
+      },
+      {
+        "cost": 10,
+        "id": "tomato2",
+        "name": "番茄田 2",
+        "nodeName": "Mat_Activate_Plant_Tomato2",
+        "requires": [
+          "tomato1"
+        ],
+        "stations": [
+          "tomato2"
+        ],
+        "x": 26,
+        "z": -25
+      },
+      {
+        "cost": 10,
+        "id": "eggShelf",
+        "name": "鸡蛋货架",
+        "nodeName": "Mat_Activate_Egg_Shelf",
+        "requires": [
+          "tomato2"
+        ],
+        "stations": [
+          "eggShelf"
+        ],
+        "x": -5.199999809265137,
+        "z": 10
+      },
+      {
+        "cost": 20,
+        "id": "chicken1",
+        "name": "鸡舍 1",
+        "nodeName": "Mat_Activate_Chicken",
+        "requires": [
+          "eggShelf"
+        ],
+        "stations": [
+          "chicken1"
+        ],
+        "x": -0.49718809127807617,
+        "z": -27.00152587890625
+      },
+      {
+        "cost": 15,
+        "id": "sauceShelf",
+        "name": "番茄酱货架",
+        "nodeName": "Mat_Activate_TomatoSauce_Shelf",
+        "requires": [
+          "job:shelfA"
+        ],
+        "stations": [
+          "sauceShelf"
+        ],
+        "x": 10.600000381469728,
+        "z": 33.099998474121094
+      },
+      {
+        "cost": 25,
+        "id": "blender",
+        "name": "搅拌机",
+        "nodeName": "Mat_Activate_Blender",
+        "requires": [
+          "sauceShelf"
+        ],
+        "stations": [
+          "blender"
+        ],
+        "x": 32,
+        "z": 32
+      },
+      {
+        "cost": 50,
+        "id": "chicken2",
+        "name": "鸡舍 2",
+        "nodeName": "Mat_Activate_Chicken2",
+        "requires": [
+          "job:cashierA"
+        ],
+        "stations": [
+          "chicken2"
+        ],
+        "x": -2.5,
+        "z": -36.58000183105469
+      },
+      {
+        "cost": 150,
+        "id": "tomato3",
+        "name": "番茄田 3",
+        "nodeName": "Mat_Activate_Plant_Tomato3",
+        "requires": [
+          "chicken2"
+        ],
+        "stations": [
+          "tomato3"
+        ],
+        "x": 16,
+        "z": -37
+      },
+      {
+        "cost": 300,
+        "id": "tomato4",
+        "name": "番茄田 4",
+        "nodeName": "Mat_Activate_Plant_Tomato4",
+        "requires": [
+          "tomato3"
+        ],
+        "stations": [
+          "tomato4"
+        ],
+        "x": 26,
+        "z": -37
+      },
+      {
+        "cost": 95,
+        "id": "tile1",
+        "name": "第一次扩建",
+        "nodeName": "Mat_Activate_StoreTile1",
+        "requires": [
+          "blender"
+        ],
+        "stations": [],
+        "x": 49.5,
+        "z": 8
+      },
+      {
+        "cost": 60,
+        "id": "wheatShelf",
+        "name": "小麦货架",
+        "nodeName": "Mat_Activate_Wheat_Shelf",
+        "requires": [
+          "tile1"
+        ],
+        "stations": [
+          "wheatShelf"
+        ],
+        "x": 53,
+        "z": -11.800000190734863
+      },
+      {
+        "cost": 65,
+        "id": "wheat1",
+        "name": "小麦田 1",
+        "nodeName": "Mat_Activate_Plant_Wheat1",
+        "requires": [
+          "wheatShelf"
+        ],
+        "stations": [
+          "wheat1"
+        ],
+        "x": 46,
+        "z": -25.600000381469727
+      },
+      {
+        "cost": 75,
+        "id": "wheat2",
+        "name": "小麦田 2",
+        "nodeName": "Mat_Activate_Plant_Wheat2",
+        "requires": [
+          "wheat1"
+        ],
+        "stations": [
+          "wheat2"
+        ],
+        "x": 51.5,
+        "z": -25.603370666503903
+      },
+      {
+        "cost": 85,
+        "id": "wheat3",
+        "name": "小麦田 3",
+        "nodeName": "Mat_Activate_Plant_Wheat3",
+        "requires": [
+          "wheat2"
+        ],
+        "stations": [
+          "wheat3"
+        ],
+        "x": 56.5,
+        "z": -25.600000381469727
+      },
+      {
+        "cost": 70,
+        "id": "flourShelf",
+        "name": "面粉货架",
+        "nodeName": "Mat_Activate_FlourBag_Shelf",
+        "requires": [
+          "wheat1"
+        ],
+        "stations": [
+          "flourShelf"
+        ],
+        "x": 39.900001525878906,
+        "z": 10.600000381469728
+      },
+      {
+        "cost": 160,
+        "id": "mill",
+        "name": "磨坊",
+        "nodeName": "Mat_Activate_WheatMill",
+        "requires": [
+          "flourShelf"
+        ],
+        "stations": [
+          "mill"
+        ],
+        "x": 34,
+        "z": -11.5
+      },
+      {
+        "cost": 230,
+        "id": "milkShelf",
+        "name": "牛奶冷柜",
+        "nodeName": "Mat_Activate_Fridge_Shelf",
+        "requires": [
+          "wheat3"
+        ],
+        "stations": [
+          "milkShelf"
+        ],
+        "x": 62.5,
+        "z": 32.400001525878906
+      },
+      {
+        "cost": 370,
+        "id": "cow",
+        "name": "牛舍",
+        "nodeName": "Mat_Activate_Cow",
+        "requires": [
+          "milkShelf"
+        ],
+        "stations": [
+          "cow"
+        ],
+        "x": 73,
+        "z": -38
+      },
+      {
+        "cost": 595,
+        "id": "tile2",
+        "name": "第二次扩建",
+        "nodeName": "Mat_Activate_StoreTile2",
+        "requires": [
+          "wheat3"
+        ],
+        "stations": [],
+        "x": 80,
+        "z": 8
+      },
+      {
+        "cost": 360,
+        "id": "breadShelf",
+        "name": "面包货架",
+        "nodeName": "Mat_Activate_Bread_Shelf",
+        "requires": [
+          "tile2"
+        ],
+        "stations": [
+          "breadShelf"
+        ],
+        "x": 85,
+        "z": 11.600000381469728
+      },
+      {
+        "cost": 500,
+        "id": "oven",
+        "name": "烤箱",
+        "nodeName": "Mat_Activate_Oven_Tabletop",
+        "requires": [
+          "breadShelf"
+        ],
+        "stations": [
+          "oven"
+        ],
+        "x": 63,
+        "z": 10.300000190734863
+      },
+      {
+        "cost": 450,
+        "id": "cashierB",
+        "name": "收银台 B",
+        "nodeName": "Mat_Activate_Cashier_Desk_2",
+        "requires": [
+          "breadShelf"
+        ],
+        "stations": [
+          "cashierB"
+        ],
+        "x": 77.5,
+        "z": -10
+      },
+      {
+        "cost": 100,
+        "id": "nextMart",
+        "name": "完成第一家超市",
+        "nodeName": "Mat_Activate_NextMart",
+        "requires": [
+          "oven"
+        ],
+        "stations": [],
+        "x": 91,
+        "z": 32.5
+      },
+      {
+        "cost": 95,
+        "id": "wheat4",
+        "name": "小麦田 4",
+        "nodeName": "Mat_Activate_Plant_Wheat4",
+        "requires": [
+          "milkShelf"
+        ],
+        "stations": [
+          "wheat4"
+        ],
+        "x": 46,
+        "z": -30.600000381469727
+      },
+      {
+        "cost": 105,
+        "id": "wheat5",
+        "name": "小麦田 5",
+        "nodeName": "Mat_Activate_Plant_Wheat5",
+        "requires": [
+          "wheat4"
+        ],
+        "stations": [
+          "wheat5"
+        ],
+        "x": 51.5,
+        "z": -30.600000381469727
+      },
+      {
+        "cost": 115,
+        "id": "wheat6",
+        "name": "小麦田 6",
+        "nodeName": "Mat_Activate_Plant_Wheat6",
+        "requires": [
+          "wheat5"
+        ],
+        "stations": [
+          "wheat6"
+        ],
+        "x": 56.5,
+        "z": -30.600000381469727
+      },
+      {
+        "cost": 185,
+        "id": "wheat7",
+        "name": "小麦田 7",
+        "nodeName": "Mat_Activate_Plant_Wheat7",
+        "requires": [
+          "wheat6"
+        ],
+        "stations": [
+          "wheat7"
+        ],
+        "x": 46.0000114440918,
+        "z": -35.603370666503906
+      },
+      {
+        "cost": 205,
+        "id": "wheat8",
+        "name": "小麦田 8",
+        "nodeName": "Mat_Activate_Plant_Wheat8",
+        "requires": [
+          "wheat7"
+        ],
+        "stations": [
+          "wheat8"
+        ],
+        "x": 51.5,
+        "z": -35.603370666503906
+      },
+      {
+        "cost": 225,
+        "id": "wheat9",
+        "name": "小麦田 9",
+        "nodeName": "Mat_Activate_Plant_Wheat9",
+        "requires": [
+          "wheat8"
+        ],
+        "stations": [
+          "wheat9"
+        ],
+        "x": 56.5,
+        "z": -35.603370666503906
+      },
+      {
+        "cost": 425,
+        "id": "wheat10",
+        "name": "小麦田 10",
+        "nodeName": "Mat_Activate_Plant_Wheat10",
+        "requires": [
+          "wheat9"
+        ],
+        "stations": [
+          "wheat10"
+        ],
+        "x": 46,
+        "z": -40.603370666503906
+      },
+      {
+        "cost": 485,
+        "id": "wheat11",
+        "name": "小麦田 11",
+        "nodeName": "Mat_Activate_Plant_Wheat11",
+        "requires": [
+          "wheat10"
+        ],
+        "stations": [
+          "wheat11"
+        ],
+        "x": 51.5,
+        "z": -40.603370666503906
+      },
+      {
+        "cost": 545,
+        "id": "wheat12",
+        "name": "小麦田 12",
+        "nodeName": "Mat_Activate_Plant_Wheat12",
+        "requires": [
+          "wheat11"
+        ],
+        "stations": [
+          "wheat12"
+        ],
+        "x": 56.5,
+        "z": -40.603370666503906
+      }
+    ]
+  },
+  "message": "Component method compile executed successfully",
+  "project": "/Users/yikangzhuo/Source/MyMinimart/cocos-first",
+  "success": true,
+  "warning": "⚠️ NEVER directly edit .scene/.prefab/.anim/.meta files with file-writing tools. Always use cocos_* MCP tools. If unsure, call cocos_do(intent:\"your goal\")."
+}

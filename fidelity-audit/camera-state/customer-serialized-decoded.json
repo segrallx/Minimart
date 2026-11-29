@@ -1,0 +1,1018 @@
+[
+  {
+    "pathID": 24563,
+    "name": "_CustomerAgent_4",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 561
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 8858370048
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 19902
+      },
+      "customerType": 0,
+      "stickmanParentTransform": {
+        "m_FileID": 0,
+        "m_PathID": 12131
+      },
+      "customerMeshList": [
+        {
+          "m_FileID": 5,
+          "m_PathID": 24
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 29
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 28
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 20
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 27
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 16
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 33
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 19
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 23
+        }
+      ],
+      "smokePuffPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 9380
+      },
+      "skinnedMeshRenderer": {
+        "m_FileID": 0,
+        "m_PathID": 19767
+      },
+      "hatMeshFilter": {
+        "m_FileID": 0,
+        "m_PathID": 18328
+      },
+      "cashSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 13317
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 15014
+      },
+      "limitToCarryByHand": 3,
+      "trolleyObj": {
+        "m_FileID": 0,
+        "m_PathID": 5741
+      },
+      "hasReachedDestination": false,
+      "isLookingAtShelf": false,
+      "velocitySqrMag": 0.0,
+      "matCustomer": {
+        "m_FileID": 0,
+        "m_PathID": 26310
+      },
+      "customerState": 0,
+      "_navMeshAgent": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "destinationTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashObj": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "demandMet": false,
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19470
+      },
+      "isWalking": false,
+      "isOnInputShelfMat": false,
+      "matShelfInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "pickupRate": 0.5,
+      "justStartedWalking": false,
+      "currentlyPickingObjectType": 0,
+      "isReadyToPay": false,
+      "isLookingAtCashier": false,
+      "selfDestroyTime": 0.0
+    }
+  },
+  {
+    "pathID": 24564,
+    "name": "_CustomerAgent_3",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 562
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 8858370048
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 19903
+      },
+      "customerType": 0,
+      "stickmanParentTransform": {
+        "m_FileID": 0,
+        "m_PathID": 12132
+      },
+      "customerMeshList": [
+        {
+          "m_FileID": 5,
+          "m_PathID": 24
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 29
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 28
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 20
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 27
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 16
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 33
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 19
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 23
+        }
+      ],
+      "smokePuffPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 9380
+      },
+      "skinnedMeshRenderer": {
+        "m_FileID": 0,
+        "m_PathID": 19768
+      },
+      "hatMeshFilter": {
+        "m_FileID": 0,
+        "m_PathID": 18329
+      },
+      "cashSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 13318
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 15013
+      },
+      "limitToCarryByHand": 3,
+      "trolleyObj": {
+        "m_FileID": 0,
+        "m_PathID": 5740
+      },
+      "hasReachedDestination": false,
+      "isLookingAtShelf": false,
+      "velocitySqrMag": 0.0,
+      "matCustomer": {
+        "m_FileID": 0,
+        "m_PathID": 26309
+      },
+      "customerState": 0,
+      "_navMeshAgent": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "destinationTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashObj": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "demandMet": false,
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19471
+      },
+      "isWalking": false,
+      "isOnInputShelfMat": false,
+      "matShelfInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "pickupRate": 0.5,
+      "justStartedWalking": false,
+      "currentlyPickingObjectType": 0,
+      "isReadyToPay": false,
+      "isLookingAtCashier": false,
+      "selfDestroyTime": 0.0
+    }
+  },
+  {
+    "pathID": 24565,
+    "name": "_CustomerAgent_5",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 563
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 8858370048
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 19899
+      },
+      "customerType": 0,
+      "stickmanParentTransform": {
+        "m_FileID": 0,
+        "m_PathID": 12133
+      },
+      "customerMeshList": [
+        {
+          "m_FileID": 5,
+          "m_PathID": 24
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 29
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 28
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 20
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 27
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 16
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 33
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 19
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 23
+        }
+      ],
+      "smokePuffPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 9380
+      },
+      "skinnedMeshRenderer": {
+        "m_FileID": 0,
+        "m_PathID": 19766
+      },
+      "hatMeshFilter": {
+        "m_FileID": 0,
+        "m_PathID": 18327
+      },
+      "cashSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 13319
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 15012
+      },
+      "limitToCarryByHand": 3,
+      "trolleyObj": {
+        "m_FileID": 0,
+        "m_PathID": 5739
+      },
+      "hasReachedDestination": false,
+      "isLookingAtShelf": false,
+      "velocitySqrMag": 0.0,
+      "matCustomer": {
+        "m_FileID": 0,
+        "m_PathID": 26308
+      },
+      "customerState": 0,
+      "_navMeshAgent": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "destinationTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashObj": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "demandMet": false,
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19469
+      },
+      "isWalking": false,
+      "isOnInputShelfMat": false,
+      "matShelfInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "pickupRate": 0.5,
+      "justStartedWalking": false,
+      "currentlyPickingObjectType": 0,
+      "isReadyToPay": false,
+      "isLookingAtCashier": false,
+      "selfDestroyTime": 0.0
+    }
+  },
+  {
+    "pathID": 24566,
+    "name": "_CustomerAgent_7",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 567
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 8858370048
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 19906
+      },
+      "customerType": 0,
+      "stickmanParentTransform": {
+        "m_FileID": 0,
+        "m_PathID": 12130
+      },
+      "customerMeshList": [
+        {
+          "m_FileID": 5,
+          "m_PathID": 24
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 29
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 28
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 20
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 27
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 16
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 33
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 19
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 23
+        }
+      ],
+      "smokePuffPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 9380
+      },
+      "skinnedMeshRenderer": {
+        "m_FileID": 0,
+        "m_PathID": 19769
+      },
+      "hatMeshFilter": {
+        "m_FileID": 0,
+        "m_PathID": 18326
+      },
+      "cashSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 13320
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 15015
+      },
+      "limitToCarryByHand": 3,
+      "trolleyObj": {
+        "m_FileID": 0,
+        "m_PathID": 5738
+      },
+      "hasReachedDestination": false,
+      "isLookingAtShelf": false,
+      "velocitySqrMag": 0.0,
+      "matCustomer": {
+        "m_FileID": 0,
+        "m_PathID": 26311
+      },
+      "customerState": 0,
+      "_navMeshAgent": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "destinationTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashObj": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "demandMet": false,
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19472
+      },
+      "isWalking": false,
+      "isOnInputShelfMat": false,
+      "matShelfInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "pickupRate": 0.5,
+      "justStartedWalking": false,
+      "currentlyPickingObjectType": 0,
+      "isReadyToPay": false,
+      "isLookingAtCashier": false,
+      "selfDestroyTime": 0.0
+    }
+  },
+  {
+    "pathID": 24567,
+    "name": "_CustomerAgent_8",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 569
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 8858370048
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 19909
+      },
+      "customerType": 0,
+      "stickmanParentTransform": {
+        "m_FileID": 0,
+        "m_PathID": 12136
+      },
+      "customerMeshList": [
+        {
+          "m_FileID": 5,
+          "m_PathID": 24
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 29
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 28
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 20
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 27
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 16
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 33
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 19
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 23
+        }
+      ],
+      "smokePuffPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 9380
+      },
+      "skinnedMeshRenderer": {
+        "m_FileID": 0,
+        "m_PathID": 19770
+      },
+      "hatMeshFilter": {
+        "m_FileID": 0,
+        "m_PathID": 18325
+      },
+      "cashSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 13321
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 15009
+      },
+      "limitToCarryByHand": 3,
+      "trolleyObj": {
+        "m_FileID": 0,
+        "m_PathID": 5737
+      },
+      "hasReachedDestination": false,
+      "isLookingAtShelf": false,
+      "velocitySqrMag": 0.0,
+      "matCustomer": {
+        "m_FileID": 0,
+        "m_PathID": 26312
+      },
+      "customerState": 0,
+      "_navMeshAgent": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "destinationTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashObj": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "demandMet": false,
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19473
+      },
+      "isWalking": false,
+      "isOnInputShelfMat": false,
+      "matShelfInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "pickupRate": 0.5,
+      "justStartedWalking": false,
+      "currentlyPickingObjectType": 0,
+      "isReadyToPay": false,
+      "isLookingAtCashier": false,
+      "selfDestroyTime": 0.0
+    }
+  },
+  {
+    "pathID": 24568,
+    "name": "_CustomerAgent_6",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 572
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 8858370048
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 19915
+      },
+      "customerType": 0,
+      "stickmanParentTransform": {
+        "m_FileID": 0,
+        "m_PathID": 12135
+      },
+      "customerMeshList": [
+        {
+          "m_FileID": 5,
+          "m_PathID": 24
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 29
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 28
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 20
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 27
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 16
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 33
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 19
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 23
+        }
+      ],
+      "smokePuffPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 9380
+      },
+      "skinnedMeshRenderer": {
+        "m_FileID": 0,
+        "m_PathID": 19772
+      },
+      "hatMeshFilter": {
+        "m_FileID": 0,
+        "m_PathID": 18323
+      },
+      "cashSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 13322
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 15010
+      },
+      "limitToCarryByHand": 3,
+      "trolleyObj": {
+        "m_FileID": 0,
+        "m_PathID": 5735
+      },
+      "hasReachedDestination": false,
+      "isLookingAtShelf": false,
+      "velocitySqrMag": 0.0,
+      "matCustomer": {
+        "m_FileID": 0,
+        "m_PathID": 26314
+      },
+      "customerState": 0,
+      "_navMeshAgent": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "destinationTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashObj": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "demandMet": false,
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19475
+      },
+      "isWalking": false,
+      "isOnInputShelfMat": false,
+      "matShelfInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "pickupRate": 0.5,
+      "justStartedWalking": false,
+      "currentlyPickingObjectType": 0,
+      "isReadyToPay": false,
+      "isLookingAtCashier": false,
+      "selfDestroyTime": 0.0
+    }
+  },
+  {
+    "pathID": 24569,
+    "name": "_CustomerAgent_2",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 573
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 8858370048
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 19913
+      },
+      "customerType": 0,
+      "stickmanParentTransform": {
+        "m_FileID": 0,
+        "m_PathID": 12134
+      },
+      "customerMeshList": [
+        {
+          "m_FileID": 5,
+          "m_PathID": 24
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 29
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 28
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 20
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 27
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 16
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 33
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 19
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 23
+        }
+      ],
+      "smokePuffPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 9380
+      },
+      "skinnedMeshRenderer": {
+        "m_FileID": 0,
+        "m_PathID": 19771
+      },
+      "hatMeshFilter": {
+        "m_FileID": 0,
+        "m_PathID": 18324
+      },
+      "cashSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 13323
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 15011
+      },
+      "limitToCarryByHand": 3,
+      "trolleyObj": {
+        "m_FileID": 0,
+        "m_PathID": 5736
+      },
+      "hasReachedDestination": false,
+      "isLookingAtShelf": false,
+      "velocitySqrMag": 0.0,
+      "matCustomer": {
+        "m_FileID": 0,
+        "m_PathID": 26313
+      },
+      "customerState": 0,
+      "_navMeshAgent": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "destinationTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashObj": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "demandMet": false,
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19474
+      },
+      "isWalking": false,
+      "isOnInputShelfMat": false,
+      "matShelfInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "pickupRate": 0.5,
+      "justStartedWalking": false,
+      "currentlyPickingObjectType": 0,
+      "isReadyToPay": false,
+      "isLookingAtCashier": false,
+      "selfDestroyTime": 0.0
+    }
+  },
+  {
+    "pathID": 27034,
+    "name": "_CustomerAgent_1",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5640
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 8858370048
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 19985
+      },
+      "customerType": 0,
+      "stickmanParentTransform": {
+        "m_FileID": 0,
+        "m_PathID": 14495
+      },
+      "customerMeshList": [
+        {
+          "m_FileID": 5,
+          "m_PathID": 24
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 29
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 28
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 20
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 27
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 16
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 33
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 19
+        },
+        {
+          "m_FileID": 5,
+          "m_PathID": 23
+        }
+      ],
+      "smokePuffPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 9380
+      },
+      "skinnedMeshRenderer": {
+        "m_FileID": 0,
+        "m_PathID": 19595
+      },
+      "hatMeshFilter": {
+        "m_FileID": 0,
+        "m_PathID": 17798
+      },
+      "cashSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 10755
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 11131
+      },
+      "limitToCarryByHand": 3,
+      "trolleyObj": {
+        "m_FileID": 0,
+        "m_PathID": 468
+      },
+      "hasReachedDestination": false,
+      "isLookingAtShelf": false,
+      "velocitySqrMag": 0.0,
+      "matCustomer": {
+        "m_FileID": 0,
+        "m_PathID": 28074
+      },
+      "customerState": 0,
+      "_navMeshAgent": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "destinationTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashObj": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "demandMet": false,
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19400
+      },
+      "isWalking": false,
+      "isOnInputShelfMat": false,
+      "matShelfInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "pickupRate": 0.5,
+      "justStartedWalking": false,
+      "currentlyPickingObjectType": 0,
+      "isReadyToPay": false,
+      "isLookingAtCashier": false,
+      "selfDestroyTime": 0.0
+    }
+  }
+]

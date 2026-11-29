@@ -1,0 +1,233 @@
+{
+  "scope": "Original APK 1.89.5 level1 normal player/worker item transfer. Static defaults; no live remote-config response asserted.",
+  "sources": {
+    "work/native/lib/arm64-v8a/libil2cpp.so": "cc1f53c9e3f45c6b7a1b2744fef99b7a86487b451e240f5497438d1fd24a6707",
+    "work/native/assets/bin/Data/Managed/Metadata/global-metadata.dat": "d75a1395987d2c0edec6aede6372dce1e3bfccc8858594559ddb08d62ff59b0d"
+  },
+  "boneAnimations": {
+    "specialPickupPlaceCashClips": false,
+    "audit": "player-action-clips.json",
+    "ordinaryClips": [
+      "Idle_Happy",
+      "Run",
+      "Idle_Happy_Carry",
+      "Run_Carry",
+      "Work_Cashier"
+    ],
+    "allControllerClipEventsEmpty": true
+  },
+  "anchors": {
+    "carryingSlotTransform": {
+      "id": 12599,
+      "name": "StackingSlot_Single",
+      "pos": {
+        "x": 0.0,
+        "y": 2.299999952316284,
+        "z": 1.350000023841858
+      },
+      "rot": {
+        "x": -0.0,
+        "y": 1.0,
+        "z": -0.0,
+        "w": 0.0
+      },
+      "parent": 12630
+    },
+    "cashSlotTransform": {
+      "id": 12507,
+      "name": "CashSlot",
+      "pos": {
+        "x": 0.0,
+        "y": 1.7999999523162842,
+        "z": 0.10999999940395355
+      },
+      "rot": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "parent": 12630
+    },
+    "maxSlotTransform": {
+      "id": 9389,
+      "name": "maxSlotTransform",
+      "pos": {
+        "x": 0.0,
+        "y": 8.0,
+        "z": 1.350000023841858
+      },
+      "rot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "parent": 12600
+    }
+  },
+  "tweenEnums": {
+    "Ease.Linear": 1,
+    "Ease.OutQuad": 6,
+    "Ease.OutQuart": 12,
+    "RotateMode.WorldAxisAdd": 2,
+    "LoopType.Yoyo": 1
+  },
+  "defaultEase": {
+    "value": 6,
+    "name": "OutQuad",
+    "native": "DOTween..cctor 0x2153400; mov w10,#6 at0x21534e8; strw10 to staticFields+0x54 at0x21534fc; metadata field48835 defaultEaseType offset0x54"
+  },
+  "pickup": {
+    "native": "PlayerController.PickUp 0x209b324 → MyObjectController.MoveLocallyForPlayer 0x2092f4c, ordinary branch0x2093120",
+    "products": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      10,
+      12
+    ],
+    "parent": "carryingSlotTransform, worldPositionStays=true",
+    "positionTween": "DOLocalMove",
+    "duration": 0.15000000596046448,
+    "destinationLocal": [
+      0,
+      "stackCount*previousHeightObject",
+      0
+    ],
+    "rotationLocal": [
+      0,
+      0,
+      0
+    ],
+    "rotateDuration": 0.15000000596046448,
+    "scalePulse": {
+      "to": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "duration": 0.07500000298023224,
+      "thenTo": [
+        1,
+        1,
+        1
+      ],
+      "thenDuration": 0.25,
+      "thenEase": "OutQuad",
+      "concurrentWithMove": true,
+      "restartsExistingSequence": true
+    },
+    "worker": "MoveLocallyForWorker uses same ordinary visible .15 local move/rotate; invisible path snaps"
+  },
+  "placement": {
+    "input": {
+      "native": "MatInputController.ReceiveInput 0x208b804 / ReceivingAnimation 0x208b92c / ctor0x208c384",
+      "jumpHeight": 3,
+      "duration": 0.3499999940395355
+    },
+    "shelf": {
+      "native": "MatShelfController.ReceiveInput 0x208f550 / ReceivingAnimation 0x208f68c / ctor0x208fe8c",
+      "duration": 0.3499999940395355,
+      "jumpHeight": {
+        "wheat": 7,
+        "tomato": 5,
+        "flour": 1,
+        "sauce": 1,
+        "bread": 1,
+        "egg": 3,
+        "milk": 0
+      },
+      "serializedPathIds": {
+        "sauce": 25774,
+        "bread": 27154,
+        "tomato": 27496,
+        "milk": 27714,
+        "egg": 28111,
+        "flour": 28161,
+        "wheat": 28356
+      }
+    },
+    "parent": "next real unoccupied SlotController transform, worldPositionStays=true",
+    "destinationLocal": [
+      0,
+      0,
+      0
+    ],
+    "visibleJumpPositive": "DOLocalJump height,nJumps1,.35; concurrent DORotate(slot WORLD Euler,.35,Fast0)",
+    "visibleJumpZero": "DOLocalMove(localZero,.35) and DORotate(slot WORLD Euler,.5,Fast0)",
+    "invisible": "set position and rotation directly",
+    "afterTransfer": "ResetScale to originalScale"
+  },
+  "cash": {
+    "configFile": "90cc0aab4653640efb10fef7da16950c",
+    "configPathId": 1,
+    "configName": "RC_GeneralConfig",
+    "isNewCashAnimationActiveDefault": true,
+    "generalConfigAudit": "general-config-serialized.json",
+    "initial": {
+      "native": "PlayerHumanController.HumanPickUpInitialCash 0x20a1efc → MyObjectController.MoveInitialCashTo 0x2094648",
+      "duration": 0.3499999940395355,
+      "coordinateSpace": "world",
+      "jumpHeight": 8,
+      "jumpCount": 1
+    },
+    "counter": {
+      "native": "MatCashOutputController.GetCash 0x2089ff0, callsite0x208a12c → MyObjectController.NewMoveCashTo 0x20942fc",
+      "duration": 0.5,
+      "coordinateSpace": "world",
+      "jumpHeight": 8,
+      "jumpCount": 1
+    },
+    "pickupDestination": "cashSlotTransform WORLD position captured at tween creation, not a continuously moving endpoint",
+    "pad": {
+      "native": "PlayerHumanController.HumanDroppingCash 0x20a6bc4 → MatActivateController.ReceivingAnimation 0x20876ac",
+      "duration": 0.44999998807907104,
+      "coordinateSpace": "local to pad",
+      "destinationLocal": [
+        0,
+        -1,
+        0
+      ],
+      "jumpHeight": 8,
+      "jumpCount": 1,
+      "origin": "spawn original cash object type11 at player cashSlotTransform",
+      "targetEvidence": "MatActivateController..ctor0x20888b8 stores double(0,-1) to0x110 and zero z0x118"
+    },
+    "allNewCash": {
+      "ease": "Linear1 explicitly SetEase",
+      "rotateEuler": [
+        360,
+        360,
+        0
+      ],
+      "rotateMode": "WorldAxisAdd2",
+      "rotateDuration": "same as jump",
+      "shrinkTween": false
+    },
+    "legacyBranch": {
+      "moveDuration": 0.20000000298023224,
+      "moveEase": "OutQuart12",
+      "shrinkDuration": 0.10000000149011612,
+      "shrinkDelay": 0.10000000149011612,
+      "scope": "old false branch/direct HumanPickUpCash; not default new cash pickup"
+    },
+    "counterScheduling": {
+      "sameFrameGuard": true,
+      "atMost9Remaining": "minimum .1s between calls",
+      "atLeast21Remaining": "2 objects per call",
+      "otherwise": "1 object per call",
+      "native": "MatCashOutput.GetCash0x2089ff0, ctor0x208a740"
+    }
+  },
+  "jumpHelper": {
+    "native": "ShortcutExtensions.DOJump0x215f810 / DOLocalJump0x215fd90",
+    "xzSubTweenEase": "Linear1",
+    "verticalSubTween": "relative jumpHeight, OutQuad6, duration/(numJumps*2), loops=numJumps*2, Yoyo1",
+    "outerSequenceEase": "default OutQuad6 unless explicitly overridden to Linear1 for cash",
+    "note": "Do not substitute sine arc or apply cash ease to goods; full native helper retained."
+  },
+  "verification": "Static binary/metadata and original Unity serialization cross-check only. Browser rendering validation is performed by parent/renderer agent."
+}

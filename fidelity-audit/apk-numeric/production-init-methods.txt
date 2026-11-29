@@ -1,0 +1,221 @@
+
+### .FactoryAutoProduceController {'index': 37343, 'name': '.ctor', 'token': 100666303, 'nargs': 0, 'returnType': 33261, 'rva': 34055840, 'offset': 34039456}
+0x207a6a0 fmov v0.2s, #1.00000000 
+0x207a6a4 mov x1, xzr 
+0x207a6a8 mov w8, #0x3f000000 
+0x207a6ac mov w9, #0x3f800000 
+0x207a6b0 str w8, [x0, #0x174] 
+0x207a6b4 str w9, [x0, #0x40] 
+0x207a6b8 str w9, [x0, #0x80] 
+0x207a6bc str w9, [x0, #0x88] 
+0x207a6c0 str d0, [x0, #0x38] 
+0x207a6c4 str w9, [x0, #0x144] 
+0x207a6c8 str w9, [x0, #0x158] 
+0x207a6cc b #0x208515c .MasterController..ctor
+
+### .FactoryController {'index': 37357, 'name': 'Awake', 'token': 100666317, 'nargs': 0, 'returnType': 33261, 'rva': 34056120, 'offset': 34039736}
+0x207a7b8 str x30, [sp, #-0x40]! 
+0x207a7bc stp x24, x23, [sp, #0x10] 
+0x207a7c0 stp x22, x21, [sp, #0x20] 
+0x207a7c4 stp x20, x19, [sp, #0x30] 
+0x207a7c8 adrp x20, #0x4bf2000 
+0x207a7cc mov x19, x0 
+0x207a7d0 ldrb w8, [x20, #0x427] 
+0x207a7d4 tbnz w8, #0, #0x207a84c 
+0x207a7d8 adrp x0, #0x48db000 
+0x207a7dc ldr x0, [x0, #0x9c0] 
+0x207a7e0 bl #0x1daed30 
+0x207a7e4 adrp x0, #0x48d1000 
+0x207a7e8 ldr x0, [x0, #0x420] 
+0x207a7ec bl #0x1daed30 
+0x207a7f0 adrp x0, #0x48db000 
+0x207a7f4 ldr x0, [x0, #0x9c8] 
+0x207a7f8 bl #0x1daed30 
+0x207a7fc adrp x0, #0x48d1000 
+0x207a800 ldr x0, [x0, #0x298] 
+0x207a804 bl #0x1daed30 
+0x207a808 adrp x0, #0x48d1000 
+0x207a80c ldr x0, [x0, #0xa98] 
+0x207a810 bl #0x1daed30 
+0x207a814 adrp x0, #0x48db000 
+0x207a818 ldr x0, [x0, #0x270] 
+0x207a81c bl #0x1daed30 
+0x207a820 adrp x0, #0x48db000 
+0x207a824 ldr x0, [x0, #0x9d0] 
+0x207a828 bl #0x1daed30 
+0x207a82c adrp x0, #0x48d2000 
+0x207a830 ldr x0, [x0, #0xa0] 
+0x207a834 bl #0x1daed30 
+0x207a838 adrp x0, #0x48db000 
+0x207a83c ldr x0, [x0, #0x278] 
+0x207a840 bl #0x1daed30 
+0x207a844 mov w8, #1 
+0x207a848 strb w8, [x20, #0x427] 
+0x207a84c mov x0, x19 
+0x207a850 mov x1, xzr 
+0x207a854 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x207a858 cbz x0, #0x207aa68 
+0x207a85c adrp x22, #0x48db000 
+0x207a860 adrp x23, #0x48db000 
+0x207a864 adrp x24, #0x48db000 
+0x207a868 adrp x21, #0x48d1000 
+0x207a86c adrp x20, #0x48db000 
+0x207a870 ldr x22, [x22, #0x270] 
+0x207a874 ldr x23, [x23, #0x278] 
+0x207a878 ldr x24, [x24, #0x9d0] 
+0x207a87c ldr x21, [x21, #0x420] 
+0x207a880 ldr x20, [x20, #0x9c0] 
+0x207a884 mov x1, xzr 
+0x207a888 bl #0x4375888 UnityEngine.Object.get_name
+0x207a88c mov x1, xzr 
+0x207a890 bl #0x1f33f18 .GameManager.GetSaveKeyName
+0x207a894 mov x1, x0 
+0x207a898 str x0, [x19, #0x130] 
+0x207a89c add x0, x19, #0x130 
+0x207a8a0 bl #0x1daecd4 
+0x207a8a4 mov x0, xzr 
+0x207a8a8 bl #0x1f33c6c .GameManager.GetFileSaveName
+0x207a8ac mov x1, x0 
+0x207a8b0 str x0, [x19, #0x138] 
+0x207a8b4 add x0, x19, #0x138 
+0x207a8b8 bl #0x1daecd4 
+0x207a8bc ldr x8, [x19] 
+0x207a8c0 mov x0, x19 
+0x207a8c4 ldr x9, [x8, #0x218] 
+0x207a8c8 ldr x1, [x8, #0x220] 
+0x207a8cc blr x9 
+0x207a8d0 ldr x0, [x22] 
+0x207a8d4 mov x1, xzr 
+0x207a8d8 bl #0x42fa4b4 
+0x207a8dc ldr x8, [x23] 
+0x207a8e0 str w0, [x19, #0x148] 
+0x207a8e4 mov x1, xzr 
+0x207a8e8 mov x0, x8 
+0x207a8ec bl #0x42fa4b4 
+0x207a8f0 ldr x8, [x24] 
+0x207a8f4 str w0, [x19, #0x14c] 
+0x207a8f8 mov x1, xzr 
+0x207a8fc mov x0, x8 
+0x207a900 bl #0x42fa4b4 
+0x207a904 ldr x1, [x21] 
+0x207a908 str w0, [x19, #0x150] 
+0x207a90c mov x0, x19 
+0x207a910 bl #0x23d7464 
+0x207a914 mov x1, x0 
+0x207a918 mov x0, x19 
+0x207a91c str x1, [x0, #0xf8]! 
+0x207a920 bl #0x1daecd4 
+0x207a924 ldr x8, [x19] 
+0x207a928 mov x0, x19 
+0x207a92c ldr x9, [x8, #0x238] 
+0x207a930 ldr x1, [x8, #0x240] 
+0x207a934 blr x9 
+0x207a938 ldr s0, [x19, #0x154] 
+0x207a93c fmov s1, #1.00000000 
+0x207a940 ldr x8, [x19] 
+0x207a944 mov x0, x19 
+0x207a948 fcmp s0, #0.0 
+0x207a94c fcsel s0, s0, s1, gt 
+0x207a950 ldr s1, [x19, #0x80] 
+0x207a954 str s1, [x19, #0x84] 
+0x207a958 str s0, [x19, #0x8c] 
+0x207a95c ldr x9, [x8, #0x2c8] 
+0x207a960 ldr x1, [x8, #0x2d0] 
+0x207a964 blr x9 
+0x207a968 ldr x2, [x20] 
+0x207a96c mov x0, x19 
+0x207a970 mov w1, #1 
+0x207a974 bl #0x23d7810 
+0x207a978 mov x1, x0 
+0x207a97c str x0, [x19, #0x100] 
+0x207a980 add x0, x19, #0x100 
+0x207a984 bl #0x1daecd4 
+0x207a988 ldrb w8, [x19, #0xd8] 
+0x207a98c cbz w8, #0x207aa04 
+0x207a990 ldrb w8, [x19, #0xd9] 
+0x207a994 cbz w8, #0x207aa18 
+0x207a998 adrp x20, #0x48d1000 
+0x207a99c ldr x20, [x20, #0x298] 
+0x207a9a0 ldr x0, [x20] 
+0x207a9a4 ldr w8, [x0, #0xe4] 
+0x207a9a8 cbnz w8, #0x207a9b4 
+0x207a9ac bl #0x1daee80 
+0x207a9b0 ldr x0, [x20] 
+0x207a9b4 ldr x8, [x0, #0xb8] 
+0x207a9b8 ldr w8, [x8, #0x14] 
+0x207a9bc cmp w8, #1 
+0x207a9c0 b.eq #0x207aa04 
+0x207a9c4 ldr w9, [x0, #0xe4] 
+0x207a9c8 cbnz w9, #0x207a9dc 
+0x207a9cc bl #0x1daee80 
+0x207a9d0 ldr x0, [x20] 
+0x207a9d4 ldr x8, [x0, #0xb8] 
+0x207a9d8 ldr w8, [x8, #0x14] 
+0x207a9dc cmp w8, #2 
+0x207a9e0 b.eq #0x207aa04 
+0x207a9e4 ldr w9, [x0, #0xe4] 
+0x207a9e8 cbnz w9, #0x207a9fc 
+0x207a9ec bl #0x1daee80 
+0x207a9f0 ldr x8, [x20] 
+0x207a9f4 ldr x8, [x8, #0xb8] 
+0x207a9f8 ldr w8, [x8, #0x14] 
+0x207a9fc cmp w8, #4 
+0x207aa00 b.ne #0x207aa18 
+0x207aa04 ldp x20, x19, [sp, #0x30] 
+0x207aa08 ldp x22, x21, [sp, #0x20] 
+0x207aa0c ldp x24, x23, [sp, #0x10] 
+0x207aa10 ldr x30, [sp], #0x40 
+0x207aa14 ret  
+0x207aa18 adrp x8, #0x48d1000 
+0x207aa1c ldr x8, [x8, #0xa98] 
+0x207aa20 ldr x0, [x8] 
+0x207aa24 bl #0x1daef9c 
+0x207aa28 adrp x8, #0x48db000 
+0x207aa2c mov x1, x19 
+0x207aa30 mov x3, xzr 
+0x207aa34 ldr x8, [x8, #0x9c8] 
+0x207aa38 mov x20, x0 
+0x207aa3c ldr x2, [x8] 
+0x207aa40 bl #0x4385c5c UnityEngine.Events.UnityAction..ctor
+0x207aa44 adrp x8, #0x48d2000 
+0x207aa48 mov x1, x20 
+0x207aa4c ldr x8, [x8, #0xa0] 
+0x207aa50 ldp x20, x19, [sp, #0x30] 
+0x207aa54 ldp x22, x21, [sp, #0x20] 
+0x207aa58 ldp x24, x23, [sp, #0x10] 
+0x207aa5c ldr x0, [x8] 
+0x207aa60 ldr x30, [sp], #0x40 
+0x207aa64 b #0x206e0c0 .EventManager.StartListening
+0x207aa68 bl #0x1daefac 
+
+### .FactoryController {'index': 37359, 'name': 'OnExtraAwake', 'token': 100666319, 'nargs': 0, 'returnType': 33261, 'rva': 34056820, 'offset': 34040436}
+0x207aa74 ret  
+
+### .FactoryController {'index': 37416, 'name': '.ctor', 'token': 100666376, 'nargs': 0, 'returnType': 33261, 'rva': 34055888, 'offset': 34039504}
+0x207a6d0 fmov v0.2s, #1.00000000 
+0x207a6d4 mov x1, xzr 
+0x207a6d8 mov w8, #0x3f800000 
+0x207a6dc str w8, [x0, #0x40] 
+0x207a6e0 str w8, [x0, #0x80] 
+0x207a6e4 str w8, [x0, #0x88] 
+0x207a6e8 str w8, [x0, #0x144] 
+0x207a6ec str d0, [x0, #0x38] 
+0x207a6f0 str w8, [x0, #0x158] 
+0x207a6f4 b #0x208515c .MasterController..ctor
+
+### .FactoryInputProduceController {'index': 37447, 'name': 'OnExtraAwake', 'token': 100666407, 'nargs': 0, 'returnType': 33261, 'rva': 34063448, 'offset': 34047064}
+0x207c458 stp x30, x19, [sp, #-0x10]! 
+0x207c45c mov x19, x0 
+0x207c460 ldr x0, [x0, #0x1c8] 
+0x207c464 cbz x0, #0x207c490 
+0x207c468 mov x1, x19 
+0x207c46c str x19, [x0, #0x88]! 
+0x207c470 bl #0x1daecd4 
+0x207c474 ldr x8, [x19, #0x1c8] 
+0x207c478 cbz x8, #0x207c490 
+0x207c47c ldr w9, [x19, #0x1c0] 
+0x207c480 str wzr, [x8, #0xa8] 
+0x207c484 str w9, [x8, #0x78] 
+0x207c488 ldp x30, x19, [sp], #0x10 
+0x207c48c ret  
+0x207c490 bl #0x1daefac 

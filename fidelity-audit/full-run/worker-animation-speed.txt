@@ -1,0 +1,26 @@
+
+### .PlayerController {'index': 38144, 'name': 'SynchroniseSpeedAnimation', 'token': 100667104, 'nargs': 0, 'returnType': 33261, 'rva': 34184092, 'offset': 34167708}
+0x2099b9c str x30, [sp, #-0x20]! 
+0x2099ba0 stp x20, x19, [sp, #0x10] 
+0x2099ba4 adrp x20, #0x4bf2000 
+0x2099ba8 mov x19, x0 
+0x2099bac ldrb w8, [x20, #0x5a6] 
+0x2099bb0 tbnz w8, #0, #0x2099bc8 
+0x2099bb4 adrp x0, #0x48d2000 
+0x2099bb8 ldr x0, [x0, #0x388] 
+0x2099bbc bl #0x1daed30 
+0x2099bc0 mov w8, #1 
+0x2099bc4 strb w8, [x20, #0x5a6] 
+0x2099bc8 ldr x0, [x19, #0x50] 
+0x2099bcc cbz x0, #0x2099bf8 
+0x2099bd0 adrp x8, #0x48d2000 
+0x2099bd4 fmov s0, #23.00000000 
+0x2099bd8 ldr s1, [x19, #0x68] 
+0x2099bdc ldr x8, [x8, #0x388] 
+0x2099be0 ldp x20, x19, [sp, #0x10] 
+0x2099be4 mov x2, xzr 
+0x2099be8 ldr x1, [x8] 
+0x2099bec fdiv s0, s1, s0 
+0x2099bf0 ldr x30, [sp], #0x20 
+0x2099bf4 b #0x42f4ba8 
+0x2099bf8 bl #0x1daefac 

@@ -1,0 +1,65 @@
+
+### .PlayerHumanController {'index': 38366, 'name': '.ctor', 'token': 100667326, 'nargs': 0, 'returnType': 33261, 'rva': 34241580, 'offset': 34225196}
+0x20a7c2c str x30, [sp, #-0x20]! 
+0x20a7c30 stp x20, x19, [sp, #0x10] 
+0x20a7c34 mov w8, #0x4dd3 
+0x20a7c38 mov x10, #1 
+0x20a7c3c adrp x9, #0xb5c000 
+0x20a7c40 movk w8, #0xc21a, lsl #16 
+0x20a7c44 movk x10, #0x3f00, lsl #48 
+0x20a7c48 fmov v2.2s, #1.00000000 
+0x20a7c4c str w8, [x0, #0x2e0] 
+0x20a7c50 adrp x8, #0xb5c000 
+0x20a7c54 ldr d0, [x9, #0x700] 
+0x20a7c58 str x10, [x0, #0x2f0] 
+0x20a7c5c ldr d1, [x8, #8] 
+0x20a7c60 add x9, x0, #0x32c 
+0x20a7c64 mov x10, #0x3f8000003f800000 
+0x20a7c68 adrp x11, #0xbab000 
+0x20a7c6c str d0, [x0, #0x2e8] 
+0x20a7c70 str x10, [x9] 
+0x20a7c74 adrp x9, #0xbab000 
+0x20a7c78 ldr q0, [x11, #0xcc0] 
+0x20a7c7c str d1, [x0, #0x310] 
+0x20a7c80 ldr q1, [x9, #0xfa0] 
+0x20a7c84 adrp x9, #0xbab000 
+0x20a7c88 add x8, x0, #0x38c 
+0x20a7c8c str d2, [x0, #0x348] 
+0x20a7c90 ldr q2, [x9, #0xad0] 
+0x20a7c94 adrp x9, #0xbac000 
+0x20a7c98 stp q0, q1, [x8] 
+0x20a7c9c mov x19, x0 
+0x20a7ca0 ldr q0, [x9, #0x1f0] 
+0x20a7ca4 adrp x9, #0xb5c000 
+0x20a7ca8 add x20, x0, #0x578 
+0x20a7cac stp q2, q0, [x8, #0x20] 
+0x20a7cb0 ldr d0, [x9, #0x818] 
+0x20a7cb4 mov w8, #0x55 
+0x20a7cb8 movi d2, #0000000000000000 
+0x20a7cbc str w8, [x0, #0x3cc] 
+0x20a7cc0 adrp x8, #0xbab000 
+0x20a7cc4 str d0, [x0, #0x3d0] 
+0x20a7cc8 movi d0, #0000000000000000 
+0x20a7ccc ldr s1, [x8, #0x6cc] 
+0x20a7cd0 mov x0, xzr 
+0x20a7cd4 bl #0x435e930 UnityEngine.Quaternion.Internal_FromEulerRad
+0x20a7cd8 str s1, [x19, #0x4d0] 
+0x20a7cdc fmov v1.4s, #1.00000000 
+0x20a7ce0 adrp x8, #0xbab000 
+0x20a7ce4 str s0, [x19, #0x4cc] 
+0x20a7ce8 ldr q0, [x8, #0x950] 
+0x20a7cec mov w9, #1 
+0x20a7cf0 mov w8, #0x3f800000 
+0x20a7cf4 str s2, [x19, #0x4d4] 
+0x20a7cf8 mov x0, x19 
+0x20a7cfc str s3, [x19, #0x4d8] 
+0x20a7d00 str w9, [x19, #0x4f4] 
+0x20a7d04 str q0, [x20] 
+0x20a7d08 str xzr, [x19, #0x588] 
+0x20a7d0c stur q1, [x20, #0x2c] 
+0x20a7d10 str w8, [x19, #0x5b4] 
+0x20a7d14 str w8, [x19, #0x5c8] 
+0x20a7d18 strb w9, [x19, #0x5d4] 
+0x20a7d1c ldp x20, x19, [sp, #0x10] 
+0x20a7d20 ldr x30, [sp], #0x20 
+0x20a7d24 b #0x209bbf8 .PlayerController..ctor

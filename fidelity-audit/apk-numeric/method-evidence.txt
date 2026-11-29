@@ -1,0 +1,141 @@
+
+### .MyObject {'index': 35604, 'name': 'GetRewardAmount', 'token': 100664564, 'nargs': 0, 'returnType': 29047, 'rva': 33722896, 'offset': 33706512}
+0x2029210 ldr s0, [x0, #0x60] 
+0x2029214 ret  
+
+### .MyObjectManager {'index': 35643, 'name': 'GetObjectPrize', 'token': 100664603, 'nargs': 1, 'returnType': 29047, 'rva': 33730356, 'offset': 33713972}
+0x202af34 str x30, [sp, #-0x10]! 
+0x202af38 ldr x8, [x0, #0x20] 
+0x202af3c cbz x8, #0x202af64 
+0x202af40 ldr w9, [x8, #0x18] 
+0x202af44 cmp w9, w1 
+0x202af48 b.ls #0x202af68 
+0x202af4c add x8, x8, w1, sxtw #3 
+0x202af50 ldr x8, [x8, #0x20] 
+0x202af54 cbz x8, #0x202af64 
+0x202af58 ldr s0, [x8, #0x60] 
+0x202af5c ldr x30, [sp], #0x10 
+0x202af60 ret  
+0x202af64 bl #0x1daefac 
+0x202af68 bl #0x1daefb4 
+
+### .FactoryAutoProduceController {'index': 37342, 'name': 'Update', 'token': 100666302, 'nargs': 0, 'returnType': 33261, 'rva': 34055760, 'offset': 34039376}
+0x207a650 ldrb w8, [x0, #0x110] 
+0x207a654 cbz w8, #0x207a69c 
+0x207a658 str d8, [sp, #-0x20]! 
+0x207a65c stp x30, x19, [sp, #0x10] 
+0x207a660 mov x19, x0 
+0x207a664 ldr s8, [x0, #0x170] 
+0x207a668 mov x0, xzr 
+0x207a66c bl #0x437ad0c UnityEngine.Time.get_deltaTime
+0x207a670 fadd s0, s8, s0 
+0x207a674 ldr s1, [x19, #0x80] 
+0x207a678 fcmp s0, s1 
+0x207a67c str s0, [x19, #0x170] 
+0x207a680 b.lt #0x207a694 
+0x207a684 mov x0, x19 
+0x207a688 str wzr, [x19, #0x170] 
+0x207a68c bl #0x207a39c .FactoryAutoProduceController.FactoryProductionCycleFinished
+0x207a690 strb wzr, [x19, #0x110] 
+0x207a694 ldp x30, x19, [sp, #0x10] 
+0x207a698 ldr d8, [sp], #0x20 
+0x207a69c ret  
+
+### .FactoryController {'index': 37373, 'name': 'UpdateSpeed', 'token': 100666333, 'nargs': 0, 'returnType': 33261, 'rva': 34058024, 'offset': 34041640}
+0x207af28 stp x30, x19, [sp, #-0x10]! 
+0x207af2c ldr x8, [x0] 
+0x207af30 mov x19, x0 
+0x207af34 ldr x9, [x8, #0x2d8] 
+0x207af38 ldr x1, [x8, #0x2e0] 
+0x207af3c blr x9 
+0x207af40 ldrb w8, [x19, #0x140] 
+0x207af44 ldr s0, [x19, #0x84] 
+0x207af48 cbz w8, #0x207af5c 
+0x207af4c ldr s1, [x19, #0x144] 
+0x207af50 ldr s2, [x19, #0x88] 
+0x207af54 fmul s1, s1, s2 
+0x207af58 b #0x207af60 
+0x207af5c ldr s1, [x19, #0x88] 
+0x207af60 fdiv s0, s0, s1 
+0x207af64 fmov s1, #-1.00000000 
+0x207af68 ldr s2, [x19, #0x158] 
+0x207af6c fadd s1, s2, s1 
+0x207af70 fmov s2, #1.00000000 
+0x207af74 fsub s1, s2, s1 
+0x207af78 fmul s0, s0, s1 
+0x207af7c str s0, [x19, #0x80] 
+0x207af80 ldp x30, x19, [sp], #0x10 
+0x207af84 ret  
+
+### .FactoryController {'index': 37376, 'name': 'UpdateAnimatorAndProductionSpeed', 'token': 100666336, 'nargs': 0, 'returnType': 33261, 'rva': 34058344, 'offset': 34041960}
+0x207b068 ldr w8, [x0, #0x64] 
+0x207b06c fmov s0, #1.00000000 
+0x207b070 mov w9, #0x3f800000 
+0x207b074 str w9, [x0, #0x88] 
+0x207b078 sub w8, w8, #1 
+0x207b07c cmp w8, #3 
+0x207b080 b.hi #0x207b094 
+0x207b084 adrp x9, #0xbac000 
+0x207b088 add x9, x9, #0x710 
+0x207b08c ldr s0, [x9, w8, uxtw #2] 
+0x207b090 str s0, [x0, #0x88] 
+0x207b094 ldr s1, [x0, #0x90] 
+0x207b098 fcmp s1, #0.0 
+0x207b09c b.le #0x207b0ac 
+0x207b0a0 fmul s1, s1, s0 
+0x207b0a4 fadd s0, s0, s1 
+0x207b0a8 str s0, [x0, #0x88] 
+0x207b0ac b #0x207af28 .FactoryController.UpdateSpeed
+
+### .FactoryController {'index': 37399, 'name': 'GetFirstInput', 'token': 100666359, 'nargs': 0, 'returnType': 25834, 'rva': 34060732, 'offset': 34044348}
+0x207b9bc mov w0, #0x8d 
+0x207b9c0 ret  
+
+### .FactoryController {'index': 37405, 'name': 'CheckOnProductionOutputWhenStart', 'token': 100666365, 'nargs': 0, 'returnType': 33261, 'rva': 34061052, 'offset': 34044668}
+0x207bafc ldr w1, [x0, #0x128] 
+0x207bb00 cmp w1, #1 
+0x207bb04 b.lt #0x207bb0c 
+0x207bb08 b #0x2079958 .FactoryController.StartProductionManually
+0x207bb0c ret  
+
+### .FactoryInputProduceController {'index': 37482, 'name': 'Update', 'token': 100666442, 'nargs': 0, 'returnType': 33261, 'rva': 34072692, 'offset': 34056308}
+0x207e874 ldrb w8, [x0, #0x110] 
+0x207e878 cbz w8, #0x207e8cc 
+0x207e87c str d8, [sp, #-0x20]! 
+0x207e880 stp x30, x19, [sp, #0x10] 
+0x207e884 mov x19, x0 
+0x207e888 ldr s8, [x0, #0x1dc] 
+0x207e88c mov x0, xzr 
+0x207e890 bl #0x437ad0c UnityEngine.Time.get_deltaTime
+0x207e894 fadd s0, s8, s0 
+0x207e898 ldr s1, [x19, #0x80] 
+0x207e89c fcmp s0, s1 
+0x207e8a0 str s0, [x19, #0x1dc] 
+0x207e8a4 b.lt #0x207e8c4 
+0x207e8a8 ldr x8, [x19] 
+0x207e8ac mov x0, x19 
+0x207e8b0 str wzr, [x19, #0x1dc] 
+0x207e8b4 ldr x9, [x8, #0x458] 
+0x207e8b8 ldr x1, [x8, #0x460] 
+0x207e8bc blr x9 
+0x207e8c0 strb wzr, [x19, #0x110] 
+0x207e8c4 ldp x30, x19, [sp, #0x10] 
+0x207e8c8 ldr d8, [sp], #0x20 
+0x207e8cc ret  
+0x207e8d0 stp x30, x19, [sp, #-0x10]! 
+0x207e8d4 adrp x19, #0x4bf1000 
+0x207e8d8 ldrb w8, [x19, #0x4a0] 
+0x207e8dc cbnz w8, #0x207e8f4 
+0x207e8e0 adrp x0, #0x49f8000 
+0x207e8e4 add x0, x0, #0x980 
+0x207e8e8 bl #0x1daed30 
+0x207e8ec mov w8, #1 
+0x207e8f0 strb w8, [x19, #0x4a0] 
+0x207e8f4 adrp x8, #0x49f8000 
+0x207e8f8 add x8, x8, #0x980 
+0x207e8fc ldr x8, [x8] 
+0x207e900 ldr x8, [x8, #0xb8] 
+0x207e904 ldp s0, s1, [x8, #0xc] 
+0x207e908 ldr s2, [x8, #0x14] 
+0x207e90c ldp x30, x19, [sp], #0x10 
+0x207e910 ret  

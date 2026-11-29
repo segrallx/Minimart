@@ -1,0 +1,24 @@
+
+### __Funflare.Scripts.RemoteConfigsSO.RC_ImprovedUpgradesRemoteConfig {'index': 40215, 'name': 'get_DefaultValue', 'token': 100669175, 'nargs': 0, 'returnType': 27722, 'rva': 33008656, 'offset': 32992272}
+0x1f7ac10 ldr x0, [x0, #0x38] 
+0x1f7ac14 ret  
+
+### __Funflare.Scripts.RemoteConfigsSO.RC_ImprovedUpgradesRemoteConfig {'index': 40216, 'name': '.ctor', 'token': 100669176, 'nargs': 0, 'returnType': 33261, 'rva': 33008664, 'offset': 32992280}
+0x1f7ac18 stp x30, x21, [sp, #-0x20]! 
+0x1f7ac1c stp x20, x19, [sp, #0x10] 
+0x1f7ac20 adrp x20, #0x4bf1000 
+0x1f7ac24 adrp x21, #0x48d4000 
+0x1f7ac28 mov x19, x0 
+0x1f7ac2c ldrb w8, [x20, #0x97b] 
+0x1f7ac30 ldr x21, [x21, #0x78] 
+0x1f7ac34 tbnz w8, #0, #0x1f7ac4c 
+0x1f7ac38 adrp x0, #0x48d4000 
+0x1f7ac3c ldr x0, [x0, #0x78] 
+0x1f7ac40 bl #0x1daed30 
+0x1f7ac44 mov w8, #1 
+0x1f7ac48 strb w8, [x20, #0x97b] 
+0x1f7ac4c mov x0, x19 
+0x1f7ac50 ldp x20, x19, [sp, #0x10] 
+0x1f7ac54 ldr x1, [x21] 
+0x1f7ac58 ldp x30, x21, [sp], #0x20 
+0x1f7ac5c b #0x2d42f84 

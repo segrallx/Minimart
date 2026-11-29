@@ -1,0 +1,356 @@
+// @ts-nocheck
+import { Node, MeshRenderer } from 'cc';
+import { PosePlayback, smoothYaw } from '../AnimationPlayback';
+import {
+  characterRole,
+  customerUVs,
+  usesTrolley,
+  characterAction,
+  characterClipRate,
+  characterTransitionDuration,
+  carriedPlacement,
+  customerHat,
+} from '../CharacterPresentation';
+import {
+  visibleCustomerItems,
+  holdsCheckoutPackage,
+  transformPoint,
+} from '../CheckoutPresentation';
+import { AnimatedPart } from './AnimatedMesh';
+import { createShape } from './RenderPrimitives';
+import type { RenderAssets } from './RenderAssets';
+import type { RenderSpace } from './RenderSpace';
+import type { RenderableFactory } from './RenderableFactory';
+import type { PuffRenderer } from './PuffRenderer';
+
+/** 动态角色直接读取 Game 已应用场景编排的最终坐标，避免重复叠加设施位置差。 */
+export class ActorRenderer {
+  readonly actors = new Map<string, any>();
+
+  /** 连接角色素材、场景空间、物件工厂与脚步特效，供后续按模拟状态同步外观。 */
+  constructor(
+    readonly assets: RenderAssets,
+    readonly space: RenderSpace,
+    readonly factory: RenderableFactory,
+    readonly puffs: PuffRenderer,
+  ) {}
+
+  /** 汇总玩家、顾客与员工并同步存活角色，清理已离场实体及其动画资源。 */
+  sync(state: any, dt: number): void {
+    const entities = [
+      { ...state.player, id: 'player', role: 'player' },
+      ...state.customers.map(
+        /** 为顾客快照补齐渲染身份，不修改模拟中的顾客对象。 */
+        (entity: any) => ({ ...entity, role: 'customer' }),
+      ),
+      ...state.workers.map(
+        /** 为员工快照补齐渲染身份，以便按岗位选择角色外观。 */
+        (entity: any) => ({ ...entity, role: 'worker' }),
+      ),
+    ];
+
+    const live = new Set(
+      entities.map(
+        /** 把实体标识归一为字符串，统一判断哪些已有角色仍需保留。 */
+        (entity: any) => String(entity.id),
+      ),
+    );
+
+    for (const [id, actor] of this.actors)
+      if (!live.has(id)) {
+        this.destroyActor(actor);
+        this.actors.delete(id);
+      }
+
+    for (const entity of entities) this.syncActor(entity, state.time, dt);
+  }
+
+  /** 将角色局部持物点转换到当前世界位置，沿用角色平滑后的朝向。 */
+  actorPoint(actor: any, local: number[]) {
+    const p = actor.node.worldPosition;
+
+    return transformPoint(local, [p.x, p.y, p.z], 180 - (actor.yaw * 180) / Math.PI);
+  }
+
+  /** 把已取走的打包箱挂到原顾客箱子槽位，并恢复箱子自身的编排缩放。 */
+  mountCheckoutPackage(actor: any, node: any) {
+    const slot = this.assets.presentation.anchors.customer.box;
+
+    actor.node.addChild(node);
+    node.setPosition(...slot.position);
+    node.setRotationFromEuler(0, (Math.atan2(slot.matrix[2], slot.matrix[0]) * 180) / Math.PI, 0);
+    const scale = node.authoredScale;
+
+    node.setScale(scale?.x ?? 1, scale?.y ?? 1, scale?.z ?? 1);
+    actor.package = node;
+  }
+
+  /** 销毁角色节点及其身体、帽子的动态网格，释放离场角色占用的渲染资源。 */
+  destroyActor(a: any) {
+    a.node.active = false;
+    a.node.destroy();
+
+    a.renderers.forEach(
+      /** 逐个释放身体子网格持有的动态缓冲与轮廓资源。 */
+      (p) => p.part.destroy(),
+    );
+
+    a.hatMeshes?.forEach(
+      /** 释放帽子的独立动画网格，避免角色离场后配饰缓冲残留。 */
+      (p) => p.dynamic.destroy(),
+    );
+  }
+
+  /** 创建或更新单个角色的姿态、朝向、脚步特效、配饰及持物，不改模拟库存。 */
+  syncActor(e: any, time: number, dt: number) {
+    const id = String(e.id);
+    let a = this.actors.get(id);
+
+    if (!a) {
+      const role = characterRole(e);
+      const node = new Node('Original character ' + id);
+
+      this.space.root.addChild(node);
+
+      const renderers = [],
+        data = this.assets.characterData[role],
+        pose = new PosePlayback(data.clips);
+
+      data.topology.forEach(
+        /** 按原角色拓扑为每个网格分组建立渲染部件，保持采样网格索引对应。 */
+        (top: any, r: number) =>
+          top.submeshes.forEach(
+            /** 为当前子网格创建身体与轮廓渲染器，共用对应姿态缓冲并保留原材质坐标。 */
+            (indices: any) => {
+              const child = new Node('Original interpolated skinned mesh');
+
+              node.addChild(child);
+              const mr = child.addComponent(MeshRenderer);
+
+              mr.setMaterial(this.assets.characterMat, 0);
+              const outline = new Node('Original character silhouette');
+
+              node.addChild(outline);
+              const omr = outline.addComponent(MeshRenderer);
+
+              omr.setMaterial(this.assets.outlineMat, 0);
+
+              const part = new AnimatedPart(
+                mr,
+                omr,
+                {
+                  positions: pose.positions[r],
+                  normals: top.normals,
+                  uvs:
+                    e.role === 'customer'
+                      ? customerUVs(top.uv, this.assets.presentation.customerVariants, e.color)
+                      : top.uv,
+                  indices,
+                },
+                data.bounds[r],
+                0.085,
+                true,
+              );
+
+              renderers.push({ mr, omr, part, r });
+            },
+          ),
+      );
+
+      const carry = new Node('Carried original products');
+
+      node.addChild(carry);
+
+      a = {
+        node,
+        role,
+        renderers,
+        pose,
+        carry,
+        lastX: e.x,
+        lastZ: e.z,
+        yaw: e.yaw || 0,
+        moveHold: 0,
+        action: '',
+        clipTime: time + Number(id.replace(/\D/g, '') || 0) * 0.13,
+      };
+
+      this.actors.set(id, a);
+
+      // 接触阴影让脚部在原白色地面上仍清晰可辨。
+      const shadow = createShape(
+        'Contact shadow',
+        this.assets.coinMesh,
+        this.assets.shadowMat,
+        [0, 0.06, 0],
+        [1.9, 0.12, 1.3],
+      );
+
+      node.addChild(shadow);
+    }
+
+    const moved = Math.hypot(e.x - a.lastX, e.z - a.lastZ) > 0.002;
+
+    a.moveHold = moved ? 0.06 : Math.max(0, a.moveHold - dt);
+    const moving = moved || a.moveHold > 0;
+
+    a.lastX = e.x;
+    a.lastZ = e.z;
+
+    if (moved) {
+      a.dustClock = (a.dustClock || 0) + dt;
+      const interval = e.role === 'player' ? 0.08 : 0.18;
+
+      if (a.dustClock >= interval) {
+        a.dustClock = 0;
+
+        this.puffs.emitPuff(
+          e.x - Math.sin(e.yaw || 0) * 0.7,
+          0.24,
+          -e.z + Math.cos(e.yaw || 0) * 0.7,
+          e.role === 'player' ? 0.95 : 0.6,
+          e.role === 'player' ? 0.32 : 0.24,
+        );
+      }
+    } else a.dustClock = 0;
+
+    a.node.setPosition(e.x, e.y ?? 0, -e.z);
+    a.yaw = smoothYaw(a.yaw, e.yaw || 0, dt);
+    a.node.setRotationFromEuler(0, 180 - (a.yaw * 180) / Math.PI, 0);
+    const inventory = e.role === 'customer' ? visibleCustomerItems(e) : e.inventory || [];
+
+    e.checkoutCarryWhileFlying =
+      e.phase === 'checkout' &&
+      e.checkoutLastPackedAt != null &&
+      time - e.checkoutLastPackedAt < 0.5;
+
+    const usingTrolley = usesTrolley(e, !!a.trolley),
+      action = characterAction(e, moving, !!a.trolley);
+
+    if (a.action !== action) {
+      if (a.action && (!a.action.startsWith('Run') || !action.startsWith('Run'))) a.clipTime = 0;
+
+      a.action = action;
+    }
+
+    a.clipTime += dt * characterClipRate(e, action);
+    a.pose.transition = characterTransitionDuration(action);
+    a.pose.update(action, a.clipTime, dt);
+
+    a.renderers.forEach(
+      /** 将本帧身体姿态写入各自网格，确保不同子网格读取正确的顶点数组。 */
+      (pair) => pair.part.update(a.pose.positions[pair.r]),
+    );
+
+    if (e.role === 'customer') {
+      const hatKey = customerHat(e, this.assets.presentation);
+
+      if (hatKey && !a.hat) {
+        a.hat = new Node('Original animated customer hat');
+        a.node.addChild(a.hat);
+        a.hatKey = hatKey;
+        a.hatMeshes = [];
+        const asset = this.assets.accessories.assets[hatKey];
+
+        a.hatPose = new PosePlayback(asset.clips, true);
+
+        asset.submeshes.forEach(
+          /** 按帽子原始子网格和材质建立独立动画部件，使帽子跟随同一动作时间轴。 */
+          (part: any) => {
+            const child = new Node('hat');
+
+            a.hat.addChild(child);
+            const mr = child.addComponent(MeshRenderer);
+
+            mr.setMaterial(
+              this.assets.accessoryMaterials[part.material || asset.material] ||
+                this.assets.characterMat,
+              0,
+            );
+
+            const dynamic = new AnimatedPart(
+              mr,
+              null,
+              {
+                positions: a.hatPose.positions[0],
+                normals: asset.normals,
+                uvs: asset.uvs,
+                indices: part.indices,
+              },
+              asset.bounds,
+              0.045,
+            );
+
+            a.hatMeshes.push({ mr, part, dynamic });
+          },
+        );
+      }
+
+      if (a.hat) {
+        a.hatPose.transition = characterTransitionDuration(action);
+        a.hatPose.update(action, a.clipTime, dt);
+
+        a.hatMeshes.forEach(
+          /** 把本帧帽子姿态同步到所有帽子子网格，避免配饰与身体动作错帧。 */
+          (pair) => pair.dynamic.update(a.hatPose.positions[0]),
+        );
+      }
+
+      if (e.desired > 3 && !a.trolley) {
+        a.trolley = this.factory.accessory('trolley');
+        a.node.addChild(a.trolley);
+      }
+
+      if (a.trolley) {
+        a.trolley.active =
+          e.phase !== 'exit' &&
+          !['pickup', 'payment-wait', 'cash-flight', 'complete'].includes(e.checkoutPhase);
+
+        if (e.checkoutPhase !== 'closing') a.trolley.setScale(1, 1, 1);
+      }
+
+      if (
+        e.phase === 'exit' &&
+        (!e.checkoutPhase || e.checkoutPhase === 'complete') &&
+        (e.basket?.length || 0) &&
+        !a.package
+      ) {
+        a.package = this.factory.package();
+        this.factory.setPackageClosed(a.package, true);
+        this.mountCheckoutPackage(a, a.package);
+      }
+
+      if (a.package) a.package.active = holdsCheckoutPackage(e);
+    }
+
+    const signature = JSON.stringify([usingTrolley, inventory]);
+
+    a.carry.active = !(e.role === 'customer' && e.phase === 'exit');
+
+    if (a.signature !== signature) {
+      a.carry.destroyAllChildren();
+
+      inventory.forEach(
+        /** 按库存顺序重建可见货物，并放到对应手部或购物车堆叠槽位。 */
+        (p: any, i: number) => {
+          const n = this.factory.product(typeof p === 'string' ? p : p.product);
+
+          a.carry.addChild(n);
+          const placement = carriedPlacement(this.assets.presentation, a.role, i, usingTrolley);
+
+          n.setPosition(...placement.position);
+          n.setRotationFromEuler(0, placement.yaw, 0);
+        },
+      );
+
+      a.signature = signature;
+    }
+  }
+
+  /** 清理全部角色与索引，供场景卸载或重新载入时释放渲染资源。 */
+  destroy() {
+    for (const actor of this.actors.values()) this.destroyActor(actor);
+
+    this.actors.clear();
+  }
+}

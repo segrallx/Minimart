@@ -1,0 +1,1509 @@
+{
+  "CashierController": [
+    {
+      "name": "icon",
+      "offset": "0x30",
+      "typeIndex": 29298
+    },
+    {
+      "name": "<cashierIndex>k__BackingField",
+      "offset": "0x38",
+      "typeIndex": 23987
+    },
+    {
+      "name": "unlockForDesign",
+      "offset": "0x3c",
+      "typeIndex": 17221
+    },
+    {
+      "name": "navMeshObstacles",
+      "offset": "0x40",
+      "typeIndex": 14955
+    },
+    {
+      "name": "cashOnDeskForTesting",
+      "offset": "0x48",
+      "typeIndex": 23991
+    },
+    {
+      "name": "showArrowOnce",
+      "offset": "0x4c",
+      "typeIndex": 17221
+    },
+    {
+      "name": "isUnlocked",
+      "offset": "0x4d",
+      "typeIndex": 17221
+    },
+    {
+      "name": "arrowSlot",
+      "offset": "0x50",
+      "typeIndex": 32064
+    },
+    {
+      "name": "cashierSlot",
+      "offset": "0x58",
+      "typeIndex": 32064
+    },
+    {
+      "name": "thiefSlot",
+      "offset": "0x60",
+      "typeIndex": 32064
+    },
+    {
+      "name": "enableTriggerEvent",
+      "offset": "0x68",
+      "typeIndex": 17217
+    },
+    {
+      "name": "enableQueueTriggerEvent",
+      "offset": "0x69",
+      "typeIndex": 17217
+    },
+    {
+      "name": "triggerEventName",
+      "offset": "0x70",
+      "typeIndex": 29620
+    },
+    {
+      "name": "arrowTransform",
+      "offset": "0x78",
+      "typeIndex": 32062
+    },
+    {
+      "name": "workerCashierInstance",
+      "offset": "0x80",
+      "typeIndex": 33466
+    },
+    {
+      "name": "cashAmountOnDesk",
+      "offset": "0x88",
+      "typeIndex": 23991
+    },
+    {
+      "name": "cashierQueueList",
+      "offset": "0x90",
+      "typeIndex": 15086
+    },
+    {
+      "name": "isCashierWorkerExisted",
+      "offset": "0x98",
+      "typeIndex": 17221
+    },
+    {
+      "name": "isCashierExisted",
+      "offset": "0x99",
+      "typeIndex": 17221
+    },
+    {
+      "name": "boostPS",
+      "offset": "0xa0",
+      "typeIndex": 26658
+    },
+    {
+      "name": "matCashOutputInstance",
+      "offset": "0xa8",
+      "typeIndex": 25180
+    },
+    {
+      "name": "originalScale",
+      "offset": "0xb0",
+      "typeIndex": 33075
+    },
+    {
+      "name": "<cashReadyToBeCollected>k__BackingField",
+      "offset": "0xbc",
+      "typeIndex": 17217
+    },
+    {
+      "name": "cashierMat",
+      "offset": "0xc0",
+      "typeIndex": 32064
+    },
+    {
+      "name": "boxTransformSlot",
+      "offset": "0xc8",
+      "typeIndex": 32064
+    },
+    {
+      "name": "boxPrefab",
+      "offset": "0xd0",
+      "typeIndex": 17275
+    },
+    {
+      "name": "boxInstance",
+      "offset": "0xd8",
+      "typeIndex": 17274
+    },
+    {
+      "name": "isPlayerAroundTheSphereCollider",
+      "offset": "0xe0",
+      "typeIndex": 17221
+    },
+    {
+      "name": "thiefSpawnSlot",
+      "offset": "0xe8",
+      "typeIndex": 32064
+    },
+    {
+      "name": "cashierModelTransform",
+      "offset": "0xf0",
+      "typeIndex": 32064
+    },
+    {
+      "name": "speedMultiplier",
+      "offset": "0xf8",
+      "typeIndex": 29052
+    },
+    {
+      "name": "currentSpeedMultiplier",
+      "offset": "0xfc",
+      "typeIndex": 29048
+    },
+    {
+      "name": "<customerAgentList>k__BackingField",
+      "offset": "0x100",
+      "typeIndex": 9773
+    },
+    {
+      "name": "_cashLimitOnDesk",
+      "offset": "0x108",
+      "typeIndex": 23996
+    },
+    {
+      "name": "timerToStartAskingPlayer",
+      "offset": "0x10c",
+      "typeIndex": 29052
+    },
+    {
+      "name": "saveKeyName",
+      "offset": "0x110",
+      "typeIndex": 29620
+    },
+    {
+      "name": "saveFileName",
+      "offset": "0x118",
+      "typeIndex": 29620
+    },
+    {
+      "name": "boxTransform",
+      "offset": "0x120",
+      "typeIndex": 32062
+    }
+  ],
+  "CustomerAgentController": [
+    {
+      "name": "customerManagerInstance",
+      "offset": "0x30",
+      "typeIndex": 18802
+    },
+    {
+      "name": "boostedPS",
+      "offset": "0x38",
+      "typeIndex": 26658
+    },
+    {
+      "name": "customerType",
+      "offset": "0x40",
+      "typeIndex": 18844
+    },
+    {
+      "name": "stickmanParentTransform",
+      "offset": "0x48",
+      "typeIndex": 32064
+    },
+    {
+      "name": "originalStickmanParentRotation",
+      "offset": "0x50",
+      "typeIndex": 33075
+    },
+    {
+      "name": "customerMeshList",
+      "offset": "0x60",
+      "typeIndex": 14932
+    },
+    {
+      "name": "smokePuffPrefab",
+      "offset": "0x68",
+      "typeIndex": 26658
+    },
+    {
+      "name": "skinnedMeshRenderer",
+      "offset": "0x70",
+      "typeIndex": 29109
+    },
+    {
+      "name": "hatMeshFilter",
+      "offset": "0x78",
+      "typeIndex": 25409
+    },
+    {
+      "name": "cashSlotTransform",
+      "offset": "0x80",
+      "typeIndex": 32064
+    },
+    {
+      "name": "boxTransformSlot",
+      "offset": "0x88",
+      "typeIndex": 32064
+    },
+    {
+      "name": "limitToCarryByHand",
+      "offset": "0x90",
+      "typeIndex": 23991
+    },
+    {
+      "name": "trolleyObj",
+      "offset": "0x98",
+      "typeIndex": 21424
+    },
+    {
+      "name": "shelfManagerInstance",
+      "offset": "0xa0",
+      "typeIndex": 28942
+    },
+    {
+      "name": "<queueSlotIndex>k__BackingField",
+      "offset": "0xa8",
+      "typeIndex": 23987
+    },
+    {
+      "name": "hasReachedDestination",
+      "offset": "0xac",
+      "typeIndex": 17221
+    },
+    {
+      "name": "isLookingAtShelf",
+      "offset": "0xad",
+      "typeIndex": 17221
+    },
+    {
+      "name": "velocitySqrMag",
+      "offset": "0xb0",
+      "typeIndex": 29052
+    },
+    {
+      "name": "matCustomer",
+      "offset": "0xb8",
+      "typeIndex": 25187
+    },
+    {
+      "name": "customerState",
+      "offset": "0xc0",
+      "typeIndex": 18807
+    },
+    {
+      "name": "_navMeshAgent",
+      "offset": "0xc8",
+      "typeIndex": 25947
+    },
+    {
+      "name": "destinationTransform",
+      "offset": "0xd0",
+      "typeIndex": 32064
+    },
+    {
+      "name": "byHand",
+      "offset": "0xd8",
+      "typeIndex": 17217
+    },
+    {
+      "name": "cashierTransform",
+      "offset": "0xe0",
+      "typeIndex": 32062
+    },
+    {
+      "name": "cashierInstance",
+      "offset": "0xe8",
+      "typeIndex": 17654
+    },
+    {
+      "name": "cashObj",
+      "offset": "0xf0",
+      "typeIndex": 25828
+    },
+    {
+      "name": "demandMet",
+      "offset": "0xf8",
+      "typeIndex": 17221
+    },
+    {
+      "name": "animator",
+      "offset": "0x100",
+      "typeIndex": 16263
+    },
+    {
+      "name": "isWalking",
+      "offset": "0x108",
+      "typeIndex": 17221
+    },
+    {
+      "name": "isOnInputShelfMat",
+      "offset": "0x109",
+      "typeIndex": 17221
+    },
+    {
+      "name": "currentShelfInstance",
+      "offset": "0x110",
+      "typeIndex": 28932
+    },
+    {
+      "name": "matShelfInstance",
+      "offset": "0x118",
+      "typeIndex": 25222
+    },
+    {
+      "name": "currentPickUpRateForShelfMat",
+      "offset": "0x120",
+      "typeIndex": 29048
+    },
+    {
+      "name": "pickupRate",
+      "offset": "0x124",
+      "typeIndex": 29052
+    },
+    {
+      "name": "justStartedWalking",
+      "offset": "0x128",
+      "typeIndex": 17221
+    },
+    {
+      "name": "currentlyPickingObjectType",
+      "offset": "0x12c",
+      "typeIndex": 25837
+    },
+    {
+      "name": "isReadyToPay",
+      "offset": "0x130",
+      "typeIndex": 17221
+    },
+    {
+      "name": "isLookingAtCashier",
+      "offset": "0x131",
+      "typeIndex": 17221
+    },
+    {
+      "name": "smokePuffPS",
+      "offset": "0x138",
+      "typeIndex": 26655
+    },
+    {
+      "name": "shelfLookAtTransform",
+      "offset": "0x140",
+      "typeIndex": 32062
+    },
+    {
+      "name": "boxTransform",
+      "offset": "0x148",
+      "typeIndex": 32062
+    },
+    {
+      "name": "matCashOutputInstance",
+      "offset": "0x150",
+      "typeIndex": 25179
+    },
+    {
+      "name": "<customerIndexInShelf>k__BackingField",
+      "offset": "0x158",
+      "typeIndex": 23987
+    },
+    {
+      "name": "triggerWalkingCarry",
+      "offset": "0x15c",
+      "typeIndex": 23989
+    },
+    {
+      "name": "triggerWalking",
+      "offset": "0x160",
+      "typeIndex": 23989
+    },
+    {
+      "name": "triggerIdleCarry",
+      "offset": "0x164",
+      "typeIndex": 23989
+    },
+    {
+      "name": "triggerIdle",
+      "offset": "0x168",
+      "typeIndex": 23989
+    },
+    {
+      "name": "selfDestroyTime",
+      "offset": "0x16c",
+      "typeIndex": 29052
+    },
+    {
+      "name": "tempSlotShelfQueue",
+      "offset": "0x170",
+      "typeIndex": 29145
+    },
+    {
+      "name": "slotCashierQueue",
+      "offset": "0x178",
+      "typeIndex": 29134
+    },
+    {
+      "name": "direction",
+      "offset": "0x180",
+      "typeIndex": 33075
+    },
+    {
+      "name": "firstLocalPath",
+      "offset": "0x18c",
+      "typeIndex": 33075
+    },
+    {
+      "name": "pathArray",
+      "offset": "0x198",
+      "typeIndex": 15296
+    },
+    {
+      "name": "temp",
+      "offset": "0x1a0",
+      "typeIndex": 25826
+    },
+    {
+      "name": "_isPatienceTimerComplete",
+      "offset": "0x1a8",
+      "typeIndex": 17217
+    },
+    {
+      "name": "_isPatienceTimerInProgress",
+      "offset": "0x1a9",
+      "typeIndex": 17217
+    },
+    {
+      "name": "_waitTimerRoutine",
+      "offset": "0x1b0",
+      "typeIndex": 18632
+    },
+    {
+      "name": "_patienceTimerRoutine",
+      "offset": "0x1b8",
+      "typeIndex": 18632
+    }
+  ],
+  "CustomerManager": [
+    {
+      "name": "numberOfCustomerForTesting",
+      "offset": "0x20",
+      "typeIndex": 23991
+    },
+    {
+      "name": "customerPool",
+      "offset": "0x28",
+      "typeIndex": 18805
+    },
+    {
+      "name": "forCPIVideo",
+      "offset": "0x30",
+      "typeIndex": 17221
+    },
+    {
+      "name": "customerDemandPrefab",
+      "offset": "0x38",
+      "typeIndex": 18800
+    },
+    {
+      "name": "basicDemandUpToIndex",
+      "offset": "0x40",
+      "typeIndex": 23991
+    },
+    {
+      "name": "currentDemandIndex",
+      "offset": "0x44",
+      "typeIndex": 23991
+    },
+    {
+      "name": "cafeTile1",
+      "offset": "0x48",
+      "typeIndex": 29588
+    },
+    {
+      "name": "temporaryDemandIndex",
+      "offset": "0x50",
+      "typeIndex": 23991
+    },
+    {
+      "name": "startProceduralFromIndex",
+      "offset": "0x54",
+      "typeIndex": 23991
+    },
+    {
+      "name": "startCodeProceduralFromIndex",
+      "offset": "0x58",
+      "typeIndex": 23991
+    },
+    {
+      "name": "customerDemands",
+      "offset": "0x60",
+      "typeIndex": 14618
+    },
+    {
+      "name": "progressManagerInstance",
+      "offset": "0x68",
+      "typeIndex": 27276
+    },
+    {
+      "name": "shelfManagerInstance",
+      "offset": "0x70",
+      "typeIndex": 28944
+    },
+    {
+      "name": "currentNumberOfThiefAppeared",
+      "offset": "0x78",
+      "typeIndex": 23991
+    },
+    {
+      "name": "currentNumberOfCustomers",
+      "offset": "0x7c",
+      "typeIndex": 23991
+    },
+    {
+      "name": "currentNumberOfThiefUnlocked",
+      "offset": "0x80",
+      "typeIndex": 23991
+    },
+    {
+      "name": "currentNumberOfCarUnlocked",
+      "offset": "0x84",
+      "typeIndex": 23991
+    },
+    {
+      "name": "customerAgentObj",
+      "offset": "0x88",
+      "typeIndex": 21424
+    },
+    {
+      "name": "customerAgentVIPPrefab",
+      "offset": "0x90",
+      "typeIndex": 21421
+    },
+    {
+      "name": "allowVIPOnGame",
+      "offset": "0x98",
+      "typeIndex": 17221
+    },
+    {
+      "name": "currentVIPSpawnOnGame",
+      "offset": "0x9c",
+      "typeIndex": 23987
+    },
+    {
+      "name": "vipSpawnTimerMin",
+      "offset": "0xa0",
+      "typeIndex": 29052
+    },
+    {
+      "name": "vipSpawnTimerMax",
+      "offset": "0xa4",
+      "typeIndex": 29052
+    },
+    {
+      "name": "vipSpawnTimer",
+      "offset": "0xa8",
+      "typeIndex": 29048
+    },
+    {
+      "name": "currentVIPSpawnTimer",
+      "offset": "0xac",
+      "typeIndex": 29052
+    },
+    {
+      "name": "thiefProbabilty",
+      "offset": "0xb0",
+      "typeIndex": 29052
+    },
+    {
+      "name": "customerSpawnPointList",
+      "offset": "0xb8",
+      "typeIndex": 15240
+    },
+    {
+      "name": "customerSpawnPointCafe1List",
+      "offset": "0xc0",
+      "typeIndex": 15240
+    },
+    {
+      "name": "exitPointList",
+      "offset": "0xc8",
+      "typeIndex": 15240
+    },
+    {
+      "name": "carPoint",
+      "offset": "0xd0",
+      "typeIndex": 32064
+    },
+    {
+      "name": "thiefExitPointList",
+      "offset": "0xd8",
+      "typeIndex": 15240
+    },
+    {
+      "name": "numberOfCustomersWithDemandUnachieable",
+      "offset": "0xe0",
+      "typeIndex": 23991
+    },
+    {
+      "name": "maxPercetageOfDemandUnachievable",
+      "offset": "0xe4",
+      "typeIndex": 29052
+    },
+    {
+      "name": "allowBoostedCustomer",
+      "offset": "0xe8",
+      "typeIndex": 17217
+    },
+    {
+      "name": "storeSales",
+      "offset": "0xec",
+      "typeIndex": 23991
+    },
+    {
+      "name": "numberOfItemsSold",
+      "offset": "0xf0",
+      "typeIndex": 23991
+    },
+    {
+      "name": "currentObjectTypeDemand",
+      "offset": "0xf8",
+      "typeIndex": 9996
+    },
+    {
+      "name": "currentObjectTypeDemandQuota",
+      "offset": "0x100",
+      "typeIndex": 9996
+    },
+    {
+      "name": "playerHumanInstance",
+      "offset": "0x108",
+      "typeIndex": 26974
+    },
+    {
+      "name": "thiefPrefab",
+      "offset": "0x110",
+      "typeIndex": 31809
+    },
+    {
+      "name": "carAgentPrefab",
+      "offset": "0x118",
+      "typeIndex": 17620
+    },
+    {
+      "name": "saveKeyName",
+      "offset": "0x120",
+      "typeIndex": 29620
+    },
+    {
+      "name": "saveFileName",
+      "offset": "0x128",
+      "typeIndex": 29620
+    },
+    {
+      "name": "thiefSpawnTimer",
+      "offset": "0x130",
+      "typeIndex": 29052
+    },
+    {
+      "name": "currentThiefSpawnTimer",
+      "offset": "0x134",
+      "typeIndex": 29052
+    },
+    {
+      "name": "cheatForceSpawnThief",
+      "offset": "0x138",
+      "typeIndex": 17221
+    },
+    {
+      "name": "cashierList",
+      "offset": "0x140",
+      "typeIndex": 14536
+    },
+    {
+      "name": "currentThiefSpawnedOnGame",
+      "offset": "0x148",
+      "typeIndex": 23991
+    },
+    {
+      "name": "hasCopiedAcrossObjectSold",
+      "offset": "0x14c",
+      "typeIndex": 17221
+    },
+    {
+      "name": "<phoneOrderSpawnSceneType>k__BackingField",
+      "offset": "0x150",
+      "typeIndex": 25840
+    },
+    {
+      "name": "phoneOrderExpiryDateTimeString",
+      "offset": "0x158",
+      "typeIndex": 29620
+    },
+    {
+      "name": "<carAgentInstance>k__BackingField",
+      "offset": "0x160",
+      "typeIndex": 17619
+    },
+    {
+      "name": "currentCarSpawnedOnGame",
+      "offset": "0x168",
+      "typeIndex": 23987
+    },
+    {
+      "name": "carSpawnTimerMin",
+      "offset": "0x16c",
+      "typeIndex": 29048
+    },
+    {
+      "name": "carSpawnTimerMax",
+      "offset": "0x170",
+      "typeIndex": 29048
+    },
+    {
+      "name": "carSpawnTimer",
+      "offset": "0x174",
+      "typeIndex": 29048
+    },
+    {
+      "name": "currentCarSpawnTimer",
+      "offset": "0x178",
+      "typeIndex": 29052
+    },
+    {
+      "name": "numberOfCustomerServed",
+      "offset": "0x17c",
+      "typeIndex": 23987
+    },
+    {
+      "name": "objectTypeList",
+      "offset": "0x180",
+      "typeIndex": 10089
+    },
+    {
+      "name": "objectTypeReqList",
+      "offset": "0x188",
+      "typeIndex": 9996
+    },
+    {
+      "name": "_failedRequests",
+      "offset": "0x190",
+      "typeIndex": 5444
+    },
+    {
+      "name": "thiefTemp",
+      "offset": "0x198",
+      "typeIndex": 31808
+    }
+  ],
+  "PlayerController": [
+    {
+      "name": "workerName",
+      "offset": "0x30",
+      "typeIndex": 29624
+    },
+    {
+      "name": "workerStackSpriteIcon",
+      "offset": "0x38",
+      "typeIndex": 29298
+    },
+    {
+      "name": "<workerType>k__BackingField",
+      "offset": "0x40",
+      "typeIndex": 33473
+    },
+    {
+      "name": "workerPriceForUpgrade",
+      "offset": "0x44",
+      "typeIndex": 23989
+    },
+    {
+      "name": "rankRequirementForUpgrade",
+      "offset": "0x48",
+      "typeIndex": 14854
+    },
+    {
+      "name": "animator",
+      "offset": "0x50",
+      "typeIndex": 16263
+    },
+    {
+      "name": "currentStackLevel",
+      "offset": "0x58",
+      "typeIndex": 23991
+    },
+    {
+      "name": "currentSpeedLevel",
+      "offset": "0x5c",
+      "typeIndex": 23991
+    },
+    {
+      "name": "navMeshAgent",
+      "offset": "0x60",
+      "typeIndex": 25947
+    },
+    {
+      "name": "finalSpeed",
+      "offset": "0x68",
+      "typeIndex": 29050
+    },
+    {
+      "name": "boosterSpeed",
+      "offset": "0x6c",
+      "typeIndex": 29050
+    },
+    {
+      "name": "speed",
+      "offset": "0x70",
+      "typeIndex": 29052
+    },
+    {
+      "name": "baseSpeed",
+      "offset": "0x74",
+      "typeIndex": 29050
+    },
+    {
+      "name": "speedMultiplier",
+      "offset": "0x78",
+      "typeIndex": 29050
+    },
+    {
+      "name": "vehicleTransform",
+      "offset": "0x80",
+      "typeIndex": 32064
+    },
+    {
+      "name": "isCarrying",
+      "offset": "0x88",
+      "typeIndex": 17219
+    },
+    {
+      "name": "carryingLimit",
+      "offset": "0x8c",
+      "typeIndex": 23989
+    },
+    {
+      "name": "matInputControllerList",
+      "offset": "0x90",
+      "typeIndex": 10052
+    },
+    {
+      "name": "matOutputControllerList",
+      "offset": "0x98",
+      "typeIndex": 10053
+    },
+    {
+      "name": "direction",
+      "offset": "0xa0",
+      "typeIndex": 33077
+    },
+    {
+      "name": "carryingSlotTransform",
+      "offset": "0xb0",
+      "typeIndex": 32064
+    },
+    {
+      "name": "currentObjectType",
+      "offset": "0xb8",
+      "typeIndex": 25836
+    },
+    {
+      "name": "carryingObjectList",
+      "offset": "0xc0",
+      "typeIndex": 10086
+    },
+    {
+      "name": "carryingCount",
+      "offset": "0xc8",
+      "typeIndex": 23989
+    },
+    {
+      "name": "previousHeightObject",
+      "offset": "0xcc",
+      "typeIndex": 29050
+    },
+    {
+      "name": "currentMatInputInstance",
+      "offset": "0xd0",
+      "typeIndex": 25183
+    },
+    {
+      "name": "currentMatOutputInstance",
+      "offset": "0xd8",
+      "typeIndex": 25198
+    },
+    {
+      "name": "cashDropOfffMultiplier",
+      "offset": "0xe0",
+      "typeIndex": 29050
+    },
+    {
+      "name": "maxTransform",
+      "offset": "0xe8",
+      "typeIndex": 32063
+    },
+    {
+      "name": "maxSlotTransform",
+      "offset": "0xf0",
+      "typeIndex": 32064
+    },
+    {
+      "name": "upgradeTextSlotTransform",
+      "offset": "0xf8",
+      "typeIndex": 32064
+    },
+    {
+      "name": "_isWalking",
+      "offset": "0x100",
+      "typeIndex": 17217
+    },
+    {
+      "name": "isPickingUpAnimating",
+      "offset": "0x101",
+      "typeIndex": 17219
+    },
+    {
+      "name": "isDroppingOffObjects",
+      "offset": "0x102",
+      "typeIndex": 17219
+    },
+    {
+      "name": "released",
+      "offset": "0x103",
+      "typeIndex": 17219
+    },
+    {
+      "name": "isOnInputMat",
+      "offset": "0x104",
+      "typeIndex": 17219
+    },
+    {
+      "name": "isOnOutputMat",
+      "offset": "0x105",
+      "typeIndex": 17219
+    },
+    {
+      "name": "isOnInputCashMat",
+      "offset": "0x106",
+      "typeIndex": 17219
+    },
+    {
+      "name": "isOnOutputCashMat",
+      "offset": "0x107",
+      "typeIndex": 17219
+    },
+    {
+      "name": "speedBeforeBoost",
+      "offset": "0x108",
+      "typeIndex": 29050
+    },
+    {
+      "name": "cashDelayDropOff",
+      "offset": "0x10c",
+      "typeIndex": 29052
+    },
+    {
+      "name": "cashDropOffRate",
+      "offset": "0x110",
+      "typeIndex": 29052
+    },
+    {
+      "name": "cashPickUpRate",
+      "offset": "0x114",
+      "typeIndex": 29052
+    },
+    {
+      "name": "dropOffRate",
+      "offset": "0x118",
+      "typeIndex": 29052
+    },
+    {
+      "name": "pickupRate",
+      "offset": "0x11c",
+      "typeIndex": 29052
+    },
+    {
+      "name": "cashDropOffMultiplyOneSecondBy",
+      "offset": "0x120",
+      "typeIndex": 29052
+    },
+    {
+      "name": "currentCashDelayDropOff",
+      "offset": "0x124",
+      "typeIndex": 29050
+    },
+    {
+      "name": "currentDropOffRateForInputMat",
+      "offset": "0x128",
+      "typeIndex": 29050
+    },
+    {
+      "name": "currentDropOffRateForCash",
+      "offset": "0x12c",
+      "typeIndex": 29050
+    },
+    {
+      "name": "currentPickUpRateForOutputMat",
+      "offset": "0x130",
+      "typeIndex": 29050
+    },
+    {
+      "name": "currentPickUpRateForCash",
+      "offset": "0x134",
+      "typeIndex": 29052
+    },
+    {
+      "name": "upgradePS",
+      "offset": "0x138",
+      "typeIndex": 26658
+    },
+    {
+      "name": "boostedPS",
+      "offset": "0x140",
+      "typeIndex": 26658
+    },
+    {
+      "name": "isChasingThiefMode",
+      "offset": "0x148",
+      "typeIndex": 17221
+    },
+    {
+      "name": "saveKeyName",
+      "offset": "0x150",
+      "typeIndex": 29622
+    },
+    {
+      "name": "_isBoosterOn",
+      "offset": "0x158",
+      "typeIndex": 17219
+    },
+    {
+      "name": "boosterTimer",
+      "offset": "0x15c",
+      "typeIndex": 29050
+    },
+    {
+      "name": "boosterInitialTimer",
+      "offset": "0x160",
+      "typeIndex": 29050
+    },
+    {
+      "name": "upgradeSpeedTextObj",
+      "offset": "0x168",
+      "typeIndex": 21423
+    },
+    {
+      "name": "upgradeCarryTextObj",
+      "offset": "0x170",
+      "typeIndex": 21423
+    },
+    {
+      "name": "justUpgradeType",
+      "offset": "0x178",
+      "typeIndex": 32784
+    },
+    {
+      "name": "upgradeTextTimer",
+      "offset": "0x17c",
+      "typeIndex": 29048
+    },
+    {
+      "name": "currentUpgradeTextTimer",
+      "offset": "0x180",
+      "typeIndex": 29050
+    },
+    {
+      "name": "pickUpObjectController",
+      "offset": "0x188",
+      "typeIndex": 25827
+    },
+    {
+      "name": "shouldUpdateMaxLocation",
+      "offset": "0x190",
+      "typeIndex": 17219
+    },
+    {
+      "name": "_boolIsWalking",
+      "offset": "0x194",
+      "typeIndex": 23987
+    },
+    {
+      "name": "_boolIsCarrying",
+      "offset": "0x198",
+      "typeIndex": 23987
+    },
+    {
+      "name": "_boolIsIdle",
+      "offset": "0x19c",
+      "typeIndex": 23987
+    },
+    {
+      "name": "triggerWalkingCarry",
+      "offset": "0x1a0",
+      "typeIndex": 23989
+    },
+    {
+      "name": "triggerWalking",
+      "offset": "0x1a4",
+      "typeIndex": 23989
+    },
+    {
+      "name": "triggerIdleCarry",
+      "offset": "0x1a8",
+      "typeIndex": 23989
+    },
+    {
+      "name": "triggerIdle",
+      "offset": "0x1ac",
+      "typeIndex": 23989
+    },
+    {
+      "name": "categoryBD",
+      "offset": "0x1b0",
+      "typeIndex": 29648
+    },
+    {
+      "name": "enterTempMatController",
+      "offset": "0x1b8",
+      "typeIndex": 25182
+    },
+    {
+      "name": "enterMatOutput",
+      "offset": "0x1c0",
+      "typeIndex": 25197
+    },
+    {
+      "name": "triggerExitMatOutputController",
+      "offset": "0x1c8",
+      "typeIndex": 25197
+    },
+    {
+      "name": "vectorOne",
+      "offset": "0x1d0",
+      "typeIndex": 33077
+    },
+    {
+      "name": "vectorScaleUp",
+      "offset": "0x1dc",
+      "typeIndex": 33077
+    }
+  ],
+  "PlayerWorkerAgentController": [
+    {
+      "name": "workerSection",
+      "offset": "0x1e8",
+      "typeIndex": 23991
+    },
+    {
+      "name": "responsibleObjectTypeList",
+      "offset": "0x1f0",
+      "typeIndex": 14949
+    },
+    {
+      "name": "<isWorkerPaused>k__BackingField",
+      "offset": "0x1f8",
+      "typeIndex": 17217
+    },
+    {
+      "name": "workerSpawnPointTransform",
+      "offset": "0x200",
+      "typeIndex": 32064
+    },
+    {
+      "name": "<workerIndex>k__BackingField",
+      "offset": "0x208",
+      "typeIndex": 23987
+    },
+    {
+      "name": "myCurrentState",
+      "offset": "0x20c",
+      "typeIndex": 33470
+    },
+    {
+      "name": "myRenderer",
+      "offset": "0x210",
+      "typeIndex": 28013
+    },
+    {
+      "name": "pickingUpPlace",
+      "offset": "0x218",
+      "typeIndex": 32063
+    },
+    {
+      "name": "droppingOffPlace",
+      "offset": "0x220",
+      "typeIndex": 32063
+    },
+    {
+      "name": "shouldStopMoving",
+      "offset": "0x228",
+      "typeIndex": 17219
+    },
+    {
+      "name": "targetPos",
+      "offset": "0x22c",
+      "typeIndex": 33077
+    },
+    {
+      "name": "pauseAfterCompletingJob",
+      "offset": "0x238",
+      "typeIndex": 29052
+    },
+    {
+      "name": "agentCurrentObjectType",
+      "offset": "0x23c",
+      "typeIndex": 25837
+    },
+    {
+      "name": "agentToAllowOnObjectType",
+      "offset": "0x240",
+      "typeIndex": 25837
+    },
+    {
+      "name": "shelfManagerInstance",
+      "offset": "0x248",
+      "typeIndex": 28943
+    },
+    {
+      "name": "progressManagerInstance",
+      "offset": "0x250",
+      "typeIndex": 27275
+    },
+    {
+      "name": "maxStuckTimer",
+      "offset": "0x258",
+      "typeIndex": 29050
+    },
+    {
+      "name": "maxIdleTimer",
+      "offset": "0x25c",
+      "typeIndex": 29050
+    },
+    {
+      "name": "stuckTimer",
+      "offset": "0x260",
+      "typeIndex": 29050
+    },
+    {
+      "name": "isUnlocked",
+      "offset": "0x264",
+      "typeIndex": 17221
+    },
+    {
+      "name": "isIdle",
+      "offset": "0x265",
+      "typeIndex": 17219
+    },
+    {
+      "name": "currentIdleTimer",
+      "offset": "0x268",
+      "typeIndex": 29050
+    },
+    {
+      "name": "waitTimerBeforeCheckingForPickUpAgain",
+      "offset": "0x26c",
+      "typeIndex": 29048
+    },
+    {
+      "name": "helpObjectTypeList",
+      "offset": "0x270",
+      "typeIndex": 10090
+    },
+    {
+      "name": "isIdleAnim",
+      "offset": "0x278",
+      "typeIndex": 17219
+    },
+    {
+      "name": "shelfList",
+      "offset": "0x280",
+      "typeIndex": 15063
+    },
+    {
+      "name": "factorySourceList",
+      "offset": "0x288",
+      "typeIndex": 14713
+    },
+    {
+      "name": "availableFactoryList",
+      "offset": "0x290",
+      "typeIndex": 9829
+    },
+    {
+      "name": "pickupIndex",
+      "offset": "0x298",
+      "typeIndex": 23987
+    },
+    {
+      "name": "factoryToPickUpFrom",
+      "offset": "0x2a0",
+      "typeIndex": 20884
+    },
+    {
+      "name": "shelfToDropOff",
+      "offset": "0x2a8",
+      "typeIndex": 28933
+    },
+    {
+      "name": "readyToStartDetectingDistance",
+      "offset": "0x2b0",
+      "typeIndex": 17217
+    },
+    {
+      "name": "justStartedWalking",
+      "offset": "0x2b1",
+      "typeIndex": 17219
+    },
+    {
+      "name": "saveFileName",
+      "offset": "0x2b8",
+      "typeIndex": 29622
+    },
+    {
+      "name": "restPosition",
+      "offset": "0x2c0",
+      "typeIndex": 32063
+    },
+    {
+      "name": "sourceObjDict",
+      "offset": "0x2c8",
+      "typeIndex": 5443
+    },
+    {
+      "name": "objectTypeResponsibilityList",
+      "offset": "0x2d0",
+      "typeIndex": 10090
+    },
+    {
+      "name": "iconResponsibilityList",
+      "offset": "0x2d8",
+      "typeIndex": 10276
+    },
+    {
+      "name": "myObjectType",
+      "offset": "0x2e0",
+      "typeIndex": 25835
+    },
+    {
+      "name": "tempFactory",
+      "offset": "0x2e8",
+      "typeIndex": 20883
+    },
+    {
+      "name": "matInputInstance",
+      "offset": "0x2f0",
+      "typeIndex": 25183
+    },
+    {
+      "name": "categoryBD",
+      "offset": "0x2f8",
+      "typeIndex": 29648
+    },
+    {
+      "name": "trashBin",
+      "offset": "0x300",
+      "typeIndex": 32108
+    },
+    {
+      "name": "matOutputInstance",
+      "offset": "0x308",
+      "typeIndex": 25198
+    },
+    {
+      "name": "tempObj",
+      "offset": "0x310",
+      "typeIndex": 25826
+    }
+  ],
+  "WorkerCashierController": [
+    {
+      "name": "cashierInstance",
+      "offset": "0x30",
+      "typeIndex": 17655
+    },
+    {
+      "name": "workerSpawnPointTransform",
+      "offset": "0x38",
+      "typeIndex": 32064
+    },
+    {
+      "name": "animator",
+      "offset": "0x40",
+      "typeIndex": 16263
+    },
+    {
+      "name": "_navMeshAgent",
+      "offset": "0x48",
+      "typeIndex": 25946
+    },
+    {
+      "name": "hasReachedDestination",
+      "offset": "0x50",
+      "typeIndex": 17217
+    },
+    {
+      "name": "justStartedWalking",
+      "offset": "0x51",
+      "typeIndex": 17217
+    },
+    {
+      "name": "isUnlocked",
+      "offset": "0x52",
+      "typeIndex": 17221
+    },
+    {
+      "name": "_saveKeyName",
+      "offset": "0x58",
+      "typeIndex": 29620
+    },
+    {
+      "name": "saveFileName",
+      "offset": "0x60",
+      "typeIndex": 29620
+    },
+    {
+      "name": "boostedPS",
+      "offset": "0x68",
+      "typeIndex": 26658
+    },
+    {
+      "name": "_speedBeforeBoost",
+      "offset": "0x70",
+      "typeIndex": 29048
+    },
+    {
+      "name": "isBoosterOn",
+      "offset": "0x74",
+      "typeIndex": 17219
+    },
+    {
+      "name": "_triggerWorkingCashier",
+      "offset": "0x78",
+      "typeIndex": 23987
+    },
+    {
+      "name": "_triggerWalking",
+      "offset": "0x7c",
+      "typeIndex": 23987
+    },
+    {
+      "name": "_triggerIdle",
+      "offset": "0x80",
+      "typeIndex": 23987
+    },
+    {
+      "name": "_cashierState",
+      "offset": "0x84",
+      "typeIndex": 17657
+    },
+    {
+      "name": "pickupRate",
+      "offset": "0x88",
+      "typeIndex": 29052
+    },
+    {
+      "name": "dropOffRate",
+      "offset": "0x8c",
+      "typeIndex": 29052
+    }
+  ]
+}

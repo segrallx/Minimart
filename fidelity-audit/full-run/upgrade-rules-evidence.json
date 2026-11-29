@@ -1,0 +1,259 @@
+{
+  "source": "com.KisekiGames.smart 1.89.5 APK ARM64 and level1 serialized objects; video not used for numeric derivation",
+  "libSha256": "cc1f53c9e3f45c6b7a1b2744fef99b7a86487b451e240f5497438d1fd24a6707",
+  "basePriceFlow": "MatActivateController.CheckIfUnlocked 0x20865f0 / ActivateObjects 0x2087f00 loads objectTypeReq@0x7c then calls MasterController virtual slot6 at0x198; overrides store workerPriceForUpgrade@0x44 / factoryPriceForUpgrade@0x198",
+  "virtualSlot6": {
+    "FactoryInputProduceController": {
+      "slot": 6,
+      "offset": "0x198",
+      "method": ".FactoryInputProduceController.UpdateUpgradePrice",
+      "rva": "0x207da5c"
+    },
+    "PlayerWorkerAgentController": {
+      "slot": 6,
+      "offset": "0x198",
+      "method": ".PlayerWorkerAgentController.UpdateUpgradePrice",
+      "rva": "0x20a9968"
+    }
+  },
+  "constants": {
+    "workerStackPriceFactors": [
+      1.2000000476837158,
+      1.5,
+      1.7999999523162842
+    ],
+    "workerSpeedPriceFactors": [
+      1.399999976158142,
+      1.7000000476837158,
+      2
+    ],
+    "factoryStackPriceFactors": [
+      1.600000023841858,
+      2.200000047683716
+    ],
+    "factorySpeedPriceFactors": [
+      1.7999999523162842,
+      2.0999999046325684,
+      2.4000000953674316,
+      3
+    ],
+    "factorySpeedMultipliers": [
+      1,
+      1.2000000476837158,
+      1.399999976158142,
+      1.600000023841858,
+      1.7999999523162842
+    ],
+    "workerSpeeds": [
+      9.0,
+      11.0,
+      13.0,
+      15
+    ]
+  },
+  "owners": {
+    "shelfA": {
+      "component": 24217,
+      "node": "Mat_Unlock_Worker_ShelfA",
+      "basePrice": 30,
+      "serializedOffset": 76,
+      "nativeField": "MatActivateController.objectTypeReq @ 0x7c",
+      "rawSha256": "e7804f17899747fd497c514daa6c1b2b1fc7456e356be7e907a35bb439d141c5",
+      "stackPrices": [
+        36,
+        45,
+        54
+      ],
+      "speedPrices": [
+        42,
+        51,
+        60
+      ]
+    },
+    "chicken2": {
+      "component": 24255,
+      "node": "Mat_Activate_Chicken2",
+      "basePrice": 50,
+      "serializedOffset": 76,
+      "nativeField": "MatActivateController.objectTypeReq @ 0x7c",
+      "rawSha256": "acde749c26f6352b0823a86dee81f0799eef41a113a5c4fc270be39480ac0721",
+      "stackPrices": [
+        80,
+        110
+      ],
+      "speedPrices": [
+        90,
+        105,
+        121,
+        150
+      ]
+    },
+    "farmerA": {
+      "component": 24259,
+      "node": "Mat_Unlock_Worker_FarmerA",
+      "basePrice": 315,
+      "serializedOffset": 76,
+      "nativeField": "MatActivateController.objectTypeReq @ 0x7c",
+      "rawSha256": "d4c8971048538f31c63d5f0d4aaae757777e9dba29e4198a9cd3d682fe8196ba",
+      "stackPrices": [
+        378,
+        473,
+        567
+      ],
+      "speedPrices": [
+        441,
+        536,
+        630
+      ]
+    },
+    "oven": {
+      "component": 24260,
+      "node": "Mat_Activate_Oven_Tabletop",
+      "basePrice": 500,
+      "serializedOffset": 76,
+      "nativeField": "MatActivateController.objectTypeReq @ 0x7c",
+      "rawSha256": "e6ae955c75defa48a66a5356b695e4272e4541703518cafac45982947b84d875",
+      "stackPrices": [
+        800,
+        1100
+      ],
+      "speedPrices": [
+        900,
+        1050,
+        1200,
+        1500
+      ]
+    },
+    "shelfB": {
+      "component": 24324,
+      "node": "Mat_Unlock_Worker_ShelfB",
+      "basePrice": 250,
+      "serializedOffset": 76,
+      "nativeField": "MatActivateController.objectTypeReq @ 0x7c",
+      "rawSha256": "4d583f810630ec10750467a2a0bb01ee4076700f4af0ea78a2403d87a28ca8ca",
+      "stackPrices": [
+        300,
+        375,
+        450
+      ],
+      "speedPrices": [
+        350,
+        425,
+        500
+      ]
+    },
+    "mill": {
+      "component": 24340,
+      "node": "Mat_Activate_WheatMill",
+      "basePrice": 160,
+      "serializedOffset": 76,
+      "nativeField": "MatActivateController.objectTypeReq @ 0x7c",
+      "rawSha256": "aaeb2402d577a65927e3e27467521fb624ceb0610f6cb9539f739fd057cbf2f8",
+      "stackPrices": [
+        256,
+        352
+      ],
+      "speedPrices": [
+        288,
+        336,
+        384,
+        480
+      ]
+    },
+    "chefA": {
+      "component": 24348,
+      "node": "Mat_Unlock_Worker_ChefA",
+      "basePrice": 750,
+      "serializedOffset": 76,
+      "nativeField": "MatActivateController.objectTypeReq @ 0x7c",
+      "rawSha256": "2be7a69fd7133bfdfdd0ceb736474e15d608375c791d8463e556c8e4e76faa02",
+      "stackPrices": [
+        901,
+        1125,
+        1350
+      ],
+      "speedPrices": [
+        1050,
+        1275,
+        1500
+      ]
+    },
+    "chicken1": {
+      "component": 24382,
+      "node": "Mat_Activate_Chicken",
+      "basePrice": 20,
+      "serializedOffset": 76,
+      "nativeField": "MatActivateController.objectTypeReq @ 0x7c",
+      "rawSha256": "1eee47b86c7c7cfe129afe58bdd35a3d7ba4305348fe6ae82d2f337a74ae8074",
+      "stackPrices": [
+        32,
+        44
+      ],
+      "speedPrices": [
+        36,
+        42,
+        48,
+        60
+      ]
+    },
+    "blender": {
+      "component": 24438,
+      "node": "Mat_Activate_Blender",
+      "basePrice": 25,
+      "serializedOffset": 76,
+      "nativeField": "MatActivateController.objectTypeReq @ 0x7c",
+      "rawSha256": "381a894dec437d1e6be3b52b95ea794426f623de515b46e3437b872c114eeb05",
+      "stackPrices": [
+        40,
+        55
+      ],
+      "speedPrices": [
+        45,
+        53,
+        61,
+        75
+      ]
+    },
+    "cow": {
+      "component": 24495,
+      "node": "Mat_Activate_Cow",
+      "basePrice": 370,
+      "serializedOffset": 76,
+      "nativeField": "MatActivateController.objectTypeReq @ 0x7c",
+      "rawSha256": "642f769344c9d08ea5996bc45ec45759d0e67025b4e93e8cddc965b1a7682a6e",
+      "stackPrices": [
+        592,
+        814
+      ],
+      "speedPrices": [
+        666,
+        777,
+        889,
+        1110
+      ]
+    }
+  },
+  "limits": {
+    "workerStack": 3,
+    "workerSpeed": 3,
+    "factoryStack": 2,
+    "factorySpeed": 4
+  },
+  "capacityLevels": {
+    "worker": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "factory": [
+      4,
+      6,
+      8
+    ]
+  },
+  "menuNextBranch": "equal stack/speed levels -> speed; otherwise stack; maxed branch falls back to the other; FactorySlotUI/WorkerSlotUI.GetCashPrice and UpgradeItem",
+  "priceArithmetic": "SCVTF float32, FMUL float32, FRINTP/FCVTPS ceiling; no epsilon",
+  "gate": "Owner must be unlocked. Default improved menu does not call legacy AbleToUpgradeBasedOnRank; package StarPath disabled.",
+  "excluded": "ads/coupons/temporary boosts/remote overrides not enabled"
+}

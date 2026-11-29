@@ -1,0 +1,735 @@
+[
+  {
+    "pathID": 24197,
+    "cls": "PlayerWorkerChefController",
+    "go": "_Worker_ChefA",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2206
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 49308237824
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "workerName": "Chef",
+      "workerStackSpriteIcon": {
+        "m_FileID": 5,
+        "m_PathID": 94
+      },
+      "rankRequirementForUpgrade": [],
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19441
+      },
+      "currentStackLevel": 0,
+      "currentSpeedLevel": 0,
+      "navMeshAgent": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speed": 9.0,
+      "vehicleTransform": {
+        "m_FileID": 0,
+        "m_PathID": 10587
+      },
+      "carryingSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 10588
+      },
+      "maxSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 11814
+      },
+      "upgradeTextSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 13279
+      },
+      "cashDelayDropOff": 1.0,
+      "cashDropOffRate": 0.5,
+      "cashPickUpRate": 0.10000000149011612,
+      "dropOffRate": 0.019999999552965164,
+      "pickupRate": 0.019999999552965164,
+      "cashDropOffMultiplyOneSecondBy": 1.0,
+      "currentPickUpRateForCash": 0.0,
+      "upgradePS": {
+        "m_FileID": 0,
+        "m_PathID": 19979
+      },
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 20061
+      },
+      "isChasingThiefMode": false,
+      "workerSection": 0,
+      "responsibleObjectTypeList": [],
+      "workerSpawnPointTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "myRenderer": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "pauseAfterCompletingJob": 0.5,
+      "agentCurrentObjectType": 0,
+      "agentToAllowOnObjectType": 0,
+      "isUnlocked": false,
+      "shelfList": [],
+      "factorySourceList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 28215
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 26649
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 28051
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 24624
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25675
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25678
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25651
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25661
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25662
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25670
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25657
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25672
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25644
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25663
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25649
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25662
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25210
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 28242
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25236
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25571
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 27066
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 27403
+        }
+      ],
+      "factoryDropOffList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 28242
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25210
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 27403
+        }
+      ],
+      "factoryToDropOff": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "pathID": 24198,
+    "cls": "PlayerWorkerFarmController",
+    "go": "_Worker_FarmerA",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 8397
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 6274678784
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "workerName": "Farmer",
+      "workerStackSpriteIcon": {
+        "m_FileID": 5,
+        "m_PathID": 104
+      },
+      "rankRequirementForUpgrade": [],
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19378
+      },
+      "currentStackLevel": 0,
+      "currentSpeedLevel": 0,
+      "navMeshAgent": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speed": 9.0,
+      "vehicleTransform": {
+        "m_FileID": 0,
+        "m_PathID": 15359
+      },
+      "carryingSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 15360
+      },
+      "maxSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 11405
+      },
+      "upgradeTextSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 10934
+      },
+      "cashDelayDropOff": 1.0,
+      "cashDropOffRate": 0.5,
+      "cashPickUpRate": 0.10000000149011612,
+      "dropOffRate": 0.019999999552965164,
+      "pickupRate": 0.019999999552965164,
+      "cashDropOffMultiplyOneSecondBy": 1.0,
+      "currentPickUpRateForCash": 0.0,
+      "upgradePS": {
+        "m_FileID": 0,
+        "m_PathID": 19940
+      },
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 19957
+      },
+      "isChasingThiefMode": false,
+      "workerSection": 0,
+      "responsibleObjectTypeList": [],
+      "workerSpawnPointTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "myRenderer": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "pauseAfterCompletingJob": 0.5,
+      "agentCurrentObjectType": 0,
+      "agentToAllowOnObjectType": 0,
+      "isUnlocked": false,
+      "shelfList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 24192
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 27719
+        }
+      ],
+      "factorySourceList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 28215
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 26649
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 28051
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 24624
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25657
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25672
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25644
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25663
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25649
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25662
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25670
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25656
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25675
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25678
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25651
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25661
+        }
+      ],
+      "factoryDropOffList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 25236
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25571
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 27066
+        }
+      ]
+    }
+  },
+  {
+    "pathID": 24199,
+    "cls": "PlayerWorkerAgentController",
+    "go": "_Worker_ShelfB",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2995
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 41137733632
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "workerName": "Shelver B",
+      "workerStackSpriteIcon": {
+        "m_FileID": 5,
+        "m_PathID": 110
+      },
+      "rankRequirementForUpgrade": [],
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19544
+      },
+      "currentStackLevel": 0,
+      "currentSpeedLevel": 0,
+      "navMeshAgent": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speed": 9.0,
+      "vehicleTransform": {
+        "m_FileID": 0,
+        "m_PathID": 11286
+      },
+      "carryingSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 11287
+      },
+      "maxSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 13466
+      },
+      "upgradeTextSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 10737
+      },
+      "cashDelayDropOff": 1.0,
+      "cashDropOffRate": 0.5,
+      "cashPickUpRate": 0.10000000149011612,
+      "dropOffRate": 0.019999999552965164,
+      "pickupRate": 0.019999999552965164,
+      "cashDropOffMultiplyOneSecondBy": 1.0,
+      "currentPickUpRateForCash": 0.0,
+      "upgradePS": {
+        "m_FileID": 0,
+        "m_PathID": 19975
+      },
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 19969
+      },
+      "isChasingThiefMode": false,
+      "workerSection": 0,
+      "responsibleObjectTypeList": [
+        76,
+        77,
+        74,
+        8,
+        59
+      ],
+      "workerSpawnPointTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "myRenderer": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "pauseAfterCompletingJob": 0.5,
+      "agentCurrentObjectType": 0,
+      "agentToAllowOnObjectType": 0,
+      "isUnlocked": false,
+      "shelfList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 24196
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 24193
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 27719
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 24195
+        }
+      ],
+      "factorySourceList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 25657
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25672
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25644
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25663
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25649
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25662
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25670
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25656
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25675
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25678
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25651
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25661
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 27066
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 27403
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25210
+        }
+      ]
+    }
+  },
+  {
+    "pathID": 24200,
+    "cls": "PlayerWorkerAgentController",
+    "go": "_Worker_ShelfA",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5262
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 41137733632
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "workerName": "Shelver A",
+      "workerStackSpriteIcon": {
+        "m_FileID": 5,
+        "m_PathID": 110
+      },
+      "rankRequirementForUpgrade": [],
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19384
+      },
+      "currentStackLevel": 0,
+      "currentSpeedLevel": 0,
+      "navMeshAgent": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speed": 9.0,
+      "vehicleTransform": {
+        "m_FileID": 0,
+        "m_PathID": 13114
+      },
+      "carryingSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 13116
+      },
+      "maxSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 12463
+      },
+      "upgradeTextSlotTransform": {
+        "m_FileID": 0,
+        "m_PathID": 15342
+      },
+      "cashDelayDropOff": 1.0,
+      "cashDropOffRate": 0.5,
+      "cashPickUpRate": 0.10000000149011612,
+      "dropOffRate": 0.019999999552965164,
+      "pickupRate": 0.019999999552965164,
+      "cashDropOffMultiplyOneSecondBy": 1.0,
+      "currentPickUpRateForCash": 0.0,
+      "upgradePS": {
+        "m_FileID": 0,
+        "m_PathID": 20001
+      },
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 20020
+      },
+      "isChasingThiefMode": false,
+      "workerSection": 0,
+      "responsibleObjectTypeList": [],
+      "workerSpawnPointTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "myRenderer": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "pauseAfterCompletingJob": 0.5,
+      "agentCurrentObjectType": 0,
+      "agentToAllowOnObjectType": 0,
+      "isUnlocked": false,
+      "shelfList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 24194
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 24192
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 24191
+        }
+      ],
+      "factorySourceList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 25236
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 25571
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 28242
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 28215
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 26649
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 28051
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 24624
+        }
+      ]
+    }
+  },
+  {
+    "pathID": 27565,
+    "cls": "WorkerCashierController",
+    "go": "_Worker_CashierB",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6747
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 57008979968
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "cashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 26058
+      },
+      "workerSpawnPointTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19440
+      },
+      "isUnlocked": false,
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 20037
+      },
+      "pickupRate": 0.20000000298023224,
+      "dropOffRate": 0.20000000298023224
+    }
+  },
+  {
+    "pathID": 28687,
+    "cls": "WorkerCashierController",
+    "go": "_Worker_CashierA",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 8760
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 57008979968
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "cashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 25600
+      },
+      "workerSpawnPointTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19434
+      },
+      "isUnlocked": false,
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 20076
+      },
+      "pickupRate": 0.20000000298023224,
+      "dropOffRate": 0.20000000298023224
+    }
+  }
+]

@@ -1,0 +1,621 @@
+
+> minimart-workspace@1.0.0 verify
+> npm run format:check && npm run format:python:check && npm run check:comments && npm run typecheck && npm test
+
+
+> minimart-workspace@1.0.0 format:check
+> prettier --check . && eslint . && node scripts/check_source_lines.mjs
+
+Checking formatting...
+All matched files use Prettier code style!
+111 source files checked; all physical lines are <= 110 columns.
+
+> minimart-workspace@1.0.0 format:python:check
+> python3 scripts/format_python.py --check
+
+24 files already formatted
+
+> minimart-workspace@1.0.0 check:comments
+> node scripts/check_function_comments.mjs
+
+中文注释检查通过：111 个源码文件，1398 个函数或回调。
+
+> minimart-workspace@1.0.0 typecheck
+> tsc --project cocos-first/tsconfig.json --noEmit
+
+
+> minimart-workspace@1.0.0 test
+> npm --prefix cocos-first test
+
+
+> test
+> node --test --test-concurrency=4 ../gameplay/test-*.mjs ../gameplay/test-*.cjs
+
+TAP version 13
+# Verified 110 looping clips across 35 assets.
+# Subtest: actual nonuniform timestamps determine interpolation, including negative and wrapped time
+ok 1 - actual nonuniform timestamps determine interpolation, including negative and wrapped time
+  ---
+  duration_ms: 1.637583
+  type: 'test'
+  ...
+# Subtest: all real character, hat, and prop clips close the loop without a pose jump
+ok 2 - all real character, hat, and prop clips close the loop without a pose jump
+  ---
+  duration_ms: 10.223834
+  type: 'test'
+  ...
+# Subtest: pose and transition buffers retain identity through repeated updates and action changes
+ok 3 - pose and transition buffers retain identity through repeated updates and action changes
+  ---
+  duration_ms: 17.500084
+  type: 'test'
+  ...
+# Subtest: action transitions start at the displayed pose, including interruption, and settle on target
+ok 4 - action transitions start at the displayed pose, including interruption, and settle on target
+  ---
+  duration_ms: 0.190209
+  type: 'test'
+  ...
+# Subtest: all animated hats share body phase and transition weights through run/carry/idle changes
+ok 5 - all animated hats share body phase and transition weights through run/carry/idle changes
+  ---
+  duration_ms: 5.414458
+  type: 'test'
+  ...
+# Subtest: yaw takes the shortest route across ±180 degrees without overshoot
+ok 6 - yaw takes the shortest route across ±180 degrees without overshoot
+  ---
+  duration_ms: 0.202125
+  type: 'test'
+  ...
+# Subtest: fixed animation bounds include every original pose plus outline padding
+ok 7 - fixed animation bounds include every original pose plus outline padding
+  ---
+  duration_ms: 47.665583
+  type: 'test'
+  ...
+# PASS APK price defaults produce one coin for one tomato and advance demand only at checkout
+# PASS APK capacity prices 15/50/250/999 cap at seven and permanent speed upgrades remain absent
+# PASS authored APK orders follow Section1 child order and retain the original 45..60 random tail
+# PASS APK procedural order type-count, uniqueness and per-type quantity branches
+# PASS APK base production durations for both crops, two chicken coops, cow and three machines
+# PASS save migration refreshes corrected APK static values while retaining stock and construction progress
+# PASS fresh zero wallet, exact original cash trigger geometry, 4+3+3 opening and legacy-save no-duplicate migration
+# PASS APK default production/input limits and full-output production backpressure
+# PASS zero initial crop output and no-shelf legacy customer/queue cleanup
+# PASS four APK mobile workers use capacity three and speed nine, independently of player and fixed cashiers
+# 10 APK numeric/order regression tests passed.
+# Subtest: ../gameplay/test-apk-numbers.mjs
+ok 2 - ../gameplay/test-apk-numbers.mjs
+  ---
+  duration_ms: 153.367542
+  type: 'test'
+  ...
+# Subtest: cart vertices retain exact baked position, dimensions and orientation at full scale
+ok 9 - cart vertices retain exact baked position, dimensions and orientation at full scale
+  ---
+  duration_ms: 4.029375
+  type: 'test'
+  ...
+# Subtest: native closing scale keeps trolley pivot forward instead of sweeping the basket through its customer
+ok 10 - native closing scale keeps trolley pivot forward instead of sweeping the basket through its customer
+  ---
+  duration_ms: 6.066542
+  type: 'test'
+  ...
+# Subtest: product and package source geometry and original carrying anchors require no arbitrary size reduction
+ok 11 - product and package source geometry and original carrying anchors require no arbitrary size reduction
+  ---
+  duration_ms: 0.630958
+  type: 'test'
+  ...
+# Subtest: initial ten bills preserve every original vertex, local shading and UV under Y90
+ok 12 - initial ten bills preserve every original vertex, local shading and UV under Y90
+  ---
+  duration_ms: 4.991583
+  type: 'test'
+  ...
+# Subtest: 1679 original-layout bills use 32bit indices without overflow and retain outlines/heights
+ok 13 - 1679 original-layout bills use 32bit indices without overflow and retain outlines/heights
+  ---
+  duration_ms: 41.427541
+  type: 'test'
+  ...
+# Subtest: same bills/age changes skip updates; collection/reflow and position edits invalidate layout
+ok 14 - same bills/age changes skip updates; collection/reflow and position edits invalidate layout
+  ---
+  duration_ms: 4.260375
+  type: 'test'
+  ...
+# Subtest: native cash counts 0..9 take one immediately, then wait .1 seconds without catch-up
+ok 15 - native cash counts 0..9 take one immediately, then wait .1 seconds without catch-up
+  ---
+  duration_ms: 14.20075
+  type: 'test'
+  ...
+# Subtest: native 10..20 piles ignore .1 timer but still take only one per frame
+ok 16 - native 10..20 piles ignore .1 timer but still take only one per frame
+  ---
+  duration_ms: 10.488083
+  type: 'test'
+  ...
+# Subtest: native 21+ takes two LIFO notes and emits individual original positions and actor metadata
+ok 17 - native 21+ takes two LIFO notes and emits individual original positions and actor metadata
+  ---
+  duration_ms: 6.064583
+  type: 'test'
+  ...
+# Subtest: crossing 21/20 and 10/9 preserves native deadlines and note identities through saves
+ok 18 - crossing 21/20 and 10/9 preserves native deadlines and note identities through saves
+  ---
+  duration_ms: 8.751208
+  type: 'test'
+  ...
+# Subtest: small-pile timer survives trigger exit and replenishment bypass until count falls to nine
+ok 19 - small-pile timer survives trigger exit and replenishment bypass until count falls to nine
+  ---
+  duration_ms: 0.966625
+  type: 'test'
+  ...
+# Subtest: each cashier owns an independent frame guard and small-pile deadline
+ok 20 - each cashier owns an independent frame guard and small-pile deadline
+  ---
+  duration_ms: 0.829834
+  type: 'test'
+  ...
+# Subtest: normal carry/locomotion and cashier blends preserve original fixed transition durations
+ok 21 - normal carry/locomotion and cashier blends preserve original fixed transition durations
+  ---
+  duration_ms: 0.556625
+  type: 'test'
+  ...
+# Subtest: job outfits match original controller Animator references, including cashier/shelver distinction
+ok 22 - job outfits match original controller Animator references, including cashier/shelver distinction
+  ---
+  duration_ms: 0.077958
+  type: 'test'
+  ...
+# Subtest: all nine customer skins use exact original mesh UV coordinates without material tint
+ok 23 - all nine customer skins use exact original mesh UV coordinates without material tint
+  ---
+  duration_ms: 9.824875
+  type: 'test'
+  ...
+# Subtest: walking cadence preserves the same APK stride distance for player, customer and upgraded workers
+ok 24 - walking cadence preserves the same APK stride distance for player, customer and upgraded workers
+  ---
+  duration_ms: 0.147375
+  type: 'test'
+  ...
+# Subtest: cart users push even an empty trolley; cashier hands animate only during actual checkout
+ok 25 - cart users push even an empty trolley; cashier hands animate only during actual checkout
+  ---
+  duration_ms: 0.098041
+  type: 'test'
+  ...
+# Subtest: cargo sits at the original hand and four cart slots instead of floating at a common hand stack
+ok 26 - cargo sits at the original hand and four cart slots instead of floating at a common hand stack
+  ---
+  duration_ms: 0.135417
+  type: 'test'
+  ...
+# Subtest: ordinary customer hats include the original bare head and persist selection across render/save boundaries
+ok 27 - ordinary customer hats include the original bare head and persist selection across render/save boundaries
+  ---
+  duration_ms: 0.135084
+  type: 'test'
+  ...
+# Subtest: APK visible three-item service follows appear, LIFO packing, pickup, payment, cash landing and release times
+ok 28 - APK visible three-item service follows appear, LIFO packing, pickup, payment, cash landing and release times
+  ---
+  duration_ms: 21.888333
+  type: 'test'
+  ...
+# Subtest: repeated servicing calls do not advance time, and leaving the cashier does not cancel a started box
+ok 29 - repeated servicing calls do not advance time, and leaving the cashier does not cancel a started box
+  ---
+  duration_ms: 7.828583
+  type: 'test'
+  ...
+# Subtest: manual and hired cashier share one service lifecycle without double charges
+ok 30 - manual and hired cashier share one service lifecycle without double charges
+  ---
+  duration_ms: 13.367
+  type: 'test'
+  ...
+# Subtest: saving in packing or after payment resumes the pending transaction without losing or duplicating revenue
+ok 31 - saving in packing or after payment resumes the pending transaction without losing or duplicating revenue
+  ---
+  duration_ms: 27.695458
+  type: 'test'
+  ...
+# Subtest: ordinary APK population starts at two unlocked slots and replaces paid customers while old customers are exiting
+ok 32 - ordinary APK population starts at two unlocked slots and replaces paid customers while old customers are exiting
+  ---
+  duration_ms: 16.416125
+  type: 'test'
+  ...
+# Subtest: the exact PackagingBasket prefab open and sealed meshes and original checkout slots are used
+ok 33 - the exact PackagingBasket prefab open and sealed meshes and original checkout slots are used
+  ---
+  duration_ms: 1.285584
+  type: 'test'
+  ...
+# Subtest: remaining cargo follows LIFO packing while transaction records and cart/box pose remain separate
+ok 34 - remaining cargo follows LIFO packing while transaction records and cart/box pose remain separate
+  ---
+  duration_ms: 0.2375
+  type: 'test'
+  ...
+# Subtest: box appearance, native item jump power and real pickup waypoint are continuous at endpoints
+ok 35 - box appearance, native item jump power and real pickup waypoint are continuous at endpoints
+  ---
+  duration_ms: 0.215458
+  type: 'test'
+  ...
+# Subtest: real Game checkout state drives SceneView through flights, original sealed pickup, cash landing and cleanup
+ok 36 - real Game checkout state drives SceneView through flights, original sealed pickup, cash landing and cleanup
+  ---
+  duration_ms: 287.648083
+  type: 'test'
+  ...
+# Subtest: Creator loose ES5 real Game.update actually collects every cash pile branch
+ok 37 - Creator loose ES5 real Game.update actually collects every cash pile branch
+  ---
+  duration_ms: 15.917459
+  type: 'test'
+  ...
+# Subtest: Creator loose ES5 save/load keeps real unlock ids, inventory and pickup deadline
+ok 38 - Creator loose ES5 save/load keeps real unlock ids, inventory and pickup deadline
+  ---
+  duration_ms: 7.966834
+  type: 'test'
+  ...
+# PASS APK three-second wait and ten-second patience end an empty active-shelf visit
+# PASS successful pickups preserve elapsed patience; partial goods are kept and billed once
+# PASS patience exhaustion moves to the next demanded commodity with a fresh timer
+# 3 customer patience regression tests passed.
+# Subtest: ../gameplay/test-customer-patience.mjs
+ok 10 - ../gameplay/test-customer-patience.mjs
+  ---
+  duration_ms: 178.954291
+  type: 'test'
+  ...
+# Subtest: APK construction activations grow ordinary population from zero to seven
+ok 40 - APK construction activations grow ordinary population from zero to seven
+  ---
+  duration_ms: 0.739833
+  type: 'test'
+  ...
+# Subtest: checkout and turnback release the slot while the old customer is still visibly leaving
+ok 41 - checkout and turnback release the slot while the old customer is still visibly leaving
+  ---
+  duration_ms: 0.092167
+  type: 'test'
+  ...
+# Subtest: legacy over-population is preserved and test-only caps do not create a default cap
+ok 42 - legacy over-population is preserved and test-only caps do not create a default cap
+  ---
+  duration_ms: 0.068
+  type: 'test'
+  ...
+# Subtest: runtime slot mapping matches independently extracted APK activation references and positions
+ok 43 - runtime slot mapping matches independently extracted APK activation references and positions
+  ---
+  duration_ms: 3.129833
+  type: 'test'
+  ...
+# {"result":"PASS full fresh-account ordinary-input playthrough; no injected money/items/unlocks","gameSeconds":8257.70000002008,"facilities":31,"hires":6,"buildPads":34,"served":1008,"earned":8130,"spent":8140,"money":0,"allSevenProductsStocked":true,"routeTimeouts":0,"resourceReplans":21}
+# Subtest: ../gameplay/test-full-playthrough.mjs
+ok 12 - ../gameplay/test-full-playthrough.mjs
+  ---
+  duration_ms: 7031.574958
+  type: 'test'
+  ...
+# Subtest: expired shoppers with only locked goods leave or pay, and release their old shelf slot
+ok 45 - expired shoppers with only locked goods leave or pay, and release their old shelf slot
+  ---
+  duration_ms: 30.906333
+  type: 'test'
+  ...
+# Subtest: a locked-only order has finite patience while an active empty shelf is still visited
+ok 46 - a locked-only order has finite patience while an active empty shelf is still visited
+  ---
+  duration_ms: 14.047166
+  type: 'test'
+  ...
+# Subtest: long unattended opening and an old stuck save cannot fill the customer pool forever
+ok 47 - long unattended opening and an old stuck save cannot fill the customer pool forever
+  ---
+  duration_ms: 190.129916
+  type: 'test'
+  ...
+# Subtest: waiting customers retain an occupied shelf slot until they depart
+ok 48 - waiting customers retain an occupied shelf slot until they depart
+  ---
+  duration_ms: 2.887084
+  type: 'test'
+  ...
+# Subtest: worker trips use carrying capacity, including collecting across crop fields
+ok 49 - worker trips use carrying capacity, including collecting across crop fields
+  ---
+  duration_ms: 4.572333
+  type: 'test'
+  ...
+# Subtest: a destination filled during transit preserves worker goods and unloads one item per cadence
+ok 50 - a destination filled during transit preserves worker goods and unloads one item per cadence
+  ---
+  duration_ms: 3.128708
+  type: 'test'
+  ...
+# Subtest: cashier employee has an idle/working lifecycle and customers use the APK half-second pickup rate
+ok 51 - cashier employee has an idle/working lifecycle and customers use the APK half-second pickup rate
+  ---
+  duration_ms: 9.805
+  type: 'test'
+  ...
+# Subtest: APK pressure fallback selects a basic help order and all nine native customer skins are reachable
+ok 52 - APK pressure fallback selects a basic help order and all nine native customer skins are reachable
+  ---
+  duration_ms: 9.507833
+  type: 'test'
+  ...
+# PASS original opening chain spends exactly initial 10
+# PASS keyboard movement normalizes diagonal and click movement has collision
+# PASS harvest, stock, customer purchase, manual checkout, ground money pickup
+# PASS all serialized unlock branches and six hires expose all 31 facilities
+# PASS all production chains and hired roles run without direct inventory injection
+# PASS partial pad payments survive save, continue, and reset
+# 6 meaningful simulation tests passed.
+# Subtest: ../gameplay/test-game.mjs
+ok 14 - ../gameplay/test-game.mjs
+  ---
+  duration_ms: 544.438291
+  type: 'test'
+  ...
+# Subtest: a real pickup event flies from the old original stock slot to a moving hand without duplicating goods
+ok 54 - a real pickup event flies from the old original stock slot to a moving hand without duplicating goods
+  ---
+  duration_ms: 9.265792
+  type: 'test'
+  ...
+# Subtest: real shelf and ingredient deliveries have continuous source/arrival and restore destination visibility
+ok 55 - real shelf and ingredient deliveries have continuous source/arrival and restore destination visibility
+  ---
+  duration_ms: 3.484291
+  type: 'test'
+  ...
+# Subtest: real paper collection jumps to the original fixed cash-slot snapshot without changing credited funds
+ok 56 - real paper collection jumps to the original fixed cash-slot snapshot without changing credited funds
+  ---
+  duration_ms: 1.3845
+  type: 'test'
+  ...
+# Subtest: milk placement uses the original zero-jump move and longer half-second rotation
+ok 57 - milk placement uses the original zero-jump move and longer half-second rotation
+  ---
+  duration_ms: 1.307292
+  type: 'test'
+  ...
+# Subtest: reset and fast substeps release transient visuals; reused pools remain bounded
+ok 58 - reset and fast substeps release transient visuals; reused pools remain bounded
+  ---
+  duration_ms: 2.507208
+  type: 'test'
+  ...
+# Subtest: authored facility rotation, nonuniform scale and translation apply once to the flight source
+ok 59 - authored facility rotation, nonuniform scale and translation apply once to the flight source
+  ---
+  duration_ms: 432.558625
+  type: 'test'
+  ...
+# Subtest: real Game event timestamps survive delayed rendering and several simulation substeps
+ok 60 - real Game event timestamps survive delayed rendering and several simulation substeps
+  ---
+  duration_ms: 425.73775
+  type: 'test'
+  ...
+# Subtest: the actual saved Editor scene definition is consumed by the engine-independent Game
+ok 61 - the actual saved Editor scene definition is consumed by the engine-independent Game
+  ---
+  duration_ms: 7.607125
+  type: 'test'
+  ...
+# Subtest: real Editor pad dependency/cost and facility rotation alter actual gameplay and slot coordinates
+ok 62 - real Editor pad dependency/cost and facility rotation alter actual gameplay and slot coordinates
+  ---
+  duration_ms: 2.950375
+  type: 'test'
+  ...
+# Subtest: real Editor customer spawns/exits, employee spawn and camera survive into runtime data
+ok 63 - real Editor customer spawns/exits, employee spawn and camera survive into runtime data
+  ---
+  duration_ms: 2.119334
+  type: 'test'
+  ...
+# Subtest: a different facility count and pad membership load against current authored layout while preserving stock and progress
+ok 64 - a different facility count and pad membership load against current authored layout while preserving stock and progress
+  ---
+  duration_ms: 1.637375
+  type: 'test'
+  ...
+# Subtest: changed geometry rebinds worker deliveries and paths instead of operating at old coordinates
+ok 65 - changed geometry rebinds worker deliveries and paths instead of operating at old coordinates
+  ---
+  duration_ms: 6.996792
+  type: 'test'
+  ...
+# Subtest: authored full transforms rotate cash pickup zones and the stack direction exactly once
+ok 66 - authored full transforms rotate cash pickup zones and the stack direction exactly once
+  ---
+  duration_ms: 3.042292
+  type: 'test'
+  ...
+# Subtest: paid progress survives a lower authored cost and opens without charging another coin
+ok 67 - paid progress survives a lower authored cost and opens without charging another coin
+  ---
+  duration_ms: 5.193709
+  type: 'test'
+  ...
+# Subtest: an independently authored cashier spawn walks to its work point before serving
+ok 68 - an independently authored cashier spawn walks to its work point before serving
+  ---
+  duration_ms: 1.891709
+  type: 'test'
+  ...
+# Subtest: unknown dependencies and cycles fail authoring validation with useful errors
+ok 69 - unknown dependencies and cycles fail authoring validation with useful errors
+  ---
+  duration_ms: 1.950417
+  type: 'test'
+  ...
+# PASS: mobile interruption, orientation/background cancellation, two-finger zoom without accidental movement, modal handover, normal tap and cleanup
+# Subtest: ../gameplay/test-mobile-input.cjs
+ok 17 - ../gameplay/test-mobile-input.cjs
+  ---
+  duration_ms: 237.200166
+  type: 'test'
+  ...
+# PASS reported left doorway legacy path recovers and reaches shelf
+# PASS 20 customers from all four configured spawns purchased, queued, checked out and exited without collision
+# 2 navigation regression tests passed.
+# Subtest: ../gameplay/test-navigation.mjs
+ok 18 - ../gameplay/test-navigation.mjs
+  ---
+  duration_ms: 197.977958
+  type: 'test'
+  ...
+# Subtest: world-baked animations follow independent authored leaf TRS without hiding their transform parents
+ok 72 - world-baked animations follow independent authored leaf TRS without hiding their transform parents
+  ---
+  duration_ms: 167.108417
+  type: 'test'
+  ...
+# Subtest: unaltered native leaf transform cancels to the original baked pose, including a rotated source
+ok 73 - unaltered native leaf transform cancels to the original baked pose, including a rotated source
+  ---
+  duration_ms: 150.983375
+  type: 'test'
+  ...
+# PASS original mesh dust pool: 2000 emissions retain 32 node identities, finite movement/scales, expiry and filtered pickup feedback; renderer modules TypeScript transpile.
+# Subtest: ../gameplay/test-puff-pool.cjs
+ok 20 - ../gameplay/test-puff-pool.cjs
+  ---
+  duration_ms: 221.763917
+  type: 'test'
+  ...
+# Subtest: Editor native static MeshRenderer and authored TRS are retained rather than reconstructed at APK coordinates
+ok 75 - Editor native static MeshRenderer and authored TRS are retained rather than reconstructed at APK coordinates
+  ---
+  duration_ms: 0.713875
+  type: 'test'
+  ...
+# Subtest: original stock slots and world-baked animated geometry receive the full authored matrix once
+ok 76 - original stock slots and world-baked animated geometry receive the full authored matrix once
+  ---
+  duration_ms: 0.175916
+  type: 'test'
+  ...
+# Subtest: resolved cash locations are not transformed twice; bill geometry, layer axis and 32bit indices remain correct
+ok 77 - resolved cash locations are not transformed twice; bill geometry, layer axis and 32bit indices remain correct
+  ---
+  duration_ms: 64.961541
+  type: 'test'
+  ...
+# Subtest: checkout anchors follow the facility while construction and hire markers retain separate authored TRS
+ok 78 - checkout anchors follow the facility while construction and hire markers retain separate authored TRS
+  ---
+  duration_ms: 0.4055
+  type: 'test'
+  ...
+# Subtest: destroying runtime rendering releases only runtime objects and restores the persistent Editor material
+ok 79 - destroying runtime rendering releases only runtime objects and restores the persistent Editor material
+  ---
+  duration_ms: 0.717958
+  type: 'test'
+  ...
+# Subtest: native scene Toon base uses original Back culling while expanded silhouettes retain Front culling
+ok 80 - native scene Toon base uses original Back culling while expanded silhouettes retain Front culling
+  ---
+  duration_ms: 3.543792
+  type: 'test'
+  ...
+# Subtest: Editor-bound mesh stays native and receives one base material plus one genuinely expanded silhouette
+ok 81 - Editor-bound mesh stays native and receives one base material plus one genuinely expanded silhouette
+  ---
+  duration_ms: 5.266708
+  type: 'test'
+  ...
+# PASS all seven APK shelf capacities and exact customer/queue slots are navigable
+# PASS tomato customers reserve distinct slots, visit the right side first and transact there
+# PASS checkout uses exactly six APK slots and money stacks across ten APK output slots
+# PASS former invented upgrade-pad positions never deduct money; menu upgrades remain functional
+# 4 APK slot/menu regression tests passed.
+# Subtest: ../gameplay/test-slot-fidelity.mjs
+ok 23 - ../gameplay/test-slot-fidelity.mjs
+  ---
+  duration_ms: 177.313125
+  type: 'test'
+  ...
+# Subtest: all APK upgrade owners exist while locked and player keeps the original capacity ID
+ok 83 - all APK upgrade owners exist while locked and player keeps the original capacity ID
+  ---
+  duration_ms: 5.048417
+  type: 'test'
+  ...
+# Subtest: prices follow ARM64 float32 multiply and ceiling, including values one above decimal arithmetic
+ok 84 - prices follow ARM64 float32 multiply and ceiling, including values one above decimal arithmetic
+  ---
+  duration_ms: 5.155375
+  type: 'test'
+  ...
+# Subtest: worker options alternate speed then stack and apply native speed and carrying limits
+ok 85 - worker options alternate speed then stack and apply native speed and carrying limits
+  ---
+  duration_ms: 4.256916
+  type: 'test'
+  ...
+# Subtest: factory stack affects each input/output capacity and speed preserves elapsed processing seconds
+ok 86 - factory stack affects each input/output capacity and speed preserves elapsed processing seconds
+  ---
+  duration_ms: 3.345541
+  type: 'test'
+  ...
+# Subtest: factory upgrade level restoration derives valid limits and never deletes owned stock
+ok 87 - factory upgrade level restoration derives valid limits and never deletes owned stock
+  ---
+  duration_ms: 6.913917
+  type: 'test'
+  ...
+# Subtest: Game purchases charge exactly once, reject locked owners, and serialize upgraded production
+ok 88 - Game purchases charge exactly once, reject locked owners, and serialize upgraded production
+  ---
+  duration_ms: 6.618625
+  type: 'test'
+  ...
+# PASS split HUD modules load without Cocos; original bitmaps/font remain byte-identical; modal state class tracks the landscape presentation.
+# PASS cashierA/B hired side arrivals: walkable, in original pickup trigger, six units clear of fixed workers, ordinary movement collects cash; blocked alternative falls back; one representative crop per product.
+# PASS upgrade UI: original three categories, 11 owner cards, locked states, affordability, immediate level/price refresh, one APK next action per owner, stable unchanged card DOM.
+# Subtest: ../gameplay/test-upgrade-ui.mjs
+ok 25 - ../gameplay/test-upgrade-ui.mjs
+  ---
+  duration_ms: 404.415708
+  type: 'test'
+  ...
+# PASS: TypeScript transpile; 600 consecutive per-frame positions; stable node/image/text identity; no steady-state DOM allocations, src/text/style rewrites; batched projections; correct visual actor/MAX anchors; checkout/smile/input counts and opening harvest-stock-checkout guide; offscreen reuse; state/icon changes; entity removal and cache cleanup.
+# Subtest: ../gameplay/test-world-labels.cjs
+ok 26 - ../gameplay/test-world-labels.cjs
+  ---
+  duration_ms: 268.93075
+  type: 'test'
+  ...
+1..90
+# tests 90
+# suites 0
+# pass 90
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7618.407167

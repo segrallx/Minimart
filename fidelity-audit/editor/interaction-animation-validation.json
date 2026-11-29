@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-29T05:59:26.930342+00:00",
+  "sourceEvidence": "../full-run/player-transfer-evidence.json",
+  "productFiles": [
+    "assets/scripts/InteractionPresentation.ts",
+    "assets/scripts/rendering/InteractionTransferRenderer.ts"
+  ],
+  "test": "node --test gameplay/test-interaction-transfers.mjs",
+  "passed": 6,
+  "checks": [
+    "real Game pickup event: old source slot to live moving hand, 0/intermediate/arrival",
+    "shelf and input receiving: original target slot, exactly one visible item, destination restored",
+    "original default initial cash jump: fixed CashSlot snapshot, no shrink, money unaffected",
+    "milk placement: zero jump, .35 move and .5 rotation",
+    "96-transfer/node global bound, fast substep expiration, reset and destroy cleanup",
+    "rotation/nonuniform scale/translation facility D applied exactly once to source"
+  ],
+  "timing": {
+    "pickup": 0.15000000596046448,
+    "pickupScaleUp": 0.07500000298023224,
+    "pickupScaleDown": 0.25,
+    "stockAndInput": 0.3499999940395355,
+    "milkRotation": 0.5,
+    "initialCash": 0.3499999940395355,
+    "counterCash": 0.5,
+    "cashJump": 8,
+    "cashRotation": [
+      360,
+      360,
+      0
+    ],
+    "cashEase": "Linear",
+    "cashShrinks": false,
+    "cashTarget": "fixed event-time player CashSlot (0,1.8,.11)",
+    "stockJump": {
+      "wheat": 7,
+      "tomato": 5,
+      "flour": 1,
+      "sauce": 1,
+      "bread": 1,
+      "egg": 3,
+      "milk": 0
+    },
+    "inputJump": 3
+  },
+  "simulationMutationsFromRenderer": false,
+  "browserValidation": "performed separately by main agent after integration/build"
+}

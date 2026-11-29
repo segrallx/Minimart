@@ -1,0 +1,709 @@
+{
+  "package": "com.KisekiGames.smart",
+  "version": "1.89.5",
+  "source": "Original APK serialized assets and IL2CPP native getters/update methods; no video-derived numeric values",
+  "products": {
+    "tomato": {
+      "originalName": "Tomato",
+      "asset": "level1",
+      "componentId": 24295,
+      "objectType": 1,
+      "price": 1.0,
+      "demandQuota": 6,
+      "unused": false,
+      "fields": {
+        "objectType": {
+          "serializedOffset": 32,
+          "nativeOffset": "0x20"
+        },
+        "rewardPrize": {
+          "serializedOffset": 64,
+          "nativeOffset": "0x60"
+        },
+        "demandQuota": {
+          "serializedOffset": 68,
+          "nativeOffset": "0x64"
+        }
+      },
+      "rawSha256": "2a0d851eb04d210476464f92650087b89d09256f8a97c6d46985b30f0b5b25c3"
+    },
+    "bread": {
+      "originalName": "Bread",
+      "asset": "level1",
+      "componentId": 24370,
+      "objectType": 6,
+      "price": 5.0,
+      "demandQuota": 3,
+      "unused": false,
+      "fields": {
+        "objectType": {
+          "serializedOffset": 32,
+          "nativeOffset": "0x20"
+        },
+        "rewardPrize": {
+          "serializedOffset": 64,
+          "nativeOffset": "0x60"
+        },
+        "demandQuota": {
+          "serializedOffset": 68,
+          "nativeOffset": "0x64"
+        }
+      },
+      "rawSha256": "1920b72a9fabb776d7f2fe26311ee50063435dc8859906d3fa0399539fe9f735"
+    },
+    "wheat": {
+      "originalName": "Wheat",
+      "asset": "level1",
+      "componentId": 24394,
+      "objectType": 0,
+      "price": 1.0,
+      "demandQuota": 6,
+      "unused": false,
+      "fields": {
+        "objectType": {
+          "serializedOffset": 32,
+          "nativeOffset": "0x20"
+        },
+        "rewardPrize": {
+          "serializedOffset": 64,
+          "nativeOffset": "0x60"
+        },
+        "demandQuota": {
+          "serializedOffset": 68,
+          "nativeOffset": "0x64"
+        }
+      },
+      "rawSha256": "cc0b4d7fdd423bee6d0c24364a34274f9b45b1625e4c6f1b7d20af7736a31844"
+    },
+    "milk": {
+      "originalName": "Milk",
+      "asset": "level1",
+      "componentId": 24468,
+      "objectType": 12,
+      "price": 2.0,
+      "demandQuota": 5,
+      "unused": false,
+      "fields": {
+        "objectType": {
+          "serializedOffset": 32,
+          "nativeOffset": "0x20"
+        },
+        "rewardPrize": {
+          "serializedOffset": 64,
+          "nativeOffset": "0x60"
+        },
+        "demandQuota": {
+          "serializedOffset": 68,
+          "nativeOffset": "0x64"
+        }
+      },
+      "rawSha256": "3d49c42990eb41ea3b5c3198876e1b7c015cf0d0c7079e9bb65ba3a33aa5b813"
+    },
+    "egg": {
+      "originalName": "Egg",
+      "asset": "level1",
+      "componentId": 24477,
+      "objectType": 10,
+      "price": 2.0,
+      "demandQuota": 5,
+      "unused": false,
+      "fields": {
+        "objectType": {
+          "serializedOffset": 32,
+          "nativeOffset": "0x20"
+        },
+        "rewardPrize": {
+          "serializedOffset": 64,
+          "nativeOffset": "0x60"
+        },
+        "demandQuota": {
+          "serializedOffset": 68,
+          "nativeOffset": "0x64"
+        }
+      },
+      "rawSha256": "9f85970ab3b4fbdbd89a6b723786526c70686733a693b770430d8e555b9689c5"
+    },
+    "sauce": {
+      "originalName": "TomatoSauce",
+      "asset": "level1",
+      "componentId": 24496,
+      "objectType": 3,
+      "price": 3.0,
+      "demandQuota": 4,
+      "unused": false,
+      "fields": {
+        "objectType": {
+          "serializedOffset": 32,
+          "nativeOffset": "0x20"
+        },
+        "rewardPrize": {
+          "serializedOffset": 64,
+          "nativeOffset": "0x60"
+        },
+        "demandQuota": {
+          "serializedOffset": 68,
+          "nativeOffset": "0x64"
+        }
+      },
+      "rawSha256": "5443adb67e2173dbdc5ad887f1d7b6e51a8c650d272bdcaa8434128e1b79b4d2"
+    },
+    "flour": {
+      "originalName": "FlourBag",
+      "asset": "level1",
+      "componentId": 24516,
+      "objectType": 2,
+      "price": 3.0,
+      "demandQuota": 4,
+      "unused": false,
+      "fields": {
+        "objectType": {
+          "serializedOffset": 32,
+          "nativeOffset": "0x20"
+        },
+        "rewardPrize": {
+          "serializedOffset": 64,
+          "nativeOffset": "0x60"
+        },
+        "demandQuota": {
+          "serializedOffset": 68,
+          "nativeOffset": "0x64"
+        }
+      },
+      "rawSha256": "7c789565801126673b8f616d59e83bcfb41e4b27ec22811b232346185fadef15"
+    }
+  },
+  "remoteConfigDefaults": [
+    {
+      "asset": "056495f933a18a345a0904c3fe3b30d6",
+      "pathId": 1,
+      "name": "RC_ItemPrices_Global",
+      "remoteKey": "rc_item_prices_mart_global",
+      "martSceneName": "",
+      "isGlobalConfig": true,
+      "isOverrideTestConfig": false,
+      "listCountOffset": 104,
+      "listCount": 123,
+      "selectedProducts": {
+        "tomato": {
+          "index": 1,
+          "objectType": 1,
+          "price": 1.0,
+          "demandQuota": 6,
+          "unused": false,
+          "serializedOffset": 124
+        },
+        "bread": {
+          "index": 6,
+          "objectType": 6,
+          "price": 5.0,
+          "demandQuota": 3,
+          "unused": false,
+          "serializedOffset": 204
+        },
+        "wheat": {
+          "index": 0,
+          "objectType": 0,
+          "price": 1.0,
+          "demandQuota": 6,
+          "unused": false,
+          "serializedOffset": 108
+        },
+        "milk": {
+          "index": 12,
+          "objectType": 12,
+          "price": 2.0,
+          "demandQuota": 5,
+          "unused": false,
+          "serializedOffset": 300
+        },
+        "egg": {
+          "index": 10,
+          "objectType": 10,
+          "price": 2.0,
+          "demandQuota": 5,
+          "unused": false,
+          "serializedOffset": 268
+        },
+        "sauce": {
+          "index": 3,
+          "objectType": 3,
+          "price": 3.0,
+          "demandQuota": 4,
+          "unused": false,
+          "serializedOffset": 156
+        },
+        "flour": {
+          "index": 2,
+          "objectType": 2,
+          "price": 3.0,
+          "demandQuota": 4,
+          "unused": false,
+          "serializedOffset": 140
+        }
+      },
+      "rawSha256": "0cd8ec12a89975d58a86b22e941afa67e8e94030b6c35e62155659ea4cc806b8"
+    },
+    {
+      "asset": "d02b9476ca926b0499a78bccd0a0a86b",
+      "pathId": 1,
+      "name": "RC_ItemPrices_Store",
+      "remoteKey": "rc_item_prices_mart_store",
+      "martSceneName": "Store",
+      "isGlobalConfig": false,
+      "isOverrideTestConfig": false,
+      "listCountOffset": 112,
+      "listCount": 123,
+      "selectedProducts": {
+        "tomato": {
+          "index": 1,
+          "objectType": 1,
+          "price": 1.0,
+          "demandQuota": 6,
+          "unused": false,
+          "serializedOffset": 132
+        },
+        "bread": {
+          "index": 6,
+          "objectType": 6,
+          "price": 5.0,
+          "demandQuota": 3,
+          "unused": false,
+          "serializedOffset": 212
+        },
+        "wheat": {
+          "index": 0,
+          "objectType": 0,
+          "price": 1.0,
+          "demandQuota": 6,
+          "unused": false,
+          "serializedOffset": 116
+        },
+        "milk": {
+          "index": 12,
+          "objectType": 12,
+          "price": 2.0,
+          "demandQuota": 5,
+          "unused": false,
+          "serializedOffset": 308
+        },
+        "egg": {
+          "index": 10,
+          "objectType": 10,
+          "price": 2.0,
+          "demandQuota": 5,
+          "unused": false,
+          "serializedOffset": 276
+        },
+        "sauce": {
+          "index": 3,
+          "objectType": 3,
+          "price": 3.0,
+          "demandQuota": 4,
+          "unused": false,
+          "serializedOffset": 164
+        },
+        "flour": {
+          "index": 2,
+          "objectType": 2,
+          "price": 3.0,
+          "demandQuota": 4,
+          "unused": false,
+          "serializedOffset": 148
+        }
+      },
+      "rawSha256": "dbb86d64bd68b255b3bb31775fe4a68eeaf0d5a7cdada3dbe5ac6ac0ba00119a"
+    }
+  ],
+  "production": [
+    {
+      "asset": "level1",
+      "componentId": 24624,
+      "node": "Plant_Tomato4",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Tomato Plant",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 3,
+      "factoryType": 0,
+      "desiredProductionLength": 1.2000000476837158,
+      "desiredProductionLengthSerializedOffset": 124,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "cfc1c899eef1bcced394e16e903cd14a7752c4b6b3e225c31e98e02d98631521"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25210,
+      "node": "Machine_Oven_Tabletop",
+      "class": "FactoryDualInputController",
+      "factoryVisualName": "Oven",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 4,
+      "factoryType": 1,
+      "desiredProductionLength": 5.0,
+      "desiredProductionLengthSerializedOffset": 192,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "f495671feb364f0bc3ba0f328f22ebcdc445828f26c06303f4caa6a630c52cdd"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25236,
+      "node": "Animal_Chicken",
+      "class": "FactoryInputProduceController",
+      "factoryVisualName": "Chicken",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 4,
+      "factoryType": 2,
+      "desiredProductionLength": 2.5,
+      "desiredProductionLengthSerializedOffset": 132,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "ffc35c1c9f3bbaf767ce50d5138d63427f215801349df62f9971556caa88a9d7"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25571,
+      "node": "Animal_Chicken2",
+      "class": "FactoryInputProduceController",
+      "factoryVisualName": "Chicken",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 4,
+      "factoryType": 2,
+      "desiredProductionLength": 2.5,
+      "desiredProductionLengthSerializedOffset": 132,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "8e6ddb5c837a806854f81581ae56acb33b4e7a229ef69a5489fd99aa9bd703c5"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25644,
+      "node": "Plant_Wheat3",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Wheat",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "desiredProductionLength": 2.0,
+      "desiredProductionLengthSerializedOffset": 120,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "170bedbe30417ac23ce97e7105859bcdabe0abf672950f835472c64fa555c63e"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25649,
+      "node": "Plant_Wheat5",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Wheat",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "desiredProductionLength": 2.0,
+      "desiredProductionLengthSerializedOffset": 120,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "c4a36681dfb8450f850eb6b8394fc8da665f0c1fe4ebd0ba971a516009dd5b51"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25651,
+      "node": "Plant_Wheat11",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Wheat",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "desiredProductionLength": 2.0,
+      "desiredProductionLengthSerializedOffset": 120,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "1631e785deecf6cb38fc20d045a006f8bb308d4520cbebca5c5a8359bdc9b6a8"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25656,
+      "node": "Plant_Wheat8",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Wheat",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "desiredProductionLength": 2.0,
+      "desiredProductionLengthSerializedOffset": 120,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "f2e07837c401140341da2563a1b482211fd6de27dd6914c06022ff15e216c948"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25657,
+      "node": "Plant_Wheat1",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Wheat",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "desiredProductionLength": 2.0,
+      "desiredProductionLengthSerializedOffset": 120,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "ba553775e49fdbf0b9b554e0cf7558bafa3ce431902a0d3a1805331c77814070"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25661,
+      "node": "Plant_Wheat12",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Wheat",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "desiredProductionLength": 2.0,
+      "desiredProductionLengthSerializedOffset": 120,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "6e2b47316fe645fa217b927e47837d1c0314c27298867e88d0483817187af759"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25662,
+      "node": "Plant_Wheat6",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Wheat",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "desiredProductionLength": 2.0,
+      "desiredProductionLengthSerializedOffset": 120,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "017217b9e4509984a504794182ae283a554f23c952acf41658f2b2a2c89ce44f"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25663,
+      "node": "Plant_Wheat4",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Wheat",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "desiredProductionLength": 2.0,
+      "desiredProductionLengthSerializedOffset": 120,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "25d735b7723b8993e7088053421ecfd1057baf11d25bde503531aa32cdfb889e"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25670,
+      "node": "Plant_Wheat7",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Wheat",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "desiredProductionLength": 2.0,
+      "desiredProductionLengthSerializedOffset": 120,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "79551e0ad32b8c3c3237c86392ca1c277e44f2d61cccfebff7b6ad5cd09f1c1b"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25672,
+      "node": "Plant_Wheat2",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Wheat",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "desiredProductionLength": 2.0,
+      "desiredProductionLengthSerializedOffset": 120,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "3292c2d1b90efc3304dde2c514bd608f8a3d9d4845d7ada89468f7fb984766bb"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25675,
+      "node": "Plant_Wheat9",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Wheat",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "desiredProductionLength": 2.0,
+      "desiredProductionLengthSerializedOffset": 120,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "d0494de5cc69452dc31627167d82c46ba4a1a3e2dbdf004449bf07abc60d67fc"
+    },
+    {
+      "asset": "level1",
+      "componentId": 25678,
+      "node": "Plant_Wheat10",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Wheat",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "desiredProductionLength": 2.0,
+      "desiredProductionLengthSerializedOffset": 120,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "e9bed76d539f2524e4a0985fa4faf010ae142dca8ce97ad2393762f591814b3b"
+    },
+    {
+      "asset": "level1",
+      "componentId": 26649,
+      "node": "Plant_Tomato2",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Tomato Plant",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 3,
+      "factoryType": 0,
+      "desiredProductionLength": 1.2000000476837158,
+      "desiredProductionLengthSerializedOffset": 124,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "39c9030ff3190110808341bd718d1174a753419b3284decb9f4baa544e38c302"
+    },
+    {
+      "asset": "level1",
+      "componentId": 27066,
+      "node": "Animal_Cow",
+      "class": "FactoryInputProduceController",
+      "factoryVisualName": "Cow",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 6,
+      "factoryType": 2,
+      "desiredProductionLength": 3.0,
+      "desiredProductionLengthSerializedOffset": 144,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "6659a6c66e79686745b40b172d91d1f56c0b9e2241a81df3ca768c1236539cda"
+    },
+    {
+      "asset": "level1",
+      "componentId": 27403,
+      "node": "Machine_WheatMill",
+      "class": "FactoryInputProduceController",
+      "factoryVisualName": "Wheat Mill",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 4,
+      "factoryType": 1,
+      "desiredProductionLength": 4.0,
+      "desiredProductionLengthSerializedOffset": 168,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "d18a6e2f507883dd0af5506d28c5d56501f9a8bb8a953ac7553ddec38a9b784a"
+    },
+    {
+      "asset": "level1",
+      "componentId": 28051,
+      "node": "Plant_Tomato3",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Tomato Plant",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 3,
+      "factoryType": 0,
+      "desiredProductionLength": 1.2000000476837158,
+      "desiredProductionLengthSerializedOffset": 124,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "dc4eaf74bb53eb3a3a28182f16f6a471d9c424335ca3b361c6ab3759f4e814ff"
+    },
+    {
+      "asset": "level1",
+      "componentId": 28215,
+      "node": "Plant_Tomato",
+      "class": "FactoryAutoProduceController",
+      "factoryVisualName": "Tomato Plant",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 3,
+      "factoryType": 0,
+      "desiredProductionLength": 1.2000000476837158,
+      "desiredProductionLengthSerializedOffset": 124,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "632b79107ab9d3c34e97909ccfe066407ef78cddd9a2a740c941350ecd94cdc5"
+    },
+    {
+      "asset": "level1",
+      "componentId": 28242,
+      "node": "Machine_Blender",
+      "class": "FactoryInputProduceController",
+      "factoryVisualName": "Blender",
+      "currentFactoryLevel": 0,
+      "currentFactorySpeedLevel": 0,
+      "currentInputAndOutputLimit": 4,
+      "factoryType": 1,
+      "desiredProductionLength": 4.0,
+      "desiredProductionLengthSerializedOffset": 164,
+      "desiredProductionLengthNativeOffset": "0x80",
+      "factorySpeedMultiplier": 0.0,
+      "factoryStackMultiplier": 0.0,
+      "rawSha256": "eeb7c5cc12d87182eb0ea058ee1e163447c990537de6c548e714a85e99e12048"
+    }
+  ],
+  "nativeEvidence": {
+    "MyObject.GetRewardAmount": "RVA 0x2029210: ldr s0,[x0,#0x60]; ret",
+    "MyObjectManager.GetObjectPrize": "RVA 0x202af34: object list index followed by ldr s0,[object,#0x60]",
+    "FactoryAutoProduceController.Update": "RVA 0x207a650: accumulates Time.deltaTime, compares currentProductionTimer(0x170) with desiredProductionLength(0x80)",
+    "FactoryInputProduceController.Update": "RVA 0x207e874: accumulates Time.deltaTime, compares currentProductionTimer(0x1dc) with desiredProductionLength(0x80)",
+    "FactoryController.Awake": "RVA 0x207a950 ldr s1,[self,#0x80]; RVA0x207a954 str s1,[self,#0x84] copies original desired production duration",
+    "RC_ItemPrices.TryFind": "RVA 0x1f7ae88 scans entries in order and returns the first matching objectType; duplicate later entries are not substituted",
+    "RC_ItemPrices.ApplyRemoteConfig": "RVA 0x1f7b040 loads MyObject.objectType, calls TryFind, stores found price at0x60 and demandQuota at0x64",
+    "FactoryController.UpdateSpeed": "Unboosted speed-level0 has multiplier1, desired duration remains serialized default; runtime boosts/upgrades may change it"
+  },
+  "limits": [
+    "Values are package defaults. User-specific remote/cached overrides and saved upgraded state were not available.",
+    "demandQuota is a product field, not by itself proof of how each customer randomizes demand. Customer logic is independently audited by original_camera_state.",
+    "currentInputAndOutputLimit is serialized; initial/resumed capacity application should be checked against production load/upgrade logic before substituting it wholesale.",
+    "Effect/transfer animation durations are additional presentation timings and are not conflated with desiredProductionLength."
+  ]
+}

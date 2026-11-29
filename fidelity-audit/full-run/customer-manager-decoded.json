@@ -1,0 +1,135 @@
+{
+  "m_GameObject": {
+    "m_FileID": 0,
+    "m_PathID": 167
+  },
+  "m_Enabled": 1,
+  "m_Script": {
+    "m_FileID": 16777216,
+    "m_PathID": 51891929088
+  },
+  "m_Name": "",
+  "numberOfCustomerForTesting": 0,
+  "customerPool": {
+    "m_FileID": 0,
+    "m_PathID": 24437
+  },
+  "forCPIVideo": false,
+  "customerDemandPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 23651
+  },
+  "basicDemandUpToIndex": 34,
+  "currentDemandIndex": 0,
+  "cafeTile1": {
+    "m_FileID": 0,
+    "m_PathID": 0
+  },
+  "temporaryDemandIndex": 0,
+  "startProceduralFromIndex": 45,
+  "startCodeProceduralFromIndex": 61,
+  "customerDemands": [],
+  "progressManagerInstance": {
+    "m_FileID": 0,
+    "m_PathID": 24187
+  },
+  "shelfManagerInstance": {
+    "m_FileID": 0,
+    "m_PathID": 24185
+  },
+  "currentNumberOfThiefAppeared": 0,
+  "currentNumberOfCustomers": 0,
+  "currentNumberOfThiefUnlocked": 0,
+  "currentNumberOfCarUnlocked": 0,
+  "customerAgentObj": {
+    "m_FileID": 6,
+    "m_PathID": 1657
+  },
+  "allowVIPOnGame": false,
+  "vipSpawnTimerMin": 90.0,
+  "vipSpawnTimerMax": 180.0,
+  "currentVIPSpawnTimer": 0.0,
+  "thiefProbabilty": 0.5,
+  "customerSpawnPointList": [
+    {
+      "m_FileID": 0,
+      "m_PathID": 8960
+    },
+    {
+      "m_FileID": 0,
+      "m_PathID": 9100
+    },
+    {
+      "m_FileID": 0,
+      "m_PathID": 8920
+    },
+    {
+      "m_FileID": 0,
+      "m_PathID": 8835
+    }
+  ],
+  "customerSpawnPointCafe1List": [
+    {
+      "m_FileID": 0,
+      "m_PathID": 9067
+    },
+    {
+      "m_FileID": 0,
+      "m_PathID": 8901
+    }
+  ],
+  "exitPointList": [
+    {
+      "m_FileID": 0,
+      "m_PathID": 8856
+    },
+    {
+      "m_FileID": 0,
+      "m_PathID": 8911
+    },
+    {
+      "m_FileID": 0,
+      "m_PathID": 9013
+    },
+    {
+      "m_FileID": 0,
+      "m_PathID": 9029
+    },
+    {
+      "m_FileID": 0,
+      "m_PathID": 9131
+    }
+  ],
+  "carPoint": {
+    "m_FileID": 0,
+    "m_PathID": 9023
+  },
+  "thiefExitPointList": [
+    {
+      "m_FileID": 0,
+      "m_PathID": 8900
+    },
+    {
+      "m_FileID": 0,
+      "m_PathID": 9122
+    }
+  ],
+  "numberOfCustomersWithDemandUnachieable": 0,
+  "maxPercetageOfDemandUnachievable": 0.4000000059604645,
+  "storeSales": 0,
+  "numberOfItemsSold": 0,
+  "thiefPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 25418
+  },
+  "carAgentPrefab": {
+    "m_FileID": 6,
+    "m_PathID": 21076
+  },
+  "thiefSpawnTimer": 300.0,
+  "currentThiefSpawnTimer": 0.0,
+  "cheatForceSpawnThief": false,
+  "currentThiefSpawnedOnGame": 0,
+  "hasCopiedAcrossObjectSold": false,
+  "currentCarSpawnTimer": 0.0
+}

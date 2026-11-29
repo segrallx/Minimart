@@ -1,0 +1,22 @@
+{
+  "name": "MyMiniMart-First-Level",
+  "uuid": "188c08fb-4ee6-4927-9472-1275ff48c484",
+  "creator": {
+    "version": "3.8.6"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=4 ../gameplay/test-*.mjs ../gameplay/test-*.cjs",
+    "build": "../scripts/build.command",
+    "preview": "python3 ../scripts/preview_lan.py",
+    "format": "npm --prefix .. run format",
+    "format:check": "npm --prefix .. run format:check",
+    "typecheck": "npm --prefix .. run typecheck",
+    "format:python": "npm --prefix .. run format:python",
+    "format:python:check": "npm --prefix .. run format:python:check",
+    "check:comments": "npm --prefix .. run check:comments",
+    "verify": "npm --prefix .. run verify",
+    "format:spacing": "npm --prefix .. run format:spacing",
+    "format:spacing:check": "npm --prefix .. run format:spacing:check"
+  }
+}

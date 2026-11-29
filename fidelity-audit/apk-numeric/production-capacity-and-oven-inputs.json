@@ -1,0 +1,617 @@
+{
+  "source": "Original com.KisekiGames.smart 1.89.5 level1 MonoBehaviour bytes, IL2CPP metadata fields and ARM64 native methods; no video-derived values",
+  "factories": [
+    {
+      "componentId": 24624,
+      "node": "Plant_Tomato4",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 3,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 3,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 240,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 25210,
+      "node": "Machine_Oven_Tabletop",
+      "class": "FactoryDualInputController",
+      "rawCurrentInputAndOutputLimit": 4,
+      "factoryType": 1,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 4,
+      "inputCapacityDefault": 4,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 308,
+      "currentOutputAmountDefault": 0,
+      "inputAndOutputLimitList": [],
+      "inputAndOutputLimitListSerializedOffset": 368,
+      "inputs": [
+        {
+          "name": "primary",
+          "itemType": 2,
+          "itemTypeSerializedOffset": 412,
+          "factoryInputSlot": {
+            "fileId": 0,
+            "pathId": 12646,
+            "serializedOffset": 400,
+            "type": "Transform",
+            "gameObject": 8269,
+            "name": "Mat_Input_2"
+          },
+          "matInputInstance": {
+            "fileId": 0,
+            "pathId": 24664,
+            "serializedOffset": 416,
+            "type": "MonoBehaviour",
+            "gameObject": 8269,
+            "name": "Mat_Input_2"
+          },
+          "currentObjectToProcess": 0
+        },
+        {
+          "name": "secondary",
+          "itemType": 10,
+          "itemTypeSerializedOffset": 432,
+          "factoryInputSlot": {
+            "fileId": 0,
+            "pathId": 13004,
+            "serializedOffset": 436,
+            "type": "Transform",
+            "gameObject": 5109,
+            "name": "Mat_Input_1"
+          },
+          "matInputInstance": {
+            "fileId": 0,
+            "pathId": 26752,
+            "serializedOffset": 448,
+            "type": "MonoBehaviour",
+            "gameObject": 5109,
+            "name": "Mat_Input_1"
+          },
+          "currentObjectToProcess": 0
+        }
+      ],
+      "stackUpgradeLevels": [
+        4,
+        6,
+        8
+      ],
+      "serializedLimitOverriddenOnStart": false,
+      "capacityAppliesPerInput": true
+    },
+    {
+      "componentId": 25236,
+      "node": "Animal_Chicken",
+      "class": "FactoryInputProduceController",
+      "rawCurrentInputAndOutputLimit": 4,
+      "factoryType": 2,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 4,
+      "inputCapacityDefault": 4,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 248,
+      "currentOutputAmountDefault": 0,
+      "inputAndOutputLimitList": [
+        4,
+        6,
+        8
+      ],
+      "inputAndOutputLimitListSerializedOffset": 344,
+      "inputs": [
+        {
+          "name": "primary",
+          "itemType": 1,
+          "itemTypeSerializedOffset": 376,
+          "factoryInputSlot": {
+            "fileId": 0,
+            "pathId": 10498,
+            "serializedOffset": 364,
+            "type": "Transform",
+            "gameObject": 2091,
+            "name": "FactoryInputSlot"
+          },
+          "matInputInstance": {
+            "fileId": 0,
+            "pathId": 25235,
+            "serializedOffset": 380,
+            "type": "MonoBehaviour",
+            "gameObject": 2087,
+            "name": "Mat_Input_Gray"
+          },
+          "currentObjectToProcess": 0
+        }
+      ],
+      "stackUpgradeLevels": [
+        4,
+        6,
+        8
+      ],
+      "serializedLimitOverriddenOnStart": false,
+      "capacityAppliesPerInput": true
+    },
+    {
+      "componentId": 25571,
+      "node": "Animal_Chicken2",
+      "class": "FactoryInputProduceController",
+      "rawCurrentInputAndOutputLimit": 4,
+      "factoryType": 2,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 4,
+      "inputCapacityDefault": 4,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 248,
+      "currentOutputAmountDefault": 0,
+      "inputAndOutputLimitList": [
+        4,
+        6,
+        8
+      ],
+      "inputAndOutputLimitListSerializedOffset": 344,
+      "inputs": [
+        {
+          "name": "primary",
+          "itemType": 1,
+          "itemTypeSerializedOffset": 376,
+          "factoryInputSlot": {
+            "fileId": 0,
+            "pathId": 11089,
+            "serializedOffset": 364,
+            "type": "Transform",
+            "gameObject": 2787,
+            "name": "FactoryInputSlot"
+          },
+          "matInputInstance": {
+            "fileId": 0,
+            "pathId": 25574,
+            "serializedOffset": 380,
+            "type": "MonoBehaviour",
+            "gameObject": 2790,
+            "name": "Mat_Input_Gray"
+          },
+          "currentObjectToProcess": 0
+        }
+      ],
+      "stackUpgradeLevels": [
+        4,
+        6,
+        8
+      ],
+      "serializedLimitOverriddenOnStart": false,
+      "capacityAppliesPerInput": true
+    },
+    {
+      "componentId": 25644,
+      "node": "Plant_Wheat3",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 1,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 236,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 25649,
+      "node": "Plant_Wheat5",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 1,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 236,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 25651,
+      "node": "Plant_Wheat11",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 1,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 236,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 25656,
+      "node": "Plant_Wheat8",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 1,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 236,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 25657,
+      "node": "Plant_Wheat1",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 1,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 236,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 25661,
+      "node": "Plant_Wheat12",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 1,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 236,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 25662,
+      "node": "Plant_Wheat6",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 1,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 236,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 25663,
+      "node": "Plant_Wheat4",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 1,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 236,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 25670,
+      "node": "Plant_Wheat7",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 1,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 236,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 25672,
+      "node": "Plant_Wheat2",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 1,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 236,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 25675,
+      "node": "Plant_Wheat9",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 1,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 236,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 25678,
+      "node": "Plant_Wheat10",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 1,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 1,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 236,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 26649,
+      "node": "Plant_Tomato2",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 3,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 3,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 240,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 27066,
+      "node": "Animal_Cow",
+      "class": "FactoryInputProduceController",
+      "rawCurrentInputAndOutputLimit": 6,
+      "factoryType": 2,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 4,
+      "inputCapacityDefault": 4,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 260,
+      "currentOutputAmountDefault": 0,
+      "inputAndOutputLimitList": [
+        4,
+        6,
+        8
+      ],
+      "inputAndOutputLimitListSerializedOffset": 360,
+      "inputs": [
+        {
+          "name": "primary",
+          "itemType": 0,
+          "itemTypeSerializedOffset": 392,
+          "factoryInputSlot": {
+            "fileId": 0,
+            "pathId": 13503,
+            "serializedOffset": 380,
+            "type": "Transform",
+            "gameObject": 5699,
+            "name": "FactoryInputSlot"
+          },
+          "matInputInstance": {
+            "fileId": 0,
+            "pathId": 27070,
+            "serializedOffset": 396,
+            "type": "MonoBehaviour",
+            "gameObject": 5697,
+            "name": "Mat_Input_Gray"
+          },
+          "currentObjectToProcess": 0
+        }
+      ],
+      "stackUpgradeLevels": [
+        4,
+        6,
+        8
+      ],
+      "serializedLimitOverriddenOnStart": true,
+      "capacityAppliesPerInput": true
+    },
+    {
+      "componentId": 27403,
+      "node": "Machine_WheatMill",
+      "class": "FactoryInputProduceController",
+      "rawCurrentInputAndOutputLimit": 4,
+      "factoryType": 1,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 4,
+      "inputCapacityDefault": 4,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 284,
+      "currentOutputAmountDefault": 0,
+      "inputAndOutputLimitList": [],
+      "inputAndOutputLimitListSerializedOffset": 344,
+      "inputs": [
+        {
+          "name": "primary",
+          "itemType": 0,
+          "itemTypeSerializedOffset": 376,
+          "factoryInputSlot": {
+            "fileId": 0,
+            "pathId": 14035,
+            "serializedOffset": 364,
+            "type": "Transform",
+            "gameObject": 6453,
+            "name": "Mat_Input_Gray"
+          },
+          "matInputInstance": {
+            "fileId": 0,
+            "pathId": 27405,
+            "serializedOffset": 380,
+            "type": "MonoBehaviour",
+            "gameObject": 6453,
+            "name": "Mat_Input_Gray"
+          },
+          "currentObjectToProcess": 0
+        }
+      ],
+      "stackUpgradeLevels": [
+        4,
+        6,
+        8
+      ],
+      "serializedLimitOverriddenOnStart": false,
+      "capacityAppliesPerInput": true
+    },
+    {
+      "componentId": 28051,
+      "node": "Plant_Tomato3",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 3,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 3,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 240,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 28215,
+      "node": "Plant_Tomato",
+      "class": "FactoryAutoProduceController",
+      "rawCurrentInputAndOutputLimit": 3,
+      "factoryType": 0,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 3,
+      "inputCapacityDefault": 0,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 240,
+      "currentOutputAmountDefault": 0
+    },
+    {
+      "componentId": 28242,
+      "node": "Machine_Blender",
+      "class": "FactoryInputProduceController",
+      "rawCurrentInputAndOutputLimit": 4,
+      "factoryType": 1,
+      "currentFactoryLevel": 0,
+      "outputPerCycle": 1,
+      "outputCapacityDefault": 4,
+      "inputCapacityDefault": 4,
+      "stackMultiplierDefault": 0.0,
+      "currentOutputAmountSerializedOffset": 280,
+      "currentOutputAmountDefault": 0,
+      "inputAndOutputLimitList": [],
+      "inputAndOutputLimitListSerializedOffset": 336,
+      "inputs": [
+        {
+          "name": "primary",
+          "itemType": 1,
+          "itemTypeSerializedOffset": 368,
+          "factoryInputSlot": {
+            "fileId": 0,
+            "pathId": 11054,
+            "serializedOffset": 356,
+            "type": "Transform",
+            "gameObject": 3221,
+            "name": "blender"
+          },
+          "matInputInstance": {
+            "fileId": 0,
+            "pathId": 25290,
+            "serializedOffset": 372,
+            "type": "MonoBehaviour",
+            "gameObject": 2018,
+            "name": "Mat_Input_Gray"
+          },
+          "currentObjectToProcess": 0
+        }
+      ],
+      "stackUpgradeLevels": [
+        4,
+        6,
+        8
+      ],
+      "serializedLimitOverriddenOnStart": false,
+      "capacityAppliesPerInput": true
+    }
+  ],
+  "inputTypeEnum": {
+    "2": "FlourBag",
+    "10": "Egg",
+    "1": "Tomato",
+    "0": "Wheat"
+  },
+  "ovenInputs": [
+    {
+      "name": "primary",
+      "itemType": 2,
+      "itemTypeSerializedOffset": 412,
+      "factoryInputSlot": {
+        "fileId": 0,
+        "pathId": 12646,
+        "serializedOffset": 400,
+        "type": "Transform",
+        "gameObject": 8269,
+        "name": "Mat_Input_2"
+      },
+      "matInputInstance": {
+        "fileId": 0,
+        "pathId": 24664,
+        "serializedOffset": 416,
+        "type": "MonoBehaviour",
+        "gameObject": 8269,
+        "name": "Mat_Input_2"
+      },
+      "currentObjectToProcess": 0
+    },
+    {
+      "name": "secondary",
+      "itemType": 10,
+      "itemTypeSerializedOffset": 432,
+      "factoryInputSlot": {
+        "fileId": 0,
+        "pathId": 13004,
+        "serializedOffset": 436,
+        "type": "Transform",
+        "gameObject": 5109,
+        "name": "Mat_Input_1"
+      },
+      "matInputInstance": {
+        "fileId": 0,
+        "pathId": 26752,
+        "serializedOffset": 448,
+        "type": "MonoBehaviour",
+        "gameObject": 5109,
+        "name": "Mat_Input_1"
+      },
+      "currentObjectToProcess": 0
+    }
+  ],
+  "nativeEvidence": {
+    "FactoryAutoProduceController.ActivateObject": "RVA 0x207a17c..0x207a184 calls StartProduction once after unlock; serialized currentOutputAmount is0, production completion increments it by1, no limit-sized initial stock prefill found",
+    "FactoryController.Start": "RVA 0x207ba4c first virtual call UpdateInputAndOutputUI, before ExtraActionOnStart and loaded output restoration",
+    "FactoryController.UpdateInputAndOutputUI": "RVA 0x207aa90 loads currentInputAndOutputLimit at0x68 and forwards to MatOutputController.UpdateOutputLimit",
+    "MatOutputController.UpdateOutputLimit": "RVA 0x208d880 writes limit directly to outputLimit offset0x38",
+    "MatOutputController.GetNextOutputSlotController": "RVA 0x208dbf8 scans first min(outputLimit,outputSlotControllerList.Length) slots for an unoccupied slot; returns null when full",
+    "FactoryInputProduceController.UpdateInputAndOutputUI": "RVA 0x207c4cc: machine factoryType1 level0→4,level1→6,level2+clamped2→8; animal type2 level0/1/2 reads inputAndOutputLimitList[0/1/2]. Writes currentInputAndOutputLimit, applies optional stack multiplier, forwards output limit and updates primary MatInput requirement using same limit",
+    "FactoryDualInputController.UpdateInputAndOutputUI": "RVA 0x207c494 calls base updater then reads currentInputAndOutputLimit(0x68) and invokes MatInputController.UpdateMatInputRequirement on second input(0x208)",
+    "FactoryInputProduceController.GetRemainingInputSpot": "RVA 0x207dea4 returns currentInputAndOutputLimit(0x68) minus MatInput current amount(0x40)",
+    "FactoryDualInputController.GetRemainingInputSpot": "RVA 0x207c908 chooses appropriate primary/secondary input by itemType and subtracts its current amount from same currentInputAndOutputLimit",
+    "FactoryAutoProduceController.FactoryProductionCycleFinished": "RVA 0x207a430..0x207a43c increments currentOutputAmount(0x128) by exactly1 per cycle",
+    "FactoryInputProduceController.FactoryProductionCycleFinished": "RVA 0x207e2d8..0x207e2ec increments currentOutputAmount(0x128) by exactly1 per cycle",
+    "FactoryDualInputController.StartProduction": "RVA 0x207d0f4 calls primary MatInput.ReduceInputObject once and0x207d1cc calls secondary once;0x207d388..0x207d394 subtract1 from both process amounts",
+    "FactoryDualInputController.FactoryProductionCycleFinished": "RVA 0x207d4b8..0x207d4cc increments currentOutputAmount(0x128) by exactly1 per cycle"
+  },
+  "limits": [
+    "These are unupgraded package-default capacities, not all available physical slots. Model groups provide up to8 slots for future upgrades; default limit may be4 or6.",
+    "Factory speed/stack multipliers, remote overrides or a saved upgraded state can change runtime values.",
+    "No Game.ts or renderer changes were made by this read-only audit."
+  ]
+}

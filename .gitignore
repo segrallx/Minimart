@@ -1,0 +1,79 @@
+# 系统文件、编辑器私有设置与本地 Python 环境。
+.DS_Store
+._*
+.idea/
+**/.vscode/*
+!**/.vscode/settings.json
+!**/.vscode/extensions.json
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+*.log.*
+*.tmp
+*.temp
+.env
+.env.*
+!.env.example
+
+# Creator 本机生成的缓存不入库，资源及其 .meta 和共享设置保留。
+/cocos-first/library/
+/cocos-first/temp/
+/cocos-first/profiles/
+/cocos-first/build/
+/cocos-first/local/
+/cocos-first/.creator/
+
+# 可选的本地商业 MCP 安装、二进制、授权和机器设置。
+/cocos-first/extensions/*
+!/cocos-first/extensions/minimart-editor-camera/
+/cocos-first/settings/mcp-*/
+/cocos-first/settings/mcp-*.json
+/cocos-first/settings/.mcp*
+/cocos-first/settings/tool-manager.json
+/cocos-first/settings/v2/packages/cocos-service.json
+/cocos-first/settings/v2/packages/information.json
+node_modules/
+
+# 原始安装包、录像、下载工具及重复模板源码。
+*.apk
+*.aab
+*.rar
+*.zip
+*.7z
+*.mp4
+*.mov
+*.webm
+/tools/
+/template/
+/work
+/packages
+/output
+
+# 生成的交付压缩包留在本地，校验记录随源码保存。
+/delivery/*
+!/delivery/验证记录.json
+
+# 大型角色中间数据与 Creator 资源重复，不再入库。
+# 原始 GLB 和小型 UI 夹具仍作为可编辑素材及测试输入保留。
+/character-export/*
+!/character-export/*.glb
+!/character-export/original-animation-tracks.json
+!/character-export/materials.json
+!/character-export/ui-icons/
+!/character-export/ui-upgrades/
+
+# 密集视频抽帧、原始节点转储和已被替代的试玩快照。
+/fidelity-audit/video/*.jpg
+/fidelity-audit/full-run/video/*
+!/fidelity-audit/full-run/video/reference-*.jpg
+/fidelity-audit/full-run/carry-video/*sheet*.jpg
+/fidelity-audit/camera-state/nodes.json
+/fidelity-audit/original-runtime/
+/fidelity-audit/full-run/*before-service-timing.json
+/fidelity-audit/editor/runtime-fixture-snapshot.json
+# 一次性拆包探针留在本地；可维护导出工具统一放在 scripts 和 character-tools。
+/fidelity-audit/**/*.py
+
+.ruff_cache/

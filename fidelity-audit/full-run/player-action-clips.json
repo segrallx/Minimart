@@ -1,0 +1,818 @@
+{
+  "source": "com.KisekiGames.smart 1.89.5 first-level Animator components and referenced controller/AnimationClip raw bytes",
+  "roles": {
+    "player": {
+      "animator": 19542,
+      "controller": "sharedassets1.assets:1182"
+    },
+    "shelver": {
+      "animator": 19384,
+      "controller": "sharedassets0.assets:64"
+    },
+    "cashier": {
+      "animator": 19434,
+      "controller": "sharedassets0.assets:64"
+    },
+    "chef": {
+      "animator": 19441,
+      "controller": "sharedassets0.assets:64"
+    },
+    "farmer": {
+      "animator": 19378,
+      "controller": "sharedassets0.assets:64"
+    }
+  },
+  "controllers": {
+    "sharedassets1.assets:1182": {
+      "name": "StickmanMainPlayer",
+      "rawSha256": "f4b9ff5dfedb8358feac866883fc4501a2b5fde431f739dc9b9e27ae79b4fa9b",
+      "states": [
+        {
+          "name": "Idle",
+          "index": 0,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:45",
+              "name": "Idle_Happy"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": ""
+        },
+        {
+          "name": "Walking",
+          "index": 1,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:44",
+              "name": "Run"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": "PlayerSpeedMultiplier"
+        },
+        {
+          "name": "Idle_Carry",
+          "index": 2,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:42",
+              "name": "Idle_Happy_Carry"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": "PlayerSpeedMultiplier"
+        },
+        {
+          "name": "WalkingCarry",
+          "index": 3,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:43",
+              "name": "Run_Carry"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": "PlayerSpeedMultiplier"
+        },
+        {
+          "name": "IdleState",
+          "index": 4,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:45",
+              "name": "Idle_Happy"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": ""
+        },
+        {
+          "name": "Cashier",
+          "index": 5,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:46",
+              "name": "Work_Cashier"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": ""
+        },
+        {
+          "name": "RunningWithNet",
+          "index": 6,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:40",
+              "name": "Run_Net"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": ""
+        },
+        {
+          "name": "CatchThief",
+          "index": 7,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:39",
+              "name": "Catch_Net"
+            }
+          ],
+          "loop": false,
+          "speed": 1.0,
+          "speedParameter": ""
+        },
+        {
+          "name": "GotCaught",
+          "index": 8,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:41",
+              "name": "Sit_Caught"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": ""
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Idle",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "Walking",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "IdleCarry",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "WalkingCarry",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "PlayerSpeedMultiplier",
+          "type": "float",
+          "default": 1.0
+        },
+        {
+          "name": "Working_Cashier",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "Running_Net",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "CatchThief",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "GotCaught",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "isWalking",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "isCarrying",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "isIdle",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "anyStateTransitions": [
+        {
+          "name": "AnyState -> Walking",
+          "destination": "Walking",
+          "duration": 0.10000000149011612,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "isWalking",
+              "mode": 1,
+              "threshold": 0.0
+            },
+            {
+              "parameter": "isCarrying",
+              "mode": 2,
+              "threshold": 0.0
+            },
+            {
+              "parameter": "isIdle",
+              "mode": 2,
+              "threshold": 0.0
+            },
+            {
+              "parameter": "Walking",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> Idle_Carry",
+          "destination": "Idle_Carry",
+          "duration": 0.10000000149011612,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "isIdle",
+              "mode": 1,
+              "threshold": 0.0
+            },
+            {
+              "parameter": "isCarrying",
+              "mode": 1,
+              "threshold": 0.0
+            },
+            {
+              "parameter": "isWalking",
+              "mode": 2,
+              "threshold": 0.0
+            },
+            {
+              "parameter": "IdleCarry",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> WalkingCarry",
+          "destination": "WalkingCarry",
+          "duration": 0.10000000149011612,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "isCarrying",
+              "mode": 1,
+              "threshold": 0.0
+            },
+            {
+              "parameter": "isWalking",
+              "mode": 1,
+              "threshold": 0.0
+            },
+            {
+              "parameter": "isIdle",
+              "mode": 2,
+              "threshold": 0.0
+            },
+            {
+              "parameter": "WalkingCarry",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> IdleState",
+          "destination": "IdleState",
+          "duration": 0.10000000149011612,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "isIdle",
+              "mode": 1,
+              "threshold": 0.0
+            },
+            {
+              "parameter": "isCarrying",
+              "mode": 2,
+              "threshold": 0.0
+            },
+            {
+              "parameter": "isWalking",
+              "mode": 2,
+              "threshold": 0.0
+            },
+            {
+              "parameter": "Idle",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> Cashier",
+          "destination": "Cashier",
+          "duration": 0.25,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "Working_Cashier",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> RunningWithNet",
+          "destination": "RunningWithNet",
+          "duration": 0.25,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "Running_Net",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> CatchThief",
+          "destination": "CatchThief",
+          "duration": 0.25,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "CatchThief",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> GotCaught",
+          "destination": "GotCaught",
+          "duration": 0.25,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "GotCaught",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        }
+      ],
+      "clipReferences": [
+        {
+          "key": "sharedassets0.assets:45",
+          "name": "Idle_Happy"
+        },
+        {
+          "key": "sharedassets0.assets:44",
+          "name": "Run"
+        },
+        {
+          "key": "sharedassets0.assets:42",
+          "name": "Idle_Happy_Carry"
+        },
+        {
+          "key": "sharedassets0.assets:43",
+          "name": "Run_Carry"
+        },
+        {
+          "key": "sharedassets0.assets:45",
+          "name": "Idle_Happy"
+        },
+        {
+          "key": "sharedassets0.assets:46",
+          "name": "Work_Cashier"
+        },
+        {
+          "key": "sharedassets0.assets:40",
+          "name": "Run_Net"
+        },
+        {
+          "key": "sharedassets0.assets:39",
+          "name": "Catch_Net"
+        },
+        {
+          "key": "sharedassets0.assets:41",
+          "name": "Sit_Caught"
+        }
+      ]
+    },
+    "sharedassets0.assets:64": {
+      "name": "Stickman",
+      "rawSha256": "5a439c2f1beaa89c1e6231a6ad9c2181746ca5366489217a937952874e48fc8c",
+      "states": [
+        {
+          "name": "Idle",
+          "index": 0,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:45",
+              "name": "Idle_Happy"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": ""
+        },
+        {
+          "name": "Walking",
+          "index": 1,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:44",
+              "name": "Run"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": "PlayerSpeedMultiplier"
+        },
+        {
+          "name": "Idle_Carry",
+          "index": 2,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:42",
+              "name": "Idle_Happy_Carry"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": ""
+        },
+        {
+          "name": "WalkingCarry",
+          "index": 3,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:43",
+              "name": "Run_Carry"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": "PlayerSpeedMultiplier"
+        },
+        {
+          "name": "IdleState",
+          "index": 4,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:45",
+              "name": "Idle_Happy"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": ""
+        },
+        {
+          "name": "Cashier",
+          "index": 5,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:46",
+              "name": "Work_Cashier"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": ""
+        },
+        {
+          "name": "RunningWithNet",
+          "index": 6,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:40",
+              "name": "Run_Net"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": ""
+        },
+        {
+          "name": "CatchThief",
+          "index": 7,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:39",
+              "name": "Catch_Net"
+            }
+          ],
+          "loop": false,
+          "speed": 1.0,
+          "speedParameter": ""
+        },
+        {
+          "name": "GotCaught",
+          "index": 8,
+          "motions": [
+            {
+              "key": "sharedassets0.assets:41",
+              "name": "Sit_Caught"
+            }
+          ],
+          "loop": true,
+          "speed": 1.0,
+          "speedParameter": ""
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Idle",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "Walking",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "IdleCarry",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "WalkingCarry",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "PlayerSpeedMultiplier",
+          "type": "float",
+          "default": 1.0
+        },
+        {
+          "name": "Working_Cashier",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "Running_Net",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "CatchThief",
+          "type": "trigger",
+          "default": false
+        },
+        {
+          "name": "GotCaught",
+          "type": "trigger",
+          "default": false
+        }
+      ],
+      "anyStateTransitions": [
+        {
+          "name": "AnyState -> Walking",
+          "destination": "Walking",
+          "duration": 0.10000000149011612,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "Walking",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> Idle_Carry",
+          "destination": "Idle_Carry",
+          "duration": 0.10000000149011612,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "IdleCarry",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> WalkingCarry",
+          "destination": "WalkingCarry",
+          "duration": 0.10000000149011612,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "WalkingCarry",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> IdleState",
+          "destination": "IdleState",
+          "duration": 0.10000000149011612,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "Idle",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> Cashier",
+          "destination": "Cashier",
+          "duration": 0.25,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "Working_Cashier",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> RunningWithNet",
+          "destination": "RunningWithNet",
+          "duration": 0.25,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "Running_Net",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> CatchThief",
+          "destination": "CatchThief",
+          "duration": 0.25,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "CatchThief",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "name": "AnyState -> GotCaught",
+          "destination": "GotCaught",
+          "duration": 0.25,
+          "fixedDuration": true,
+          "hasExitTime": false,
+          "conditions": [
+            {
+              "parameter": "GotCaught",
+              "mode": 1,
+              "threshold": 0.0
+            }
+          ]
+        }
+      ],
+      "clipReferences": [
+        {
+          "key": "sharedassets0.assets:45",
+          "name": "Idle_Happy"
+        },
+        {
+          "key": "sharedassets0.assets:44",
+          "name": "Run"
+        },
+        {
+          "key": "sharedassets0.assets:42",
+          "name": "Idle_Happy_Carry"
+        },
+        {
+          "key": "sharedassets0.assets:43",
+          "name": "Run_Carry"
+        },
+        {
+          "key": "sharedassets0.assets:45",
+          "name": "Idle_Happy"
+        },
+        {
+          "key": "sharedassets0.assets:46",
+          "name": "Work_Cashier"
+        },
+        {
+          "key": "sharedassets0.assets:40",
+          "name": "Run_Net"
+        },
+        {
+          "key": "sharedassets0.assets:39",
+          "name": "Catch_Net"
+        },
+        {
+          "key": "sharedassets0.assets:41",
+          "name": "Sit_Caught"
+        }
+      ]
+    }
+  },
+  "clips": {
+    "sharedassets0.assets:45": {
+      "name": "Idle_Happy",
+      "duration": 2.0,
+      "sampleRate": 60.0,
+      "events": [],
+      "rawSha256": "a8d239cfbd80b6a1bec1f6b0339a4102b9a005c3cdb09be28a2b7b874565ec28"
+    },
+    "sharedassets0.assets:44": {
+      "name": "Run",
+      "duration": 0.3333333432674408,
+      "sampleRate": 60.0,
+      "events": [],
+      "rawSha256": "753a5a1cdcd0b9a98de42ef88ae383c6f035548379007aebf4120ea61fd077df"
+    },
+    "sharedassets0.assets:42": {
+      "name": "Idle_Happy_Carry",
+      "duration": 2.0,
+      "sampleRate": 60.0,
+      "events": [],
+      "rawSha256": "1994ababe3a906f8cff6ef42a7af897c7ce8d0ecca65cfeee4905fbb665a46e5"
+    },
+    "sharedassets0.assets:43": {
+      "name": "Run_Carry",
+      "duration": 0.3333333432674408,
+      "sampleRate": 60.0,
+      "events": [],
+      "rawSha256": "0091f2bb62e2105658201b8ae5e127d3d9613aace40c60a79bd1b8605d7bb0bd"
+    },
+    "sharedassets0.assets:46": {
+      "name": "Work_Cashier",
+      "duration": 1.0,
+      "sampleRate": 60.0,
+      "events": [],
+      "rawSha256": "df9382eff2726b885b4084465302eb95800408a7f4663734e94a145d8b91e824"
+    },
+    "sharedassets0.assets:40": {
+      "name": "Run_Net",
+      "duration": 0.3500000238418579,
+      "sampleRate": 60.0,
+      "events": [],
+      "rawSha256": "6a32effc56c46813c9ad2adab37b0457e265aec2153c0c2148e5c055ef0b3df3"
+    },
+    "sharedassets0.assets:39": {
+      "name": "Catch_Net",
+      "duration": 1.0,
+      "sampleRate": 60.0,
+      "events": [],
+      "rawSha256": "6904aacfe429deb1fc0820e0cf1e3829980cdc1cfd733826d98cd94a1396c4e7"
+    },
+    "sharedassets0.assets:41": {
+      "name": "Sit_Caught",
+      "duration": 0.5,
+      "sampleRate": 60.0,
+      "events": [],
+      "rawSha256": "dff29b6dd346e5af8a18752045c032d57975b696fb4efcf232a865cebd3b40e3"
+    }
+  },
+  "ordinaryRuntimeClips": [
+    "Idle_Happy",
+    "Run",
+    "Idle_Happy_Carry",
+    "Run_Carry",
+    "Work_Cashier"
+  ],
+  "extraClips": [
+    "Catch_Net",
+    "Run_Net",
+    "Sit_Caught"
+  ],
+  "conclusion": "Referenced ordinary player/worker Animator graphs contain no pickup/place/coin state or trigger. Missing item-transfer feedback should be restored from original object tweens and carried-item slot updates, rather than substituting the cashier skeletal action.",
+  "boundary": "This is the normal first-level player/worker controller graph; it does not assert that every other minigame/controller anywhere in the APK has the same states."
+}

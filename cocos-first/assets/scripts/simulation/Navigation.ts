@@ -1,0 +1,469 @@
+import type { SimulationContext, Point } from './SimulationTypes.ts';
+import { P, distance, clamp, copy } from './SimulationMath.ts';
+
+/** 独立于引擎的平面网格导航与设施避障近似。 */
+export class Navigation {
+  game: SimulationContext;
+
+  /** 接入共享模拟状态，用可测试的平面导航处理移动和避障。 */
+  constructor(game: SimulationContext) {
+    this.game = game;
+  }
+
+  /** 从玩家当前位置生成点击目标路径，并返回是否找到可行路线。 */
+  moveTo(x: number, z: number) {
+    const game = this.game;
+
+    game._playerPath = game.findPath(game.state.player, P(x, z));
+
+    return game._playerPath.length > 0;
+  }
+
+  /** 同时清空玩家控制路径和实体路径，停止后续自动行走。 */
+  cancelMove() {
+    const game = this.game;
+
+    game._playerPath = [];
+    game.state.player.path = [];
+  }
+
+  /** 将角色视作水平圆，检查其是否留在关卡边界内并避开矩形障碍。 */
+  isWalkable(x: number, z: number, r: number = this.game.config.radius) {
+    const game = this.game;
+    const { minX, maxX, minZ, maxZ } = game.levelDefinition.navigation.bounds;
+
+    if (x < minX + r || x > maxX - r || z < minZ + r || z > maxZ - r) return false;
+
+    for (const o of game.obstacles) {
+      const cx = clamp(x, o.x1, o.x2),
+        cz = clamp(z, o.z1, o.z2);
+
+      if ((x - cx) ** 2 + (z - cz) ** 2 < r * r - 1e-7) return false;
+    }
+
+    return true;
+  }
+
+  /** 把位移拆成短步做连续碰撞检查，受阻时分别沿两轴滑动。 */
+  move(actor: any, dx: number, dz: number) {
+    const game = this.game;
+
+    const length = Math.hypot(dx, dz),
+      steps = Math.max(1, Math.ceil(length / 0.75));
+
+    for (let n = 0; n < steps; n++) {
+      const xx = dx / steps,
+        zz = dz / steps;
+
+      if (game._clearLine(actor, P(actor.x + xx, actor.z + zz))) {
+        actor.x += xx;
+        actor.z += zz;
+      } else {
+        if (game._clearLine(actor, P(actor.x + xx, actor.z))) actor.x += xx;
+
+        if (game._clearLine(actor, P(actor.x, actor.z + zz))) actor.z += zz;
+      }
+    }
+  }
+
+  /** 把玩家放到目标附近可站立位置并重置交互计时，不更改导航路径。 */
+  teleport(x: number, z: number) {
+    const game = this.game;
+    let point = game._nearestFree(P(x, z));
+
+    game.state.player.x = point.x;
+    game.state.player.z = point.z;
+    game._actionClock = 0;
+
+    return point;
+  }
+
+  /** 径向搜索附近可站立点；有限搜索失败时回退关卡玩家出生点。 */
+  nearestFree(point: Point) {
+    const game = this.game;
+
+    if (game.isWalkable(point.x, point.z)) return P(point.x, point.z);
+
+    for (let radius = 1; radius <= 20; radius++)
+      for (let i = 0; i < 24; i++) {
+        let p = P(
+          point.x + Math.cos((i * Math.PI) / 12) * radius,
+          point.z + Math.sin((i * Math.PI) / 12) * radius,
+        );
+
+        if (game.isWalkable(p.x, p.z)) return p;
+      }
+
+    return P(game.levelDefinition.playerSpawn.x, game.levelDefinition.playerSpawn.z);
+  }
+
+  /** 用当前障碍生成并简化网格 A* 路径；这是平面近似，并非原始 NavMesh。 */
+  findPath(from: Point, to: Point) {
+    const game = this.game;
+
+    const start = game._nearestFree(from),
+      goal = game._nearestFree(to);
+
+    if (game._clearLine(start, goal)) return [goal];
+
+    const { minX, maxX, minZ, maxZ } = game.levelDefinition.navigation.bounds;
+
+    const step = game.config.gridSize,
+      nx = Math.ceil((maxX - minX) / step) + 1,
+      nz = Math.ceil((maxZ - minZ) / step) + 1;
+
+    const cell = /** 把世界坐标投到有界网格，避免搜索索引越出关卡。 */ (p) => [
+      clamp(Math.round((p.x - minX) / step), 0, nx - 1),
+      clamp(Math.round((p.z - minZ) / step), 0, nz - 1),
+    ];
+
+    const point = /** 把网格索引还原为用于碰撞检测和行走的世界坐标。 */ ([x, z]: number[]) =>
+      P(minX + x * step, minZ + z * step);
+
+    const free = /** 检查网格中心是否容得下当前半径的角色。 */ (c) =>
+      game.isWalkable(minX + c[0] * step, minZ + c[1] * step);
+
+    const near = /** 寻找可与实际起终点直连的邻近网格，避免路径首尾穿过障碍。 */ (c, anchor) => {
+      const valid = /** 同时验证网格边界、站立空间和锚点连线，确保入口可达。 */ (n) =>
+        n[0] >= 0 &&
+        n[0] < nx &&
+        n[1] >= 0 &&
+        n[1] < nz &&
+        free(n) &&
+        game._clearLine(anchor, point(n));
+
+      if (valid(c)) return c;
+
+      for (let k = 1; k < 8; k++)
+        for (let a = -k; a <= k; a++)
+          for (const b of [-k, k]) {
+            for (const d of [
+              [a, b],
+              [b, a],
+            ]) {
+              const n = [c[0] + d[0], c[1] + d[1]];
+
+              if (valid(n)) return n;
+            }
+          }
+
+      return null;
+    };
+
+    const s = near(cell(start), start),
+      g = near(cell(goal), goal);
+
+    if (!s || !g) return [];
+
+    const key = /** 把二维网格索引编码为搜索表使用的唯一键。 */ (c) => c[0] + c[1] * nx,
+      sid = key(s),
+      gid = key(g),
+      cacheKey = `${start.x}:${start.z}:${goal.x}:${goal.z}`;
+
+    if (game._navCache.has(cacheKey))
+      return game._navCache
+        .get(cacheKey)
+        .map(/** 复制缓存路点，避免角色消耗路径时修改共享缓存。 */ (p) => ({ ...p }));
+
+    const open = [sid],
+      came = new Map(),
+      cost = new Map([[sid, 0]]),
+      score = new Map([[sid, Math.hypot(s[0] - g[0], s[1] - g[1])]]),
+      closed = new Set();
+
+    let found = false;
+
+    for (let attempt = 0; open.length && attempt < 16000; attempt++) {
+      let best = 0;
+
+      for (let i = 1; i < open.length; i++)
+        if (score.get(open[i]) < score.get(open[best])) best = i;
+
+      const current = open.splice(best, 1)[0];
+
+      if (current === gid) {
+        found = true;
+        break;
+      }
+
+      closed.add(current);
+
+      const cx = current % nx,
+        cz = Math.floor(current / nx);
+
+      for (const [dx, dz] of [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+        [1, 1],
+        [-1, 1],
+        [1, -1],
+        [-1, -1],
+      ]) {
+        const cc = [cx + dx, cz + dz];
+
+        if (cc[0] < 0 || cc[1] < 0 || cc[0] >= nx || cc[1] >= nz || !free(cc)) continue;
+
+        if (!game._clearLine(point([cx, cz]), point(cc))) continue;
+
+        const id = key(cc);
+
+        if (closed.has(id)) continue;
+
+        const nc = cost.get(current) + Math.hypot(dx, dz);
+
+        if (nc >= (cost.get(id) ?? Infinity)) continue;
+
+        came.set(id, current);
+        cost.set(id, nc);
+        score.set(id, nc + Math.hypot(cc[0] - g[0], cc[1] - g[1]));
+
+        if (!open.includes(id)) open.push(id);
+      }
+    }
+
+    if (!found) return [];
+
+    const raw = [];
+
+    for (let id = gid; id !== sid; id = came.get(id))
+      raw.push(point([id % nx, Math.floor(id / nx)]));
+
+    raw.reverse();
+    raw.unshift(point(s));
+    const path = [];
+    let anchor = start;
+
+    for (let i = 0; i < raw.length;) {
+      let j = i;
+
+      while (j + 1 < raw.length && game._clearLine(anchor, raw[j + 1])) j++;
+
+      path.push(raw[j]);
+      anchor = raw[j];
+      i = j + 1;
+    }
+
+    if (game._clearLine(path[path.length - 1] ?? start, goal)) path.push(goal);
+
+    game._navCache.set(cacheKey, path);
+
+    if (game._navCache.size > 600) game._navCache.clear();
+
+    return path.map(/** 复制新路径路点，避免调用方移动过程污染缓存。 */ (p) => ({ ...p }));
+  }
+
+  /** 检查带角色半径的整段路线是否绕开矩形障碍，而非仅检查端点。 */
+  clearLine(a: Point, b: Point) {
+    const game = this.game;
+
+    const r = this.game.config.radius,
+      rr = r * r - 1e-7;
+
+    if (!game.isWalkable(a.x, a.z, r) || !game.isWalkable(b.x, b.z, r)) return false;
+
+    const dx = b.x - a.x,
+      dz = b.z - a.z,
+      len2 = dx * dx + dz * dz;
+
+    const pointSegment = /** 计算障碍角到路线段的最短距离平方，覆盖擦角碰撞。 */ (x, z) => {
+      const t = len2 ? clamp(((x - a.x) * dx + (z - a.z) * dz) / len2, 0, 1) : 0;
+
+      return (x - a.x - t * dx) ** 2 + (z - a.z - t * dz) ** 2;
+    };
+
+    const endpointRect = /** 计算路线端点到矩形的距离平方，覆盖靠近障碍边缘的碰撞。 */ (p, o) => {
+      const x = clamp(p.x, o.x1, o.x2),
+        z = clamp(p.z, o.z1, o.z2);
+
+      return (p.x - x) ** 2 + (p.z - z) ** 2;
+    };
+
+    for (const o of game.obstacles) {
+      if (
+        Math.max(a.x, b.x) < o.x1 - r ||
+        Math.min(a.x, b.x) > o.x2 + r ||
+        Math.max(a.z, b.z) < o.z1 - r ||
+        Math.min(a.z, b.z) > o.z2 + r
+      )
+        continue;
+
+      let lo = 0,
+        hi = 1,
+        intersects = true;
+
+      for (const [origin, delta, min, max] of [
+        [a.x, dx, o.x1, o.x2],
+        [a.z, dz, o.z1, o.z2],
+      ]) {
+        if (Math.abs(delta) < 1e-12) {
+          if (origin < min || origin > max) {
+            intersects = false;
+            break;
+          }
+        } else {
+          let t1 = (min - origin) / delta,
+            t2 = (max - origin) / delta;
+
+          if (t1 > t2) [t1, t2] = [t2, t1];
+
+          lo = Math.max(lo, t1);
+          hi = Math.min(hi, t2);
+
+          if (lo > hi) {
+            intersects = false;
+            break;
+          }
+        }
+      }
+
+      if (intersects) return false;
+
+      const d2 = Math.min(
+        endpointRect(a, o),
+        endpointRect(b, o),
+        pointSegment(o.x1, o.z1),
+        pointSegment(o.x1, o.z2),
+        pointSegment(o.x2, o.z1),
+        pointSegment(o.x2, o.z2),
+      );
+
+      if (d2 < rr) return false;
+    }
+
+    return true;
+  }
+
+  /** 保存独立的目标坐标并生成角色路线，避免共享目标对象被外部改动。 */
+  go(actor: any, target: Point) {
+    const game = this.game;
+
+    actor.target = { ...target };
+    actor.path = game.findPath(actor, target);
+  }
+
+  /** 按速度消耗本帧路程并精确经过路点；路线受新障碍阻断时重新寻路。 */
+  walk(actor: any, dt: number, speed: number) {
+    const game = this.game;
+
+    if (!actor.path?.length) return true;
+
+    let remaining = dt * speed;
+
+    // 不提前丢弃路点：即使只抄近 0.3 单位，也可能切入半径为 3 的门口转角。
+    while (actor.path.length && remaining > 0) {
+      let point = actor.path[0];
+
+      if (!game._clearLine(actor, point)) {
+        const goal = actor.path[actor.path.length - 1];
+
+        actor.path = game.findPath(actor, goal);
+
+        if (!actor.path.length) return false;
+
+        point = actor.path[0];
+
+        if (!game._clearLine(actor, point)) return false;
+      }
+
+      const d = distance(actor, point);
+
+      if (d < 1e-8) {
+        actor.x = point.x;
+        actor.z = point.z;
+        actor.path.shift();
+        continue;
+      }
+
+      const n = Math.min(d, remaining);
+
+      actor.yaw = Math.atan2(point.x - actor.x, point.z - actor.z);
+
+      if (n >= d) {
+        actor.x = point.x;
+        actor.z = point.z;
+        actor.path.shift();
+      } else {
+        actor.x += ((point.x - actor.x) / d) * n;
+        actor.z += ((point.z - actor.z) / d) * n;
+      }
+
+      remaining -= n;
+    }
+
+    return !actor.path.length;
+  }
+
+  /** 合并关卡基础障碍与启用设施的矩形近似，并为交易站位保留角色净空。 */
+  buildObstacles() {
+    const game = this.game,
+      stations = game.state.stations;
+
+    const b = /** 统一构造平面矩形障碍，供设施包围范围加入导航数据。 */ (id, x1, z1, x2, z2) => ({
+      id,
+      x1,
+      z1,
+      x2,
+      z2,
+    });
+
+    const a = copy(game.levelDefinition.navigation.obstacles);
+
+    for (const s of stations) {
+      if (!s.active) continue;
+
+      // 当前试玩中作物只作为采集触发点，不阻挡角色移动。
+      if (s.kind === 'plant') continue;
+
+      // 过宽的货架矩形会挡住已核对的站位；将近似障碍收在原始交易点内侧，
+      // 同时为角色身体保留净空。
+      let scale = 1;
+
+      const anchors =
+        s.kind === 'shelf'
+          ? [...s.customerSlots, s.usePoint]
+          : s.kind === 'cashier'
+            ? [...s.queueSlots, s.usePoint]
+            : [];
+
+      const clear = /** 检查指定缩放后的设施矩形是否避开全部交易站位，用于二分收缩障碍。 */ (
+        factor,
+      ) =>
+        anchors.every(
+          /** 验证每个交易站位与设施矩形之间保留角色半径及小幅余量。 */ (point) => {
+            const cx = clamp(point.x, s.x - (s.width * factor) / 2, s.x + (s.width * factor) / 2),
+              cz = clamp(point.z, s.z - (s.depth * factor) / 2, s.z + (s.depth * factor) / 2);
+
+            return Math.hypot(point.x - cx, point.z - cz) >= game.config.radius + 0.05;
+          },
+        );
+
+      if (anchors.length && !clear(1)) {
+        let lo = 0,
+          hi = 1;
+
+        for (let iteration = 0; iteration < 30; iteration++) {
+          const mid = (lo + hi) / 2;
+
+          if (clear(mid)) lo = mid;
+          else hi = mid;
+        }
+
+        scale = lo;
+      }
+
+      a.push(
+        b(
+          s.id,
+          s.x - (s.width * scale) / 2,
+          s.z - (s.depth * scale) / 2,
+          s.x + (s.width * scale) / 2,
+          s.z + (s.depth * scale) / 2,
+        ),
+      );
+    }
+
+    return a;
+  }
+}

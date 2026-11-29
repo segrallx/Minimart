@@ -1,0 +1,251 @@
+
+### .MatCashOutputController {'index': 37744, 'name': 'CustomerGiveCash', 'token': 100666704, 'nargs': 2, 'returnType': 33261, 'rva': 34120140, 'offset': 34103756}
+0x208a1cc str d10, [sp, #-0x50]! 
+0x208a1d0 stp d9, d8, [sp, #8] 
+0x208a1d4 str x30, [sp, #0x18] 
+0x208a1d8 stp x24, x23, [sp, #0x20] 
+0x208a1dc stp x22, x21, [sp, #0x30] 
+0x208a1e0 stp x20, x19, [sp, #0x40] 
+0x208a1e4 fmov s8, s2 
+0x208a1e8 fmov s9, s1 
+0x208a1ec adrp x20, #0x4bf2000 
+0x208a1f0 fmov s10, s0 
+0x208a1f4 adrp x22, #0x48d1000 
+0x208a1f8 ldrb w8, [x20, #0x4f3] 
+0x208a1fc ldr x22, [x22, #0x2a8] 
+0x208a200 mov w21, w1 
+0x208a204 mov x19, x0 
+0x208a208 tbnz w8, #0, #0x208a220 
+0x208a20c adrp x0, #0x48d1000 
+0x208a210 ldr x0, [x0, #0x2a8] 
+0x208a214 bl #0x1daed30 
+0x208a218 mov w8, #1 
+0x208a21c strb w8, [x20, #0x4f3] 
+0x208a220 ldr x8, [x22] 
+0x208a224 ldr x8, [x8, #0xb8] 
+0x208a228 ldr x0, [x8] 
+0x208a22c cbz x0, #0x208a5ac 
+0x208a230 mov w1, #0xb 
+0x208a234 mov x2, xzr 
+0x208a238 bl #0x1f2cf64 .GameManager.GetPooledObject
+0x208a23c mov x20, x19 
+0x208a240 mov x1, x0 
+0x208a244 str x0, [x20, #0xa8]! 
+0x208a248 mov x0, x20 
+0x208a24c bl #0x1daecd4 
+0x208a250 ldr x8, [x20] 
+0x208a254 cbz x8, #0x208a5ac 
+0x208a258 ldr w9, [x19, #0x68] 
+0x208a25c mov x0, x19 
+0x208a260 str w9, [x8, #0x2c] 
+0x208a264 ldr x8, [x19] 
+0x208a268 ldp x9, x1, [x8, #0x1d8] 
+0x208a26c blr x9 
+0x208a270 mov x22, x19 
+0x208a274 mov x1, x0 
+0x208a278 str x0, [x22, #0xa0]! 
+0x208a27c mov x0, x22 
+0x208a280 bl #0x1daecd4 
+0x208a284 ldr x0, [x22, #8] 
+0x208a288 cbz x0, #0x208a5ac 
+0x208a28c mov x1, xzr 
+0x208a290 bl #0x436addc UnityEngine.Component.get_transform
+0x208a294 ldr x8, [x22] 
+0x208a298 cbz x8, #0x208a5ac 
+0x208a29c mov x23, x0 
+0x208a2a0 mov x0, x8 
+0x208a2a4 mov x1, xzr 
+0x208a2a8 bl #0x436addc UnityEngine.Component.get_transform
+0x208a2ac cbz x23, #0x208a5ac 
+0x208a2b0 mov x1, x0 
+0x208a2b4 mov x0, x23 
+0x208a2b8 mov w2, #1 
+0x208a2bc mov x3, xzr 
+0x208a2c0 bl #0x437f58c UnityEngine.Transform.SetParent
+0x208a2c4 ldr x0, [x20] 
+0x208a2c8 cbz x0, #0x208a5ac 
+0x208a2cc mov x1, xzr 
+0x208a2d0 bl #0x436addc UnityEngine.Component.get_transform
+0x208a2d4 cbz x0, #0x208a5ac 
+0x208a2d8 fmov s0, s10 
+0x208a2dc fmov s1, s9 
+0x208a2e0 mov x1, xzr 
+0x208a2e4 fmov s2, s8 
+0x208a2e8 bl #0x437e60c UnityEngine.Transform.set_position
+0x208a2ec ldr x0, [x20] 
+0x208a2f0 cbz x0, #0x208a5ac 
+0x208a2f4 mov x1, xzr 
+0x208a2f8 bl #0x436addc UnityEngine.Component.get_transform
+0x208a2fc adrp x24, #0x4bf1000 
+0x208a300 mov x23, x0 
+0x208a304 ldrb w8, [x24, #0x49d] 
+0x208a308 cbnz w8, #0x208a320 
+0x208a30c adrp x0, #0x48cd000 
+0x208a310 ldr x0, [x0, #0xb50] 
+0x208a314 bl #0x1daed30 
+0x208a318 mov w8, #1 
+0x208a31c strb w8, [x24, #0x49d] 
+0x208a320 adrp x8, #0x48cd000 
+0x208a324 mov w9, #0xfa35 
+0x208a328 mov x0, xzr 
+0x208a32c ldr x8, [x8, #0xb50] 
+0x208a330 movk w9, #0x3c8e, lsl #16 
+0x208a334 dup v0.2s, w9 
+0x208a338 adrp x9, #0xbab000 
+0x208a33c ldr x8, [x8] 
+0x208a340 ldr s8, [x9, #0x840] 
+0x208a344 ldr x8, [x8, #0xb8] 
+0x208a348 ldr d1, [x8] 
+0x208a34c fmul v0.2s, v1.2s, v0.2s 
+0x208a350 ldr s1, [x8, #8] 
+0x208a354 fmul s2, s1, s8 
+0x208a358 mov s1, v0.s[1] 
+0x208a35c bl #0x435e930 UnityEngine.Quaternion.Internal_FromEulerRad
+0x208a360 cbz x23, #0x208a5ac 
+0x208a364 mov x0, x23 
+0x208a368 mov x1, xzr 
+0x208a36c bl #0x437ec94 UnityEngine.Transform.set_localRotation
+0x208a370 ldr x0, [x20] 
+0x208a374 cbz x0, #0x208a5ac 
+0x208a378 ldr x1, [x22] 
+0x208a37c str x1, [x0, #0x58]! 
+0x208a380 bl #0x1daecd4 
+0x208a384 ldr x8, [x22] 
+0x208a388 cbz x8, #0x208a5ac 
+0x208a38c ldr x0, [x20] 
+0x208a390 mov w9, #1 
+0x208a394 strb w9, [x8, #0x24] 
+0x208a398 tbz w21, #0, #0x208a490 
+0x208a39c cbz x0, #0x208a5ac 
+0x208a3a0 mov x1, xzr 
+0x208a3a4 bl #0x436addc UnityEngine.Component.get_transform
+0x208a3a8 mov w1, wzr 
+0x208a3ac mov x2, xzr 
+0x208a3b0 bl #0x2162230 
+0x208a3b4 ldr x0, [x22] 
+0x208a3b8 cbz x0, #0x208a5ac 
+0x208a3bc ldr x20, [x20] 
+0x208a3c0 mov x1, xzr 
+0x208a3c4 bl #0x436addc UnityEngine.Component.get_transform
+0x208a3c8 cbz x0, #0x208a5ac 
+0x208a3cc mov x1, xzr 
+0x208a3d0 bl #0x437ea4c UnityEngine.Transform.get_rotation
+0x208a3d4 mov x0, xzr 
+0x208a3d8 bl #0x435e9c8 UnityEngine.Quaternion.Internal_ToEulerRad
+0x208a3dc adrp x8, #0xbab000 
+0x208a3e0 mov x0, xzr 
+0x208a3e4 ldr s3, [x8, #0x6c4] 
+0x208a3e8 fmul s0, s0, s3 
+0x208a3ec fmul s1, s1, s3 
+0x208a3f0 fmul s2, s2, s3 
+0x208a3f4 bl #0x435ef50 UnityEngine.Quaternion.Internal_MakePositive
+0x208a3f8 cbz x20, #0x208a5ac 
+0x208a3fc fmov s3, #0.50000000 
+0x208a400 mov x0, x20 
+0x208a404 mov x1, xzr 
+0x208a408 bl #0x2092938 .MyObjectController.RotateTo
+0x208a40c ldr x0, [x19, #0x78] 
+0x208a410 cbz x0, #0x208a5ac 
+0x208a414 ldr w21, [x19, #0xb0] 
+0x208a418 ldr x20, [x19, #0xa8] 
+0x208a41c mov x1, xzr 
+0x208a420 ldr s8, [x19, #0x74] 
+0x208a424 bl #0x432602c UnityEngine.Renderer.get_isVisible
+0x208a428 cbz x20, #0x208a5ac 
+0x208a42c scvtf s0, s8 
+0x208a430 adrp x8, #0xbab000 
+0x208a434 ldr w9, [x19, #0xb0] 
+0x208a438 ldr s1, [x8, #0x618] 
+0x208a43c ldr w8, [x19, #0x80] 
+0x208a440 cmp w21, #0x50 
+0x208a444 adrp x10, #0xbab000 
+0x208a448 and w3, w0, #1 
+0x208a44c mov x0, x20 
+0x208a450 mov x1, x19 
+0x208a454 ldp x20, x19, [sp, #0x40] 
+0x208a458 ldp x22, x21, [sp, #0x30] 
+0x208a45c ldr s3, [x10, #0x71c] 
+0x208a460 ldp x24, x23, [sp, #0x20] 
+0x208a464 cset w2, gt 
+0x208a468 ldp d9, d8, [sp, #8] 
+0x208a46c cmp w9, w8 
+0x208a470 ldr x30, [sp, #0x18] 
+0x208a474 fmul s1, s0, s1 
+0x208a478 movi d0, #0000000000000000 
+0x208a47c movi d2, #0000000000000000 
+0x208a480 cset w4, gt 
+0x208a484 mov x5, xzr 
+0x208a488 ldr d10, [sp], #0x50 
+0x208a48c b #0x2093618 .MyObjectController.MoveCashLocallyTo
+0x208a490 cbz x0, #0x208a5ac 
+0x208a494 mov x1, xzr 
+0x208a498 bl #0x436addc UnityEngine.Component.get_transform
+0x208a49c ldr x8, [x22] 
+0x208a4a0 cbz x8, #0x208a5ac 
+0x208a4a4 mov x21, x0 
+0x208a4a8 mov x0, x8 
+0x208a4ac mov x1, xzr 
+0x208a4b0 bl #0x436addc UnityEngine.Component.get_transform
+0x208a4b4 cbz x0, #0x208a5ac 
+0x208a4b8 mov x1, xzr 
+0x208a4bc bl #0x437ea4c UnityEngine.Transform.get_rotation
+0x208a4c0 mov x0, xzr 
+0x208a4c4 bl #0x435e9c8 UnityEngine.Quaternion.Internal_ToEulerRad
+0x208a4c8 adrp x8, #0xbab000 
+0x208a4cc mov x0, xzr 
+0x208a4d0 ldr s3, [x8, #0x6c4] 
+0x208a4d4 fmul s0, s0, s3 
+0x208a4d8 fmul s1, s1, s3 
+0x208a4dc fmul s2, s2, s3 
+0x208a4e0 bl #0x435ef50 UnityEngine.Quaternion.Internal_MakePositive
+0x208a4e4 fmul s0, s0, s8 
+0x208a4e8 fmul s1, s1, s8 
+0x208a4ec mov x0, xzr 
+0x208a4f0 fmul s2, s2, s8 
+0x208a4f4 bl #0x435e930 UnityEngine.Quaternion.Internal_FromEulerRad
+0x208a4f8 cbz x21, #0x208a5ac 
+0x208a4fc mov x0, x21 
+0x208a500 mov x1, xzr 
+0x208a504 bl #0x437eb10 UnityEngine.Transform.set_rotation
+0x208a508 ldr x0, [x20] 
+0x208a50c cbz x0, #0x208a5ac 
+0x208a510 mov x1, xzr 
+0x208a514 bl #0x436addc UnityEngine.Component.get_transform
+0x208a518 cbz x0, #0x208a5ac 
+0x208a51c ldr s0, [x19, #0x74] 
+0x208a520 adrp x8, #0xbab000 
+0x208a524 movi d2, #0000000000000000 
+0x208a528 ldr s1, [x8, #0x618] 
+0x208a52c mov x1, xzr 
+0x208a530 scvtf s0, s0 
+0x208a534 fmul s1, s0, s1 
+0x208a538 movi d0, #0000000000000000 
+0x208a53c bl #0x437d5c0 UnityEngine.Transform.set_localPosition
+0x208a540 ldr w8, [x19, #0xb0] 
+0x208a544 ldr w9, [x19, #0x80] 
+0x208a548 ldr x1, [x19, #0xa8] 
+0x208a54c cmp w8, w9 
+0x208a550 b.le #0x208a58c 
+0x208a554 cbz x1, #0x208a5ac 
+0x208a558 mov x0, x1 
+0x208a55c mov x1, xzr 
+0x208a560 bl #0x436aeac UnityEngine.Component.get_gameObject
+0x208a564 cbz x0, #0x208a5ac 
+0x208a568 ldp x20, x19, [sp, #0x40] 
+0x208a56c mov w1, wzr 
+0x208a570 ldp x22, x21, [sp, #0x30] 
+0x208a574 mov x2, xzr 
+0x208a578 ldp x24, x23, [sp, #0x20] 
+0x208a57c ldr x30, [sp, #0x18] 
+0x208a580 ldp d9, d8, [sp, #8] 
+0x208a584 ldr d10, [sp], #0x50 
+0x208a588 b #0x436f57c UnityEngine.GameObject.SetActive
+0x208a58c mov x0, x19 
+0x208a590 ldp x20, x19, [sp, #0x40] 
+0x208a594 ldp x22, x21, [sp, #0x30] 
+0x208a598 ldr x30, [sp, #0x18] 
+0x208a59c ldp x24, x23, [sp, #0x20] 
+0x208a5a0 ldp d9, d8, [sp, #8] 
+0x208a5a4 ldr d10, [sp], #0x50 
+0x208a5a8 b #0x208a5b0 .MatOutputController.GiveObject
+0x208a5ac bl #0x1daefac 

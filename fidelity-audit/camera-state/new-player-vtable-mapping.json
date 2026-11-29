@@ -1,0 +1,353 @@
+{
+  "PlayerHumanController": {
+    "typeDef": 5551,
+    "vtableStart": 71083,
+    "vtableCount": 77,
+    "mapping": [
+      {
+        "slot": 25,
+        "vtableOffset": "0x2c8",
+        "encoded": "0x600129d7",
+        "methodIndex": 38123,
+        "method": [
+          ".PlayerController",
+          "GetWorkerStackUpgradePrice",
+          "0x20994bc"
+        ]
+      },
+      {
+        "slot": 26,
+        "vtableOffset": "0x2d8",
+        "encoded": "0x60012a77",
+        "methodIndex": 38203,
+        "method": [
+          ".PlayerHumanController",
+          "AbleToUpgradeBasedOnRank",
+          "0x209d228"
+        ]
+      },
+      {
+        "slot": 27,
+        "vtableOffset": "0x2e8",
+        "encoded": "0x60012a79",
+        "methodIndex": 38204,
+        "method": [
+          ".PlayerHumanController",
+          "GetWorkerRankRequirement",
+          "0x209d254"
+        ]
+      },
+      {
+        "slot": 29,
+        "vtableOffset": "0x308",
+        "encoded": "0x60012a8b",
+        "methodIndex": 38213,
+        "method": [
+          ".PlayerHumanController",
+          "CalculateStackUpgradePrice",
+          "0x209de10"
+        ]
+      },
+      {
+        "slot": 30,
+        "vtableOffset": "0x318",
+        "encoded": "0x60012b1b",
+        "methodIndex": 38285,
+        "method": [
+          ".PlayerHumanController",
+          "AddCash",
+          "0x20a1a58"
+        ]
+      },
+      {
+        "slot": 31,
+        "vtableOffset": "0x328",
+        "encoded": "0x60012b97",
+        "methodIndex": 38347,
+        "method": [
+          ".PlayerHumanController",
+          "IsUnlocked",
+          "0x20a6930"
+        ]
+      },
+      {
+        "slot": 32,
+        "vtableOffset": "0x338",
+        "encoded": "0x60012b99",
+        "methodIndex": 38348,
+        "method": [
+          ".PlayerHumanController",
+          "GetCurrentLevel",
+          "0x20a6938"
+        ]
+      },
+      {
+        "slot": 44,
+        "vtableOffset": "0x3f8",
+        "encoded": "0x60012b9f",
+        "methodIndex": 38351,
+        "method": [
+          ".PlayerHumanController",
+          "UpgradeCarryingLimit",
+          "0x20a69f8"
+        ]
+      },
+      {
+        "slot": 50,
+        "vtableOffset": "0x458",
+        "encoded": "0x60012b21",
+        "methodIndex": 38288,
+        "method": [
+          ".PlayerHumanController",
+          "HumanPickUpInitialCash",
+          "0x20a1efc"
+        ]
+      }
+    ]
+  },
+  "PlayerSlotUI": {
+    "typeDef": 6205,
+    "vtableStart": 75374,
+    "vtableCount": 22,
+    "mapping": [
+      {
+        "slot": 0,
+        "vtableOffset": "0x138",
+        "encoded": "0x6001ca9f",
+        "methodIndex": 58703,
+        "method": [
+          "UnityEngine.Object",
+          "Equals",
+          "0x437557c"
+        ]
+      },
+      {
+        "slot": 1,
+        "vtableOffset": "0x148",
+        "encoded": "0x60001fe1",
+        "methodIndex": 4080,
+        "method": null
+      },
+      {
+        "slot": 2,
+        "vtableOffset": "0x158",
+        "encoded": "0x6001ca9d",
+        "methodIndex": 58702,
+        "method": [
+          "UnityEngine.Object",
+          "GetHashCode",
+          "0x4375574"
+        ]
+      },
+      {
+        "slot": 3,
+        "vtableOffset": "0x168",
+        "encoded": "0x6001cb2d",
+        "methodIndex": 58774,
+        "method": [
+          "UnityEngine.Object",
+          "ToString",
+          "0x43774a0"
+        ]
+      },
+      {
+        "slot": 4,
+        "vtableOffset": "0x178",
+        "encoded": "0x60014695",
+        "methodIndex": 41802,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "get_LocateTarget",
+          "0x1fce0d0"
+        ]
+      },
+      {
+        "slot": 5,
+        "vtableOffset": "0x188",
+        "encoded": "0x6001468b",
+        "methodIndex": 41797,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "get_BackgroundSize",
+          "0x1fce09c"
+        ]
+      },
+      {
+        "slot": 6,
+        "vtableOffset": "0x198",
+        "encoded": "0x6001468d",
+        "methodIndex": 41798,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "get_BackgroundSizeOnButtonsDisabled",
+          "0x1fce0a8"
+        ]
+      },
+      {
+        "slot": 7,
+        "vtableOffset": "0x1a8",
+        "encoded": "0x6001468f",
+        "methodIndex": 41799,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "get_BackgroundSizeOnUpgradeDisabled",
+          "0x1fce0b4"
+        ]
+      },
+      {
+        "slot": 8,
+        "vtableOffset": "0x1b8",
+        "encoded": "0x60014691",
+        "methodIndex": 41800,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "get_StackPinAmount",
+          "0x1fce0c0"
+        ]
+      },
+      {
+        "slot": 9,
+        "vtableOffset": "0x1c8",
+        "encoded": "0x60014693",
+        "methodIndex": 41801,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "get_SpeedPinAmount",
+          "0x1fce0c8"
+        ]
+      },
+      {
+        "slot": 10,
+        "vtableOffset": "0x1d8",
+        "encoded": "0x60014697",
+        "methodIndex": 41803,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "get_PlacementName",
+          "0x1fce0e8"
+        ]
+      },
+      {
+        "slot": 11,
+        "vtableOffset": "0x1e8",
+        "encoded": "0x60014699",
+        "methodIndex": 41804,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "get_GameObjectName",
+          "0x1fce128"
+        ]
+      },
+      {
+        "slot": 12,
+        "vtableOffset": "0x1f8",
+        "encoded": "0x6001469b",
+        "methodIndex": 41805,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "get_UpgradeLevel",
+          "0x1fce140"
+        ]
+      },
+      {
+        "slot": 13,
+        "vtableOffset": "0x208",
+        "encoded": "0x60014527",
+        "methodIndex": 41619,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.UpgradeMenuSlotUI",
+          "DetectRemainingAdsLeft",
+          "0x1fc740c"
+        ]
+      },
+      {
+        "slot": 14,
+        "vtableOffset": "0x218",
+        "encoded": "0x600146a3",
+        "methodIndex": 41809,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "UpgradeItem",
+          "0x1fce304"
+        ]
+      },
+      {
+        "slot": 15,
+        "vtableOffset": "0x228",
+        "encoded": "0x600146a5",
+        "methodIndex": 41810,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "UpdateUI",
+          "0x1fce43c"
+        ]
+      },
+      {
+        "slot": 16,
+        "vtableOffset": "0x238",
+        "encoded": "0x600146ab",
+        "methodIndex": 41813,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "UnlockItem",
+          "0x1fce650"
+        ]
+      },
+      {
+        "slot": 17,
+        "vtableOffset": "0x248",
+        "encoded": "0x600146a1",
+        "methodIndex": 41808,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "GetCashPrice",
+          "0x1fce2e4"
+        ]
+      },
+      {
+        "slot": 18,
+        "vtableOffset": "0x258",
+        "encoded": "0x60014549",
+        "methodIndex": 41636,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.UpgradeMenuSlotUI",
+          "OnDestroy",
+          "0x1fc7cd0"
+        ]
+      },
+      {
+        "slot": 19,
+        "vtableOffset": "0x268",
+        "encoded": "0x60014687",
+        "methodIndex": 41795,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "get_Worker",
+          "0x1fce08c"
+        ]
+      },
+      {
+        "slot": 20,
+        "vtableOffset": "0x278",
+        "encoded": "0x6001469d",
+        "methodIndex": 41806,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "Initialize",
+          "0x1fce160"
+        ]
+      },
+      {
+        "slot": 21,
+        "vtableOffset": "0x288",
+        "encoded": "0x60014685",
+        "methodIndex": 41794,
+        "method": [
+          "__Funflare.Game.Scripts.UpgradeMenu.PlayerSlotUI",
+          "get_Instance",
+          "0x1fce088"
+        ]
+      }
+    ]
+  }
+}

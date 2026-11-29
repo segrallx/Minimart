@@ -1,0 +1,1528 @@
+[
+  {
+    "file": "sharedassets1.assets",
+    "id": 24370,
+    "name": "PackagingBox",
+    "class": "BoxController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4059
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 4949278720
+      },
+      "m_Name": "",
+      "slotInputList": [],
+      "packingRate": 0.30000001192092896,
+      "boxAnimator": {
+        "m_FileID": 0,
+        "m_PathID": 9316
+      },
+      "closedBoxObj": {
+        "m_FileID": 0,
+        "m_PathID": 6539
+      },
+      "openBoxObj": {
+        "m_FileID": 0,
+        "m_PathID": 3354
+      },
+      "objectInputList": [],
+      "isUsingAnimator": true
+    },
+    "raw": "00000000db0f0000000000000100000001000000270100000000000000000000000000009a99993e000000006424000000000000000000008b19000000000000000000001a0d0000000000000000000001000000"
+  },
+  {
+    "file": "sharedassets1.assets",
+    "id": 24371,
+    "name": "PackagingBasket",
+    "class": "BoxController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4060
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 4949278720
+      },
+      "m_Name": "",
+      "slotInputList": [],
+      "packingRate": 0.30000001192092896,
+      "boxAnimator": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "closedBoxObj": {
+        "m_FileID": 0,
+        "m_PathID": 5826
+      },
+      "openBoxObj": {
+        "m_FileID": 0,
+        "m_PathID": 2734
+      },
+      "objectInputList": [],
+      "isUsingAnimator": false
+    },
+    "raw": "00000000dc0f0000000000000100000001000000270100000000000000000000000000009a99993e00000000000000000000000000000000c21600000000000000000000ae0a0000000000000000000000000000"
+  },
+  {
+    "file": "level1",
+    "id": 24524,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 685
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 25528
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "00000000ad020000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e803000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b86300000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 24795,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4484
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 27570
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "0000000084110000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e803000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b26b00000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 24960,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7979
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 28654
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "000000002b1f0000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e803000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ee6f00000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 25054,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2433
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 26962
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "0000000081090000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e803000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000526900000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 25412,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1724
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 27055
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "00000000bc060000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e803000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000af6900000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 25600,
+    "name": "CashierDesk",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 943
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 6,
+        "m_PathID": 1200
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 20534
+        }
+      ],
+      "cashOnDeskForTesting": 0,
+      "showArrowOnce": false,
+      "isUnlocked": false,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 12189
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 13353
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 10463
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 19878
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 28697
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 12636
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 14500
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 14484
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 15423
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "00000000af030000000000000100000001000000a40300000000000000000000000000000000000006000000b0040000000000000000000001000000000000003650000000000000000000000000000000000000000000009d2f00000000000000000000293400000000000000000000df280000000000000000000000000000000000000000000000000000000000000000000000000000a64d000000000000000000001970000000000000000000005c3100000000000000000000a43800000000000006000000335f00000000000000000000000000009438000000000000000000003f3c000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 26058,
+    "name": "CashierDesk2",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1887
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 6,
+        "m_PathID": 1200
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 20483
+        }
+      ],
+      "cashOnDeskForTesting": 0,
+      "showArrowOnce": false,
+      "isUnlocked": false,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 11200
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 13993
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 9401
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 19921
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 28112
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 13570
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 15202
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 15179
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 14651
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "000000005f070000000000000100000001000000a40300000000000000000000000000000000000006000000b004000000000000000000000100000000000000035000000000000000000000000000000000000000000000c02b00000000000000000000a93600000000000000000000b9240000000000000000000000000000000000000000000000000000000000000000000000000000d14d00000000000000000000d06d00000000000000000000023500000000000000000000623b00000000000006000000335f00000000000000000000000000004b3b000000000000000000003b39000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 26416,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5288
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 25147
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "00000000a8140000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e8030000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b6200000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 26601,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6310
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 25806
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "00000000a6180000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e803000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ce6400000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 26740,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5703
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 26157
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "0000000047160000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e8030000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002d6600000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 26828,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6366
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 26720
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "00000000de180000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e803000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000606800000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 27467,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7215
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 26265
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "000000002f1c0000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e803000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000996600000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 27565,
+    "name": "_Worker_CashierB",
+    "class": "WorkerCashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6747
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 57008979968
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "cashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 26058
+      },
+      "workerSpawnPointTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19440
+      },
+      "isUnlocked": false,
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 20037
+      },
+      "pickupRate": 0.20000000298023224,
+      "dropOffRate": 0.20000000298023224
+    },
+    "raw": "000000005b1a0000000000000100000001000000460d00000000000000000000000000000000000000000000ca6500000000000000000000000000000000000000000000f04b0000000000000000000000000000454e000000000000cdcc4c3ecdcc4c3e"
+  },
+  {
+    "file": "level1",
+    "id": 28321,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4572
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 25242
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "00000000dc110000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e8030000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009a6200000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 28377,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 700
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 27169
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "00000000bc020000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e803000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000216a00000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 28413,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5670
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 25781
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "0000000026160000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e803000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b56400000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  },
+  {
+    "file": "level1",
+    "id": 28687,
+    "name": "_Worker_CashierA",
+    "class": "WorkerCashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 8760
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 57008979968
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "cashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 25600
+      },
+      "workerSpawnPointTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "animator": {
+        "m_FileID": 0,
+        "m_PathID": 19434
+      },
+      "isUnlocked": false,
+      "boostedPS": {
+        "m_FileID": 0,
+        "m_PathID": 20076
+      },
+      "pickupRate": 0.20000000298023224,
+      "dropOffRate": 0.20000000298023224
+    },
+    "raw": "0000000038220000000000000100000001000000460d00000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000ea4b00000000000000000000000000006c4e000000000000cdcc4c3ecdcc4c3e"
+  },
+  {
+    "file": "level1",
+    "id": 28734,
+    "name": "Cashier_Map",
+    "class": "CashierController",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 616
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 15636365312
+      },
+      "m_Name": "",
+      "masterIsUnlocked": false,
+      "masterIsCompletedAndShouldBeTurnedOff": false,
+      "icon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "unlockForDesign": false,
+      "navMeshObstacles": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      ],
+      "cashOnDeskForTesting": 1000,
+      "showArrowOnce": false,
+      "isUnlocked": true,
+      "arrowSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "thiefSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "workerCashierInstance": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashAmountOnDesk": 0,
+      "cashierQueueList": [],
+      "isCashierWorkerExisted": false,
+      "isCashierExisted": false,
+      "boostPS": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "matCashOutputInstance": {
+        "m_FileID": 0,
+        "m_PathID": 26438
+      },
+      "cashierMat": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxTransformSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "boxPrefab": {
+        "m_FileID": 6,
+        "m_PathID": 24371
+      },
+      "isPlayerAroundTheSphereCollider": false,
+      "thiefSpawnSlot": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "cashierModelTransform": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "speedMultiplier": 3.0,
+      "timerToStartAskingPlayer": 20.0
+    },
+    "raw": "0000000068020000000000000100000001000000a4030000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000e803000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000466700000000000000000000000000000000000000000000000000000000000006000000335f00000000000000000000000000000000000000000000000000000000000000000000000040400000a041"
+  }
+]

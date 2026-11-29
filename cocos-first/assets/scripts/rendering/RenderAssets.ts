@@ -1,0 +1,285 @@
+// @ts-nocheck
+import { Mesh, Material, Color, Vec3, utils, primitives, JsonAsset, Texture2D } from 'cc';
+import { animationBounds } from '../AnimationPlayback';
+import { loadResource, flatMaterial, shadedGeometry, expandedGeometry } from './RenderPrimitives';
+
+/** 共享不可变几何与材质；各渲染器独立管理实例节点和动态网格。 */
+export class RenderAssets {
+  sceneData: any;
+  sceneMeshes: any[] = [];
+  sceneMaterials: Material[] = [];
+  productData: any;
+  productMeshes: Record<string, Mesh> = {};
+  productMaterials: Record<string, Material> = {};
+  originalProductMaterial: Material;
+  slots: any = {};
+  groundMesh: Mesh;
+  groundMaterial: Material;
+  propsData: any;
+  propMaterials: Record<string, Material> = {};
+  characterData: any = {};
+  characterMat: Material;
+  presentation: any;
+  accessories: any;
+  accessoryMeshes: any = {};
+  accessoryMaterials: Record<string, Material> = {};
+  checkoutData: any;
+  checkoutModels: any = {};
+  animatedPaths = new Set<string>();
+  box: Mesh;
+  sphere: Mesh;
+  coinMesh: Mesh;
+  outlineMat: Material;
+  shadowMat: Material;
+  gold: Material;
+  white: Material;
+  green: Material;
+  puffMesh: Mesh;
+  puffOutline: Mesh;
+  puffMaterial: Material;
+  puffOutlineMaterial: Material;
+  private ownedMeshes = new Set<Mesh>();
+  private ownedMaterials = new Set<Material>();
+  private floorMaterials = new Map<Material, Material>();
+
+  /** 建立可复用的基础形状、轮廓及备用商品材质，并统一登记资源所有权。 */
+  constructor() {
+    this.outlineMat = this.material('#141817', undefined, true);
+    this.shadowMat = this.material('#789280');
+    this.box = this.mesh(primitives.box());
+    this.sphere = this.mesh(primitives.sphere(0.6, { segments: 8, rings: 6 }));
+    this.coinMesh = this.mesh(primitives.cylinder(0.65, 0.65, 0.25, { radialSegments: 12 }));
+    this.gold = this.material('#ffcb39');
+    this.white = this.material('#fff9e7');
+    this.green = this.material('#73cd59');
+
+    const colors = {
+      tomato: '#ed453c',
+      wheat: '#e9bf53',
+      egg: '#fff3d3',
+      milk: '#e6f5ff',
+      sauce: '#b93027',
+      flour: '#eee0bb',
+      bread: '#bc7939',
+    };
+
+    for (const [id, color] of Object.entries(colors))
+      this.productMaterials[id] = this.material(color);
+  }
+
+  /** 创建共享静态网格并登记销毁责任，避免场景退出后遗留 GPU 资源。 */
+  mesh(geometry: any): Mesh {
+    const mesh = utils.createMesh(geometry);
+
+    this.ownedMeshes.add(mesh);
+
+    return mesh;
+  }
+
+  /** 按指定纹理与剔除方式创建材质，交由资源仓库统一释放。 */
+  material(hex: string, texture?: Texture2D, outline = false, cullBack = false): Material {
+    const material = flatMaterial(hex, texture, outline, false, cullBack);
+
+    this.ownedMaterials.add(material);
+
+    return material;
+  }
+
+  /** 缓存地板专用亮度副本，避免改变同材质的其他场景物件。 */
+  floorMaterial(base: Material): Material {
+    let material = this.floorMaterials.get(base);
+
+    if (!material) {
+      material = new Material();
+      material.copy(base);
+      material.setProperty('colorScale', new Vec3(1.43, 1.43, 1.25));
+      this.floorMaterials.set(base, material);
+      this.ownedMaterials.add(material);
+    }
+
+    return material;
+  }
+
+  /** 载入 APK 商品、交互槽与静态场景，保留原始网格、纹理和基础面剔除方式。 */
+  async loadWorld(): Promise<void> {
+    const products = (await loadResource<JsonAsset>('mm/products', JsonAsset)).json as any;
+
+    this.productData = products.products;
+
+    this.originalProductMaterial = this.material(
+      '#ffffff',
+      await loadResource<Texture2D>('mm/products-palette/texture', Texture2D),
+    );
+
+    for (const [id, product] of Object.entries<any>(this.productData)) {
+      const geometry = shadedGeometry(product);
+
+      this.productMeshes[id] = this.mesh(geometry);
+      this.productMeshes[id + '-outline'] = this.mesh(expandedGeometry(geometry, 0.035));
+    }
+
+    this.slots = (await loadResource<JsonAsset>('mm/interaction-slots', JsonAsset)).json;
+    this.sceneData = (await loadResource<JsonAsset>('mm/scene', JsonAsset)).json;
+
+    for (const source of this.sceneData.materials) {
+      const texture =
+        source.image === null
+          ? undefined
+          : await loadResource<Texture2D>('mm/texture' + source.image + '/texture', Texture2D);
+
+      // 原始场景 Toon 材质使用 _Cull=2（Back），Outline 是 Unity 着色器变体名称。
+      // 该子网格包含带纹理的基础面，必须保留；仅额外外扩轮廓通过 outlineMat 剔除正面。
+      const material = this.material('#ffffff', texture, false, true);
+
+      if (source.color)
+        material.setProperty(
+          'mainColor',
+          new Color(
+            ...source.color.map(
+              /** 把原材质归一化颜色转换为 Creator 的字节色值。 */
+              (value: number) => value * 255,
+            ),
+          ),
+        );
+
+      this.sceneMaterials.push(material);
+    }
+
+    this.sceneMeshes = this.sceneData.meshes.map(
+      /** 为每组原始场景子网格建立共享显示资源。 */
+      (parts: any[]) =>
+        parts.map(
+          /** 保留子网格材质绑定，并记录是否需要独立外扩轮廓。 */
+          (part) => ({
+            mesh: this.mesh(shadedGeometry(part)),
+            geometry: part,
+            outline: this.sceneData.materials[part.material].name.includes('Outline'),
+            mat: this.sceneMaterials[part.material],
+          }),
+        ),
+    );
+
+    const ground = (await loadResource<JsonAsset>('mm/original-ground', JsonAsset)).json as any;
+
+    this.groundMaterial = this.material(
+      '#ffffff',
+      await loadResource<Texture2D>('mm/texture0/texture', Texture2D),
+    );
+
+    this.groundMaterial.setProperty('colorScale', new Vec3(1.415, 1.35, 1.12));
+
+    this.groundMesh = this.mesh({
+      ...ground,
+      colors: ground.positions.flatMap(
+        /** 每三个位置分量对应一个顶点，补入完整白色顶点色。 */
+        (_: any, index: number) => (index % 3 === 0 ? [1, 1, 1, 1] : []),
+      ),
+    });
+  }
+
+  /** 载入各角色姿态与共享反馈资源，预计算动画包围盒以免运动时被错误裁剪。 */
+  async loadCharacters(): Promise<void> {
+    this.presentation = (
+      await loadResource<JsonAsset>('mm/characters/presentation', JsonAsset)
+    ).json;
+
+    this.characterMat = this.material(
+      '#ffffff',
+      await loadResource<Texture2D>('mm/characters/palette/texture', Texture2D),
+    );
+
+    const puff = (await loadResource<JsonAsset>('mm/characters/smoke-puff', JsonAsset)).json;
+
+    this.puffMesh = this.mesh(shadedGeometry(puff));
+    this.puffOutline = this.mesh(expandedGeometry(puff, 0.045));
+
+    this.puffMaterial = this.material(
+      '#ffffff',
+      await loadResource<Texture2D>('mm/characters/palette/texture', Texture2D),
+    );
+
+    this.puffOutlineMaterial = this.material('#12243e', undefined, true);
+
+    await Promise.all(
+      ['player', 'customer', 'worker1', 'worker2', 'worker3', 'worker4'].map(
+        /** 并行载入各角色姿态数据并缓存，互不依赖。 */
+        async (role) => {
+          const data = (await loadResource<JsonAsset>('mm/characters/' + role + '-play', JsonAsset))
+            .json as any;
+
+          data.bounds = data.topology.map(
+            /** 按渲染部件预计算覆盖全部姿态的包围盒。 */
+            (_: any, index: number) => animationBounds(data.clips, index),
+          );
+
+          this.characterData[role] = data;
+        },
+      ),
+    );
+  }
+
+  /** 载入设施的烘焙动画和对应原始纹理材质。 */
+  async loadProps(): Promise<void> {
+    this.propsData = (await loadResource<JsonAsset>('mm/props', JsonAsset)).json;
+
+    for (const [key, source] of Object.entries<any>(this.propsData.materials)) {
+      const name = source.textures._BaseMap.file.replace('.png', '');
+
+      this.propMaterials[key] = this.material(
+        '#ffffff',
+        await loadResource<Texture2D>('mm/' + name + '/texture', Texture2D),
+      );
+    }
+  }
+
+  /** 准备推车、纸币和结账包装的原始网格及材质，并保留动画包围盒。 */
+  async loadAccessories(): Promise<void> {
+    this.accessories = (await loadResource<JsonAsset>('mm/accessories', JsonAsset)).json;
+
+    for (const [key, source] of Object.entries<any>(this.accessories.materials)) {
+      const file = this.accessories.textures?.[source.texture]?.file || source.texture;
+
+      const texture = file
+        ? await loadResource<Texture2D>('mm/' + file.replace('.png', '') + '/texture', Texture2D)
+        : undefined;
+
+      this.accessoryMaterials[key] = this.material('#ffffff', texture);
+    }
+
+    for (const [key, asset] of Object.entries<any>(this.accessories.assets)) {
+      if (asset.clips) asset.bounds = animationBounds(asset.clips, 0, true);
+
+      this.accessoryMeshes[key] = asset.submeshes.map(
+        /** 为附件子网格保留原索引并建立基础面与轮廓。 */
+        (part: any) => ({
+          mesh: this.mesh(shadedGeometry({ ...asset, indices: part.indices })),
+          outline: this.mesh(expandedGeometry({ ...asset, indices: part.indices }, 0.045)),
+          material: this.accessoryMaterials[part.material || asset.material],
+        }),
+      );
+    }
+
+    this.checkoutData = (await loadResource<JsonAsset>('mm/characters/checkout', JsonAsset)).json;
+
+    for (const [state, data] of Object.entries<any>(this.checkoutData.states)) {
+      this.checkoutModels[state] = data.parts.map(
+        /** 为每种包装状态准备可共享的原始模型部件。 */
+        (part: any) => ({
+          mesh: this.mesh(shadedGeometry(part)),
+          outline: this.mesh(expandedGeometry(part, 0.045)),
+          material: this.accessoryMaterials[part.material],
+        }),
+      );
+    }
+  }
+
+  /** 释放本仓库拥有的网格与材质；实例节点由各渲染器管理。 */
+  destroy(): void {
+    for (const mesh of this.ownedMeshes) mesh.destroy();
+
+    for (const material of this.ownedMaterials) material.destroy();
+
+    this.ownedMeshes.clear();
+    this.ownedMaterials.clear();
+  }
+}

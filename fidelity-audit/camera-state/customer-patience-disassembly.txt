@@ -1,0 +1,697 @@
+
+### .CustomerAgentController {'index': 37129, 'name': 'Update', 'token': 100666089, 'nargs': 0, 'returnType': 33261, 'rva': 34021904, 'offset': 34005520}
+0x2072210 str d10, [sp, #-0x40]! 
+0x2072214 stp d9, d8, [sp, #0x10] 
+0x2072218 stp x30, x21, [sp, #0x20] 
+0x207221c stp x20, x19, [sp, #0x30] 
+0x2072220 adrp x20, #0x4bf2000 
+0x2072224 adrp x21, #0x48cc000 
+0x2072228 mov x19, x0 
+0x207222c ldrb w8, [x20, #0x3cc] 
+0x2072230 ldr x21, [x21, #0x528] 
+0x2072234 tbnz w8, #0, #0x207224c 
+0x2072238 adrp x0, #0x48cc000 
+0x207223c ldr x0, [x0, #0x528] 
+0x2072240 bl #0x1daed30 
+0x2072244 mov w8, #1 
+0x2072248 strb w8, [x20, #0x3cc] 
+0x207224c ldr x0, [x21] 
+0x2072250 ldr x20, [x19, #0xb8] 
+0x2072254 ldr w8, [x0, #0xe4] 
+0x2072258 cbnz w8, #0x2072260 
+0x207225c bl #0x1daee80 
+0x2072260 mov x0, x20 
+0x2072264 mov x1, xzr 
+0x2072268 bl #0x4375720 UnityEngine.Object.op_Implicit
+0x207226c tbz w0, #0, #0x2072280 
+0x2072270 ldr x0, [x19, #0xb8] 
+0x2072274 cbz x0, #0x20726d4 
+0x2072278 mov x1, xzr 
+0x207227c bl #0x20266f0 .MatCustomer.UpdateCWRequirement
+0x2072280 ldrb w8, [x19, #0x128] 
+0x2072284 cbnz w8, #0x2072608 
+0x2072288 ldr x0, [x19, #0xc8] 
+0x207228c cbz x0, #0x20726d4 
+0x2072290 mov x1, xzr 
+0x2072294 bl #0x42d9350 
+0x2072298 fmul s0, s0, s0 
+0x207229c fmul s1, s1, s1 
+0x20722a0 ldrb w8, [x19, #0x108] 
+0x20722a4 fadd s0, s0, s1 
+0x20722a8 fmul s1, s2, s2 
+0x20722ac fadd s0, s1, s0 
+0x20722b0 str s0, [x19, #0xb0] 
+0x20722b4 cbnz w8, #0x2072600 
+0x20722b8 ldr x0, [x19, #0xc8] 
+0x20722bc cbz x0, #0x20726d4 
+0x20722c0 mov x1, xzr 
+0x20722c4 bl #0x42d9500 
+0x20722c8 adrp x8, #0xbab000 
+0x20722cc ldr s1, [x8, #0x790] 
+0x20722d0 fcmp s0, s1 
+0x20722d4 b.hi #0x2072470 
+0x20722d8 ldrb w8, [x19, #0x131] 
+0x20722dc cbnz w8, #0x20723bc 
+0x20722e0 ldr w8, [x19, #0xc0] 
+0x20722e4 sub w9, w8, #2 
+0x20722e8 cmp w9, #2 
+0x20722ec b.hs #0x207234c 
+0x20722f0 ldr x0, [x19, #0x178] 
+0x20722f4 cbz x0, #0x20726d4 
+0x20722f8 mov x1, xzr 
+0x20722fc bl #0x1f42dbc .SlotCashierQueueController.GetLookAtTransform
+0x2072300 cbz x0, #0x20726d4 
+0x2072304 mov x1, xzr 
+0x2072308 bl #0x437e530 UnityEngine.Transform.get_position
+0x207230c mov x0, x19 
+0x2072310 mov x1, xzr 
+0x2072314 fmov s9, s0 
+0x2072318 fmov s8, s2 
+0x207231c bl #0x436addc UnityEngine.Component.get_transform
+0x2072320 cbz x0, #0x20726d4 
+0x2072324 mov x1, xzr 
+0x2072328 bl #0x437e530 UnityEngine.Transform.get_position
+0x207232c mov x0, x19 
+0x2072330 mov x1, xzr 
+0x2072334 fmov s10, s1 
+0x2072338 bl #0x436addc UnityEngine.Component.get_transform
+0x207233c fmov s0, s9 
+0x2072340 fmov s1, s10 
+0x2072344 fmov s3, #1.00000000 
+0x2072348 b #0x207239c 
+0x207234c cmp w8, #4 
+0x2072350 b.ne #0x20723bc 
+0x2072354 ldr x0, [x19, #0xe8] 
+0x2072358 cbz x0, #0x20726d4 
+0x207235c mov x1, xzr 
+0x2072360 bl #0x436addc UnityEngine.Component.get_transform
+0x2072364 cbz x0, #0x20726d4 
+0x2072368 mov x1, xzr 
+0x207236c bl #0x437e530 UnityEngine.Transform.get_position
+0x2072370 mov x0, x19 
+0x2072374 mov x1, xzr 
+0x2072378 fmov s9, s0 
+0x207237c fmov s8, s2 
+0x2072380 bl #0x436addc UnityEngine.Component.get_transform
+0x2072384 cbz x0, #0x20726d4 
+0x2072388 mov x1, xzr 
+0x207238c bl #0x437e530 UnityEngine.Transform.get_position
+0x2072390 ldr x0, [x19, #0x48] 
+0x2072394 fmov s3, #0.50000000 
+0x2072398 fmov s0, s9 
+0x207239c fmov s2, s8 
+0x20723a0 mov w1, wzr 
+0x20723a4 mov x2, xzr 
+0x20723a8 mov x3, xzr 
+0x20723ac mov x4, xzr 
+0x20723b0 bl #0x215df8c 
+0x20723b4 mov w8, #1 
+0x20723b8 strb w8, [x19, #0x131] 
+0x20723bc ldrb w8, [x19, #0xad] 
+0x20723c0 cbnz w8, #0x2072470 
+0x20723c4 ldr w8, [x19, #0xc0] 
+0x20723c8 cbnz w8, #0x2072470 
+0x20723cc ldr x0, [x21] 
+0x20723d0 ldr x20, [x19, #0x118] 
+0x20723d4 ldr w8, [x0, #0xe4] 
+0x20723d8 cbnz w8, #0x20723e0 
+0x20723dc bl #0x1daee80 
+0x20723e0 mov x0, x20 
+0x20723e4 mov x1, xzr 
+0x20723e8 mov x2, xzr 
+0x20723ec bl #0x436e0b4 UnityEngine.Object.op_Inequality
+0x20723f0 tbz w0, #0, #0x2072470 
+0x20723f4 ldr x0, [x19, #0x140] 
+0x20723f8 cbz x0, #0x20726d4 
+0x20723fc mov x1, xzr 
+0x2072400 bl #0x437e530 UnityEngine.Transform.get_position
+0x2072404 mov x0, x19 
+0x2072408 mov x1, xzr 
+0x207240c fmov s9, s0 
+0x2072410 fmov s8, s2 
+0x2072414 bl #0x436addc UnityEngine.Component.get_transform
+0x2072418 cbz x0, #0x20726d4 
+0x207241c mov x1, xzr 
+0x2072420 bl #0x437e530 UnityEngine.Transform.get_position
+0x2072424 mov x0, x19 
+0x2072428 mov x1, xzr 
+0x207242c fmov s10, s1 
+0x2072430 bl #0x436addc UnityEngine.Component.get_transform
+0x2072434 fmov s0, s9 
+0x2072438 fmov s1, s10 
+0x207243c mov w1, wzr 
+0x2072440 fmov s2, s8 
+0x2072444 fmov s3, #1.00000000 
+0x2072448 mov x2, xzr 
+0x207244c mov x3, xzr 
+0x2072450 mov x4, xzr 
+0x2072454 bl #0x215df8c 
+0x2072458 mov w8, #1 
+0x207245c mov x0, x19 
+0x2072460 strb w8, [x19, #0xad] 
+0x2072464 bl #0x20726d8 .CustomerAgentController.EnqueueShelfList
+0x2072468 mov x0, x19 
+0x207246c bl #0x2072774 .CustomerAgentController.StartWaitTimer
+0x2072470 adrp x8, #0xbab000 
+0x2072474 ldr s0, [x19, #0xb0] 
+0x2072478 ldr s1, [x8, #0x6dc] 
+0x207247c fcmp s0, s1 
+0x2072480 b.ls #0x20724a0 
+0x2072484 fcmp s0, #0.0 
+0x2072488 b.le #0x20725f8 
+0x207248c mov w8, #1 
+0x2072490 mov x0, x19 
+0x2072494 strb w8, [x19, #0x108] 
+0x2072498 bl #0x2071c48 .CustomerAgentController.CheckWalkingAnimation
+0x207249c b #0x20725f8 
+0x20724a0 ldr w8, [x19, #0xc0] 
+0x20724a4 mov w9, #1 
+0x20724a8 strb w9, [x19, #0xac] 
+0x20724ac ror w8, w8, #1 
+0x20724b0 cmp w8, #1 
+0x20724b4 b.gt #0x20724d8 
+0x20724b8 cbz w8, #0x20724f4 
+0x20724bc cmp w8, #1 
+0x20724c0 b.ne #0x20725f8 
+0x20724c4 ldr w8, [x19, #0xa8] 
+0x20724c8 strb wzr, [x19, #0x131] 
+0x20724cc cbz w8, #0x20725f0 
+0x20724d0 mov w8, #3 
+0x20724d4 b #0x20725f4 
+0x20724d8 cmp w8, #2 
+0x20724dc b.eq #0x20725c4 
+0x20724e0 cmp w8, #5 
+0x20724e4 b.ne #0x20725f8 
+0x20724e8 mov x0, x19 
+0x20724ec bl #0x2071f6c .CustomerAgentController.CompletedLoop
+0x20724f0 b #0x20725f8 
+0x20724f4 ldrb w8, [x19, #0x109] 
+0x20724f8 cbz w8, #0x20725f8 
+0x20724fc mov x0, x19 
+0x2072500 bl #0x2072ac4 .CustomerAgentController.get_IsPatienceTimerFeatureActive
+0x2072504 tbz w0, #0, #0x2072510 
+0x2072508 ldrb w8, [x19, #0x1a8] 
+0x207250c cbnz w8, #0x20725f8 
+0x2072510 mov x0, x19 
+0x2072514 bl #0x2072874 .CustomerAgentController.IsMyTurn
+0x2072518 tbz w0, #0, #0x20725f8 
+0x207251c ldr s8, [x19, #0x120] 
+0x2072520 mov x0, xzr 
+0x2072524 bl #0x437ad0c UnityEngine.Time.get_deltaTime
+0x2072528 fadd s0, s8, s0 
+0x207252c ldr s1, [x19, #0x124] 
+0x2072530 fcmp s0, s1 
+0x2072534 str s0, [x19, #0x120] 
+0x2072538 b.lt #0x20725f8 
+0x207253c ldr x0, [x19, #0x118] 
+0x2072540 cbz x0, #0x20726d4 
+0x2072544 mov x1, xzr 
+0x2072548 bl #0x208fd00 .MatShelfController.GetObject
+0x207254c mov x1, x0 
+0x2072550 str x0, [x19, #0x1a0] 
+0x2072554 add x0, x19, #0x1a0 
+0x2072558 bl #0x1daecd4 
+0x207255c ldr x0, [x21] 
+0x2072560 ldr x20, [x19, #0x1a0] 
+0x2072564 ldr w8, [x0, #0xe4] 
+0x2072568 cbnz w8, #0x2072570 
+0x207256c bl #0x1daee80 
+0x2072570 mov x0, x20 
+0x2072574 mov x1, xzr 
+0x2072578 mov x2, xzr 
+0x207257c bl #0x436e0b4 UnityEngine.Object.op_Inequality
+0x2072580 tbz w0, #0, #0x20726c4 
+0x2072584 ldr x0, [x19, #0x1a0] 
+0x2072588 strb wzr, [x19, #0xad] 
+0x207258c cbz x0, #0x20726d4 
+0x2072590 ldr x8, [x0] 
+0x2072594 ldp x9, x1, [x8, #0x178] 
+0x2072598 blr x9 
+0x207259c ldr x0, [x19, #0xb8] 
+0x20725a0 cbz x0, #0x20726d4 
+0x20725a4 ldr x1, [x19, #0x1a0] 
+0x20725a8 mov x2, xzr 
+0x20725ac bl #0x2025f3c .MatCustomer.ReceiveInput
+0x20725b0 ldr x0, [x19, #0x118] 
+0x20725b4 cbz x0, #0x20726d4 
+0x20725b8 mov x1, xzr 
+0x20725bc bl #0x208fb70 .MatShelfController.ReduceInputObject
+0x20725c0 b #0x20726cc 
+0x20725c4 ldr x0, [x19, #0xe8] 
+0x20725c8 cbz x0, #0x20726d4 
+0x20725cc ldrb w8, [x0, #0x99] 
+0x20725d0 cbnz w8, #0x20725dc 
+0x20725d4 ldrb w8, [x0, #0x98] 
+0x20725d8 cbz w8, #0x20725f8 
+0x20725dc ldr x1, [x19, #0xb8] 
+0x20725e0 mov w8, #5 
+0x20725e4 str w8, [x19, #0xc0] 
+0x20725e8 bl #0x206f548 .CashierController.StartPackingToPaymentProcess
+0x20725ec b #0x20725f8 
+0x20725f0 mov w8, #4 
+0x20725f4 str w8, [x19, #0xc0] 
+0x20725f8 ldrb w8, [x19, #0x108] 
+0x20725fc cbz w8, #0x2072608 
+0x2072600 ldrb w8, [x19, #0x128] 
+0x2072604 cbz w8, #0x207261c 
+0x2072608 ldp x20, x19, [sp, #0x30] 
+0x207260c ldp x30, x21, [sp, #0x20] 
+0x2072610 ldp d9, d8, [sp, #0x10] 
+0x2072614 ldr d10, [sp], #0x40 
+0x2072618 ret  
+0x207261c ldr s0, [x19, #0xb0] 
+0x2072620 fcmp s0, #0.0 
+0x2072624 b.ne #0x2072608 
+0x2072628 mov x0, x19 
+0x207262c strb wzr, [x19, #0x108] 
+0x2072630 bl #0x20721bc .CustomerAgentController.CheckIdleAnimation
+0x2072634 ldrb w8, [x19, #0xf8] 
+0x2072638 cbz w8, #0x2072674 
+0x207263c ldr w8, [x19, #0xc0] 
+0x2072640 and w8, w8, #0xfffffffe 
+0x2072644 cmp w8, #6 
+0x2072648 b.ne #0x2072608 
+0x207264c mov w8, #0xa 
+0x2072650 mov w9, #1 
+0x2072654 mov x0, x19 
+0x2072658 str w8, [x19, #0xc0] 
+0x207265c ldp x30, x21, [sp, #0x20] 
+0x2072660 strb w9, [x19, #0xac] 
+0x2072664 ldp x20, x19, [sp, #0x30] 
+0x2072668 ldp d9, d8, [sp, #0x10] 
+0x207266c ldr d10, [sp], #0x40 
+0x2072670 b #0x2071f6c .CustomerAgentController.CompletedLoop
+0x2072674 ldr x0, [x19, #0xc8] 
+0x2072678 cbz x0, #0x20726d4 
+0x207267c mov x1, xzr 
+0x2072680 bl #0x42d9500 
+0x2072684 fmov s1, #2.00000000 
+0x2072688 fcmp s0, s1 
+0x207268c b.pl #0x2072608 
+0x2072690 ldr x0, [x21] 
+0x2072694 ldr x20, [x19, #0x118] 
+0x2072698 ldr w8, [x0, #0xe4] 
+0x207269c cbnz w8, #0x20726a4 
+0x20726a0 bl #0x1daee80 
+0x20726a4 mov x0, x20 
+0x20726a8 mov x1, xzr 
+0x20726ac mov x2, xzr 
+0x20726b0 bl #0x436e0b4 UnityEngine.Object.op_Inequality
+0x20726b4 tbz w0, #0, #0x2072608 
+0x20726b8 mov w8, #1 
+0x20726bc strb w8, [x19, #0x109] 
+0x20726c0 b #0x2072608 
+0x20726c4 mov x0, x19 
+0x20726c8 bl #0x207299c .CustomerAgentController.CheckSuitableShelfController
+0x20726cc str wzr, [x19, #0x120] 
+0x20726d0 b #0x20725f8 
+0x20726d4 bl #0x1daefac 
+
+### .CustomerAgentController {'index': 37131, 'name': 'get_IsPatienceTimerFeatureActive', 'token': 100666091, 'nargs': 0, 'returnType': 17216, 'rva': 34024132, 'offset': 34007748}
+0x2072ac4 stp x30, x19, [sp, #-0x10]! 
+0x2072ac8 mov x19, x0 
+0x2072acc bl #0x2072bc0 .CustomerAgentController.get_PatienceTimerData
+0x2072ad0 tbnz w0, #0, #0x2072ae0 
+0x2072ad4 mov w0, wzr 
+0x2072ad8 ldp x30, x19, [sp], #0x10 
+0x2072adc ret  
+0x2072ae0 mov x0, x19 
+0x2072ae4 ldp x30, x19, [sp], #0x10 
+0x2072ae8 b #0x2072b00 .CustomerAgentController.get_IsPatienceTimerActive
+
+### .CustomerAgentController {'index': 37132, 'name': 'get_IsRcEnabled', 'token': 100666092, 'nargs': 0, 'returnType': 17216, 'rva': 34024172, 'offset': 34007788}
+0x2072aec str x30, [sp, #-0x10]! 
+0x2072af0 bl #0x2072bc0 .CustomerAgentController.get_PatienceTimerData
+0x2072af4 and w0, w0, #1 
+0x2072af8 ldr x30, [sp], #0x10 
+0x2072afc ret  
+
+### .CustomerAgentController {'index': 37133, 'name': 'get_IsPatienceTimerActive', 'token': 100666093, 'nargs': 0, 'returnType': 17216, 'rva': 34024192, 'offset': 34007808}
+0x2072b00 str x30, [sp, #-0x20]! 
+0x2072b04 stp x20, x19, [sp, #0x10] 
+0x2072b08 adrp x20, #0x4bf2000 
+0x2072b0c adrp x19, #0x48d1000 
+0x2072b10 ldrb w8, [x20, #0x3ce] 
+0x2072b14 ldr x19, [x19, #0x8c0] 
+0x2072b18 tbnz w8, #0, #0x2072b30 
+0x2072b1c adrp x0, #0x48d1000 
+0x2072b20 ldr x0, [x0, #0x8c0] 
+0x2072b24 bl #0x1daed30 
+0x2072b28 mov w8, #1 
+0x2072b2c strb w8, [x20, #0x3ce] 
+0x2072b30 ldr x0, [x19] 
+0x2072b34 ldr w8, [x0, #0xe4] 
+0x2072b38 cbnz w8, #0x2072b40 
+0x2072b3c bl #0x1daee80 
+0x2072b40 adrp x20, #0x4bf1000 
+0x2072b44 ldrb w8, [x20, #0x64e] 
+0x2072b48 cbnz w8, #0x2072b60 
+0x2072b4c adrp x0, #0x48d1000 
+0x2072b50 ldr x0, [x0, #0x8c0] 
+0x2072b54 bl #0x1daed30 
+0x2072b58 mov w8, #1 
+0x2072b5c strb w8, [x20, #0x64e] 
+0x2072b60 ldr x0, [x19] 
+0x2072b64 ldr w8, [x0, #0xe4] 
+0x2072b68 cbnz w8, #0x2072b74 
+0x2072b6c bl #0x1daee80 
+0x2072b70 ldr x0, [x19] 
+0x2072b74 ldr x8, [x0, #0xb8] 
+0x2072b78 mov x0, xzr 
+0x2072b7c ldr x19, [x8] 
+0x2072b80 bl #0x1f511c8 __Funflare.Scripts.FunflareSceneUtil.VirtualName
+0x2072b84 cbz x19, #0x2072bbc 
+0x2072b88 mov x1, x0 
+0x2072b8c mov x0, x19 
+0x2072b90 mov x2, xzr 
+0x2072b94 bl #0x1f74e24 __Funflare.Scripts.RemoteConfigsSO.RC_MartOrder.IndexOfSceneName
+0x2072b98 mov w19, w0 
+0x2072b9c bl #0x2072bc0 .CustomerAgentController.get_PatienceTimerData
+0x2072ba0 lsr x8, x0, #0x20 
+0x2072ba4 add w9, w19, #1 
+0x2072ba8 ldp x20, x19, [sp, #0x10] 
+0x2072bac cmp w9, w8 
+0x2072bb0 cset w0, ge 
+0x2072bb4 ldr x30, [sp], #0x20 
+0x2072bb8 ret  
+0x2072bbc bl #0x1daefac 
+
+### .CustomerAgentController {'index': 37134, 'name': 'get_IsPatienceTimerComplete', 'token': 100666094, 'nargs': 0, 'returnType': 17216, 'rva': 34023496, 'offset': 34007112}
+0x2072848 stp x30, x19, [sp, #-0x10]! 
+0x207284c mov x19, x0 
+0x2072850 bl #0x2072ac4 .CustomerAgentController.get_IsPatienceTimerFeatureActive
+0x2072854 tbz w0, #0, #0x2072868 
+0x2072858 ldrb w8, [x19, #0x1a8] 
+0x207285c cmp w8, #0 
+0x2072860 cset w0, ne 
+0x2072864 b #0x207286c 
+0x2072868 mov w0, wzr 
+0x207286c ldp x30, x19, [sp], #0x10 
+0x2072870 ret  
+
+### .CustomerAgentController {'index': 37135, 'name': 'get_WaitTime', 'token': 100666095, 'nargs': 0, 'returnType': 23986, 'rva': 34024504, 'offset': 34008120}
+0x2072c38 str x30, [sp, #-0x10]! 
+0x2072c3c bl #0x2072bc0 .CustomerAgentController.get_PatienceTimerData
+0x2072c40 mov x0, x1 
+0x2072c44 ldr x30, [sp], #0x10 
+0x2072c48 ret  
+
+### .CustomerAgentController {'index': 37136, 'name': 'get_PatienceTime', 'token': 100666096, 'nargs': 0, 'returnType': 23986, 'rva': 34024524, 'offset': 34008140}
+0x2072c4c str x30, [sp, #-0x10]! 
+0x2072c50 bl #0x2072bc0 .CustomerAgentController.get_PatienceTimerData
+0x2072c54 lsr x0, x1, #0x20 
+0x2072c58 ldr x30, [sp], #0x10 
+0x2072c5c ret  
+
+### .CustomerAgentController {'index': 37137, 'name': 'get_PatienceTimerData', 'token': 100666097, 'nargs': 0, 'returnType': 27596, 'rva': 34024384, 'offset': 34008000}
+0x2072bc0 str x30, [sp, #-0x20]! 
+0x2072bc4 stp x20, x19, [sp, #0x10] 
+0x2072bc8 adrp x20, #0x4bf2000 
+0x2072bcc adrp x19, #0x48d1000 
+0x2072bd0 ldrb w8, [x20, #0x3cf] 
+0x2072bd4 ldr x19, [x19, #0x8c0] 
+0x2072bd8 tbnz w8, #0, #0x2072bfc 
+0x2072bdc adrp x0, #0x48db000 
+0x2072be0 ldr x0, [x0, #0x7d0] 
+0x2072be4 bl #0x1daed30 
+0x2072be8 adrp x0, #0x48d1000 
+0x2072bec ldr x0, [x0, #0x8c0] 
+0x2072bf0 bl #0x1daed30 
+0x2072bf4 mov w8, #1 
+0x2072bf8 strb w8, [x20, #0x3cf] 
+0x2072bfc ldr x0, [x19] 
+0x2072c00 ldr w8, [x0, #0xe4] 
+0x2072c04 cbnz w8, #0x2072c10 
+0x2072c08 bl #0x1daee80 
+0x2072c0c ldr x0, [x19] 
+0x2072c10 ldr x8, [x0, #0xb8] 
+0x2072c14 ldr x0, [x8, #0x20] 
+0x2072c18 cbz x0, #0x2072c34 
+0x2072c1c adrp x8, #0x48db000 
+0x2072c20 ldr x8, [x8, #0x7d0] 
+0x2072c24 ldp x20, x19, [sp, #0x10] 
+0x2072c28 ldr x1, [x8] 
+0x2072c2c ldr x30, [sp], #0x20 
+0x2072c30 b #0x2d41794 
+0x2072c34 bl #0x1daefac 
+
+### .CustomerAgentController {'index': 37140, 'name': 'InitPatienceTimer', 'token': 100666100, 'nargs': 0, 'returnType': 33261, 'rva': 34024592, 'offset': 34008208}
+0x2072c90 stp x30, x19, [sp, #-0x10]! 
+0x2072c94 mov x19, x0 
+0x2072c98 bl #0x2072ac4 .CustomerAgentController.get_IsPatienceTimerFeatureActive
+0x2072c9c tbz w0, #0, #0x2072cb8 
+0x2072ca0 ldr x0, [x19, #0xb8] 
+0x2072ca4 cbz x0, #0x2072cc0 
+0x2072ca8 mov w1, #1 
+0x2072cac mov x2, xzr 
+0x2072cb0 ldp x30, x19, [sp], #0x10 
+0x2072cb4 b #0x2026a04 .MatCustomer.Init
+0x2072cb8 ldp x30, x19, [sp], #0x10 
+0x2072cbc ret  
+0x2072cc0 bl #0x1daefac 
+
+### .CustomerAgentController {'index': 37143, 'name': 'StartWaitTimer', 'token': 100666103, 'nargs': 0, 'returnType': 33261, 'rva': 34023284, 'offset': 34006900}
+0x2072774 stp x30, x21, [sp, #-0x20]! 
+0x2072778 stp x20, x19, [sp, #0x10] 
+0x207277c adrp x20, #0x4bf2000 
+0x2072780 mov x19, x0 
+0x2072784 ldrb w8, [x20, #0x3d2] 
+0x2072788 tbnz w8, #0, #0x20727ac 
+0x207278c adrp x0, #0x48d1000 
+0x2072790 ldr x0, [x0, #0xa48] 
+0x2072794 bl #0x1daed30 
+0x2072798 adrp x0, #0x48db000 
+0x207279c ldr x0, [x0, #0x7c8] 
+0x20727a0 bl #0x1daed30 
+0x20727a4 mov w8, #1 
+0x20727a8 strb w8, [x20, #0x3d2] 
+0x20727ac mov x0, x19 
+0x20727b0 bl #0x2072ac4 .CustomerAgentController.get_IsPatienceTimerFeatureActive
+0x20727b4 tbz w0, #0, #0x20727c8 
+0x20727b8 ldr x8, [x19, #0x1b8] 
+0x20727bc cbnz x8, #0x20727c8 
+0x20727c0 ldr x8, [x19, #0x1b0] 
+0x20727c4 cbz x8, #0x20727d4 
+0x20727c8 ldp x20, x19, [sp, #0x10] 
+0x20727cc ldp x30, x21, [sp], #0x20 
+0x20727d0 ret  
+0x20727d4 mov w8, #1 
+0x20727d8 strb w8, [x19, #0x1a9] 
+0x20727dc bl #0x2072bc0 .CustomerAgentController.get_PatienceTimerData
+0x20727e0 adrp x8, #0x48d1000 
+0x20727e4 mov x20, x1 
+0x20727e8 ldr x8, [x8, #0xa48] 
+0x20727ec ldr x0, [x8] 
+0x20727f0 bl #0x1daef9c 
+0x20727f4 adrp x8, #0x48db000 
+0x20727f8 mov x1, x19 
+0x20727fc mov x3, xzr 
+0x2072800 ldr x8, [x8, #0x7c8] 
+0x2072804 mov x21, x0 
+0x2072808 ldr x2, [x8] 
+0x207280c bl #0x3843a74 
+0x2072810 scvtf s0, w20 
+0x2072814 mov x0, x19 
+0x2072818 mov x1, x21 
+0x207281c bl #0x2072cc4 .CustomerAgentController.WaitTimerRoutine
+0x2072820 mov x1, x0 
+0x2072824 mov x0, x19 
+0x2072828 mov x2, xzr 
+0x207282c bl #0x43724a4 UnityEngine.MonoBehaviour.StartCoroutine
+0x2072830 mov x1, x0 
+0x2072834 add x0, x19, #0x1b0 
+0x2072838 str x1, [x19, #0x1b0] 
+0x207283c ldp x20, x19, [sp, #0x10] 
+0x2072840 ldp x30, x21, [sp], #0x20 
+0x2072844 b #0x1daecd4 
+
+### .CustomerAgentController {'index': 37144, 'name': 'OnWaitTimerComplete', 'token': 100666104, 'nargs': 0, 'returnType': 33261, 'rva': 34025028, 'offset': 34008644}
+0x2072e44 str x30, [sp, #-0x30]! 
+0x2072e48 stp x22, x21, [sp, #0x10] 
+0x2072e4c stp x20, x19, [sp, #0x20] 
+0x2072e50 adrp x22, #0x4bf2000 
+0x2072e54 adrp x21, #0x48d1000 
+0x2072e58 adrp x20, #0x48db000 
+0x2072e5c ldrb w8, [x22, #0x3d3] 
+0x2072e60 ldr x21, [x21, #0xa48] 
+0x2072e64 ldr x20, [x20, #0x7e8] 
+0x2072e68 mov x19, x0 
+0x2072e6c tbnz w8, #0, #0x2072e90 
+0x2072e70 adrp x0, #0x48d1000 
+0x2072e74 ldr x0, [x0, #0xa48] 
+0x2072e78 bl #0x1daed30 
+0x2072e7c adrp x0, #0x48db000 
+0x2072e80 ldr x0, [x0, #0x7e8] 
+0x2072e84 bl #0x1daed30 
+0x2072e88 mov w8, #1 
+0x2072e8c strb w8, [x22, #0x3d3] 
+0x2072e90 mov x0, x19 
+0x2072e94 bl #0x2072ef8 .CustomerAgentController.OpenProgressBar
+0x2072e98 bl #0x2072bc0 .CustomerAgentController.get_PatienceTimerData
+0x2072e9c ldr x0, [x21] 
+0x2072ea0 lsr x21, x1, #0x20 
+0x2072ea4 bl #0x1daef9c 
+0x2072ea8 ldr x2, [x20] 
+0x2072eac mov x1, x19 
+0x2072eb0 mov x3, xzr 
+0x2072eb4 mov x20, x0 
+0x2072eb8 bl #0x3843a74 
+0x2072ebc scvtf s0, w21 
+0x2072ec0 mov x0, x19 
+0x2072ec4 mov x1, x20 
+0x2072ec8 bl #0x2072d84 .CustomerAgentController.PatienceTimerRoutine
+0x2072ecc mov x1, x0 
+0x2072ed0 mov x0, x19 
+0x2072ed4 mov x2, xzr 
+0x2072ed8 bl #0x43724a4 UnityEngine.MonoBehaviour.StartCoroutine
+0x2072edc mov x1, x0 
+0x2072ee0 add x0, x19, #0x1b8 
+0x2072ee4 str x1, [x19, #0x1b8] 
+0x2072ee8 ldp x20, x19, [sp, #0x20] 
+0x2072eec ldp x22, x21, [sp, #0x10] 
+0x2072ef0 ldr x30, [sp], #0x30 
+0x2072ef4 b #0x1daecd4 
+
+### .CustomerAgentController {'index': 37145, 'name': 'OnPatienceTimerComplete', 'token': 100666105, 'nargs': 0, 'returnType': 33261, 'rva': 34025252, 'offset': 34008868}
+0x2072f24 str x30, [sp, #-0x20]! 
+0x2072f28 stp x20, x19, [sp, #0x10] 
+0x2072f2c adrp x20, #0x4bf2000 
+0x2072f30 mov x19, x0 
+0x2072f34 ldrb w8, [x20, #0x3d4] 
+0x2072f38 tbnz w8, #0, #0x2072f74 
+0x2072f3c adrp x0, #0x48d1000 
+0x2072f40 ldr x0, [x0, #0xa48] 
+0x2072f44 bl #0x1daed30 
+0x2072f48 adrp x0, #0x48db000 
+0x2072f4c ldr x0, [x0, #0x7f0] 
+0x2072f50 bl #0x1daed30 
+0x2072f54 adrp x0, #0x48d1000 
+0x2072f58 ldr x0, [x0, #0x480] 
+0x2072f5c bl #0x1daed30 
+0x2072f60 adrp x0, #0x48d1000 
+0x2072f64 ldr x0, [x0, #0x478] 
+0x2072f68 bl #0x1daed30 
+0x2072f6c mov w8, #1 
+0x2072f70 strb w8, [x20, #0x3d4] 
+0x2072f74 ldr x0, [x19, #0xb8] 
+0x2072f78 mov w8, #1 
+0x2072f7c strh w8, [x19, #0x1a8] 
+0x2072f80 cbz x0, #0x2073048 
+0x2072f84 mov x1, xzr 
+0x2072f88 bl #0x2026a54 .MatCustomer.IsActiveDemandCompleted
+0x2072f8c tbnz w0, #0, #0x207303c 
+0x2072f90 mov x0, x19 
+0x2072f94 bl #0x207304c .CustomerAgentController.CloseDefaultCanvas
+0x2072f98 mov x0, x19 
+0x2072f9c bl #0x20732e4 .CustomerAgentController.CloseProgressBar
+0x2072fa0 mov x0, x19 
+0x2072fa4 bl #0x2073310 .CustomerAgentController.ResetProgressBar
+0x2072fa8 adrp x8, #0x48d1000 
+0x2072fac ldr x8, [x8, #0xa48] 
+0x2072fb0 ldr x0, [x8] 
+0x2072fb4 bl #0x1daef9c 
+0x2072fb8 adrp x8, #0x48db000 
+0x2072fbc mov x1, x19 
+0x2072fc0 mov x3, xzr 
+0x2072fc4 ldr x8, [x8, #0x7f0] 
+0x2072fc8 mov x20, x0 
+0x2072fcc ldr x2, [x8] 
+0x2072fd0 bl #0x3843a74 
+0x2072fd4 mov x0, x19 
+0x2072fd8 mov x1, x20 
+0x2072fdc bl #0x207309c .CustomerAgentController.OpenAngryFacePopUp
+0x2072fe0 adrp x19, #0x48d1000 
+0x2072fe4 ldr x19, [x19, #0x478] 
+0x2072fe8 ldr x0, [x19] 
+0x2072fec ldr w8, [x0, #0xe4] 
+0x2072ff0 cbnz w8, #0x2072ffc 
+0x2072ff4 bl #0x1daee80 
+0x2072ff8 ldr x0, [x19] 
+0x2072ffc adrp x8, #0x48d1000 
+0x2073000 ldr x8, [x8, #0x480] 
+0x2073004 ldr x9, [x0, #0xb8] 
+0x2073008 ldr x8, [x8] 
+0x207300c ldr w10, [x9, #8] 
+0x2073010 ldr x8, [x8, #0xb8] 
+0x2073014 add w10, w10, #1 
+0x2073018 str w10, [x9, #8] 
+0x207301c ldr x8, [x8, #0x148] 
+0x2073020 cbz x8, #0x207303c 
+0x2073024 ldp x20, x19, [sp, #0x10] 
+0x2073028 ldr x0, [x8, #0x40] 
+0x207302c ldr x1, [x8, #0x28] 
+0x2073030 ldr x2, [x8, #0x18] 
+0x2073034 ldr x30, [sp], #0x20 
+0x2073038 br x2 
+0x207303c ldp x20, x19, [sp, #0x10] 
+0x2073040 ldr x30, [sp], #0x20 
+0x2073044 ret  
+0x2073048 bl #0x1daefac 
+
+### .CustomerAgentController {'index': 37146, 'name': 'GoToNext', 'token': 100666106, 'nargs': 0, 'returnType': 33261, 'rva': 34025676, 'offset': 34009292}
+0x20730cc str x30, [sp, #-0x20]! 
+0x20730d0 stp x20, x19, [sp, #0x10] 
+0x20730d4 adrp x20, #0x4bf2000 
+0x20730d8 mov x19, x0 
+0x20730dc ldrb w8, [x20, #0x3d5] 
+0x20730e0 tbnz w8, #0, #0x207311c 
+0x20730e4 adrp x0, #0x48d1000 
+0x20730e8 ldr x0, [x0, #0xa48] 
+0x20730ec bl #0x1daed30 
+0x20730f0 adrp x0, #0x48db000 
+0x20730f4 ldr x0, [x0, #0x7f8] 
+0x20730f8 bl #0x1daed30 
+0x20730fc adrp x0, #0x48db000 
+0x2073100 ldr x0, [x0, #0x800] 
+0x2073104 bl #0x1daed30 
+0x2073108 adrp x0, #0x48d2000 
+0x207310c ldr x0, [x0, #0x3c0] 
+0x2073110 bl #0x1daed30 
+0x2073114 mov w8, #1 
+0x2073118 strb w8, [x20, #0x3d5] 
+0x207311c ldr x0, [x19, #0xb8] 
+0x2073120 cbz x0, #0x20731d0 
+0x2073124 mov x1, xzr 
+0x2073128 bl #0x2026a20 .MatCustomer.IsLastDemand
+0x207312c mov w8, w0 
+0x2073130 ldr x0, [x19, #0xb8] 
+0x2073134 tbz w8, #0, #0x2073174 
+0x2073138 cbz x0, #0x20731d0 
+0x207313c ldr x8, [x0, #0x60] 
+0x2073140 cbz x8, #0x20731d0 
+0x2073144 ldr w8, [x8, #0x18] 
+0x2073148 cmp w8, #1 
+0x207314c b.lt #0x20731c0 
+0x2073150 mov x1, xzr 
+0x2073154 bl #0x2026adc .MatCustomer.RefreshRequiredDemandCount
+0x2073158 adrp x8, #0x48d1000 
+0x207315c ldr x8, [x8, #0xa48] 
+0x2073160 ldr x0, [x8] 
+0x2073164 bl #0x1daef9c 
+0x2073168 adrp x8, #0x48db000 
+0x207316c ldr x8, [x8, #0x7f8] 
+0x2073170 b #0x2073198 
+0x2073174 cbz x0, #0x20731d0 
+0x2073178 mov x1, xzr 
+0x207317c bl #0x2026adc .MatCustomer.RefreshRequiredDemandCount
+0x2073180 adrp x8, #0x48d1000 
+0x2073184 ldr x8, [x8, #0xa48] 
+0x2073188 ldr x0, [x8] 
+0x207318c bl #0x1daef9c 
+0x2073190 adrp x8, #0x48db000 
+0x2073194 ldr x8, [x8, #0x800] 
+0x2073198 ldr x2, [x8] 
+0x207319c mov x1, x19 
+0x20731a0 mov x3, xzr 
+0x20731a4 mov x20, x0 
+0x20731a8 bl #0x3843a74 
+0x20731ac mov x0, x19 
+0x20731b0 mov x1, x20 
+0x20731b4 ldp x20, x19, [sp, #0x10] 
+0x20731b8 ldr x30, [sp], #0x20 
+0x20731bc b #0x20731d4 .CustomerAgentController.CloseAngryFacePopUp
+0x20731c0 mov x0, x19 
+0x20731c4 ldp x20, x19, [sp, #0x10] 
+0x20731c8 ldr x30, [sp], #0x20 
+0x20731cc b #0x2073204 .CustomerAgentController.TurnBack
+0x20731d0 bl #0x1daefac 
