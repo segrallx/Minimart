@@ -593,6 +593,14 @@ const browserDocument = {
 
 const cc = {
   Node,
+  /** 模拟严格有效性检查：已销毁及本帧已标记待销毁的对象均不能继续写入。 */
+  isValid(value, strict = false) {
+    return (
+      value != null &&
+      value.isValid !== false &&
+      (!strict || (!value.destroyed && !value.toDestroy))
+    );
+  },
   MeshRenderer,
   Material,
   Color,

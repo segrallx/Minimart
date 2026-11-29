@@ -217,7 +217,15 @@ function loadRenderer() {
     console,
     /** 仅为当前模块提供依赖，保持受测业务源码完整。 */
     require(path) {
-      if (path === 'cc') return { Node: NodeStub };
+      if (path === 'cc')
+        return {
+          Node: NodeStub,
+          /** 对齐 Creator 严格检查，释放后或已排队销毁的替身都不得恢复作者节点。 */
+          isValid: (value, strict = false) =>
+            value != null &&
+            value.isValid !== false &&
+            (!strict || (!value.destroyed && !value.toDestroy)),
+        };
 
       if (path === './PadPresentation') return presentation;
 

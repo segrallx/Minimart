@@ -10,11 +10,66 @@ from pathlib import Path
 import re
 import struct
 
-from PIL import Image
-import UnityPy
-
-
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_MART_ORDER = ROOT / "fidelity-audit/mobile-first-level/mumu-cached-mart-order.json"
+NEXT_MART_EVIDENCE = ROOT / "fidelity-audit/big-store-acceptance/next-mart-title-evidence.json"
+
+
+def resolve_next_mart_title(mart_order, manager, current_scene_type=1):
+    """按原 RC 首匹配及 GetMartName 的 type2 分支选择名称，拒绝未经核对的其他店型。"""
+    configuration = mart_order.get("data", mart_order)
+    configuration = configuration.get("_martOrderList", configuration)
+    orders = configuration["martOrders"]
+    current_index = next(
+        (index for index, entry in enumerate(orders) if entry["sceneType"] == current_scene_type),
+        None,
+    )
+    if current_index is None or current_index + 1 >= len(orders):
+        raise ValueError("选关配置缺少当前店或下一店，不能用内部节点名代替动态标题")
+    next_store = orders[current_index + 1]
+    evidence = json.loads(NEXT_MART_EVIDENCE.read_text())
+    if next_store["sceneType"] != evidence["nextSceneType"]:
+        raise ValueError("下一店型尚无 GetMartName 原生名称证据，拒绝推测标题")
+    big_version = (
+        bool(configuration.get("enableBigMarts"))
+        and bool(next_store.get("isBigMartEnabled"))
+        and bool(next_store.get("bigVersionSceneName"))
+    )
+    name_index = evidence["standardNameIndex"]
+    title = (
+        evidence["bigVersionLiteral"]["value"]
+        if big_version
+        else manager["martNameList"][name_index]
+    )
+    if not title:
+        raise ValueError("原始下一店名称为空，不能回退到技术节点名")
+    return {
+        "title": title,
+        "currentSceneType": current_scene_type,
+        "nextSceneType": next_store["sceneType"],
+        "bigVersionSelected": big_version,
+        "nameSource": "GameManager.GetMartName literal"
+        if big_version
+        else f"GameManager.martNameList[{name_index}]",
+        "nativeEvidence": str(NEXT_MART_EVIDENCE.relative_to(ROOT)),
+    }
+
+
+def next_mart_title_from_files(components, mart_order, current_scene_type=1):
+    """记录所选 RC 与 GameManager 数据的路径和摘要，默认与大店经营配置采用同一缓存来源。"""
+    rows = json.loads(components.read_text())
+    manager = next(row for row in rows if row["class"].split(".")[-1] == "GameManager")
+    result = resolve_next_mart_title(
+        json.loads(mart_order.read_text()), manager["data"], current_scene_type
+    )
+    for label, source in (("martOrder", mart_order), ("gameManagerComponents", components)):
+        absolute = source.resolve()
+        result[label] = (
+            str(absolute.relative_to(ROOT)) if absolute.is_relative_to(ROOT) else str(absolute)
+        )
+        result[label + "SHA256"] = hashlib.sha256(source.read_bytes()).hexdigest()
+    result["gameManagerComponentId"] = manager["componentId"]
+    return result
 
 
 def enum_labels():
@@ -68,8 +123,12 @@ def enum_labels():
 class PadExporter:
     """只处理表现所需的原图和文本引用，费用、门槛及付款规则由经营定义负责。"""
 
-    def __init__(self, source, components, destination):
+    def __init__(
+        self, source, components, destination, mart_order=DEFAULT_MART_ORDER, current_scene_type=1
+    ):
         """载入 scene21 与已解码组件，复制公共地贴布局并建立独立输出目录。"""
+        import UnityPy
+
         self.source = source
         self.destination = destination
         self.images = destination / "pad-sprites"
@@ -78,6 +137,9 @@ class PadExporter:
         self.environment.path = str(source)
         self.scene = self.environment.load_file(str(source / "level21"))
         self.rows = json.loads(components.read_text())
+        self.next_mart_title = next_mart_title_from_files(
+            components, mart_order, current_scene_type
+        )
         self.by_go = {}
         for row in self.rows:
             self.by_go.setdefault(row["gameObjectId"], []).append(row)
@@ -126,6 +188,8 @@ class PadExporter:
 
     def sprite(self, pointer):
         """恢复原 Sprite.rect 画布，保存未缩放裁片及真实透明偏移，避免图标看起来过大。"""
+        from PIL import Image
+
         obj = self.resolve(pointer)
         if obj is None:
             return None
@@ -223,7 +287,13 @@ class PadExporter:
             icon = self.sprite(data.get("icon")) or "Cashier Desk"
             return {**description, "icon": icon, "title": "Cashier", "shelf": False}
         if class_name == "MatNextStore":
-            return {**description, "icon": "Map_Blue", "title": "", "dynamicTitle": True}
+            return {
+                **description,
+                "icon": "Map_Blue",
+                "title": self.next_mart_title["title"],
+                "dynamicTitle": True,
+                "dynamicTitleSource": self.next_mart_title,
+            }
         return None
 
     def export(self):
@@ -284,7 +354,7 @@ class PadExporter:
 def main():
     """接受显式原始资源目录，默认写入 Big 专用资源根，避免依赖个人旧导出路径。"""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--unity-data", type=Path, required=True)
+    parser.add_argument("--unity-data", type=Path)
     parser.add_argument(
         "--components",
         type=Path,
@@ -293,8 +363,29 @@ def main():
     parser.add_argument(
         "--destination", type=Path, default=ROOT / "cocos-first/assets/resources/mm/big-store1"
     )
+    parser.add_argument("--mart-order", type=Path, default=DEFAULT_MART_ORDER)
+    parser.add_argument("--current-scene-type", type=int, default=1)
+    parser.add_argument("--print-next-mart-title", action="store_true")
     arguments = parser.parse_args()
-    exporter = PadExporter(arguments.unity_data, arguments.components, arguments.destination)
+    if arguments.print_next_mart_title:
+        print(
+            json.dumps(
+                next_mart_title_from_files(
+                    arguments.components, arguments.mart_order, arguments.current_scene_type
+                ),
+                ensure_ascii=False,
+            )
+        )
+        return
+    if arguments.unity_data is None:
+        parser.error("导出图标需要 --unity-data；仅核对标题可使用 --print-next-mart-title")
+    exporter = PadExporter(
+        arguments.unity_data,
+        arguments.components,
+        arguments.destination,
+        arguments.mart_order,
+        arguments.current_scene_type,
+    )
     print(exporter.export())
 
 

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { Node, MeshRenderer, utils } from 'cc';
+import { Node, MeshRenderer, utils, isValid } from 'cc';
 import { CashBatchGeometry, cashLayoutSnapshot, cashLayoutMatches } from '../CashBatchGeometry';
 import type { RenderAssets } from './RenderAssets';
 import type { RenderSpace } from './RenderSpace';
@@ -139,18 +139,28 @@ export class CashRenderer {
     }
   }
 
-  /** 先解绑动态网格再释放批次节点及轮廓，避免渲染器引用已销毁资源。 */
+  /** 仅对存活组件解绑网格；场景已销毁子组件时仍释放本批次拥有的动态资源。 */
   destroyBatch(batch: any): void {
-    batch.node.active = false;
+    if (batch.destroyed) return;
+
+    batch.destroyed = true;
+
+    if (isValid(batch.node, true)) batch.node.active = false;
 
     for (const part of batch.parts) {
-      part.mr.mesh = null;
-      part.omr.mesh = null;
-      part.mesh?.destroy();
-      part.outline?.destroy();
+      if (isValid(part.mr, true) && isValid(part.mr.node, true)) part.mr.mesh = null;
+
+      if (isValid(part.omr, true) && isValid(part.omr.node, true)) part.omr.mesh = null;
+
+      if (isValid(part.mesh, true)) part.mesh.destroy();
+
+      if (isValid(part.outline, true)) part.outline.destroy();
+
+      part.mesh = null;
+      part.outline = null;
     }
 
-    batch.node.destroy();
+    if (isValid(batch.node, true)) batch.node.destroy();
   }
 
   /** 释放全部纸币批次并清空索引，结束本渲染器的资源所有权。 */

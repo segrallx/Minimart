@@ -36,6 +36,7 @@ export class BigStoreRunDriver {
   private pads: Record<string, any> = {};
   private stationOwners: Record<string, string[]> = {};
   private dependencyPlans: Record<string, string[]> | null = null;
+  private supplyStartedAt: Record<string, number> = {};
 
   /** 比较逻辑地面距离，所有导航仍由游戏的正常 moveTo 计算路径。 */
   dist(a: Point, b: Point): number {
@@ -329,6 +330,26 @@ export class BigStoreRunDriver {
     return false;
   }
 
+  /** 已有收入来源后及时雇用能实际工作的员工，不把整条扩店预算当作永远不能动用的储备。 */
+  private recruitTask(g: Game): Task | null {
+    if (g.state.served <= 0) return null;
+
+    let best: any = null;
+
+    for (const job of g.jobs) {
+      if (!this.usefulJob(g, job) || job.remaining > g.state.money) continue;
+
+      if (!best || job.remaining < best.remaining) best = job;
+    }
+
+    if (!best) return null;
+
+    const key = 'job:' + best.id;
+    const pad = this.pads[key];
+
+    return { kind: 'pad', key, point: this.paymentPoint(g, pad) };
+  }
+
   /** 先完成成本最低的整条商品链，经营开始后穿插有效招聘，最后补齐全部地贴而非提前购买终点。 */
   private chooseGoal(g: Game): Bundle | null {
     let best: Bundle | null = null;
@@ -436,6 +457,63 @@ export class BigStoreRunDriver {
     }
 
     return area.length ? { x: x / area.length, z: z / area.length } : cashier.usePoint;
+  }
+
+  /** 付款站位既要当前可达，也要避开即将建成设施的原导航盒，防止 QA 站进新柜台。 */
+  private paymentPoint(g: Game, pad: any): Point {
+    const rectangles: any[] = [];
+
+    for (const id of pad.stations || []) {
+      const station = g.station(id);
+
+      if (!station || station.active) continue;
+
+      if (station.navigationObstacles) rectangles.push(...station.navigationObstacles);
+      else if (station.kind !== 'plant')
+        rectangles.push({
+          x1: station.x - station.width / 2,
+          x2: station.x + station.width / 2,
+          z1: station.z - station.depth / 2,
+          z2: station.z + station.depth / 2,
+        });
+    }
+
+    const safe = /** 按真实玩家半径检验付款点，不改变障碍、角色位置或经营配置。 */ (
+      point: Point,
+    ): boolean => {
+      if (!g.isWalkable(point.x, point.z)) return false;
+
+      for (const box of rectangles) {
+        const x = Math.max(box.x1, Math.min(box.x2, point.x));
+        const z = Math.max(box.z1, Math.min(box.z2, point.z));
+
+        if (Math.hypot(point.x - x, point.z - z) < g.config.radius + 0.05) return false;
+      }
+
+      return true;
+    };
+
+    if (safe(pad)) return pad;
+
+    let best: Point | null = null;
+
+    // 原逐币付款范围为严格小于 4.5，在框内选站位仍完全通过正常移动和停留付款。
+    for (const radius of [1, 2, 3, 4, 4.25])
+      for (let index = 0; index < 24; index++) {
+        const angle = (index * Math.PI) / 12;
+
+        const point = {
+          x: pad.x + Math.cos(angle) * radius,
+          z: pad.z + Math.sin(angle) * radius,
+        };
+
+        if (!safe(point)) continue;
+
+        if (!best || this.dist(g.state.player, point) < this.dist(g.state.player, best))
+          best = point;
+      }
+
+    return best || pad;
   }
 
   /** 优先续送指定原料，其他随身商品按货架缺货与机器输入缺口安排，保持所有转移由正常交互完成。 */
@@ -575,13 +653,24 @@ export class BigStoreRunDriver {
       if (this.goal) this.log(g, 'goal', { ...this.goal });
     }
 
+    const recruitment = this.recruitTask(g);
+
+    if (recruitment) return recruitment;
+
     if (this.goal)
       for (const key of this.goal.keys) {
         const pad = this.pads[key];
 
         if (pad?.available && !this.complete(g, key) && pad.remaining <= s.money)
-          return { kind: 'pad', key, point: pad };
+          return { kind: 'pad', key, point: this.paymentPoint(g, pad) };
       }
+
+    // 已搬到身上的原料先送达，避免每次经过收款循环都把新商品生产链无限延后。
+    if (p.inventory.length) {
+      const delivery = this.deliveryTask(g);
+
+      if (delivery) return delivery;
+    }
 
     let cashier: any = null;
     let cash: any = null;
@@ -619,12 +708,6 @@ export class BigStoreRunDriver {
 
     if (cashier) return { kind: 'cashier', station: cashier.id, point: cashier.usePoint };
 
-    if (p.inventory.length) {
-      const delivery = this.deliveryTask(g);
-
-      if (delivery) return delivery;
-    }
-
     if (p.inventory.length < p.capacity) {
       const needs: any[] = [];
 
@@ -639,7 +722,11 @@ export class BigStoreRunDriver {
 
         needs.push({
           shelf,
-          score: (5 - shelf.stock) * 3 + (this.covered(g, shelf) ? 0 : 20) + demand * 5,
+          score:
+            (5 - shelf.stock) * 3 +
+            (this.covered(g, shelf) ? 0 : 20) +
+            demand * 5 +
+            Math.max(0, s.time - (this.supplyStartedAt[shelf.id] ?? 0)) * 0.2,
         });
       }
 
@@ -651,7 +738,11 @@ export class BigStoreRunDriver {
       for (const need of needs) {
         const task = this.supplyTask(g, need.shelf.product as string, need.shelf);
 
-        if (task) return task;
+        if (task) {
+          this.supplyStartedAt[need.shelf.id] = s.time;
+
+          return task;
+        }
       }
     }
 

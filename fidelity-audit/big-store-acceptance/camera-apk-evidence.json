@@ -1,0 +1,1871 @@
+{
+  "source": "MyMiniMart1.89.5 level21 original Unity assets and shared native code",
+  "cameraController": {
+    "componentId": 43814,
+    "class": "CameraController",
+    "gameObjectId": 13295,
+    "transformId": 25005,
+    "name": "Main Camera",
+    "path": "/CAMERA/Main Camera",
+    "activeSelf": true,
+    "activeHierarchy": true,
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 13295
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 16190013440
+      },
+      "m_Name": "",
+      "cinemachineBrain": {
+        "m_FileID": 0,
+        "m_PathID": 44149
+      },
+      "mainCam": {
+        "m_FileID": 0,
+        "m_PathID": 43820
+      },
+      "highlightCam_1": {
+        "m_FileID": 0,
+        "m_PathID": 43818
+      },
+      "adsBreakCam": {
+        "m_FileID": 0,
+        "m_PathID": 43625
+      },
+      "cityMapHightlightCam": {
+        "m_FileID": 0,
+        "m_PathID": 43273
+      },
+      "highlightCam_2": {
+        "m_FileID": 0,
+        "m_PathID": 43819
+      },
+      "menuUpgradeCam": {
+        "m_FileID": 0,
+        "m_PathID": 39883
+      },
+      "zoomOutCam": {
+        "m_FileID": 0,
+        "m_PathID": 38915
+      },
+      "phoneOrderCam": {
+        "m_FileID": 0,
+        "m_PathID": 42852
+      },
+      "mart3DCam": {
+        "m_FileID": 0,
+        "m_PathID": 41886
+      },
+      "safeBoxCam": {
+        "m_FileID": 0,
+        "m_PathID": 41642
+      },
+      "map3DCam": {
+        "m_FileID": 0,
+        "m_PathID": 39209
+      },
+      "cityMapMetaCam": {
+        "m_FileID": 0,
+        "m_PathID": 41141
+      },
+      "uiCam": {
+        "m_FileID": 0,
+        "m_PathID": 25588
+      },
+      "highlight_duration": 2.0,
+      "shouldDisableUICam": false
+    }
+  },
+  "cameras": {
+    "cinemachineBrain": {
+      "id": 44149,
+      "node": {
+        "transformId": 25005,
+        "gameObjectId": 13295,
+        "name": "Main Camera",
+        "path": "/CAMERA/Main Camera",
+        "parentId": 25011,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          34.47999572753906,
+          254.15399169921875,
+          -260.91998291015625
+        ],
+        "localRotationUnity": [
+          0.326609343290329,
+          -0.11498825252056122,
+          0.040069278329610825,
+          0.9372825026512146
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 25005,
+            "type": "Transform"
+          },
+          {
+            "id": 25587,
+            "type": "Camera"
+          },
+          {
+            "id": 44149,
+            "type": "MonoBehaviour"
+          },
+          {
+            "id": 43814,
+            "type": "MonoBehaviour"
+          },
+          {
+            "id": 40823,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "raw": "00000000ef3300000000000001000000010000003307000000000000000000000000000001000000000000000000000000000000000000000200000001000000020000000000803f000000000200000002000000040000000800000002460000000000000000000000000000"
+      },
+      "sha256": "5bef916d21a1e920bb0fd365e61b07c46b7c7b88a76c1653fd331eebfe51f120"
+    },
+    "mainCam": {
+      "id": 43820,
+      "node": {
+        "transformId": 25010,
+        "gameObjectId": 13300,
+        "name": "CM vcam_Main",
+        "path": "/CAMERA/CM vcam_Main",
+        "parentId": 25011,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          34.47999572753906,
+          254.15399169921875,
+          -260.91998291015625
+        ],
+        "localRotationUnity": [
+          0.326609343290329,
+          -0.11498825252056122,
+          0.040069278329610825,
+          0.9372825026512146
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 25010,
+            "type": "Transform"
+          },
+          {
+            "id": 43820,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "raw": "00000000f433000000000000010000000100000053040000000000000000000001000000080000006d5f53637269707400000000afc833010a000000020000000000000022600000000000000000000022600000000000000000204100000c429a99993e00007a440000000000000000000000000000000002000000000020410000803f0000803f0000000000000000000000000000000000000000b461000000000000",
+        "fieldOfView": 10.0,
+        "orthoSize": 35.0
+      },
+      "sha256": "00d0412882ef3fae94dc8516bd4c9941a07143da3e961283b41156772bfd5534"
+    },
+    "highlightCam_1": {
+      "id": 43818,
+      "node": {
+        "transformId": 25008,
+        "gameObjectId": 13298,
+        "name": "CM vcam_Highlight_1",
+        "path": "/CAMERA/CM vcam_Highlight_1",
+        "parentId": 25011,
+        "activeSelf": false,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          82.37999725341797,
+          253.92999267578125,
+          -344.6199951171875
+        ],
+        "localRotationUnity": [
+          0.32660937309265137,
+          -0.11498825252056122,
+          0.04006929323077202,
+          0.9372825026512146
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 25008,
+            "type": "Transform"
+          },
+          {
+            "id": 43818,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "raw": "00000000f233000000000000010000000100000053040000000000000000000001000000080000006d5f53637269707400000000afc833010a00000002000000000000000000000000000000000000000000000000000000000020410000c8419a99993e00007a440000000000000000000000000000000002000000000020410000803f0000803f0000000000000000000000000000000000000000ac61000000000000",
+        "fieldOfView": 10.0,
+        "orthoSize": 25.0
+      },
+      "sha256": "35daeb41733e0ab98eff5fa3d1a974e8d00592f19ab1017a317b54ef723b08f0"
+    },
+    "adsBreakCam": {
+      "id": 43625,
+      "node": {
+        "transformId": 21760,
+        "gameObjectId": 3815,
+        "name": "CM vcam_AdsBreak",
+        "path": "/CAMERA/CM vcam_AdsBreak",
+        "parentId": 25011,
+        "activeSelf": false,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          82.37999725341797,
+          253.92999267578125,
+          -344.6199951171875
+        ],
+        "localRotationUnity": [
+          0.32660937309265137,
+          -0.11498825252056122,
+          0.04006929323077202,
+          0.9372825026512146
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 21760,
+            "type": "Transform"
+          },
+          {
+            "id": 43625,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "raw": "00000000e70e000000000000010000000100000053040000000000000000000001000000080000006d5f53637269707400000000afc833010b0000000200000000000000000000000000000000000000000000000000000000002041000020419a99993e00007a440000000000000000000000000000000002000000000020410000803f0000803f00000000000000000000000000000000000000004763000000000000",
+        "fieldOfView": 10.0,
+        "orthoSize": 10.0
+      },
+      "sha256": "4170970be37e268009b1e98d11a6c289a51319770f1b0e993563c1c3b2b0cd9b"
+    },
+    "cityMapHightlightCam": {
+      "id": 43273,
+      "node": {
+        "transformId": 23483,
+        "gameObjectId": 11312,
+        "name": "CM vcam_CityMapHightlight",
+        "path": "/CAMERA/CM vcam_CityMapHightlight",
+        "parentId": 25011,
+        "activeSelf": false,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          72.37999725341797,
+          253.92999267578125,
+          -344.6199951171875
+        ],
+        "localRotationUnity": [
+          0.32660937309265137,
+          -0.1149882897734642,
+          0.040069304406642914,
+          0.9372825026512146
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 23483,
+            "type": "Transform"
+          },
+          {
+            "id": 43273,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "raw": "00000000302c000000000000010000000100000053040000000000000000000001000000080000006d5f53637269707400000000afc833010a00000002000000000000000000000000000000000000000000000000000000000020410000a0429a99993e00007a440000000000000000000000000000000002000000000020410000803f0000803f0000000000000000000000000000000000000000cc4b000000000000",
+        "fieldOfView": 10.0,
+        "orthoSize": 80.0
+      },
+      "sha256": "a0993aa853896e6eb0a8a7e47795015edd7cb385c61a6afe25313e25576e02a2"
+    },
+    "highlightCam_2": {
+      "id": 43819,
+      "node": {
+        "transformId": 25009,
+        "gameObjectId": 13299,
+        "name": "CM vcam_Highlight_2",
+        "path": "/CAMERA/CM vcam_Highlight_2",
+        "parentId": 25011,
+        "activeSelf": false,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          82.37999725341797,
+          253.92999267578125,
+          -344.6199951171875
+        ],
+        "localRotationUnity": [
+          0.32660937309265137,
+          -0.11498825252056122,
+          0.04006929323077202,
+          0.9372825026512146
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 25009,
+            "type": "Transform"
+          },
+          {
+            "id": 43819,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "raw": "00000000f333000000000000010000000100000053040000000000000000000001000000080000006d5f53637269707400000000afc833010a00000002000000000000000000000000000000000000000000000000000000000020410000c8419a99993e00007a440000000000000000000000000000000002000000000020410000803f0000803f0000000000000000000000000000000000000000ae61000000000000",
+        "fieldOfView": 10.0,
+        "orthoSize": 25.0
+      },
+      "sha256": "15a0a12d7b927e7b0022ce56eef4338a1578fcbe65e0f41666818320fa2a5921"
+    },
+    "menuUpgradeCam": {
+      "id": 39883,
+      "node": {
+        "transformId": 20549,
+        "gameObjectId": 12562,
+        "name": "CM vcam_SkillUpgrade",
+        "path": "/CAMERA/CM vcam_SkillUpgrade",
+        "parentId": 25011,
+        "activeSelf": false,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          82.37999725341797,
+          253.92999267578125,
+          -344.6199951171875
+        ],
+        "localRotationUnity": [
+          0.32660937309265137,
+          -0.11498825252056122,
+          0.04006929323077202,
+          0.9372825026512146
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 20549,
+            "type": "Transform"
+          },
+          {
+            "id": 39883,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "raw": "000000001231000000000000010000000100000053040000000000000000000001000000080000006d5f53637269707400000000afc833010a00000002000000000000000000000000000000000000000000000000000000000020410000c8419a99993e00007a440000000000000000000000000000000002000000000020410000803f0000803f00000000000000000000000000000000000000004646000000000000",
+        "fieldOfView": 10.0,
+        "orthoSize": 25.0
+      },
+      "sha256": "e40c5ffa1f8e815157fb4b8d93fee04b0bfe4d94862855d0833d00112e2140e1"
+    },
+    "zoomOutCam": {
+      "id": 38915,
+      "node": {
+        "transformId": 15080,
+        "gameObjectId": 9916,
+        "name": "CM vcam_ZoomOut",
+        "path": "/CAMERA/CM vcam_ZoomOut",
+        "parentId": 25011,
+        "activeSelf": false,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          82.37999725341797,
+          253.92999267578125,
+          -355.6199951171875
+        ],
+        "localRotationUnity": [
+          0.32660937309265137,
+          -0.11498825252056122,
+          0.04006929323077202,
+          0.9372825026512146
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 15080,
+            "type": "Transform"
+          },
+          {
+            "id": 38915,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "raw": "00000000bc26000000000000010000000100000053040000000000000000000001000000080000006d5f53637269707400000000afc833010a0000000200000000000000000000000000000000000000000000000000000000002041000034429a99993e00007a440000000000000000000000000000000002000000000020410000803f0000803f0000000000000000000000000000000000000000b860000000000000",
+        "fieldOfView": 10.0,
+        "orthoSize": 45.0
+      },
+      "sha256": "953a86a10be790f3dbdee5bad23ed29287a714554311fce7f72ff8d4bc60389f"
+    },
+    "phoneOrderCam": {
+      "id": 42852,
+      "node": {
+        "transformId": 15146,
+        "gameObjectId": 13896,
+        "name": "CM vcam_PhoneOrder",
+        "path": "/CAMERA/CM vcam_PhoneOrder",
+        "parentId": 25011,
+        "activeSelf": false,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          82.37999725341797,
+          253.92999267578125,
+          -355.6199951171875
+        ],
+        "localRotationUnity": [
+          0.32660937309265137,
+          -0.11498825252056122,
+          0.04006929323077202,
+          0.9372825026512146
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 15146,
+            "type": "Transform"
+          },
+          {
+            "id": 42852,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "raw": "000000004836000000000000010000000100000053040000000000000000000001000000080000006d5f53637269707400000000afc833010a000000020000000000000000000000000000000000000000000000000000000000204100000c429a99993e00007a440000000000000000000000000000000002000000000020410000803f0000803f00000000000000000000000000000000000000006046000000000000",
+        "fieldOfView": 10.0,
+        "orthoSize": 35.0
+      },
+      "sha256": "16427a7ea5c6aa0cdbfc8ac69c7b071d0ab3f1c15937292b473efad08138a805"
+    },
+    "mart3DCam": {
+      "id": 41886,
+      "node": {
+        "transformId": 15115,
+        "gameObjectId": 10648,
+        "name": "CM vcam_Mart3DCam",
+        "path": "/CAMERA/CM vcam_Mart3DCam",
+        "parentId": 25011,
+        "activeSelf": false,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          82.37999725341797,
+          253.92999267578125,
+          -355.6199951171875
+        ],
+        "localRotationUnity": [
+          0.32660937309265137,
+          -0.11498825252056122,
+          0.04006929323077202,
+          0.9372825026512146
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 15115,
+            "type": "Transform"
+          },
+          {
+            "id": 41886,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "raw": "000000009829000000000000010000000100000053040000000000000000000001000000080000006d5f53637269707400000000afc833010a000000020000000000000000000000000000000000000000000000000000000000204100000c429a99993e00007a440000000000000000000000000000000002000000000020410000803f0000803f00000000000000000000000000000000000000002163000000000000",
+        "fieldOfView": 10.0,
+        "orthoSize": 35.0
+      },
+      "sha256": "f78d68ee16674205e1906a8fa67b8ab3a312ad2934234195207179fbec031eeb"
+    },
+    "safeBoxCam": {
+      "id": 41642,
+      "node": {
+        "transformId": 19406,
+        "gameObjectId": 6594,
+        "name": "CM vcam_SafeBox",
+        "path": "/CAMERA/CM vcam_SafeBox",
+        "parentId": 25011,
+        "activeSelf": false,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          82.37999725341797,
+          253.92999267578125,
+          -355.6199951171875
+        ],
+        "localRotationUnity": [
+          0.32660937309265137,
+          -0.11498825252056122,
+          0.04006929323077202,
+          0.9372825026512146
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 19406,
+            "type": "Transform"
+          },
+          {
+            "id": 41642,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "raw": "00000000c219000000000000010000000100000053040000000000000000000001000000080000006d5f53637269707400000000afc833010a000000020000000000000000000000000000000000000000000000000000000000204100000c429a99993e00007a440000000000000000000000000000000002000000000020410000803f0000803f00000000000000000000000000000000000000006f42000000000000",
+        "fieldOfView": 10.0,
+        "orthoSize": 35.0
+      },
+      "sha256": "99db563439897f3ae2bcb0037b07428f099041c8f9f226414694398e3b01040f"
+    },
+    "map3DCam": {
+      "id": 39209,
+      "node": {
+        "transformId": 14753,
+        "gameObjectId": 2355,
+        "name": "CM vcam_3DMap",
+        "path": "/CAMERA/CM vcam_3DMap",
+        "parentId": 25011,
+        "activeSelf": false,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          72.37999725341797,
+          253.92999267578125,
+          -344.6199951171875
+        ],
+        "localRotationUnity": [
+          0.32660937309265137,
+          -0.1149882897734642,
+          0.040069304406642914,
+          0.9372825026512146
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14753,
+            "type": "Transform"
+          },
+          {
+            "id": 39209,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "raw": "000000003309000000000000010000000100000053040000000000000000000001000000080000006d5f53637269707400000000afc833010a0000000200000000000000000000000000000000000000000000000000000000002041000034429a99993e00007a440000000000000000000000000000000002000000000020410000803f0000803f00000000000000000000000000000000000000009155000000000000",
+        "fieldOfView": 10.0,
+        "orthoSize": 45.0
+      },
+      "sha256": "a0a524f552b1b13123519020d0d6318c6d15a2dd12e318ce454a8460044582b7"
+    },
+    "cityMapMetaCam": {
+      "id": 41141,
+      "node": {
+        "transformId": 22261,
+        "gameObjectId": 3282,
+        "name": "CM vcam_CityMapMeta",
+        "path": "/CAMERA/CM vcam_CityMapMeta",
+        "parentId": 25011,
+        "activeSelf": false,
+        "activeHierarchy": false,
+        "localPositionUnity": [
+          72.37999725341797,
+          253.92999267578125,
+          -344.6199951171875
+        ],
+        "localRotationUnity": [
+          0.32660937309265137,
+          -0.1149882897734642,
+          0.040069304406642914,
+          0.9372825026512146
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 22261,
+            "type": "Transform"
+          },
+          {
+            "id": 41141,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "raw": "00000000d20c000000000000010000000100000053040000000000000000000001000000080000006d5f53637269707400000000afc833010a000000020000000000000000000000000000000000000000000000000000000000204100008c429a99993e00007a440000000000000000000000000000000002000000000020410000803f0000803f0000000000000000000000000000000000000000b056000000000000",
+        "fieldOfView": 10.0,
+        "orthoSize": 70.0
+      },
+      "sha256": "fbba098bb2ea35e12a9acc1c98c540c0203b882a651c0cf59568a3d79c325436"
+    }
+  },
+  "tasks": [
+    {
+      "id": 38347,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14091,
+        "gameObjectId": 232,
+        "name": "00 - WaitingForPlayerToBuyTomatoes",
+        "path": "/TaskManager/00 - WaitingForPlayerToBuyTomatoes",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14091,
+            "type": "Transform"
+          },
+          {
+            "id": 38347,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 232
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "buttonColor": {
+          "r": 0.0,
+          "g": 0.8980392217636108,
+          "b": 0.9607843160629272,
+          "a": 1.0
+        },
+        "taskDescription": "",
+        "eventListener": "waitForTomatoes",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "triggerAmount": 1,
+        "taskActionType": 8
+      },
+      "sha256": "51773df7185df14632363f9f8dcdfab11f70adbef50a0a3d47d6d6f966f1a561"
+    },
+    {
+      "id": 38348,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14093,
+        "gameObjectId": 234,
+        "name": "02 - Drop Tomatoes on Shelf",
+        "path": "/TaskManager/02 - Drop Tomatoes on Shelf",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14093,
+            "type": "Transform"
+          },
+          {
+            "id": 38348,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 234
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 57,
+          "m_PathID": 1
+        },
+        "buttonColor": {
+          "r": 0.9450980424880981,
+          "g": 0.6705882549285889,
+          "b": 0.4313725531101227,
+          "a": 1.0
+        },
+        "taskDescription": "Shelf tomatoes",
+        "eventListener": "ServeTomatoes",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 16085
+        },
+        "triggerAmount": 1,
+        "taskActionType": 4
+      },
+      "sha256": "a3e948363f5764200e2af2a2360982c3080cc70fa2e8d19b4a820bbfdbc0a23a"
+    },
+    {
+      "id": 38381,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14160,
+        "gameObjectId": 303,
+        "name": "05 - WaitingForPlayerToBuyChicken",
+        "path": "/TaskManager/05 - WaitingForPlayerToBuyChicken",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14160,
+            "type": "Transform"
+          },
+          {
+            "id": 38381,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 303
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "buttonColor": {
+          "r": 0.0,
+          "g": 0.8980392217636108,
+          "b": 0.9607843160629272,
+          "a": 1.0
+        },
+        "taskDescription": "",
+        "eventListener": "waitForChicken",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "triggerAmount": 1,
+        "taskActionType": 8
+      },
+      "sha256": "36d9473c0d5c8ff47362fcc2a51a94197009fb927ac9bb70858ae5f0490067c3"
+    },
+    {
+      "id": 38384,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14164,
+        "gameObjectId": 307,
+        "name": "07 - Drop egg into shelf",
+        "path": "/TaskManager/07 - Drop egg into shelf",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14164,
+            "type": "Transform"
+          },
+          {
+            "id": 38384,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 307
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 59,
+          "m_PathID": 1
+        },
+        "buttonColor": {
+          "r": 0.9607843160629272,
+          "g": 0.7176470756530762,
+          "b": 0.0,
+          "a": 1.0
+        },
+        "taskDescription": "Shelf eggs",
+        "eventListener": "serveEgg",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 16564
+        },
+        "triggerAmount": 1,
+        "taskActionType": 4
+      },
+      "sha256": "199c2db0d91458046fd87f15178ff781d13a62685ce8c39a36439d78b7d4cf5c"
+    },
+    {
+      "id": 38387,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14176,
+        "gameObjectId": 320,
+        "name": "06 - Feed Chicken with Tomatoes",
+        "path": "/TaskManager/06 - Feed Chicken with Tomatoes",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14176,
+            "type": "Transform"
+          },
+          {
+            "id": 38387,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 320
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 49,
+          "m_PathID": 2
+        },
+        "buttonColor": {
+          "r": 0.9607843160629272,
+          "g": 0.7176470756530762,
+          "b": 0.0,
+          "a": 1.0
+        },
+        "taskDescription": "Feed chicken",
+        "eventListener": "feedChicken",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 16457
+        },
+        "triggerAmount": 1,
+        "taskActionType": 2
+      },
+      "sha256": "df6dd286b82052222c127910a98978dbf67803e87355521ccfeafe071958283f"
+    },
+    {
+      "id": 38420,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14270,
+        "gameObjectId": 416,
+        "name": "08 - Waiting For 15 cash",
+        "path": "/TaskManager/08 - Waiting For 15 cash",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14270,
+            "type": "Transform"
+          },
+          {
+            "id": 38420,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 416
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 6,
+          "m_PathID": 117
+        },
+        "buttonColor": {
+          "r": 0.545098066329956,
+          "g": 0.8980392813682556,
+          "b": 0.43529415130615234,
+          "a": 1.0
+        },
+        "taskDescription": "Upgrade your carry",
+        "eventListener": "PlayerCash",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 20382
+        },
+        "triggerAmount": 15,
+        "taskActionType": 12
+      },
+      "sha256": "fc995344653ba853864c41c1488ae32992a7ea703b333deb8ad4aacdc0b411c4"
+    },
+    {
+      "id": 38424,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14282,
+        "gameObjectId": 428,
+        "name": "04 - CheckoutCustomer",
+        "path": "/TaskManager/04 - CheckoutCustomer",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14282,
+            "type": "Transform"
+          },
+          {
+            "id": 38424,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 428
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 6,
+          "m_PathID": 100
+        },
+        "buttonColor": {
+          "r": 0.40000003576278687,
+          "g": 0.9372549653053284,
+          "b": 0.7254902124404907,
+          "a": 1.0
+        },
+        "taskDescription": "Checkout customer",
+        "eventListener": "waitingForCustomerQueue",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 15610
+        },
+        "triggerAmount": 1,
+        "taskActionType": 6
+      },
+      "sha256": "9146be0e188dd2cbcd3a3b8d51080ef575dd9e93c446113179c91cef50abd011"
+    },
+    {
+      "id": 38437,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14343,
+        "gameObjectId": 489,
+        "name": "12 - Pick Up Tomato Sauce",
+        "path": "/TaskManager/12 - Pick Up Tomato Sauce",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14343,
+            "type": "Transform"
+          },
+          {
+            "id": 38437,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 489
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 26,
+          "m_PathID": 1
+        },
+        "buttonColor": {
+          "r": 0.6264748573303223,
+          "g": 0.6705882549285889,
+          "b": 0.4090588390827179,
+          "a": 1.0
+        },
+        "taskDescription": "Pick up sauces",
+        "eventListener": "pickUpSauces",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "triggerAmount": 1,
+        "taskActionType": 1
+      },
+      "sha256": "17dcb942a164c28dc4950d914eb5011e2c68b3d6174c96fdd4faa259d9b1bfb7"
+    },
+    {
+      "id": 38442,
+      "class": "TaskManager",
+      "node": {
+        "transformId": 14357,
+        "gameObjectId": 503,
+        "name": "TaskManager",
+        "path": "/TaskManager",
+        "parentId": 0,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14357,
+            "type": "Transform"
+          },
+          {
+            "id": 38442,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 503
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 24561844224
+        },
+        "m_Name": "",
+        "activateSmartTaskAfterIndex": 0
+      },
+      "sha256": "5c9bf871c0c6d3e31e7e2175906c3a5f4d7ec52789b29dd5228ac879810c700e"
+    },
+    {
+      "id": 38443,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14358,
+        "gameObjectId": 504,
+        "name": "09 - Upgrade Player",
+        "path": "/TaskManager/09 - Upgrade Player",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14358,
+            "type": "Transform"
+          },
+          {
+            "id": 38443,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 504
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 6,
+          "m_PathID": 117
+        },
+        "buttonColor": {
+          "r": 0.545098066329956,
+          "g": 0.8980392813682556,
+          "b": 0.43529415130615234,
+          "a": 1.0
+        },
+        "taskDescription": "Upgrade your carry",
+        "eventListener": "upgradePlayerStack",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 20382
+        },
+        "triggerAmount": 1,
+        "taskActionType": 9
+      },
+      "sha256": "ace20834d19b24a06c83049aff0ec07f64f3cd4d7227ed9cfe3c3b02b87d384f"
+    },
+    {
+      "id": 38445,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14361,
+        "gameObjectId": 507,
+        "name": "13 - Drop sauce into shelf",
+        "path": "/TaskManager/13 - Drop sauce into shelf",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14361,
+            "type": "Transform"
+          },
+          {
+            "id": 38445,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 507
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 26,
+          "m_PathID": 1
+        },
+        "buttonColor": {
+          "r": 0.5803921818733215,
+          "g": 0.8627451658248901,
+          "b": 0.3450980484485626,
+          "a": 1.0
+        },
+        "taskDescription": "Shelf tomato sauces",
+        "eventListener": "serveSauces",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "triggerAmount": 1,
+        "taskActionType": 4
+      },
+      "sha256": "dba32e2be74eaf291b01fa561d0c3b80d72656a5c24d6c760c62cf2b4f2a0fba"
+    },
+    {
+      "id": 38461,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14417,
+        "gameObjectId": 565,
+        "name": "01 - Pick up Tomatoes",
+        "path": "/TaskManager/01 - Pick up Tomatoes",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14417,
+            "type": "Transform"
+          },
+          {
+            "id": 38461,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 565
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 56,
+          "m_PathID": 2
+        },
+        "buttonColor": {
+          "r": 0.6172393560409546,
+          "g": 0.8301886916160583,
+          "b": 0.23104308545589447,
+          "a": 1.0
+        },
+        "taskDescription": "Pick tomatoes",
+        "eventListener": "pickUpTomatoes",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 24440
+        },
+        "triggerAmount": 1,
+        "taskActionType": 1
+      },
+      "sha256": "c515a97c26d0286aa1c53369d26715d9185dfb75676f3baa8f9319b9634dc8e2"
+    },
+    {
+      "id": 38470,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14447,
+        "gameObjectId": 595,
+        "name": "06 - Pick Up Egg",
+        "path": "/TaskManager/06 - Pick Up Egg",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14447,
+            "type": "Transform"
+          },
+          {
+            "id": 38470,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 595
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 59,
+          "m_PathID": 1
+        },
+        "buttonColor": {
+          "r": 0.9607843160629272,
+          "g": 0.7176470756530762,
+          "b": 0.0,
+          "a": 1.0
+        },
+        "taskDescription": "Pick up eggs",
+        "eventListener": "pickUpEgg",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 16451
+        },
+        "triggerAmount": 1,
+        "taskActionType": 1
+      },
+      "sha256": "f70c446d0b53d42aabf1afa55e497d8ecc5a69d588cae4097ee60c8fc3c87c42"
+    },
+    {
+      "id": 38475,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14470,
+        "gameObjectId": 620,
+        "name": "11 - Blend Tomatoes",
+        "path": "/TaskManager/11 - Blend Tomatoes",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14470,
+            "type": "Transform"
+          },
+          {
+            "id": 38475,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 620
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 50,
+          "m_PathID": 2
+        },
+        "buttonColor": {
+          "r": 0.2464117854833603,
+          "g": 0.7337626814842224,
+          "b": 0.8352941274642944,
+          "a": 1.0
+        },
+        "taskDescription": "Blend tomatoes",
+        "eventListener": "blendTomatoes",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "triggerAmount": 1,
+        "taskActionType": 2
+      },
+      "sha256": "2e6aea7b77ea8b91f05a5b38fd51cf3522595feebc250f4611a4d5ca6b885f89"
+    },
+    {
+      "id": 38500,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14528,
+        "gameObjectId": 679,
+        "name": "10 - WaitingForPlayerToBuyBlender",
+        "path": "/TaskManager/10 - WaitingForPlayerToBuyBlender",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14528,
+            "type": "Transform"
+          },
+          {
+            "id": 38500,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 679
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "buttonColor": {
+          "r": 0.0,
+          "g": 0.8980392217636108,
+          "b": 0.9607843160629272,
+          "a": 1.0
+        },
+        "taskDescription": "",
+        "eventListener": "waitForBlender",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "triggerAmount": 1,
+        "taskActionType": 8
+      },
+      "sha256": "b6fe2bc88b45da41e63a313d81809abb4907628560f211cdb42803864ba7054d"
+    },
+    {
+      "id": 38513,
+      "class": "TaskController",
+      "node": {
+        "transformId": 14559,
+        "gameObjectId": 713,
+        "name": "03 - WaitingForCustomerQueue",
+        "path": "/TaskManager/03 - WaitingForCustomerQueue",
+        "parentId": 14357,
+        "activeSelf": true,
+        "activeHierarchy": true,
+        "localPositionUnity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotationUnity": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "id": 14559,
+            "type": "Transform"
+          },
+          {
+            "id": 38513,
+            "type": "MonoBehaviour"
+          }
+        ]
+      },
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 713
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 22582132736
+        },
+        "m_Name": "",
+        "buttonSprite": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "buttonColor": {
+          "r": 0.0,
+          "g": 0.8980392217636108,
+          "b": 0.9607843160629272,
+          "a": 1.0
+        },
+        "taskDescription": "",
+        "eventListener": "waitingForCustomerQueue",
+        "focusTaskTransform": {
+          "m_FileID": 0,
+          "m_PathID": 15610
+        },
+        "triggerAmount": 1,
+        "taskActionType": 7
+      },
+      "sha256": "db6ac812cfa09aca48ad233548d128f5c8fcb32a9a5b074fdb8ca18780f2b6e2"
+    }
+  ],
+  "nonEmptyConstructionTargets": [],
+  "taskOrder": [
+    {
+      "index": 0,
+      "id": 38347,
+      "event": "waitForTomatoes",
+      "name": "00 - WaitingForPlayerToBuyTomatoes"
+    },
+    {
+      "index": 1,
+      "id": 38461,
+      "event": "pickUpTomatoes",
+      "name": "01 - Pick up Tomatoes"
+    },
+    {
+      "index": 2,
+      "id": 38348,
+      "event": "ServeTomatoes",
+      "name": "02 - Drop Tomatoes on Shelf"
+    },
+    {
+      "index": 3,
+      "id": 38513,
+      "event": "waitingForCustomerQueue",
+      "name": "03 - WaitingForCustomerQueue"
+    },
+    {
+      "index": 4,
+      "id": 38424,
+      "event": "waitingForCustomerQueue",
+      "name": "04 - CheckoutCustomer"
+    },
+    {
+      "index": 5,
+      "id": 38381,
+      "event": "waitForChicken",
+      "name": "05 - WaitingForPlayerToBuyChicken"
+    },
+    {
+      "index": 6,
+      "id": 38387,
+      "event": "feedChicken",
+      "name": "06 - Feed Chicken with Tomatoes"
+    },
+    {
+      "index": 7,
+      "id": 38470,
+      "event": "pickUpEgg",
+      "name": "06 - Pick Up Egg"
+    },
+    {
+      "index": 8,
+      "id": 38384,
+      "event": "serveEgg",
+      "name": "07 - Drop egg into shelf"
+    },
+    {
+      "index": 9,
+      "id": 38420,
+      "event": "PlayerCash",
+      "name": "08 - Waiting For 15 cash"
+    },
+    {
+      "index": 10,
+      "id": 38443,
+      "event": "upgradePlayerStack",
+      "name": "09 - Upgrade Player"
+    },
+    {
+      "index": 11,
+      "id": 38500,
+      "event": "waitForBlender",
+      "name": "10 - WaitingForPlayerToBuyBlender"
+    },
+    {
+      "index": 12,
+      "id": 38475,
+      "event": "blendTomatoes",
+      "name": "11 - Blend Tomatoes"
+    },
+    {
+      "index": 13,
+      "id": 38437,
+      "event": "pickUpSauces",
+      "name": "12 - Pick Up Tomato Sauce"
+    },
+    {
+      "index": 14,
+      "id": 38445,
+      "event": "serveSauces",
+      "name": "13 - Drop sauce into shelf"
+    }
+  ],
+  "customBlendSource": {
+    "fileId": 8,
+    "pathId": 17922,
+    "external": "sharedassets1.assets",
+    "sameAsClassicEvidence": "fidelity-audit/mobile-landscape-20261129/camera/custom-blends.json"
+  }
+}

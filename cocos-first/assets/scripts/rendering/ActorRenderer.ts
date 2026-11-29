@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { Node, MeshRenderer } from 'cc';
+import { Node, MeshRenderer, isValid } from 'cc';
 import { PosePlayback, smoothYaw } from '../AnimationPlayback';
 import {
   characterRole,
@@ -86,10 +86,12 @@ export class ActorRenderer {
     actor.package = node;
   }
 
-  /** 销毁角色节点及其身体、帽子的动态网格，释放离场角色占用的渲染资源。 */
+  /** 仅操作仍存活的角色节点；场景已销毁节点时仍释放身体与帽子的自有动态网格。 */
   destroyActor(a: any) {
-    a.node.active = false;
-    a.node.destroy();
+    if (isValid(a.node, true)) {
+      a.node.active = false;
+      a.node.destroy();
+    }
 
     a.renderers.forEach(
       /** 逐个释放身体子网格持有的动态缓冲与轮廓资源。 */

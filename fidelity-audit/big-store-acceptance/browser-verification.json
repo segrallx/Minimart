@@ -1,0 +1,104 @@
+{
+  "initial": {
+    "scene": "store01-big",
+    "tutorial": null,
+    "classic": null,
+    "taskSaved": false,
+    "money": 0,
+    "canvas": [
+      844,
+      390
+    ]
+  },
+  "music": {
+    "state": "running",
+    "duration": 120.048,
+    "loop": true
+  },
+  "noUnexpected": false,
+  "showcase": {
+    "targets": [
+      {
+        "kind": "pad",
+        "id": "Mat_Activate_DeliveryTruck_Cola",
+        "includeCompleted": true
+      }
+    ],
+    "phase": "focus",
+    "pos": {
+      "x": -41.47881131074734,
+      "z": 43.09009040777789
+    }
+  },
+  "locked": {
+    "phase": "focus",
+    "x": -41.47881131074734,
+    "z": 43.09009040777789
+  },
+  "upgrade": {
+    "targets": [
+      {
+        "kind": "player",
+        "id": "player",
+        "includeCompleted": true
+      }
+    ],
+    "blend": 0.5,
+    "inert": true,
+    "hidden": true
+  },
+  "menuRestored": true,
+  "zoomBefore": 35,
+  "zoomAfter": 25,
+  "orbitBefore": {
+    "yaw": 0,
+    "pitch": 0,
+    "x": -41.47881131074734,
+    "z": 43.09009040777789
+  },
+  "orbitAfter": {
+    "yaw": -17.5,
+    "pitch": 6,
+    "x": -41.47881131074734,
+    "z": 43.09009040777789
+  },
+  "classic": {
+    "scene": "store01-classic",
+    "money": 0,
+    "full": true,
+    "controller": true
+  },
+  "back": {
+    "scene": "store01-big",
+    "money": 99955467,
+    "full": true,
+    "stages": 97,
+    "jobs": 27,
+    "tutorial": null,
+    "music": true
+  },
+  "portrait": {
+    "width": 375,
+    "height": 812,
+    "canvas": [
+      375,
+      812
+    ],
+    "overflow": false
+  },
+  "finalViewport": {
+    "view": [
+      844,
+      390
+    ],
+    "canvas": [
+      844,
+      390
+    ],
+    "aspect": 2.164102564102564,
+    "ortho": 21.328125,
+    "nextMartTitle": "Cafe Mart"
+  },
+  "errors": [],
+  "failed": []
+}

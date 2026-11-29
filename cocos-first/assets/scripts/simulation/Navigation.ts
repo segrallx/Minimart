@@ -94,7 +94,11 @@ export class Navigation {
           point.z + Math.sin((i * Math.PI) / 12) * radius,
         );
 
-        if (game.isWalkable(p.x, p.z, navigationRadius)) return p;
+        if (
+          game.isWalkable(p.x, p.z, navigationRadius) &&
+          game._clearLine(point, p, navigationRadius)
+        )
+          return p;
       }
 
     return P(game.levelDefinition.playerSpawn.x, game.levelDefinition.playerSpawn.z);
@@ -108,7 +112,12 @@ export class Navigation {
     const start = game._nearestFree(from, radius),
       goal = game._nearestFree(to, radius);
 
-    if (game._clearLine(start, goal, radius)) return [goal];
+    const escape = distance(from, start) > 1e-8 ? [start] : [];
+
+    // 新设施可能在付款玩家身边出现；先按正常速度走完合法脱离段，不跳到净空点。
+    if (!game._clearLine(from, start, radius)) return [];
+
+    if (game._clearLine(start, goal, radius)) return escape.concat([goal]);
 
     const { minX, maxX, minZ, maxZ } = game.levelDefinition.navigation.bounds;
 
@@ -165,9 +174,11 @@ export class Navigation {
       cacheKey = `${radius}:${start.x}:${start.z}:${goal.x}:${goal.z}`;
 
     if (game._navCache.has(cacheKey))
-      return game._navCache
-        .get(cacheKey)
-        .map(/** 复制缓存路点，避免角色消耗路径时修改共享缓存。 */ (p) => ({ ...p }));
+      return escape.concat(
+        game._navCache
+          .get(cacheKey)
+          .map(/** 复制缓存路点，避免角色消耗路径时修改共享缓存。 */ (p) => ({ ...p })),
+      );
 
     const open = [sid],
       came = new Map(),
@@ -255,7 +266,37 @@ export class Navigation {
 
     if (game._navCache.size > 600) game._navCache.clear();
 
-    return path.map(/** 复制新路径路点，避免调用方移动过程污染缓存。 */ (p) => ({ ...p }));
+    return escape.concat(
+      path.map(/** 复制新路径路点，避免调用方移动过程污染缓存。 */ (p) => ({ ...p })),
+    );
+  }
+
+  /** 起点已被新障碍覆盖时，只允许减少圆形角色与该盒的重叠，不赋予外部角色穿墙能力。 */
+  private exitsOverlap(a: Point, b: Point, box: any): boolean {
+    const x = clamp(a.x, box.x1, box.x2);
+    const z = clamp(a.z, box.z1, box.z2);
+    const dx = b.x - a.x;
+    const dz = b.z - a.z;
+    const ox = a.x - x;
+    const oz = a.z - z;
+
+    if (ox * ox + oz * oz > 1e-12) return ox * dx + oz * dz >= -1e-9 && dx * dx + dz * dz > 1e-12;
+
+    const faces = [
+      { distance: a.x - box.x1, outward: -dx },
+      { distance: box.x2 - a.x, outward: dx },
+      { distance: a.z - box.z1, outward: -dz },
+      { distance: box.z2 - a.z, outward: dz },
+    ];
+
+    let nearest = Infinity;
+
+    for (const face of faces) nearest = Math.min(nearest, face.distance);
+
+    return faces.some(
+      /** 至少朝一个最近边界外移，不能穿过盒心或在原盒内部横穿到另一侧。 */ (face) =>
+        face.distance <= nearest + 1e-9 && face.outward > 1e-9,
+    );
   }
 
   /** 检查带角色半径的整段路线是否绕开矩形障碍，而非仅检查端点。 */
@@ -269,7 +310,11 @@ export class Navigation {
     const r = navigationRadius,
       rr = r * r - 1e-7;
 
-    if (!game.isWalkable(a.x, a.z, r) || !game.isWalkable(b.x, b.z, r)) return false;
+    const { minX, maxX, minZ, maxZ } = game.levelDefinition.navigation.bounds;
+
+    for (const point of [a, b])
+      if (point.x < minX + r || point.x > maxX - r || point.z < minZ + r || point.z > maxZ - r)
+        return false;
 
     const dx = b.x - a.x,
       dz = b.z - a.z,
@@ -289,6 +334,12 @@ export class Navigation {
     };
 
     for (const o of game.obstacles) {
+      if (endpointRect(a, o) < rr) {
+        if (!this.exitsOverlap(a, b, o)) return false;
+
+        continue;
+      }
+
       if (
         Math.max(a.x, b.x) < o.x1 - r ||
         Math.min(a.x, b.x) > o.x2 + r ||

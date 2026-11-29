@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { Node, MeshRenderer, Quat, Vec3 } from 'cc';
+import { Node, MeshRenderer, Quat, Vec3, isValid } from 'cc';
 import { createShape, expandedGeometry } from './RenderPrimitives';
 import type { RenderAssets } from './RenderAssets';
 import type { RenderSpace } from './RenderSpace';
@@ -166,23 +166,27 @@ export class StaticSceneRenderer {
     }
   }
 
-  /** 恢复编辑器节点原有材质和显隐，销毁本渲染器补建的节点。 */
+  /** 仅恢复仍存活的编辑器节点；场景卸载先销毁子节点，不能再写其已清空的材质槽。 */
   destroy(): void {
     for (const source of this.sourceNodes) {
+      if (!isValid(source.node, true)) continue;
+
       if (source.bound) source.node.active = source.baseActive;
 
-      if (source.nativeRenderer && source.originalMaterials)
+      if (isValid(source.nativeRenderer, true) && source.originalMaterials)
         source.nativeRenderer.sharedMaterials = source.originalMaterials;
 
-      if (source.nativeRenderer) source.nativeRenderer.enabled = source.originalRendererEnabled;
+      if (isValid(source.nativeRenderer, true))
+        source.nativeRenderer.enabled = source.originalRendererEnabled;
     }
 
-    if (this.groundBinding?.renderer)
+    if (isValid(this.groundBinding?.renderer, true))
       this.groundBinding.renderer.sharedMaterials = this.groundBinding.materials;
 
-    for (const node of this.ownedNodes) if (node.isValid) node.destroy();
+    for (const node of this.ownedNodes) if (isValid(node, true)) node.destroy();
 
     this.sourceNodes.length = 0;
     this.ownedNodes.length = 0;
+    this.groundBinding = null;
   }
 }

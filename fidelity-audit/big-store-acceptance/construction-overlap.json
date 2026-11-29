@@ -1,0 +1,56 @@
+{
+  "source": "独立Node大店自然经营QA，通过原进程SIGUSR1/Inspector暂停读取，读取完成立即恢复；无修改进度",
+  "snapshotSha256": "177dbb48a15c91afb43e6d7560dfd39b6f89b5d816a9bba5443731e260478111",
+  "snapshotLocalFile": "raw-stalled-snapshot.json",
+  "firstStalledTime": 17606.749999884036,
+  "sampleTime": 33159.649999686204,
+  "constructionPad": "Mat_Activate_CashierDesk4",
+  "activatedFacility": "CashierDesk4",
+  "playerPosition": {
+    "x": -110.15999984741211,
+    "y": 0.2240000069141388,
+    "z": -6.570001602172852
+  },
+  "sourceNavigationObstacles": [
+    {
+      "id": "native-nav-33543",
+      "x1": -127.25000035762758,
+      "z1": -7.920003950595579,
+      "x2": -110.74999964237242,
+      "z2": -4.920000016689578
+    }
+  ],
+  "sourceFacilityComponentId": 40579,
+  "wallet": 9,
+  "groundCashCount": 942,
+  "spent": 7529,
+  "inventory": [
+    "waterBottle",
+    "waterBottle",
+    "waterBottle"
+  ],
+  "mission": {
+    "kind": "cash",
+    "point": {
+      "x": -24.479999542236328,
+      "y": 0.01599999889731407,
+      "z": 24.465245723724365
+    },
+    "cashierId": "CashierDesk",
+    "started": 33157.14999968606,
+    "served": 2153,
+    "deadline": 30,
+    "inventoryBefore": [
+      "waterBottle",
+      "waterBottle",
+      "waterBottle"
+    ]
+  },
+  "diagnosis": "新柜台激活时原付款垫心落入玩家圆半径内，旧clearLine拒绝所有重叠起点；资金仍在地面，非经营断链。",
+  "changes": [
+    "Navigation只对已重叠起点允许不加深每个障碍的外移线，寻路先走实际脱离路段，不瞬移、不缩碰撞盒。",
+    "QA在原付款范围内优先选择避开即将建成设施原盒的站位。"
+  ],
+  "regression": "gameplay/test-big-store-navigation-recovery.mjs",
+  "fullRunStatus": "修复后最终唯一 npm run verify 已通过228项；大店32550.8秒完成97建设/27岗位，17商品全覆盖，124地贴44518次逐币付款，routeTimeouts=0，见full-run.json。"
+}

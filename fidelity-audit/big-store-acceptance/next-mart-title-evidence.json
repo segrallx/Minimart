@@ -1,0 +1,38 @@
+{
+  "source": "My Mini Mart APK 1.89.5 original ARM64 and IL2CPP global metadata",
+  "currentSceneType": 1,
+  "nextSceneType": 2,
+  "standardNameIndex": 2,
+  "standardName": "Cafe Mart",
+  "gameManagerComponentId": 38260,
+  "gameManagerSource": "fidelity-audit/mobile-first-level/scene21-business-components.json",
+  "cachedMartOrder": "fidelity-audit/mobile-first-level/mumu-cached-mart-order.json",
+  "apkDefaultMartOrder": "fidelity-audit/mobile-first-level/apk-default-mart-order.json",
+  "callChain": [
+    { "method": "MatUINextMart.Start", "address": "0x2028474", "callToGetNextMartName": "0x20284c0" },
+    { "method": "GameManager.GetNextMartName", "address": "0x1f33c4c" },
+    { "method": "GameManager.RemoteConfiguredNextSceneType", "address": "0x1f334f4", "policy": "first matching current sceneType, next order entry" },
+    { "method": "GameManager.GetMartName", "address": "0x1f33938", "sceneType2Branch": "0x1f33a94" },
+    { "method": "RC_MartOrder.GetBigVersion", "address": "0x1f7b308", "policy": "enableBigMarts and matching isBigMartEnabled then bigVersionSceneName, otherwise empty" }
+  ],
+  "standardBranch": {
+    "condition": "GetBigVersion(2) is null or empty",
+    "emptyStringCheck": "0x3757544",
+    "arrayRead": "0x1f33b18",
+    "arrayFieldOffset": "0x40",
+    "arrayElementOffset": "0x30",
+    "index": 2,
+    "value": "Cafe Mart"
+  },
+  "bigVersionLiteral": {
+    "condition": "GetBigVersion(2) is nonempty",
+    "literalRead": "0x1f33b90",
+    "literalSlot": "0x48d1ca8",
+    "metadataUsageAddress": "0x4a3e418",
+    "encodedLiteral": "0xa0001ee9",
+    "stringLiteralIndex": 3956,
+    "value": "Asian Mart"
+  },
+  "reproduce": ".venv/bin/python work/metadata-analysis/disasm.py 34920 34922 34923 40239",
+  "scope": "Only the independently verified next sceneType 2 branch is implemented; other scene types require original evidence."
+}

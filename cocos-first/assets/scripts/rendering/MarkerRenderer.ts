@@ -1,4 +1,4 @@
-import { Node } from 'cc';
+import { Node, isValid } from 'cc';
 import { createShape } from './RenderPrimitives';
 import type { RenderAssets } from './RenderAssets';
 import type { RenderSpace } from './RenderSpace';
@@ -216,10 +216,13 @@ export class MarkerRenderer {
     }
   }
 
-  /** 释放某块地贴的独立 GPU 资源，退出预览时才恢复作者锚点原显隐。 */
+  /** 无论作者节点是否先被场景销毁都释放自有贴图；只有存活锚点才恢复原显隐。 */
   private release(record: MarkerRecord, restore: boolean): void {
-    record.visual.destroy();
+    if (isValid(record.visual, true)) record.visual.destroy();
+
     record.texture.destroy();
+
+    if (!isValid(record.anchor, true)) return;
 
     if (record.bound) record.anchor.active = restore ? record.initialActive : false;
     else record.anchor.destroy();
@@ -227,6 +230,8 @@ export class MarkerRenderer {
 
   /** 使尚未返回的异步载入失效，并逐块释放动态地贴纹理与材质。 */
   destroy(): void {
+    if (this.destroyed) return;
+
     this.destroyed = true;
 
     for (const record of this.records.values()) this.release(record, true);

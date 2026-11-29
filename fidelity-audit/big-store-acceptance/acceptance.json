@@ -1,0 +1,148 @@
+{
+  "date": "2026-11-29",
+  "branch": "main",
+  "scene": "store01-big",
+  "verification": {
+    "fullCommand": "npm run verify",
+    "fullRegressionTests": 228,
+    "fullRegressionFailures": 0,
+    "additionalWebShellTests": 3,
+    "format": true,
+    "pythonFormat": true,
+    "types": true,
+    "chineseFunctionComments": true,
+    "build": "scripts/build.command",
+    "browser": "browser-verification.json",
+    "highDpiBrowser": "high-dpi-verification.json",
+    "fullNaturalRun": "full-run.json",
+    "fullLogSha256": "adf7eddafcdd9d2007b01d82670e60556db147149866e7260b2c778ec4a2aae1"
+  },
+  "naturalRun": {
+    "done": true,
+    "gameSeconds": 32550.79999966657,
+    "configuredFacilities": 88,
+    "activeFacilities": 86,
+    "inactiveStationIds": [
+      "Plant_Coffee10",
+      "Plant_Coffee9"
+    ],
+    "buildPads": 97,
+    "jobPads": 27,
+    "unlocked": 97,
+    "hired": 27,
+    "served": 4687,
+    "initialCollected": 20,
+    "earned": 44501,
+    "spent": 44518,
+    "money": 3,
+    "stocked": [
+      "bread",
+      "butter",
+      "carrot",
+      "coffee",
+      "coffeeBag",
+      "coffeeCup",
+      "cola",
+      "egg",
+      "flour",
+      "ketchup",
+      "milk",
+      "mozzarella",
+      "pizza",
+      "sauce",
+      "tomato",
+      "waterBottle",
+      "wheat"
+    ],
+    "produced": [
+      "bread",
+      "butter",
+      "coffeeBag",
+      "coffeeCup",
+      "cola",
+      "egg",
+      "flour",
+      "ketchup",
+      "milk",
+      "mozzarella",
+      "pizza",
+      "sauce"
+    ],
+    "pickedUp": [
+      "bread",
+      "butter",
+      "carrot",
+      "coffee",
+      "coffeeBag",
+      "coffeeCup",
+      "cola",
+      "egg",
+      "flour",
+      "ketchup",
+      "milk",
+      "mozzarella",
+      "pizza",
+      "sauce",
+      "tomato",
+      "waterBottle",
+      "wheat"
+    ],
+    "inputProducts": [
+      "coffee",
+      "coffeeBag",
+      "egg",
+      "flour",
+      "milk",
+      "sauce",
+      "tomato",
+      "wheat"
+    ],
+    "paymentCount": 44518,
+    "paidPads": 124,
+    "routeTimeouts": 0,
+    "lastMission": null,
+    "lastGoal": null
+  },
+  "camera": {
+    "constructionHighlights": {
+      "Mat_Activate_Fridge01_Soda": [
+        "Mat_Activate_DeliveryTruck_Cola"
+      ]
+    },
+    "otherConstructionAndHires": "保持本店有效RC中的空目标，不套小店镜头表。",
+    "upgradeOwners": 40,
+    "upgradeBranchesVerified": 79,
+    "constructionDelaySeconds": 1,
+    "focusSeconds": 2,
+    "constructionBlendSeconds": 0.75,
+    "upgradeDelaySeconds": 0,
+    "upgradeBlendSeconds": 0.5,
+    "singleTargetControlLockSeconds": 2.5,
+    "upgradeMenuRestoreSeconds": 2.5,
+    "legacyTutorial": "默认ABTutorial=0关闭旧TaskManager，不创建小店教程状态。"
+  },
+  "repairs": [
+    "新柜台生成覆盖付款玩家时，以原速合法向外脱离，保留原碰撞盒。",
+    "正常场景卸载时不再对已销毁子渲染器恢复材质或解绑网格；资源仍释放。",
+    "切换路由在新组件读取前发布，失败恢复原入口。",
+    "满屏HTML与引擎exactFitScreen设置一致，旋转时同步画布及相机投影。",
+    "下一店动态标题按当前缓存RC显示Cafe Mart，APK默认配置分支为Asian Mart。"
+  ],
+  "limits": [
+    "浏览器功能截图使用隔离的演示档检查全设施呈现，不作为自然经营证据；自然经营证据仅由full-run.json给出。",
+    "横屏响应式景别、用户缩放、Cocos材质与重写导航仍属移植适配，不宣称与Unity逐像素、逐指令一致。",
+    "不推断未启用教程AB分支或不存在的后续店铺场景。"
+  ],
+  "viewport": {
+    "exactFitScreen": true,
+    "dprTested": [
+      1,
+      3
+    ],
+    "portraitAspect": 0.4618226600985222,
+    "landscapeAspect": 2.164102564102564,
+    "cameraAndCanvasMatch": true,
+    "sceneSwitchKeepsFullscreen": true
+  },
+  "creatorSceneSave": "Creator补齐普通店序列化默认值并规范场景名；未改变Transform、费用或前置引用。"
+}

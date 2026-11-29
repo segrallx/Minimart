@@ -40,8 +40,12 @@ const directorModule = load('runtime/UnlockCameraDirector.ts');
 const tutorialModule = load('runtime/ClassicTutorialCamera.ts');
 const { UnlockCameraDirector, unlockCameraTargets } = directorModule;
 
-const { ClassicCameraController } = load('runtime/ClassicCameraController.ts', {
+const storeModule = load('runtime/StoreCameraController.ts', {
   './UnlockCameraDirector': directorModule,
+});
+
+const { ClassicCameraController } = load('runtime/ClassicCameraController.ts', {
+  './StoreCameraController': storeModule,
   './ClassicTutorialCamera': tutorialModule,
 });
 

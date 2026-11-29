@@ -1,0 +1,32 @@
+{
+  "scope": "QA决策改进，不改变经营费用、售价、配方、时长、容量或模拟帧上限。",
+  "oldPolicyEvidence": {
+    "gameSeconds": 45000.050000375406,
+    "unlocked": 47,
+    "hired": 2,
+    "spent": 14851,
+    "totalRequiredSpend": 44518,
+    "missingAlreadyBuiltProduct": "pizza",
+    "cause": "完整商品链预算长期占据goal，只有goal完成的瞬间才考虑雇工；无补货等待优先级。"
+  },
+  "newPolicy": [
+    "首次真实成交后，能服务已建设施且当前可足额支付的员工，可暂时优先通过原地贴逐币招聘；原扩店目标保留。",
+    "已背在身上的商品先送达，再重复回收地面现金。",
+    "缺货商品的等待时间逐步提高补货优先级，不能永久只服务热销商品。"
+  ],
+  "boundedTests": "gameplay/test-big-store-run-driver.mjs",
+  "boundedNaturalStart": {
+    "gameSeconds": 500.0000000000794,
+    "unlocked": 8,
+    "hired": 2,
+    "served": 53,
+    "money": 0,
+    "spent": 154,
+    "walletOK": true,
+    "stocked": [
+      "tomato",
+      "egg"
+    ]
+  },
+  "fullRunStatus": "修复后最终唯一 npm run verify 已通过228项；大店32550.8秒完成97建设/27岗位，17商品全覆盖，124地贴44518次逐币付款，routeTimeouts=0，见full-run.json。"
+}

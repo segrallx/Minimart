@@ -22,6 +22,7 @@ import { LevelAuthoring } from './authoring/LevelAuthoring';
 import { CameraRig } from './runtime/CameraRig';
 import { UnlockCameraDirector } from './runtime/UnlockCameraDirector';
 import { ClassicCameraController } from './runtime/ClassicCameraController';
+import { StoreCameraController } from './runtime/StoreCameraController';
 import type { UnlockCameraTarget } from './runtime/UnlockCameraDirector';
 import { InputController } from './runtime/InputController';
 import { FullscreenControl } from './runtime/FullscreenControl';
@@ -59,7 +60,7 @@ export class MiniMart extends Component {
   levelAuthoring: LevelAuthoring | null = null;
   cameraRig: CameraRig;
   unlockCamera: UnlockCameraDirector;
-  classicCamera: ClassicCameraController | null = null;
+  storeCamera: StoreCameraController | null = null;
   inputController: InputController;
   fullscreenControl: FullscreenControl;
   qaDriver: FullRunDriver | BigStoreRunDriver | null = null;
@@ -69,6 +70,11 @@ export class MiniMart extends Component {
   datasetRoot = 'mm';
   saveKey = SCENE_CATALOG[0].saveKey;
   qaHistoryKey = SCENE_CATALOG[0].qaHistoryKey;
+
+  /** 保留小店诊断入口；大店仅公开通用控制器，不误报启用了经典店教程。 */
+  get classicCamera(): StoreCameraController | null {
+    return this.sceneInfo.id === 'store01-classic' ? this.storeCamera : null;
+  }
 
   /** 先辨认当前场景和明确 URL 入口，再决定存档键；Editor 直接预览不被跳回旧场景。 */
   prepareScene(): boolean {
@@ -107,7 +113,7 @@ export class MiniMart extends Component {
     return true;
   }
 
-  /** 切场景前保存各自进度；同页加载保留全屏状态，成功后再更新可分享入口。 */
+  /** 切场景前保存进度并先发布目标路由，使新组件 start 不会按旧 URL 反向加载；失败回滚。 */
   selectScene(id: string): void {
     const target = reconstructionScene(id);
 
@@ -117,11 +123,15 @@ export class MiniMart extends Component {
     this.inputController?.cancel();
     this.ready = false;
     this.hud?.toast(`正在载入${target.title}…`);
+    const previousUrl = location.href;
+
+    history.replaceState(null, '', reconstructionSceneUrl(target.id, previousUrl));
 
     director.loadScene(
       target.sceneName,
       /** 失败时继续当前场景，成功时让新组件按新的 URL 读取独立存档。 */ (error, loadedScene) => {
         if (error) {
+          history.replaceState(null, '', previousUrl);
           this.ready = true;
           this.hud?.toast('场景载入失败，请检查构建场景列表');
 
@@ -129,8 +139,6 @@ export class MiniMart extends Component {
         }
 
         if (loadedScene) loadedScene.name = target.sceneName;
-
-        history.replaceState(null, '', reconstructionSceneUrl(target.id, location.href));
       },
     );
   }
@@ -183,7 +191,7 @@ export class MiniMart extends Component {
 
       this.hud = new Hud({
         audioSettings: this.audio.settings,
-        cameraControls: this.sceneInfo.id === 'store01-classic',
+        cameraControls: ['store01-classic', 'store01-big'].includes(this.sceneInfo.id),
         tap: /** 点击界面按钮使用原版轻触音，不修改经营或移动输入。 */ () => this.beep('move'),
         sceneOptions: SCENE_CATALOG.map(
           /** 菜单只读取统一入口表，不维护另一份场景身份或存档规则。 */ (scene) => ({
@@ -223,10 +231,10 @@ export class MiniMart extends Component {
           this.beep(e.type);
           this.sceneView?.feedback(e);
 
-          if (this.classicCamera) this.classicCamera.onEvent(e);
+          if (this.storeCamera) this.storeCamera.onEvent(e);
           else this.unlockCamera?.onEvent(e);
 
-          if (this.classicCamera && this.unlockCamera.active) this.allMap = false;
+          if (this.storeCamera && this.unlockCamera.active) this.allMap = false;
         },
       });
 
@@ -262,7 +270,11 @@ export class MiniMart extends Component {
       );
 
       if (this.sceneInfo.id === 'store01-classic')
-        this.classicCamera = new ClassicCameraController(this.simulation, this.unlockCamera);
+        this.storeCamera = new ClassicCameraController(this.simulation, this.unlockCamera);
+      else if (this.sceneInfo.id === 'store01-big')
+        this.storeCamera = new StoreCameraController(this.simulation, this.unlockCamera, {
+          cameraHighlights: this.simulation.levelDefinition.cameraHighlights || {},
+        });
 
       this.camera = this.cameraRig.camera;
       this.zoom = this.camera.orthoHeight;
@@ -555,7 +567,7 @@ export class MiniMart extends Component {
       s.paused = !s.paused;
       this.inputController.cancel();
     } else if (name === 'map') {
-      if (this.classicCamera && this.unlockCamera.active) return;
+      if (this.storeCamera && this.unlockCamera.active) return;
 
       this.allMap = !this.allMap;
       this.unlockCamera?.clear();
@@ -563,7 +575,7 @@ export class MiniMart extends Component {
     } else if (name === 'reset') {
       this.unlockCamera?.clear();
       this.simulation.reset();
-      this.classicCamera?.reset();
+      this.storeCamera?.reset();
       this.clearLabels();
       localStorage.removeItem(this.saveKey);
       this.allMap = false;
@@ -575,13 +587,13 @@ export class MiniMart extends Component {
     } else if (name === 'music') {
       this.audio.toggle('music');
     } else if (name === 'focus-task') {
-      this.classicCamera?.focusTask();
+      this.storeCamera?.focusTask();
       this.allMap = false;
     } else if (name === 'focus-upgrade') {
-      this.classicCamera?.focusOwner(String(payload));
+      this.storeCamera?.focusOwner(String(payload));
       this.allMap = false;
     } else if (name === 'upgrade' || name === 'unlock' || name === 'hire') {
-      if (name === 'upgrade' && this.classicCamera?.hidesUpgradeMenu) return;
+      if (name === 'upgrade' && this.storeCamera?.hidesUpgradeMenu) return;
 
       const id = typeof payload === 'string' ? payload : payload?.id;
       const result = this.simulation[name]?.(id);
@@ -632,9 +644,9 @@ export class MiniMart extends Component {
 
     const s = this.simulation.state;
 
-    this.classicCamera?.update(s.paused ? 0 : dt);
-    this.hud.setUpgradeCameraHidden(!!this.classicCamera?.hidesUpgradeMenu);
-    this.hud.setCameraTask(this.classicCamera?.currentTask);
+    this.storeCamera?.update(s.paused ? 0 : dt);
+    this.hud.setUpgradeCameraHidden(!!this.storeCamera?.hidesUpgradeMenu);
+    this.hud.setCameraTask(this.storeCamera?.currentTask);
     this.audio?.setPaused(s.paused);
     this.sceneView.sync(s, this.simulation);
     const focus = this.unlockCamera.update(s.paused ? 0 : dt, s.player);
