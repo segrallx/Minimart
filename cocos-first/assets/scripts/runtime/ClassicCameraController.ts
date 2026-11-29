@@ -43,6 +43,15 @@ export class ClassicCameraController {
       return;
     }
 
+    if (
+      event.type === 'hire' &&
+      !this.game.levelDefinition.jobs.some(
+        /** 原版招聘镜头只接受当前小店确实存在的岗位，忽略跨关卡或失效事件。 */ (job) =>
+          job.id === event.jobId,
+      )
+    )
+      return;
+
     const targets = unlockCameraTargets(event);
 
     if (targets.length) this.show(targets);
@@ -76,7 +85,7 @@ export class ClassicCameraController {
           includeCompleted: true,
         }),
       ),
-      { protected: true, ...request },
+      { ...request, protected: true },
     );
   }
 
