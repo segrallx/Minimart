@@ -23,3 +23,5 @@
 - 长 HTML/CSS 与素材字符串拆成短段并拼接，保持运行值不变，不留下压缩式长行。
 - 不用代码格式化器重写 Creator 的场景、预制体、导入资源或 `.meta`；在 Editor 中修改并保存。
 - Creator 缓存、构建包、日志、原始 APK/视频和本机 MCP 扩展保持在 `.gitignore` 范围内。
+- 用户于 2026-11-29 要求：以后说“发布到 dp5”，默认将本仓库 `cocos-first` 工程重新构建为 HTML，并把完整 `cocos-first/build/web-desktop/` 静态运行包发布到 dp5；发布包含 HTML、脚本和资源，不只上传首页。连接、服务和验收步骤统一记录在 `DEPLOY_DP5.md`，不得把尚未连通或验证的服务写成已发布。
+- DP5 发布统一使用 `zsh scripts/build_dp5.command` 生成带哈希的完整包，再按 `DEPLOY_DP5.md` 传到已连接的 DP5 并运行发布验收。未确认服务可访问前不得报成功；其他项目用独立站点名和版本历史。
