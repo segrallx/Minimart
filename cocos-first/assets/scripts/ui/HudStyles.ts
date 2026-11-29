@@ -128,6 +128,13 @@ export const HUD_CSS = `
 #mm-hud .mm-camera-task:active {
   transform: translate(-50%, 2px);
 }
+.mm-upgrade-locate {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+}
 .mm-toast {
   position: absolute;
   left: 50%;

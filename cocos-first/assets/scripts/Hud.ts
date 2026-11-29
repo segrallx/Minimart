@@ -20,6 +20,7 @@ export interface HudHandlers {
   sceneOptions?: readonly HudSceneOption[];
   selectScene?: (id: string) => void;
   audioSettings?: AudioSettings;
+  cameraControls?: boolean;
 }
 
 /** Cocos 场景的浏览器界面；原素材本地加载，不依赖外部界面框架。 */
@@ -36,6 +37,7 @@ export class Hud {
   private upgradeCameraHidden = false;
   private cameraTaskKey = '';
   private cameraFocusElement: HTMLElement | null = null;
+  private cameraShowcaseActive = false;
   private menuOpen = false;
   private tab = 'stations';
   private lastMenu = '';
@@ -253,6 +255,7 @@ export class Hud {
       this.cameraFocusElement = panel.contains(document.activeElement)
         ? (document.activeElement as HTMLElement)
         : null;
+
       this.cameraFocusElement?.blur();
     }
 
@@ -264,6 +267,11 @@ export class Hud {
       this.cameraFocusElement.focus({ preventScroll: true });
 
     if (!hidden) this.cameraFocusElement = null;
+  }
+
+  /** 通关提示等新增弹层等原版展示结束再出现，避免最后一个入口镜头被整块遮住。 */
+  setCameraShowcaseActive(active: boolean): void {
+    this.cameraShowcaseActive = active;
   }
 
   /** 任务按钮只展示原版当前任务；等待类任务没有说明时保持隐藏，不伪造自动聚焦。 */
@@ -309,6 +317,12 @@ export class Hud {
     if (!b || b.disabled) return;
 
     this.handlers.tap?.();
+
+    if (b.dataset.focusOwner) {
+      this.handlers.action('focus-upgrade', b.dataset.focusOwner);
+
+      return;
+    }
 
     if (b.dataset.scene) {
       const option = this.handlers.sceneOptions?.find(
@@ -705,7 +719,17 @@ export class Hud {
               `" data-upgrade-owner="`,
               `${this.esc(ownerId)}`,
               `"><figure>`,
-              `${icon ? `<img class="mm-upgrade-owner-icon" src="${icon}" alt=""/>` : ''}`,
+              `${
+                ownerActive && this.handlers?.cameraControls
+                  ? `<button class="mm-upgrade-locate" ` +
+                    `data-focus-owner="${this.esc(ownerId)}" ` +
+                    `aria-label="查看${this.esc(name)}的位置">` +
+                    (icon ? `<img class="mm-upgrade-owner-icon" src="${icon}" alt=""/>` : name) +
+                    `</button>`
+                  : icon
+                    ? `<img class="mm-upgrade-owner-icon" src="${icon}" alt=""/>`
+                    : ''
+              }`,
               `<figcaption>`,
               `${this.esc(name)}`,
               `</figcaption></figure><div class="mm-upgrade-stats">`,
@@ -1183,7 +1207,7 @@ export class Hud {
       delete overlay.dataset.kind;
     }
 
-    if (state.completed && !this.completedShown) {
+    if (state.completed && !this.completedShown && !this.cameraShowcaseActive) {
       this.hideUpgrades();
       this.completedShown = true;
 

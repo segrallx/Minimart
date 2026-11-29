@@ -1,0 +1,461 @@
+{
+  "source": "APK com.KisekiGames.smart 1.89.5 level1 与 ARM64 原实现；首架自动镜头另用用户手机版原片核对",
+  "nativeEvidence": "tutorial-native-methods.json",
+  "orderedTasksSource": "level1:9055 Transform.m_Children；TaskManager.Awake 按子节点顺序设置 index",
+  "coordinateRule": "逐级相乘原 local TRS 得 Unity 世界坐标；Creator/glTF 为 (UnityX,UnityY,-UnityZ)。sourcePoint 使用 focusWorldRender，再施加设施 Editor delta，最后反 Z 交给经营层。",
+  "tasks": [
+    {
+      "index": 0,
+      "node": "00 - WaitingForPlayerToBuyTomatoes",
+      "componentId": 24263,
+      "eventListener": "waitForTomatoes",
+      "actionType": 8,
+      "triggerAmount": 1,
+      "taskDescription": "",
+      "focusTransformId": 9001,
+      "focusPath": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Plant_Tomato",
+      "focusWorldUnity": [
+        16.0,
+        0.0,
+        -25.0
+      ],
+      "focusWorldRender": [
+        16.0,
+        0.0,
+        25.0
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": true
+    },
+    {
+      "index": 1,
+      "node": "01 - Pick up Tomatoes",
+      "componentId": 24432,
+      "eventListener": "pickUpTomatoes",
+      "actionType": 1,
+      "triggerAmount": 1,
+      "taskDescription": "Pick tomatoes",
+      "focusTransformId": 14859,
+      "focusPath": "/PROGRESS MANAGER/Plant_Tomato/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+      "focusWorldUnity": [
+        16.0,
+        1.9999999315429215,
+        -25.0
+      ],
+      "focusWorldRender": [
+        16.0,
+        1.9999999315429215,
+        25.0
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": true
+    },
+    {
+      "index": 2,
+      "node": "02 - Drop Tomatoes on Shelf",
+      "componentId": 24264,
+      "eventListener": "ServeTomatoes",
+      "actionType": 4,
+      "triggerAmount": 1,
+      "taskDescription": "Shelf tomatoes",
+      "focusTransformId": 10201,
+      "focusPath": "/PROGRESS MANAGER/Shelf02_Tomato/Mat_Shelf",
+      "focusWorldUnity": [
+        16.50000023841858,
+        0.0,
+        16.999998211860657
+      ],
+      "focusWorldRender": [
+        16.50000023841858,
+        0.0,
+        -16.999998211860657
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": true
+    },
+    {
+      "index": 3,
+      "node": "03 - WaitingForCustomerQueue",
+      "componentId": 24512,
+      "eventListener": "waitingForCustomerQueue",
+      "actionType": 7,
+      "triggerAmount": 1,
+      "taskDescription": "",
+      "focusTransformId": 9923,
+      "focusPath": "/PROGRESS MANAGER/CashierDesk",
+      "focusWorldUnity": [
+        5.0,
+        0.0,
+        -3.0
+      ],
+      "focusWorldRender": [
+        5.0,
+        0.0,
+        3.0
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": false
+    },
+    {
+      "index": 4,
+      "node": "04 - CheckoutCustomer",
+      "componentId": 24373,
+      "eventListener": "waitingForCustomerQueue",
+      "actionType": 6,
+      "triggerAmount": 1,
+      "taskDescription": "Checkout customer",
+      "focusTransformId": 9923,
+      "focusPath": "/PROGRESS MANAGER/CashierDesk",
+      "focusWorldUnity": [
+        5.0,
+        0.0,
+        -3.0
+      ],
+      "focusWorldRender": [
+        5.0,
+        0.0,
+        3.0
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": true
+    },
+    {
+      "index": 5,
+      "node": "05 - WaitingForPlayerToBuyChicken",
+      "componentId": 24311,
+      "eventListener": "waitForChicken",
+      "actionType": 8,
+      "triggerAmount": 1,
+      "taskDescription": "",
+      "focusTransformId": 9027,
+      "focusPath": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Chicken",
+      "focusWorldUnity": [
+        -0.49718809127807617,
+        0.0,
+        -27.00152587890625
+      ],
+      "focusWorldRender": [
+        -0.49718809127807617,
+        0.0,
+        27.00152587890625
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": true
+    },
+    {
+      "index": 6,
+      "node": "06 - Feed Chicken with Tomatoes",
+      "componentId": 24319,
+      "eventListener": "feedChicken",
+      "actionType": 2,
+      "triggerAmount": 1,
+      "taskDescription": "Feed chicken",
+      "focusTransformId": 10494,
+      "focusPath": "/PROGRESS MANAGER/Animal_Chicken/Mat_Input_Gray",
+      "focusWorldUnity": [
+        -8.645170042779498,
+        0.10000002384185791,
+        -25.43565543386746
+      ],
+      "focusWorldRender": [
+        -8.645170042779498,
+        0.10000002384185791,
+        25.43565543386746
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": true
+    },
+    {
+      "index": 7,
+      "node": "06 - Pick Up Egg",
+      "componentId": 24449,
+      "eventListener": "pickUpEgg",
+      "actionType": 1,
+      "triggerAmount": 1,
+      "taskDescription": "Pick up eggs",
+      "focusTransformId": 10488,
+      "focusPath": "/PROGRESS MANAGER/Animal_Chicken/Mat_Output (1)",
+      "focusWorldUnity": [
+        -14.554011390792297,
+        0.10000002384185791,
+        -24.3937307690504
+      ],
+      "focusWorldRender": [
+        -14.554011390792297,
+        0.10000002384185791,
+        24.3937307690504
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": true
+    },
+    {
+      "index": 8,
+      "node": "07 - Drop egg into shelf",
+      "componentId": 24313,
+      "eventListener": "serveEgg",
+      "actionType": 4,
+      "triggerAmount": 1,
+      "taskDescription": "Shelf eggs",
+      "focusTransformId": 14720,
+      "focusPath": "/PROGRESS MANAGER/Shelf03_Egg_Small/Mat_Shelf",
+      "focusWorldUnity": [
+        -5.0,
+        0.0,
+        18.0
+      ],
+      "focusWorldRender": [
+        -5.0,
+        0.0,
+        -18.0
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": true
+    },
+    {
+      "index": 9,
+      "node": "08 - Waiting For 15 cash",
+      "componentId": 24366,
+      "eventListener": "PlayerCash",
+      "actionType": 12,
+      "triggerAmount": 15,
+      "taskDescription": "Upgrade your carry",
+      "focusTransformId": 12600,
+      "focusPath": "/PLAYER/Player_Chef",
+      "focusWorldUnity": [
+        5.0,
+        0.0,
+        -45.0
+      ],
+      "focusWorldRender": [
+        5.0,
+        0.0,
+        45.0
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": false
+    },
+    {
+      "index": 10,
+      "node": "09 - Upgrade Player",
+      "componentId": 24405,
+      "eventListener": "upgradePlayerStack",
+      "actionType": 9,
+      "triggerAmount": 1,
+      "taskDescription": "Upgrade your carry",
+      "focusTransformId": 12600,
+      "focusPath": "/PLAYER/Player_Chef",
+      "focusWorldUnity": [
+        5.0,
+        0.0,
+        -45.0
+      ],
+      "focusWorldRender": [
+        5.0,
+        0.0,
+        45.0
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": true
+    },
+    {
+      "index": 11,
+      "node": "10 - WaitingForPlayerToBuyBlender",
+      "componentId": 24491,
+      "eventListener": "waitForBlender",
+      "actionType": 8,
+      "triggerAmount": 1,
+      "taskDescription": "",
+      "focusTransformId": 9089,
+      "focusPath": "/PROGRESS MANAGER/CURRENT/Mat_Activate_Blender",
+      "focusWorldUnity": [
+        32.0,
+        0.0,
+        32.0
+      ],
+      "focusWorldRender": [
+        32.0,
+        0.0,
+        -32.0
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": true
+    },
+    {
+      "index": 12,
+      "node": "11 - Blend Tomatoes",
+      "componentId": 24457,
+      "eventListener": "blendTomatoes",
+      "actionType": 2,
+      "triggerAmount": 1,
+      "taskDescription": "Blend tomatoes",
+      "focusTransformId": 10822,
+      "focusPath": "/PROGRESS MANAGER/Machine_Blender/Mat_Input_Gray",
+      "focusWorldUnity": [
+        32.0,
+        2.0,
+        40.0
+      ],
+      "focusWorldRender": [
+        32.0,
+        2.0,
+        -40.0
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": true
+    },
+    {
+      "index": 13,
+      "node": "12 - Pick Up Tomato Sauce",
+      "componentId": 24399,
+      "eventListener": "pickUpSauces",
+      "actionType": 1,
+      "triggerAmount": 1,
+      "taskDescription": "Pick up sauces",
+      "focusTransformId": 11302,
+      "focusPath": "/PROGRESS MANAGER/Machine_Blender/Mat_Output (1)",
+      "focusWorldUnity": [
+        32.0,
+        2.0,
+        40.0
+      ],
+      "focusWorldRender": [
+        32.0,
+        2.0,
+        -40.0
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": true
+    },
+    {
+      "index": 14,
+      "node": "13 - Drop sauce into shelf",
+      "componentId": 24407,
+      "eventListener": "serveSauces",
+      "actionType": 4,
+      "triggerAmount": 1,
+      "taskDescription": "Shelf tomato sauces",
+      "focusTransformId": 11417,
+      "focusPath": "/PROGRESS MANAGER/Shelf01_TomatoSauce/Mat_Shelf",
+      "focusWorldUnity": [
+        10.499997606279353,
+        0.0,
+        43.00999832153206
+      ],
+      "focusWorldRender": [
+        10.499997606279353,
+        0.0,
+        -43.00999832153206
+      ],
+      "automaticFocusOnActivate": false,
+      "manualTaskButtonFocus": true,
+      "persistsCompletion": true
+    }
+  ],
+  "rules": {
+    "initialTaskActivation": {
+      "delaySeconds": 1,
+      "nativeAddress": "TaskManager.Start@0x20557dc",
+      "automaticCamera": false
+    },
+    "nextTaskActivation": {
+      "delaySeconds": 1,
+      "nativeAddress": "TaskManager.TaskCompleted@0x2055518",
+      "automaticCamera": false
+    },
+    "ordinaryTaskActivation": {
+      "nativeAddress": "TaskController.ActivateTask@0x2053058",
+      "behavior": "只注册真实完成事件并设置箭头或关闭雷达；没有 HighlightFocusTask 调用。"
+    },
+    "manualTaskButton": {
+      "nativeAddress": "TaskBannerController.OnPressButton@0x2054d68 -> TaskController.HighlightFocusTask@0x2054df8",
+      "delaySeconds": 0,
+      "durationSeconds": 2,
+      "lockSeconds": 2.5,
+      "focusTarget": "当前任务 focusTaskTransform；可重复手动聚焦。"
+    },
+    "firstTaskExplicitEntry": {
+      "nativeAddress": "TaskManager.SkipFirstTask@0x20556f4/0x2055710 -> HighlightFirstTask@0x205572c",
+      "condition": "currentTaskIndex == 0",
+      "delaySeconds": 3.5,
+      "callerConfirmed": false,
+      "implementation": "保留 skipFirstTask 显式入口，没有擅自与原片首架 unlock 建立原生调用等同关系。"
+    },
+    "firstShelfVideoException": {
+      "video": "/Users/yikangzhuo/Downloads/mmm-mobile.mp4",
+      "sha256": "09ccdb96c736086d945c0fea66436fa6e4c92b8d5485ad0b2d0fcb25a3b25afb",
+      "observations": [
+        {
+          "seconds": 3.5,
+          "fact": "已付费，尚未见货架清晰生成"
+        },
+        {
+          "seconds": 4,
+          "fact": "货架已生成，仍围绕玩家"
+        },
+        {
+          "seconds": 4.5,
+          "fact": "仍围绕玩家"
+        },
+        {
+          "seconds": 5,
+          "fact": "开始转向首番茄垫"
+        },
+        {
+          "seconds": 6,
+          "fact": "首番茄垫为展示中心"
+        },
+        {
+          "seconds": 7.8,
+          "fact": "回到玩家"
+        }
+      ],
+      "implementation": "首次 tomatoShelf unlock，教程仍为0且 tomato1 未建时，一秒后立即展示 tomato1 两秒；firstShelfShown 存档标记防重播。",
+      "inferenceBoundary": "自动展示为原片确证；unlock 起点与一秒延迟为原片标定适配，原 APK 精确触发链尚未证实。"
+    },
+    "smartReminder": {
+      "nativeAddress": "SmartTaskManager.MatActivateWithDelay@0x20535b0/0x20535d4/0x205362c",
+      "delaySeconds": 10,
+      "conditions": [
+        "当前任务 banner 未显示",
+        "候选建设尚未 isCompletedAndShouldBeTurnedOff"
+      ],
+      "focus": "设置候选目标、激活 SmartTask、HighlithFocusTaskWithDelay(10)；到点 ImmediateHighlightFor，替换当前展示而非等待。",
+      "cancellation": "TaskController.ActionWhenTriggered@0x2055150 取消尚未触发的 HighlightFocusTask。",
+      "callerConfirmed": false,
+      "implementation": "只保留 scheduleSmartReminder，不擅自挂所有建设/普通劳动。"
+    },
+    "checkoutCompletion": {
+      "nativeAddress": "FinishDroppingOffCash@0x206fe74 -> EventManager.TriggerEvent@0x206fe80",
+      "implementation": "对应 checkout-complete，不在 checkout-start 或 sale 提前推进。"
+    },
+    "checkpoint": {
+      "nativeAddress": "TaskManager.TaskCompleted@0x20554c8",
+      "skipSavingActionTypes": [
+        5,
+        7,
+        12
+      ],
+      "implementation": "classicCameraTutorial 独立保存版本和永久索引；无字段旧档依据设施、库存、背包、收银、容量迁移。"
+    },
+    "notAutomatic": [
+      "采摘番茄→番茄架",
+      "番茄补货→收银",
+      "鸡蛋架解锁→喂鸡",
+      "普通生产链教程切步"
+    ]
+  }
+}

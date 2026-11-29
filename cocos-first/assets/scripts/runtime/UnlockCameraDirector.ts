@@ -12,6 +12,8 @@ export interface UnlockCameraTarget {
   /** 原版展示持有 Transform，地贴完成后仍可聚焦其保留的原位。 */
   includeCompleted?: boolean;
   anchor?: 'usePoint' | 'inputPoint' | 'outputPoint';
+  /** 原始渲染世界坐标由设施 Editor 增量变换后再转逻辑 Z，不能拿导航站位替代原聚焦 Transform。 */
+  sourcePoint?: { x: number; y: number; z: number };
 }
 
 /** key 为建设 stageId 或招聘 job:jobId；空表明确禁用旧场景默认映射。 */

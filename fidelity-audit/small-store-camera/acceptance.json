@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-29",
+  "branch": "main",
+  "scene": "store01-classic",
+  "rules": {
+    "constructionTargets": 10,
+    "hiresWithHighlights": 6,
+    "constructionDelaySeconds": 1,
+    "focusSeconds": 2,
+    "constructionBlendSeconds": 0.75,
+    "upgradeDelaySeconds": 0,
+    "upgradeBlendSeconds": 0.5,
+    "singleTargetControlLockSeconds": 2.5,
+    "doubleTargetControlLockSeconds": 4.5,
+    "upgradeMenuRestoreSeconds": 2.5
+  },
+  "verification": {
+    "targetedTests": 42,
+    "format": true,
+    "types": true,
+    "chineseFunctionComments": true,
+    "browser": "browser-verification.json",
+    "audio": "../small-store-audio/browser-verification.json"
+  },
+  "scope": {
+    "playerLock": "暂停玩家移动、商品交互、建设投币与经营落钞拾取；保留独立初始现金碰撞；AI、生产和已开始结算继续。",
+    "tutorial": "15步原任务按原事件完成；普通切步不自动聚焦；任务按钮立即聚焦；首货架展示按原片校准并持久化防重播。"
+  },
+  "evidence": [
+    "tutorial-contract.json",
+    "tutorial-native-methods.json",
+    "upgrade-native.txt",
+    "upgrade-menu-native.txt",
+    "player-control-native.json",
+    "../mobile-landscape-20261129/camera/activation-targets.json",
+    "../mobile-landscape-20261129/camera/custom-blends.json"
+  ],
+  "limits": [
+    "首货架自动展示由手机版原片证实，APK具体调用入口尚未完全定位；延迟按原片约一秒校准。",
+    "原3.5秒任务聚焦和10秒提醒保留显式入口，未把未知调用泛化到全部任务或解锁。",
+    "横屏响应式镜头和用户缩放仍为预览适配，不能称作原版固定景别逐像素复现。",
+    "全仓verify包含的大店长跑发现新柜台碰撞包住玩家，另项修复中；本小店验收不冒称大店通过。"
+  ]
+}

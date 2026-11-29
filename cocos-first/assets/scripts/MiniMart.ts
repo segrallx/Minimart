@@ -183,6 +183,7 @@ export class MiniMart extends Component {
 
       this.hud = new Hud({
         audioSettings: this.audio.settings,
+        cameraControls: this.sceneInfo.id === 'store01-classic',
         tap: /** 点击界面按钮使用原版轻触音，不修改经营或移动输入。 */ () => this.beep('move'),
         sceneOptions: SCENE_CATALOG.map(
           /** 菜单只读取统一入口表，不维护另一份场景身份或存档规则。 */ (scene) => ({
@@ -221,8 +222,11 @@ export class MiniMart extends Component {
           this.hud?.toast(e.text);
           this.beep(e.type);
           this.sceneView?.feedback(e);
+
           if (this.classicCamera) this.classicCamera.onEvent(e);
           else this.unlockCamera?.onEvent(e);
+
+          if (this.classicCamera && this.unlockCamera.active) this.allMap = false;
         },
       });
 
@@ -431,6 +435,18 @@ export class MiniMart extends Component {
 
     if (target.kind === 'facility') {
       const station = this.simulation.station(target.id);
+
+      if (!station) return null;
+
+      if (target.sourcePoint) {
+        const point = new Vec3(target.sourcePoint.x, target.sourcePoint.y, target.sourcePoint.z);
+        const delta = this.levelAuthoring?.getFacilityDelta(target.id);
+
+        if (delta) Vec3.transformMat4(point, point, delta);
+
+        return { x: point.x, y: point.y, z: -point.z };
+      }
+
       const point = target.anchor ? station?.[target.anchor] : station;
 
       return point ? { x: point.x, y: point.y || 0, z: point.z } : null;
@@ -539,6 +555,8 @@ export class MiniMart extends Component {
       s.paused = !s.paused;
       this.inputController.cancel();
     } else if (name === 'map') {
+      if (this.classicCamera && this.unlockCamera.active) return;
+
       this.allMap = !this.allMap;
       this.unlockCamera?.clear();
       this.hud.toast(this.allMap ? '全图视角 · 再点返回跟随' : '跟随视角');
@@ -558,6 +576,10 @@ export class MiniMart extends Component {
       this.audio.toggle('music');
     } else if (name === 'focus-task') {
       this.classicCamera?.focusTask();
+      this.allMap = false;
+    } else if (name === 'focus-upgrade') {
+      this.classicCamera?.focusOwner(String(payload));
+      this.allMap = false;
     } else if (name === 'upgrade' || name === 'unlock' || name === 'hire') {
       if (name === 'upgrade' && this.classicCamera?.hidesUpgradeMenu) return;
 
@@ -567,6 +589,7 @@ export class MiniMart extends Component {
       if (!result) this.hud.toast('金币不足，或尚未满足解锁条件');
     }
 
+    this.hud.setCameraShowcaseActive(this.unlockCamera.active);
     this.hud.update(this.simulation.state, this.simulation);
     this.save();
   }
@@ -602,7 +625,7 @@ export class MiniMart extends Component {
         break;
       }
 
-      this.simulation.update(dt, { x, z });
+      this.simulation.update(dt, { x, z, controlsLocked: this.unlockCamera.blocksMovement });
     }
 
     if (this.qaDriver?.done) this.qaSpeed = 1;
@@ -623,6 +646,7 @@ export class MiniMart extends Component {
     }
 
     this.cameraRig.update(s.player, this.zoom, this.allMap, focus);
+    this.hud.setCameraShowcaseActive(this.unlockCamera.active);
     this.hud.update(s, this.simulation);
     this.saveClock += dt;
 

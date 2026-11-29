@@ -1,0 +1,92 @@
+{
+  "scene": "store01-classic",
+  "duringDelay": {
+    "phase": "delay",
+    "locked": false
+  },
+  "lockedStart": {
+    "x": -0.6492324635411986,
+    "z": -22.32276263103234,
+    "phase": "focus"
+  },
+  "lockedMovement": {
+    "x": -0.6492324635411986,
+    "z": -22.32276263103234,
+    "phase": "focus",
+    "path": 0
+  },
+  "menuDoesNotCancel": "focus",
+  "released": {
+    "x": 2.6984553676420844,
+    "z": -21.488804487629817,
+    "locked": false
+  },
+  "noSpurious": false,
+  "menuBefore": {
+    "scroll": 30,
+    "category": "workers",
+    "capacity": 3
+  },
+  "upgrade": {
+    "phase": "focus",
+    "blend": 0.5,
+    "lens": 0.7142857142857143,
+    "targets": [
+      {
+        "kind": "player",
+        "id": "player",
+        "includeCompleted": true
+      }
+    ],
+    "inert": true,
+    "visibility": "hidden",
+    "capacity": 4
+  },
+  "restored": {
+    "open": true,
+    "inert": false,
+    "visibility": "visible",
+    "scroll": 30,
+    "category": "workers"
+  },
+  "manualTask": {
+    "task": {
+      "id": "pickUpTomatoes",
+      "name": "采摘番茄",
+      "label": "采摘番茄",
+      "target": {
+        "kind": "facility",
+        "id": "tomato1",
+        "sourcePoint": {
+          "x": 16,
+          "y": 2,
+          "z": 25
+        },
+        "includeCompleted": true
+      },
+      "action": "pickup",
+      "actionType": 1,
+      "product": "tomato",
+      "index": 1
+    },
+    "targets": [
+      {
+        "kind": "facility",
+        "id": "tomato1",
+        "sourcePoint": {
+          "x": 16,
+          "y": 2,
+          "z": 25
+        },
+        "includeCompleted": true
+      }
+    ],
+    "pose": {
+      "x": 16,
+      "z": -25,
+      "y": 2,
+      "lensScale": 0.7142857142857143
+    }
+  },
+  "errors": []
+}

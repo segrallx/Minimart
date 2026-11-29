@@ -226,29 +226,43 @@ export class Game implements SimulationContext {
     return definition;
   }
 
-  /** 将有效帧时限制在零到 0.1 秒，并按移动、生产、顾客和交互的固定顺序推进业务。 */
+  /** 固定顺序推进经营；镜头锁控只跳过玩家 Update 交互，AI、生产和既有结算继续。 */
   update(
     dt: number,
     input: {
       x?: number;
       z?: number;
+      controlsLocked?: boolean;
     } = { x: 0, z: 0 },
   ) {
     if (this.state.paused) return;
 
     dt = clamp(Number.isFinite(dt) ? dt : 0, 0, 0.1);
     this.state.time += dt;
-    this.playerInteractions.movePlayer(dt, input);
+    const controlsLocked = !!input.controlsLocked;
+
+    if (controlsLocked) this.cancelMove();
+    else this.playerInteractions.movePlayer(dt, input);
+
+    // 初始纸钞是独立碰撞入口，原玩家 Update 的锁控早退不应阻断其收取。
     this._updateInitialCash(dt);
-    this._updateExpansionPads(dt);
+
+    if (!controlsLocked) this._updateExpansionPads(dt);
+
     this._updateProduction(dt);
     this._updateCheckouts(dt);
     this._updateCustomers(dt);
     this._updateWorkers(dt);
-    this._updateCashPickups(dt);
-    this._updateUpgradePads(dt);
+
+    if (!controlsLocked) {
+      this._updateCashPickups(dt);
+      this._updateUpgradePads(dt);
+    }
+
     this._updateCustomerPopulation();
-    this.playerInteractions.interact(dt);
+
+    if (!controlsLocked) this.playerInteractions.interact(dt);
+
     this.unlockSystem.updateObjective();
   }
 

@@ -24,6 +24,7 @@ export interface ClassicTutorialTask {
 interface TutorialCheckpoint {
   version: 1;
   index: number;
+  firstShelfShown?: boolean;
 }
 
 /** 顺序来自 level1 TaskManager 的原始子节点；箭头目标本身不意味着自动拉镜头。 */
@@ -40,7 +41,12 @@ export const CLASSIC_TUTORIAL_TASKS: readonly ClassicTutorialTask[] = [
     id: 'pickUpTomatoes',
     name: '采摘番茄',
     label: '采摘番茄',
-    target: { kind: 'facility', id: 'tomato1', anchor: 'outputPoint', includeCompleted: true },
+    target: {
+      kind: 'facility',
+      id: 'tomato1',
+      sourcePoint: { x: 16, y: 2, z: 25 },
+      includeCompleted: true,
+    },
     action: 'pickup',
     actionType: 1,
     product: 'tomato',
@@ -49,7 +55,12 @@ export const CLASSIC_TUTORIAL_TASKS: readonly ClassicTutorialTask[] = [
     id: 'ServeTomatoes',
     name: '补货番茄架',
     label: '补货番茄架',
-    target: { kind: 'facility', id: 'tomatoShelf', anchor: 'usePoint', includeCompleted: true },
+    target: {
+      kind: 'facility',
+      id: 'tomatoShelf',
+      sourcePoint: { x: 16.5, y: 0, z: -16.999998 },
+      includeCompleted: true,
+    },
     action: 'stock',
     actionType: 4,
     product: 'tomato',
@@ -58,7 +69,7 @@ export const CLASSIC_TUTORIAL_TASKS: readonly ClassicTutorialTask[] = [
     id: 'waitForQueue',
     name: '等待顾客排队',
     label: '',
-    target: { kind: 'facility', id: 'cashierA', anchor: 'usePoint', includeCompleted: true },
+    target: { kind: 'facility', id: 'cashierA', includeCompleted: true },
     action: 'queue',
     actionType: 7,
   },
@@ -66,7 +77,7 @@ export const CLASSIC_TUTORIAL_TASKS: readonly ClassicTutorialTask[] = [
     id: 'checkoutCustomer',
     name: '为顾客收银',
     label: '为顾客收银',
-    target: { kind: 'facility', id: 'cashierA', anchor: 'usePoint', includeCompleted: true },
+    target: { kind: 'facility', id: 'cashierA', includeCompleted: true },
     action: 'checkout',
     actionType: 6,
   },
@@ -82,7 +93,12 @@ export const CLASSIC_TUTORIAL_TASKS: readonly ClassicTutorialTask[] = [
     id: 'feedChicken',
     name: '用番茄喂鸡',
     label: '用番茄喂鸡',
-    target: { kind: 'facility', id: 'chicken1', anchor: 'inputPoint', includeCompleted: true },
+    target: {
+      kind: 'facility',
+      id: 'chicken1',
+      sourcePoint: { x: -8.64517, y: 0.1, z: 25.435655 },
+      includeCompleted: true,
+    },
     action: 'input',
     actionType: 2,
     product: 'tomato',
@@ -91,7 +107,12 @@ export const CLASSIC_TUTORIAL_TASKS: readonly ClassicTutorialTask[] = [
     id: 'pickUpEgg',
     name: '收取鸡蛋',
     label: '收取鸡蛋',
-    target: { kind: 'facility', id: 'chicken1', anchor: 'outputPoint', includeCompleted: true },
+    target: {
+      kind: 'facility',
+      id: 'chicken1',
+      sourcePoint: { x: -14.554011, y: 0.1, z: 24.393731 },
+      includeCompleted: true,
+    },
     action: 'pickup',
     actionType: 1,
     product: 'egg',
@@ -100,7 +121,12 @@ export const CLASSIC_TUTORIAL_TASKS: readonly ClassicTutorialTask[] = [
     id: 'serveEgg',
     name: '补货鸡蛋架',
     label: '补货鸡蛋架',
-    target: { kind: 'facility', id: 'eggShelf', anchor: 'usePoint', includeCompleted: true },
+    target: {
+      kind: 'facility',
+      id: 'eggShelf',
+      sourcePoint: { x: -5, y: 0, z: -18 },
+      includeCompleted: true,
+    },
     action: 'stock',
     actionType: 4,
     product: 'egg',
@@ -133,7 +159,12 @@ export const CLASSIC_TUTORIAL_TASKS: readonly ClassicTutorialTask[] = [
     id: 'blendTomatoes',
     name: '投入番茄制作番茄酱',
     label: '投入番茄制作番茄酱',
-    target: { kind: 'facility', id: 'blender', anchor: 'inputPoint', includeCompleted: true },
+    target: {
+      kind: 'facility',
+      id: 'blender',
+      sourcePoint: { x: 32, y: 2, z: -40 },
+      includeCompleted: true,
+    },
     action: 'input',
     actionType: 2,
     product: 'tomato',
@@ -142,7 +173,12 @@ export const CLASSIC_TUTORIAL_TASKS: readonly ClassicTutorialTask[] = [
     id: 'pickUpSauces',
     name: '收取番茄酱',
     label: '收取番茄酱',
-    target: { kind: 'facility', id: 'blender', anchor: 'outputPoint', includeCompleted: true },
+    target: {
+      kind: 'facility',
+      id: 'blender',
+      sourcePoint: { x: 32, y: 2, z: -40 },
+      includeCompleted: true,
+    },
     action: 'pickup',
     actionType: 1,
     product: 'sauce',
@@ -151,7 +187,12 @@ export const CLASSIC_TUTORIAL_TASKS: readonly ClassicTutorialTask[] = [
     id: 'serveSauces',
     name: '补货番茄酱架',
     label: '补货番茄酱架',
-    target: { kind: 'facility', id: 'sauceShelf', anchor: 'usePoint', includeCompleted: true },
+    target: {
+      kind: 'facility',
+      id: 'sauceShelf',
+      sourcePoint: { x: 10.499998, y: 0, z: -43.009998 },
+      includeCompleted: true,
+    },
     action: 'stock',
     actionType: 4,
     product: 'sauce',
@@ -177,13 +218,11 @@ export class ClassicTutorialCamera {
   private index = 0;
   private activationDelay = 1;
   private firstHighlightDelay: number | null = null;
+  private shelfHighlightDelay: number | null = null;
   private smartReminder: { target: UnlockCameraTarget; remaining: number } | null = null;
 
   /** 构造只绑定状态；展示由明确的任务按钮或已证实的外部提醒入口发起。 */
-  constructor(
-    private readonly game: Game,
-    _isHighlighting: () => boolean,
-  ) {
+  constructor(private readonly game: Game) {
     this.syncState();
   }
 
@@ -197,7 +236,6 @@ export class ClassicTutorialCamera {
     const state = this.game.state;
     const opened = new Set(state.unlockedStages);
     const inventory = state.player.inventory;
-    const tomatoShelf = this.game.station('tomatoShelf');
     const eggShelf = this.game.station('eggShelf');
     const sauceShelf = this.game.station('sauceShelf');
     const blender = this.game.station('blender');
@@ -205,7 +243,7 @@ export class ClassicTutorialCamera {
 
     if (state.completed || opened.has('tile1') || opened.has('wheatShelf')) return 15;
 
-    if ((sauceShelf?.stock || 0) > 0) return 15;
+    if (sauceShelf?.active && (sauceShelf.stock || 0) > 0) return 15;
 
     if (inventory.includes('sauce')) return 14;
 
@@ -215,7 +253,7 @@ export class ClassicTutorialCamera {
 
     if ((state.upgrades?.capacity || 0) > 0) return 11;
 
-    if ((eggShelf?.stock || 0) > 0) return state.money >= 15 ? 10 : 9;
+    if (eggShelf?.active && (eggShelf.stock || 0) > 0) return state.money >= 15 ? 10 : 9;
 
     if (inventory.includes('egg')) return 8;
 
@@ -225,12 +263,17 @@ export class ClassicTutorialCamera {
 
     if ((state.served || 0) > 0 || (state.checkoutRevenue || 0) > 0) return 5;
 
-    if (state.customers.some(/** 旧档已有排队或结账顾客时跳过等待排队任务。 */ (customer) =>
-      ['queue', 'checkout'].includes(customer.phase),
-    ))
+    if (!opened.has('tomato1')) return 0;
+
+    if (
+      state.customers.some(
+        /** 旧档已有排队或结账顾客时跳过等待排队任务。 */ (customer) =>
+          ['queue', 'checkout'].includes(customer.phase),
+      )
+    )
       return 4;
 
-    if ((tomatoShelf?.stock || 0) > 0 || (state.stats?.stocked || 0) > 0) return 3;
+    if ((state.stats?.stocked || 0) > 0) return 3;
 
     if (inventory.includes('tomato') || (state.stats?.harvested || 0) > 0) return 2;
 
@@ -243,14 +286,26 @@ export class ClassicTutorialCamera {
 
     this.state = this.game.state;
     const saved = this.state.classicCameraTutorial as TutorialCheckpoint | undefined;
-    const valid =
-      saved?.version === 1 && Number.isInteger(saved.index) && saved.index >= 0 && saved.index <= 15;
 
-    this.checkpoint = valid ? saved : { version: 1, index: this.inferLegacyIndex() };
+    const valid =
+      saved?.version === 1 &&
+      Number.isInteger(saved.index) &&
+      saved.index >= 0 &&
+      saved.index <= 15;
+
+    this.checkpoint = valid
+      ? saved
+      : {
+          version: 1,
+          index: this.inferLegacyIndex(),
+          firstShelfShown: this.state.unlockedStages.includes('tomatoShelf'),
+        };
+
     this.state.classicCameraTutorial = this.checkpoint;
     this.index = this.checkpoint.index;
     this.activationDelay = 1;
     this.firstHighlightDelay = null;
+    this.shelfHighlightDelay = null;
     this.smartReminder = null;
   }
 
@@ -258,7 +313,8 @@ export class ClassicTutorialCamera {
   get currentTask(): (ClassicTutorialTask & { index: number }) | null {
     this.syncState();
 
-    const task = this.enabled && this.activationDelay <= 0 ? CLASSIC_TUTORIAL_TASKS[this.index] : null;
+    const task =
+      this.enabled && this.activationDelay <= 0 ? CLASSIC_TUTORIAL_TASKS[this.index] : null;
 
     return task ? { ...task, target: { ...task.target }, index: this.index } : null;
   }
@@ -305,6 +361,20 @@ export class ClassicTutorialCamera {
   /** 普通商品事件必须来自玩家并命中原交互设施，员工代劳和同商品其他设施均不计数。 */
   onEvent(event: { type: string; [detail: string]: any }): void {
     this.syncState();
+
+    // 原片首货架完成约一秒后展示番茄垫；APK 建设组件无引用，故只保留这一个实测特例。
+    if (
+      this.enabled &&
+      event.type === 'unlock' &&
+      event.stageId === 'tomatoShelf' &&
+      this.index === 0 &&
+      !this.state.unlockedStages.includes('tomato1') &&
+      !this.checkpoint.firstShelfShown
+    ) {
+      this.checkpoint.firstShelfShown = true;
+      this.shelfHighlightDelay = 1;
+    }
+
     const task = this.currentTask;
 
     if (!task) return;
@@ -369,6 +439,16 @@ export class ClassicTutorialCamera {
 
     this.checkImmediateCompletion();
 
+    if (this.shelfHighlightDelay !== null) {
+      this.shelfHighlightDelay -= delta;
+
+      if (this.shelfHighlightDelay <= 0) {
+        this.shelfHighlightDelay = null;
+
+        return taskPlan({ kind: 'pad', id: 'tomato1', includeCompleted: true });
+      }
+    }
+
     if (this.firstHighlightDelay !== null) {
       this.firstHighlightDelay -= delta;
 
@@ -382,6 +462,7 @@ export class ClassicTutorialCamera {
     if (this.smartReminder) {
       const reminder = this.smartReminder;
       const id = reminder.target.id;
+
       const completed = id.startsWith('job:')
         ? this.state.hired.includes(id.slice(4))
         : this.state.unlockedStages.includes(id);

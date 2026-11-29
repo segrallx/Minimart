@@ -4,7 +4,11 @@ import {
   unlockCameraTargets,
   UNLOCK_CAMERA_TIMING,
 } from './UnlockCameraDirector';
-import type { CameraHighlightRequest, UnlockCameraEvent, UnlockCameraTarget } from './UnlockCameraDirector';
+import type {
+  CameraHighlightRequest,
+  UnlockCameraEvent,
+  UnlockCameraTarget,
+} from './UnlockCameraDirector';
 import { ClassicTutorialCamera } from './ClassicTutorialCamera';
 
 /** 小店原版镜头规则与通用播放器分离，避免改变大店自己配置的事件和操作行为。 */
@@ -17,10 +21,7 @@ export class ClassicCameraController {
     private readonly game: Game,
     private readonly director: UnlockCameraDirector,
   ) {
-    this.tutorial = new ClassicTutorialCamera(
-      game,
-      /** 教程提醒不能抢占原版已开始或尚待开始的建设、招聘和升级镜头。 */ () => director.active,
-    );
+    this.tutorial = new ClassicTutorialCamera(game);
   }
 
   /** 原升级菜单隐去整个锁控窗口，之后恢复原分类、滚动和卡片状态。 */
@@ -60,12 +61,27 @@ export class ClassicCameraController {
   /** 原版升级成功立即聚焦本人或设施，使用 SkillUpgrade 的半秒进出混合。 */
   private focusUpgrade(event: UnlockCameraEvent): void {
     const owner = event.ownerId;
+
     const upgrade = this.game.upgrades.find(
       /** 事件必须对应本关真实升级项，防止员工标识误解析为设施或任意外部目标。 */ (option) =>
         option.id === event.upgradeId && option.ownerId === owner,
     );
 
     if (!upgrade || !owner) return;
+
+    this.focusOwner(owner);
+  }
+
+  /** 原升级卡片的定位按钮与购买成功共用 SkillUpgrade 镜头，锁控中不重复触发卡片。 */
+  focusOwner(owner: string): void {
+    if (this.hidesUpgradeMenu) return;
+
+    const upgrade = this.game.upgrades.find(
+      /** 只有已开放的玩家、员工和生产设施卡片有可定位的运行时实例。 */ (option) =>
+        option.ownerId === owner && option.ownerUnlocked,
+    );
+
+    if (!upgrade) return;
 
     const target: UnlockCameraTarget = {
       kind: owner === 'player' ? 'player' : upgrade.category === 'workers' ? 'worker' : 'facility',
@@ -108,10 +124,7 @@ export class ClassicCameraController {
   reset(): void {
     this.director.clear();
     this.upgradeMenuRemaining = 0;
-    this.tutorial = new ClassicTutorialCamera(
-      this.game,
-      /** 新档沿用当前播放器的忙闲状态，避免旧教程实例持有旧经营状态。 */ () =>
-        this.director.active,
-    );
+
+    this.tutorial = new ClassicTutorialCamera(this.game);
   }
 }
