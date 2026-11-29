@@ -1,0 +1,197 @@
+{
+  "scope": "Store01_Classic 可视化解锁、教程与镜头编排",
+  "targetedVerification": {
+    "tests": 82,
+    "passed": 82,
+    "failed": 0,
+    "log": "/tmp/minimart-editor-v2-final-ui-tests.log",
+    "scope": "最终编辑器、教程镜头、作者编译与新增全屏定向检查；与全量套件存在重叠，不累加为独立总数",
+    "logSha256": "f43acd8ccf6165f99ebcfb223fd6d32e2ed3b32f7622fb9b32818a03c43591fc"
+  },
+  "nativeEditor": {
+    "version": "1.1.0",
+    "originalPlanDefault": true,
+    "noOpThroughOfficialMessages": true,
+    "customPlanApplyAndCompile": true,
+    "compiledFirstTaskIds": [
+      "pickUpTomatoes",
+      "waitForTomatoes"
+    ],
+    "layoutApplied": {
+      "cashierA": {
+        "x": 145,
+        "y": 245
+      }
+    },
+    "worldPositionsUnchanged": true,
+    "fullSnapshotRestored": true,
+    "originalSaved": true,
+    "queryDirty": false,
+    "transport": "Creator DevTools 中使用正式 Editor.Message；外部 MCP JSON 浮点往返不用于完整快照写入",
+    "latestPanelReloaded": true,
+    "initialSelectedNodeVisible": true,
+    "finalReload": "Extension Manager 禁用再启用后重开面板，原版场景、零草稿。"
+  },
+  "browserHarness": {
+    "source": "真实 panel/renderer、progression、graph-interaction、model、diagram；仅 Editor 消息边界替身",
+    "wheelPointerAnchor": true,
+    "wheelDoesNotEditDraft": true,
+    "mouseNodeDragSavesLayoutOnly": true,
+    "andOrPorts": true,
+    "mouseSelectAndDisconnectOrEdge": true,
+    "autoLayoutAll40Nodes": true,
+    "classic39EdgesCrossings": 0,
+    "tutorialReorder": true,
+    "formBlurAndDirectTabSwitchPersist": true,
+    "viewport": "1200×800",
+    "temporaryTabsClosed": true,
+    "metricsCleared": true,
+    "middleMousePan": {
+      "edit": true,
+      "simulate": true,
+      "draftChanges": 0,
+      "completedChanges": 0,
+      "actualDelta": [
+        140,
+        40
+      ],
+      "releaseClearsGrabbing": true
+    }
+  },
+  "originalPreservation": {
+    "tutorialTaskTableUnchanged": true,
+    "unlockCameraMappingUnchanged": true,
+    "bigStoreReadOnly": true,
+    "sceneDelta": "Creator 保存新增两个作者字段，方案空值与空图布局；原建设/招聘前置、坐标、费用无变化"
+  },
+  "finalFullVerification": {
+    "status": "passed-after-test-loader-repair",
+    "initialFullVerify": {
+      "command": "npm run verify",
+      "exitCode": 1,
+      "tests": 353,
+      "passed": 352,
+      "failed": 1,
+      "log": "/tmp/minimart-editor-v2-verify.log",
+      "logSha256": "92d9f44766c4740faf625ca0b8eb602feab6d777350af1594e2756f4ff6b2854",
+      "failure": "test-unlock-editor-model-plan.mjs 使用依赖 cwd 的路径，npm 从 cocos-first 启动时 ENOENT；该测试文件内断言未执行。"
+    },
+    "repairedRegression": {
+      "status": "passed",
+      "cwd": "cocos-first",
+      "scope": "全部当前 test-*.mjs/cjs，排除本轮已成功且游戏源码未变的 test-big-store-full-playthrough.mjs",
+      "tests": 364,
+      "passed": 364,
+      "failed": 0,
+      "log": "/tmp/minimart-editor-v2-repaired-regression.log",
+      "logSha256": "45ba3fe9c6c1b95413f283b697dc1e1f474a52bd5f4733d8fcbf0f9fee6ab6f1"
+    },
+    "naturalRun": {
+      "status": "passed",
+      "source": "/tmp/minimart-editor-v2-verify.log",
+      "test": "gameplay/test-big-store-full-playthrough.mjs",
+      "gameplaySourcesUnchangedAfterRun": true,
+      "result": {
+        "done": true,
+        "gameSeconds": 33809.19999972401,
+        "configuredFacilities": 88,
+        "activeFacilities": 86,
+        "inactiveStationIds": [
+          "Plant_Coffee10",
+          "Plant_Coffee9"
+        ],
+        "buildPads": 97,
+        "jobPads": 27,
+        "unlocked": 97,
+        "hired": 27,
+        "served": 4942,
+        "initialCollected": 20,
+        "earned": 44501,
+        "spent": 44518,
+        "money": 3,
+        "stocked": [
+          "bread",
+          "butter",
+          "carrot",
+          "coffee",
+          "coffeeBag",
+          "coffeeCup",
+          "cola",
+          "egg",
+          "flour",
+          "ketchup",
+          "milk",
+          "mozzarella",
+          "pizza",
+          "sauce",
+          "tomato",
+          "waterBottle",
+          "wheat"
+        ],
+        "produced": [
+          "bread",
+          "butter",
+          "coffeeBag",
+          "coffeeCup",
+          "cola",
+          "egg",
+          "flour",
+          "ketchup",
+          "milk",
+          "mozzarella",
+          "pizza",
+          "sauce"
+        ],
+        "pickedUp": [
+          "bread",
+          "butter",
+          "carrot",
+          "coffee",
+          "coffeeBag",
+          "coffeeCup",
+          "cola",
+          "egg",
+          "flour",
+          "ketchup",
+          "milk",
+          "mozzarella",
+          "pizza",
+          "sauce",
+          "tomato",
+          "waterBottle",
+          "wheat"
+        ],
+        "inputProducts": [
+          "coffee",
+          "coffeeBag",
+          "egg",
+          "flour",
+          "milk",
+          "sauce",
+          "tomato",
+          "wheat"
+        ],
+        "paymentCount": 44518,
+        "paidPads": 124,
+        "routeTimeouts": 0,
+        "lastMission": null,
+        "lastGoal": null
+      }
+    },
+    "format": true,
+    "pythonFormat": true,
+    "chineseFunctionComments": true,
+    "types": true,
+    "note": "修复仅为测试使用 import.meta.url 定位源码；未重复自然长测，不宣称修复后 npm run verify 再次完整 exit 0。364项与此前352项存在重叠，不相加。"
+  },
+  "finalBuild": {
+    "status": "passed",
+    "log": "/tmp/minimart-editor-v2-final-build.log",
+    "logSha256": "798f709f69680a0e5da40ca59cf686d70b8e3379823ffc03c6cf9ff6c5c18e83"
+  },
+  "regressions": {
+    "middlePanThenWheelContinuity": true,
+    "targetChangeClearsOriginalSourcePoint": true,
+    "testLoaderWorksFromProjectDirectory": true
+  }
+}

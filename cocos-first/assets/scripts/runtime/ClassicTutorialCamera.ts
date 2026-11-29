@@ -1,6 +1,12 @@
 import type { Game } from '../Game';
 import type { SimulationState } from '../simulation/SimulationTypes';
 import type { UnlockCameraTarget } from './UnlockCameraDirector';
+import type {
+  AuthoredProgressionPlan,
+  AuthoredTutorialCheckpoint,
+  AuthoredTutorialTask,
+  CameraCue,
+} from './ProgressionPlan';
 
 export interface ClassicTutorialCameraPlan {
   targets: UnlockCameraTarget[];
@@ -9,6 +15,7 @@ export interface ClassicTutorialCameraPlan {
   lensScale: number;
   blend: number;
   protected: boolean;
+  ease?: 'native-in' | 'smooth';
 }
 
 export interface ClassicTutorialTask {
@@ -16,9 +23,15 @@ export interface ClassicTutorialTask {
   name: string;
   label: string;
   target: UnlockCameraTarget;
-  action: 'unlock' | 'pickup' | 'stock' | 'queue' | 'checkout' | 'input' | 'cash' | 'capacity';
+  action:
+    'unlock' | 'hire' | 'pickup' | 'stock' | 'queue' | 'checkout' | 'input' | 'cash' | 'capacity';
   actionType: number;
   product?: string;
+}
+
+export interface ClassicTutorialOptions {
+  progressionPlan?: AuthoredProgressionPlan | null;
+  signature?: string;
 }
 
 interface TutorialCheckpoint {
@@ -220,10 +233,106 @@ export class ClassicTutorialCamera {
   private firstHighlightDelay: number | null = null;
   private shelfHighlightDelay: number | null = null;
   private smartReminder: { target: UnlockCameraTarget; remaining: number } | null = null;
+  private authoredCheckpoint: AuthoredTutorialCheckpoint | null = null;
+  private enteredTaskId: string | null = null;
+  private taskAuto: CameraCue | null = null;
+  private authoredReminder: { taskId: string; remaining: number; cue: CameraCue } | null = null;
+  private shelfCue: CameraCue | null = null;
 
   /** 构造只绑定状态；展示由明确的任务按钮或已证实的外部提醒入口发起。 */
-  constructor(private readonly game: Game) {
+  constructor(
+    private readonly game: Game,
+    private readonly options: ClassicTutorialOptions = {},
+  ) {
     this.syncState();
+  }
+
+  /** 方案只从经典店构造器显式注入，空值始终选择原版任务与检查点。 */
+  private get plan(): AuthoredProgressionPlan | null {
+    if (this.game.levelDefinition.datasetRoot && this.game.levelDefinition.datasetRoot !== 'mm')
+      return null;
+
+    return this.options.progressionPlan || null;
+  }
+
+  /** 将作者任务转换为现有 HUD 任务形状，不复制或修改原任务数组。 */
+  private taskAt(index: number): ClassicTutorialTask | null {
+    if (!this.plan) return CLASSIC_TUTORIAL_TASKS[index] || null;
+
+    const task = this.plan.tasks[index];
+
+    if (!task) return null;
+
+    const actionTypes = {
+      unlock: 8,
+      hire: 8,
+      pickup: 1,
+      stock: 4,
+      queue: 7,
+      checkout: 6,
+      input: 2,
+      cash: 12,
+      capacity: 9,
+    };
+
+    return { ...task, target: { ...task.target }, actionType: actionTypes[task.action] };
+  }
+
+  /** 检查已经完成的建设或招聘，事件键保留岗位命名空间。 */
+  private padCompleted(key: string): boolean {
+    return key.startsWith('job:')
+      ? this.state.hired.includes(key.slice(4))
+      : this.state.unlockedStages.includes(key);
+  }
+
+  /** 自定义展示复制全部目标与时序，并保留原受保护展示锁控。 */
+  private cuePlan(cue: CameraCue): ClassicTutorialCameraPlan {
+    return {
+      ...cue,
+      targets: cue.targets.map(
+        /** 播放器可以扩展展示目标标志，不能反向污染作者方案。 */
+        (target) => ({ ...target }),
+      ),
+      protected: true,
+    };
+  }
+
+  /** 每个方案签名单独保存稳定任务 ID，不从旧版数字检查点推断自定义劳动进度。 */
+  private syncAuthoredState(): void {
+    const signature = this.options.signature;
+
+    if (!signature) throw new Error('自定义教程缺少内容签名，无法安全恢复任务进度。');
+
+    const savedPlans = (this.state.authoredProgressionTutorials ??= {});
+    const saved = savedPlans[signature] as AuthoredTutorialCheckpoint | undefined;
+
+    const taskIds = new Set(
+      this.plan.tasks.map(/** 当前方案任务身份独立于其排列位置。 */ (task) => task.id),
+    );
+
+    const valid =
+      saved?.version === 1 &&
+      Array.isArray(saved.completedTaskIds) &&
+      saved.completedTaskIds.every(
+        /** 不接受属于其他方案或已删除任务的完成记录。 */
+        (id) => typeof id === 'string' && taskIds.has(id),
+      );
+
+    this.authoredCheckpoint = valid
+      ? saved
+      : { version: 1, completedTaskIds: [], currentTaskId: null, firstShelfShown: false };
+
+    savedPlans[signature] = this.authoredCheckpoint;
+    const completed = new Set(this.authoredCheckpoint.completedTaskIds);
+
+    const next = this.plan.tasks.findIndex(
+      /** 顺序由当前方案决定，完成状态以稳定 ID 匹配而不是沿用旧序号。 */
+      (task) => !completed.has(task.id),
+    );
+
+    this.index = next < 0 ? this.plan.tasks.length : next;
+    this.authoredCheckpoint.currentTaskId = this.plan.tasks[this.index]?.id || null;
+    this.activationDelay = this.plan.tasks[this.index]?.activationDelay || 0;
   }
 
   /** 大店即使误创建本控制器也不写教程字段，保证场景存档彻底隔离。 */
@@ -285,6 +394,20 @@ export class ClassicTutorialCamera {
     if (!this.enabled || this.state === this.game.state) return;
 
     this.state = this.game.state;
+
+    if (this.plan) {
+      this.syncAuthoredState();
+      this.firstHighlightDelay = null;
+      this.shelfHighlightDelay = null;
+      this.smartReminder = null;
+      this.enteredTaskId = null;
+      this.taskAuto = null;
+      this.authoredReminder = null;
+      this.shelfCue = null;
+
+      return;
+    }
+
     const saved = this.state.classicCameraTutorial as TutorialCheckpoint | undefined;
 
     const valid =
@@ -313,8 +436,7 @@ export class ClassicTutorialCamera {
   get currentTask(): (ClassicTutorialTask & { index: number }) | null {
     this.syncState();
 
-    const task =
-      this.enabled && this.activationDelay <= 0 ? CLASSIC_TUTORIAL_TASKS[this.index] : null;
+    const task = this.enabled && this.activationDelay <= 0 ? this.taskAt(this.index) : null;
 
     return task ? { ...task, target: { ...task.target }, index: this.index } : null;
   }
@@ -323,7 +445,15 @@ export class ClassicTutorialCamera {
   focusTask(): ClassicTutorialCameraPlan | null {
     const task = this.currentTask;
 
-    return task ? taskPlan(task.target) : null;
+    if (!task) return null;
+
+    if (this.plan) {
+      const cue = this.plan.tasks[this.index]?.manual;
+
+      return cue ? this.cuePlan(cue) : null;
+    }
+
+    return taskPlan(task.target);
   }
 
   /** 保留原 SkipFirstTask 的显式入口；未找到原调用路径，因此不在构造或解锁时自行调用。 */
@@ -341,6 +471,15 @@ export class ClassicTutorialCamera {
 
     const task = this.currentTask;
 
+    if (this.plan) {
+      const reminder = this.plan.tasks[this.index]?.reminder;
+
+      if (task && reminder)
+        this.authoredReminder = { taskId: task.id, remaining: reminder.after, cue: reminder.cue };
+
+      return;
+    }
+
     if (task && ![5, 7, 8, 12].includes(task.actionType)) return;
 
     this.smartReminder = { target: { ...target }, remaining: 10 };
@@ -348,11 +487,30 @@ export class ClassicTutorialCamera {
 
   /** 原等待排队和等待现金任务不更新 PlayerPrefs 检查点，重进时从上次永久进度恢复。 */
   private completeTask(): void {
-    const task = CLASSIC_TUTORIAL_TASKS[this.index];
+    const task = this.taskAt(this.index);
 
     if (!task || this.activationDelay > 0) return;
 
     this.index++;
+
+    if (this.plan) {
+      this.authoredCheckpoint.completedTaskIds.push(task.id);
+
+      while (
+        this.index < this.plan.tasks.length &&
+        this.authoredCheckpoint.completedTaskIds.includes(this.plan.tasks[this.index].id)
+      )
+        this.index++;
+
+      this.authoredCheckpoint.currentTaskId = this.plan.tasks[this.index]?.id || null;
+      this.activationDelay = this.plan.tasks[this.index]?.activationDelay || 0;
+      this.enteredTaskId = null;
+      this.taskAuto = null;
+      this.authoredReminder = null;
+
+      return;
+    }
+
     this.activationDelay = 1;
 
     if (![5, 7, 12].includes(task.actionType)) this.checkpoint.index = this.index;
@@ -364,6 +522,7 @@ export class ClassicTutorialCamera {
 
     // 原片首货架完成约一秒后展示番茄垫；APK 建设组件无引用，故只保留这一个实测特例。
     if (
+      !this.plan &&
       this.enabled &&
       event.type === 'unlock' &&
       event.stageId === 'tomatoShelf' &&
@@ -375,6 +534,24 @@ export class ClassicTutorialCamera {
       this.shelfHighlightDelay = 1;
     }
 
+    const special = this.plan?.firstShelf;
+
+    const eventKey =
+      event.type === 'unlock' ? event.stageId : event.type === 'hire' ? `job:${event.jobId}` : null;
+
+    if (
+      this.enabled &&
+      special &&
+      eventKey === special.eventKey &&
+      this.taskAt(this.index)?.id === special.taskId &&
+      !this.padCompleted(special.unlessCompletedKey) &&
+      !this.authoredCheckpoint.firstShelfShown
+    ) {
+      this.authoredCheckpoint.firstShelfShown = true;
+      this.shelfHighlightDelay = special.cue.delay;
+      this.shelfCue = special.cue;
+    }
+
     const task = this.currentTask;
 
     if (!task) return;
@@ -383,6 +560,8 @@ export class ClassicTutorialCamera {
 
     if (task.action === 'unlock')
       completed = event.type === 'unlock' && event.stageId === task.target.id;
+    else if (task.action === 'hire')
+      completed = event.type === 'hire' && event.jobId === task.target.id.replace(/^job:/, '');
     else if (task.action === 'pickup')
       completed =
         event.type === 'pickup' &&
@@ -396,13 +575,22 @@ export class ClassicTutorialCamera {
         event.from?.id === 'player' &&
         event.to?.id === task.target.id;
     else if (task.action === 'checkout')
-      completed = event.type === 'checkout-complete' && event.stationId === 'cashierA';
+      completed =
+        event.type === 'checkout-complete' &&
+        event.stationId === (this.plan ? task.target.id : 'cashierA');
     else if (task.action === 'capacity')
       completed =
-        event.type === 'upgrade' && event.ownerId === 'player' && event.upgradeId === 'capacity';
+        event.type === 'upgrade' &&
+        event.ownerId === (this.plan ? task.target.id : 'player') &&
+        event.upgradeId ===
+          (this.plan ? this.plan.tasks[this.index].upgradeId || 'capacity' : 'capacity') &&
+        (!this.plan ||
+          this.authoredUpgradeLevel(this.plan.tasks[this.index]) >=
+            this.plan.tasks[this.index].capacityLevel);
     else if (task.action === 'cash')
       completed =
-        ['coin-collected', 'initial-cash-collected'].includes(event.type) && this.state.money >= 15;
+        ['coin-collected', 'initial-cash-collected'].includes(event.type) &&
+        this.state.money >= (this.plan ? this.plan.tasks[this.index].cashThreshold : 15);
 
     if (completed) this.completeTask();
   }
@@ -412,6 +600,31 @@ export class ClassicTutorialCamera {
     const task = this.currentTask;
 
     if (!task) return;
+
+    if (this.plan) {
+      const authored = this.plan.tasks[this.index];
+
+      const completed =
+        task.action === 'unlock'
+          ? this.padCompleted(task.target.id)
+          : task.action === 'hire'
+            ? this.state.hired.includes(task.target.id.replace(/^job:/, ''))
+            : task.action === 'cash'
+              ? this.state.money >= authored.cashThreshold
+              : task.action === 'capacity'
+                ? this.authoredUpgradeLevel(authored) >= authored.capacityLevel
+                : task.action === 'queue' &&
+                  this.state.customers.some(
+                    /** 自定义排队目标必须命中本任务的真实收银台。 */
+                    (customer) =>
+                      customer.cashier === task.target.id &&
+                      ['queue', 'checkout'].includes(customer.phase),
+                  );
+
+      if (completed) this.completeTask();
+
+      return;
+    }
 
     if (task.action === 'unlock' && this.state.unlockedStages.includes(task.target.id))
       this.completeTask();
@@ -427,6 +640,36 @@ export class ClassicTutorialCamera {
       this.completeTask();
   }
 
+  /** 任务升级目标读取真实拥有者等级，玩家容量保留旧存档字段兼容。 */
+  private authoredUpgradeLevel(task: AuthoredTutorialTask): number {
+    const id = task.upgradeId || 'capacity';
+
+    if (task.target.id === 'player' && id === 'capacity') return this.state.upgrades?.capacity || 0;
+
+    return (
+      this.game.upgrades?.find(
+        /** 所有者和项目 ID 均匹配才可认为此项升级已完成。 */
+        (option) => option.ownerId === task.target.id && option.id === id,
+      )?.level || 0
+    );
+  }
+
+  /** 自定义任务首次激活只调度显式配置的入口，箭头目标本身不意味着自动展示。 */
+  private enterAuthoredTask(): void {
+    const task = this.currentTask;
+
+    if (!this.plan || !task || this.enteredTaskId === task.id) return;
+
+    this.enteredTaskId = task.id;
+    const authored = this.plan.tasks[this.index];
+
+    this.taskAuto = authored.auto;
+
+    this.authoredReminder = authored.reminder
+      ? { taskId: task.id, remaining: authored.reminder.after, cue: authored.reminder.cue }
+      : null;
+  }
+
   /** 推进任务切步和显式提醒；正常任务切步不会产生自动镜头，也不等待镜头空闲后重播。 */
   update(dt: number): ClassicTutorialCameraPlan | null {
     this.syncState();
@@ -434,16 +677,22 @@ export class ClassicTutorialCamera {
     if (!this.enabled || this.game.state.paused) return null;
 
     const delta = Math.max(0, Number.isFinite(dt) ? dt : 0);
+    const startingIndex = this.index;
+    const startingDelay = this.activationDelay;
 
     if (this.activationDelay > 0) this.activationDelay = Math.max(0, this.activationDelay - delta);
+
+    if (this.plan && this.activationDelay < 1e-7) this.activationDelay = 0;
 
     this.checkImmediateCompletion();
 
     if (this.shelfHighlightDelay !== null) {
       this.shelfHighlightDelay -= delta;
 
-      if (this.shelfHighlightDelay <= 0) {
+      if (this.shelfHighlightDelay <= (this.plan ? 1e-7 : 0)) {
         this.shelfHighlightDelay = null;
+
+        if (this.plan && this.shelfCue) return this.cuePlan({ ...this.shelfCue, delay: 0 });
 
         return taskPlan({ kind: 'pad', id: 'tomato1', includeCompleted: true });
       }
@@ -480,6 +729,37 @@ export class ClassicTutorialCamera {
 
         // 原提醒直接调用 ImmediateHighlightFor，会替换正在进行的展示，而非另排队列。
         return taskPlan(reminder.target);
+      }
+    }
+
+    if (this.plan) {
+      this.enterAuthoredTask();
+
+      if (this.authoredReminder && this.currentTask?.id === this.authoredReminder.taskId) {
+        const activeDelta = this.index === startingIndex ? Math.max(0, delta - startingDelay) : 0;
+
+        this.authoredReminder.remaining -= activeDelta;
+      }
+
+      if (this.taskAuto) {
+        const cue = this.taskAuto;
+
+        this.taskAuto = null;
+
+        return this.cuePlan(cue);
+      }
+
+      if (this.authoredReminder) {
+        const reminder = this.authoredReminder;
+
+        if (this.currentTask?.id !== reminder.taskId) this.authoredReminder = null;
+        else {
+          if (reminder.remaining <= 1e-7) {
+            this.authoredReminder = null;
+
+            return this.cuePlan(reminder.cue);
+          }
+        }
       }
     }
 

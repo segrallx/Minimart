@@ -1,0 +1,180 @@
+{
+  "baseCommit": "b0bf382e6d24ed0aa4c5268ad7eb13932f84fa56",
+  "finalVerification": {
+    "status": "passed-after-test-loader-repair",
+    "initialFullVerify": {
+      "command": "npm run verify",
+      "exitCode": 1,
+      "tests": 353,
+      "passed": 352,
+      "failed": 1,
+      "log": "/tmp/minimart-editor-v2-verify.log",
+      "logSha256": "92d9f44766c4740faf625ca0b8eb602feab6d777350af1594e2756f4ff6b2854",
+      "failure": "test-unlock-editor-model-plan.mjs 使用依赖 cwd 的路径，npm 从 cocos-first 启动时 ENOENT；该测试文件内断言未执行。"
+    },
+    "repairedRegression": {
+      "status": "passed",
+      "cwd": "cocos-first",
+      "scope": "全部当前 test-*.mjs/cjs，排除本轮已成功且游戏源码未变的 test-big-store-full-playthrough.mjs",
+      "tests": 364,
+      "passed": 364,
+      "failed": 0,
+      "log": "/tmp/minimart-editor-v2-repaired-regression.log",
+      "logSha256": "45ba3fe9c6c1b95413f283b697dc1e1f474a52bd5f4733d8fcbf0f9fee6ab6f1"
+    },
+    "naturalRun": {
+      "status": "passed",
+      "source": "/tmp/minimart-editor-v2-verify.log",
+      "test": "gameplay/test-big-store-full-playthrough.mjs",
+      "gameplaySourcesUnchangedAfterRun": true,
+      "result": {
+        "done": true,
+        "gameSeconds": 33809.19999972401,
+        "configuredFacilities": 88,
+        "activeFacilities": 86,
+        "inactiveStationIds": [
+          "Plant_Coffee10",
+          "Plant_Coffee9"
+        ],
+        "buildPads": 97,
+        "jobPads": 27,
+        "unlocked": 97,
+        "hired": 27,
+        "served": 4942,
+        "initialCollected": 20,
+        "earned": 44501,
+        "spent": 44518,
+        "money": 3,
+        "stocked": [
+          "bread",
+          "butter",
+          "carrot",
+          "coffee",
+          "coffeeBag",
+          "coffeeCup",
+          "cola",
+          "egg",
+          "flour",
+          "ketchup",
+          "milk",
+          "mozzarella",
+          "pizza",
+          "sauce",
+          "tomato",
+          "waterBottle",
+          "wheat"
+        ],
+        "produced": [
+          "bread",
+          "butter",
+          "coffeeBag",
+          "coffeeCup",
+          "cola",
+          "egg",
+          "flour",
+          "ketchup",
+          "milk",
+          "mozzarella",
+          "pizza",
+          "sauce"
+        ],
+        "pickedUp": [
+          "bread",
+          "butter",
+          "carrot",
+          "coffee",
+          "coffeeBag",
+          "coffeeCup",
+          "cola",
+          "egg",
+          "flour",
+          "ketchup",
+          "milk",
+          "mozzarella",
+          "pizza",
+          "sauce",
+          "tomato",
+          "waterBottle",
+          "wheat"
+        ],
+        "inputProducts": [
+          "coffee",
+          "coffeeBag",
+          "egg",
+          "flour",
+          "milk",
+          "sauce",
+          "tomato",
+          "wheat"
+        ],
+        "paymentCount": 44518,
+        "paidPads": 124,
+        "routeTimeouts": 0,
+        "lastMission": null,
+        "lastGoal": null
+      }
+    },
+    "format": true,
+    "pythonFormat": true,
+    "chineseFunctionComments": true,
+    "types": true,
+    "note": "修复仅为测试使用 import.meta.url 定位源码；未重复自然长测，不宣称修复后 npm run verify 再次完整 exit 0。364项与此前352项存在重叠，不相加。"
+  },
+  "build": {
+    "status": "passed",
+    "log": "/tmp/minimart-editor-v2-final-build.log",
+    "logSha256": "798f709f69680a0e5da40ca59cf686d70b8e3379823ffc03c6cf9ff6c5c18e83"
+  },
+  "originalPreservation": "v2-original-preservation.json",
+  "nativeEditor": "v2-acceptance.json",
+  "browser": "v2-browser-build-proof.json",
+  "previousV1Verification": {
+    "baseCommit": "b0bf382e6d24ed0aa4c5268ad7eb13932f84fa56",
+    "finalVerify": {
+      "status": "passed",
+      "command": "npm run verify",
+      "tests": 285,
+      "passed": 285,
+      "failed": 0,
+      "log": "/tmp/minimart-unlock-final-verify.log",
+      "logSha256": "35e46da27ee641239d887211d549b4e92188f46ab96206c7b17c2d64538b32a1"
+    },
+    "previousFullVerify": {
+      "status": "passed",
+      "tests": 275,
+      "log": "/tmp/minimart-unlock-verify.log"
+    },
+    "build": {
+      "status": "passed",
+      "command": "./scripts/build.command",
+      "log": "/tmp/minimart-unlock-final-build.log",
+      "logSha256": "798f709f69680a0e5da40ca59cf686d70b8e3379823ffc03c6cf9ff6c5c18e83"
+    },
+    "originalSourcesUnchanged": {
+      "cocos-first/assets/scenes/Store01_Classic.scene": true,
+      "cocos-first/assets/scenes/Store01_Big.scene": true,
+      "cocos-first/assets/scripts/level/LevelDefaults.ts": true,
+      "cocos-first/assets/scripts/runtime/ClassicTutorialCamera.ts": true,
+      "cocos-first/assets/scripts/runtime/UnlockCameraDirector.ts": true
+    },
+    "nativeEditor": {
+      "applyThreeEdges": true,
+      "oneMenuUndoRestoresFullSnapshot": true,
+      "oneMenuRedoRestoresAppliedSnapshot": true,
+      "runtimeConsumesActualCompiledEditorDefinition": true,
+      "originalRestoredThroughEditorTemplate": true,
+      "bigReadOnly": true,
+      "simulationDoesNotWriteScene": true
+    },
+    "browser": {
+      "sourcePreviewReady": true,
+      "experimentalSaveKeyOnly": true,
+      "automaticDriverDisabled": true,
+      "sourceAndBuildViewportVerified": true,
+      "testTabsClosed": true,
+      "deviceMetricsOverrideCleared": true,
+      "builtPackageOriginalOrderAndIsolatedSlotVerified": true
+    },
+    "sourceCommitAtVerification": "b0bf382e6d24ed0aa4c5268ad7eb13932f84fa56"
+  }
+}

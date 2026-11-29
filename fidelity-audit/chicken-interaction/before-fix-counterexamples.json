@@ -1,0 +1,265 @@
+{
+  "note": "隔离启用单鸡舍，以原盒边角向外0.5且仍在玩家半径1接触范围的可走点复现；不修改产出或经济。",
+  "rows": [
+    {
+      "id": "chicken1",
+      "dataset": "mm",
+      "side": "input",
+      "oldPoint": {
+        "x": -5.5929,
+        "z": -21.1404
+      },
+      "originalCenter": {
+        "x": -10.752685077764662,
+        "z": -24.871327350686013
+      },
+      "point": {
+        "x": -16.88229560981368,
+        "z": -18.26815864519821
+      },
+      "walkable": true,
+      "distanceToOldPoint": 11.64904389360406,
+      "oldActionPresent": false,
+      "sourceColliderId": 18837
+    },
+    {
+      "id": "chicken1",
+      "dataset": "mm",
+      "side": "output",
+      "oldPoint": {
+        "x": -14.5429,
+        "z": -29.8587
+      },
+      "originalCenter": {
+        "x": -14.717901831658724,
+        "z": -25.323167127456603
+      },
+      "point": {
+        "x": -18.04084371095114,
+        "z": -19.322476086215218
+      },
+      "walkable": true,
+      "distanceToOldPoint": 11.101694670922674,
+      "oldActionPresent": false,
+      "sourceColliderId": 18833
+    },
+    {
+      "id": "chicken2",
+      "dataset": "mm",
+      "side": "input",
+      "oldPoint": {
+        "x": -9.04,
+        "z": -30.74
+      },
+      "originalCenter": {
+        "x": -13.473492622375488,
+        "z": -35.310224533081055
+      },
+      "point": {
+        "x": -20.65664016750528,
+        "z": -29.87181247536539
+      },
+      "walkable": true,
+      "distanceToOldPoint": 11.649037658074091,
+      "oldActionPresent": false,
+      "sourceColliderId": 18891
+    },
+    {
+      "id": "chicken2",
+      "dataset": "mm",
+      "side": "output",
+      "oldPoint": {
+        "x": -16.34,
+        "z": -40.88
+      },
+      "originalCenter": {
+        "x": -17.30000018195727,
+        "z": -36.4437752366066
+      },
+      "point": {
+        "x": -21.614499400331088,
+        "z": -31.111297731015668
+      },
+      "walkable": true,
+      "distanceToOldPoint": 11.101706532968375,
+      "oldActionPresent": false,
+      "sourceColliderId": 18895
+    },
+    {
+      "id": "Animal_Chicken",
+      "dataset": "mm/big-store1",
+      "side": "input",
+      "oldPoint": {
+        "x": -51.41419625523378,
+        "y": 0.650000061839819,
+        "z": -48.04210886032297
+      },
+      "originalCenter": {
+        "x": -55.29019655829964,
+        "z": -53.09378501282432
+      },
+      "point": {
+        "x": -55.29019655829964,
+        "z": -53.09378501282432
+      },
+      "walkable": true,
+      "distanceToOldPoint": 6.367323637064279,
+      "oldActionPresent": false,
+      "sourceColliderId": 29945
+    },
+    {
+      "id": "Animal_Chicken",
+      "dataset": "mm/big-store1",
+      "side": "output",
+      "oldPoint": {
+        "x": -57.494257280156184,
+        "y": 0.650000061839819,
+        "z": -58.957349017119064
+      },
+      "originalCenter": {
+        "x": -58.96018345526046,
+        "z": -54.661682393548794
+      },
+      "point": {
+        "x": -55.29041343504459,
+        "z": -48.8665955320824
+      },
+      "walkable": true,
+      "distanceToOldPoint": 10.328612374826342,
+      "oldActionPresent": false,
+      "sourceColliderId": 29941
+    },
+    {
+      "id": "Animal_Chicken4",
+      "dataset": "mm/big-store1",
+      "side": "input",
+      "oldPoint": {
+        "x": -52.68400425670092,
+        "y": 0.650000061839819,
+        "z": -86.68815720637
+      },
+      "originalCenter": {
+        "x": -58.206406202179934,
+        "z": -89.857682030947
+      },
+      "point": {
+        "x": -58.206406202179934,
+        "z": -89.857682030947
+      },
+      "walkable": true,
+      "distanceToOldPoint": 6.36732368118979,
+      "oldActionPresent": false,
+      "sourceColliderId": 30209
+    },
+    {
+      "id": "Animal_Chicken4",
+      "dataset": "mm/big-store1",
+      "side": "output",
+      "oldPoint": {
+        "x": -62.49844790429997,
+        "y": 0.650000061839819,
+        "z": -94.42031768293909
+      },
+      "originalCenter": {
+        "x": -63.45155925243462,
+        "z": -89.04234191038346
+      },
+      "point": {
+        "x": -63.45155925243462,
+        "z": -89.04234191038346
+      },
+      "walkable": true,
+      "distanceToOldPoint": 5.461780355537777,
+      "oldActionPresent": false,
+      "sourceColliderId": 30214
+    },
+    {
+      "id": "Animal_Chicken3",
+      "dataset": "mm/big-store1",
+      "side": "input",
+      "oldPoint": {
+        "x": -50.58400530574267,
+        "y": 0.650000061839819,
+        "z": -73.27815735895788
+      },
+      "originalCenter": {
+        "x": -56.10640725122168,
+        "z": -76.4476821835349
+      },
+      "point": {
+        "x": -56.10640725122168,
+        "z": -76.4476821835349
+      },
+      "walkable": true,
+      "distanceToOldPoint": 6.36732368118979,
+      "oldActionPresent": false,
+      "sourceColliderId": 30210
+    },
+    {
+      "id": "Animal_Chicken3",
+      "dataset": "mm/big-store1",
+      "side": "output",
+      "oldPoint": {
+        "x": -60.39844895334172,
+        "y": 0.650000061839819,
+        "z": -81.01031783552698
+      },
+      "originalCenter": {
+        "x": -61.35156030147637,
+        "z": -75.63234206297135
+      },
+      "point": {
+        "x": -61.35156030147637,
+        "z": -75.63234206297135
+      },
+      "walkable": true,
+      "distanceToOldPoint": 5.461780355537777,
+      "oldActionPresent": false,
+      "sourceColliderId": 30215
+    },
+    {
+      "id": "Animal_Chicken2",
+      "dataset": "mm/big-store1",
+      "side": "input",
+      "oldPoint": {
+        "x": -48.307436807182604,
+        "y": 0.650000061839819,
+        "z": -61.2593718930586
+      },
+      "originalCenter": {
+        "x": -53.10159808778874,
+        "z": -65.4496975391663
+      },
+      "point": {
+        "x": -53.10159808778874,
+        "z": -65.4496975391663
+      },
+      "walkable": true,
+      "distanceToOldPoint": 6.367323723896163,
+      "oldActionPresent": false,
+      "sourceColliderId": 30208
+    },
+    {
+      "id": "Animal_Chicken2",
+      "dataset": "mm/big-store1",
+      "side": "output",
+      "oldPoint": {
+        "x": -56.41624017313631,
+        "y": 0.650000061839819,
+        "z": -70.76499747581813
+      },
+      "originalCenter": {
+        "x": -58.36331848862354,
+        "z": -65.66145177093429
+      },
+      "point": {
+        "x": -58.36331848862354,
+        "z": -65.66145177093429
+      },
+      "walkable": true,
+      "distanceToOldPoint": 5.462352307246294,
+      "oldActionPresent": false,
+      "sourceColliderId": 30222
+    }
+  ]
+}

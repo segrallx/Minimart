@@ -1,0 +1,246 @@
+{
+  "setup": {
+    "scene": "store01-classic",
+    "fixture": "isolated browser context; one active native cashier, spawned native customer with a prepared three-item order; direct real service entry, then real Game.update; no natural-playthrough claim",
+    "sourcePrefab": "sharedassets1.assets:24370 BoxController PackagingBox",
+    "meshes": {
+      "open": 502,
+      "closed": 879
+    },
+    "animator": 9316,
+    "closingDuration": 0.6000000238418579,
+    "cashierId": "cashierA",
+    "customerId": "customer1",
+    "sceneType": 1
+  },
+  "frames": [
+    {
+      "phase": "pickup",
+      "timer": 0.20000001788139343,
+      "actorYaw": 3.141591342287608,
+      "actorPosition": {
+        "x": 4.999991476535797,
+        "y": 0,
+        "z": -3.499999999995701
+      },
+      "actorRotation": {
+        "x": 0,
+        "y": 6.556510924937247e-7,
+        "z": 0,
+        "w": 0.9999999999997851
+      },
+      "actorScale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "actorWorldMatrix": [
+        0.9999999999991402,
+        0,
+        -0.0000013113021849871675,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.0000013113021849871675,
+        0,
+        0.9999999999991402,
+        0,
+        4.999991476535797,
+        0,
+        -3.499999999995701,
+        1
+      ],
+      "boxLocalPosition": {
+        "x": 8.269996944493768,
+        "y": 4.914960154323557,
+        "z": 1.1439934700970813
+      },
+      "boxLocalRotation": {
+        "x": 0,
+        "y": -0.1564335661419496,
+        "z": 0,
+        "w": 0.9876884829662196
+      },
+      "boxScale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "boxWorldMatrix": [
+        0.9510570787682245,
+        0,
+        0.3090152632554759,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.3090152632554759,
+        0,
+        0.9510570787682245,
+        0,
+        8.269996944493768,
+        4.914960154323557,
+        1.1439934700970813,
+        1
+      ],
+      "targetWorldPosition": [
+        4.549992915558248,
+        2.15,
+        -1.6399994099100057
+      ],
+      "targetWorldRotation": {
+        "x": 0,
+        "y": 0.7071072448017292,
+        "z": 0,
+        "w": 0.7071063175710619
+      },
+      "authoredScale": null,
+      "mounted": false,
+      "slot": {
+        "sourceTransformId": 11131,
+        "position": [
+          -0.450001,
+          2.15,
+          1.86
+        ],
+        "matrix": [
+          0,
+          0,
+          1,
+          -0.4500008,
+          0,
+          1,
+          0,
+          2.1500001,
+          -1,
+          0,
+          0,
+          1.8600001,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "characterAction": "Idle_Happy_Carry"
+    },
+    {
+      "phase": "payment-wait",
+      "timer": 0.20000001788139343,
+      "actorYaw": 3.141591342287608,
+      "actorPosition": {
+        "x": 4.999991476535797,
+        "y": 0,
+        "z": -3.499999999995701
+      },
+      "actorRotation": {
+        "x": 0,
+        "y": 6.556510924937247e-7,
+        "z": 0,
+        "w": 0.9999999999997851
+      },
+      "actorScale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "actorWorldMatrix": [
+        0.9999999999991402,
+        0,
+        -0.0000013113021849871675,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.0000013113021849871675,
+        0,
+        0.9999999999991402,
+        0,
+        4.999991476535797,
+        0,
+        -3.499999999995701,
+        1
+      ],
+      "boxLocalPosition": {
+        "x": -0.450001,
+        "y": 2.15,
+        "z": 1.86
+      },
+      "boxLocalRotation": {
+        "x": 0,
+        "y": 0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "boxScale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "boxWorldMatrix": [
+        -0.0000013113021847651229,
+        0,
+        -0.9999999999991402,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.9999999999991402,
+        0,
+        -0.0000013113021847651229,
+        0,
+        4.549992915558248,
+        2.15,
+        -1.6399994099100057,
+        1
+      ],
+      "targetWorldPosition": [
+        4.549992915558248,
+        2.15,
+        -1.6399994099100057
+      ],
+      "targetWorldRotation": {
+        "x": 0,
+        "y": 0.7071072448017292,
+        "z": 0,
+        "w": 0.7071063175710619
+      },
+      "authoredScale": null,
+      "mounted": true,
+      "slot": {
+        "sourceTransformId": 11131,
+        "position": [
+          -0.450001,
+          2.15,
+          1.86
+        ],
+        "matrix": [
+          0,
+          0,
+          1,
+          -0.4500008,
+          0,
+          1,
+          0,
+          2.1500001,
+          -1,
+          0,
+          0,
+          1.8600001,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "characterAction": "Idle_Happy_Carry"
+    }
+  ],
+  "errors": [],
+  "failedRequests": []
+}

@@ -1,0 +1,1155 @@
+{
+  "note": "隔离单设施，输入只设对应持物，输出只设现有一件成品；已有生产周期暂置Infinity以排除消费。真实Game.update每帧0.01秒交接，非自然通关、非新构建浏览器记录。",
+  "facilities": 22,
+  "mats": 48,
+  "rows": [
+    {
+      "key": "mm:chicken1:input:25235",
+      "stationId": "chicken1",
+      "dataset": "mm",
+      "role": "input",
+      "product": "tomato",
+      "point": {
+        "x": -16.88229560981368,
+        "z": -18.26815864519821
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "tomato",
+          "from": "player",
+          "to": "chicken1"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm:chicken1:output:25231",
+      "stationId": "chicken1",
+      "dataset": "mm",
+      "role": "output",
+      "product": "egg",
+      "point": {
+        "x": -18.04084371095114,
+        "z": -19.322476086215218
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "egg",
+          "from": "chicken1",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "egg"
+      ]
+    },
+    {
+      "key": "mm:chicken2:input:25574",
+      "stationId": "chicken2",
+      "dataset": "mm",
+      "role": "input",
+      "product": "tomato",
+      "point": {
+        "x": -20.65664016750528,
+        "z": -29.87181247536539
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "tomato",
+          "from": "player",
+          "to": "chicken2"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm:chicken2:output:25578",
+      "stationId": "chicken2",
+      "dataset": "mm",
+      "role": "output",
+      "product": "egg",
+      "point": {
+        "x": -21.614499400331088,
+        "z": -31.111297731015668
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "egg",
+          "from": "chicken2",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "egg"
+      ]
+    },
+    {
+      "key": "mm:cow:input:27070",
+      "stationId": "cow",
+      "dataset": "mm",
+      "role": "input",
+      "product": "wheat",
+      "point": {
+        "x": 86.5939674206288,
+        "z": -29.11949311370817
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "wheat",
+          "from": "player",
+          "to": "cow"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm:cow:output:27071",
+      "stationId": "cow",
+      "dataset": "mm",
+      "role": "output",
+      "product": "milk",
+      "point": {
+        "x": 83.66795764196199,
+        "z": -36.845084686944475
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "milk",
+          "from": "cow",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "milk"
+      ]
+    },
+    {
+      "key": "mm:blender:input:25290",
+      "stationId": "blender",
+      "dataset": "mm",
+      "role": "input",
+      "product": "tomato",
+      "point": {
+        "x": 24.393133044139024,
+        "z": 32.70938112984275
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "tomato",
+          "from": "player",
+          "to": "blender"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm:blender:output:25690",
+      "stationId": "blender",
+      "dataset": "mm",
+      "role": "output",
+      "product": "sauce",
+      "point": {
+        "x": 24.742751900892344,
+        "z": 32.57125375342657
+      },
+      "oldCircleContact": true,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "sauce",
+          "from": "blender",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "sauce"
+      ]
+    },
+    {
+      "key": "mm:mill:input:27405",
+      "stationId": "mill",
+      "dataset": "mm",
+      "role": "input",
+      "product": "wheat",
+      "point": {
+        "x": 41.406866735603366,
+        "z": -11.690619192226979
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "wheat",
+          "from": "player",
+          "to": "mill"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm:mill:output:27411",
+      "stationId": "mill",
+      "dataset": "mm",
+      "role": "output",
+      "product": "flour",
+      "point": {
+        "x": 41.257247877713766,
+        "z": 1.0287463674888406
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "flour",
+          "from": "mill",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "flour"
+      ]
+    },
+    {
+      "key": "mm:oven:input:24664",
+      "stationId": "oven",
+      "dataset": "mm",
+      "role": "input",
+      "product": "flour",
+      "point": {
+        "x": 62.5,
+        "z": 11
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "flour",
+          "from": "player",
+          "to": "oven"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm:oven:input:26752",
+      "stationId": "oven",
+      "dataset": "mm",
+      "role": "input",
+      "product": "egg",
+      "point": {
+        "x": 62.5,
+        "z": 11
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "egg",
+          "from": "player",
+          "to": "oven"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm:oven:output:26751",
+      "stationId": "oven",
+      "dataset": "mm",
+      "role": "output",
+      "product": "bread",
+      "point": {
+        "x": 71.5,
+        "z": 17.5
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "bread",
+          "from": "oven",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "bread"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Machine_ButterChurner:input:39035",
+      "stationId": "Machine_ButterChurner",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "milk",
+      "point": {
+        "x": 79.80686063208775,
+        "z": -50.85062047015057
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "milk",
+          "from": "player",
+          "to": "Machine_ButterChurner"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Machine_ButterChurner:output:39039",
+      "stationId": "Machine_ButterChurner",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "butter",
+      "point": {
+        "x": 79.89999389648438,
+        "z": -43.560001373291016
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "butter",
+          "from": "Machine_ButterChurner",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "butter"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Machine_Oven_Tabletop:input:38733",
+      "stationId": "Machine_Oven_Tabletop",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "flour",
+      "point": {
+        "x": 48.3699951171875,
+        "z": -29.730003356933594
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "flour",
+          "from": "player",
+          "to": "Machine_Oven_Tabletop"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Machine_Oven_Tabletop:input:41574",
+      "stationId": "Machine_Oven_Tabletop",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "egg",
+      "point": {
+        "x": 48.3699951171875,
+        "z": -29.730003356933594
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "egg",
+          "from": "player",
+          "to": "Machine_Oven_Tabletop"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Machine_Oven_Tabletop:output:41576",
+      "stationId": "Machine_Oven_Tabletop",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "bread",
+      "point": {
+        "x": 57.3699951171875,
+        "z": -23.230003356933594
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "bread",
+          "from": "Machine_Oven_Tabletop",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "bread"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken:input:39438",
+      "stationId": "Animal_Chicken",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "tomato",
+      "point": {
+        "x": -55.29019655829964,
+        "z": -53.09378501282432
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "tomato",
+          "from": "player",
+          "to": "Animal_Chicken"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken:output:39434",
+      "stationId": "Animal_Chicken",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "egg",
+      "point": {
+        "x": -55.29041343504459,
+        "z": -48.8665955320824
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "egg",
+          "from": "Animal_Chicken",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "egg"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Machine_KetchupMaker:input:41672",
+      "stationId": "Machine_KetchupMaker",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "tomato",
+      "point": {
+        "x": 18.817246728752103,
+        "z": -27.887203416927907
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "tomato",
+          "from": "player",
+          "to": "Machine_KetchupMaker"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Machine_KetchupMaker:output:43839",
+      "stationId": "Machine_KetchupMaker",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "ketchup",
+      "point": {
+        "x": 25.48136134206923,
+        "z": -17.16783785721209
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "ketchup",
+          "from": "Machine_KetchupMaker",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "ketchup"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken4:input:39982",
+      "stationId": "Animal_Chicken4",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "tomato",
+      "point": {
+        "x": -58.206406202179934,
+        "z": -89.857682030947
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "tomato",
+          "from": "player",
+          "to": "Animal_Chicken4"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken4:output:39987",
+      "stationId": "Animal_Chicken4",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "egg",
+      "point": {
+        "x": -63.45155925243462,
+        "z": -89.04234191038346
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "egg",
+          "from": "Animal_Chicken4",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "egg"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken3:input:39983",
+      "stationId": "Animal_Chicken3",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "tomato",
+      "point": {
+        "x": -56.10640725122168,
+        "z": -76.4476821835349
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "tomato",
+          "from": "player",
+          "to": "Animal_Chicken3"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken3:output:39988",
+      "stationId": "Animal_Chicken3",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "egg",
+      "point": {
+        "x": -61.35156030147637,
+        "z": -75.63234206297135
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "egg",
+          "from": "Animal_Chicken3",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "egg"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken2:input:39981",
+      "stationId": "Animal_Chicken2",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "tomato",
+      "point": {
+        "x": -53.10159808778874,
+        "z": -65.4496975391663
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "tomato",
+          "from": "player",
+          "to": "Animal_Chicken2"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken2:output:39995",
+      "stationId": "Animal_Chicken2",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "egg",
+      "point": {
+        "x": -58.36331848862354,
+        "z": -65.66145177093429
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "egg",
+          "from": "Animal_Chicken2",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "egg"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Machine_LatteMachine:input:40676",
+      "stationId": "Machine_LatteMachine",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "coffeeBag",
+      "point": {
+        "x": 107.78720993339059,
+        "z": -48.11360618739842
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "coffeeBag",
+          "from": "player",
+          "to": "Machine_LatteMachine"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Machine_LatteMachine:input:43807",
+      "stationId": "Machine_LatteMachine",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "milk",
+      "point": {
+        "x": 107.78720993339059,
+        "z": -48.11360618739842
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "milk",
+          "from": "player",
+          "to": "Machine_LatteMachine"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Machine_LatteMachine:output:43805",
+      "stationId": "Machine_LatteMachine",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "coffeeCup",
+      "point": {
+        "x": 107.83999633789062,
+        "z": -42.88999938964844
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "coffeeCup",
+          "from": "Machine_LatteMachine",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "coffeeCup"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Machine_CoffeeGrinder:input:41843",
+      "stationId": "Machine_CoffeeGrinder",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "coffee",
+      "point": {
+        "x": 102.6168688737909,
+        "z": -28.590623652086556
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "coffee",
+          "from": "player",
+          "to": "Machine_CoffeeGrinder"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Machine_CoffeeGrinder:output:43578",
+      "stationId": "Machine_CoffeeGrinder",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "coffeeBag",
+      "point": {
+        "x": 102.91000324487675,
+        "z": -23.300004616379482
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "coffeeBag",
+          "from": "Machine_CoffeeGrinder",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "coffeeBag"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Machine_PizzaOven:input:41100",
+      "stationId": "Machine_PizzaOven",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "sauce",
+      "point": {
+        "x": -111.24278503120902,
+        "z": -25.85873100429295
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "sauce",
+          "from": "player",
+          "to": "Machine_PizzaOven"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Machine_PizzaOven:input:44133",
+      "stationId": "Machine_PizzaOven",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "flour",
+      "point": {
+        "x": -111.24278503120902,
+        "z": -25.85873100429295
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "flour",
+          "from": "player",
+          "to": "Machine_PizzaOven"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Machine_PizzaOven:output:44129",
+      "stationId": "Machine_PizzaOven",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "pizza",
+      "point": {
+        "x": -111.18999862670898,
+        "z": -20.63512420654297
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "pizza",
+          "from": "Machine_PizzaOven",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "pizza"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Animal_Cow:input:41973",
+      "stationId": "Animal_Cow",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "wheat",
+      "point": {
+        "x": 52.60350236693131,
+        "z": -74.25658000580391
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "wheat",
+          "from": "player",
+          "to": "Animal_Cow"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Animal_Cow:output:41974",
+      "stationId": "Animal_Cow",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "milk",
+      "point": {
+        "x": 56.878158912092886,
+        "z": -74.34591629775531
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "milk",
+          "from": "Animal_Cow",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "milk"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Animal_Cow03:input:41971",
+      "stationId": "Animal_Cow03",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "wheat",
+      "point": {
+        "x": 43.93657454179473,
+        "z": -82.05364055075853
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "wheat",
+          "from": "player",
+          "to": "Animal_Cow03"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Animal_Cow03:output:41972",
+      "stationId": "Animal_Cow03",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "milk",
+      "point": {
+        "x": 51.563678657391996,
+        "z": -75.20216165452317
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "milk",
+          "from": "Animal_Cow03",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "milk"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Animal_Cow02:input:41969",
+      "stationId": "Animal_Cow02",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "wheat",
+      "point": {
+        "x": 60.65541628197495,
+        "z": -91.33947311446227
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "wheat",
+          "from": "player",
+          "to": "Animal_Cow02"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Animal_Cow02:output:41970",
+      "stationId": "Animal_Cow02",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "milk",
+      "point": {
+        "x": 56.45385161628991,
+        "z": -82.00074998391136
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "milk",
+          "from": "Animal_Cow02",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "milk"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Machine_WheatMill:input:42434",
+      "stationId": "Machine_WheatMill",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "wheat",
+      "point": {
+        "x": 33.156866735603366,
+        "z": -4.910619936092947
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "wheat",
+          "from": "player",
+          "to": "Machine_WheatMill"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Machine_WheatMill:output:42445",
+      "stationId": "Machine_WheatMill",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "flour",
+      "point": {
+        "x": 33.25,
+        "z": 2.3799991607666016
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "flour",
+          "from": "Machine_WheatMill",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "flour"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Machine_Mozzarella:input:42446",
+      "stationId": "Machine_Mozzarella",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "milk",
+      "point": {
+        "x": 80.006872839119,
+        "z": -29.91062184344158
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "milk",
+          "from": "player",
+          "to": "Machine_Mozzarella"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Machine_Mozzarella:output:42436",
+      "stationId": "Machine_Mozzarella",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "mozzarella",
+      "point": {
+        "x": 80.10000610351562,
+        "z": -22.62000274658203
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "mozzarella",
+          "from": "Machine_Mozzarella",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "mozzarella"
+      ]
+    },
+    {
+      "key": "mm/big-store1:Machine_Blender:input:39504",
+      "stationId": "Machine_Blender",
+      "dataset": "mm/big-store1",
+      "role": "input",
+      "product": "tomato",
+      "point": {
+        "x": 40.84313020965859,
+        "z": -5.81061955462322
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "time": 0.05,
+          "product": "tomato",
+          "from": "player",
+          "to": "Machine_Blender"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "key": "mm/big-store1:Machine_Blender:output:40123",
+      "stationId": "Machine_Blender",
+      "dataset": "mm/big-store1",
+      "role": "output",
+      "product": "sauce",
+      "point": {
+        "x": 47.707244825955954,
+        "z": 4.9087460050926
+      },
+      "oldCircleContact": false,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "time": 0.05,
+          "product": "sauce",
+          "from": "Machine_Blender",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "sauce"
+      ]
+    }
+  ]
+}

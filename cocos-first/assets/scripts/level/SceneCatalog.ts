@@ -8,6 +8,43 @@ export interface ReconstructionScene {
   qaHistoryKey: string;
 }
 
+export interface ReconstructionSaveSlot {
+  saveKey: string;
+  qaHistoryKey: string;
+  automaticRun: boolean;
+  unlockEditor: boolean;
+}
+
+/** 编排试玩按场景、方案和单次试玩隔离，既不触碰正式档也不启动自动通关。 */
+export function reconstructionSaveSlot(
+  scene: ReconstructionScene,
+  search: string,
+): ReconstructionSaveSlot {
+  const params = new URLSearchParams(search);
+
+  if (params.get('qaSlot') === 'unlock-editor') {
+    const plan = encodeURIComponent(params.get('plan') || 'draft');
+    const run = encodeURIComponent(params.get('run') || 'manual');
+    const suffix = `:unlock-editor:${plan}:${run}`;
+
+    return {
+      saveKey: scene.saveKey + suffix,
+      qaHistoryKey: scene.qaHistoryKey + suffix,
+      automaticRun: false,
+      unlockEditor: true,
+    };
+  }
+
+  const automaticRun = params.get('qaSlot') === 'full-run';
+
+  return {
+    saveKey: automaticRun ? scene.qaSaveKey : scene.saveKey,
+    qaHistoryKey: scene.qaHistoryKey,
+    automaticRun,
+    unlockEditor: false,
+  };
+}
+
 /** 场景入口只记录身份与存档隔离；经营、地形和资源内容仍由对应 Editor 场景提供。 */
 export const SCENE_CATALOG: readonly ReconstructionScene[] = [
   {

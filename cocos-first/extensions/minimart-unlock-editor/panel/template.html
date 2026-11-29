@@ -1,0 +1,155 @@
+<div id="app" class="unlock-editor">
+  <header class="app-header">
+    <div class="heading">
+      <span class="eyebrow">MINIMART · CREATOR</span>
+      <h1>解锁编排</h1>
+      <p id="scene-label">读取当前场景中的地贴，调整出现条件并逐步推演。</p>
+    </div>
+    <div class="header-state">
+      <span id="mode-badge" class="badge">尚未读取</span>
+      <span id="draft-state" class="muted">草稿只在此面板中编辑</span>
+    </div>
+  </header>
+  <div class="toolbar" aria-label="场景与草稿操作">
+    <button data-action="load" id="load-button">读取当前场景</button>
+    <button data-action="apply" id="apply-button" class="primary" disabled>应用草稿</button>
+    <button data-action="save" id="save-button" disabled>保存场景</button>
+    <button data-action="preview" id="preview-button" disabled>保存并新档试玩</button>
+    <button data-action="original" id="original-button" class="quiet" disabled>恢复原版方案</button>
+    <button data-action="discard" id="discard-button" class="quiet" disabled>放弃草稿</button>
+    <span class="toolbar-help">应用可在 Creator 中一次撤销；保存后写入场景文件。</span>
+  </div>
+  <div id="notice" class="notice" role="status" aria-live="polite" tabindex="-1">
+    正在读取当前场景…
+  </div>
+  <main class="workspace">
+    <aside class="pad-sidebar" aria-label="地贴列表">
+      <div class="sidebar-heading">
+        <h2>地贴</h2>
+        <span id="pad-count" class="count">0</span>
+      </div>
+      <label class="field-label" for="pad-search">搜索名称或 ID</label>
+      <input id="pad-search" type="search" placeholder="例如：番茄、收银员" autocomplete="off" />
+      <label class="field-label" for="pad-filter">类型</label>
+      <select id="pad-filter">
+        <option value="all">全部地贴</option>
+        <option value="build">建造与扩地</option>
+        <option value="hire">招聘</option>
+      </select>
+      <div id="pad-list" class="pad-list" role="list" aria-label="可选择地贴"></div>
+      <p class="sidebar-footnote">点击名称查看条件。地贴身份与解锁设施保持绑定。</p>
+    </aside>
+    <section class="graph-section" aria-label="编排画布">
+      <div class="workspace-tabs" role="tablist" aria-label="编排内容">
+        <button
+          data-action="show-view"
+          data-view="graph"
+          id="graph-view-tab"
+          role="tab"
+          aria-selected="true"
+        >
+          解锁关系图
+        </button>
+        <button
+          data-action="show-view"
+          data-view="progression"
+          id="progression-view-tab"
+          role="tab"
+          aria-selected="false"
+        >
+          教程与镜头
+        </button>
+      </div>
+      <div id="unlock-graph" class="graph-body">
+        <div class="graph-toolbar">
+          <div class="view-switch" aria-label="工作模式">
+            <button data-action="edit-mode" id="edit-mode-button" aria-pressed="true">编排</button>
+            <button data-action="simulate-mode" id="simulate-mode-button" aria-pressed="false">
+              推演
+            </button>
+          </div>
+          <div class="graph-view-actions">
+            <button data-action="zoom-out" aria-label="缩小关系图">−</button>
+            <span id="zoom-label" class="zoom-label">80%</span>
+            <button data-action="zoom-in" aria-label="放大关系图">＋</button>
+            <button data-action="fit">总览</button>
+            <button data-action="focus">定位选中</button>
+            <button data-action="auto-layout" id="auto-layout-button">自动排列</button>
+          </div>
+        </div>
+        <div class="connection-toolbar" aria-label="鼠标连线">
+          <label for="connection-kind">新增连线</label>
+          <select id="connection-kind">
+            <option value="all">全部前置（AND）</option>
+            <option value="any">任一前置（OR）</option>
+          </select>
+          <button data-action="disconnect-edge" id="disconnect-button" disabled>
+            断开选中连线
+          </button>
+          <span id="connection-status">从输出端口拖到目标输入端口</span>
+        </div>
+        <div class="graph-legend">
+          <span><i class="line-sample"></i>全部前置</span>
+          <span><i class="line-sample any"></i>任一前置</span>
+          <span id="crossing-count">交叉 0</span>
+          <span id="simulation-summary" class="simulation-summary">连线表示完成后的出现条件</span>
+          <button data-action="reset-simulation" id="reset-simulation-button" class="quiet" hidden>
+            重置推演
+          </button>
+        </div>
+        <div id="graph-viewport" class="graph-viewport" tabindex="0" aria-label="可滚动解锁关系图">
+          <div id="graph-space" class="graph-space">
+            <div id="graph-canvas" class="graph-canvas">
+              <svg
+                id="graph-edges"
+                class="graph-edges"
+                role="group"
+                aria-label="可选择的前置连线"
+              ></svg>
+              <div id="graph-nodes" class="graph-nodes"></div>
+            </div>
+          </div>
+          <div id="graph-empty" class="graph-empty">
+            <strong>当前还没有关系图</strong>
+            <span>读取 Creator 中打开的关卡场景后，即可查看全部地贴。</span>
+          </div>
+        </div>
+        <div class="graph-footnote" id="graph-footnote">
+          滚轮缩放；按住中键拖动画布；左键拖节点保存图位置；端口间连线，Delete 断开。
+        </div>
+      </div>
+      <div
+        id="progression-panel"
+        data-role="progression"
+        class="progression-container"
+        hidden
+      ></div>
+    </section>
+    <aside id="inspector" class="inspector" aria-label="选中地贴属性"></aside>
+  </main>
+  <section class="review" aria-label="校验与改动对比">
+    <div class="review-tabs" role="tablist" aria-label="检查内容">
+      <button data-action="review-tab" data-tab="changes" role="tab" aria-selected="true">
+        改动 <span id="changes-count">0</span>
+      </button>
+      <button data-action="review-tab" data-tab="checks" role="tab" aria-selected="false">
+        配置检查 <span id="checks-count">0</span>
+      </button>
+      <button data-action="review-tab" data-tab="impacts" role="tab" aria-selected="false">
+        联动复核 <span id="impacts-count">0</span>
+      </button>
+      <span class="review-help">未应用的草稿不会改变游戏。</span>
+    </div>
+    <div id="review-content" class="review-content" role="tabpanel" tabindex="0"></div>
+  </section>
+  <dialog id="confirm-dialog" class="confirm-dialog">
+    <form method="dialog">
+      <h2 id="confirm-title">确认操作</h2>
+      <p id="confirm-description"></p>
+      <div class="dialog-actions">
+        <button value="cancel">返回</button>
+        <button value="confirm" class="primary">继续</button>
+      </div>
+    </form>
+  </dialog>
+</div>

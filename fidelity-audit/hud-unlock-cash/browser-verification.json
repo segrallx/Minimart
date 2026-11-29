@@ -1,0 +1,222 @@
+{
+  "kind": "当前源码实际Hud+Game+MiniMart.action/save的独立DOM集成验收；未声称Cocos已重构建",
+  "errors": [],
+  "results": [
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "scene": "classic",
+      "before": {
+        "amount": 130,
+        "money": 7,
+        "earned": 0,
+        "stages": [
+          "cashierA",
+          "tomatoShelf",
+          "tomato1",
+          "tomato2",
+          "eggShelf",
+          "chicken1",
+          "sauceShelf",
+          "blender"
+        ],
+        "hired": [
+          "shelfA"
+        ]
+      },
+      "after": {
+        "money": 137,
+        "earned": 0,
+        "stages": [
+          "cashierA",
+          "tomatoShelf",
+          "tomato1",
+          "tomato2",
+          "eggShelf",
+          "chicken1",
+          "sauceShelf",
+          "blender"
+        ],
+        "hired": [
+          "shelfA"
+        ],
+        "saved": 137,
+        "text": "137",
+        "toast": "现金 +130（当前地贴余款）",
+        "bodyInputs": 0
+      },
+      "button": {
+        "x": 760,
+        "y": 14,
+        "width": 70,
+        "height": 44
+      },
+      "empty": {
+        "money": 267,
+        "toast": "当前没有待解锁地贴"
+      }
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "scene": "big",
+      "before": {
+        "amount": 40,
+        "money": 7,
+        "earned": 0,
+        "stages": [
+          "Mat_Activate_CashierDesk",
+          "Mat_Activate_Shelf02_Tomato",
+          "Mat_Activate_Plant_Tomato",
+          "Mat_Activate_Plant_Tomato2",
+          "Mat_Activate_Shelf03_Egg_Small",
+          "Mat_Activate_Animal_Chicken"
+        ],
+        "hired": [
+          "Mat_Activate__Worker_Cashier_Section_1"
+        ]
+      },
+      "after": {
+        "money": 47,
+        "earned": 0,
+        "stages": [
+          "Mat_Activate_CashierDesk",
+          "Mat_Activate_Shelf02_Tomato",
+          "Mat_Activate_Plant_Tomato",
+          "Mat_Activate_Plant_Tomato2",
+          "Mat_Activate_Shelf03_Egg_Small",
+          "Mat_Activate_Animal_Chicken"
+        ],
+        "hired": [
+          "Mat_Activate__Worker_Cashier_Section_1"
+        ],
+        "saved": 47,
+        "text": "47",
+        "toast": "现金 +40（当前地贴余款）",
+        "bodyInputs": 0
+      },
+      "button": {
+        "x": 760,
+        "y": 14,
+        "width": 70,
+        "height": 44
+      },
+      "empty": {
+        "money": 87,
+        "toast": "当前没有待解锁地贴"
+      }
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "scene": "classic",
+      "before": {
+        "amount": 130,
+        "money": 7,
+        "earned": 0,
+        "stages": [
+          "cashierA",
+          "tomatoShelf",
+          "tomato1",
+          "tomato2",
+          "eggShelf",
+          "chicken1",
+          "sauceShelf",
+          "blender"
+        ],
+        "hired": [
+          "shelfA"
+        ]
+      },
+      "after": {
+        "money": 137,
+        "earned": 0,
+        "stages": [
+          "cashierA",
+          "tomatoShelf",
+          "tomato1",
+          "tomato2",
+          "eggShelf",
+          "chicken1",
+          "sauceShelf",
+          "blender"
+        ],
+        "hired": [
+          "shelfA"
+        ],
+        "saved": 137,
+        "text": "137",
+        "toast": "现金 +130（当前地贴余款）",
+        "bodyInputs": 0
+      },
+      "button": {
+        "x": 305,
+        "y": 9,
+        "width": 61,
+        "height": 44
+      },
+      "empty": {
+        "money": 267,
+        "toast": "当前没有待解锁地贴"
+      }
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "scene": "big",
+      "before": {
+        "amount": 40,
+        "money": 7,
+        "earned": 0,
+        "stages": [
+          "Mat_Activate_CashierDesk",
+          "Mat_Activate_Shelf02_Tomato",
+          "Mat_Activate_Plant_Tomato",
+          "Mat_Activate_Plant_Tomato2",
+          "Mat_Activate_Shelf03_Egg_Small",
+          "Mat_Activate_Animal_Chicken"
+        ],
+        "hired": [
+          "Mat_Activate__Worker_Cashier_Section_1"
+        ]
+      },
+      "after": {
+        "money": 47,
+        "earned": 0,
+        "stages": [
+          "Mat_Activate_CashierDesk",
+          "Mat_Activate_Shelf02_Tomato",
+          "Mat_Activate_Plant_Tomato",
+          "Mat_Activate_Plant_Tomato2",
+          "Mat_Activate_Shelf03_Egg_Small",
+          "Mat_Activate_Animal_Chicken"
+        ],
+        "hired": [
+          "Mat_Activate__Worker_Cashier_Section_1"
+        ],
+        "saved": 47,
+        "text": "47",
+        "toast": "现金 +40（当前地贴余款）",
+        "bodyInputs": 0
+      },
+      "button": {
+        "x": 305,
+        "y": 9,
+        "width": 61,
+        "height": 44
+      },
+      "empty": {
+        "money": 87,
+        "toast": "当前没有待解锁地贴"
+      }
+    }
+  ]
+}

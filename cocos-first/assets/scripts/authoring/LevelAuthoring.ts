@@ -8,6 +8,9 @@ import { UnlockPadAuthoring, UnlockPadKind } from './UnlockPadAuthoring';
 import { SpawnMarker, SpawnRole } from './SpawnMarker';
 import { ObstacleAuthoring } from './ObstacleAuthoring';
 import { buildDefaultLevel } from './LevelEditorBuilder';
+import { buildUnlockEditorMetadata } from './UnlockEditorMetadata';
+import { validateProgressionPlan } from '../runtime/ProgressionPlan';
+import type { AuthoredProgressionPlan } from '../runtime/ProgressionPlan';
 
 const { ccclass, property, menu, executeInEditMode } = _decorator;
 
@@ -32,6 +35,12 @@ export class LevelAuthoring extends Component {
     tooltip: '普通第一店为 mm；Big 第一店为 mm/big-store1，各自模型、交互槽与进度相互独立。',
   })
   datasetRoot = 'mm';
+
+  @property({ visible: false })
+  progressionPlanJson = '';
+
+  @property({ visible: false })
+  editorLayoutJson = '';
 
   @property({
     type: Camera,
@@ -86,6 +95,39 @@ export class LevelAuthoring extends Component {
     return this.baseDefinition
       ? JSON.parse(JSON.stringify(this.baseDefinition.json))
       : createDefaultLevelDefinition();
+  }
+
+  /** 空字符串保留原版入口；无效 JSON 明确报错，避免悄悄回退后保存错误方案。 */
+  getProgressionPlan(): AuthoredProgressionPlan | null {
+    if (!this.progressionPlanJson.trim()) return null;
+
+    return JSON.parse(this.progressionPlanJson);
+  }
+
+  /** 图上坐标仅用于编排面板，不参与设施、地贴或游戏相机的世界变换。 */
+  getEditorLayout(): { positions: Record<string, { x: number; y: number }> } {
+    return this.editorLayoutJson.trim() ? JSON.parse(this.editorLayoutJson) : { positions: {} };
+  }
+
+  /** 提供解锁面板所需的真实关联，读取未保存的顾客激活标记而不编译或修改场景。 */
+  getUnlockEditorMetadata() {
+    const defaults = this.getDefaultDefinition();
+
+    const slots = this.node.getComponentsInChildren(SpawnMarker).filter(
+      /** 只检查首次顾客的开锁条件，现金和普通补位入口不属于此关系图。 */
+      (marker) => marker.role === SpawnRole.InitialCustomer,
+    );
+
+    return buildUnlockEditorMetadata(
+      defaults,
+      this.datasetRoot,
+      slots.length
+        ? slots.map(
+            /** 采用当前 Inspector 值，避免在作者调整客流入口后仍提示旧关联。 */
+            (marker) => ({ id: marker.markerId, stage: marker.activationStage }),
+          )
+        : undefined,
+    );
   }
 
   /** 按唯一设施 ID 查找可编辑父节点，供渲染层复用。 */
@@ -279,6 +321,16 @@ export class LevelAuthoring extends Component {
     for (const key of edges.keys())
       if (!reachable.has(key)) errors.push(`解锁链循环或无法从开局到达：${key}`);
 
+    try {
+      const plan = this.getProgressionPlan();
+
+      if (plan && this.datasetRoot !== 'mm') errors.push('当前店铺不支持自定义教程镜头方案');
+
+      errors.push(...validateProgressionPlan(plan, this.getDefaultDefinition()));
+    } catch (error) {
+      errors.push(`教程镜头方案读取失败：${String(error)}`);
+    }
+
     return errors;
   }
 
@@ -347,6 +399,7 @@ export class LevelAuthoring extends Component {
       ...(this.baseDefinition ? defaults : {}),
       id: this.levelId,
       datasetRoot: this.datasetRoot,
+      ...(this.datasetRoot === 'mm' ? { progressionPlan: this.getProgressionPlan() } : {}),
       stages: pads
         .filter(
           /** 筛选建造地贴。 */

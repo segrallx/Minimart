@@ -1,0 +1,1379 @@
+{
+  "sourceVersion": "My Mini Mart APK1.89.5，level1/level21",
+  "coordinateNote": "Unity原始世界坐标（与经营逻辑X/Z同向），Editor增量输入transformLogicalPoint；用于Creator渲染时才反Z。",
+  "playerPhysicalRadius": 1,
+  "playerCapsules": {
+    "level1": 19593,
+    "level21": 31787
+  },
+  "facilities": [
+    {
+      "scene": "level1",
+      "dataset": "mm",
+      "id": "chicken1",
+      "sourceRootTransformId": 10495,
+      "sourceRootPath": "/PROGRESS MANAGER/Animal_Chicken",
+      "rootPositionUnity": [
+        -11.107187271118164,
+        0.10000002384185791,
+        -25.00152015686035
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9848068913354666,
+        0.0,
+        -0.17365411080284332,
+        -11.107187271118164,
+        0.0,
+        1.0,
+        0.0,
+        0.10000002384185791,
+        0.17365411080284332,
+        0.0,
+        -0.9848068913354666,
+        -25.00152015686035,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "input": [
+        {
+          "sourceTransformId": 10494,
+          "sourceColliderId": 18837,
+          "sourceComponentIds": [
+            25235
+          ],
+          "sourcePath": "/PROGRESS MANAGER/Animal_Chicken/Mat_Input_Gray",
+          "parentPath": "/PROGRESS MANAGER/Animal_Chicken",
+          "shape": "BoxCollider",
+          "originalSize": {
+            "x": 13.569023132324219,
+            "y": 8.0,
+            "z": 10.27320384979248
+          },
+          "originalCenter": {
+            "x": 2.173492431640625,
+            "y": 2.0,
+            "z": -0.1897754669189453
+          },
+          "horizontalCornersUnity": [
+            [
+              -3.179259293247007,
+              2.100000023841858,
+              -20.99092470025466
+            ],
+            [
+              -16.542126782650257,
+              2.100000023841858,
+              -18.634608053747687
+            ],
+            [
+              -18.326110862282317,
+              2.100000023841858,
+              -28.751730001117366
+            ],
+            [
+              -4.963243372879067,
+              2.100000023841858,
+              -31.10804664762434
+            ]
+          ],
+          "centerWorldUnity": [
+            -10.752685077764662,
+            2.100000023841858,
+            -24.871327350686013
+          ],
+          "worldMatrixUnityRowMajor": [
+            -0.9848068913354666,
+            0.0,
+            -0.17365411080284332,
+            -8.645170042779498,
+            0.0,
+            1.0,
+            0.0,
+            0.10000002384185791,
+            0.17365411080284332,
+            0.0,
+            -0.9848068913354666,
+            -25.43565543386746,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rawCollider": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2087
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 13.569023132324219,
+              "y": 8.0,
+              "z": 10.27320384979248
+            },
+            "m_Center": {
+              "x": 2.173492431640625,
+              "y": 2.0,
+              "z": -0.1897754669189453
+            }
+          },
+          "activeSelf": true,
+          "activeHierarchy": true
+        }
+      ],
+      "output": [
+        {
+          "sourceTransformId": 10488,
+          "sourceColliderId": 18833,
+          "sourceComponentIds": [
+            25231
+          ],
+          "sourcePath": "/PROGRESS MANAGER/Animal_Chicken/Mat_Output (1)",
+          "parentPath": "/PROGRESS MANAGER/Animal_Chicken",
+          "shape": "BoxCollider",
+          "originalSize": {
+            "x": 8.0,
+            "y": 8.0,
+            "z": 9.887548446655273
+          },
+          "originalCenter": {
+            "x": -8.77759376294307e-09,
+            "y": 1.9999903440475464,
+            "z": 0.9437752366065979
+          },
+          "horizontalCornersUnity": [
+            [
+              -9.92016754955488,
+              2.0999903678894043,
+              -21.149120646328274
+            ],
+            [
+              -17.798622680238612,
+              2.0999903678894043,
+              -19.75988775990553
+            ],
+            [
+              -19.515636113762568,
+              2.0999903678894043,
+              -29.49721360858493
+            ],
+            [
+              -11.637180983078835,
+              2.0999903678894043,
+              -30.886446495007675
+            ]
+          ],
+          "centerWorldUnity": [
+            -14.717901831658724,
+            2.0999903678894043,
+            -25.323167127456603
+          ],
+          "worldMatrixUnityRowMajor": [
+            -0.9848068913354666,
+            0.0,
+            -0.17365411080284332,
+            -14.554011390792297,
+            0.0,
+            1.0,
+            0.0,
+            0.10000002384185791,
+            0.17365411080284332,
+            0.0,
+            -0.9848068913354666,
+            -24.3937307690504,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rawCollider": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2081
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 8.0,
+              "y": 8.0,
+              "z": 9.887548446655273
+            },
+            "m_Center": {
+              "x": -8.77759376294307e-09,
+              "y": 1.9999903440475464,
+              "z": 0.9437752366065979
+            }
+          },
+          "activeSelf": true,
+          "activeHierarchy": true
+        }
+      ]
+    },
+    {
+      "scene": "level1",
+      "dataset": "mm",
+      "id": "chicken2",
+      "sourceRootTransformId": 11087,
+      "sourceRootPath": "/PROGRESS MANAGER/Animal_Chicken2",
+      "rootPositionUnity": [
+        -13.800000190734863,
+        0.10000002384185791,
+        -35.5
+      ],
+      "worldMatrixUnityRowMajor": [
+        -1.0,
+        0.0,
+        0.0,
+        -13.800000190734863,
+        0.0,
+        1.0,
+        0.0,
+        0.10000002384185791,
+        0.0,
+        0.0,
+        -1.0,
+        -35.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "input": [
+        {
+          "sourceTransformId": 11092,
+          "sourceColliderId": 18891,
+          "sourceComponentIds": [
+            25574
+          ],
+          "sourcePath": "/PROGRESS MANAGER/Animal_Chicken2/Mat_Input_Gray",
+          "parentPath": "/PROGRESS MANAGER/Animal_Chicken2",
+          "shape": "BoxCollider",
+          "originalSize": {
+            "x": 13.569023132324219,
+            "y": 8.0,
+            "z": 10.27320384979248
+          },
+          "originalCenter": {
+            "x": 2.173492431640625,
+            "y": 2.0,
+            "z": -0.1897754669189453
+          },
+          "horizontalCornersUnity": [
+            [
+              -6.688981056213379,
+              2.100000023841858,
+              -30.173622608184814
+            ],
+            [
+              -20.258004188537598,
+              2.100000023841858,
+              -30.173622608184814
+            ],
+            [
+              -20.258004188537598,
+              2.100000023841858,
+              -40.446826457977295
+            ],
+            [
+              -6.688981056213379,
+              2.100000023841858,
+              -40.446826457977295
+            ]
+          ],
+          "centerWorldUnity": [
+            -13.473492622375488,
+            2.100000023841858,
+            -35.310224533081055
+          ],
+          "worldMatrixUnityRowMajor": [
+            -1.0,
+            0.0,
+            0.0,
+            -11.300000190734863,
+            0.0,
+            1.0,
+            0.0,
+            0.10000002384185791,
+            0.0,
+            0.0,
+            -1.0,
+            -35.5,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rawCollider": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2790
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 13.569023132324219,
+              "y": 8.0,
+              "z": 10.27320384979248
+            },
+            "m_Center": {
+              "x": 2.173492431640625,
+              "y": 2.0,
+              "z": -0.1897754669189453
+            }
+          },
+          "activeSelf": true,
+          "activeHierarchy": true
+        }
+      ],
+      "output": [
+        {
+          "sourceTransformId": 11099,
+          "sourceColliderId": 18895,
+          "sourceComponentIds": [
+            25578
+          ],
+          "sourcePath": "/PROGRESS MANAGER/Animal_Chicken2/Mat_Output (1)",
+          "parentPath": "/PROGRESS MANAGER/Animal_Chicken2",
+          "shape": "BoxCollider",
+          "originalSize": {
+            "x": 8.0,
+            "y": 8.0,
+            "z": 9.887548446655273
+          },
+          "originalCenter": {
+            "x": -8.77759376294307e-09,
+            "y": 1.9999903440475464,
+            "z": 0.9437752366065979
+          },
+          "horizontalCornersUnity": [
+            [
+              -13.30000018195727,
+              2.0999903678894043,
+              -31.50000101327896
+            ],
+            [
+              -21.30000018195727,
+              2.0999903678894043,
+              -31.50000101327896
+            ],
+            [
+              -21.30000018195727,
+              2.0999903678894043,
+              -41.387549459934235
+            ],
+            [
+              -13.30000018195727,
+              2.0999903678894043,
+              -41.387549459934235
+            ]
+          ],
+          "centerWorldUnity": [
+            -17.30000018195727,
+            2.0999903678894043,
+            -36.4437752366066
+          ],
+          "worldMatrixUnityRowMajor": [
+            -1.0,
+            0.0,
+            0.0,
+            -17.300000190734863,
+            0.0,
+            1.0,
+            0.0,
+            0.10000002384185791,
+            0.0,
+            0.0,
+            -1.0,
+            -35.5,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rawCollider": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2797
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 8.0,
+              "y": 8.0,
+              "z": 9.887548446655273
+            },
+            "m_Center": {
+              "x": -8.77759376294307e-09,
+              "y": 1.9999903440475464,
+              "z": 0.9437752366065979
+            }
+          },
+          "activeSelf": true,
+          "activeHierarchy": true
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Animal_Chicken",
+      "sourceRootTransformId": 16458,
+      "sourceRootPath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken",
+      "rootPositionUnity": [
+        -55.59260177612305,
+        0.650000061839819,
+        -53.31999969482422
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9933086666563966,
+        0.0,
+        0.11549216509751226,
+        -55.59260177612305,
+        0.0,
+        1.0,
+        0.0,
+        0.650000061839819,
+        -0.11549216509751226,
+        0.0,
+        -0.9933086666563966,
+        -53.31999969482422,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "input": [
+        {
+          "sourceTransformId": 16457,
+          "sourceColliderId": 29945,
+          "sourceComponentIds": [
+            39438
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken/Mat_Input_Gray",
+          "parentPath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken",
+          "shape": "BoxCollider",
+          "originalSize": {
+            "x": 13.569023132324219,
+            "y": 8.0,
+            "z": 10.27320384979248
+          },
+          "originalCenter": {
+            "x": 2.173492431640625,
+            "y": 2.0,
+            "z": -0.1897754669189453
+          },
+          "horizontalCornersUnity": [
+            [
+              -49.14431969815057,
+              2.650000061839819,
+              -47.20799587375578
+            ],
+            [
+              -62.62254797354934,
+              2.650000061839819,
+              -48.77511173356613
+            ],
+            [
+              -61.43607341844871,
+              2.650000061839819,
+              -58.979574151892855
+            ],
+            [
+              -47.95784514304994,
+              2.650000061839819,
+              -57.412458292082505
+            ]
+          ],
+          "centerWorldUnity": [
+            -55.29019655829964,
+            2.650000061839819,
+            -53.09378501282432
+          ],
+          "worldMatrixUnityRowMajor": [
+            -0.9933086666563966,
+            0.0,
+            0.11549216509751226,
+            -53.10933010948206,
+            0.0,
+            1.0,
+            0.0,
+            0.650000061839819,
+            -0.11549216509751226,
+            0.0,
+            -0.9933086666563966,
+            -53.03126928208044,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rawCollider": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 3023
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 13.569023132324219,
+              "y": 8.0,
+              "z": 10.27320384979248
+            },
+            "m_Center": {
+              "x": 2.173492431640625,
+              "y": 2.0,
+              "z": -0.1897754669189453
+            }
+          },
+          "activeSelf": true,
+          "activeHierarchy": true
+        }
+      ],
+      "output": [
+        {
+          "sourceTransformId": 16451,
+          "sourceColliderId": 29941,
+          "sourceComponentIds": [
+            39434
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken/Mat_Output (1)",
+          "parentPath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken",
+          "shape": "BoxCollider",
+          "originalSize": {
+            "x": 8.0,
+            "y": 8.0,
+            "z": 9.887548446655273
+          },
+          "originalCenter": {
+            "x": -8.77759376294307e-09,
+            "y": 1.9999903440475464,
+            "z": 0.9437752366065979
+          },
+          "horizontalCornersUnity": [
+            [
+              -55.55791597744026,
+              2.6499904058873653,
+              -49.28901995113491
+            ],
+            [
+              -63.50438531069143,
+              2.6499904058873653,
+              -50.21295727191501
+            ],
+            [
+              -62.36245093308067,
+              2.6499904058873653,
+              -60.034344835962685
+            ],
+            [
+              -54.4159815998295,
+              2.6499904058873653,
+              -59.11040751518259
+            ]
+          ],
+          "centerWorldUnity": [
+            -58.96018345526046,
+            2.6499904058873653,
+            -54.661682393548794
+          ],
+          "worldMatrixUnityRowMajor": [
+            -0.9933086666563966,
+            0.0,
+            0.11549216509751226,
+            -59.06918210942044,
+            0.0,
+            1.0,
+            0.0,
+            0.650000061839819,
+            -0.11549216509751226,
+            0.0,
+            -0.9933086666563966,
+            -53.724222272665514,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rawCollider": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 3017
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 8.0,
+              "y": 8.0,
+              "z": 9.887548446655273
+            },
+            "m_Center": {
+              "x": -8.77759376294307e-09,
+              "y": 1.9999903440475464,
+              "z": 0.9437752366065979
+            }
+          },
+          "activeSelf": true,
+          "activeHierarchy": true
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Animal_Chicken4",
+      "sourceRootTransformId": 17531,
+      "sourceRootPath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken4",
+      "rootPositionUnity": [
+        -58.57260179519653,
+        0.650000061839819,
+        -89.95000076293945
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9611808833474313,
+        0.0,
+        -0.27591954266500984,
+        -58.57260179519653,
+        0.0,
+        1.0,
+        0.0,
+        0.650000061839819,
+        0.27591954266500984,
+        0.0,
+        -0.9611808833474313,
+        -89.95000076293945,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "input": [
+        {
+          "sourceTransformId": 17549,
+          "sourceColliderId": 30209,
+          "sourceComponentIds": [
+            39982
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken4/Mat_Input_Gray",
+          "parentPath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken4",
+          "shape": "BoxCollider",
+          "originalSize": {
+            "x": 13.569023132324219,
+            "y": 8.0,
+            "z": 10.27320384979248
+          },
+          "originalCenter": {
+            "x": 2.173492431640625,
+            "y": 2.0,
+            "z": -0.1897754669189453
+          },
+          "horizontalCornersUnity": [
+            [
+              -50.2679745279658,
+              2.650000061839819,
+              -86.79245778391204
+            ],
+            [
+              -63.31026016845492,
+              2.650000061839819,
+              -83.04849912683021
+            ],
+            [
+              -66.14483787639408,
+              2.650000061839819,
+              -92.92290627798198
+            ],
+            [
+              -53.10255223590495,
+              2.650000061839819,
+              -96.66686493506381
+            ]
+          ],
+          "centerWorldUnity": [
+            -58.206406202179934,
+            2.650000061839819,
+            -89.857682030947
+          ],
+          "worldMatrixUnityRowMajor": [
+            -0.9611808833474313,
+            0.0,
+            -0.27591954266500984,
+            -56.16964958682796,
+            0.0,
+            1.0,
+            0.0,
+            0.650000061839819,
+            0.27591954266500984,
+            0.0,
+            -0.9611808833474313,
+            -90.63979961960197,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rawCollider": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4105
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 13.569023132324219,
+              "y": 8.0,
+              "z": 10.27320384979248
+            },
+            "m_Center": {
+              "x": 2.173492431640625,
+              "y": 2.0,
+              "z": -0.1897754669189453
+            }
+          },
+          "activeSelf": true,
+          "activeHierarchy": true
+        }
+      ],
+      "output": [
+        {
+          "sourceTransformId": 17561,
+          "sourceColliderId": 30214,
+          "sourceComponentIds": [
+            39987
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken4/Mat_Output (1)",
+          "parentPath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken4",
+          "shape": "BoxCollider",
+          "originalSize": {
+            "x": 8.0,
+            "y": 8.0,
+            "z": 9.887548446655273
+          },
+          "originalCenter": {
+            "x": -8.77759376294307e-09,
+            "y": 1.9999903440475464,
+            "z": 0.9437752366065979
+          },
+          "horizontalCornersUnity": [
+            [
+              -58.24275179630527,
+              2.6499904058873653,
+              -85.39415880599518
+            ],
+            [
+              -65.93219886308472,
+              2.6499904058873653,
+              -83.1868024646751
+            ],
+            [
+              -68.66036670856397,
+              2.6499904058873653,
+              -92.69052501477174
+            ],
+            [
+              -60.970919641784526,
+              2.6499904058873653,
+              -94.89788135609182
+            ]
+          ],
+          "centerWorldUnity": [
+            -63.45155925243462,
+            2.6499904058873653,
+            -89.04234191038346
+          ],
+          "worldMatrixUnityRowMajor": [
+            -0.9611808833474313,
+            0.0,
+            -0.27591954266500984,
+            -63.191153229208425,
+            0.0,
+            1.0,
+            0.0,
+            0.650000061839819,
+            0.27591954266500984,
+            0.0,
+            -0.9611808833474313,
+            -88.13520319235859,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rawCollider": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4117
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 8.0,
+              "y": 8.0,
+              "z": 9.887548446655273
+            },
+            "m_Center": {
+              "x": -8.77759376294307e-09,
+              "y": 1.9999903440475464,
+              "z": 0.9437752366065979
+            }
+          },
+          "activeSelf": true,
+          "activeHierarchy": true
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Animal_Chicken3",
+      "sourceRootTransformId": 17532,
+      "sourceRootPath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken3",
+      "rootPositionUnity": [
+        -56.47260284423828,
+        0.650000061839819,
+        -76.54000091552734
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9611808833474313,
+        0.0,
+        -0.27591954266500984,
+        -56.47260284423828,
+        0.0,
+        1.0,
+        0.0,
+        0.650000061839819,
+        0.27591954266500984,
+        0.0,
+        -0.9611808833474313,
+        -76.54000091552734,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "input": [
+        {
+          "sourceTransformId": 17550,
+          "sourceColliderId": 30210,
+          "sourceComponentIds": [
+            39983
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken3/Mat_Input_Gray",
+          "parentPath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken3",
+          "shape": "BoxCollider",
+          "originalSize": {
+            "x": 13.569023132324219,
+            "y": 8.0,
+            "z": 10.27320384979248
+          },
+          "originalCenter": {
+            "x": 2.173492431640625,
+            "y": 2.0,
+            "z": -0.1897754669189453
+          },
+          "horizontalCornersUnity": [
+            [
+              -48.167975577007546,
+              2.650000061839819,
+              -73.38245793649993
+            ],
+            [
+              -61.210261217496665,
+              2.650000061839819,
+              -69.6384992794181
+            ],
+            [
+              -64.04483892543583,
+              2.650000061839819,
+              -79.51290643056987
+            ],
+            [
+              -51.0025532849467,
+              2.650000061839819,
+              -83.2568650876517
+            ]
+          ],
+          "centerWorldUnity": [
+            -56.10640725122168,
+            2.650000061839819,
+            -76.4476821835349
+          ],
+          "worldMatrixUnityRowMajor": [
+            -0.9611808833474313,
+            0.0,
+            -0.27591954266500984,
+            -54.069650635869706,
+            0.0,
+            1.0,
+            0.0,
+            0.650000061839819,
+            0.27591954266500984,
+            0.0,
+            -0.9611808833474313,
+            -77.22979977218986,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rawCollider": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4106
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 13.569023132324219,
+              "y": 8.0,
+              "z": 10.27320384979248
+            },
+            "m_Center": {
+              "x": 2.173492431640625,
+              "y": 2.0,
+              "z": -0.1897754669189453
+            }
+          },
+          "activeSelf": true,
+          "activeHierarchy": true
+        }
+      ],
+      "output": [
+        {
+          "sourceTransformId": 17562,
+          "sourceColliderId": 30215,
+          "sourceComponentIds": [
+            39988
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken3/Mat_Output (1)",
+          "parentPath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken3",
+          "shape": "BoxCollider",
+          "originalSize": {
+            "x": 8.0,
+            "y": 8.0,
+            "z": 9.887548446655273
+          },
+          "originalCenter": {
+            "x": -8.77759376294307e-09,
+            "y": 1.9999903440475464,
+            "z": 0.9437752366065979
+          },
+          "horizontalCornersUnity": [
+            [
+              -56.14275284534702,
+              2.6499904058873653,
+              -71.98415895858307
+            ],
+            [
+              -63.83219991212647,
+              2.6499904058873653,
+              -69.77680261726299
+            ],
+            [
+              -66.56036775760572,
+              2.6499904058873653,
+              -79.28052516735963
+            ],
+            [
+              -58.870920690826274,
+              2.6499904058873653,
+              -81.4878815086797
+            ]
+          ],
+          "centerWorldUnity": [
+            -61.35156030147637,
+            2.6499904058873653,
+            -75.63234206297135
+          ],
+          "worldMatrixUnityRowMajor": [
+            -0.9611808833474313,
+            0.0,
+            -0.27591954266500984,
+            -61.09115427825017,
+            0.0,
+            1.0,
+            0.0,
+            0.650000061839819,
+            0.27591954266500984,
+            0.0,
+            -0.9611808833474313,
+            -74.72520334494648,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rawCollider": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4118
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 8.0,
+              "y": 8.0,
+              "z": 9.887548446655273
+            },
+            "m_Center": {
+              "x": -8.77759376294307e-09,
+              "y": 1.9999903440475464,
+              "z": 0.9437752366065979
+            }
+          },
+          "activeSelf": true,
+          "activeHierarchy": true
+        }
+      ]
+    },
+    {
+      "scene": "level21",
+      "dataset": "mm/big-store1",
+      "id": "Animal_Chicken2",
+      "sourceRootTransformId": 17533,
+      "sourceRootPath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken2",
+      "rootPositionUnity": [
+        -53.44260025024414,
+        0.650000061839819,
+        -65.61199188232422
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9966158889151302,
+        0.0,
+        -0.08219993991145813,
+        -53.44260025024414,
+        0.0,
+        1.0,
+        0.0,
+        0.650000061839819,
+        0.08219993991145813,
+        0.0,
+        -0.9966158889151302,
+        -65.61199188232422,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "input": [
+        {
+          "sourceTransformId": 17548,
+          "sourceColliderId": 30208,
+          "sourceComponentIds": [
+            39981
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken2/Mat_Input_Gray",
+          "parentPath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken2",
+          "shape": "BoxCollider",
+          "originalSize": {
+            "x": 13.569023132324219,
+            "y": 8.0,
+            "z": 10.27320384979248
+          },
+          "originalCenter": {
+            "x": 2.173492431640625,
+            "y": 2.0,
+            "z": -0.1897754669189453
+          },
+          "horizontalCornersUnity": [
+            [
+              -45.91781769284756,
+              2.650000061839819,
+              -60.88816488884977
+            ],
+            [
+              -59.44092174357882,
+              2.650000061839819,
+              -59.77279200271553
+            ],
+            [
+              -60.285378482729925,
+              2.650000061839819,
+              -70.0112301894828
+            ],
+            [
+              -46.762274431998655,
+              2.650000061839819,
+              -71.12660307561704
+            ]
+          ],
+          "centerWorldUnity": [
+            -53.10159808778874,
+            2.650000061839819,
+            -65.4496975391663
+          ],
+          "worldMatrixUnityRowMajor": [
+            -0.9966158889151302,
+            0.0,
+            -0.08219993991145813,
+            -50.951060527956315,
+            0.0,
+            1.0,
+            0.0,
+            0.650000061839819,
+            0.08219993991145813,
+            0.0,
+            -0.9966158889151302,
+            -65.81749173210287,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rawCollider": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4104
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 13.569023132324219,
+              "y": 8.0,
+              "z": 10.27320384979248
+            },
+            "m_Center": {
+              "x": 2.173492431640625,
+              "y": 2.0,
+              "z": -0.1897754669189453
+            }
+          },
+          "activeSelf": true,
+          "activeHierarchy": true
+        }
+      ],
+      "output": [
+        {
+          "sourceTransformId": 17569,
+          "sourceColliderId": 30222,
+          "sourceComponentIds": [
+            39995
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken2/Mat_Output (1)",
+          "parentPath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken2",
+          "shape": "BoxCollider",
+          "originalSize": {
+            "x": 8.0,
+            "y": 8.0,
+            "z": 9.887548446655273
+          },
+          "originalCenter": {
+            "x": -8.77759376294307e-09,
+            "y": 1.9999903440475464,
+            "z": 0.9437752366065979
+          },
+          "horizontalCornersUnity": [
+            [
+              -53.97047698886967,
+              2.6499904058873653,
+              -61.06320758840274
+            ],
+            [
+              -61.94340410019071,
+              2.6499904058873653,
+              -60.405608069111075
+            ],
+            [
+              -62.756159988377405,
+              2.6499904058873653,
+              -70.25969595346584
+            ],
+            [
+              -54.78323287705636,
+              2.6499904058873653,
+              -70.9172954727575
+            ]
+          ],
+          "centerWorldUnity": [
+            -58.36331848862354,
+            2.6499904058873653,
+            -65.66145177093429
+          ],
+          "worldMatrixUnityRowMajor": [
+            -0.9966158889151302,
+            0.0,
+            -0.08219993991145813,
+            -58.285740229632445,
+            0.0,
+            1.0,
+            0.0,
+            0.650000061839819,
+            0.08219993991145813,
+            0.0,
+            -0.9966158889151302,
+            -64.720870373846,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rawCollider": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4125
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 8.0,
+              "y": 8.0,
+              "z": 9.887548446655273
+            },
+            "m_Center": {
+              "x": -8.77759376294307e-09,
+              "y": 1.9999903440475464,
+              "z": 0.9437752366065979
+            }
+          },
+          "activeSelf": true,
+          "activeHierarchy": true
+        }
+      ]
+    }
+  ]
+}

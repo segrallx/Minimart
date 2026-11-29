@@ -1,0 +1,140 @@
+{
+  "版本": "APK 1.89.5 ARM64，Unity level1/level21",
+  "文件校验": {
+    "work/native/lib/arm64-v8a/libil2cpp.so": "cc1f53c9e3f45c6b7a1b2744fef99b7a86487b451e240f5497438d1fd24a6707",
+    "work/native/assets/bin/Data/Managed/Metadata/global-metadata.dat": "d75a1395987d2c0edec6aede6372dce1e3bfccc8858594559ddb08d62ff59b0d"
+  },
+  "证据索引": {
+    "6舍12盒": "chicken-trigger-geometry.json",
+    "原组件与工厂slot/mat引用": "all-factory-links.json",
+    "原方法逐指令": "input-output-native.json",
+    "字段偏移": "native-fields.json",
+    "原玩家0.05参数": "../harvest/player-pickup-serialized.json",
+    "22设施48触发形状（44Box+4Capsule）": "all-factory-trigger-geometry.json",
+    "4牛舍原胶囊": "cow-input-capsules.json"
+  },
+  "原几何": {
+    "玩家半径": 1,
+    "玩家胶囊": {
+      "level1": 19593,
+      "level21": 31787
+    },
+    "输入盒本地size": [
+      13.569023132324219,
+      8,
+      10.27320384979248
+    ],
+    "输出盒本地size": [
+      8,
+      8,
+      9.887548446655273
+    ],
+    "结论": "输入与输出分别求原旋转盒与玩家半径1胶囊接触，不能使用workerSlot或input/outputPoint的5.2圆代替。",
+    "父级": "全部6舍Mat_Input_Gray/Mat_Output (1)为Animal_Chicken*根直接子节点，不挂鸡骨骼；商品InputSlots/OutputSlots为各自Mat的子节点。FactoryInputSlot/DummySpawnPos是生产移动锚点，WorkerSlot/InputWorkerSlot是员工站位，都不是玩家触发盒。"
+  },
+  "输入状态机": [
+    {
+      "规则": "输入层10进入时检查MatController.CanBeInteracted，将当前Mat存入输入列表末尾，不直接投料也不清共享时钟。",
+      "原地址": "0x209aab0-0x209adb0"
+    },
+    {
+      "规则": "Human.Update在isOnInputMat时共享inputClock0x128 += deltaTime，即使空背包/不匹配/满输入也推进；>=dropOffRate(.05)时若carryingCount>=1则调用DropOff，随后无论成功与否清时钟0。",
+      "原地址": "0x209c4fc-0x209c578"
+    },
+    {
+      "规则": "一个输入区退出只移除该项；仍有其它输入区时不清clock。最后一个输入区退出清isOnInputMat和clock0x128（指令先x19+=0xd0，再写+0x58）。",
+      "原地址": "0x209ae30-0x209af38"
+    },
+    {
+      "规则": "DropOff先检查isPickingUpAnimating0x101，真则直接return；这次Update仍会清inputClock。该标记只阻止输入，不阻止下一件输出pickup。",
+      "原地址": "0x20a73fc-0x20a7400"
+    },
+    {
+      "规则": "DropOff外层背包对象索引0起，内层输入进入顺序索引0起；MatInput.CheckSlot要求objectType相等且objectTypeReq-currentProgress>0，首个匹配投1件。原PickUp插入背包列表index0，故背包最新对象先试；不要求所有背包同类。",
+      "原地址": [
+        "0x20a7448-0x20a7518",
+        "0x208bed0-0x208bef8",
+        "0x209b448-0x209b45c"
+      ]
+    },
+    {
+      "规则": "ReceiveInput同步预占slot并把currentProgress0x40加1，容量判断立即纳入飞行中商品；飞行落点后AfterReceiveInput通知工厂NewInputNotification，才进入可生产原料计数。",
+      "原地址": [
+        "0x208b804-0x208b924",
+        "0x208c2f4-0x208c370",
+        "0x207e810-0x207e844"
+      ]
+    },
+    {
+      "规则": "controlTakenAway或追贼模式时Human.Update在输入/输出前return，两个clock都冻结；触发接触列表仍由物理事件更新。",
+      "原地址": "0x209c4c0-0x209c4fc"
+    }
+  ],
+  "输出状态机": [
+    {
+      "规则": "与此前番茄相同，所有输出共用clock0x130；输出区存在即推进，满背包/空数组时继续累积，成功取得1件才清0。",
+      "原地址": "0x209c7a8-0x209c7dc、0x209ca88"
+    },
+    {
+      "规则": "输出进入顺序遍历，空输出继续找；GetObject读该Mat.myObjectList末尾，RemoveLastObject同步删除再调用PickUp，因此多人不会在飞行中重复取同一枚蛋。",
+      "原地址": [
+        "0x209c91c-0x209ca74",
+        "0x208db14",
+        "0x208da98"
+      ]
+    },
+    {
+      "规则": "PickUp仅容量与isDroppingOffObjects同步标志阻塞；不要求空手、不要求同商品、不因上一件仍在吸附动画而阻止下一件。",
+      "原地址": "0x209e0b8-0x209e0dc"
+    },
+    {
+      "规则": "单输出区退出不清共享clock，最后全部离开才清0x130；成熟蛋加入列表后原地站着即可取，不需走出去再入。",
+      "原地址": "0x209b17c-0x209b1d8"
+    }
+  ],
+  "原动画与等待": {
+    "当前两店商品吸附输入门禁": {
+      "时长": 0.15000000596046448,
+      "常量地址": "0xbab684",
+      "入口": "0x209312c",
+      "完成": "0x2092988清Player0x101",
+      "完成delegate编码": "0x60012905->method38018",
+      "并发语义": "每件pickup各有完成回调，任一到期就清共享bool；不能用lastPickup+.15持续后延。"
+    },
+    "未使用枚举17分支": {
+      "时长": 0.4000000059604645,
+      "常量地址": "0xbab80c",
+      "入口": "0x2093028-0x2093098",
+      "边界": "现两店productCatalog不含17。原牛舍输出12，因此牛奶走普通.15，不得误绑.4。"
+    },
+    "输入飞行": {
+      "时长": 0.3499999940395355,
+      "构造常量": "0xb5c4e0=(jumpHeight3,animDuration.35)",
+      "入口": "0x208c384；ReceivingAnimation0x208b92c",
+      "边界": "可见普通输入完成回调通知工厂；不可见ReceivingAnimation分支直接完成，不另Invoke延时。"
+    },
+    "鸡蛋生产": {
+      "desiredProductionLength": 2.5,
+      "入输出槽时长": 0.5,
+      "入槽发起": "0x207e3c4-0x207e3d0",
+      "加入可取数组": "0x207e4d4-0x207e4f0",
+      "不可见同样等待": "0x2093988-0x20939cc Invoke(.5)",
+      "连续生产": "已排队原料通常在.5回调中检查有料和空slot后重启，稳态起点约每3.0秒；.5期间若新输入通知到达也可能提前StartProduction，因此不能仅将duration从2.5改成3.0。"
+    }
+  },
+  "当前实现只读偏差": {
+    "ProductionSystem": "duration=2.5未含.5；updateProduction在2.5时stock++、produced、processing=false，下一帧可重启，故蛋提前.5可拿。",
+    "StockRenderer": "直接按station.stock渲染槽，没有produced入槽飞行；ui/ProductPresentation仅商品名称颜色。",
+    "范围": "这是独立的出槽等待/表现差异，尚无证据说明会破坏pickup槽位或资源；本轮触发漏判修复与之分开评估，不改ProductionSystem。"
+  },
+  "复现": {
+    "Unity数据": "/Users/yikangzhuo/Documents/ChatGPT/rok/outputs/拆包项目归档/MyMiniMart/工作资料/全部关卡Unity数据",
+    "步骤": [
+      "UnityPy.Environment.path指向上述目录，load_file(level1/level21)。",
+      "按scene01/scene21-transforms.json parentId递归连乘原localPosition/Quaternion/localScale得到Unity世界矩阵。",
+      "读取各Mat节点BoxCollider的m_Center/m_Size，将center±halfSize(X,Z)四角经矩阵变换。",
+      "用已验证mobile-first-level/typetrees中FactoryInputProduce/FactoryDualInput/MatInput/MatOutput类型树解码all-factory-links原字段。",
+      "按types-native.json方法RVA、offset反汇编ARM64，核native-fields字段偏移。"
+    ]
+  }
+}

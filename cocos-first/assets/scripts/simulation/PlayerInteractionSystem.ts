@@ -1,7 +1,13 @@
-import type { SimulationContext } from './SimulationTypes.ts';
+import type { Point, SimulationContext } from './SimulationTypes.ts';
 import { distance } from './SimulationMath.ts';
 import { transformLogicalPoint } from '../level/LevelDefinition.ts';
 import { HARVEST_PLAYER_RADIUS, NATIVE_HARVEST_AREAS } from './HarvestTriggerData.ts';
+import {
+  NATIVE_INTERACTION_AREAS,
+  type InteractionSide,
+  type NativeInteractionMat,
+} from './InteractionTriggerData.ts';
+import { INTERACTION_TIMING } from '../InteractionPresentation.ts';
 
 /** 独立于渲染器和引擎的玩家移动与站点交互规则。 */
 export class PlayerInteractionSystem {
@@ -9,8 +15,13 @@ export class PlayerInteractionSystem {
   private pickupActor: any = null;
   private pickupClock = 0;
   private outputContacts: string[] = [];
-  private dropAction = '';
-  private harvestAreas = new WeakMap<object, Array<{ x: number; z: number }>>();
+  private inputContacts: string[] = [];
+  private pickupAnimating = false;
+  private pickupCompletions: number[] = [];
+  private triggerAreas = new WeakMap<
+    object,
+    Partial<Record<InteractionSide, NativeInteractionMat[]>>
+  >();
 
   /** 接入共享模拟状态，集中处理玩家移动与站点交互规则。 */
   constructor(game: SimulationContext) {
@@ -24,7 +35,7 @@ export class PlayerInteractionSystem {
     return actor.inventory.length < (actor.capacity ?? game.config.capacity);
   }
 
-  /** 从背包末尾移除一件指定商品，缺货时不修改背包并返回失败。 */
+  /** 模拟背包按旧到新存放，移除末尾匹配件等价于原列表从最新物件开始投料。 */
   takeInventory(actor: any, p: any) {
     const game = this.game;
     const index = actor.inventory.lastIndexOf(p);
@@ -36,40 +47,86 @@ export class PlayerInteractionSystem {
     return true;
   }
 
-  /** 还原原输出盒并随设施编辑矩阵移动，WorkerSlot 只供员工停靠，不能作为玩家触发中心。 */
-  private harvestArea(station: any) {
-    const cached = this.harvestAreas.get(station);
+  /** 按独立 Mat 还原原盒并随设施编辑矩阵移动，双输入不可按设施合并为一个接触区。 */
+  private interactionAreas(station: any, side: InteractionSide) {
+    const cached = this.triggerAreas.get(station) || {};
 
-    if (cached) return cached;
+    if (cached[side]) return cached[side];
 
-    const native = NATIVE_HARVEST_AREAS[station.id];
+    const facility = NATIVE_INTERACTION_AREAS[station.id];
+    const tree = side === 'output' ? NATIVE_HARVEST_AREAS[station.id] : null;
+    const native = facility || tree;
     const dataset = this.game.levelDefinition.datasetRoot || 'mm';
 
     if (!native || native.dataset !== dataset) return null;
 
     const matrix = this.game.levelDefinition.facilityTransforms[station.id];
 
-    const area = native.corners.map(
-      /** 原几何只应用一次设施增量；没有矩阵时兼容独立模拟中直接覆盖的设施坐标。 */ (point) =>
-        matrix
-          ? transformLogicalPoint(matrix, point)
-          : {
-              x: point.x + station.x - native.root.x,
-              z: point.z + station.z - native.root.z,
-            },
+    const mats: readonly NativeInteractionMat[] = facility
+      ? facility[side]
+      : [
+          {
+            contactId: `${dataset}:${station.id}:harvest`,
+            product: station.product,
+            corners: tree.corners,
+          },
+        ];
+
+    const radiusScale = matrix
+      ? Math.max(
+          Math.hypot(matrix[0], matrix[1], matrix[2]),
+          Math.hypot(matrix[8], matrix[9], matrix[10]),
+        )
+      : 1;
+
+    const areas = mats.map(
+      /** 每个已核对Mat分别保留原组件标识和接受商品，编辑增量只应用一次。 */ (mat) => ({
+        ...mat,
+        capsule:
+          'capsule' in mat && mat.capsule
+            ? {
+                start: matrix
+                  ? transformLogicalPoint(matrix, mat.capsule.start)
+                  : {
+                      ...mat.capsule.start,
+                      x: mat.capsule.start.x + station.x - native.root.x,
+                      z: mat.capsule.start.z + station.z - native.root.z,
+                    },
+                end: matrix
+                  ? transformLogicalPoint(matrix, mat.capsule.end)
+                  : {
+                      ...mat.capsule.end,
+                      x: mat.capsule.end.x + station.x - native.root.x,
+                      z: mat.capsule.end.z + station.z - native.root.z,
+                    },
+                radius: mat.capsule.radius * radiusScale,
+              }
+            : undefined,
+        corners: mat.corners.map(
+          /** 没有编辑矩阵时兼容独立模拟直接移动设施根；员工站位不影响真实盒。 */ (point) =>
+            matrix
+              ? transformLogicalPoint(matrix, point)
+              : {
+                  x: point.x + station.x - native.root.x,
+                  z: point.z + station.z - native.root.z,
+                },
+        ),
+      }),
     );
 
-    this.harvestAreas.set(station, area);
+    cached[side] = areas;
+    this.triggerAreas.set(station, cached);
 
-    return area;
+    return areas;
   }
 
-  /** 按旋转盒与玩家胶囊的水平接触判定番茄采集，原角落和边界都不能被中心圆漏掉。 */
-  private withinHarvestTrigger(actor: any, station: any): boolean {
-    const area = this.harvestArea(station);
+  /** 保留采集验收读取原番茄盒的入口，实际判定统一走独立 Mat 几何。 */
+  private harvestArea(station: any) {
+    return this.interactionAreas(station, 'output')?.[0]?.corners || null;
+  }
 
-    if (!area) return distance(actor, station.usePoint) <= this.game.config.interactRange;
-
+  /** 用旋转盒与玩家半径1胶囊的水平接触判定，严格保留原角落和边界。 */
+  private withinArea(actor: any, area: NativeInteractionMat['corners']) {
     let positive = false;
     let negative = false;
     let distanceSquared = Infinity;
@@ -103,39 +160,201 @@ export class PlayerInteractionSystem {
     );
   }
 
-  /** 维持原输出区的进入顺序；单区离开不清计时，全部离开或重开才重置。 */
-  private pickupActions(actor: any, actions: any[]): any[] {
-    if (this.pickupActor !== actor) {
-      this.pickupActor = actor;
-      this.outputContacts = [];
-      this.pickupClock = 0;
-      this.dropAction = '';
-      this.game._actionClock = 0;
+  /** 牛舍输入原为竖直胶囊，投影后按轴段与玩家胶囊接触，不能把空角点当作无效盒。 */
+  private withinMat(actor: any, mat: NativeInteractionMat) {
+    if (!mat.capsule) return this.withinArea(actor, mat.corners);
+
+    const { start, end, radius } = mat.capsule;
+    const dx = end.x - start.x;
+    const dz = end.z - start.z;
+    const lengthSquared = dx * dx + dz * dz;
+
+    const t = lengthSquared
+      ? Math.max(
+          0,
+          Math.min(1, ((actor.x - start.x) * dx + (actor.z - start.z) * dz) / lengthSquared),
+        )
+      : 0;
+
+    return (
+      (actor.x - start.x - t * dx) ** 2 + (actor.z - start.z - t * dz) ** 2 <=
+      (radius + HARVEST_PLAYER_RADIUS) ** 2 + 1e-8
+    );
+  }
+
+  /** 返回当前真实接触的独立 Mat；尚无原盒证据的货架、配送和自建设施沿用既有交互点。 */
+  private contactTriggers(actor: any, station: any, side: InteractionSide, point: any) {
+    const areas = this.interactionAreas(station, side);
+
+    if (areas)
+      return areas.filter(
+        /** 原工厂已核对盒之外不可退回中心圆，否则会从盒外向错误输入投料。 */ (area) =>
+          this.withinMat(actor, area),
+      );
+
+    return distance(actor, point) <= this.game.config.interactRange
+      ? [{ contactId: `${station.id}:${side}`, product: undefined, corners: [] }]
+      : [];
+  }
+
+  /** 给普通导航选原 Mat 内可走的停留点；只查询几何与导航，不移动玩家或放宽触发盒。 */
+  navigationPoint(
+    station: any,
+    side: InteractionSide,
+    preferred?: Point,
+    product?: string,
+  ): Point | null {
+    const game = this.game;
+
+    preferred ||= side === 'input' ? station.inputPoint : station.outputPoint || station.usePoint;
+    const areas = this.interactionAreas(station, side);
+
+    const accepts = /** 导航投影之后仍需接触正确商品的原Mat，不能仅检查附近存在其他操作。 */ (
+      point: Point,
+    ) =>
+      game.isWalkable(point.x, point.z) &&
+      (areas
+        ? areas.some(
+            /** 双输入分别检查绑定商品；空输入或满料不影响几何有效性。 */ (area) =>
+              (!product || area.product === product) && this.withinMat(point, area),
+          )
+        : distance(point, preferred) <= game.config.interactRange);
+
+    const projected = game._nearestFree(preferred);
+
+    if (accepts(projected)) return projected;
+
+    let best: Point | null = null;
+    let bestDistance = Infinity;
+
+    for (const area of areas || []) {
+      if (product && area.product !== product) continue;
+
+      const candidates: Point[] = [];
+
+      if (area.capsule) {
+        const { start, end } = area.capsule;
+
+        candidates.push(start, end, { x: (start.x + end.x) / 2, z: (start.z + end.z) / 2 });
+      } else {
+        let x = 0;
+        let z = 0;
+
+        for (let index = 0; index < area.corners.length; index++) {
+          const a = area.corners[index];
+          const b = area.corners[(index + 1) % area.corners.length];
+
+          x += a.x;
+          z += a.z;
+          candidates.push(a, { x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 });
+        }
+
+        if (area.corners.length)
+          candidates.push({ x: x / area.corners.length, z: z / area.corners.length });
+      }
+
+      for (const candidate of candidates) {
+        const point = game._nearestFree(candidate);
+        const travel = distance(point, preferred);
+
+        if (accepts(point) && travel < bestDistance) {
+          best = point;
+          bestDistance = travel;
+        }
+      }
     }
 
-    const outputs = actions.filter(
-      /** 缺货或满背包的输出区仍保持接触，库存恢复后不再额外等待一次首件冷却。 */ (action) =>
-        action.kind === 'harvest' || action.kind === 'output',
+    return best;
+  }
+
+  /** 重开后清理接触与回调；锁控期间不调用本方法，现有输入输出计时保持冻结。 */
+  private resetActor(actor: any) {
+    if (this.pickupActor === actor) return;
+
+    this.pickupActor = actor;
+    this.outputContacts = [];
+    this.inputContacts = [];
+    this.pickupClock = 0;
+    this.pickupAnimating = false;
+    this.pickupCompletions = [];
+    this.game._actionClock = 0;
+  }
+
+  /** 保持每类原 Mat 的进入次序，空手、满槽和空输出也属于有效接触。 */
+  private contactActions(actions: any[], side: InteractionSide): any[] {
+    const matching = actions.filter(
+      /** 输入包括货架及配方原料，输出包括农田及加工成品。 */ (action) =>
+        side === 'input'
+          ? action.kind === 'stock' || action.kind === 'input'
+          : action.kind === 'harvest' || action.kind === 'output',
     );
 
-    this.outputContacts = this.outputContacts.filter(
-      /** 仅移除已离开的输出，保留仍重叠的其他输出的原进入次序。 */ (id) =>
-        outputs.some(
-          /** 按稳定设施标识判断当前接触，避免距离排序改写进入顺序。 */ (action) =>
-            action.s.id === id,
+    const previous = side === 'input' ? this.inputContacts : this.outputContacts;
+
+    const contacts = previous.filter(
+      /** 单区离开只移除该区，不清其他重叠 Mat 的共享计时。 */ (id) =>
+        matching.some(
+          /** 按原独立Mat标识保留进入顺序，双输入不能按设施合并。 */ (action) =>
+            action.contactId === id,
         ),
     );
 
-    for (const action of outputs)
-      if (!this.outputContacts.includes(action.s.id)) this.outputContacts.push(action.s.id);
+    for (const action of matching)
+      if (!contacts.includes(action.contactId)) contacts.push(action.contactId);
 
-    if (!this.outputContacts.length) this.pickupClock = 0;
+    if (side === 'input') {
+      this.inputContacts = contacts;
 
-    return this.outputContacts.map(
-      /** 从当前帧可用性读取原进入区，空树会被后续选择跳过而不阻挡其他成熟树。 */ (id) =>
-        outputs.find(
-          /** 定位本帧同一个输出区的实时库存与容量条件。 */ (action) => action.s.id === id,
-        ),
+      if (!contacts.length) this.game._actionClock = 0;
+    } else {
+      this.outputContacts = contacts;
+
+      if (!contacts.length) this.pickupClock = 0;
+    }
+
+    return contacts.map(
+      /** 重新取得当前帧条件，避免缓存的满包或空槽状态阻止后续有效交接。 */ (id) =>
+        matching.find(/** 读取同一个 Mat 的实时可用性。 */ (action) => action.contactId === id),
+    );
+  }
+
+  /** 原列表最新件在首位，模拟数组最新件在末尾；逆序后再按输入进入列表选首个可接收区。 */
+  private dropoffAction(actor: any, inputs: any[]) {
+    for (let index = actor.inventory.length - 1; index >= 0; index--) {
+      const product = actor.inventory[index];
+
+      for (const action of inputs) {
+        const station = action.s;
+
+        if (action.acceptedProduct && action.acceptedProduct !== product) continue;
+
+        if (
+          action.kind === 'stock'
+            ? station.product === product && station.stock < station.capacity
+            : Object.prototype.hasOwnProperty.call(station.recipe, product) &&
+              station.inputs[product] < station.inputCapacity
+        )
+          return action.kind === 'input' ? { ...action, product, can: true } : action;
+      }
+    }
+
+    return null;
+  }
+
+  /** 原每个收取移动各有完成回调，任一回调清共享标志；锁控时间推进而暂停时间冻结。 */
+  private finishPickupAnimations() {
+    const now = this.game.state.time;
+
+    if (
+      this.pickupCompletions.some(
+        /** 浮点时间容差只对齐原 0.15 秒移动完成，不提前整个拾取周期。 */ (end) =>
+          end <= now + 1e-8,
+      )
+    )
+      this.pickupAnimating = false;
+
+    this.pickupCompletions = this.pickupCompletions.filter(
+      /** 仅保留尚未完成的独立移动，不能用最后一件期限覆盖较早回调。 */ (end) => end > now + 1e-8,
     );
   }
 
@@ -155,6 +374,7 @@ export class PlayerInteractionSystem {
 
           actions.push({
             s,
+            contactId: `${s.id}:input`,
             point: s.usePoint,
             priority: has && s.stock < s.capacity ? 100 : 5,
             kind: 'stock',
@@ -168,11 +388,15 @@ export class PlayerInteractionSystem {
           });
         }
       } else if (s.kind === 'machine' || s.kind === 'animal') {
-        if (distance(actor, s.inputPoint) <= game.config.interactRange) {
-          const product = Object.keys(s.recipe).find(
-            /** 选择背包持有且投入槽未满的一种配方原料，避免无效投料。 */ (p) =>
-              inventory.includes(p) && s.inputs[p] < s.inputCapacity,
-          );
+        for (const trigger of this.contactTriggers(actor, s, 'input', s.inputPoint)) {
+          const product = [...inventory]
+            .reverse()
+            .find(
+              /** 数组末尾是最新物件，与原列表index0等价；配方键顺序不能改写优先级。 */ (p) =>
+                (!trigger.product || trigger.product === p) &&
+                Object.prototype.hasOwnProperty.call(s.recipe, p) &&
+                s.inputs[p] < s.inputCapacity,
+            );
 
           const need = Object.keys(s.recipe)
             .map(/** 把配方商品转换成名称，用于说明缺失原料。 */ (p) => game.product(p).name)
@@ -180,6 +404,8 @@ export class PlayerInteractionSystem {
 
           actions.push({
             s,
+            contactId: trigger.contactId,
+            acceptedProduct: trigger.product,
             point: s.inputPoint,
             priority: product ? 90 : 4,
             kind: 'input',
@@ -190,9 +416,10 @@ export class PlayerInteractionSystem {
           });
         }
 
-        if (distance(actor, s.outputPoint) <= game.config.interactRange)
+        for (const trigger of this.contactTriggers(actor, s, 'output', s.outputPoint))
           actions.push({
             s,
+            contactId: trigger.contactId,
             point: s.outputPoint,
             priority: s.stock && game._hasCapacity(actor) ? 80 : 3,
             kind: 'output',
@@ -206,14 +433,14 @@ export class PlayerInteractionSystem {
                 ? '正在制作'
                 : '先到另一侧投料',
           });
-      } else if (
-        (s.kind === 'plant' || s.kind === 'delivery') &&
-        (s.kind === 'plant'
-          ? this.withinHarvestTrigger(actor, s)
-          : distance(actor, s.usePoint) <= game.config.interactRange)
-      ) {
+      } else if (s.kind === 'plant' || s.kind === 'delivery') {
+        const trigger = this.contactTriggers(actor, s, 'output', s.usePoint)[0];
+
+        if (!trigger) continue;
+
         actions.push({
           s,
+          contactId: trigger.contactId,
           point: s.usePoint,
           priority: s.stock && game._hasCapacity(actor) ? 60 : 2,
           kind: s.kind === 'delivery' ? 'output' : 'harvest',
@@ -350,41 +577,38 @@ export class PlayerInteractionSystem {
     const game = this.game,
       p = game.state.player;
 
+    this.resetActor(p);
+    this.finishPickupAnimations();
     const actions = game._actions(p);
-    const outputs = this.pickupActions(p, actions);
+    const outputs = this.contactActions(actions, 'output');
+    const inputs = this.contactActions(actions, 'input');
 
     if (outputs.length) this.pickupClock += dt;
 
-    const drop = actions.find(
-      /** 输入区只在真实持有可投商品时工作，不能仅因站在投料区就永久阻止采集。 */ (action) =>
-        action.can && action.kind !== 'harvest' && action.kind !== 'output',
+    const cashier = actions.find(
+      /** 收银沿用原优先工作分支，不能因统一 Mat 计时改变柜台结账语义。 */ (action) =>
+        action.kind === 'cashier' && action.can,
     );
 
-    let action = drop || actions[0];
+    const drop = this.dropoffAction(p, inputs);
+    let action = cashier || drop || actions[0];
     let dropped = false;
 
-    if (drop) {
-      const identity = `${drop.s.id}:${drop.kind}`;
+    if (cashier) {
+      game._act(p, cashier);
+      game._actionClock = 0;
+    } else if (inputs.length) {
+      // 原输入即使空手或满料也计时，每次达到周期后尝试一次并清零，不像输出持续积攒。
+      game._actionClock += dt;
 
-      if (identity !== this.dropAction) game._actionClock = 0;
-
-      this.dropAction = identity;
-
-      if (drop.kind === 'cashier') {
-        game._act(p, drop);
-        game._actionClock = 0;
-      } else {
-        game._actionClock += dt;
-
-        if (game._actionClock + 1e-8 >= game.config.interactionInterval) {
+      if (game._actionClock + 1e-8 >= game.config.interactionInterval) {
+        if (drop && !this.pickupAnimating) {
           game._act(p, drop);
-          game._actionClock = 0;
           dropped = true;
         }
+
+        game._actionClock = 0;
       }
-    } else {
-      this.dropAction = '';
-      game._actionClock = 0;
     }
 
     // 原 Update 同帧先输入后输出；刚投出腾出的空位必须按新容量判断，不能沿用旧 can。
@@ -394,8 +618,8 @@ export class PlayerInteractionSystem {
       .map(
         /** 保持进入次序，只刷新投料后同一个输出的实时库存与背包容量。 */ (output) =>
           current.find(
-            /** 按输出类型和设施标识重绑，输入与输出可能属于同一设备。 */ (candidate) =>
-              candidate.s.id === output.s.id && candidate.kind === output.kind,
+            /** 按独立Mat标识重绑，不能由同设施的其他输入输出替代。 */ (candidate) =>
+              candidate.contactId === output.contactId && candidate.kind === output.kind,
           ),
       )
       .find(
@@ -403,11 +627,13 @@ export class PlayerInteractionSystem {
       );
 
     if (pickup) {
-      if (!drop) action = pickup;
+      if (!drop && !cashier) action = pickup;
 
       if (this.pickupClock + 1e-8 >= game.config.interactionInterval) {
         game._act(p, pickup);
         this.pickupClock = 0;
+        this.pickupAnimating = true;
+        this.pickupCompletions.push(game.state.time + INTERACTION_TIMING.pickup);
         action = pickup;
       }
     }

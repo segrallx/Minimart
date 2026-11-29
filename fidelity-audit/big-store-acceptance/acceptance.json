@@ -4,8 +4,8 @@
   "scene": "store01-big",
   "verification": {
     "fullCommand": "npm run verify",
-    "fullRegressionTests": 250,
-    "fullRegressionFailures": 0,
+    "fullRegressionTests": 353,
+    "fullRegressionFailures": 1,
     "additionalWebShellTests": 0,
     "format": true,
     "pythonFormat": true,
@@ -15,18 +15,23 @@
     "browser": "browser-verification.json",
     "highDpiBrowser": "high-dpi-verification.json",
     "fullNaturalRun": "full-run.json",
-    "fullLogSha256": "cfaf2b0342765fa3911e8cb2165d626a04f2db4818c446083e049e7e3bacaf41",
+    "fullLogSha256": "92d9f44766c4740faf625ca0b8eb602feab6d777350af1594e2756f4ff6b2854",
     "webShellTestsIncludedInFullRun": 3,
     "nativeInteractionBrowser": {
       "doors": "../doors/browser-verification.json",
       "checkout": "../checkout-container/browser-verification.json",
       "harvest": "../harvest/browser-verification.json",
       "mumu": "../mumu-comparison/capture-evidence.json"
-    }
+    },
+    "initialFailure": "编辑器测试路径 ENOENT，已修复；不是自然通关失败。",
+    "repairedRegressionTests": 364,
+    "repairedRegressionFailures": 0,
+    "repairedLogSha256": "45ba3fe9c6c1b95413f283b697dc1e1f474a52bd5f4733d8fcbf0f9fee6ab6f1",
+    "currentBrowser": "../unlock-editor/v2-browser-build-proof.json"
   },
   "naturalRun": {
     "done": true,
-    "gameSeconds": 33419.79999970135,
+    "gameSeconds": 33809.19999972401,
     "configuredFacilities": 88,
     "activeFacilities": 86,
     "inactiveStationIds": [
@@ -37,11 +42,11 @@
     "jobPads": 27,
     "unlocked": 97,
     "hired": 27,
-    "served": 4795,
+    "served": 4942,
     "initialCollected": 20,
-    "earned": 44504,
+    "earned": 44501,
     "spent": 44518,
-    "money": 6,
+    "money": 3,
     "stocked": [
       "bread",
       "butter",

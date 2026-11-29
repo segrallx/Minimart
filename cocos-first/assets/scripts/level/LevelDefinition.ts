@@ -1,6 +1,7 @@
 import { copy } from '../simulation/SimulationMath.ts';
 import type { Point, ProductCatalog, Slot, Station } from '../simulation/SimulationTypes.ts';
 import { createDefaultLevelDefinition } from './LevelDefaults.ts';
+import type { AuthoredProgressionPlan } from '../runtime/ProgressionPlan.ts';
 
 /** 原版大店通过分区中已解锁地块的最大扩张序号控制地贴锁。 */
 export interface SectionGate {
@@ -125,6 +126,8 @@ export type FacilityTransform = number[];
 
 export interface LevelDefinition {
   id: string;
+  /** 留空时完整沿用 APK 原版教程与镜头；自定义方案仅对当前小店生效。 */
+  progressionPlan?: AuthoredProgressionPlan | null;
   /** 原始模型和交互资源的数据根；旧关省略时继续使用 mm。 */
   datasetRoot?: string;
   /** 独立店铺的完整商品目录；省略时保留旧店七种商品与价格。 */

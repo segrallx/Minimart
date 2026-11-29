@@ -1,0 +1,4459 @@
+{
+  "source": "APK1.89.5，按Factory.matInputInstance与matInputInstance_2引用绑定，不按名字猜。",
+  "count": {
+    "facilities": 22,
+    "inputMats": 26,
+    "outputMats": 22,
+    "total": 48,
+    "boxColliders": 44,
+    "capsuleColliders": 4
+  },
+  "activationNote": "原序列化Mat节点activeSelf/hierarchy及Collider.enabled为true，不代表建设前可用；运行时必须同时满足当前设施已解锁active。没有可丢弃的闲置额外Mat。",
+  "inputClockNote": "输入共享clock及进入顺序以Mat为单位，key必须区别同站两个输入；CheckSlot还要求匹配该Mat.objectType且剩余容量>0。",
+  "dualInputStations": [
+    {
+      "dataset": "mm",
+      "stationId": "oven",
+      "inputs": [
+        {
+          "key": "mm:oven:input:24664",
+          "dataset": "mm",
+          "stationId": "oven",
+          "role": "input",
+          "product": "flour",
+          "objectType": 2,
+          "factoryComponentId": 25210,
+          "factoryReference": "matInputInstance",
+          "matComponentId": 24664,
+          "colliderId": 18948,
+          "sourcePath": "/PROGRESS MANAGER/Machine_Oven_Tabletop/Mat_Input_2",
+          "sourceTransformId": 12646,
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "colliderEnabled": true,
+          "isTrigger": true,
+          "shape": "BoxCollider",
+          "centerWorldUnity": [
+            62.5,
+            2.0,
+            18.0
+          ],
+          "rootPositionUnity": [
+            63.0,
+            2.0,
+            17.5
+          ],
+          "horizontalCornersUnity": [
+            [
+              54.75,
+              2.0,
+              11.5
+            ],
+            [
+              70.25,
+              2.0,
+              11.5
+            ],
+            [
+              70.25,
+              2.0,
+              24.5
+            ],
+            [
+              54.75,
+              2.0,
+              24.5
+            ]
+          ],
+          "worldMatrixUnityRowMajor": [
+            1.0,
+            0.0,
+            0.0,
+            61.0,
+            0.0,
+            1.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            1.0,
+            17.5,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "originalCenter": {
+            "x": 1.5,
+            "y": 0.0,
+            "z": 0.5
+          },
+          "originalSize": {
+            "x": 15.5,
+            "y": 10.0,
+            "z": 13.0
+          }
+        },
+        {
+          "key": "mm:oven:input:26752",
+          "dataset": "mm",
+          "stationId": "oven",
+          "role": "input",
+          "product": "egg",
+          "objectType": 10,
+          "factoryComponentId": 25210,
+          "factoryReference": "matInputInstance_2",
+          "matComponentId": 26752,
+          "colliderId": 19084,
+          "sourcePath": "/PROGRESS MANAGER/Machine_Oven_Tabletop/Mat_Input_1",
+          "sourceTransformId": 13004,
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "colliderEnabled": true,
+          "isTrigger": true,
+          "shape": "BoxCollider",
+          "centerWorldUnity": [
+            62.5,
+            2.0,
+            18.0
+          ],
+          "rootPositionUnity": [
+            63.0,
+            2.0,
+            17.5
+          ],
+          "horizontalCornersUnity": [
+            [
+              54.75,
+              2.0,
+              11.5
+            ],
+            [
+              70.25,
+              2.0,
+              11.5
+            ],
+            [
+              70.25,
+              2.0,
+              24.5
+            ],
+            [
+              54.75,
+              2.0,
+              24.5
+            ]
+          ],
+          "worldMatrixUnityRowMajor": [
+            1.0,
+            0.0,
+            0.0,
+            61.0,
+            0.0,
+            1.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            1.0,
+            17.5,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "originalCenter": {
+            "x": 1.5,
+            "y": 0.0,
+            "z": 0.5
+          },
+          "originalSize": {
+            "x": 15.5,
+            "y": 10.0,
+            "z": 13.0
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_Oven_Tabletop",
+      "inputs": [
+        {
+          "key": "mm/big-store1:Machine_Oven_Tabletop:input:38733",
+          "dataset": "mm/big-store1",
+          "stationId": "Machine_Oven_Tabletop",
+          "role": "input",
+          "product": "flour",
+          "objectType": 2,
+          "factoryComponentId": 39402,
+          "factoryReference": "matInputInstance",
+          "matComponentId": 38733,
+          "colliderId": 30306,
+          "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Oven_Tabletop/Mat_Input_2",
+          "sourceTransformId": 20449,
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "colliderEnabled": true,
+          "isTrigger": true,
+          "shape": "BoxCollider",
+          "centerWorldUnity": [
+            48.3699951171875,
+            2.0,
+            -22.730003356933594
+          ],
+          "rootPositionUnity": [
+            48.8699951171875,
+            2.0,
+            -23.230003356933594
+          ],
+          "horizontalCornersUnity": [
+            [
+              40.6199951171875,
+              2.0,
+              -29.230003356933594
+            ],
+            [
+              56.1199951171875,
+              2.0,
+              -29.230003356933594
+            ],
+            [
+              56.1199951171875,
+              2.0,
+              -16.230003356933594
+            ],
+            [
+              40.6199951171875,
+              2.0,
+              -16.230003356933594
+            ]
+          ],
+          "worldMatrixUnityRowMajor": [
+            1.0,
+            0.0,
+            0.0,
+            46.8699951171875,
+            0.0,
+            1.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            1.0,
+            -23.230003356933594,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "originalCenter": {
+            "x": 1.5,
+            "y": 0.0,
+            "z": 0.5
+          },
+          "originalSize": {
+            "x": 15.5,
+            "y": 10.0,
+            "z": 13.0
+          }
+        },
+        {
+          "key": "mm/big-store1:Machine_Oven_Tabletop:input:41574",
+          "dataset": "mm/big-store1",
+          "stationId": "Machine_Oven_Tabletop",
+          "role": "input",
+          "product": "egg",
+          "objectType": 10,
+          "factoryComponentId": 39402,
+          "factoryReference": "matInputInstance_2",
+          "matComponentId": 41574,
+          "colliderId": 30678,
+          "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Oven_Tabletop/Mat_Input_1",
+          "sourceTransformId": 20860,
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "colliderEnabled": true,
+          "isTrigger": true,
+          "shape": "BoxCollider",
+          "centerWorldUnity": [
+            48.3699951171875,
+            2.0,
+            -22.730003356933594
+          ],
+          "rootPositionUnity": [
+            48.8699951171875,
+            2.0,
+            -23.230003356933594
+          ],
+          "horizontalCornersUnity": [
+            [
+              40.6199951171875,
+              2.0,
+              -29.230003356933594
+            ],
+            [
+              56.1199951171875,
+              2.0,
+              -29.230003356933594
+            ],
+            [
+              56.1199951171875,
+              2.0,
+              -16.230003356933594
+            ],
+            [
+              40.6199951171875,
+              2.0,
+              -16.230003356933594
+            ]
+          ],
+          "worldMatrixUnityRowMajor": [
+            1.0,
+            0.0,
+            0.0,
+            46.8699951171875,
+            0.0,
+            1.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            1.0,
+            -23.230003356933594,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "originalCenter": {
+            "x": 1.5,
+            "y": 0.0,
+            "z": 0.5
+          },
+          "originalSize": {
+            "x": 15.5,
+            "y": 10.0,
+            "z": 13.0
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_LatteMachine",
+      "inputs": [
+        {
+          "key": "mm/big-store1:Machine_LatteMachine:input:40676",
+          "dataset": "mm/big-store1",
+          "stationId": "Machine_LatteMachine",
+          "role": "input",
+          "product": "coffeeBag",
+          "objectType": 20,
+          "factoryComponentId": 40146,
+          "factoryReference": "matInputInstance_2",
+          "matComponentId": 40676,
+          "colliderId": 29952,
+          "sourcePath": "/BigMart01/Section_4/S4_Expansion_2/stations/Machine_LatteMachine/Mat_Input_2",
+          "sourceTransformId": 24558,
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "colliderEnabled": true,
+          "isTrigger": true,
+          "shape": "BoxCollider",
+          "centerWorldUnity": [
+            97.33999633789062,
+            2.0,
+            -42.88999938964844
+          ],
+          "rootPositionUnity": [
+            99.33999633789062,
+            2.0,
+            -40.88999938964844
+          ],
+          "horizontalCornersUnity": [
+            [
+              87.33999633789062,
+              2.0,
+              -47.88999938964844
+            ],
+            [
+              107.33999633789062,
+              2.0,
+              -47.88999938964844
+            ],
+            [
+              107.33999633789062,
+              2.0,
+              -37.88999938964844
+            ],
+            [
+              87.33999633789062,
+              2.0,
+              -37.88999938964844
+            ]
+          ],
+          "worldMatrixUnityRowMajor": [
+            1.0,
+            0.0,
+            0.0,
+            97.33999633789062,
+            0.0,
+            1.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            1.0,
+            -40.88999938964844,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "originalCenter": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -2.0
+          },
+          "originalSize": {
+            "x": 20.0,
+            "y": 10.0,
+            "z": 10.0
+          }
+        },
+        {
+          "key": "mm/big-store1:Machine_LatteMachine:input:43807",
+          "dataset": "mm/big-store1",
+          "stationId": "Machine_LatteMachine",
+          "role": "input",
+          "product": "milk",
+          "objectType": 12,
+          "factoryComponentId": 40146,
+          "factoryReference": "matInputInstance",
+          "matComponentId": 43807,
+          "colliderId": 31264,
+          "sourcePath": "/BigMart01/Section_4/S4_Expansion_2/stations/Machine_LatteMachine/Mat_Input_1",
+          "sourceTransformId": 24994,
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "colliderEnabled": true,
+          "isTrigger": true,
+          "shape": "BoxCollider",
+          "centerWorldUnity": [
+            97.33999633789062,
+            2.0,
+            -42.88999938964844
+          ],
+          "rootPositionUnity": [
+            99.33999633789062,
+            2.0,
+            -40.88999938964844
+          ],
+          "horizontalCornersUnity": [
+            [
+              87.33999633789062,
+              2.0,
+              -47.88999938964844
+            ],
+            [
+              107.33999633789062,
+              2.0,
+              -47.88999938964844
+            ],
+            [
+              107.33999633789062,
+              2.0,
+              -37.88999938964844
+            ],
+            [
+              87.33999633789062,
+              2.0,
+              -37.88999938964844
+            ]
+          ],
+          "worldMatrixUnityRowMajor": [
+            1.0,
+            0.0,
+            0.0,
+            97.33999633789062,
+            0.0,
+            1.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            1.0,
+            -40.88999938964844,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "originalCenter": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -2.0
+          },
+          "originalSize": {
+            "x": 20.0,
+            "y": 10.0,
+            "z": 10.0
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_PizzaOven",
+      "inputs": [
+        {
+          "key": "mm/big-store1:Machine_PizzaOven:input:41100",
+          "dataset": "mm/big-store1",
+          "stationId": "Machine_PizzaOven",
+          "role": "input",
+          "product": "sauce",
+          "objectType": 3,
+          "factoryComponentId": 40455,
+          "factoryReference": "matInputInstance_2",
+          "matComponentId": 41100,
+          "colliderId": 30175,
+          "sourcePath": "/BigMart01/Section_3/S3_Expansion_2/stations/Machine_PizzaOven/Mat_Input_2",
+          "sourceTransformId": 25196,
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "colliderEnabled": true,
+          "isTrigger": true,
+          "shape": "BoxCollider",
+          "centerWorldUnity": [
+            -121.68999862670898,
+            2.309999942779541,
+            -20.63512420654297
+          ],
+          "rootPositionUnity": [
+            -119.68999862670898,
+            2.309999942779541,
+            -18.63512420654297
+          ],
+          "horizontalCornersUnity": [
+            [
+              -131.68999862670898,
+              2.309999942779541,
+              -25.63512420654297
+            ],
+            [
+              -111.68999862670898,
+              2.309999942779541,
+              -25.63512420654297
+            ],
+            [
+              -111.68999862670898,
+              2.309999942779541,
+              -15.635124206542969
+            ],
+            [
+              -131.68999862670898,
+              2.309999942779541,
+              -15.635124206542969
+            ]
+          ],
+          "worldMatrixUnityRowMajor": [
+            1.0,
+            0.0,
+            0.0,
+            -121.68999862670898,
+            0.0,
+            1.0,
+            0.0,
+            2.309999942779541,
+            0.0,
+            0.0,
+            1.0,
+            -18.63512420654297,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "originalCenter": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -2.0
+          },
+          "originalSize": {
+            "x": 20.0,
+            "y": 10.0,
+            "z": 10.0
+          }
+        },
+        {
+          "key": "mm/big-store1:Machine_PizzaOven:input:44133",
+          "dataset": "mm/big-store1",
+          "stationId": "Machine_PizzaOven",
+          "role": "input",
+          "product": "flour",
+          "objectType": 2,
+          "factoryComponentId": 40455,
+          "factoryReference": "matInputInstance",
+          "matComponentId": 44133,
+          "colliderId": 31348,
+          "sourcePath": "/BigMart01/Section_3/S3_Expansion_2/stations/Machine_PizzaOven/Mat_Input_1",
+          "sourceTransformId": 25552,
+          "activeSelf": true,
+          "activeHierarchy": true,
+          "colliderEnabled": true,
+          "isTrigger": true,
+          "shape": "BoxCollider",
+          "centerWorldUnity": [
+            -121.68999862670898,
+            2.309999942779541,
+            -20.63512420654297
+          ],
+          "rootPositionUnity": [
+            -119.68999862670898,
+            2.309999942779541,
+            -18.63512420654297
+          ],
+          "horizontalCornersUnity": [
+            [
+              -131.68999862670898,
+              2.309999942779541,
+              -25.63512420654297
+            ],
+            [
+              -111.68999862670898,
+              2.309999942779541,
+              -25.63512420654297
+            ],
+            [
+              -111.68999862670898,
+              2.309999942779541,
+              -15.635124206542969
+            ],
+            [
+              -131.68999862670898,
+              2.309999942779541,
+              -15.635124206542969
+            ]
+          ],
+          "worldMatrixUnityRowMajor": [
+            1.0,
+            0.0,
+            0.0,
+            -121.68999862670898,
+            0.0,
+            1.0,
+            0.0,
+            2.309999942779541,
+            0.0,
+            0.0,
+            1.0,
+            -18.63512420654297,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "originalCenter": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -2.0
+          },
+          "originalSize": {
+            "x": 20.0,
+            "y": 10.0,
+            "z": 10.0
+          }
+        }
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "key": "mm:chicken1:input:25235",
+      "dataset": "mm",
+      "stationId": "chicken1",
+      "role": "input",
+      "product": "tomato",
+      "objectType": 1,
+      "factoryComponentId": 25236,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 25235,
+      "colliderId": 18837,
+      "sourcePath": "/PROGRESS MANAGER/Animal_Chicken/Mat_Input_Gray",
+      "sourceTransformId": 10494,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -10.752685077764662,
+        2.100000023841858,
+        -24.871327350686013
+      ],
+      "rootPositionUnity": [
+        -11.107187271118164,
+        0.10000002384185791,
+        -25.00152015686035
+      ],
+      "horizontalCornersUnity": [
+        [
+          -3.179259293247007,
+          2.100000023841858,
+          -20.99092470025466
+        ],
+        [
+          -16.542126782650257,
+          2.100000023841858,
+          -18.634608053747687
+        ],
+        [
+          -18.326110862282317,
+          2.100000023841858,
+          -28.751730001117366
+        ],
+        [
+          -4.963243372879067,
+          2.100000023841858,
+          -31.10804664762434
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9848068913354666,
+        0.0,
+        -0.17365411080284332,
+        -8.645170042779498,
+        0.0,
+        1.0,
+        0.0,
+        0.10000002384185791,
+        0.17365411080284332,
+        0.0,
+        -0.9848068913354666,
+        -25.43565543386746,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 2.173492431640625,
+        "y": 2.0,
+        "z": -0.1897754669189453
+      },
+      "originalSize": {
+        "x": 13.569023132324219,
+        "y": 8.0,
+        "z": 10.27320384979248
+      }
+    },
+    {
+      "key": "mm:chicken1:output:25231",
+      "dataset": "mm",
+      "stationId": "chicken1",
+      "role": "output",
+      "product": "egg",
+      "objectType": 10,
+      "factoryComponentId": 25236,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 25231,
+      "colliderId": 18833,
+      "sourcePath": "/PROGRESS MANAGER/Animal_Chicken/Mat_Output (1)",
+      "sourceTransformId": 10488,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -14.717901831658724,
+        2.0999903678894043,
+        -25.323167127456603
+      ],
+      "rootPositionUnity": [
+        -11.107187271118164,
+        0.10000002384185791,
+        -25.00152015686035
+      ],
+      "horizontalCornersUnity": [
+        [
+          -9.92016754955488,
+          2.0999903678894043,
+          -21.149120646328274
+        ],
+        [
+          -17.798622680238612,
+          2.0999903678894043,
+          -19.75988775990553
+        ],
+        [
+          -19.515636113762568,
+          2.0999903678894043,
+          -29.49721360858493
+        ],
+        [
+          -11.637180983078835,
+          2.0999903678894043,
+          -30.886446495007675
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9848068913354666,
+        0.0,
+        -0.17365411080284332,
+        -14.554011390792297,
+        0.0,
+        1.0,
+        0.0,
+        0.10000002384185791,
+        0.17365411080284332,
+        0.0,
+        -0.9848068913354666,
+        -24.3937307690504,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": -8.77759376294307e-09,
+        "y": 1.9999903440475464,
+        "z": 0.9437752366065979
+      },
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 9.887548446655273
+      }
+    },
+    {
+      "key": "mm:chicken2:input:25574",
+      "dataset": "mm",
+      "stationId": "chicken2",
+      "role": "input",
+      "product": "tomato",
+      "objectType": 1,
+      "factoryComponentId": 25571,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 25574,
+      "colliderId": 18891,
+      "sourcePath": "/PROGRESS MANAGER/Animal_Chicken2/Mat_Input_Gray",
+      "sourceTransformId": 11092,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -13.473492622375488,
+        2.100000023841858,
+        -35.310224533081055
+      ],
+      "rootPositionUnity": [
+        -13.800000190734863,
+        0.10000002384185791,
+        -35.5
+      ],
+      "horizontalCornersUnity": [
+        [
+          -6.688981056213379,
+          2.100000023841858,
+          -30.173622608184814
+        ],
+        [
+          -20.258004188537598,
+          2.100000023841858,
+          -30.173622608184814
+        ],
+        [
+          -20.258004188537598,
+          2.100000023841858,
+          -40.446826457977295
+        ],
+        [
+          -6.688981056213379,
+          2.100000023841858,
+          -40.446826457977295
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -1.0,
+        0.0,
+        0.0,
+        -11.300000190734863,
+        0.0,
+        1.0,
+        0.0,
+        0.10000002384185791,
+        0.0,
+        0.0,
+        -1.0,
+        -35.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 2.173492431640625,
+        "y": 2.0,
+        "z": -0.1897754669189453
+      },
+      "originalSize": {
+        "x": 13.569023132324219,
+        "y": 8.0,
+        "z": 10.27320384979248
+      }
+    },
+    {
+      "key": "mm:chicken2:output:25578",
+      "dataset": "mm",
+      "stationId": "chicken2",
+      "role": "output",
+      "product": "egg",
+      "objectType": 10,
+      "factoryComponentId": 25571,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 25578,
+      "colliderId": 18895,
+      "sourcePath": "/PROGRESS MANAGER/Animal_Chicken2/Mat_Output (1)",
+      "sourceTransformId": 11099,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -17.30000018195727,
+        2.0999903678894043,
+        -36.4437752366066
+      ],
+      "rootPositionUnity": [
+        -13.800000190734863,
+        0.10000002384185791,
+        -35.5
+      ],
+      "horizontalCornersUnity": [
+        [
+          -13.30000018195727,
+          2.0999903678894043,
+          -31.50000101327896
+        ],
+        [
+          -21.30000018195727,
+          2.0999903678894043,
+          -31.50000101327896
+        ],
+        [
+          -21.30000018195727,
+          2.0999903678894043,
+          -41.387549459934235
+        ],
+        [
+          -13.30000018195727,
+          2.0999903678894043,
+          -41.387549459934235
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -1.0,
+        0.0,
+        0.0,
+        -17.300000190734863,
+        0.0,
+        1.0,
+        0.0,
+        0.10000002384185791,
+        0.0,
+        0.0,
+        -1.0,
+        -35.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": -8.77759376294307e-09,
+        "y": 1.9999903440475464,
+        "z": 0.9437752366065979
+      },
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 9.887548446655273
+      }
+    },
+    {
+      "key": "mm:cow:input:27070",
+      "dataset": "mm",
+      "stationId": "cow",
+      "role": "input",
+      "product": "wheat",
+      "objectType": 0,
+      "factoryComponentId": 27066,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 27070,
+      "colliderId": 19594,
+      "sourcePath": "/PROGRESS MANAGER/Animal_Cow/Mat_Input_Gray",
+      "sourceTransformId": 13501,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "CapsuleCollider",
+      "centerWorldUnity": [
+        77.37396715359999,
+        0.0,
+        -29.11949311370817
+      ],
+      "rootPositionUnity": [
+        76.9452896118164,
+        0.0,
+        -26.781986236572266
+      ],
+      "horizontalCornersUnity": [],
+      "worldMatrixUnityRowMajor": [
+        0.5000010064332736,
+        0.0,
+        -0.8660251702463776,
+        75.29528692010285,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.8660251702463776,
+        0.0,
+        0.5000010064332737,
+        -29.639869094800616,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 1.4900000095367432,
+        "y": 0.0,
+        "z": -1.5399999618530273
+      },
+      "capsule": {
+        "start": {
+          "x": 77.37396715359999,
+          "y": -6.279999732971191,
+          "z": -29.11949311370817
+        },
+        "end": {
+          "x": 77.37396715359999,
+          "y": 6.279999732971191,
+          "z": -29.11949311370817
+        },
+        "radius": 8.720000267028809
+      },
+      "originalCapsule": {
+        "radius": 8.720000267028809,
+        "height": 30.0,
+        "direction": 1,
+        "center": {
+          "x": 1.4900000095367432,
+          "y": 0.0,
+          "z": -1.5399999618530273
+        }
+      },
+      "capsuleScaling": "原父链localScale均1且仅绕Y旋转，故worldRadius=原radius；Editor增量后按胶囊径向最大尺度缩放半径，保持圆截面；不可把circle凑corners。"
+    },
+    {
+      "key": "mm:cow:output:27071",
+      "dataset": "mm",
+      "stationId": "cow",
+      "role": "output",
+      "product": "milk",
+      "objectType": 12,
+      "factoryComponentId": 27066,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 27071,
+      "colliderId": 19137,
+      "sourcePath": "/PROGRESS MANAGER/Animal_Cow/Mat_Output (1)",
+      "sourceTransformId": 13502,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        81.70842777768915,
+        0.10000000149011612,
+        -29.531990762498012
+      ],
+      "rootPositionUnity": [
+        76.9452896118164,
+        0.0,
+        -26.781986236572266
+      ],
+      "horizontalCornersUnity": [
+        [
+          83.53854859675468,
+          0.10000000149011612,
+          -36.362121645896266
+        ],
+        [
+          88.53855866108741,
+          0.10000000149011612,
+          -27.70186994343249
+        ],
+        [
+          79.87830695862363,
+          0.10000000149011612,
+          -22.701859879099757
+        ],
+        [
+          74.8782968942909,
+          0.10000000149011612,
+          -31.362111581563532
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        0.5000010064332736,
+        0.0,
+        -0.8660251702463776,
+        81.70842777768915,
+        0.0,
+        1.0,
+        0.0,
+        0.10000000149011612,
+        0.8660251702463776,
+        0.0,
+        0.5000010064332737,
+        -29.531990762498012,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "originalSize": {
+        "x": 10.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm:blender:input:25290",
+      "dataset": "mm",
+      "stationId": "blender",
+      "role": "input",
+      "product": "tomato",
+      "objectType": 1,
+      "factoryComponentId": 28242,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 25290,
+      "colliderId": 18944,
+      "sourcePath": "/PROGRESS MANAGER/Machine_Blender/Mat_Input_Gray",
+      "sourceTransformId": 10822,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        31.799999937415123,
+        2.0,
+        38.000000005960466
+      ],
+      "rootPositionUnity": [
+        32.0,
+        2.0,
+        40.0
+      ],
+      "horizontalCornersUnity": [
+        [
+          24.799999788403515,
+          2.0,
+          33.00000021457672
+        ],
+        [
+          38.79999978840351,
+          2.0,
+          32.99999979734421
+        ],
+        [
+          38.800000086426735,
+          2.0,
+          42.99999979734421
+        ],
+        [
+          24.80000008642674,
+          2.0,
+          43.00000021457672
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        0.9999999999999996,
+        0.0,
+        2.9802322387695312e-08,
+        32.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        -2.9802322387695312e-08,
+        0.0,
+        0.9999999999999996,
+        40.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": -0.20000000298023224,
+        "y": 0.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 14.0,
+        "y": 8.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm:blender:output:25690",
+      "dataset": "mm",
+      "stationId": "blender",
+      "role": "output",
+      "product": "sauce",
+      "objectType": 3,
+      "factoryComponentId": 28242,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 25690,
+      "colliderId": 18940,
+      "sourcePath": "/PROGRESS MANAGER/Machine_Blender/Mat_Output (1)",
+      "sourceTransformId": 11302,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        27.999999940395355,
+        2.0,
+        38.00000011920929
+      ],
+      "rootPositionUnity": [
+        32.0,
+        2.0,
+        40.0
+      ],
+      "horizontalCornersUnity": [
+        [
+          24.999999791383747,
+          2.0,
+          33.00000020861626
+        ],
+        [
+          30.999999791383743,
+          2.0,
+          33.00000002980232
+        ],
+        [
+          31.000000089406967,
+          2.0,
+          43.00000002980232
+        ],
+        [
+          25.00000008940697,
+          2.0,
+          43.00000020861626
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        0.9999999999999996,
+        0.0,
+        2.9802322387695312e-08,
+        32.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        -2.9802322387695312e-08,
+        0.0,
+        0.9999999999999996,
+        40.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": -4.0,
+        "y": 0.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 6.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm:mill:input:27405",
+      "dataset": "mm",
+      "stationId": "mill",
+      "role": "input",
+      "product": "wheat",
+      "objectType": 0,
+      "factoryComponentId": 27403,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 27405,
+      "colliderId": 19185,
+      "sourcePath": "/PROGRESS MANAGER/Machine_WheatMill/Mat_Input_Gray",
+      "sourceTransformId": 14035,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        34.0,
+        4.0,
+        -6.400000095367432
+      ],
+      "rootPositionUnity": [
+        34.0,
+        2.0,
+        -4.400000095367432
+      ],
+      "horizontalCornersUnity": [
+        [
+          27.0,
+          4.0,
+          -11.400000095367432
+        ],
+        [
+          41.0,
+          4.0,
+          -11.400000095367432
+        ],
+        [
+          41.0,
+          4.0,
+          -1.4000000953674316
+        ],
+        [
+          27.0,
+          4.0,
+          -1.4000000953674316
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        34.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        -4.400000095367432,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 14.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm:mill:output:27411",
+      "dataset": "mm",
+      "stationId": "mill",
+      "role": "output",
+      "product": "flour",
+      "objectType": 2,
+      "factoryComponentId": 27403,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 27411,
+      "colliderId": 19191,
+      "sourcePath": "/PROGRESS MANAGER/Machine_WheatMill/Mat_Output",
+      "sourceTransformId": 14041,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        38.0,
+        2.0,
+        -4.400000095367432
+      ],
+      "rootPositionUnity": [
+        34.0,
+        2.0,
+        -4.400000095367432
+      ],
+      "horizontalCornersUnity": [
+        [
+          35.0,
+          2.0,
+          -9.400000095367432
+        ],
+        [
+          41.0,
+          2.0,
+          -9.400000095367432
+        ],
+        [
+          41.0,
+          2.0,
+          0.5999999046325684
+        ],
+        [
+          35.0,
+          2.0,
+          0.5999999046325684
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        34.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        -4.400000095367432,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 4.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "originalSize": {
+        "x": 6.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm:oven:input:24664",
+      "dataset": "mm",
+      "stationId": "oven",
+      "role": "input",
+      "product": "flour",
+      "objectType": 2,
+      "factoryComponentId": 25210,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 24664,
+      "colliderId": 18948,
+      "sourcePath": "/PROGRESS MANAGER/Machine_Oven_Tabletop/Mat_Input_2",
+      "sourceTransformId": 12646,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        62.5,
+        2.0,
+        18.0
+      ],
+      "rootPositionUnity": [
+        63.0,
+        2.0,
+        17.5
+      ],
+      "horizontalCornersUnity": [
+        [
+          54.75,
+          2.0,
+          11.5
+        ],
+        [
+          70.25,
+          2.0,
+          11.5
+        ],
+        [
+          70.25,
+          2.0,
+          24.5
+        ],
+        [
+          54.75,
+          2.0,
+          24.5
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        61.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        17.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 1.5,
+        "y": 0.0,
+        "z": 0.5
+      },
+      "originalSize": {
+        "x": 15.5,
+        "y": 10.0,
+        "z": 13.0
+      }
+    },
+    {
+      "key": "mm:oven:input:26752",
+      "dataset": "mm",
+      "stationId": "oven",
+      "role": "input",
+      "product": "egg",
+      "objectType": 10,
+      "factoryComponentId": 25210,
+      "factoryReference": "matInputInstance_2",
+      "matComponentId": 26752,
+      "colliderId": 19084,
+      "sourcePath": "/PROGRESS MANAGER/Machine_Oven_Tabletop/Mat_Input_1",
+      "sourceTransformId": 13004,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        62.5,
+        2.0,
+        18.0
+      ],
+      "rootPositionUnity": [
+        63.0,
+        2.0,
+        17.5
+      ],
+      "horizontalCornersUnity": [
+        [
+          54.75,
+          2.0,
+          11.5
+        ],
+        [
+          70.25,
+          2.0,
+          11.5
+        ],
+        [
+          70.25,
+          2.0,
+          24.5
+        ],
+        [
+          54.75,
+          2.0,
+          24.5
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        61.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        17.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 1.5,
+        "y": 0.0,
+        "z": 0.5
+      },
+      "originalSize": {
+        "x": 15.5,
+        "y": 10.0,
+        "z": 13.0
+      }
+    },
+    {
+      "key": "mm:oven:output:26751",
+      "dataset": "mm",
+      "stationId": "oven",
+      "role": "output",
+      "product": "bread",
+      "objectType": 6,
+      "factoryComponentId": 25210,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 26751,
+      "colliderId": 19083,
+      "sourcePath": "/PROGRESS MANAGER/Machine_Oven_Tabletop/Mat_Output (2)",
+      "sourceTransformId": 13003,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        68.0,
+        4.0,
+        17.5
+      ],
+      "rootPositionUnity": [
+        63.0,
+        2.0,
+        17.5
+      ],
+      "horizontalCornersUnity": [
+        [
+          65.0,
+          4.0,
+          12.5
+        ],
+        [
+          71.0,
+          4.0,
+          12.5
+        ],
+        [
+          71.0,
+          4.0,
+          22.5
+        ],
+        [
+          65.0,
+          4.0,
+          22.5
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        63.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        17.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 5.0,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "originalSize": {
+        "x": 6.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_ButterChurner:input:39035",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_ButterChurner",
+      "role": "input",
+      "product": "milk",
+      "objectType": 12,
+      "factoryComponentId": 39023,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 39035,
+      "colliderId": 29846,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/Mat_Input_Gray",
+      "sourceTransformId": 15802,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        72.39999389648438,
+        4.0,
+        -45.560001373291016
+      ],
+      "rootPositionUnity": [
+        72.39999389648438,
+        2.0,
+        -43.560001373291016
+      ],
+      "horizontalCornersUnity": [
+        [
+          65.39999389648438,
+          4.0,
+          -50.560001373291016
+        ],
+        [
+          79.39999389648438,
+          4.0,
+          -50.560001373291016
+        ],
+        [
+          79.39999389648438,
+          4.0,
+          -40.560001373291016
+        ],
+        [
+          65.39999389648438,
+          4.0,
+          -40.560001373291016
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        72.39999389648438,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        -43.560001373291016,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 14.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_ButterChurner:output:39039",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_ButterChurner",
+      "role": "output",
+      "product": "butter",
+      "objectType": 75,
+      "factoryComponentId": 39023,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 39039,
+      "colliderId": 29850,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/Mat_Output",
+      "sourceTransformId": 15807,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        76.39999389648438,
+        2.0,
+        -43.560001373291016
+      ],
+      "rootPositionUnity": [
+        72.39999389648438,
+        2.0,
+        -43.560001373291016
+      ],
+      "horizontalCornersUnity": [
+        [
+          73.39999389648438,
+          2.0,
+          -48.560001373291016
+        ],
+        [
+          79.39999389648438,
+          2.0,
+          -48.560001373291016
+        ],
+        [
+          79.39999389648438,
+          2.0,
+          -38.560001373291016
+        ],
+        [
+          73.39999389648438,
+          2.0,
+          -38.560001373291016
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        72.39999389648438,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        -43.560001373291016,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 4.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "originalSize": {
+        "x": 6.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_Oven_Tabletop:input:38733",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_Oven_Tabletop",
+      "role": "input",
+      "product": "flour",
+      "objectType": 2,
+      "factoryComponentId": 39402,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 38733,
+      "colliderId": 30306,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Oven_Tabletop/Mat_Input_2",
+      "sourceTransformId": 20449,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        48.3699951171875,
+        2.0,
+        -22.730003356933594
+      ],
+      "rootPositionUnity": [
+        48.8699951171875,
+        2.0,
+        -23.230003356933594
+      ],
+      "horizontalCornersUnity": [
+        [
+          40.6199951171875,
+          2.0,
+          -29.230003356933594
+        ],
+        [
+          56.1199951171875,
+          2.0,
+          -29.230003356933594
+        ],
+        [
+          56.1199951171875,
+          2.0,
+          -16.230003356933594
+        ],
+        [
+          40.6199951171875,
+          2.0,
+          -16.230003356933594
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        46.8699951171875,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        -23.230003356933594,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 1.5,
+        "y": 0.0,
+        "z": 0.5
+      },
+      "originalSize": {
+        "x": 15.5,
+        "y": 10.0,
+        "z": 13.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_Oven_Tabletop:input:41574",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_Oven_Tabletop",
+      "role": "input",
+      "product": "egg",
+      "objectType": 10,
+      "factoryComponentId": 39402,
+      "factoryReference": "matInputInstance_2",
+      "matComponentId": 41574,
+      "colliderId": 30678,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Oven_Tabletop/Mat_Input_1",
+      "sourceTransformId": 20860,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        48.3699951171875,
+        2.0,
+        -22.730003356933594
+      ],
+      "rootPositionUnity": [
+        48.8699951171875,
+        2.0,
+        -23.230003356933594
+      ],
+      "horizontalCornersUnity": [
+        [
+          40.6199951171875,
+          2.0,
+          -29.230003356933594
+        ],
+        [
+          56.1199951171875,
+          2.0,
+          -29.230003356933594
+        ],
+        [
+          56.1199951171875,
+          2.0,
+          -16.230003356933594
+        ],
+        [
+          40.6199951171875,
+          2.0,
+          -16.230003356933594
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        46.8699951171875,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        -23.230003356933594,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 1.5,
+        "y": 0.0,
+        "z": 0.5
+      },
+      "originalSize": {
+        "x": 15.5,
+        "y": 10.0,
+        "z": 13.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_Oven_Tabletop:output:41576",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_Oven_Tabletop",
+      "role": "output",
+      "product": "bread",
+      "objectType": 6,
+      "factoryComponentId": 39402,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 41576,
+      "colliderId": 30680,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Oven_Tabletop/Mat_Output (2)",
+      "sourceTransformId": 20866,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        53.8699951171875,
+        4.0,
+        -23.230003356933594
+      ],
+      "rootPositionUnity": [
+        48.8699951171875,
+        2.0,
+        -23.230003356933594
+      ],
+      "horizontalCornersUnity": [
+        [
+          50.8699951171875,
+          4.0,
+          -28.230003356933594
+        ],
+        [
+          56.8699951171875,
+          4.0,
+          -28.230003356933594
+        ],
+        [
+          56.8699951171875,
+          4.0,
+          -18.230003356933594
+        ],
+        [
+          50.8699951171875,
+          4.0,
+          -18.230003356933594
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        48.8699951171875,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        -23.230003356933594,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 5.0,
+        "y": 2.0,
+        "z": 0.0
+      },
+      "originalSize": {
+        "x": 6.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken:input:39438",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Chicken",
+      "role": "input",
+      "product": "tomato",
+      "objectType": 1,
+      "factoryComponentId": 39439,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 39438,
+      "colliderId": 29945,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken/Mat_Input_Gray",
+      "sourceTransformId": 16457,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -55.29019655829964,
+        2.650000061839819,
+        -53.09378501282432
+      ],
+      "rootPositionUnity": [
+        -55.59260177612305,
+        0.650000061839819,
+        -53.31999969482422
+      ],
+      "horizontalCornersUnity": [
+        [
+          -49.14431969815057,
+          2.650000061839819,
+          -47.20799587375578
+        ],
+        [
+          -62.62254797354934,
+          2.650000061839819,
+          -48.77511173356613
+        ],
+        [
+          -61.43607341844871,
+          2.650000061839819,
+          -58.979574151892855
+        ],
+        [
+          -47.95784514304994,
+          2.650000061839819,
+          -57.412458292082505
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9933086666563966,
+        0.0,
+        0.11549216509751226,
+        -53.10933010948206,
+        0.0,
+        1.0,
+        0.0,
+        0.650000061839819,
+        -0.11549216509751226,
+        0.0,
+        -0.9933086666563966,
+        -53.03126928208044,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 2.173492431640625,
+        "y": 2.0,
+        "z": -0.1897754669189453
+      },
+      "originalSize": {
+        "x": 13.569023132324219,
+        "y": 8.0,
+        "z": 10.27320384979248
+      }
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken:output:39434",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Chicken",
+      "role": "output",
+      "product": "egg",
+      "objectType": 10,
+      "factoryComponentId": 39439,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 39434,
+      "colliderId": 29941,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken/Mat_Output (1)",
+      "sourceTransformId": 16451,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -58.96018345526046,
+        2.6499904058873653,
+        -54.661682393548794
+      ],
+      "rootPositionUnity": [
+        -55.59260177612305,
+        0.650000061839819,
+        -53.31999969482422
+      ],
+      "horizontalCornersUnity": [
+        [
+          -55.55791597744026,
+          2.6499904058873653,
+          -49.28901995113491
+        ],
+        [
+          -63.50438531069143,
+          2.6499904058873653,
+          -50.21295727191501
+        ],
+        [
+          -62.36245093308067,
+          2.6499904058873653,
+          -60.034344835962685
+        ],
+        [
+          -54.4159815998295,
+          2.6499904058873653,
+          -59.11040751518259
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9933086666563966,
+        0.0,
+        0.11549216509751226,
+        -59.06918210942044,
+        0.0,
+        1.0,
+        0.0,
+        0.650000061839819,
+        -0.11549216509751226,
+        0.0,
+        -0.9933086666563966,
+        -53.724222272665514,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": -8.77759376294307e-09,
+        "y": 1.9999903440475464,
+        "z": 0.9437752366065979
+      },
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 9.887548446655273
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_KetchupMaker:input:41672",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_KetchupMaker",
+      "role": "input",
+      "product": "tomato",
+      "objectType": 1,
+      "factoryComponentId": 39967,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 41672,
+      "colliderId": 31270,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_1/stations/Machine_KetchupMaker/Mat_Input_Gray",
+      "sourceTransformId": 21495,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        26.22411346435547,
+        1.9500000476837158,
+        -22.59658432006836
+      ],
+      "rootPositionUnity": [
+        26.22411346435547,
+        1.9500000476837158,
+        -20.59658432006836
+      ],
+      "horizontalCornersUnity": [
+        [
+          19.22411346435547,
+          1.9500000476837158,
+          -27.59658432006836
+        ],
+        [
+          33.22411346435547,
+          1.9500000476837158,
+          -27.59658432006836
+        ],
+        [
+          33.22411346435547,
+          1.9500000476837158,
+          -17.59658432006836
+        ],
+        [
+          19.22411346435547,
+          1.9500000476837158,
+          -17.59658432006836
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        26.22411346435547,
+        0.0,
+        1.0,
+        0.0,
+        1.9500000476837158,
+        0.0,
+        0.0,
+        1.0,
+        -20.59658432006836,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 14.0,
+        "y": 8.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_KetchupMaker:output:43839",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_KetchupMaker",
+      "role": "output",
+      "product": "ketchup",
+      "objectType": 78,
+      "factoryComponentId": 39967,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 43839,
+      "colliderId": 31275,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_1/stations/Machine_KetchupMaker/Mat_Output (1)",
+      "sourceTransformId": 25032,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        22.22411346435547,
+        1.9500000476837158,
+        -22.59658432006836
+      ],
+      "rootPositionUnity": [
+        26.22411346435547,
+        1.9500000476837158,
+        -20.59658432006836
+      ],
+      "horizontalCornersUnity": [
+        [
+          19.22411346435547,
+          1.9500000476837158,
+          -27.59658432006836
+        ],
+        [
+          25.22411346435547,
+          1.9500000476837158,
+          -27.59658432006836
+        ],
+        [
+          25.22411346435547,
+          1.9500000476837158,
+          -17.59658432006836
+        ],
+        [
+          19.22411346435547,
+          1.9500000476837158,
+          -17.59658432006836
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        26.22411346435547,
+        0.0,
+        1.0,
+        0.0,
+        1.9500000476837158,
+        0.0,
+        0.0,
+        1.0,
+        -20.59658432006836,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": -4.0,
+        "y": 0.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 6.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken4:input:39982",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Chicken4",
+      "role": "input",
+      "product": "tomato",
+      "objectType": 1,
+      "factoryComponentId": 39972,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 39982,
+      "colliderId": 30209,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken4/Mat_Input_Gray",
+      "sourceTransformId": 17549,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -58.206406202179934,
+        2.650000061839819,
+        -89.857682030947
+      ],
+      "rootPositionUnity": [
+        -58.57260179519653,
+        0.650000061839819,
+        -89.95000076293945
+      ],
+      "horizontalCornersUnity": [
+        [
+          -50.2679745279658,
+          2.650000061839819,
+          -86.79245778391204
+        ],
+        [
+          -63.31026016845492,
+          2.650000061839819,
+          -83.04849912683021
+        ],
+        [
+          -66.14483787639408,
+          2.650000061839819,
+          -92.92290627798198
+        ],
+        [
+          -53.10255223590495,
+          2.650000061839819,
+          -96.66686493506381
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9611808833474313,
+        0.0,
+        -0.27591954266500984,
+        -56.16964958682796,
+        0.0,
+        1.0,
+        0.0,
+        0.650000061839819,
+        0.27591954266500984,
+        0.0,
+        -0.9611808833474313,
+        -90.63979961960197,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 2.173492431640625,
+        "y": 2.0,
+        "z": -0.1897754669189453
+      },
+      "originalSize": {
+        "x": 13.569023132324219,
+        "y": 8.0,
+        "z": 10.27320384979248
+      }
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken4:output:39987",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Chicken4",
+      "role": "output",
+      "product": "egg",
+      "objectType": 10,
+      "factoryComponentId": 39972,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 39987,
+      "colliderId": 30214,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken4/Mat_Output (1)",
+      "sourceTransformId": 17561,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -63.45155925243462,
+        2.6499904058873653,
+        -89.04234191038346
+      ],
+      "rootPositionUnity": [
+        -58.57260179519653,
+        0.650000061839819,
+        -89.95000076293945
+      ],
+      "horizontalCornersUnity": [
+        [
+          -58.24275179630527,
+          2.6499904058873653,
+          -85.39415880599518
+        ],
+        [
+          -65.93219886308472,
+          2.6499904058873653,
+          -83.1868024646751
+        ],
+        [
+          -68.66036670856397,
+          2.6499904058873653,
+          -92.69052501477174
+        ],
+        [
+          -60.970919641784526,
+          2.6499904058873653,
+          -94.89788135609182
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9611808833474313,
+        0.0,
+        -0.27591954266500984,
+        -63.191153229208425,
+        0.0,
+        1.0,
+        0.0,
+        0.650000061839819,
+        0.27591954266500984,
+        0.0,
+        -0.9611808833474313,
+        -88.13520319235859,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": -8.77759376294307e-09,
+        "y": 1.9999903440475464,
+        "z": 0.9437752366065979
+      },
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 9.887548446655273
+      }
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken3:input:39983",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Chicken3",
+      "role": "input",
+      "product": "tomato",
+      "objectType": 1,
+      "factoryComponentId": 39973,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 39983,
+      "colliderId": 30210,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken3/Mat_Input_Gray",
+      "sourceTransformId": 17550,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -56.10640725122168,
+        2.650000061839819,
+        -76.4476821835349
+      ],
+      "rootPositionUnity": [
+        -56.47260284423828,
+        0.650000061839819,
+        -76.54000091552734
+      ],
+      "horizontalCornersUnity": [
+        [
+          -48.167975577007546,
+          2.650000061839819,
+          -73.38245793649993
+        ],
+        [
+          -61.210261217496665,
+          2.650000061839819,
+          -69.6384992794181
+        ],
+        [
+          -64.04483892543583,
+          2.650000061839819,
+          -79.51290643056987
+        ],
+        [
+          -51.0025532849467,
+          2.650000061839819,
+          -83.2568650876517
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9611808833474313,
+        0.0,
+        -0.27591954266500984,
+        -54.069650635869706,
+        0.0,
+        1.0,
+        0.0,
+        0.650000061839819,
+        0.27591954266500984,
+        0.0,
+        -0.9611808833474313,
+        -77.22979977218986,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 2.173492431640625,
+        "y": 2.0,
+        "z": -0.1897754669189453
+      },
+      "originalSize": {
+        "x": 13.569023132324219,
+        "y": 8.0,
+        "z": 10.27320384979248
+      }
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken3:output:39988",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Chicken3",
+      "role": "output",
+      "product": "egg",
+      "objectType": 10,
+      "factoryComponentId": 39973,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 39988,
+      "colliderId": 30215,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken3/Mat_Output (1)",
+      "sourceTransformId": 17562,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -61.35156030147637,
+        2.6499904058873653,
+        -75.63234206297135
+      ],
+      "rootPositionUnity": [
+        -56.47260284423828,
+        0.650000061839819,
+        -76.54000091552734
+      ],
+      "horizontalCornersUnity": [
+        [
+          -56.14275284534702,
+          2.6499904058873653,
+          -71.98415895858307
+        ],
+        [
+          -63.83219991212647,
+          2.6499904058873653,
+          -69.77680261726299
+        ],
+        [
+          -66.56036775760572,
+          2.6499904058873653,
+          -79.28052516735963
+        ],
+        [
+          -58.870920690826274,
+          2.6499904058873653,
+          -81.4878815086797
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9611808833474313,
+        0.0,
+        -0.27591954266500984,
+        -61.09115427825017,
+        0.0,
+        1.0,
+        0.0,
+        0.650000061839819,
+        0.27591954266500984,
+        0.0,
+        -0.9611808833474313,
+        -74.72520334494648,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": -8.77759376294307e-09,
+        "y": 1.9999903440475464,
+        "z": 0.9437752366065979
+      },
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 9.887548446655273
+      }
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken2:input:39981",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Chicken2",
+      "role": "input",
+      "product": "tomato",
+      "objectType": 1,
+      "factoryComponentId": 39974,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 39981,
+      "colliderId": 30208,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken2/Mat_Input_Gray",
+      "sourceTransformId": 17548,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -53.10159808778874,
+        2.650000061839819,
+        -65.4496975391663
+      ],
+      "rootPositionUnity": [
+        -53.44260025024414,
+        0.650000061839819,
+        -65.61199188232422
+      ],
+      "horizontalCornersUnity": [
+        [
+          -45.91781769284756,
+          2.650000061839819,
+          -60.88816488884977
+        ],
+        [
+          -59.44092174357882,
+          2.650000061839819,
+          -59.77279200271553
+        ],
+        [
+          -60.285378482729925,
+          2.650000061839819,
+          -70.0112301894828
+        ],
+        [
+          -46.762274431998655,
+          2.650000061839819,
+          -71.12660307561704
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9966158889151302,
+        0.0,
+        -0.08219993991145813,
+        -50.951060527956315,
+        0.0,
+        1.0,
+        0.0,
+        0.650000061839819,
+        0.08219993991145813,
+        0.0,
+        -0.9966158889151302,
+        -65.81749173210287,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 2.173492431640625,
+        "y": 2.0,
+        "z": -0.1897754669189453
+      },
+      "originalSize": {
+        "x": 13.569023132324219,
+        "y": 8.0,
+        "z": 10.27320384979248
+      }
+    },
+    {
+      "key": "mm/big-store1:Animal_Chicken2:output:39995",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Chicken2",
+      "role": "output",
+      "product": "egg",
+      "objectType": 10,
+      "factoryComponentId": 39974,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 39995,
+      "colliderId": 30222,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Chickens/Animal_Chicken2/Mat_Output (1)",
+      "sourceTransformId": 17569,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -58.36331848862354,
+        2.6499904058873653,
+        -65.66145177093429
+      ],
+      "rootPositionUnity": [
+        -53.44260025024414,
+        0.650000061839819,
+        -65.61199188232422
+      ],
+      "horizontalCornersUnity": [
+        [
+          -53.97047698886967,
+          2.6499904058873653,
+          -61.06320758840274
+        ],
+        [
+          -61.94340410019071,
+          2.6499904058873653,
+          -60.405608069111075
+        ],
+        [
+          -62.756159988377405,
+          2.6499904058873653,
+          -70.25969595346584
+        ],
+        [
+          -54.78323287705636,
+          2.6499904058873653,
+          -70.9172954727575
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.9966158889151302,
+        0.0,
+        -0.08219993991145813,
+        -58.285740229632445,
+        0.0,
+        1.0,
+        0.0,
+        0.650000061839819,
+        0.08219993991145813,
+        0.0,
+        -0.9966158889151302,
+        -64.720870373846,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": -8.77759376294307e-09,
+        "y": 1.9999903440475464,
+        "z": 0.9437752366065979
+      },
+      "originalSize": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 9.887548446655273
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_LatteMachine:input:40676",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_LatteMachine",
+      "role": "input",
+      "product": "coffeeBag",
+      "objectType": 20,
+      "factoryComponentId": 40146,
+      "factoryReference": "matInputInstance_2",
+      "matComponentId": 40676,
+      "colliderId": 29952,
+      "sourcePath": "/BigMart01/Section_4/S4_Expansion_2/stations/Machine_LatteMachine/Mat_Input_2",
+      "sourceTransformId": 24558,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        97.33999633789062,
+        2.0,
+        -42.88999938964844
+      ],
+      "rootPositionUnity": [
+        99.33999633789062,
+        2.0,
+        -40.88999938964844
+      ],
+      "horizontalCornersUnity": [
+        [
+          87.33999633789062,
+          2.0,
+          -47.88999938964844
+        ],
+        [
+          107.33999633789062,
+          2.0,
+          -47.88999938964844
+        ],
+        [
+          107.33999633789062,
+          2.0,
+          -37.88999938964844
+        ],
+        [
+          87.33999633789062,
+          2.0,
+          -37.88999938964844
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        97.33999633789062,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        -40.88999938964844,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 20.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_LatteMachine:input:43807",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_LatteMachine",
+      "role": "input",
+      "product": "milk",
+      "objectType": 12,
+      "factoryComponentId": 40146,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 43807,
+      "colliderId": 31264,
+      "sourcePath": "/BigMart01/Section_4/S4_Expansion_2/stations/Machine_LatteMachine/Mat_Input_1",
+      "sourceTransformId": 24994,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        97.33999633789062,
+        2.0,
+        -42.88999938964844
+      ],
+      "rootPositionUnity": [
+        99.33999633789062,
+        2.0,
+        -40.88999938964844
+      ],
+      "horizontalCornersUnity": [
+        [
+          87.33999633789062,
+          2.0,
+          -47.88999938964844
+        ],
+        [
+          107.33999633789062,
+          2.0,
+          -47.88999938964844
+        ],
+        [
+          107.33999633789062,
+          2.0,
+          -37.88999938964844
+        ],
+        [
+          87.33999633789062,
+          2.0,
+          -37.88999938964844
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        97.33999633789062,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        -40.88999938964844,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 20.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_LatteMachine:output:43805",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_LatteMachine",
+      "role": "output",
+      "product": "coffeeCup",
+      "objectType": 21,
+      "factoryComponentId": 40146,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 43805,
+      "colliderId": 31262,
+      "sourcePath": "/BigMart01/Section_4/S4_Expansion_2/stations/Machine_LatteMachine/Mat_Output (2)",
+      "sourceTransformId": 24991,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        104.33999633789062,
+        4.0,
+        -42.88999938964844
+      ],
+      "rootPositionUnity": [
+        99.33999633789062,
+        2.0,
+        -40.88999938964844
+      ],
+      "horizontalCornersUnity": [
+        [
+          101.33999633789062,
+          4.0,
+          -47.88999938964844
+        ],
+        [
+          107.33999633789062,
+          4.0,
+          -47.88999938964844
+        ],
+        [
+          107.33999633789062,
+          4.0,
+          -37.88999938964844
+        ],
+        [
+          101.33999633789062,
+          4.0,
+          -37.88999938964844
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        99.33999633789062,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        -40.88999938964844,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 5.0,
+        "y": 2.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 6.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_CoffeeGrinder:input:41843",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_CoffeeGrinder",
+      "role": "input",
+      "product": "coffee",
+      "objectType": 9,
+      "factoryComponentId": 40171,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 41843,
+      "colliderId": 31211,
+      "sourcePath": "/BigMart01/Section_4/S4_Expansion_2/stations/Machine_CoffeeGrinder/Mat_Input_Gray",
+      "sourceTransformId": 21033,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        95.21000324189669,
+        2.0,
+        -23.300003010034523
+      ],
+      "rootPositionUnity": [
+        95.41000366210938,
+        2.0,
+        -21.300003051757812
+      ],
+      "horizontalCornersUnity": [
+        [
+          88.2100021988157,
+          2.0,
+          -28.300001549720815
+        ],
+        [
+          102.2100021988154,
+          2.0,
+          -28.30000447034801
+        ],
+        [
+          102.21000428497769,
+          2.0,
+          -18.30000447034823
+        ],
+        [
+          88.21000428497798,
+          2.0,
+          -18.300001549721035
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        0.9999999999999782,
+        0.0,
+        2.0861622829215776e-07,
+        95.41000366210938,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        -2.0861622829215776e-07,
+        0.0,
+        0.9999999999999782,
+        -21.300003051757812,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": -0.20000000298023224,
+        "y": 0.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 14.0,
+        "y": 8.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_CoffeeGrinder:output:43578",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_CoffeeGrinder",
+      "role": "output",
+      "product": "coffeeBag",
+      "objectType": 20,
+      "factoryComponentId": 40171,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 43578,
+      "colliderId": 31208,
+      "sourcePath": "/BigMart01/Section_4/S4_Expansion_2/stations/Machine_CoffeeGrinder/Mat_Output (1)",
+      "sourceTransformId": 24650,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        99.41000324487683,
+        2.0,
+        -23.300003886222683
+      ],
+      "rootPositionUnity": [
+        95.41000366210938,
+        2.0,
+        -21.300003051757812
+      ],
+      "horizontalCornersUnity": [
+        [
+          96.41000220179575,
+          2.0,
+          -28.300003260373888
+        ],
+        [
+          102.41000220179562,
+          2.0,
+          -28.300004512071258
+        ],
+        [
+          102.4100042879579,
+          2.0,
+          -18.300004512071474
+        ],
+        [
+          96.41000428795803,
+          2.0,
+          -18.300003260374105
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        0.9999999999999782,
+        0.0,
+        2.0861622829215776e-07,
+        95.41000366210938,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        -2.0861622829215776e-07,
+        0.0,
+        0.9999999999999782,
+        -21.300003051757812,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 4.0,
+        "y": 0.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 6.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_PizzaOven:input:41100",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_PizzaOven",
+      "role": "input",
+      "product": "sauce",
+      "objectType": 3,
+      "factoryComponentId": 40455,
+      "factoryReference": "matInputInstance_2",
+      "matComponentId": 41100,
+      "colliderId": 30175,
+      "sourcePath": "/BigMart01/Section_3/S3_Expansion_2/stations/Machine_PizzaOven/Mat_Input_2",
+      "sourceTransformId": 25196,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -121.68999862670898,
+        2.309999942779541,
+        -20.63512420654297
+      ],
+      "rootPositionUnity": [
+        -119.68999862670898,
+        2.309999942779541,
+        -18.63512420654297
+      ],
+      "horizontalCornersUnity": [
+        [
+          -131.68999862670898,
+          2.309999942779541,
+          -25.63512420654297
+        ],
+        [
+          -111.68999862670898,
+          2.309999942779541,
+          -25.63512420654297
+        ],
+        [
+          -111.68999862670898,
+          2.309999942779541,
+          -15.635124206542969
+        ],
+        [
+          -131.68999862670898,
+          2.309999942779541,
+          -15.635124206542969
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -121.68999862670898,
+        0.0,
+        1.0,
+        0.0,
+        2.309999942779541,
+        0.0,
+        0.0,
+        1.0,
+        -18.63512420654297,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 20.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_PizzaOven:input:44133",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_PizzaOven",
+      "role": "input",
+      "product": "flour",
+      "objectType": 2,
+      "factoryComponentId": 40455,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 44133,
+      "colliderId": 31348,
+      "sourcePath": "/BigMart01/Section_3/S3_Expansion_2/stations/Machine_PizzaOven/Mat_Input_1",
+      "sourceTransformId": 25552,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -121.68999862670898,
+        2.309999942779541,
+        -20.63512420654297
+      ],
+      "rootPositionUnity": [
+        -119.68999862670898,
+        2.309999942779541,
+        -18.63512420654297
+      ],
+      "horizontalCornersUnity": [
+        [
+          -131.68999862670898,
+          2.309999942779541,
+          -25.63512420654297
+        ],
+        [
+          -111.68999862670898,
+          2.309999942779541,
+          -25.63512420654297
+        ],
+        [
+          -111.68999862670898,
+          2.309999942779541,
+          -15.635124206542969
+        ],
+        [
+          -131.68999862670898,
+          2.309999942779541,
+          -15.635124206542969
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -121.68999862670898,
+        0.0,
+        1.0,
+        0.0,
+        2.309999942779541,
+        0.0,
+        0.0,
+        1.0,
+        -18.63512420654297,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 20.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_PizzaOven:output:44129",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_PizzaOven",
+      "role": "output",
+      "product": "pizza",
+      "objectType": 7,
+      "factoryComponentId": 40455,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 44129,
+      "colliderId": 31344,
+      "sourcePath": "/BigMart01/Section_3/S3_Expansion_2/stations/Machine_PizzaOven/Mat_Output (2)",
+      "sourceTransformId": 25545,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        -114.68999862670898,
+        4.309999942779541,
+        -20.63512420654297
+      ],
+      "rootPositionUnity": [
+        -119.68999862670898,
+        2.309999942779541,
+        -18.63512420654297
+      ],
+      "horizontalCornersUnity": [
+        [
+          -117.68999862670898,
+          4.309999942779541,
+          -25.63512420654297
+        ],
+        [
+          -111.68999862670898,
+          4.309999942779541,
+          -25.63512420654297
+        ],
+        [
+          -111.68999862670898,
+          4.309999942779541,
+          -15.635124206542969
+        ],
+        [
+          -117.68999862670898,
+          4.309999942779541,
+          -15.635124206542969
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        -119.68999862670898,
+        0.0,
+        1.0,
+        0.0,
+        2.309999942779541,
+        0.0,
+        0.0,
+        1.0,
+        -18.63512420654297,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 5.0,
+        "y": 2.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 6.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Animal_Cow:input:41973",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Cow",
+      "role": "input",
+      "product": "wheat",
+      "objectType": 0,
+      "factoryComponentId": 41954,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 41973,
+      "colliderId": 31788,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/Mat_Input_Gray",
+      "sourceTransformId": 21653,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "CapsuleCollider",
+      "centerWorldUnity": [
+        52.60350236693131,
+        0.60000004991889,
+        -74.25658000580391
+      ],
+      "rootPositionUnity": [
+        51.383880615234375,
+        0.60000004991889,
+        -78.37999725341797
+      ],
+      "horizontalCornersUnity": [],
+      "worldMatrixUnityRowMajor": [
+        0.2495373132105781,
+        0.0,
+        -0.9683654309180189,
+        50.74040904119423,
+        0.0,
+        1.0,
+        0.0,
+        0.60000004991889,
+        0.9683654309180189,
+        0.0,
+        0.2495373132105781,
+        -75.31515705428161,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 1.4900000095367432,
+        "y": 0.0,
+        "z": -1.5399999618530273
+      },
+      "capsule": {
+        "start": {
+          "x": 52.60350236693131,
+          "y": -5.679999683052301,
+          "z": -74.25658000580391
+        },
+        "end": {
+          "x": 52.60350236693131,
+          "y": 6.879999782890081,
+          "z": -74.25658000580391
+        },
+        "radius": 8.720000267028809
+      },
+      "originalCapsule": {
+        "radius": 8.720000267028809,
+        "height": 30.0,
+        "direction": 1,
+        "center": {
+          "x": 1.4900000095367432,
+          "y": 0.0,
+          "z": -1.5399999618530273
+        }
+      },
+      "capsuleScaling": "原父链localScale均1且仅绕Y旋转，故worldRadius=原radius；Editor增量后按胶囊径向最大尺度缩放半径，保持圆截面；不可把circle凑corners。"
+    },
+    {
+      "key": "mm/big-store1:Animal_Cow:output:41974",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Cow",
+      "role": "output",
+      "product": "milk",
+      "objectType": 12,
+      "factoryComponentId": 41954,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 41974,
+      "colliderId": 30811,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/Mat_Output (1)",
+      "sourceTransformId": 21654,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        56.878158912092886,
+        0.7000000737607479,
+        -74.34591629775531
+      ],
+      "rootPositionUnity": [
+        51.383880615234375,
+        0.60000004991889,
+        -78.37999725341797
+      ],
+      "horizontalCornersUnity": [
+        [
+          51.948675236734594,
+          0.7000000737607479,
+          -69.27638053358018
+        ],
+        [
+          51.80862314791776,
+          0.7000000737607479,
+          -79.2753999731136
+        ],
+        [
+          61.80764258745118,
+          0.7000000737607479,
+          -79.41545206193044
+        ],
+        [
+          61.947694676268014,
+          0.7000000737607479,
+          -69.41643262239702
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.01400520888168399,
+        0.0,
+        0.9999019439533418,
+        56.878158912092886,
+        0.0,
+        1.0,
+        0.0,
+        0.7000000737607479,
+        -0.9999019439533419,
+        0.0,
+        -0.014005208881683983,
+        -74.34591629775531,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "originalSize": {
+        "x": 10.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Animal_Cow03:input:41971",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Cow03",
+      "role": "input",
+      "product": "wheat",
+      "objectType": 0,
+      "factoryComponentId": 41957,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 41971,
+      "colliderId": 31789,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow03/Mat_Input_Gray",
+      "sourceTransformId": 21651,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "CapsuleCollider",
+      "centerWorldUnity": [
+        43.93657454179473,
+        0.60000004991889,
+        -82.05364055075853
+      ],
+      "rootPositionUnity": [
+        43.133901596069336,
+        0.60000004991889,
+        -84.81000113487244
+      ],
+      "horizontalCornersUnity": [],
+      "worldMatrixUnityRowMajor": [
+        -0.7934429730400107,
+        0.0,
+        -0.60864454026166,
+        44.181492010406195,
+        0.0,
+        1.0,
+        0.0,
+        0.60000004991889,
+        0.60864454026166,
+        0.0,
+        -0.7934429730400105,
+        -84.18242306976705,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 1.4900000095367432,
+        "y": 0.0,
+        "z": -1.5399999618530273
+      },
+      "capsule": {
+        "start": {
+          "x": 43.93657454179473,
+          "y": -5.679999683052301,
+          "z": -82.05364055075853
+        },
+        "end": {
+          "x": 43.93657454179473,
+          "y": 6.879999782890081,
+          "z": -82.05364055075853
+        },
+        "radius": 8.720000267028809
+      },
+      "originalCapsule": {
+        "radius": 8.720000267028809,
+        "height": 30.0,
+        "direction": 1,
+        "center": {
+          "x": 1.4900000095367432,
+          "y": 0.0,
+          "z": -1.5399999618530273
+        }
+      },
+      "capsuleScaling": "原父链localScale均1且仅绕Y旋转，故worldRadius=原radius；Editor增量后按胶囊径向最大尺度缩放半径，保持圆截面；不可把circle凑corners。"
+    },
+    {
+      "key": "mm/big-store1:Animal_Cow03:output:41972",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Cow03",
+      "role": "output",
+      "product": "milk",
+      "objectType": 12,
+      "factoryComponentId": 41957,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 41972,
+      "colliderId": 30810,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow03/Mat_Output (1)",
+      "sourceTransformId": 21652,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        43.99507356424665,
+        0.7600000165402889,
+        -75.00907941165569
+      ],
+      "rootPositionUnity": [
+        43.133901596069336,
+        0.60000004991889,
+        -84.81000113487244
+      ],
+      "horizontalCornersUnity": [
+        [
+          51.063841280055094,
+          0.7600000165402889,
+          -75.1894103323578
+        ],
+        [
+          44.17540448494875,
+          0.7600000165402889,
+          -67.94031169584724
+        ],
+        [
+          36.92630584843821,
+          0.7600000165402889,
+          -74.82874849095359
+        ],
+        [
+          43.814742643544555,
+          0.7600000165402889,
+          -82.07784712746414
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        -0.6888436795106345,
+        0.0,
+        -0.7249098636510541,
+        43.99507356424665,
+        0.0,
+        1.0,
+        0.0,
+        0.7600000165402889,
+        0.7249098636510541,
+        0.0,
+        -0.6888436795106345,
+        -75.00907941165569,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "originalSize": {
+        "x": 10.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Animal_Cow02:input:41969",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Cow02",
+      "role": "input",
+      "product": "wheat",
+      "objectType": 0,
+      "factoryComponentId": 41959,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 41969,
+      "colliderId": 31790,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow02/Mat_Input_Gray",
+      "sourceTransformId": 21643,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "CapsuleCollider",
+      "centerWorldUnity": [
+        51.43541601494614,
+        0.60000004991889,
+        -91.33947311446227
+      ],
+      "rootPositionUnity": [
+        53.65390157699585,
+        0.60000004991889,
+        -91.21000099182129
+      ],
+      "horizontalCornersUnity": [],
+      "worldMatrixUnityRowMajor": [
+        0.9997203251022463,
+        0.0,
+        0.023648494795439148,
+        49.98225140209258,
+        0.0,
+        1.0,
+        0.0,
+        0.60000004991889,
+        -0.023648494795439158,
+        0.0,
+        0.9997203251022463,
+        -89.76466759447038,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 1.4900000095367432,
+        "y": 0.0,
+        "z": -1.5399999618530273
+      },
+      "capsule": {
+        "start": {
+          "x": 51.43541601494614,
+          "y": -5.679999683052301,
+          "z": -91.33947311446227
+        },
+        "end": {
+          "x": 51.43541601494614,
+          "y": 6.879999782890081,
+          "z": -91.33947311446227
+        },
+        "radius": 8.720000267028809
+      },
+      "originalCapsule": {
+        "radius": 8.720000267028809,
+        "height": 30.0,
+        "direction": 1,
+        "center": {
+          "x": 1.4900000095367432,
+          "y": 0.0,
+          "z": -1.5399999618530273
+        }
+      },
+      "capsuleScaling": "原父链localScale均1且仅绕Y旋转，故worldRadius=原radius；Editor增量后按胶囊径向最大尺度缩放半径，保持圆截面；不可把circle凑corners。"
+    },
+    {
+      "key": "mm/big-store1:Animal_Cow02:output:41970",
+      "dataset": "mm/big-store1",
+      "stationId": "Animal_Cow02",
+      "role": "output",
+      "product": "milk",
+      "objectType": 12,
+      "factoryComponentId": 41959,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 41970,
+      "colliderId": 30809,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow02/Mat_Output (1)",
+      "sourceTransformId": 21644,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        56.45385161628991,
+        0.7600000165402889,
+        -82.00074998391136
+      ],
+      "rootPositionUnity": [
+        53.65390157699585,
+        0.60000004991889,
+        -91.21000099182129
+      ],
+      "horizontalCornersUnity": [
+        [
+          57.36271088452964,
+          0.7600000165402889,
+          -89.0131671998374
+        ],
+        [
+          63.466268832215945,
+          0.7600000165402889,
+          -81.09189071567164
+        ],
+        [
+          55.54499234805018,
+          0.7600000165402889,
+          -74.98833276798533
+        ],
+        [
+          49.441434400363875,
+          0.7600000165402889,
+          -82.90960925215109
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        0.6103557947686302,
+        0.0,
+        -0.7921276484165762,
+        56.45385161628991,
+        0.0,
+        1.0,
+        0.0,
+        0.7600000165402889,
+        0.7921276484165762,
+        0.0,
+        0.6103557947686302,
+        -82.00074998391136,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "originalSize": {
+        "x": 10.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_WheatMill:input:42434",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_WheatMill",
+      "role": "input",
+      "product": "wheat",
+      "objectType": 0,
+      "factoryComponentId": 42437,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 42434,
+      "colliderId": 30937,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_1/stations/Machine_WheatMill/Mat_Input_Gray",
+      "sourceTransformId": 22767,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        25.75,
+        4.0,
+        0.37999916076660156
+      ],
+      "rootPositionUnity": [
+        25.75,
+        2.0,
+        2.3799991607666016
+      ],
+      "horizontalCornersUnity": [
+        [
+          18.75,
+          4.0,
+          -4.620000839233398
+        ],
+        [
+          32.75,
+          4.0,
+          -4.620000839233398
+        ],
+        [
+          32.75,
+          4.0,
+          5.379999160766602
+        ],
+        [
+          18.75,
+          4.0,
+          5.379999160766602
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        25.75,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        2.3799991607666016,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 14.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_WheatMill:output:42445",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_WheatMill",
+      "role": "output",
+      "product": "flour",
+      "objectType": 2,
+      "factoryComponentId": 42437,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 42445,
+      "colliderId": 30946,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_1/stations/Machine_WheatMill/Mat_Output",
+      "sourceTransformId": 22782,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        29.75,
+        2.0,
+        2.3799991607666016
+      ],
+      "rootPositionUnity": [
+        25.75,
+        2.0,
+        2.3799991607666016
+      ],
+      "horizontalCornersUnity": [
+        [
+          26.75,
+          2.0,
+          -2.6200008392333984
+        ],
+        [
+          32.75,
+          2.0,
+          -2.6200008392333984
+        ],
+        [
+          32.75,
+          2.0,
+          7.379999160766602
+        ],
+        [
+          26.75,
+          2.0,
+          7.379999160766602
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        25.75,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        2.3799991607666016,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 4.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "originalSize": {
+        "x": 6.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_Mozzarella:input:42446",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_Mozzarella",
+      "role": "input",
+      "product": "milk",
+      "objectType": 12,
+      "factoryComponentId": 42444,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 42446,
+      "colliderId": 30947,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/Mat_Input_Gray",
+      "sourceTransformId": 22784,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        72.60000610351562,
+        4.0,
+        -24.62000274658203
+      ],
+      "rootPositionUnity": [
+        72.60000610351562,
+        2.0,
+        -22.62000274658203
+      ],
+      "horizontalCornersUnity": [
+        [
+          65.60000610351562,
+          4.0,
+          -29.62000274658203
+        ],
+        [
+          79.60000610351562,
+          4.0,
+          -29.62000274658203
+        ],
+        [
+          79.60000610351562,
+          4.0,
+          -19.62000274658203
+        ],
+        [
+          65.60000610351562,
+          4.0,
+          -19.62000274658203
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        72.60000610351562,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        -22.62000274658203,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 14.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_Mozzarella:output:42436",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_Mozzarella",
+      "role": "output",
+      "product": "mozzarella",
+      "objectType": 135,
+      "factoryComponentId": 42444,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 42436,
+      "colliderId": 30939,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/Mat_Output",
+      "sourceTransformId": 22769,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        76.60000610351562,
+        2.0,
+        -22.62000274658203
+      ],
+      "rootPositionUnity": [
+        72.60000610351562,
+        2.0,
+        -22.62000274658203
+      ],
+      "horizontalCornersUnity": [
+        [
+          73.60000610351562,
+          2.0,
+          -27.62000274658203
+        ],
+        [
+          79.60000610351562,
+          2.0,
+          -27.62000274658203
+        ],
+        [
+          79.60000610351562,
+          2.0,
+          -17.62000274658203
+        ],
+        [
+          73.60000610351562,
+          2.0,
+          -17.62000274658203
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        72.60000610351562,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        -22.62000274658203,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": 4.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "originalSize": {
+        "x": 6.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_Blender:input:39504",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_Blender",
+      "role": "input",
+      "product": "tomato",
+      "objectType": 1,
+      "factoryComponentId": 43500,
+      "factoryReference": "matInputInstance",
+      "matComponentId": 39504,
+      "colliderId": 30288,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/Mat_Input_Gray",
+      "sourceTransformId": 17174,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        48.249996945261955,
+        2.0,
+        -0.5200004577636719
+      ],
+      "rootPositionUnity": [
+        48.44999694824219,
+        2.0,
+        1.4799995422363281
+      ],
+      "horizontalCornersUnity": [
+        [
+          41.249996945261955,
+          2.0,
+          -5.520000457763672
+        ],
+        [
+          55.249996945261955,
+          2.0,
+          -5.520000457763672
+        ],
+        [
+          55.249996945261955,
+          2.0,
+          4.479999542236328
+        ],
+        [
+          41.249996945261955,
+          2.0,
+          4.479999542236328
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        48.44999694824219,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        1.4799995422363281,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": -0.20000000298023224,
+        "y": 0.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 14.0,
+        "y": 8.0,
+        "z": 10.0
+      }
+    },
+    {
+      "key": "mm/big-store1:Machine_Blender:output:40123",
+      "dataset": "mm/big-store1",
+      "stationId": "Machine_Blender",
+      "role": "output",
+      "product": "sauce",
+      "objectType": 3,
+      "factoryComponentId": 43500,
+      "factoryReference": "该设施唯一MatOutputController",
+      "matComponentId": 40123,
+      "colliderId": 30284,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/Mat_Output (1)",
+      "sourceTransformId": 17962,
+      "activeSelf": true,
+      "activeHierarchy": true,
+      "colliderEnabled": true,
+      "isTrigger": true,
+      "shape": "BoxCollider",
+      "centerWorldUnity": [
+        44.44999694824219,
+        2.0,
+        -0.5200004577636719
+      ],
+      "rootPositionUnity": [
+        48.44999694824219,
+        2.0,
+        1.4799995422363281
+      ],
+      "horizontalCornersUnity": [
+        [
+          41.44999694824219,
+          2.0,
+          -5.520000457763672
+        ],
+        [
+          47.44999694824219,
+          2.0,
+          -5.520000457763672
+        ],
+        [
+          47.44999694824219,
+          2.0,
+          4.479999542236328
+        ],
+        [
+          41.44999694824219,
+          2.0,
+          4.479999542236328
+        ]
+      ],
+      "worldMatrixUnityRowMajor": [
+        1.0,
+        0.0,
+        0.0,
+        48.44999694824219,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        1.4799995422363281,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "originalCenter": {
+        "x": -4.0,
+        "y": 0.0,
+        "z": -2.0
+      },
+      "originalSize": {
+        "x": 6.0,
+        "y": 10.0,
+        "z": 10.0
+      }
+    }
+  ],
+  "shapeNote": "48触发形状=44 Box+4牛舍输入Capsule。Capsule.direction1为竖直Y，原轴不倾斜、父链单位scale，水平投影圆；输入与玩家相交用两胶囊投影线段距离<=radius+1，不可读取空corners凑盒。",
+  "capsuleEditorNote": "原Collider参数与source worldMatrix均保留。对Editor增量变换胶囊中心/轴向，半径按径向最大scale，height按轴向scale且至少2*radius；重新算max(0,height/2-radius)端点，避免非均匀缩放椭圆化。"
+}

@@ -1,0 +1,33 @@
+{
+  "scene": "store01-classic",
+  "ready": true,
+  "saveKey": "mm-cocos-first-v2-apk:unlock-editor:build-smoke:20261129-final",
+  "automaticRun": false,
+  "qaDriver": false,
+  "money": 0,
+  "exactFitScreen": true,
+  "canvas": [
+    5120,
+    2646
+  ],
+  "camera": [
+    5120,
+    2646
+  ],
+  "dependencies": [
+    {
+      "id": "tomato2",
+      "requires": [
+        "tomato1"
+      ]
+    },
+    {
+      "id": "eggShelf",
+      "requires": [
+        "tomato2"
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "testTabClosed": true
+}

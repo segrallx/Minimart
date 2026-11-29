@@ -1,0 +1,245 @@
+{
+  "buildLog": "/tmp/minimart-editor-v2-final-build.log",
+  "slots": {
+    "classic": "mm-cocos-first-v2-apk:unlock-editor:v2-final:20261129-classic-qa",
+    "big": "mm-cocos-store01-big-v1:unlock-editor:v2-final:20261129-big-qa"
+  },
+  "formalSavesUsed": false,
+  "automaticRun": false,
+  "cashButton": [
+    {
+      "scene": "classic",
+      "walletBefore": 0,
+      "expectedAdd": 4,
+      "walletAfter": 4,
+      "openedBefore": 0,
+      "openedAfter": 0,
+      "incomeStatsUnchanged": true
+    },
+    {
+      "scene": "big",
+      "walletBefore": 0,
+      "expectedAdd": 2,
+      "walletAfter": 2,
+      "openedBefore": 0,
+      "openedAfter": 0,
+      "incomeStatsUnchanged": true
+    }
+  ],
+  "interactionSetup": "仅在独立 QA 存档布置设施、库存及角色位置，再由实际 MiniMart 帧循环完成交接；本项不是自然通关证明。",
+  "stationaryTransfers": [
+    {
+      "scene": "classic",
+      "station": "chicken1",
+      "inputPoint": [
+        -16.88229560981368,
+        -18.26815864519821
+      ],
+      "inputWalkable": true,
+      "tomatoesBefore": 3,
+      "tomatoesDeposited": 3,
+      "outputPoint": [
+        -18.04084371095114,
+        -19.322476086215218
+      ],
+      "outputWalkable": true,
+      "eggsInStationBefore": 3,
+      "eggsInStationAfter": 0,
+      "eggsCarriedAfter": 3,
+      "positionUnchanged": true
+    },
+    {
+      "scene": "big",
+      "station": "Animal_Chicken2",
+      "inputPoint": [
+        -53.10159808778874,
+        -65.4496975391663
+      ],
+      "inputWalkable": true,
+      "tomatoesBefore": 3,
+      "tomatoesDeposited": 3,
+      "outputPoint": [
+        -58.36331848862354,
+        -65.66145177093429
+      ],
+      "outputWalkable": true,
+      "eggsInStationBefore": 3,
+      "eggsInStationAfter": 0,
+      "eggsCarriedAfter": 3,
+      "positionUnchanged": true
+    }
+  ],
+  "milkNavigation": [
+    {
+      "id": "Animal_Cow",
+      "oldContact": false,
+      "point": [
+        51.9486752367346,
+        -69.27638053358018
+      ],
+      "walkable": true,
+      "nativeContact": true
+    },
+    {
+      "id": "Animal_Cow03",
+      "oldContact": true,
+      "point": [
+        44.71281034482529,
+        -76.24206372083104
+      ],
+      "walkable": true,
+      "nativeContact": true
+    },
+    {
+      "id": "Animal_Cow02",
+      "oldContact": false,
+      "point": [
+        49.441434400363875,
+        -82.90960925215109
+      ],
+      "walkable": true,
+      "nativeContact": true
+    }
+  ],
+  "fullscreen": {
+    "entryCases": [
+      {
+        "scene": "classic",
+        "dpr": 1,
+        "enteredFullscreen": true,
+        "entryViewport": [
+          375,
+          812
+        ],
+        "entryCanvas": [
+          375,
+          812
+        ],
+        "entryCamera": [
+          375,
+          812
+        ],
+        "rotationKeepsFullscreen": true,
+        "rotatedViewport": [
+          812,
+          375
+        ],
+        "rotatedCanvas": [
+          812,
+          375
+        ],
+        "rotatedCamera": [
+          812,
+          375
+        ],
+        "cameraAspectMatchesViewport": true
+      },
+      {
+        "scene": "classic",
+        "dpr": 1,
+        "enteredFullscreen": true,
+        "entryViewport": [
+          844,
+          390
+        ],
+        "entryCanvas": [
+          844,
+          390
+        ],
+        "entryCamera": [
+          844,
+          390
+        ],
+        "rotationKeepsFullscreen": true,
+        "rotatedViewport": [
+          390,
+          844
+        ],
+        "rotatedCanvas": [
+          390,
+          844
+        ],
+        "rotatedCamera": [
+          390,
+          844
+        ],
+        "cameraAspectMatchesViewport": true
+      },
+      {
+        "scene": "big",
+        "dpr": 1,
+        "enteredFullscreen": true,
+        "entryViewport": [
+          375,
+          812
+        ],
+        "entryCanvas": [
+          375,
+          812
+        ],
+        "entryCamera": [
+          375,
+          812
+        ],
+        "rotationKeepsFullscreen": true,
+        "rotatedViewport": [
+          812,
+          375
+        ],
+        "rotatedCanvas": [
+          812,
+          375
+        ],
+        "rotatedCamera": [
+          812,
+          375
+        ],
+        "cameraAspectMatchesViewport": true
+      }
+    ],
+    "bigDpr3WhileFullscreen": [
+      {
+        "viewport": [
+          812,
+          375
+        ],
+        "canvas": [
+          1624,
+          750
+        ],
+        "camera": [
+          1624,
+          750
+        ],
+        "fullscreen": true
+      },
+      {
+        "viewport": [
+          375,
+          812
+        ],
+        "canvas": [
+          750,
+          1624
+        ],
+        "camera": [
+          750,
+          1624
+        ],
+        "fullscreen": true
+      }
+    ],
+    "settling": "旋转后等待两次 requestAnimationFrame 再核对画布与相机",
+    "directDpr3Entry": "当前桌面 Chrome 仿真中部分请求返回 TypeError: not granted；未宣称此入口矩阵全部通过。标准/WebKit 横竖入口由6项真实控制器定向测试另覆盖。",
+    "backgroundTab": "后台标签请求同样会被浏览器拒绝；实际全屏成功记录均来自前台测试页。"
+  },
+  "consoleErrors": {
+    "classic": 0,
+    "big": 0
+  },
+  "cleanup": {
+    "temporaryTabsClosed": true,
+    "deviceMetricsCleared": true,
+    "fullscreenExited": true
+  }
+}

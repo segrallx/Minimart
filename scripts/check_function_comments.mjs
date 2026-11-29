@@ -9,6 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const roots = [
   'cocos-first/assets/scripts',
   'cocos-first/extensions/minimart-editor-camera',
+  'cocos-first/extensions/minimart-unlock-editor',
   'gameplay',
   'scripts',
   'character-tools',

@@ -7,6 +7,7 @@ import { createDefaultLevelDefinition } from '../cocos-first/assets/scripts/leve
 
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
+const { buildUnlockEditorMetadata } = require('./helpers/unlock-editor-metadata.cjs');
 
 /** 为无 Editor 环境提供组件身份，实际场景与 Inspector 保存另经 Creator 验证。 */
 class ComponentStub {}
@@ -108,6 +109,11 @@ function loadAuthoring() {
 
       if (path === './LevelEditorBuilder') return {};
 
+      if (path === './UnlockEditorMetadata') return { buildUnlockEditorMetadata };
+
+      if (path === '../runtime/ProgressionPlan')
+        return require('./helpers/unlock-editor-metadata.cjs');
+
       throw new Error(path);
     },
   });
@@ -140,6 +146,65 @@ test(
     first.stations[0].x += 100;
     assert.notEqual(first.stations[0].x, second.stations[0].x);
     assert.equal(second.id, createDefaultLevelDefinition().id);
+  },
+);
+
+test(
+  '解锁面板读取未保存的客流标记，元数据检查不依赖关卡编译或改写默认表',
+  /** 场景前置暂时不合法时仍可打开面板修复；只读关联使用作者当前激活目标。 */
+  () => {
+    const Authoring = loadAuthoring();
+    const author = new Authoring();
+
+    const components = new Map([
+      [
+        SpawnStub,
+        [{ role: roles.InitialCustomer, markerId: 'edited-slot', activationStage: 'chicken1' }],
+      ],
+    ]);
+
+    author.node = editorNode({ x: 0, y: 0, z: 0 }, components);
+
+    author.compile = /** 本接口禁止通过编译有效性来阻挡修复失效前置。 */ () => {
+      throw new Error('Metadata inspection must not compile the level');
+    };
+
+    const metadata = JSON.parse(JSON.stringify(author.getUnlockEditorMetadata()));
+
+    assert.deepEqual(metadata.customerSlots, [{ id: 'edited-slot', stage: 'chicken1' }]);
+    assert.equal(metadata.tutorials.length, 15);
+    assert.equal(author.getDefaultDefinition().customerActivationSlots[0].stage, 'tomatoShelf');
+  },
+);
+
+test(
+  '作者入口编译自定义教程镜头且画布坐标独立，恢复空方案保留原版入口',
+  /** 真正编译组件字段，确保方案不是仅保留在编辑面板内的假设置。 */
+  () => {
+    const Authoring = loadAuthoring();
+    const author = new Authoring();
+
+    author.node = editorNode({ x: 0, y: 0, z: 0 });
+    const plan = JSON.parse(JSON.stringify(author.getUnlockEditorMetadata().originalPlan));
+
+    plan.tasks.reverse();
+    plan.name = '重排后的方案';
+    author.progressionPlanJson = JSON.stringify(plan);
+    author.editorLayoutJson = JSON.stringify({ positions: { tomato1: { x: 800, y: 300 } } });
+    const compiled = JSON.parse(JSON.stringify(author.compile()));
+
+    assert.deepEqual(compiled.progressionPlan, plan);
+    assert.equal(Object.hasOwn(compiled, 'layout'), false);
+    assert.equal(Object.hasOwn(compiled, 'editorLayoutJson'), false);
+
+    assert.deepEqual(JSON.parse(JSON.stringify(author.getEditorLayout())), {
+      positions: { tomato1: { x: 800, y: 300 } },
+    });
+
+    author.progressionPlanJson = '';
+    assert.equal(author.compile().progressionPlan, null);
+    author.progressionPlanJson = '{bad';
+    assert.match(author.validate().join('\n'), /方案读取失败/);
   },
 );
 

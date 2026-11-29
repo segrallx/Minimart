@@ -1,0 +1,1786 @@
+{
+  "data": {
+    "authoringUuid": "d19zJcwKJABLBYchkoOT6g",
+    "datasetRoot": "mm",
+    "editable": true,
+    "initialUnlockedStages": [],
+    "levelId": "minimart-apk-1.89.5-level1",
+    "metadata": {
+      "cameraEvents": [
+        {
+          "key": "cashierA",
+          "targets": []
+        },
+        {
+          "key": "tomatoShelf",
+          "targets": []
+        },
+        {
+          "key": "tomato1",
+          "targets": []
+        },
+        {
+          "key": "tomato2",
+          "targets": [
+            {
+              "id": "eggShelf",
+              "kind": "pad"
+            }
+          ]
+        },
+        {
+          "key": "eggShelf",
+          "targets": []
+        },
+        {
+          "key": "chicken1",
+          "targets": [
+            {
+              "id": "job:shelfA",
+              "kind": "pad"
+            }
+          ]
+        },
+        {
+          "key": "sauceShelf",
+          "targets": [
+            {
+              "id": "blender",
+              "kind": "pad"
+            }
+          ]
+        },
+        {
+          "key": "blender",
+          "targets": [
+            {
+              "id": "job:cashierA",
+              "kind": "pad"
+            },
+            {
+              "id": "tile1",
+              "kind": "pad"
+            }
+          ]
+        },
+        {
+          "key": "chicken2",
+          "targets": []
+        },
+        {
+          "key": "tomato3",
+          "targets": []
+        },
+        {
+          "key": "tomato4",
+          "targets": []
+        },
+        {
+          "key": "tile1",
+          "targets": []
+        },
+        {
+          "key": "wheatShelf",
+          "targets": []
+        },
+        {
+          "key": "wheat1",
+          "targets": []
+        },
+        {
+          "key": "wheat2",
+          "targets": []
+        },
+        {
+          "key": "wheat3",
+          "targets": [
+            {
+              "id": "milkShelf",
+              "kind": "pad"
+            }
+          ]
+        },
+        {
+          "key": "flourShelf",
+          "targets": []
+        },
+        {
+          "key": "mill",
+          "targets": []
+        },
+        {
+          "key": "milkShelf",
+          "targets": [
+            {
+              "id": "cow",
+              "kind": "pad"
+            }
+          ]
+        },
+        {
+          "key": "cow",
+          "targets": [
+            {
+              "id": "job:farmerA",
+              "kind": "pad"
+            }
+          ]
+        },
+        {
+          "key": "tile2",
+          "targets": []
+        },
+        {
+          "key": "breadShelf",
+          "targets": []
+        },
+        {
+          "key": "oven",
+          "targets": [
+            {
+              "id": "nextMart",
+              "kind": "pad"
+            }
+          ]
+        },
+        {
+          "key": "cashierB",
+          "targets": []
+        },
+        {
+          "key": "nextMart",
+          "targets": [
+            {
+              "id": "nextMart",
+              "kind": "landmark"
+            }
+          ]
+        },
+        {
+          "key": "wheat4",
+          "targets": []
+        },
+        {
+          "key": "wheat5",
+          "targets": []
+        },
+        {
+          "key": "wheat6",
+          "targets": []
+        },
+        {
+          "key": "wheat7",
+          "targets": []
+        },
+        {
+          "key": "wheat8",
+          "targets": []
+        },
+        {
+          "key": "wheat9",
+          "targets": [
+            {
+              "id": "job:chefA",
+              "kind": "pad"
+            }
+          ]
+        },
+        {
+          "key": "wheat10",
+          "targets": []
+        },
+        {
+          "key": "wheat11",
+          "targets": []
+        },
+        {
+          "key": "wheat12",
+          "targets": []
+        },
+        {
+          "key": "job:cashierA",
+          "targets": [
+            {
+              "id": "cashierA",
+              "kind": "worker"
+            }
+          ]
+        },
+        {
+          "key": "job:shelfA",
+          "targets": [
+            {
+              "id": "shelfA",
+              "kind": "worker"
+            }
+          ]
+        },
+        {
+          "key": "job:farmerA",
+          "targets": [
+            {
+              "id": "farmerA",
+              "kind": "worker"
+            }
+          ]
+        },
+        {
+          "key": "job:chefA",
+          "targets": [
+            {
+              "id": "chefA",
+              "kind": "worker"
+            }
+          ]
+        },
+        {
+          "key": "job:shelfB",
+          "targets": [
+            {
+              "id": "shelfB",
+              "kind": "worker"
+            }
+          ]
+        },
+        {
+          "key": "job:cashierB",
+          "targets": [
+            {
+              "id": "cashierB",
+              "kind": "worker"
+            }
+          ]
+        }
+      ],
+      "completionAllPads": false,
+      "completionStageId": "nextMart",
+      "customerSlots": [
+        {
+          "id": "customer-slot-1",
+          "stage": "tomatoShelf"
+        },
+        {
+          "id": "customer-slot-2",
+          "stage": "tomato1"
+        },
+        {
+          "id": "customer-slot-3",
+          "stage": "tomato2"
+        },
+        {
+          "id": "customer-slot-4",
+          "stage": "chicken1"
+        },
+        {
+          "id": "customer-slot-5",
+          "stage": "wheat1"
+        },
+        {
+          "id": "customer-slot-6",
+          "stage": "tile2"
+        },
+        {
+          "id": "customer-slot-7",
+          "stage": "cashierB"
+        }
+      ],
+      "facilities": [
+        {
+          "id": "tomatoShelf",
+          "kind": "shelf",
+          "product": "tomato"
+        },
+        {
+          "id": "eggShelf",
+          "kind": "shelf",
+          "product": "egg"
+        },
+        {
+          "id": "sauceShelf",
+          "kind": "shelf",
+          "product": "sauce"
+        },
+        {
+          "id": "wheatShelf",
+          "kind": "shelf",
+          "product": "wheat"
+        },
+        {
+          "id": "flourShelf",
+          "kind": "shelf",
+          "product": "flour"
+        },
+        {
+          "id": "breadShelf",
+          "kind": "shelf",
+          "product": "bread"
+        },
+        {
+          "id": "milkShelf",
+          "kind": "shelf",
+          "product": "milk"
+        },
+        {
+          "id": "blender",
+          "kind": "machine",
+          "product": "sauce",
+          "recipe": {
+            "tomato": 1
+          }
+        },
+        {
+          "id": "mill",
+          "kind": "machine",
+          "product": "flour",
+          "recipe": {
+            "wheat": 1
+          }
+        },
+        {
+          "id": "oven",
+          "kind": "machine",
+          "product": "bread",
+          "recipe": {
+            "egg": 1,
+            "flour": 1
+          }
+        },
+        {
+          "id": "chicken1",
+          "kind": "animal",
+          "product": "egg",
+          "recipe": {
+            "tomato": 1
+          }
+        },
+        {
+          "id": "chicken2",
+          "kind": "animal",
+          "product": "egg",
+          "recipe": {
+            "tomato": 1
+          }
+        },
+        {
+          "id": "cow",
+          "kind": "animal",
+          "product": "milk",
+          "recipe": {
+            "wheat": 1
+          }
+        },
+        {
+          "id": "tomato1",
+          "kind": "plant",
+          "product": "tomato"
+        },
+        {
+          "id": "tomato2",
+          "kind": "plant",
+          "product": "tomato"
+        },
+        {
+          "id": "tomato3",
+          "kind": "plant",
+          "product": "tomato"
+        },
+        {
+          "id": "tomato4",
+          "kind": "plant",
+          "product": "tomato"
+        },
+        {
+          "id": "wheat1",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "wheat2",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "wheat3",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "wheat4",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "wheat5",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "wheat6",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "wheat7",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "wheat8",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "wheat9",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "wheat10",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "wheat11",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "wheat12",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "cashierA",
+          "kind": "cashier",
+          "product": null
+        },
+        {
+          "id": "cashierB",
+          "kind": "cashier",
+          "product": null
+        }
+      ],
+      "notes": [
+        "教程仍按原版固定任务推进；修改开局生产顺序后需要复核教程。",
+        "首番茄货架的自动展示由教程专例控制；建设映射不包含全部教程镜头。"
+      ],
+      "originalPads": [
+        {
+          "all": [],
+          "any": [],
+          "key": "cashierA"
+        },
+        {
+          "all": [
+            "cashierA"
+          ],
+          "any": [],
+          "key": "tomatoShelf"
+        },
+        {
+          "all": [
+            "tomatoShelf"
+          ],
+          "any": [],
+          "key": "tomato1"
+        },
+        {
+          "all": [
+            "tomato1"
+          ],
+          "any": [],
+          "key": "tomato2"
+        },
+        {
+          "all": [
+            "tomato2"
+          ],
+          "any": [],
+          "key": "eggShelf"
+        },
+        {
+          "all": [
+            "eggShelf"
+          ],
+          "any": [],
+          "key": "chicken1"
+        },
+        {
+          "all": [
+            "job:shelfA"
+          ],
+          "any": [],
+          "key": "sauceShelf"
+        },
+        {
+          "all": [
+            "sauceShelf"
+          ],
+          "any": [],
+          "key": "blender"
+        },
+        {
+          "all": [
+            "job:cashierA"
+          ],
+          "any": [],
+          "key": "chicken2"
+        },
+        {
+          "all": [
+            "chicken2"
+          ],
+          "any": [],
+          "key": "tomato3"
+        },
+        {
+          "all": [
+            "tomato3"
+          ],
+          "any": [],
+          "key": "tomato4"
+        },
+        {
+          "all": [
+            "blender"
+          ],
+          "any": [],
+          "key": "tile1"
+        },
+        {
+          "all": [
+            "tile1"
+          ],
+          "any": [],
+          "key": "wheatShelf"
+        },
+        {
+          "all": [
+            "wheatShelf"
+          ],
+          "any": [],
+          "key": "wheat1"
+        },
+        {
+          "all": [
+            "wheat1"
+          ],
+          "any": [],
+          "key": "wheat2"
+        },
+        {
+          "all": [
+            "wheat2"
+          ],
+          "any": [],
+          "key": "wheat3"
+        },
+        {
+          "all": [
+            "wheat1"
+          ],
+          "any": [],
+          "key": "flourShelf"
+        },
+        {
+          "all": [
+            "flourShelf"
+          ],
+          "any": [],
+          "key": "mill"
+        },
+        {
+          "all": [
+            "wheat3"
+          ],
+          "any": [],
+          "key": "milkShelf"
+        },
+        {
+          "all": [
+            "milkShelf"
+          ],
+          "any": [],
+          "key": "cow"
+        },
+        {
+          "all": [
+            "wheat3"
+          ],
+          "any": [],
+          "key": "tile2"
+        },
+        {
+          "all": [
+            "tile2"
+          ],
+          "any": [],
+          "key": "breadShelf"
+        },
+        {
+          "all": [
+            "breadShelf"
+          ],
+          "any": [],
+          "key": "oven"
+        },
+        {
+          "all": [
+            "breadShelf"
+          ],
+          "any": [],
+          "key": "cashierB"
+        },
+        {
+          "all": [
+            "oven"
+          ],
+          "any": [],
+          "key": "nextMart"
+        },
+        {
+          "all": [
+            "milkShelf"
+          ],
+          "any": [],
+          "key": "wheat4"
+        },
+        {
+          "all": [
+            "wheat4"
+          ],
+          "any": [],
+          "key": "wheat5"
+        },
+        {
+          "all": [
+            "wheat5"
+          ],
+          "any": [],
+          "key": "wheat6"
+        },
+        {
+          "all": [
+            "wheat6"
+          ],
+          "any": [],
+          "key": "wheat7"
+        },
+        {
+          "all": [
+            "wheat7"
+          ],
+          "any": [],
+          "key": "wheat8"
+        },
+        {
+          "all": [
+            "wheat8"
+          ],
+          "any": [],
+          "key": "wheat9"
+        },
+        {
+          "all": [
+            "wheat9"
+          ],
+          "any": [],
+          "key": "wheat10"
+        },
+        {
+          "all": [
+            "wheat10"
+          ],
+          "any": [],
+          "key": "wheat11"
+        },
+        {
+          "all": [
+            "wheat11"
+          ],
+          "any": [],
+          "key": "wheat12"
+        },
+        {
+          "all": [
+            "blender"
+          ],
+          "any": [],
+          "key": "job:cashierA"
+        },
+        {
+          "all": [
+            "chicken1"
+          ],
+          "any": [],
+          "key": "job:shelfA"
+        },
+        {
+          "all": [
+            "cow"
+          ],
+          "any": [],
+          "key": "job:farmerA"
+        },
+        {
+          "all": [
+            "wheat9"
+          ],
+          "any": [],
+          "key": "job:chefA"
+        },
+        {
+          "all": [
+            "cashierB"
+          ],
+          "any": [],
+          "key": "job:shelfB"
+        },
+        {
+          "all": [
+            "cashierB"
+          ],
+          "any": [],
+          "key": "job:cashierB"
+        }
+      ],
+      "tutorials": [
+        {
+          "action": "unlock",
+          "id": "waitForTomatoes",
+          "name": "建造番茄田",
+          "target": {
+            "id": "tomato1",
+            "kind": "pad"
+          }
+        },
+        {
+          "action": "pickup",
+          "id": "pickUpTomatoes",
+          "name": "采摘番茄",
+          "product": "tomato",
+          "target": {
+            "id": "tomato1",
+            "includeCompleted": true,
+            "kind": "facility",
+            "sourcePoint": {
+              "x": 16,
+              "y": 2,
+              "z": 25
+            }
+          }
+        },
+        {
+          "action": "stock",
+          "id": "ServeTomatoes",
+          "name": "补货番茄架",
+          "product": "tomato",
+          "target": {
+            "id": "tomatoShelf",
+            "includeCompleted": true,
+            "kind": "facility",
+            "sourcePoint": {
+              "x": 16.5,
+              "y": 0,
+              "z": -16.999998
+            }
+          }
+        },
+        {
+          "action": "queue",
+          "id": "waitForQueue",
+          "name": "等待顾客排队",
+          "target": {
+            "id": "cashierA",
+            "includeCompleted": true,
+            "kind": "facility"
+          }
+        },
+        {
+          "action": "checkout",
+          "id": "checkoutCustomer",
+          "name": "为顾客收银",
+          "target": {
+            "id": "cashierA",
+            "includeCompleted": true,
+            "kind": "facility"
+          }
+        },
+        {
+          "action": "unlock",
+          "id": "waitForChicken",
+          "name": "建造鸡舍",
+          "target": {
+            "id": "chicken1",
+            "kind": "pad"
+          }
+        },
+        {
+          "action": "input",
+          "id": "feedChicken",
+          "name": "用番茄喂鸡",
+          "product": "tomato",
+          "target": {
+            "id": "chicken1",
+            "includeCompleted": true,
+            "kind": "facility",
+            "sourcePoint": {
+              "x": -8.64517,
+              "y": 0.1,
+              "z": 25.435655
+            }
+          }
+        },
+        {
+          "action": "pickup",
+          "id": "pickUpEgg",
+          "name": "收取鸡蛋",
+          "product": "egg",
+          "target": {
+            "id": "chicken1",
+            "includeCompleted": true,
+            "kind": "facility",
+            "sourcePoint": {
+              "x": -14.554011,
+              "y": 0.1,
+              "z": 24.393731
+            }
+          }
+        },
+        {
+          "action": "stock",
+          "id": "serveEgg",
+          "name": "补货鸡蛋架",
+          "product": "egg",
+          "target": {
+            "id": "eggShelf",
+            "includeCompleted": true,
+            "kind": "facility",
+            "sourcePoint": {
+              "x": -5,
+              "y": 0,
+              "z": -18
+            }
+          }
+        },
+        {
+          "action": "cash",
+          "id": "PlayerCash",
+          "name": "攒够15金币",
+          "target": {
+            "id": "player",
+            "includeCompleted": true,
+            "kind": "player"
+          }
+        },
+        {
+          "action": "capacity",
+          "id": "upgradePlayerStack",
+          "name": "升级搬运容量",
+          "target": {
+            "id": "player",
+            "includeCompleted": true,
+            "kind": "player"
+          }
+        },
+        {
+          "action": "unlock",
+          "id": "waitForBlender",
+          "name": "建造搅拌机",
+          "target": {
+            "id": "blender",
+            "kind": "pad"
+          }
+        },
+        {
+          "action": "input",
+          "id": "blendTomatoes",
+          "name": "投入番茄制作番茄酱",
+          "product": "tomato",
+          "target": {
+            "id": "blender",
+            "includeCompleted": true,
+            "kind": "facility",
+            "sourcePoint": {
+              "x": 32,
+              "y": 2,
+              "z": -40
+            }
+          }
+        },
+        {
+          "action": "pickup",
+          "id": "pickUpSauces",
+          "name": "收取番茄酱",
+          "product": "sauce",
+          "target": {
+            "id": "blender",
+            "includeCompleted": true,
+            "kind": "facility",
+            "sourcePoint": {
+              "x": 32,
+              "y": 2,
+              "z": -40
+            }
+          }
+        },
+        {
+          "action": "stock",
+          "id": "serveSauces",
+          "name": "补货番茄酱架",
+          "product": "sauce",
+          "target": {
+            "id": "sauceShelf",
+            "includeCompleted": true,
+            "kind": "facility",
+            "sourcePoint": {
+              "x": 10.499998,
+              "y": 0,
+              "z": -43.009998
+            }
+          }
+        }
+      ]
+    },
+    "pads": [
+      {
+        "all": [],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "dfvmfQWvBBoYJ4H+Sxd3B4",
+        "cost": 4,
+        "key": "cashierA",
+        "kind": "build",
+        "label": "收银台 A",
+        "nodeUuid": "4d9LrvbW5AWrx34e5Ip3Fp",
+        "position": {
+          "x": 5,
+          "y": 0.08,
+          "z": 10
+        },
+        "stationIds": [
+          "cashierA"
+        ]
+      },
+      {
+        "all": [
+          "cashierA"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "538wVqLfVCaJXXsD7JPjcZ",
+        "cost": 3,
+        "key": "tomatoShelf",
+        "kind": "build",
+        "label": "番茄货架",
+        "nodeUuid": "b48dhM+3VG8YhL+qx7Cxsy",
+        "position": {
+          "x": 16.5,
+          "y": 0.08,
+          "z": -10.5
+        },
+        "stationIds": [
+          "tomatoShelf"
+        ]
+      },
+      {
+        "all": [
+          "tomatoShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "b29KqR/XBDtarITJKMUiq+",
+        "cost": 3,
+        "key": "tomato1",
+        "kind": "build",
+        "label": "番茄田 1",
+        "nodeUuid": "e2TRJG/uZGS7FoUaLIGM9Y",
+        "position": {
+          "x": 16,
+          "y": 0.08,
+          "z": 25
+        },
+        "stationIds": [
+          "tomato1"
+        ]
+      },
+      {
+        "all": [
+          "tomato1"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "3dOQMHValMv6Jlnw67djpc",
+        "cost": 10,
+        "key": "tomato2",
+        "kind": "build",
+        "label": "番茄田 2",
+        "nodeUuid": "7bAXsan0BF2ISFK+5faF9F",
+        "position": {
+          "x": 26,
+          "y": 0.08,
+          "z": 25
+        },
+        "stationIds": [
+          "tomato2"
+        ]
+      },
+      {
+        "all": [
+          "tomato2"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "9fzKfRMkBA/Y1o/Ieq/MJw",
+        "cost": 10,
+        "key": "eggShelf",
+        "kind": "build",
+        "label": "鸡蛋货架",
+        "nodeUuid": "3egUo67KZA2Z0kXnisSj3T",
+        "position": {
+          "x": -5.199999809265137,
+          "y": 0.08,
+          "z": -10
+        },
+        "stationIds": [
+          "eggShelf"
+        ]
+      },
+      {
+        "all": [
+          "eggShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "b757qboDlJLLXq2ivOiYNp",
+        "cost": 20,
+        "key": "chicken1",
+        "kind": "build",
+        "label": "鸡舍 1",
+        "nodeUuid": "65waCHo6BENb7aTvOqGbmY",
+        "position": {
+          "x": -0.49718809127807617,
+          "y": 0.08,
+          "z": 27.00152587890625
+        },
+        "stationIds": [
+          "chicken1"
+        ]
+      },
+      {
+        "all": [
+          "job:shelfA"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "eaddQS0eBAPqhO1caCD55j",
+        "cost": 15,
+        "key": "sauceShelf",
+        "kind": "build",
+        "label": "番茄酱货架",
+        "nodeUuid": "50Qmbgt2dDdbxni56Ca4Z5",
+        "position": {
+          "x": 10.600000381469728,
+          "y": 0.08,
+          "z": -33.099998474121094
+        },
+        "stationIds": [
+          "sauceShelf"
+        ]
+      },
+      {
+        "all": [
+          "sauceShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "40H3QnZfpNYpsBd7HTISwo",
+        "cost": 25,
+        "key": "blender",
+        "kind": "build",
+        "label": "搅拌机",
+        "nodeUuid": "faKFi8pRNF0p9k+zC816ts",
+        "position": {
+          "x": 32,
+          "y": 0.08,
+          "z": -32
+        },
+        "stationIds": [
+          "blender"
+        ]
+      },
+      {
+        "all": [
+          "job:cashierA"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "aabBzo0ONJuJfZfqUHGKv1",
+        "cost": 50,
+        "key": "chicken2",
+        "kind": "build",
+        "label": "鸡舍 2",
+        "nodeUuid": "d0a5kUrkdLvIOLqHmC2EkT",
+        "position": {
+          "x": -2.5,
+          "y": 0.08,
+          "z": 36.58000183105469
+        },
+        "stationIds": [
+          "chicken2"
+        ]
+      },
+      {
+        "all": [
+          "chicken2"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "1fMR4pFYlJl5nE5R6S4Y40",
+        "cost": 150,
+        "key": "tomato3",
+        "kind": "build",
+        "label": "番茄田 3",
+        "nodeUuid": "c0iB3DvWhAkr4MsjubcIhP",
+        "position": {
+          "x": 16,
+          "y": 0.08,
+          "z": 37
+        },
+        "stationIds": [
+          "tomato3"
+        ]
+      },
+      {
+        "all": [
+          "tomato3"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "2c5R1aHBlIdI3kHiypOWNm",
+        "cost": 300,
+        "key": "tomato4",
+        "kind": "build",
+        "label": "番茄田 4",
+        "nodeUuid": "51wCvO+XBJsp3AcY3unyVO",
+        "position": {
+          "x": 26,
+          "y": 0.08,
+          "z": 37
+        },
+        "stationIds": [
+          "tomato4"
+        ]
+      },
+      {
+        "all": [
+          "blender"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "6aVlRNnf1LIZF4EzA08wx/",
+        "cost": 95,
+        "key": "tile1",
+        "kind": "build",
+        "label": "第一次扩建",
+        "nodeUuid": "a8oj6LS7FOhZHcr98Ve36c",
+        "position": {
+          "x": 49.5,
+          "y": 0.08,
+          "z": -8
+        },
+        "stationIds": []
+      },
+      {
+        "all": [
+          "tile1"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "1fERDECEdFGrVQfVcP7E1I",
+        "cost": 60,
+        "key": "wheatShelf",
+        "kind": "build",
+        "label": "小麦货架",
+        "nodeUuid": "96vuO1oKRA8JHeTZH2Lap0",
+        "position": {
+          "x": 53,
+          "y": 0.08,
+          "z": 11.800000190734863
+        },
+        "stationIds": [
+          "wheatShelf"
+        ]
+      },
+      {
+        "all": [
+          "wheatShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "c2SlI67uxKqb7hNyd6iwoY",
+        "cost": 65,
+        "key": "wheat1",
+        "kind": "build",
+        "label": "小麦田 1",
+        "nodeUuid": "40Q8QMf3RIFqAwsG7BCxYb",
+        "position": {
+          "x": 46,
+          "y": 0.08,
+          "z": 25.600000381469727
+        },
+        "stationIds": [
+          "wheat1"
+        ]
+      },
+      {
+        "all": [
+          "wheat1"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "feZe6uqABEDa2xgXGvhTfu",
+        "cost": 75,
+        "key": "wheat2",
+        "kind": "build",
+        "label": "小麦田 2",
+        "nodeUuid": "b0J8KSqV1I24g8i5IGcIV+",
+        "position": {
+          "x": 51.5,
+          "y": 0.08,
+          "z": 25.603370666503903
+        },
+        "stationIds": [
+          "wheat2"
+        ]
+      },
+      {
+        "all": [
+          "wheat2"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "07A7b4/VpJzrC6jAs2PKzJ",
+        "cost": 85,
+        "key": "wheat3",
+        "kind": "build",
+        "label": "小麦田 3",
+        "nodeUuid": "25f7JxwBhJTbIz8H3KgG1N",
+        "position": {
+          "x": 56.5,
+          "y": 0.08,
+          "z": 25.600000381469727
+        },
+        "stationIds": [
+          "wheat3"
+        ]
+      },
+      {
+        "all": [
+          "wheat1"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "6aVWj6H29PGbm1WRMk97uB",
+        "cost": 70,
+        "key": "flourShelf",
+        "kind": "build",
+        "label": "面粉货架",
+        "nodeUuid": "e4mHo/i8FJDIwHsKXFioum",
+        "position": {
+          "x": 39.900001525878906,
+          "y": 0.08,
+          "z": -10.600000381469728
+        },
+        "stationIds": [
+          "flourShelf"
+        ]
+      },
+      {
+        "all": [
+          "flourShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "2ccG9v22NLr7TEE96ZMJQZ",
+        "cost": 160,
+        "key": "mill",
+        "kind": "build",
+        "label": "磨坊",
+        "nodeUuid": "cfkzR/GG5CnrkCamT/CrLJ",
+        "position": {
+          "x": 34,
+          "y": 0.08,
+          "z": 11.5
+        },
+        "stationIds": [
+          "mill"
+        ]
+      },
+      {
+        "all": [
+          "wheat3"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "3c4rgFoFZFuog7qG/wcwI8",
+        "cost": 230,
+        "key": "milkShelf",
+        "kind": "build",
+        "label": "牛奶冷柜",
+        "nodeUuid": "83v5Sn5J5GhYG6ik05aQ00",
+        "position": {
+          "x": 62.5,
+          "y": 0.08,
+          "z": -32.400001525878906
+        },
+        "stationIds": [
+          "milkShelf"
+        ]
+      },
+      {
+        "all": [
+          "milkShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "06I4i9yGNAfa4D3/+QT0z9",
+        "cost": 370,
+        "key": "cow",
+        "kind": "build",
+        "label": "牛舍",
+        "nodeUuid": "15hw01evlFYZ9dwYVIBYgE",
+        "position": {
+          "x": 73,
+          "y": 0.08,
+          "z": 38
+        },
+        "stationIds": [
+          "cow"
+        ]
+      },
+      {
+        "all": [
+          "wheat3"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "a073k/1MxIW6qEmhO3aTlZ",
+        "cost": 595,
+        "key": "tile2",
+        "kind": "build",
+        "label": "第二次扩建",
+        "nodeUuid": "a4rTtEydFEFaweYhGcZREf",
+        "position": {
+          "x": 80,
+          "y": 0.08,
+          "z": -8
+        },
+        "stationIds": []
+      },
+      {
+        "all": [
+          "tile2"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "64BEtyL4VCD6Zh1L8/7rdq",
+        "cost": 360,
+        "key": "breadShelf",
+        "kind": "build",
+        "label": "面包货架",
+        "nodeUuid": "53wV0Mv8tBLIoU3tF/BZnA",
+        "position": {
+          "x": 85,
+          "y": 0.08,
+          "z": -11.600000381469728
+        },
+        "stationIds": [
+          "breadShelf"
+        ]
+      },
+      {
+        "all": [
+          "breadShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "d1Gir6I+pB6paamQCTpony",
+        "cost": 500,
+        "key": "oven",
+        "kind": "build",
+        "label": "烤箱",
+        "nodeUuid": "b7yy9ejOpA4Lwdy3m+FhE1",
+        "position": {
+          "x": 63,
+          "y": 0.08,
+          "z": -10.300000190734863
+        },
+        "stationIds": [
+          "oven"
+        ]
+      },
+      {
+        "all": [
+          "breadShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "74m+G5HvlEq6a1yT8vvudG",
+        "cost": 450,
+        "key": "cashierB",
+        "kind": "build",
+        "label": "收银台 B",
+        "nodeUuid": "ddTs3SF0xABKc2JXddiMve",
+        "position": {
+          "x": 77.5,
+          "y": 0.08,
+          "z": 10
+        },
+        "stationIds": [
+          "cashierB"
+        ]
+      },
+      {
+        "all": [
+          "oven"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "a1Jb1LwXFPNpDmRgWjEDTr",
+        "cost": 100,
+        "key": "nextMart",
+        "kind": "build",
+        "label": "完成第一家超市",
+        "nodeUuid": "a8HGBseQ5HTIVEddG1LfGp",
+        "position": {
+          "x": 91,
+          "y": 0.08,
+          "z": -32.5
+        },
+        "stationIds": []
+      },
+      {
+        "all": [
+          "milkShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "11s7FutitDsK1FOcYtVRuB",
+        "cost": 95,
+        "key": "wheat4",
+        "kind": "build",
+        "label": "小麦田 4",
+        "nodeUuid": "532LSo5ulCsr1CaRvkQt5v",
+        "position": {
+          "x": 46,
+          "y": 0.08,
+          "z": 30.600000381469727
+        },
+        "stationIds": [
+          "wheat4"
+        ]
+      },
+      {
+        "all": [
+          "wheat4"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "9b9fHy8LdLMa1uUpcMgMXL",
+        "cost": 105,
+        "key": "wheat5",
+        "kind": "build",
+        "label": "小麦田 5",
+        "nodeUuid": "9bXF/tf4ZIEJK/6iOwcKdZ",
+        "position": {
+          "x": 51.5,
+          "y": 0.08,
+          "z": 30.600000381469727
+        },
+        "stationIds": [
+          "wheat5"
+        ]
+      },
+      {
+        "all": [
+          "wheat5"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "c7Icgil/dAqbCYNr7uBB8S",
+        "cost": 115,
+        "key": "wheat6",
+        "kind": "build",
+        "label": "小麦田 6",
+        "nodeUuid": "81SFWHIRROJICuIaAtNzjo",
+        "position": {
+          "x": 56.5,
+          "y": 0.08,
+          "z": 30.600000381469727
+        },
+        "stationIds": [
+          "wheat6"
+        ]
+      },
+      {
+        "all": [
+          "wheat6"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "32rJsyNCJKd7rDUtnpD3Zl",
+        "cost": 185,
+        "key": "wheat7",
+        "kind": "build",
+        "label": "小麦田 7",
+        "nodeUuid": "6dXAddOGdNKLULD6Rxny01",
+        "position": {
+          "x": 46.0000114440918,
+          "y": 0.08,
+          "z": 35.603370666503906
+        },
+        "stationIds": [
+          "wheat7"
+        ]
+      },
+      {
+        "all": [
+          "wheat7"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "ffOC0iiyJDqa57MNzfLR0z",
+        "cost": 205,
+        "key": "wheat8",
+        "kind": "build",
+        "label": "小麦田 8",
+        "nodeUuid": "afalauOFFD0IaGLAxUVEpa",
+        "position": {
+          "x": 51.5,
+          "y": 0.08,
+          "z": 35.603370666503906
+        },
+        "stationIds": [
+          "wheat8"
+        ]
+      },
+      {
+        "all": [
+          "wheat8"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "1bQjFLuqVMeIXwuwnNsxVL",
+        "cost": 225,
+        "key": "wheat9",
+        "kind": "build",
+        "label": "小麦田 9",
+        "nodeUuid": "93aj1Y3P9LO7dyX4Lxrcjb",
+        "position": {
+          "x": 56.5,
+          "y": 0.08,
+          "z": 35.603370666503906
+        },
+        "stationIds": [
+          "wheat9"
+        ]
+      },
+      {
+        "all": [
+          "wheat9"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "59awVnVjFHPYvlS/Zt+8av",
+        "cost": 425,
+        "key": "wheat10",
+        "kind": "build",
+        "label": "小麦田 10",
+        "nodeUuid": "9bei0cS7lEwqDrHbDc8bDn",
+        "position": {
+          "x": 46,
+          "y": 0.08,
+          "z": 40.603370666503906
+        },
+        "stationIds": [
+          "wheat10"
+        ]
+      },
+      {
+        "all": [
+          "wheat10"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "275ewuQBdObaiduXmM1FN6",
+        "cost": 485,
+        "key": "wheat11",
+        "kind": "build",
+        "label": "小麦田 11",
+        "nodeUuid": "afI3jEF95KX69+euOIfQQT",
+        "position": {
+          "x": 51.5,
+          "y": 0.08,
+          "z": 40.603370666503906
+        },
+        "stationIds": [
+          "wheat11"
+        ]
+      },
+      {
+        "all": [
+          "wheat11"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "c8NXWiWdBAU6Y44bTyuGVS",
+        "cost": 545,
+        "key": "wheat12",
+        "kind": "build",
+        "label": "小麦田 12",
+        "nodeUuid": "f9mrSNz1BLVIrqyapfdDs+",
+        "position": {
+          "x": 56.5,
+          "y": 0.08,
+          "z": 40.603370666503906
+        },
+        "stationIds": [
+          "wheat12"
+        ]
+      },
+      {
+        "all": [
+          "blender"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "f2sZaZFK9BeZ/3UbLt+Ml/",
+        "cost": 40,
+        "key": "job:cashierA",
+        "kind": "hire",
+        "label": "收银员 A",
+        "nodeUuid": "b42TcoDSNJYr84DQizduB7",
+        "position": {
+          "x": -3,
+          "y": 0.08,
+          "z": 10
+        },
+        "stationIds": []
+      },
+      {
+        "all": [
+          "chicken1"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "e3JLYVNWRJCYsVKDwT90LP",
+        "cost": 30,
+        "key": "job:shelfA",
+        "kind": "hire",
+        "label": "补货员 A",
+        "nodeUuid": "4b4b+HNLpF6IhX0laMjSY3",
+        "position": {
+          "x": -5,
+          "y": 0.08,
+          "z": 51
+        },
+        "stationIds": []
+      },
+      {
+        "all": [
+          "cow"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "5eCBWDmbdHQ42MaoAqQeMb",
+        "cost": 315,
+        "key": "job:farmerA",
+        "kind": "hire",
+        "label": "饲养员",
+        "nodeUuid": "5aLYxKGvJNd4zcW2yY1Ay7",
+        "position": {
+          "x": 65,
+          "y": 0.08,
+          "z": 51
+        },
+        "stationIds": [
+          "chicken1",
+          "chicken2",
+          "cow"
+        ]
+      },
+      {
+        "all": [
+          "wheat9"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "baLu6V/01DA5KzEpUfAlGS",
+        "cost": 750,
+        "key": "job:chefA",
+        "kind": "hire",
+        "label": "加工师",
+        "nodeUuid": "ad23g7kpRFpZ4OrIJlhbiz",
+        "position": {
+          "x": 20,
+          "y": 0.08,
+          "z": 51
+        },
+        "stationIds": [
+          "blender",
+          "mill",
+          "oven"
+        ]
+      },
+      {
+        "all": [
+          "cashierB"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "b7qljBfgZGv4iuGcdbaef7",
+        "cost": 250,
+        "key": "job:shelfB",
+        "kind": "hire",
+        "label": "补货员 B",
+        "nodeUuid": "27Jzcj8CRHU7SlmtqGKkxg",
+        "position": {
+          "x": 35,
+          "y": 0.08,
+          "z": 51
+        },
+        "stationIds": []
+      },
+      {
+        "all": [
+          "cashierB"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "2aW++Qo+RKOL5HF38HlxU9",
+        "cost": 565,
+        "key": "job:cashierB",
+        "kind": "hire",
+        "label": "收银员 B",
+        "nodeUuid": "fdBPQImPFHganc0nJnpIgd",
+        "position": {
+          "x": 69.5,
+          "y": 0.08,
+          "z": 10
+        },
+        "stationIds": []
+      }
+    ],
+    "scene": {
+      "name": "Store01_Classic",
+      "uuid": "65fa86aa-eac5-4dbc-9bae-9aad857e80b9"
+    },
+    "sectionTiles": [],
+    "version": 1
+  },
+  "message": "Scene script minimart-unlock-editor.readGraph executed successfully",
+  "project": "/Users/yikangzhuo/Source/MyMinimart/cocos-first",
+  "success": true,
+  "warning": "⚠️ NEVER directly edit .scene/.prefab/.anim/.meta files with file-writing tools. Always use cocos_* MCP tools. If unsure, call cocos_do(intent:\"your goal\")."
+}

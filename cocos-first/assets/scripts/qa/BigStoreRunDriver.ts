@@ -459,11 +459,13 @@ export class BigStoreRunDriver {
     return area.length ? { x: x / area.length, z: z / area.length } : cashier.usePoint;
   }
 
-  /** 玩家采番茄走树根附近可站立接触点，原 WorkerSlot 可能在玩家触发盒之外，仍只用于员工。 */
+  /** 番茄去原树根，动物和机器校验各自原输出Mat，旧员工站位在盒外时改选真实可走接触点。 */
   private pickupPoint(g: Game, station: any): Point {
     return station.kind === 'plant' && station.product === 'tomato'
       ? g._nearestFree({ x: station.x, z: station.z })
-      : station.outputPoint || station.usePoint;
+      : g.playerInteractions.navigationPoint(station, 'output') ||
+          station.outputPoint ||
+          station.usePoint;
   }
 
   /** 付款站位既要当前可达，也要避开即将建成设施的原导航盒，防止 QA 站进新柜台。 */

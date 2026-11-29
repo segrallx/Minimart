@@ -1,0 +1,297 @@
+{
+  "FactoryInputProduceController": {
+    "typeDef": 5463,
+    "fields": [
+      {
+        "name": "VectorHalf",
+        "offset": "0x168",
+        "typeIndex": 33082
+      },
+      {
+        "name": "productionSFXVolume",
+        "offset": "0x174",
+        "typeIndex": 29052
+      },
+      {
+        "name": "startProductionSFXClip",
+        "offset": "0x178",
+        "typeIndex": 14482
+      },
+      {
+        "name": "productionPS",
+        "offset": "0x180",
+        "typeIndex": 26658
+      },
+      {
+        "name": "factoryName",
+        "offset": "0x188",
+        "typeIndex": 29624
+      },
+      {
+        "name": "factorySpriteIcon",
+        "offset": "0x190",
+        "typeIndex": 29298
+      },
+      {
+        "name": "factoryPriceForUpgrade",
+        "offset": "0x198",
+        "typeIndex": 23987
+      },
+      {
+        "name": "inputAndOutputLimitList",
+        "offset": "0x1a0",
+        "typeIndex": 14854
+      },
+      {
+        "name": "navMeshObstacles",
+        "offset": "0x1a8",
+        "typeIndex": 14955
+      },
+      {
+        "name": "factoryInputSlot",
+        "offset": "0x1b0",
+        "typeIndex": 32064
+      },
+      {
+        "name": "inputTransform",
+        "offset": "0x1b8",
+        "typeIndex": 32063
+      },
+      {
+        "name": "inputObjectType",
+        "offset": "0x1c0",
+        "typeIndex": 25837
+      },
+      {
+        "name": "matInputInstance",
+        "offset": "0x1c8",
+        "typeIndex": 25190
+      },
+      {
+        "name": "inputObject",
+        "offset": "0x1d0",
+        "typeIndex": 25827
+      },
+      {
+        "name": "currentObjectToProcess",
+        "offset": "0x1d8",
+        "typeIndex": 23991
+      },
+      {
+        "name": "currentProductionTimer",
+        "offset": "0x1dc",
+        "typeIndex": 29048
+      },
+      {
+        "name": "InputObjTransform",
+        "offset": "0x1e0",
+        "typeIndex": 32063
+      },
+      {
+        "name": "OutputObjTransform",
+        "offset": "0x1e8",
+        "typeIndex": 32063
+      }
+    ]
+  },
+  "MatController": {
+    "typeDef": 5490,
+    "fields": [
+      {
+        "name": "SlotIndex",
+        "offset": "0x30",
+        "typeIndex": 23991
+      },
+      {
+        "name": "<IsRequestingCash>k__BackingField",
+        "offset": "0x34",
+        "typeIndex": 17217
+      },
+      {
+        "name": "<IsRequestingBlueprints>k__BackingField",
+        "offset": "0x35",
+        "typeIndex": 17217
+      },
+      {
+        "name": "SlotControllerList",
+        "offset": "0x38",
+        "typeIndex": 15088
+      },
+      {
+        "name": "currentProgress",
+        "offset": "0x40",
+        "typeIndex": 23991
+      },
+      {
+        "name": "CurrentProgressForAnim",
+        "offset": "0x44",
+        "typeIndex": 23989
+      },
+      {
+        "name": "ObjectInputList",
+        "offset": "0x48",
+        "typeIndex": 10087
+      },
+      {
+        "name": "<IsInputSlotFull>k__BackingField",
+        "offset": "0x50",
+        "typeIndex": 17217
+      },
+      {
+        "name": "OriginalScaleRequirementTMP",
+        "offset": "0x54",
+        "typeIndex": 33077
+      },
+      {
+        "name": "<matIndex>k__BackingField",
+        "offset": "0x60",
+        "typeIndex": 23987
+      },
+      {
+        "name": "<DisableCashReceiving>k__BackingField",
+        "offset": "0x64",
+        "typeIndex": 17217
+      },
+      {
+        "name": "InteractCanStartTime",
+        "offset": "0x68",
+        "typeIndex": 29050
+      }
+    ]
+  },
+  "MatInputController": {
+    "typeDef": 5493,
+    "fields": [
+      {
+        "name": "requirementTextSlot",
+        "offset": "0x70",
+        "typeIndex": 32064
+      },
+      {
+        "name": "<objectType>k__BackingField",
+        "offset": "0x78",
+        "typeIndex": 25835
+      },
+      {
+        "name": "<objectTypeReq>k__BackingField",
+        "offset": "0x7c",
+        "typeIndex": 23987
+      },
+      {
+        "name": "jumpHeight",
+        "offset": "0x80",
+        "typeIndex": 29048
+      },
+      {
+        "name": "animDuration",
+        "offset": "0x84",
+        "typeIndex": 29048
+      },
+      {
+        "name": "<factoryInstance>k__BackingField",
+        "offset": "0x88",
+        "typeIndex": 20883
+      },
+      {
+        "name": "originalFactoryScale",
+        "offset": "0x90",
+        "typeIndex": 33075
+      },
+      {
+        "name": "enableTriggerEvent",
+        "offset": "0x9c",
+        "typeIndex": 17219
+      },
+      {
+        "name": "triggerEventName",
+        "offset": "0xa0",
+        "typeIndex": 29622
+      },
+      {
+        "name": "matInputIndex",
+        "offset": "0xa8",
+        "typeIndex": 23991
+      },
+      {
+        "name": "factoryUIInstance",
+        "offset": "0xb0",
+        "typeIndex": 20897
+      },
+      {
+        "name": "currentSlot",
+        "offset": "0xb8",
+        "typeIndex": 29137
+      },
+      {
+        "name": "factorySB",
+        "offset": "0xc0",
+        "typeIndex": 29648
+      },
+      {
+        "name": "cheatInputType",
+        "offset": "0xc8",
+        "typeIndex": 25835
+      },
+      {
+        "name": "_myObjectTemp",
+        "offset": "0xd0",
+        "typeIndex": 25826
+      }
+    ]
+  },
+  "MatOutputController": {
+    "typeDef": 5496,
+    "fields": [
+      {
+        "name": "outputSlotControllerList",
+        "offset": "0x20",
+        "typeIndex": 15088
+      },
+      {
+        "name": "<isCashOnly>k__BackingField",
+        "offset": "0x28",
+        "typeIndex": 17217
+      },
+      {
+        "name": "matIndex",
+        "offset": "0x2c",
+        "typeIndex": 23991
+      },
+      {
+        "name": "myObjectList",
+        "offset": "0x30",
+        "typeIndex": 10087
+      },
+      {
+        "name": "<outputLimit>k__BackingField",
+        "offset": "0x38",
+        "typeIndex": 23987
+      },
+      {
+        "name": "outputSlotLength",
+        "offset": "0x3c",
+        "typeIndex": 23989
+      },
+      {
+        "name": "enableWaitingForPlatesTriggerEvent",
+        "offset": "0x40",
+        "typeIndex": 17219
+      },
+      {
+        "name": "enableTriggerEvent",
+        "offset": "0x41",
+        "typeIndex": 17219
+      },
+      {
+        "name": "triggerEventName",
+        "offset": "0x48",
+        "typeIndex": 29622
+      },
+      {
+        "name": "cashTempObj",
+        "offset": "0x50",
+        "typeIndex": 25826
+      }
+    ]
+  }
+}

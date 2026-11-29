@@ -1,0 +1,26 @@
+{
+  "verifiedAt": "2026-11-29T20:46:13.095376+08:00",
+  "behavior": "点击HUD现金图标，把当前available且未完成的建设/扩建与招聘地贴remaining总额加到钱包；未支付进度与经营收入保持原样；重复点击按当时余款再加。",
+  "unitAndRelatedRegression": {
+    "command": "node --test gameplay/test-unlock-cash.mjs gameplay/test-mobile-input.cjs gameplay/test-upgrade-ui.mjs gameplay/test-scene-switch.cjs gameplay/test-hud-interaction-navigation.mjs",
+    "passed": 16,
+    "failed": 0
+  },
+  "browser": "browser-verification.json",
+  "browserScope": "真实当前Hud、Game及MiniMart.action/save转译后，在独立DOM域验证；不是Creator构建包。375×812与844×390各覆盖两店，触摸、Enter激活、44像素触摸范围、当前店存档、收入和解锁隔离、零金额提示与指针无穿透。",
+  "codeChecks": {
+    "targetedEslint": true,
+    "targetedPrettier": true,
+    "targetedChineseComments": "7个目标文件191函数/回调通过"
+  },
+  "sourceSHA256": {
+    "cocos-first/assets/scripts/Hud.ts": "935a07e16424a4e78f3295556a98b45fcf2ab6912c598743c3a98f8aa78f7f1c",
+    "cocos-first/assets/scripts/ui/HudStyles.ts": "98880100cd6b8b58e39291743adefbe301f0c11cc5a26b977ce1bed6eb8ccb72",
+    "cocos-first/assets/scripts/runtime/UnlockCash.ts": "2fc318eef2fe5bbd854b6ac9de1de47440d5f7277876d70d0afbfc099ee3ede9",
+    "gameplay/test-unlock-cash.mjs": "f13140311449af3284101deea6ae96388cca463adc52a9203273a1736f284f1f",
+    "gameplay/test-hud-interaction-navigation.mjs": "69a2714c4237cdf658b98cb048312bd0a899cf9a58d13474a97716394676f37a"
+  },
+  "sharedMiniMartChanges": "仅增加UnlockCash导入、action的unlock-cash分支和该方法中文说明，保留可视化编排会话的viewport与独立存档修改。",
+  "release": "源码与专项验收已冻结。按并行施工协调，由可视化编排会话最后统一npm run format/verify、Cocos build、构建版试玩验收、提交及push。本会话没有抢建或宣称当前8768已经包含新按钮。",
+  "navigationRegression": "HUD投取导航复用原Mat内可走点；Big两牛旧输出点纠正，四双输入按最新原料类型选择。test-hud-interaction-navigation.mjs两项通过。"
+}

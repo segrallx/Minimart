@@ -26,17 +26,19 @@ import { StoreCameraController } from './runtime/StoreCameraController';
 import type { UnlockCameraTarget } from './runtime/UnlockCameraDirector';
 import { InputController } from './runtime/InputController';
 import { FullscreenControl } from './runtime/FullscreenControl';
+import { bindBrowserViewport } from './runtime/BrowserViewport';
 import { GameAudio } from './runtime/GameAudio';
+import { addUnlockCash } from './runtime/UnlockCash';
 import {
   SCENE_CATALOG,
   reconstructionScene,
   reconstructionSceneUrl,
+  reconstructionSaveSlot,
   resolveReconstructionScene,
 } from './level/SceneCatalog';
 import { createWorldLabel, syncWorldLabels, clearWorldLabels } from './runtime/WorldLabelOverlay';
 
 const { ccclass } = _decorator;
-const QA_SLOT = new URLSearchParams(location.search).get('qaSlot') === 'full-run';
 
 @ccclass('MiniMart')
 export class MiniMart extends Component {
@@ -65,6 +67,7 @@ export class MiniMart extends Component {
   fullscreenControl: FullscreenControl;
   qaDriver: FullRunDriver | BigStoreRunDriver | null = null;
   qaSpeed = 1;
+  automaticRun = false;
   worldUiAnchors: any = {};
   sceneInfo = SCENE_CATALOG[0];
   datasetRoot = 'mm';
@@ -82,8 +85,11 @@ export class MiniMart extends Component {
     const requested = reconstructionScene(new URLSearchParams(location.search).get('scene'));
 
     this.sceneInfo = resolveReconstructionScene(location.search, actualName);
-    this.saveKey = QA_SLOT ? this.sceneInfo.qaSaveKey : this.sceneInfo.saveKey;
-    this.qaHistoryKey = this.sceneInfo.qaHistoryKey;
+    const slot = reconstructionSaveSlot(this.sceneInfo, location.search);
+
+    this.saveKey = slot.saveKey;
+    this.qaHistoryKey = slot.qaHistoryKey;
+    this.automaticRun = slot.automaticRun;
 
     const current = resolveReconstructionScene('', actualName);
 
@@ -167,6 +173,7 @@ export class MiniMart extends Component {
       ].join('');
 
       document.head.appendChild(style);
+      this.listeners.push(bindBrowserViewport());
       view.setDesignResolutionSize(1280, 720, ResolutionPolicy.EXACT_FIT);
       director.getScene().globals.skybox.useHDR = false;
       view.resizeWithBrowserSize(true);
@@ -244,7 +251,7 @@ export class MiniMart extends Component {
         if (saved) {
           this.simulation.load(JSON.parse(saved));
 
-          if (!QA_SLOT) this.simulation.state.paused = false;
+          if (!this.automaticRun) this.simulation.state.paused = false;
         }
       } catch (e) {
         console.warn('Save could not be loaded', e);
@@ -324,7 +331,7 @@ export class MiniMart extends Component {
 
       document.body.appendChild(this.labels);
 
-      if (QA_SLOT) {
+      if (this.automaticRun) {
         this.qaDriver = this.datasetRoot === 'mm' ? new FullRunDriver() : new BigStoreRunDriver();
 
         try {
@@ -557,7 +564,7 @@ export class MiniMart extends Component {
     }
   }
 
-  /** 集中处理菜单动作、暂停和重开，再刷新界面并持久化；经营扣费仍由模拟规则决定。 */
+  /** 处理菜单、手动补款、暂停和重开并刷新存档；补款不计经营收入，也不代付地贴。 */
   action(name: string, payload: any) {
     if (!this.simulation) return;
 
@@ -579,6 +586,12 @@ export class MiniMart extends Component {
       this.clearLabels();
       localStorage.removeItem(this.saveKey);
       this.allMap = false;
+    } else if (name === 'unlock-cash') {
+      const amount = addUnlockCash(this.simulation);
+
+      this.hud.toast(
+        amount > 0 ? `现金 +${amount.toLocaleString()}（当前地贴余款）` : '当前没有待解锁地贴',
+      );
     } else if (name === 'discard') {
       this.simulation.discardInventory();
       this.hud.toast('已清空背包');

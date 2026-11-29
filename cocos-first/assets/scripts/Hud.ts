@@ -58,7 +58,7 @@ export class Hud {
   private static upgradeIcons = HUD_UPGRADE_ICONS;
   private static sideIcons = HUD_SIDE_ICONS;
 
-  /** 建立原风格 HUD 与辅助菜单，集中管理点击、键盘焦点和阻挡画布输入的弹层。 */
+  /** 建立原风格 HUD、现金补款入口及辅助菜单，并管理点击、焦点和画布输入隔离。 */
   constructor(handlers: HudHandlers) {
     this.handlers = handlers;
     this.sound = handlers.audioSettings?.sound ?? true;
@@ -71,10 +71,11 @@ export class Hud {
 
     this.root.innerHTML = [
       `
-   <div class="mm-cash" aria-label="现金">`,
+   <button class="mm-cash" type="button" data-cmd="unlock-cash" `,
+      `aria-label="增加当前解锁所需现金" title="增加当前可解锁地贴的剩余现金总额">`,
       `<img class="mm-bill" aria-hidden="true" src="`,
       `${Hud.cashIcon}`,
-      `" /><strong data-v="money">10</strong></div>`,
+      `" draggable="false" /><strong data-v="money">10</strong></button>`,
       `
    <div class="mm-side-tools"><button class="mm-worker" `,
       [`data-cmd="upgrade-menu" aria-label="角色与员工升级" title="角色与员工升级">`].join(''),
@@ -753,9 +754,27 @@ export class Hud {
     return s.active !== false && s.unlocked !== false;
   }
 
-  /** 为设施选择真实工作点；已雇收银时仅使用可走且仍在拾款区内的侧点，避开固定员工。 */
+  /** 普通投取导航落在原玩家触发区内；已雇收银仍使用可拾款的侧点，避开固定员工。 */
   private goTo(s: any) {
     let p = s.usePoint || s.outputPoint || s;
+
+    if (['machine', 'animal', 'plant', 'delivery'].includes(s.kind)) {
+      const station = this.game?.station?.(s.id) || s;
+      const side = s.navigationSide === 'input' ? 'input' : 'output';
+
+      const product =
+        side === 'input'
+          ? (this.state?.player?.inventory || [])
+              .slice()
+              .reverse()
+              .find(
+                /** 模拟背包末尾是最新件，导航须选择可接收该原料的独立输入 Mat。 */
+                (id: string) => Object.prototype.hasOwnProperty.call(station.recipe || {}, id),
+              )
+          : undefined;
+
+      p = this.game?.playerInteractions?.navigationPoint?.(station, side, p, product) || p;
+    }
 
     if (s.kind === 'cashier' && (this.state?.hired || []).includes(s.id)) {
       const radius = this.game?.config?.radius,
@@ -819,7 +838,7 @@ export class Hud {
             ),
         );
 
-        if (machine) target = { ...machine, usePoint: machine.inputPoint };
+        if (machine) target = { ...machine, usePoint: machine.inputPoint, navigationSide: 'input' };
       }
 
       if (!target) {

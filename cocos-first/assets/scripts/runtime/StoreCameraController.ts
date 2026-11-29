@@ -1,4 +1,5 @@
 import type { Game } from '../Game';
+import type { AuthoredProgressionPlan } from './ProgressionPlan';
 import {
   UnlockCameraDirector,
   unlockCameraTargets,
@@ -25,6 +26,7 @@ export interface StoreTutorialController {
 }
 
 export interface StoreCameraOptions {
+  progressionPlan?: AuthoredProgressionPlan | null;
   cameraHighlights?: CameraHighlightMap;
   createTutorial?: (game: Game) => StoreTutorialController;
 }
@@ -41,6 +43,14 @@ export class StoreCameraController {
     private readonly options: StoreCameraOptions = {},
   ) {
     this.tutorial = options.createTutorial?.(game) || null;
+  }
+
+  /** 显式方案只属于小店，通用大店控制器即使被误传同名配置也不套用。 */
+  private get authoredPlan(): AuthoredProgressionPlan | null {
+    if (this.game.levelDefinition.datasetRoot && this.game.levelDefinition.datasetRoot !== 'mm')
+      return null;
+
+    return this.options.progressionPlan || null;
   }
 
   /** 原升级菜单隐去整个锁控窗口，之后恢复原分类、滚动和卡片状态。 */
@@ -72,6 +82,21 @@ export class StoreCameraController {
     )
       return;
 
+    if (this.authoredPlan) {
+      const key =
+        event.type === 'unlock'
+          ? event.stageId
+          : event.type === 'hire' && event.jobId
+            ? `job:${event.jobId}`
+            : null;
+
+      const cue = key ? this.authoredPlan.cameraEvents[key] : null;
+
+      if (cue) this.show(cue.targets, cue);
+
+      return;
+    }
+
     const targets = unlockCameraTargets(event, this.options.cameraHighlights);
 
     if (targets.length) this.show(targets);
@@ -95,6 +120,10 @@ export class StoreCameraController {
   focusOwner(owner: string): void {
     if (this.hidesUpgradeMenu) return;
 
+    const authored = this.authoredPlan;
+
+    if (authored && !authored.upgradeCue) return;
+
     const upgrade = this.game.upgrades.find(
       /** 只有已开放的玩家、员工和生产设施卡片有可定位的运行时实例。 */ (option) =>
         option.ownerId === owner && option.ownerUnlocked,
@@ -107,17 +136,22 @@ export class StoreCameraController {
       id: owner,
     };
 
-    this.show([target], { delay: 0, blend: 0.5, ease: 'smooth' });
-    this.upgradeMenuRemaining = UNLOCK_CAMERA_TIMING.focus + 0.5;
+    const timing = authored?.upgradeCue || { delay: 0, blend: 0.5, ease: 'smooth' as const };
+
+    this.show([target], timing);
+
+    this.upgradeMenuRemaining = authored
+      ? authored.upgradeCue.delay + authored.upgradeCue.duration + 0.5
+      : UNLOCK_CAMERA_TIMING.focus + 0.5;
   }
 
-  /** 复用原包保留的 Transform，即使目标地贴在延迟内完成，也不擅自吞掉镜头。 */
+  /** 原版保留已完成目标；自定义严格采用作者开关，缺省由原生解析器判断。 */
   private show(targets: readonly UnlockCameraTarget[], request: CameraHighlightRequest = {}): void {
     this.director.show(
       targets.map(
-        /** 原版目标持有原位，关卡元数据和其他场景不会被附加行为字段污染。 */ (target) => ({
+        /** 复制目标后只为原版补保留标志，自定义 false 和未设置都不能被覆盖。 */ (target) => ({
           ...target,
-          includeCompleted: true,
+          includeCompleted: this.authoredPlan ? target.includeCompleted : true,
         }),
       ),
       { ...request, protected: true },

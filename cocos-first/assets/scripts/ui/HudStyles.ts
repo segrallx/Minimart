@@ -61,6 +61,9 @@ export const HUD_CSS = `
   min-width: 70px;
   white-space: nowrap;
 }
+#mm-hud button.mm-cash {
+  border: 2px solid #6269794d;
+}
 .mm-bill {
   width: 37px;
   height: 35px;

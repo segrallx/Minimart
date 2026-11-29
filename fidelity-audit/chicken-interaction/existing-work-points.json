@@ -1,0 +1,289 @@
+{
+  "note": "旧工作点只给QA/导航使用；普通moveTo会先nearestFree。原点及投影点分别核原盒+半径1，实际玩家触发不依赖工作点距离。",
+  "rows": [
+    {
+      "id": "chicken1",
+      "dataset": "mm",
+      "side": "input",
+      "point": {
+        "x": -5.5929,
+        "z": -21.1404
+      },
+      "walkable": false,
+      "nativeTriggerContact": true,
+      "navigationPoint": {
+        "x": -4.5929,
+        "z": -21.1404
+      },
+      "navigationWalkable": true,
+      "navigationTriggerContact": true,
+      "allFacilitiesNavigationPoint": {
+        "x": -4.5929,
+        "z": -21.1404
+      },
+      "allFacilitiesWalkable": true,
+      "allFacilitiesTriggerContact": true
+    },
+    {
+      "id": "chicken1",
+      "dataset": "mm",
+      "side": "output",
+      "point": {
+        "x": -14.5429,
+        "z": -29.8587
+      },
+      "walkable": false,
+      "nativeTriggerContact": true,
+      "navigationPoint": {
+        "x": -15.0429,
+        "z": -30.724725403784436
+      },
+      "navigationWalkable": true,
+      "navigationTriggerContact": true,
+      "allFacilitiesNavigationPoint": {
+        "x": -18.5429,
+        "z": -29.8587
+      },
+      "allFacilitiesWalkable": true,
+      "allFacilitiesTriggerContact": true
+    },
+    {
+      "id": "chicken2",
+      "dataset": "mm",
+      "side": "input",
+      "point": {
+        "x": -9.04,
+        "z": -30.74
+      },
+      "walkable": false,
+      "nativeTriggerContact": true,
+      "navigationPoint": {
+        "x": -8.04,
+        "z": -30.74
+      },
+      "navigationWalkable": true,
+      "navigationTriggerContact": true,
+      "allFacilitiesNavigationPoint": {
+        "x": -8.04,
+        "z": -30.74
+      },
+      "allFacilitiesWalkable": true,
+      "allFacilitiesTriggerContact": true
+    },
+    {
+      "id": "chicken2",
+      "dataset": "mm",
+      "side": "output",
+      "point": {
+        "x": -16.34,
+        "z": -40.88
+      },
+      "walkable": false,
+      "nativeTriggerContact": true,
+      "navigationPoint": {
+        "x": -17.206025403784437,
+        "z": -41.38
+      },
+      "navigationWalkable": true,
+      "navigationTriggerContact": true,
+      "allFacilitiesNavigationPoint": {
+        "x": -17.206025403784437,
+        "z": -41.38
+      },
+      "allFacilitiesWalkable": true,
+      "allFacilitiesTriggerContact": true
+    },
+    {
+      "id": "Animal_Chicken",
+      "dataset": "mm/big-store1",
+      "side": "input",
+      "point": {
+        "x": -51.41419625523378,
+        "y": 0.650000061839819,
+        "z": -48.04210886032297
+      },
+      "walkable": true,
+      "nativeTriggerContact": true,
+      "navigationPoint": {
+        "x": -51.41419625523378,
+        "z": -48.04210886032297
+      },
+      "navigationWalkable": true,
+      "navigationTriggerContact": true,
+      "allFacilitiesNavigationPoint": {
+        "x": -51.41419625523378,
+        "z": -48.04210886032297
+      },
+      "allFacilitiesWalkable": true,
+      "allFacilitiesTriggerContact": true
+    },
+    {
+      "id": "Animal_Chicken",
+      "dataset": "mm/big-store1",
+      "side": "output",
+      "point": {
+        "x": -57.494257280156184,
+        "y": 0.650000061839819,
+        "z": -58.957349017119064
+      },
+      "walkable": true,
+      "nativeTriggerContact": true,
+      "navigationPoint": {
+        "x": -57.494257280156184,
+        "z": -58.957349017119064
+      },
+      "navigationWalkable": true,
+      "navigationTriggerContact": true,
+      "allFacilitiesNavigationPoint": {
+        "x": -57.494257280156184,
+        "z": -58.957349017119064
+      },
+      "allFacilitiesWalkable": true,
+      "allFacilitiesTriggerContact": true
+    },
+    {
+      "id": "Animal_Chicken4",
+      "dataset": "mm/big-store1",
+      "side": "input",
+      "point": {
+        "x": -52.68400425670092,
+        "y": 0.650000061839819,
+        "z": -86.68815720637
+      },
+      "walkable": true,
+      "nativeTriggerContact": true,
+      "navigationPoint": {
+        "x": -52.68400425670092,
+        "z": -86.68815720637
+      },
+      "navigationWalkable": true,
+      "navigationTriggerContact": true,
+      "allFacilitiesNavigationPoint": {
+        "x": -52.68400425670092,
+        "z": -86.68815720637
+      },
+      "allFacilitiesWalkable": true,
+      "allFacilitiesTriggerContact": true
+    },
+    {
+      "id": "Animal_Chicken4",
+      "dataset": "mm/big-store1",
+      "side": "output",
+      "point": {
+        "x": -62.49844790429997,
+        "y": 0.650000061839819,
+        "z": -94.42031768293909
+      },
+      "walkable": true,
+      "nativeTriggerContact": true,
+      "navigationPoint": {
+        "x": -62.49844790429997,
+        "z": -94.42031768293909
+      },
+      "navigationWalkable": true,
+      "navigationTriggerContact": true,
+      "allFacilitiesNavigationPoint": {
+        "x": -62.49844790429997,
+        "z": -94.42031768293909
+      },
+      "allFacilitiesWalkable": true,
+      "allFacilitiesTriggerContact": true
+    },
+    {
+      "id": "Animal_Chicken3",
+      "dataset": "mm/big-store1",
+      "side": "input",
+      "point": {
+        "x": -50.58400530574267,
+        "y": 0.650000061839819,
+        "z": -73.27815735895788
+      },
+      "walkable": true,
+      "nativeTriggerContact": true,
+      "navigationPoint": {
+        "x": -50.58400530574267,
+        "z": -73.27815735895788
+      },
+      "navigationWalkable": true,
+      "navigationTriggerContact": true,
+      "allFacilitiesNavigationPoint": {
+        "x": -50.58400530574267,
+        "z": -73.27815735895788
+      },
+      "allFacilitiesWalkable": true,
+      "allFacilitiesTriggerContact": true
+    },
+    {
+      "id": "Animal_Chicken3",
+      "dataset": "mm/big-store1",
+      "side": "output",
+      "point": {
+        "x": -60.39844895334172,
+        "y": 0.650000061839819,
+        "z": -81.01031783552698
+      },
+      "walkable": true,
+      "nativeTriggerContact": true,
+      "navigationPoint": {
+        "x": -60.39844895334172,
+        "z": -81.01031783552698
+      },
+      "navigationWalkable": true,
+      "navigationTriggerContact": true,
+      "allFacilitiesNavigationPoint": {
+        "x": -60.39844895334172,
+        "z": -81.01031783552698
+      },
+      "allFacilitiesWalkable": true,
+      "allFacilitiesTriggerContact": true
+    },
+    {
+      "id": "Animal_Chicken2",
+      "dataset": "mm/big-store1",
+      "side": "input",
+      "point": {
+        "x": -48.307436807182604,
+        "y": 0.650000061839819,
+        "z": -61.2593718930586
+      },
+      "walkable": true,
+      "nativeTriggerContact": true,
+      "navigationPoint": {
+        "x": -48.307436807182604,
+        "z": -61.2593718930586
+      },
+      "navigationWalkable": true,
+      "navigationTriggerContact": true,
+      "allFacilitiesNavigationPoint": {
+        "x": -48.307436807182604,
+        "z": -61.2593718930586
+      },
+      "allFacilitiesWalkable": true,
+      "allFacilitiesTriggerContact": true
+    },
+    {
+      "id": "Animal_Chicken2",
+      "dataset": "mm/big-store1",
+      "side": "output",
+      "point": {
+        "x": -56.41624017313631,
+        "y": 0.650000061839819,
+        "z": -70.76499747581813
+      },
+      "walkable": true,
+      "nativeTriggerContact": true,
+      "navigationPoint": {
+        "x": -56.41624017313631,
+        "z": -70.76499747581813
+      },
+      "navigationWalkable": true,
+      "navigationTriggerContact": true,
+      "allFacilitiesNavigationPoint": {
+        "x": -56.41624017313631,
+        "z": -70.76499747581813
+      },
+      "allFacilitiesWalkable": true,
+      "allFacilitiesTriggerContact": true
+    }
+  ]
+}

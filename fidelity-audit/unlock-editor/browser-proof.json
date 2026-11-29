@@ -1,0 +1,85 @@
+{
+  "url": "http://192.168.0.36:7456/?qaSlot=unlock-editor&plan=39cc0ca0db1dbc5fa6b0&run=690a10d6-2574-4eeb-aed1-946b0cc23847&scene=65fa86aa-eac5-4dbc-9bae-9aad857e80b9&autoReload=false",
+  "scene": "Store01_Classic",
+  "ready": true,
+  "sceneId": "store01-classic",
+  "saveKey": "mm-cocos-first-v2-apk:unlock-editor:39cc0ca0db1dbc5fa6b0:690a10d6-2574-4eeb-aed1-946b0cc23847",
+  "automaticRun": false,
+  "qaDriver": false,
+  "money": 0,
+  "unlocked": [],
+  "dependency": [
+    {
+      "id": "tomato2",
+      "requires": [
+        "eggShelf"
+      ]
+    },
+    {
+      "id": "eggShelf",
+      "requires": [
+        "tomato1"
+      ]
+    },
+    {
+      "id": "chicken1",
+      "requires": [
+        "tomato2"
+      ]
+    }
+  ],
+  "formalSaveKeyPresent": false,
+  "source": "Read-only Runtime.evaluate through CUA CDP, actual Chrome page",
+  "viewportNote": "Fixed and verified through public screen.windowSize synchronization; no built exact-fit changes",
+  "viewportChecks": [
+    {
+      "css": [
+        2560,
+        1267
+      ],
+      "dpr": 2,
+      "canvas": [
+        5120,
+        2534
+      ],
+      "camera": [
+        5120,
+        2534
+      ]
+    },
+    {
+      "css": [
+        390,
+        844
+      ],
+      "dpr": 3,
+      "engineDpr": 2,
+      "canvas": [
+        780,
+        1688
+      ],
+      "camera": [
+        780,
+        1688
+      ]
+    },
+    {
+      "css": [
+        844,
+        390
+      ],
+      "dpr": 1,
+      "canvas": [
+        844,
+        390
+      ],
+      "camera": [
+        844,
+        390
+      ]
+    }
+  ],
+  "fullscreenRoundtripPassed": true,
+  "deviceMetricsOverrideCleared": true,
+  "testTabClosed": true
+}

@@ -177,3 +177,75 @@ test(
     assert.equal(restored.state.earned, 2);
   },
 );
+
+test(
+  'Creator loose ES5 transfers from all 44 factory boxes and four cow capsules with separate Mat contact ids',
+  /** 生产发布转换实际执行48个原Mat的Update，覆盖双输入商品门控及胶囊，不能仅检查数据常量存在。 */ () => {
+    const native = JSON.parse(
+      readFileSync(
+        new URL(
+          '../fidelity-audit/chicken-interaction/all-factory-typed-mats.json',
+          import.meta.url,
+        ),
+      ),
+    );
+
+    const cases = JSON.parse(
+      readFileSync(
+        new URL(
+          '../fidelity-audit/chicken-interaction/all-factory-contact-cases.json',
+          import.meta.url,
+        ),
+      ),
+    ).rows;
+
+    const big = JSON.parse(
+      readFileSync(
+        new URL(
+          '../cocos-first/assets/resources/mm/big-store1/level-definition.json',
+          import.meta.url,
+        ),
+      ),
+    );
+
+    for (const mat of native.areas) {
+      const events = [];
+
+      const game = new Game({
+        levelDefinition: mat.dataset === 'mm' ? undefined : big,
+        config: { maxCustomers: 0 },
+        onEvent: /** 记录发布核心实际发出的一件输入或取货，避免只测模块导入。 */ (event) =>
+          events.push(event),
+      });
+
+      events.length = 0;
+      game.state.initialCash = [];
+
+      for (const station of game.state.stations) station.active = station.id === mat.stationId;
+
+      const station = game.station(mat.stationId);
+
+      const row = cases.find(
+        /** 按原独立Mat定位可走反例，双输入不得退回stationId。 */ (candidate) =>
+          candidate.key === mat.key,
+      );
+
+      station.stock = mat.role === 'output' ? 1 : 0;
+      station.processing = true;
+      station.processingProgress = 0;
+      station.duration = Infinity;
+      Object.assign(game.state.player, row.point);
+      game.state.player.inventory = mat.role === 'input' ? [mat.product] : [];
+      game.update(0.05);
+
+      const moved = events.filter(
+        /** 每次隔离只应出现一次实际转移，不能由错误Mat或重复输出凑数。 */ (event) =>
+          event.type === 'input' || event.type === 'pickup',
+      );
+
+      assert.equal(moved.length, 1, mat.key);
+      assert.equal(moved[0].product, mat.product);
+      assert.equal(moved[0].type, mat.role === 'input' ? 'input' : 'pickup');
+    }
+  },
+);

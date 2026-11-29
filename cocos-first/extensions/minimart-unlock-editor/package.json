@@ -1,0 +1,70 @@
+{
+  "package_version": 2,
+  "name": "minimart-unlock-editor",
+  "version": "1.1.0",
+  "description": "MiniMart 小店解锁、教程与镜头编排，支持拖动连线、布局保存和独立试玩。",
+  "editor": ">=3.8.6",
+  "main": "./main.cjs",
+  "panels": {
+    "default": {
+      "title": "MiniMart · 解锁编排",
+      "type": "dockable",
+      "main": "./panel/index.cjs",
+      "size": {
+        "width": 1200,
+        "height": 760,
+        "min-width": 960,
+        "min-height": 600
+      }
+    }
+  },
+  "contributions": {
+    "scene": {
+      "script": "./scene.cjs",
+      "methods": [
+        "readGraph",
+        "inspect",
+        "applyGraph"
+      ]
+    },
+    "messages": {
+      "open-panel": {
+        "methods": [
+          "openPanel"
+        ]
+      },
+      "read-graph": {
+        "methods": [
+          "readGraph"
+        ]
+      },
+      "apply-draft": {
+        "methods": [
+          "applyDraft"
+        ]
+      },
+      "save-scene": {
+        "methods": [
+          "saveScene"
+        ]
+      },
+      "locate-pad": {
+        "methods": [
+          "locatePad"
+        ]
+      },
+      "preview-plan": {
+        "methods": [
+          "previewPlan"
+        ]
+      }
+    },
+    "menu": [
+      {
+        "path": "i18n:menu.extension/MiniMart",
+        "label": "解锁编排",
+        "message": "open-panel"
+      }
+    ]
+  }
+}

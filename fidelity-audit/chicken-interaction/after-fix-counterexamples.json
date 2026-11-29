@@ -1,0 +1,293 @@
+{
+  "note": "每条隔离单鸡舍，只设持物或现有蛋库存，生产暂置进行中Infinity以排除消费；通过真实Game.update(.01)完成交接；不代表自然通关或新构建浏览器验收。",
+  "rows": [
+    {
+      "id": "chicken1",
+      "dataset": "mm",
+      "side": "input",
+      "point": {
+        "x": -16.88229560981368,
+        "z": -18.26815864519821
+      },
+      "walkable": true,
+      "oldActionPresent": false,
+      "newActionPresent": true,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "product": "tomato",
+          "time": 0.05,
+          "from": "player",
+          "to": "chicken1"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "id": "chicken1",
+      "dataset": "mm",
+      "side": "output",
+      "point": {
+        "x": -18.04084371095114,
+        "z": -19.322476086215218
+      },
+      "walkable": true,
+      "oldActionPresent": false,
+      "newActionPresent": true,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "product": "egg",
+          "time": 0.05,
+          "from": "chicken1",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "egg"
+      ]
+    },
+    {
+      "id": "chicken2",
+      "dataset": "mm",
+      "side": "input",
+      "point": {
+        "x": -20.65664016750528,
+        "z": -29.87181247536539
+      },
+      "walkable": true,
+      "oldActionPresent": false,
+      "newActionPresent": true,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "product": "tomato",
+          "time": 0.05,
+          "from": "player",
+          "to": "chicken2"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "id": "chicken2",
+      "dataset": "mm",
+      "side": "output",
+      "point": {
+        "x": -21.614499400331088,
+        "z": -31.111297731015668
+      },
+      "walkable": true,
+      "oldActionPresent": false,
+      "newActionPresent": true,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "product": "egg",
+          "time": 0.05,
+          "from": "chicken2",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "egg"
+      ]
+    },
+    {
+      "id": "Animal_Chicken",
+      "dataset": "mm/big-store1",
+      "side": "input",
+      "point": {
+        "x": -55.29019655829964,
+        "z": -53.09378501282432
+      },
+      "walkable": true,
+      "oldActionPresent": false,
+      "newActionPresent": true,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "product": "tomato",
+          "time": 0.05,
+          "from": "player",
+          "to": "Animal_Chicken"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "id": "Animal_Chicken",
+      "dataset": "mm/big-store1",
+      "side": "output",
+      "point": {
+        "x": -55.29041343504459,
+        "z": -48.8665955320824
+      },
+      "walkable": true,
+      "oldActionPresent": false,
+      "newActionPresent": true,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "product": "egg",
+          "time": 0.05,
+          "from": "Animal_Chicken",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "egg"
+      ]
+    },
+    {
+      "id": "Animal_Chicken4",
+      "dataset": "mm/big-store1",
+      "side": "input",
+      "point": {
+        "x": -58.206406202179934,
+        "z": -89.857682030947
+      },
+      "walkable": true,
+      "oldActionPresent": false,
+      "newActionPresent": true,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "product": "tomato",
+          "time": 0.05,
+          "from": "player",
+          "to": "Animal_Chicken4"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "id": "Animal_Chicken4",
+      "dataset": "mm/big-store1",
+      "side": "output",
+      "point": {
+        "x": -63.45155925243462,
+        "z": -89.04234191038346
+      },
+      "walkable": true,
+      "oldActionPresent": false,
+      "newActionPresent": true,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "product": "egg",
+          "time": 0.05,
+          "from": "Animal_Chicken4",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "egg"
+      ]
+    },
+    {
+      "id": "Animal_Chicken3",
+      "dataset": "mm/big-store1",
+      "side": "input",
+      "point": {
+        "x": -56.10640725122168,
+        "z": -76.4476821835349
+      },
+      "walkable": true,
+      "oldActionPresent": false,
+      "newActionPresent": true,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "product": "tomato",
+          "time": 0.05,
+          "from": "player",
+          "to": "Animal_Chicken3"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "id": "Animal_Chicken3",
+      "dataset": "mm/big-store1",
+      "side": "output",
+      "point": {
+        "x": -61.35156030147637,
+        "z": -75.63234206297135
+      },
+      "walkable": true,
+      "oldActionPresent": false,
+      "newActionPresent": true,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "product": "egg",
+          "time": 0.05,
+          "from": "Animal_Chicken3",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "egg"
+      ]
+    },
+    {
+      "id": "Animal_Chicken2",
+      "dataset": "mm/big-store1",
+      "side": "input",
+      "point": {
+        "x": -53.10159808778874,
+        "z": -65.4496975391663
+      },
+      "walkable": true,
+      "oldActionPresent": false,
+      "newActionPresent": true,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "input",
+          "product": "tomato",
+          "time": 0.05,
+          "from": "player",
+          "to": "Animal_Chicken2"
+        }
+      ],
+      "inventory": []
+    },
+    {
+      "id": "Animal_Chicken2",
+      "dataset": "mm/big-store1",
+      "side": "output",
+      "point": {
+        "x": -58.36331848862354,
+        "z": -65.66145177093429
+      },
+      "walkable": true,
+      "oldActionPresent": false,
+      "newActionPresent": true,
+      "eventsAt004": [],
+      "eventsAt005": [
+        {
+          "type": "pickup",
+          "product": "egg",
+          "time": 0.05,
+          "from": "Animal_Chicken2",
+          "to": "player"
+        }
+      ],
+      "inventory": [
+        "egg"
+      ]
+    }
+  ]
+}

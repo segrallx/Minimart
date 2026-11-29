@@ -210,7 +210,9 @@ test(
     const chicken = game.station('chicken1');
 
     chicken.active = true;
-    chicken.inputPoint = { x: tree.x, z: tree.z };
+    // 移动设施根会移动原 Mat 盒，单改员工站位不能伪造投料范围。
+    chicken.x = tree.x;
+    chicken.z = tree.z;
     chicken.inputs.tomato = 0;
     game.state.player.inventory = ['tomato', 'tomato', 'tomato'];
     tick(game, 0.04);

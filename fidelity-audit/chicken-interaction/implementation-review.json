@@ -1,0 +1,37 @@
+{
+  "范围": "冻结版 PlayerInteractionSystem.ts 与 InteractionTriggerData.ts 只读终审；源码由 mobile_preview 实现，本审核未修改源码。",
+  "原依据": [
+    "all-factory-typed-mats.json",
+    "all-factory-trigger-geometry.json",
+    "cow-input-capsules.json",
+    "all-factory-links.json",
+    "input-output-native.json",
+    "native-fields.json"
+  ],
+  "数据复核": {
+    "设施": 22,
+    "Mat": 48,
+    "BoxCollider": 44,
+    "CapsuleCollider": 4,
+    "独立contactId": 48,
+    "逐项核对": "运行时代码contactId/dataset/stationId/side/product/root坐标与原typed逐值相同；44Box四角及4Capsule全部轴线端点/半径逐值相同。",
+    "数据修正": "初次导出原raw包含4牛舍Capsule，typed未带胶囊可用几何；终审阶段由mobile_preview拦截并补齐capsule字段，未以空corners或伪矩形放行。"
+  },
+  "行为复核通过": [
+    "输入/输出独立contactId，四个双输入按原factory.matInputInstance/_2引用绑定商品，动作生成及dropoffAction均有acceptedProduct门控。",
+    "背包模拟array为旧到新push，倒序等价原生Insert(0)的最新件先尝试；然后依Mat进入次序投第一件匹配商品，未直接反转存档或渲染背包索引。",
+    "输入clock在接触内空手/满料也推进，.05尝试后清零，单Mat离开保留、全部离开清零；输出clock空树/满包继续积攒，仅成功收取清零。",
+    "原吸附.15完成回调使用独立期限，任一完成清共享flag；未错误使用lastPickup+.15持续延长。控制锁冻结交互clock，完成时间仍前进；暂停时间冻结。",
+    "同帧先输入再输出，投料后重新读取容量与库存；缺货输出不挡后续可用输出。",
+    "4牛舍输入原竖直Capsule为半径8.720000267投影圆，加玩家半径1；Editor径向maxscale保留圆截面。其余44原Box保留旋转四角；Editor增量仅应用一次。",
+    "所有设施在actions入口要求station.active，未来未解锁设施不能以原序列化节点active=true绕过建设。",
+    "公开navigationPoint仅在可走且接触匹配原Mat的点返回，四双输入还检查对应商品，Big旧牛奶错误取货点已覆盖。"
+  ],
+  "最终回归": {
+    "命令": "node --test gameplay/test-chicken-interaction.mjs gameplay/test-factory-interaction.mjs gameplay/test-core-creator-loose.mjs",
+    "通过": 26,
+    "失败": 0
+  },
+  "结论": "冻结版终审通过，未发现新增确定问题。",
+  "边界": "生产完成后.5出槽及相关表现差异已另记鸡舍输入输出契约.json，本轮未改ProductionSystem，不将其混入触发漏判修复。"
+}
