@@ -149,6 +149,8 @@ export interface SimulationState {
   workers: Worker[];
   unlockedStages: string[];
   hired: string[];
+  /** 已分配的开局固定订单数；与成交数独立，避免同时进店或读档时重复消费前缀。 */
+  openingDemandIndex?: number;
   deliveryTaskProgress?: Record<string, number>;
   deliveryTaskRewards?: string[];
   /** 保存原激活事件完成时间，使延迟地贴在读档后继续等待剩余时长。 */

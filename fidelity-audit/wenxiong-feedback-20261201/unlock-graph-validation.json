@@ -1,0 +1,431 @@
+{
+  "project": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/wenxiong-interaction-editor/cocos-first",
+  "nodes": 20,
+  "pads": [
+    {
+      "all": [],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "b7bmTGavND+qKSoqLT8Aku",
+      "cost": 0,
+      "key": "base",
+      "kind": "build",
+      "label": "开局营业区",
+      "nodeUuid": "4f2fqmumNAFoUYpLCckl/c",
+      "position": {
+        "x": -33.93,
+        "y": 0.28,
+        "z": 12.6
+      },
+      "stationIds": [
+        "CashierDesk2"
+      ]
+    },
+    {
+      "all": [
+        "base"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "ccyvPn5SNCX5r8uJHizu7C",
+      "cost": 10,
+      "key": "firstHarvest",
+      "kind": "build",
+      "label": "棉田一",
+      "nodeUuid": "2bkuesXYxBypyjDpk81ntP",
+      "position": {
+        "x": -52.86,
+        "y": 0.28,
+        "z": 21
+      },
+      "stationIds": [
+        "Plant_Tomato"
+      ]
+    },
+    {
+      "all": [
+        "firstHarvest"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "e4Z9nDkJJBKpzOktkQf4hS",
+      "cost": 10,
+      "key": "tomatoShelf",
+      "kind": "build",
+      "label": "绷带架",
+      "nodeUuid": "37psTFYcxNRZb9bMSuoDa/",
+      "position": {
+        "x": -20.908510716616565,
+        "y": 0.28,
+        "z": -0.9358134625761886
+      },
+      "stationIds": [
+        "Shelf02_Tomato"
+      ]
+    },
+    {
+      "all": [
+        "tomatoShelf"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "2a3OVh5jhPbZLZZWn38K6W",
+      "cost": 10,
+      "key": "secondHarvest",
+      "kind": "build",
+      "label": "棉田二",
+      "nodeUuid": "c93wcxnV9BuqmmRgbMTThD",
+      "position": {
+        "x": -52.86,
+        "y": 0.28,
+        "z": 27.3
+      },
+      "stationIds": [
+        "Plant_Tomato2"
+      ]
+    },
+    {
+      "all": [
+        "job:cashier"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "2fUUNX2vRGM5kkUA/qWl99",
+      "cost": 20,
+      "key": "sauceMachine",
+      "kind": "build",
+      "label": "枕头机",
+      "nodeUuid": "229O+/8LFAcZ1O4hUbrIP5",
+      "position": {
+        "x": -27.2475,
+        "y": 0.28,
+        "z": -21.18999999999999
+      },
+      "stationIds": [
+        "Machine_Blender"
+      ]
+    },
+    {
+      "all": [
+        "sauceMachine"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "bfwHxMdahFGKLVPjGuFdsr",
+      "cost": 10,
+      "key": "sauce",
+      "kind": "build",
+      "label": "枕头架",
+      "nodeUuid": "152NIlyXFL9Y/lBazWc+d6",
+      "position": {
+        "x": -47.322934550299394,
+        "y": 0.28,
+        "z": -19.685892158236395
+      },
+      "stationIds": [
+        "Shelf01_TomatoSauce"
+      ]
+    },
+    {
+      "all": [
+        "job:shelver"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "b40FvmuFBKGJMiJMgjqcFs",
+      "cost": 40,
+      "key": "area2",
+      "kind": "build",
+      "label": "区域2",
+      "nodeUuid": "6dyTgDV65HPa3MjgwL1KXJ",
+      "position": {
+        "x": 0.9400000000000044,
+        "y": 0.28,
+        "z": 4.554000000000006
+      },
+      "stationIds": [
+        "CashierDesk"
+      ]
+    },
+    {
+      "all": [
+        "area2"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "2c6Hd7OfBJJ6r10V2v612A",
+      "cost": 10,
+      "key": "milk",
+      "kind": "build",
+      "label": "树脂架",
+      "nodeUuid": "07FtRZtT1Ho7uTzyTm0EYN",
+      "position": {
+        "x": 53.411019,
+        "y": 0.28,
+        "z": -3.0430199999999923
+      },
+      "stationIds": [
+        "Shelf05_Fridge"
+      ]
+    },
+    {
+      "all": [
+        "milk"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "b1N07TKTBM2rkJHfgXWoca",
+      "cost": 20,
+      "key": "milkSource",
+      "kind": "build",
+      "label": "树脂",
+      "nodeUuid": "40U6AA7TRL94IEMDqNKoZn",
+      "position": {
+        "x": 43.34339630925021,
+        "y": 0.28,
+        "z": 16.27745989454156
+      },
+      "stationIds": [
+        "Animal_Cow"
+      ]
+    },
+    {
+      "all": [
+        "job:cashierRight"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "51Et+TUU1AMpBx8tarcboN",
+      "cost": 40,
+      "key": "butterMachine",
+      "kind": "build",
+      "label": "香膏机",
+      "nodeUuid": "3bRIGGi/NIZKaNhqclWfJM",
+      "position": {
+        "x": 4.4650030517578125,
+        "y": 0.28,
+        "z": 22.450000000000003
+      },
+      "stationIds": [
+        "Machine_ButterChurner"
+      ]
+    },
+    {
+      "all": [
+        "butterMachine"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "69+inXxDRLYIUkeiOHJUrk",
+      "cost": 20,
+      "key": "butter",
+      "kind": "build",
+      "label": "香膏架",
+      "nodeUuid": "022UjlCshAcqoUhZDmd19k",
+      "position": {
+        "x": 4.665,
+        "y": 0.28,
+        "z": -2.261666301991609
+      },
+      "stationIds": [
+        "Fridge02_Butter"
+      ]
+    },
+    {
+      "all": [
+        "job:shelverRight"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "571EsuDBpBXoLEvfwcAOrG",
+      "cost": 50,
+      "key": "mozzarellaMachine",
+      "kind": "build",
+      "label": "蜡烛机",
+      "nodeUuid": "98PTtE2ShA0LJeYwZbq7Pm",
+      "position": {
+        "x": 46.482496948242186,
+        "y": 0.28,
+        "z": -20.681440999999996
+      },
+      "stationIds": [
+        "Machine_Mozzarella"
+      ]
+    },
+    {
+      "all": [
+        "mozzarellaMachine"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "e3io3tPiVF748z/tvLrKEu",
+      "cost": 30,
+      "key": "mozzarella",
+      "kind": "build",
+      "label": "蜡烛架",
+      "nodeUuid": "d0zF/KEi5DLqccxM2fuJg6",
+      "position": {
+        "x": 18.135,
+        "y": 0.28,
+        "z": -20.534464000000003
+      },
+      "stationIds": [
+        "Shelf03_Mozzarella"
+      ]
+    },
+    {
+      "all": [
+        "secondHarvest"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "e3bwPxs7BKS6l74EETBALl",
+      "cost": 20,
+      "key": "job:cashier",
+      "kind": "hire",
+      "label": "左区收银员",
+      "nodeUuid": "4d7YaneC1L0p0M8OPHUhBb",
+      "position": {
+        "x": -59.3,
+        "y": 0.28,
+        "z": -10
+      },
+      "stationIds": [
+        "CashierDesk2"
+      ]
+    },
+    {
+      "all": [
+        "sauce",
+        "job:cashier"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "1d7VqI4kVIIZB+D7f9dfBS",
+      "cost": 30,
+      "key": "job:shelver",
+      "kind": "hire",
+      "label": "左区补货员",
+      "nodeUuid": "536EHWPnRJ47ugoArSzhHK",
+      "position": {
+        "x": -59.3,
+        "y": 0.28,
+        "z": 13
+      },
+      "stationIds": []
+    },
+    {
+      "all": [
+        "milkSource",
+        "job:shelver"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "4041VrxsJCd6xFGTVx2l3U",
+      "cost": 30,
+      "key": "job:cashierRight",
+      "kind": "hire",
+      "label": "右区收银员",
+      "nodeUuid": "a4DwaPmlZC/olBo1GKKKem",
+      "position": {
+        "x": 62,
+        "y": 0.28,
+        "z": 14
+      },
+      "stationIds": [
+        "CashierDesk"
+      ]
+    },
+    {
+      "all": [
+        "butter",
+        "job:cashierRight"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "0b0nmWL9BB36JIATfrUn4j",
+      "cost": 40,
+      "key": "job:shelverRight",
+      "kind": "hire",
+      "label": "右区补货员",
+      "nodeUuid": "78NQoNiB5ITb3TEwC4KdL/",
+      "position": {
+        "x": 62,
+        "y": 0.28,
+        "z": -20
+      },
+      "stationIds": []
+    },
+    {
+      "all": [
+        "milkSource"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "b5TYM8JmFB8q7X0ZqIFPtV",
+      "cost": 0,
+      "delivery": {
+        "amount": 5,
+        "product": "milk"
+      },
+      "key": "task:milkOffering",
+      "kind": "task",
+      "label": "树脂祭祀区域",
+      "nodeUuid": "62E8nucAJHKI6Rm3dlm18b",
+      "position": {
+        "x": 75.195,
+        "y": 0,
+        "z": -20.675197305101054
+      },
+      "stationIds": []
+    },
+    {
+      "all": [
+        "butter"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "1fo0h8aCBEnLc70DakSlj5",
+      "cost": 0,
+      "delivery": {
+        "amount": 5,
+        "product": "butter"
+      },
+      "key": "task:butterOffering",
+      "kind": "task",
+      "label": "香膏祭祀区域",
+      "nodeUuid": "38Gem3JD9FC7Jm+C/At8ME",
+      "position": {
+        "x": 75.195,
+        "y": 0,
+        "z": 2.629999999999999
+      },
+      "stationIds": []
+    },
+    {
+      "all": [
+        "mozzarella"
+      ],
+      "any": [],
+      "componentIndex": 0,
+      "componentUuid": "e2W+zIigFI175OstQCIeYM",
+      "cost": 0,
+      "delivery": {
+        "amount": 5,
+        "product": "mozzarella"
+      },
+      "key": "task:mozzarellaOffering",
+      "kind": "task",
+      "label": "蜡烛祭祀区域",
+      "nodeUuid": "55zva/CVhGJ7sR+h7LZB50",
+      "position": {
+        "x": 75.195,
+        "y": 0,
+        "z": 25.93519730510106
+      },
+      "stationIds": []
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

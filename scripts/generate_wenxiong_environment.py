@@ -10,9 +10,10 @@ from generate_editor_mesh_assets import GeneratorOptions, boxes_geometry, genera
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "temp/wenxiong-plan"
 OUTPUT = ROOT / "cocos-first/assets/editor-models-wenxiong1"
-ROOM_BOUNDS = {"minX": -67.17, "maxX": 81.42, "minZ": -41.8, "maxZ": 40.54}
+ROOM_BOUNDS = {"minX": -67.17, "maxX": 81.42, "minZ": -35.8, "maxZ": 30.54}
 ROOM_DEPTH = ROOM_BOUNDS["maxZ"] - ROOM_BOUNDS["minZ"]
 ROOM_DEPTH_SCALE = ROOM_DEPTH / 62.34
+ROOM_CENTER_RENDER_Z = -(ROOM_BOUNDS["minZ"] + ROOM_BOUNDS["maxZ"]) / 2
 
 
 def make_environment():
@@ -77,9 +78,16 @@ def make_environment():
             obstacle=True,
         )
 
-    box("地形/奶油底板", 0, (7.125, -0.52, 0.63), (148.59, 0.8, ROOM_DEPTH))
-    box("地形/左区蓝色地坪", 1, (-38.655, -0.06, 0.63), (57.03, 0.2, 81.8))
-    box("地形/右区绿色地坪", 2, (35.64, -0.06, 0.63), (90.0, 0.2, 81.8))
+    box("地形/奶油底板", 0, (7.125, -0.52, ROOM_CENTER_RENDER_Z), (148.59, 0.8, ROOM_DEPTH))
+    box(
+        "地形/左区蓝色地坪",
+        1,
+        (-38.655, -0.06, ROOM_CENTER_RENDER_Z),
+        (57.03, 0.2, ROOM_DEPTH - 0.54),
+    )
+    box(
+        "地形/右区绿色地坪", 2, (35.64, -0.06, ROOM_CENTER_RENDER_Z), (90.0, 0.2, ROOM_DEPTH - 0.54)
+    )
     box("地形/中央连通带", 0, (-10.14, 0.08, 1), (10, 0.08, 18))
 
     wall("边界/西侧", -67.17, north_z, -67.17, south_z)
@@ -137,8 +145,8 @@ def make_environment():
     box("区域/展示区域地面", 0, (-59.925, 0.18, 1.56), (14.0, 0.04, 9.2))
 
     for name, center_z, stage in (
-        ("棉田一", 31.0, "firstHarvest"),
-        ("棉田二", 38.2, "secondHarvest"),
+        ("棉田一", 21.0, "firstHarvest"),
+        ("棉田二", 28.2, "secondHarvest"),
     ):
         box(
             f"区域/{name}地面",
@@ -153,7 +161,7 @@ def make_environment():
         ("香膏祭祀区", 0.63, "butterOffering"),
         ("蜡烛祭祀区", 22.53, "mozzarellaOffering"),
     ):
-        center_z = 0.63 + (old_center_z - 0.63) * ROOM_DEPTH_SCALE
+        center_z = ROOM_CENTER_RENDER_Z + (old_center_z - 0.63) * ROOM_DEPTH_SCALE
         task_center_z[task_id] = -center_z
         box(
             f"任务/{name}/提交平台",
@@ -184,9 +192,11 @@ def make_environment():
         "layout": {
             "roomBounds": dict(ROOM_BOUNDS),
             "innerWallThickness": 0.5,
-            "wallExtension": 10,
+            "wallExtension": 0,
+            "southExtension": 4,
+            "cottonCenterX": -52.86,
             "taskCenterZ": task_center_z,
-            "cottonCenterZ": {"firstHarvest": -31.0, "secondHarvest": -38.2},
+            "cottonCenterZ": {"firstHarvest": -21.0, "secondHarvest": -28.2},
             "doorZ": -north_z,
         },
     }

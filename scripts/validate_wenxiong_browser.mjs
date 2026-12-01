@@ -17,7 +17,12 @@ const dependency =
 
 const { chromium } = require(dependency);
 const url = process.env.MINIMART_TEST_URL || 'http://127.0.0.1:8769/?scene=wenxiong1';
-const output = new URL('../fidelity-audit/editor/', import.meta.url);
+
+const output =
+  process.env.MINIMART_TEST_OUTPUT ||
+  new URL('../fidelity-audit/editor/', import.meta.url).pathname;
+
+await fs.mkdir(output, { recursive: true });
 
 const browser = await chromium.launch({
   channel: 'chrome',
@@ -81,9 +86,19 @@ try {
       return {
         scene: component.sceneInfo.id,
         money: game.state.money,
+        jobs: game.levelDefinition.jobs,
+        openingOrders: game.levelDefinition.customerDemand.openingOrders,
+        activationSlots: game.levelDefinition.customerActivationSlots,
+        customerSpawnMinDistance: game.config.customerSpawnMinDistance,
         stages: game.levelDefinition.stages.map(
           /** 直接记录实际经营层的前置，不能只看基础 JSON。 */
-          (stage) => ({ id: stage.id, requires: stage.requires }),
+          (stage) => ({
+            id: stage.id,
+            requires: stage.requires,
+            cost: stage.cost,
+            x: stage.x,
+            z: stage.z,
+          }),
         ),
         hiddenMarkers: component.levelAuthoring.editorOnlyNodes.every(
           /** 原生作者节点仍保留，只有其专属显示标记隐藏。 */
@@ -97,13 +112,60 @@ try {
   );
 
   assert.equal(initial.scene, 'wenxiong1');
-  assert.equal(initial.money, 10);
+  assert.equal(initial.money, 20);
+  assert.equal(initial.customerSpawnMinDistance, 3);
+
+  assert.deepEqual(
+    initial.jobs.map(/** 四岗位按穿插顺序保留各自分区身份。 */ (job) => job.id),
+    ['cashier', 'shelver', 'cashierRight', 'shelverRight'],
+  );
+
+  assert.equal(initial.openingOrders.length, 10);
+
+  for (const order of initial.openingOrders) {
+    assert.deepEqual(order.types, [1]);
+    assert.deepEqual(order.required, [2]);
+  }
+
+  assert.deepEqual(
+    initial.activationSlots.map(
+      /** 首架只激活一位左客，第二田再加入一位，右区等待树脂完整供应链。 */ (slot) => slot.stage,
+    ),
+    ['tomatoShelf', 'secondHarvest', 'milkSource'],
+  );
+
   assert.equal(initial.hiddenMarkers, true);
   assert.equal(initial.shelfPoints.length, 3);
   assert.equal(initial.queuePoints.length, 3);
 
-  for (let index = 1; index < initial.stages.length; index++)
-    assert.deepEqual(initial.stages[index].requires, [initial.stages[index - 1].id]);
+  const paidSequence = [
+    'firstHarvest',
+    'tomatoShelf',
+    'secondHarvest',
+    'job:cashier',
+    'sauceMachine',
+    'sauce',
+    'job:shelver',
+    'area2',
+    'milk',
+    'milkSource',
+    'job:cashierRight',
+    'butterMachine',
+    'butter',
+    'job:shelverRight',
+    'mozzarellaMachine',
+    'mozzarella',
+  ];
+
+  for (const [index, key] of paidSequence.entries()) {
+    const definition = key.startsWith('job:')
+      ? initial.jobs.find(
+          /** 招聘使用独立前缀，避免误读同名建设。 */ (job) => job.id === key.slice(4),
+        )
+      : initial.stages.find(/** 读取真实构建中的建设前置。 */ (stage) => stage.id === key);
+
+    assert.equal(definition.requires[0], index ? paidSequence[index - 1] : 'base');
+  }
 
   const touch = await context.newCDPSession(page);
 
@@ -126,7 +188,7 @@ try {
   );
 
   assert(Math.hypot(movement.x - initial.player.x, movement.z - initial.player.z) > 0.5);
-  await page.screenshot({ path: path.join(output.pathname, 'local-html-mobile.png') });
+  await page.screenshot({ path: path.join(output, 'local-html-mobile.png') });
 
   const sizes = [];
 
@@ -163,6 +225,7 @@ try {
       component.enabled = false;
       window.__localDriver = new ((0, eval)(`(${driverSource})`))();
       window.__localSales = [];
+      window.__localOpening = {};
       const original = game.onEvent;
 
       game.onEvent =
@@ -195,12 +258,24 @@ try {
           driver.update(game, 0.05);
           game.update(0.05);
 
-          const mainPads = game.unlocks.filter(
-            /** 招聘是用户批准的并行支线，只约束主建设为串行。 */
+          for (const customer of game.state.customers)
+            if (customer.authoredDemandId?.startsWith('opening-'))
+              window.__localOpening[customer.authoredDemandIndex] ||= structuredClone(
+                customer.demand,
+              );
+
+          const paidPads = [...game.unlocks, ...game.jobs].filter(
+            /** 建设和四次招聘共用串行付款队列，每次仅有一个收费目标。 */
             (pad) => pad.visible && !pad.complete,
           );
 
-          if (mainPads.length > 1) throw new Error('主建设同时显露多块地贴');
+          if (paidPads.length > 1) throw new Error('建设或招聘同时显露多块收费地贴');
+
+          if (
+            game.state.workers.length > 4 ||
+            new Set(game.state.hired).size !== game.state.hired.length
+          )
+            throw new Error('岗位被重复招聘或重复产生员工');
         }
 
         component.sceneView.sync(game.state, game);
@@ -214,6 +289,13 @@ try {
           money: game.state.money,
           served: game.state.served,
           unlocked: [...game.state.unlockedStages],
+          hired: [...game.state.hired],
+          workers: game.state.workers.map(
+            /** 每个付费岗位必须对应真实员工。 */ (worker) => ({
+              jobId: worker.jobId,
+              role: worker.role,
+            }),
+          ),
           tasks: game.deliveryTasks.map(
             /** 以实际消耗商品得到的提交数量作为通关证据。 */
             (task) => ({ id: task.id, delivered: task.delivered }),
@@ -247,6 +329,8 @@ try {
 
   assert(result.done, JSON.stringify(result));
   assert(restored);
+  assert.deepEqual(result.hired, ['cashier', 'shelver', 'cashierRight', 'shelverRight']);
+  assert.equal(result.workers.length, 4);
 
   assert.deepEqual(
     result.tasks.map(
@@ -261,13 +345,29 @@ try {
     () => window.__localSales,
   );
 
+  const openingOrders = await page.evaluate(
+    /** 读取十份实际分配过的订单，配置正确不能代替运行时真实消费。 */
+    () => window.__localOpening,
+  );
+
+  assert.deepEqual(
+    Object.keys(openingOrders).map(Number),
+    Array.from(
+      { length: 10 },
+      /** 开局前缀必须恰好消费零到九，读档不能重新开始。 */ (_, index) => index,
+    ),
+  );
+
+  for (const demand of Object.values(openingOrders))
+    assert.deepEqual(demand, [{ product: 'tomato', quantity: 2 }]);
+
   assert(sales.some(/** 左区必须实际发生交易。 */ (sale) => sale.cashier === 'CashierDesk2'));
   assert(sales.some(/** 右区必须实际发生交易。 */ (sale) => sale.cashier === 'CashierDesk'));
 
   for (const sale of sales)
     assert.equal(sale.cashier, sale.group === 'right' ? 'CashierDesk' : 'CashierDesk2');
 
-  await page.screenshot({ path: path.join(output.pathname, 'local-html-completed.png') });
+  await page.screenshot({ path: path.join(output, 'local-html-completed.png') });
   assert.deepEqual(errors, []);
   assert.deepEqual(network, []);
 
@@ -280,12 +380,13 @@ try {
     result,
     restored,
     sales: sales.length,
+    openingOrders,
     errors,
     network,
   };
 
   await fs.writeFile(
-    new URL('local-html-validation.json', output),
+    path.join(output, 'local-html-validation.json'),
     JSON.stringify(report, null, 2),
   );
 

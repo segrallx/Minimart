@@ -1,0 +1,884 @@
+{
+  "at": "2026-12-01T10:24:42.350Z",
+  "url": "http://127.0.0.1:8769/?scene=wenxiong1",
+  "initial": {
+    "scene": "wenxiong1",
+    "money": 20,
+    "jobs": [
+      {
+        "id": "cashier",
+        "name": "左区收银员",
+        "role": "cashier",
+        "visualRole": "worker2",
+        "cost": 20,
+        "x": -59.3,
+        "y": 0.2,
+        "z": 10,
+        "cashierStationId": "CashierDesk2",
+        "requires": [
+          "secondHarvest"
+        ],
+        "spawnPoint": {
+          "x": -60.855,
+          "z": 35.4
+        },
+        "stations": [
+          "CashierDesk2"
+        ],
+        "requiresAny": [],
+        "nodeName": ""
+      },
+      {
+        "id": "shelver",
+        "name": "左区补货员",
+        "role": "shelf",
+        "visualRole": "worker1",
+        "cost": 30,
+        "x": -59.3,
+        "y": 0.2,
+        "z": -13,
+        "requires": [
+          "sauce",
+          "job:cashier"
+        ],
+        "spawnPoint": {
+          "x": -60.855,
+          "z": 35.4
+        },
+        "products": [
+          "tomato",
+          "sauce"
+        ],
+        "sourceStations": [
+          "Plant_Tomato",
+          "Plant_Tomato2",
+          "Machine_Blender"
+        ],
+        "targetStations": [
+          "Shelf02_Tomato",
+          "Shelf01_TomatoSauce"
+        ],
+        "requiresAny": [],
+        "nodeName": ""
+      },
+      {
+        "id": "cashierRight",
+        "name": "右区收银员",
+        "role": "cashier",
+        "visualRole": "worker2",
+        "cost": 30,
+        "x": 62,
+        "y": 0.2,
+        "z": -14,
+        "cashierStationId": "CashierDesk",
+        "requires": [
+          "milkSource",
+          "job:shelver"
+        ],
+        "spawnPoint": {
+          "x": 1.9349999999999998,
+          "z": 35.4
+        },
+        "stations": [
+          "CashierDesk"
+        ],
+        "requiresAny": [],
+        "nodeName": ""
+      },
+      {
+        "id": "shelverRight",
+        "name": "右区补货员",
+        "role": "shelf",
+        "visualRole": "worker1",
+        "cost": 40,
+        "x": 62,
+        "y": 0.2,
+        "z": 20,
+        "requires": [
+          "butter",
+          "job:cashierRight"
+        ],
+        "spawnPoint": {
+          "x": 1.9349999999999998,
+          "z": 35.4
+        },
+        "products": [
+          "milk",
+          "butter",
+          "mozzarella"
+        ],
+        "sourceStations": [
+          "Animal_Cow",
+          "Machine_ButterChurner",
+          "Machine_Mozzarella"
+        ],
+        "targetStations": [
+          "Shelf05_Fridge",
+          "Fridge02_Butter",
+          "Shelf03_Mozzarella"
+        ],
+        "requiresAny": [],
+        "nodeName": ""
+      }
+    ],
+    "openingOrders": [
+      {
+        "id": "opening-0",
+        "types": [
+          1
+        ],
+        "required": [
+          2
+        ]
+      },
+      {
+        "id": "opening-1",
+        "types": [
+          1
+        ],
+        "required": [
+          2
+        ]
+      },
+      {
+        "id": "opening-2",
+        "types": [
+          1
+        ],
+        "required": [
+          2
+        ]
+      },
+      {
+        "id": "opening-3",
+        "types": [
+          1
+        ],
+        "required": [
+          2
+        ]
+      },
+      {
+        "id": "opening-4",
+        "types": [
+          1
+        ],
+        "required": [
+          2
+        ]
+      },
+      {
+        "id": "opening-5",
+        "types": [
+          1
+        ],
+        "required": [
+          2
+        ]
+      },
+      {
+        "id": "opening-6",
+        "types": [
+          1
+        ],
+        "required": [
+          2
+        ]
+      },
+      {
+        "id": "opening-7",
+        "types": [
+          1
+        ],
+        "required": [
+          2
+        ]
+      },
+      {
+        "id": "opening-8",
+        "types": [
+          1
+        ],
+        "required": [
+          2
+        ]
+      },
+      {
+        "id": "opening-9",
+        "types": [
+          1
+        ],
+        "required": [
+          2
+        ]
+      }
+    ],
+    "activationSlots": [
+      {
+        "id": "guest1",
+        "stage": "tomatoShelf",
+        "customerGroupId": "left",
+        "initialPosition": {
+          "x": -60.855,
+          "z": 33.6
+        }
+      },
+      {
+        "id": "guest2",
+        "stage": "secondHarvest",
+        "customerGroupId": "left",
+        "initialPosition": {
+          "x": -60.855,
+          "z": 34.8
+        }
+      },
+      {
+        "id": "guest3",
+        "stage": "milkSource",
+        "customerGroupId": "right",
+        "initialPosition": {
+          "x": 1.9349999999999998,
+          "z": 34.8
+        }
+      }
+    ],
+    "customerSpawnMinDistance": 3,
+    "stages": [
+      {
+        "id": "base",
+        "requires": [],
+        "cost": 0,
+        "x": -33.93,
+        "z": -12.6
+      },
+      {
+        "id": "firstHarvest",
+        "requires": [
+          "base"
+        ],
+        "cost": 10,
+        "x": -52.86,
+        "z": -21
+      },
+      {
+        "id": "tomatoShelf",
+        "requires": [
+          "firstHarvest"
+        ],
+        "cost": 10,
+        "x": -20.908510716616565,
+        "z": 0.9358134625761886
+      },
+      {
+        "id": "secondHarvest",
+        "requires": [
+          "tomatoShelf"
+        ],
+        "cost": 10,
+        "x": -52.86,
+        "z": -27.3
+      },
+      {
+        "id": "sauceMachine",
+        "requires": [
+          "job:cashier"
+        ],
+        "cost": 20,
+        "x": -27.2475,
+        "z": 21.18999999999999
+      },
+      {
+        "id": "sauce",
+        "requires": [
+          "sauceMachine"
+        ],
+        "cost": 10,
+        "x": -47.322934550299394,
+        "z": 19.685892158236395
+      },
+      {
+        "id": "area2",
+        "requires": [
+          "job:shelver"
+        ],
+        "cost": 40,
+        "x": 0.9400000000000045,
+        "z": -4.554000000000006
+      },
+      {
+        "id": "milk",
+        "requires": [
+          "area2"
+        ],
+        "cost": 10,
+        "x": 53.411018999999996,
+        "z": 3.0430199999999923
+      },
+      {
+        "id": "milkSource",
+        "requires": [
+          "milk"
+        ],
+        "cost": 20,
+        "x": 43.34339630925021,
+        "z": -16.27745989454156
+      },
+      {
+        "id": "butterMachine",
+        "requires": [
+          "job:cashierRight"
+        ],
+        "cost": 40,
+        "x": 4.4650030517578125,
+        "z": -22.450000000000003
+      },
+      {
+        "id": "butter",
+        "requires": [
+          "butterMachine"
+        ],
+        "cost": 20,
+        "x": 4.665,
+        "z": 2.2616663019916086
+      },
+      {
+        "id": "mozzarellaMachine",
+        "requires": [
+          "job:shelverRight"
+        ],
+        "cost": 50,
+        "x": 46.482496948242186,
+        "z": 20.681440999999996
+      },
+      {
+        "id": "mozzarella",
+        "requires": [
+          "mozzarellaMachine"
+        ],
+        "cost": 30,
+        "x": 18.134999999999998,
+        "z": 20.534464000000003
+      }
+    ],
+    "hiddenMarkers": true,
+    "shelfPoints": [
+      {
+        "id": 21697,
+        "name": "展示面顾客站位1",
+        "x": -23.74,
+        "y": 3.765999998897314,
+        "z": 1.7813880000000015,
+        "position": [
+          -23.74,
+          3.765999998897314,
+          -1.7813880000000015
+        ],
+        "rotation": [
+          0,
+          0.024861110774471923,
+          0,
+          0.9996909148187051
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "matrix": [
+          0.9987638503421189,
+          0,
+          0.049706853147082,
+          -23.74,
+          0,
+          1,
+          0,
+          3.765999998897314,
+          -0.049706853147082,
+          0,
+          0.9987638503421189,
+          -1.7813880000000013,
+          0,
+          0,
+          0,
+          1
+        ],
+        "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato/SlotCustomer (4)",
+        "lookAt": {
+          "x": -23.939999647140333,
+          "y": 2.21600004658103,
+          "z": 5.799997205734275
+        },
+        "lookAtTransformId": 23803
+      },
+      {
+        "id": 20499,
+        "name": "展示面顾客站位2",
+        "x": -20.939999999999998,
+        "y": 3.765999998897314,
+        "z": 1.7813880000000015,
+        "position": [
+          -20.939999999999998,
+          3.765999998897314,
+          -1.7813880000000015
+        ],
+        "rotation": [
+          0,
+          1.0503979440027696e-8,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "matrix": [
+          0.9999999999999998,
+          0,
+          2.1007958880055392e-8,
+          -20.939999999999998,
+          0,
+          1,
+          0,
+          3.765999998897314,
+          -2.1007958880055392e-8,
+          0,
+          0.9999999999999998,
+          -1.7813880000000013,
+          0,
+          0,
+          0,
+          1
+        ],
+        "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato/SlotCustomer (3)",
+        "lookAt": {
+          "x": -20.940000111712948,
+          "y": 2.9659990929067135,
+          "z": 7.099036927223144
+        },
+        "lookAtTransformId": 17027
+      },
+      {
+        "id": 15927,
+        "name": "展示面顾客站位3",
+        "x": -18.139999999999997,
+        "y": 3.765999998897314,
+        "z": 1.7813880000000015,
+        "position": [
+          -18.139999999999997,
+          3.765999998897314,
+          -1.7813880000000015
+        ],
+        "rotation": [
+          0,
+          -0.015108081925502528,
+          0,
+          0.9998858664170288
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "matrix": [
+          0.9995434917210646,
+          0,
+          -0.030212715171961096,
+          -18.139999999999997,
+          0,
+          1,
+          0,
+          3.765999998897314,
+          0.030212715171961096,
+          0,
+          0.9995434917210646,
+          -1.7813880000000013,
+          0,
+          0,
+          0,
+          1
+        ],
+        "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato/SlotCustomer (2)",
+        "lookAt": {
+          "x": -17.940000576285478,
+          "y": 3.715998139232397,
+          "z": 8.398076410293434
+        },
+        "lookAtTransformId": 22254
+      }
+    ],
+    "queuePoints": [
+      {
+        "id": 16655,
+        "name": "CashierQueuingSlot",
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": 3.019999923706055,
+        "position": [
+          -46.455,
+          0.01599999889731407,
+          -3.019999923706055
+        ],
+        "rotation": [
+          0,
+          -1,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "matrix": [
+          -1,
+          0,
+          -1.2246467991473532e-16,
+          -46.455,
+          0,
+          1,
+          0,
+          0.01599999889731407,
+          1.2246467991473532e-16,
+          0,
+          -1,
+          -3.019999923706055,
+          0,
+          0,
+          0,
+          1
+        ],
+        "sourcePath": "/BigMart01/Section_1/S1_Expansion_4/stations/CashierDesk2/CashierQueuingSlot",
+        "lookAt": {
+          "x": -46.455,
+          "y": 2.015999998897314,
+          "z": -1.5599999999999996
+        },
+        "lookAtTransformId": 20835
+      },
+      {
+        "id": 16151,
+        "name": "CashierQueuingSlot (2)",
+        "x": -38.34500034332275,
+        "y": 0.01599999889731407,
+        "z": 3.0500001335144047,
+        "position": [
+          -38.34500034332275,
+          0.01599999889731407,
+          -3.0500001335144047
+        ],
+        "rotation": [
+          0,
+          0.7084134165817071,
+          0,
+          0.705797726836119
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "matrix": [
+          -0.003699137585934471,
+          0,
+          0.9999931581671548,
+          -38.34500034332275,
+          0,
+          1,
+          0,
+          0.01599999889731407,
+          -0.9999931581671548,
+          0,
+          -0.003699137585934471,
+          -3.0500001335144047,
+          0,
+          0,
+          0,
+          1
+        ],
+        "sourcePath": "/BigMart01/Section_1/S1_Expansion_4/stations/CashierDesk2/CashierQueuingSlot (2)",
+        "lookAt": {
+          "x": -46.455,
+          "y": 2.015999998897314,
+          "z": 3.019999923706055
+        },
+        "lookAtTransformId": 16190
+      },
+      {
+        "id": 19115,
+        "name": "CashierQueuingSlot (5)",
+        "x": -32.92500026702881,
+        "y": 0.01599999889731407,
+        "z": 2.9400000000000004,
+        "position": [
+          -32.92500026702881,
+          0.01599999889731407,
+          -2.9400000000000004
+        ],
+        "rotation": [
+          0,
+          0.6998960462716023,
+          0,
+          0.7142447230560259
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "matrix": [
+          0.02029104882675835,
+          0,
+          0.9997941154745361,
+          -32.92500026702881,
+          0,
+          1,
+          0,
+          0.01599999889731407,
+          -0.9997941154745361,
+          0,
+          0.02029104882675835,
+          -2.9400000000000004,
+          0,
+          0,
+          0,
+          1
+        ],
+        "sourcePath": "/BigMart01/Section_1/S1_Expansion_4/stations/CashierDesk2/CashierQueuingSlot (5)",
+        "lookAt": {
+          "x": -38.34500034332275,
+          "y": 2.015999998897314,
+          "z": 3.0500001335144047
+        },
+        "lookAtTransformId": 18057
+      }
+    ],
+    "player": {
+      "x": -37,
+      "z": -9
+    }
+  },
+  "movement": {
+    "x": -28.079527826106318,
+    "z": -6.77777953394637
+  },
+  "sizes": [
+    {
+      "width": 390,
+      "height": 844,
+      "canvas": [
+        780,
+        1688
+      ],
+      "aspect": 0.46208530805687204
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "canvas": [
+        1688,
+        780
+      ],
+      "aspect": 2.164102564102564
+    }
+  ],
+  "result": {
+    "done": true,
+    "time": 1000.4507999996498,
+    "money": 111,
+    "served": 140,
+    "unlocked": [
+      "base",
+      "firstHarvest",
+      "tomatoShelf",
+      "secondHarvest",
+      "sauceMachine",
+      "sauce",
+      "area2",
+      "milk",
+      "milkSource",
+      "butterMachine",
+      "butter",
+      "mozzarellaMachine",
+      "mozzarella"
+    ],
+    "hired": [
+      "cashier",
+      "shelver",
+      "cashierRight",
+      "shelverRight"
+    ],
+    "workers": [
+      {
+        "jobId": "cashier",
+        "role": "cashier"
+      },
+      {
+        "jobId": "shelver",
+        "role": "shelf"
+      },
+      {
+        "jobId": "cashierRight",
+        "role": "cashier"
+      },
+      {
+        "jobId": "shelverRight",
+        "role": "shelf"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "milkOffering",
+        "delivered": 5
+      },
+      {
+        "id": "butterOffering",
+        "delivered": 5
+      },
+      {
+        "id": "mozzarellaOffering",
+        "delivered": 5
+      }
+    ],
+    "history": [
+      {
+        "time": 997.7507999996523,
+        "money": 91,
+        "served": 139,
+        "type": "finished",
+        "mission": "fetch",
+        "station": "Machine_Mozzarella",
+        "inventory": [
+          "mozzarella",
+          "mozzarella",
+          "mozzarella"
+        ]
+      },
+      {
+        "time": 997.7507999996523,
+        "money": 91,
+        "served": 139,
+        "type": "move",
+        "kind": "task",
+        "taskId": "mozzarellaOffering",
+        "product": "mozzarella",
+        "point": {
+          "id": "mozzarellaOffering",
+          "name": "蜡烛祭祀区域",
+          "product": "mozzarella",
+          "amount": 5,
+          "x": 75.195,
+          "y": 0,
+          "z": -25.93519730510106,
+          "radius": 4,
+          "requires": [
+            "mozzarella"
+          ],
+          "unlocks": [],
+          "reward": 20,
+          "requiredForCompletion": true,
+          "delivered": 2,
+          "complete": false,
+          "available": true
+        }
+      },
+      {
+        "time": 1000.4007999996498,
+        "money": 111,
+        "served": 140,
+        "type": "complete",
+        "stages": [
+          "base",
+          "firstHarvest",
+          "tomatoShelf",
+          "secondHarvest",
+          "sauceMachine",
+          "sauce",
+          "area2",
+          "milk",
+          "milkSource",
+          "butterMachine",
+          "butter",
+          "mozzarellaMachine",
+          "mozzarella"
+        ],
+        "stats": {
+          "startingMoney": 20,
+          "initialCashCollected": 0,
+          "harvested": 174,
+          "stocked": 276,
+          "produced": 179,
+          "coinCollected": 421,
+          "upgradeSpent": 390,
+          "deliveryReward": 60
+        }
+      }
+    ]
+  },
+  "restored": true,
+  "sales": 140,
+  "openingOrders": {
+    "0": [
+      {
+        "product": "tomato",
+        "quantity": 2
+      }
+    ],
+    "1": [
+      {
+        "product": "tomato",
+        "quantity": 2
+      }
+    ],
+    "2": [
+      {
+        "product": "tomato",
+        "quantity": 2
+      }
+    ],
+    "3": [
+      {
+        "product": "tomato",
+        "quantity": 2
+      }
+    ],
+    "4": [
+      {
+        "product": "tomato",
+        "quantity": 2
+      }
+    ],
+    "5": [
+      {
+        "product": "tomato",
+        "quantity": 2
+      }
+    ],
+    "6": [
+      {
+        "product": "tomato",
+        "quantity": 2
+      }
+    ],
+    "7": [
+      {
+        "product": "tomato",
+        "quantity": 2
+      }
+    ],
+    "8": [
+      {
+        "product": "tomato",
+        "quantity": 2
+      }
+    ],
+    "9": [
+      {
+        "product": "tomato",
+        "quantity": 2
+      }
+    ]
+  },
+  "errors": [],
+  "network": []
+}

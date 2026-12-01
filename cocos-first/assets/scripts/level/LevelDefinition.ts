@@ -114,6 +114,8 @@ export interface CustomerDemandDefinition {
   /** 由实际原生分支决定是否跳过场景内的序列化需求表。 */
   mode?: 'scripted' | 'procedural';
   orders: AuthoredCustomerDemand[];
+  /** 显式指定开局前几位顾客的订单，按实际分配次数消费；结束后恢复本关正常需求。 */
+  openingOrders?: AuthoredCustomerDemand[];
   productTypes: Record<number, string>;
   basicDemandUpToIndex?: number;
   startProceduralFromIndex?: number;
@@ -194,6 +196,8 @@ export interface LevelDefinition {
   initialUnlockedStages: string[];
   /** 已合并或退役的旧阶段标识，仅用于兼容历史存档读档，不再作为场景地贴出现。 */
   retiredStageIds?: string[];
+  /** 当前版本暂停使用的旧岗位，只兼容并迁出旧档员工，不创建招聘地贴或自动退款。 */
+  retiredJobIds?: string[];
   facilityTransforms: Record<string, FacilityTransform>;
   navigation: NavigationDefinition;
   camera?: CameraDefinition;
@@ -455,6 +459,11 @@ export function validateLevelDefinition(level: LevelDefinition): void {
   if (!Number.isFinite(level.startingMoney ?? 0) || (level.startingMoney ?? 0) < 0)
     throw new Error('Invalid starting money');
 
+  const spawnSpacing = level.simulation?.customerSpawnMinDistance;
+
+  if (spawnSpacing !== undefined && (!Number.isFinite(spawnSpacing) || spawnSpacing < 0))
+    throw new Error('Invalid customer spawn spacing');
+
   const demand = level.customerDemand;
 
   if (demand) {
@@ -479,7 +488,7 @@ export function validateLevelDefinition(level: LevelDefinition): void {
         throw new Error('Invalid customer demand index bounds');
     }
 
-    for (const order of demand.orders) {
+    for (const order of [...demand.orders, ...(demand.openingOrders || [])]) {
       if (!order.types.length || order.types.length !== order.required.length)
         throw new Error(`Invalid customer demand ${order.id}`);
 
@@ -614,6 +623,9 @@ export function validateLevelDefinition(level: LevelDefinition): void {
 
   for (const id of level.retiredStageIds || [])
     if (!id || stages.has(id)) throw new Error(`Invalid retired stage ${id}`);
+
+  for (const id of level.retiredJobIds || [])
+    if (!id || jobs.has(id)) throw new Error(`Invalid retired job ${id}`);
 
   for (const pad of [...level.stages, ...level.jobs]) {
     if (!Number.isFinite(pad.cost) || pad.cost < 0) throw new Error(`Invalid cost on ${pad.id}`);

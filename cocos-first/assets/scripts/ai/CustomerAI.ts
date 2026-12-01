@@ -24,7 +24,7 @@ export class CustomerAI {
   }
 
   /** 创建顾客；分区补员继承人口槽的入口和收银绑定，旧关仍沿用原随机补员。 */
-  spawnCustomer(initialSlot: PopulationSlot | null = null, replacement = false): Customer {
+  spawnCustomer(initialSlot: PopulationSlot | null = null, replacement = false): Customer | null {
     const game = this.game;
     const points = game.levelDefinition.customerSpawns;
     const groups = game.levelDefinition.customerGroups;
@@ -45,6 +45,18 @@ export class CustomerAI {
       (replacement ? group?.spawnPoint : undefined) ||
       initialSlot?.initialPosition ||
       points[Math.floor(game._random() * points.length)];
+
+    const spacing = game.config.customerSpawnMinDistance;
+
+    if (
+      Number.isFinite(spacing) &&
+      spacing > 0 &&
+      game.state.customers.some(
+        /** 出口旁的离店顾客也占实际空间；等待下帧补位，不把已有角色推开或传送。 */
+        (customer) => !customer.remove && distance(customer, spawn) < spacing,
+      )
+    )
+      return null;
 
     const customer: Customer = {
       id: `customer${game._nextId++}`,
@@ -259,9 +271,10 @@ export class CustomerAI {
 
         const replacement = activated.includes(slot.id);
 
+        if (!this.spawnCustomer(slot, replacement)) continue;
+
         if (!replacement) activated.push(slot.id);
 
-        this.spawnCustomer(slot, replacement);
         missing--;
       }
 
@@ -275,12 +288,21 @@ export class CustomerAI {
 
       if (activated.includes(slot.id)) continue;
 
+      if (!game._spawnCustomer(slot)) continue;
+
       activated.push(slot.id);
-      game._spawnCustomer(slot);
       missing--;
     }
 
-    while (missing-- > 0) game._spawnCustomer();
+    if (
+      activeSlots.some(
+        /** 尚未成功出生的首次激活必须继续等待原入口，不能改从随机补位口绕过间距。 */
+        (slot) => !activated.includes(slot.id),
+      )
+    )
+      return;
+
+    while (missing-- > 0) if (!game._spawnCustomer()) break;
   }
 
   /** 选择离顾客最近的出口，排序副本以保护关卡原始配置。 */
@@ -443,6 +465,48 @@ export class CustomerAI {
     customer.proceduralDemandReleased = true;
   }
 
+  /** 仅消费关卡明确配置的开局订单前缀，保持分区柜台身份且不占用程序订单配额。 */
+  private assignOpeningDemand(
+    customer: Customer,
+    group: CustomerGroupDefinition | undefined,
+  ): boolean {
+    const game = this.game;
+    const demand = game.levelDefinition.customerDemand;
+    const index = game.state.openingDemandIndex || 0;
+    const source = demand?.openingOrders?.[index];
+
+    if (!source) return false;
+
+    game.state.openingDemandIndex = index + 1;
+
+    customer.demand = source.types.map(
+      /** 按作者保存的商品和数量生成独立订单，不共享可变数组。 */ (type, line) => ({
+        product: demand.productTypes[type],
+        quantity: source.required[line],
+      }),
+    );
+
+    customer.desired = customer.demand.reduce(
+      /** 合计固定订单数量，供进度与实际取货使用。 */ (sum, line) => sum + line.quantity,
+      0,
+    );
+
+    customer.authoredDemandId = source.id;
+    customer.authoredDemandIndex = index;
+    customer.demandToHelpPlayers = false;
+    customer.demandUnachievable = this.sourceUnavailable(source);
+    customer.demandCountedProducts = undefined;
+    customer.proceduralDemandReleased = true;
+
+    if (group) {
+      customer.customerGroupId = group.id;
+      customer.cashierStationId = group.cashierStationId;
+      customer.mixedShopping = false;
+    }
+
+    return true;
+  }
+
   /** 仅为尚无清单的顾客生成需求；前期沿用原始需求与救济规则，后期从开放货架随机选择。 */
   assignDemand(customer: Customer): void {
     if (customer.demand?.length) return;
@@ -450,6 +514,8 @@ export class CustomerAI {
     const game = this.game;
 
     const group = this.customerGroup(customer);
+
+    if (this.assignOpeningDemand(customer, group)) return;
 
     if (group) {
       this.assignGroupDemand(customer, group);
