@@ -122,6 +122,32 @@ function savedGraph({ taskPrerequisites = false } = {}) {
   const author = components.get('LevelAuthoring')[0];
 
   if (taskPrerequisites) {
+    // 旧故障夹具把招聘放在任务之后；先在内存中恢复其可选支线，不能与新串行招聘主线构成真闭环。
+    const historicalBuildLinks = {
+      sauceMachine: 'secondHarvest',
+      area2: 'sauce',
+      butterMachine: 'milkSource',
+      mozzarellaMachine: 'butter',
+    };
+
+    for (const [id, prerequisite] of Object.entries(historicalBuildLinks)) {
+      const pads = components.get('UnlockPadAuthoring');
+
+      const target = pads.find(
+        /** 只修改本故障夹具的建设边，生产作者资产保持不变。 */ (p) => p.key === id,
+      );
+
+      const source = pads.find(
+        /** 使用真实原生节点，保留三任务引用解析的测试目标。 */ (p) => p.key === prerequisite,
+      );
+
+      target.prerequisites = [source.node];
+
+      definition.stages.find(
+        /** 默认数据与内存作者关系同时表达旧可选招聘方案。 */ (stage) => stage.id === id,
+      ).requires = [prerequisite];
+    }
+
     const hire = components.get('UnlockPadAuthoring').find(
       /** 在内存夹具中重现旧故障的真实 Node[] 引用，不改当前场景经营路线。 */
       (pad) => pad.key === 'job:cashier',

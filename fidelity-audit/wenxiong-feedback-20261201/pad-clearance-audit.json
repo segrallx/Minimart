@@ -1,0 +1,2190 @@
+{
+  "pattern": {
+    "width": 7.509500241279602,
+    "depth": 11.442499780654906,
+    "clearance": 2.5,
+    "surfaceHeight": 0.38,
+    "planeZOffset": 0.10000000149011612,
+    "maximumPulseScale": 1.15
+  },
+  "storeBounds": {
+    "minX": -67.17,
+    "maxX": 81.42,
+    "minZ": -35.8,
+    "maxZ": 30.54
+  },
+  "pads": [
+    {
+      "kind": "stage",
+      "id": "firstHarvest",
+      "key": "firstHarvest",
+      "requires": [
+        "base"
+      ],
+      "bounds": {
+        "minX": -56.6147501206398,
+        "maxX": -49.1052498793602,
+        "minZ": -26.621249888837337,
+        "maxZ": -15.178750108182431
+      },
+      "borderClearance": 9.17875011116266,
+      "modelClearance": 8.92875011116266,
+      "facilityDistance": 18.894224510626053,
+      "postBuildStandingClearance": 17.832127321520865,
+      "constructionTarget": "cotton-region",
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato/plant_Tomato/plant_Tomato",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato2/plant_Tomato/plant_Tomato",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato/shelf02/shelf02.002",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato/shelf02/shelf02.001",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/tray",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/blender/blender",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.001",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.003",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/cow/cow",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small/crate_Milk_Small_4x4",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Left",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/fridge01.001",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Right",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/butterChurner/butterChurner",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashier",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashierDesk",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/Cashier Props",
+        "/WenxiongEnvironment/入口/右入口/门柱-1",
+        "/WenxiongEnvironment/入口/右入口/门柱1",
+        "/WenxiongEnvironment/入口/右入口/门楣",
+        "/WenxiongEnvironment/任务/树脂祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "stage",
+      "id": "tomatoShelf",
+      "key": "tomatoShelf",
+      "requires": [
+        "firstHarvest"
+      ],
+      "bounds": {
+        "minX": -24.663260837256367,
+        "maxX": -17.153760595976763,
+        "minZ": -4.685436426261148,
+        "maxZ": 6.7570633543937575
+      },
+      "borderClearance": 23.78293664560624,
+      "modelClearance": 6.763760595976763,
+      "facilityDistance": 5.915767557076952,
+      "postBuildStandingClearance": 3.4999999999999964,
+      "constructionTarget": "facility-front",
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato2/plant_Tomato/plant_Tomato",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato/shelf02/shelf02.002",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato/shelf02/shelf02.001",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/tray",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/blender/blender",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.001",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.003",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/cow/cow",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small/crate_Milk_Small_4x4",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Left",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/fridge01.001",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Right",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/butterChurner/butterChurner",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashier",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashierDesk",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/Cashier Props",
+        "/WenxiongEnvironment/入口/右入口/门柱-1",
+        "/WenxiongEnvironment/入口/右入口/门柱1",
+        "/WenxiongEnvironment/入口/右入口/门楣",
+        "/WenxiongEnvironment/任务/树脂祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "stage",
+      "id": "secondHarvest",
+      "key": "secondHarvest",
+      "requires": [
+        "tomatoShelf"
+      ],
+      "bounds": {
+        "minX": -56.6147501206398,
+        "maxX": -49.1052498793602,
+        "minZ": -32.92124988883734,
+        "maxZ": -21.47875010818243
+      },
+      "borderClearance": 2.8787501111626597,
+      "modelClearance": 2.6287501111626597,
+      "facilityDistance": 18.851313635244264,
+      "postBuildStandingClearance": 17.63686590207358,
+      "constructionTarget": "cotton-region",
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato2/plant_Tomato/plant_Tomato",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/tray",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/blender/blender",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.001",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.003",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/cow/cow",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small/crate_Milk_Small_4x4",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Left",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/fridge01.001",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Right",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/butterChurner/butterChurner",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashier",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashierDesk",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/Cashier Props",
+        "/WenxiongEnvironment/入口/右入口/门柱-1",
+        "/WenxiongEnvironment/入口/右入口/门柱1",
+        "/WenxiongEnvironment/入口/右入口/门楣",
+        "/WenxiongEnvironment/任务/树脂祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "stage",
+      "id": "sauceMachine",
+      "key": "sauceMachine",
+      "requires": [
+        "job:cashier"
+      ],
+      "bounds": {
+        "minX": -31.0022501206398,
+        "maxX": -23.492749879360197,
+        "minZ": 15.568750111162654,
+        "maxZ": 27.01124989181756
+      },
+      "borderClearance": 3.5287501081824395,
+      "modelClearance": 3.2787501081824395,
+      "facilityDistance": 5.550000000000008,
+      "postBuildStandingClearance": 3.500000000000007,
+      "constructionTarget": "facility-front",
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/tray",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/blender/blender",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.001",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.003",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/cow/cow",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small/crate_Milk_Small_4x4",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Left",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/fridge01.001",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Right",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/butterChurner/butterChurner",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashier",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashierDesk",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/Cashier Props",
+        "/WenxiongEnvironment/入口/右入口/门柱-1",
+        "/WenxiongEnvironment/入口/右入口/门柱1",
+        "/WenxiongEnvironment/入口/右入口/门楣",
+        "/WenxiongEnvironment/任务/树脂祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "stage",
+      "id": "sauce",
+      "key": "sauce",
+      "requires": [
+        "sauceMachine"
+      ],
+      "bounds": {
+        "minX": -51.07768467093919,
+        "maxX": -43.568184429659595,
+        "minZ": 14.064642269399059,
+        "maxZ": 25.507142050053965
+      },
+      "borderClearance": 5.032857949946035,
+      "modelClearance": 4.482857949946034,
+      "facilityDistance": 6.3020539208818,
+      "postBuildStandingClearance": 3.4999999999999964,
+      "constructionTarget": "facility-front",
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.001",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.003",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/cow/cow",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small/crate_Milk_Small_4x4",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Left",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/fridge01.001",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Right",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/butterChurner/butterChurner",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashier",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashierDesk",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/Cashier Props",
+        "/WenxiongEnvironment/入口/右入口/门柱-1",
+        "/WenxiongEnvironment/入口/右入口/门柱1",
+        "/WenxiongEnvironment/入口/右入口/门楣",
+        "/WenxiongEnvironment/任务/树脂祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "stage",
+      "id": "area2",
+      "key": "area2",
+      "requires": [
+        "job:shelver"
+      ],
+      "bounds": {
+        "minX": -2.8147501206397965,
+        "maxX": 4.694750120639806,
+        "minZ": -10.175249888837342,
+        "maxZ": 1.2672498918175634
+      },
+      "borderClearance": 25.624750111162655,
+      "modelClearance": 7.075249879360204,
+      "facilityDistance": null,
+      "postBuildStandingClearance": null,
+      "constructionTarget": null,
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/cow/cow",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small/crate_Milk_Small_4x4",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Left",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/fridge01.001",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Right",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/butterChurner/butterChurner",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashier",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashierDesk",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/Cashier Props",
+        "/WenxiongEnvironment/入口/右入口/门柱-1",
+        "/WenxiongEnvironment/入口/右入口/门柱1",
+        "/WenxiongEnvironment/入口/右入口/门楣",
+        "/WenxiongEnvironment/任务/树脂祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "stage",
+      "id": "milk",
+      "key": "milk",
+      "requires": [
+        "area2"
+      ],
+      "bounds": {
+        "minX": 49.6562688793602,
+        "maxX": 57.165769120639794,
+        "minZ": -2.5782298888373445,
+        "maxZ": 8.86426989181756
+      },
+      "borderClearance": 21.67573010818244,
+      "modelClearance": 14.008768652202313,
+      "facilityDistance": 5.391642500000006,
+      "postBuildStandingClearance": 3.500000000000006,
+      "constructionTarget": "facility-front",
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/cow/cow",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small/crate_Milk_Small_4x4",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Left",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/fridge01.001",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Right",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/butterChurner/butterChurner",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/WenxiongEnvironment/任务/树脂祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "stage",
+      "id": "milkSource",
+      "key": "milkSource",
+      "requires": [
+        "milk"
+      ],
+      "bounds": {
+        "minX": 39.58864618861041,
+        "maxX": 47.09814642989001,
+        "minZ": -21.898709783378898,
+        "maxZ": -10.456210002723992
+      },
+      "borderClearance": 13.9012902166211,
+      "modelClearance": 6.899141718152579,
+      "facilityDistance": 8.636270052729227,
+      "postBuildStandingClearance": 3.5000000000000107,
+      "constructionTarget": "facility-front",
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/cow/cow",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small/crate_Milk_Small_4x4",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/butterChurner/butterChurner",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/WenxiongEnvironment/任务/树脂祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "stage",
+      "id": "butterMachine",
+      "key": "butterMachine",
+      "requires": [
+        "job:cashierRight"
+      ],
+      "bounds": {
+        "minX": 0.7102529311180117,
+        "maxX": 8.219753172397613,
+        "minZ": -28.07124988883734,
+        "maxZ": -16.628750108182434
+      },
+      "borderClearance": 7.7287501111626575,
+      "modelClearance": 7.4787501111626575,
+      "facilityDistance": 5.549999999999997,
+      "postBuildStandingClearance": 3.4999999999999964,
+      "constructionTarget": "facility-front",
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/butterChurner/butterChurner",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "stage",
+      "id": "butter",
+      "key": "butter",
+      "requires": [
+        "butterMachine"
+      ],
+      "bounds": {
+        "minX": 0.9102498793601992,
+        "maxX": 8.4197501206398,
+        "minZ": -3.359583586845728,
+        "maxZ": 8.082916193809178
+      },
+      "borderClearance": 22.457083806190823,
+      "modelClearance": 9.227749652202316,
+      "facilityDistance": 5.7819841417321545,
+      "postBuildStandingClearance": 3.500000000000006,
+      "constructionTarget": "facility-front",
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "stage",
+      "id": "mozzarellaMachine",
+      "key": "mozzarellaMachine",
+      "requires": [
+        "job:shelverRight"
+      ],
+      "bounds": {
+        "minX": 42.72774682760239,
+        "maxX": 50.237247068881985,
+        "minZ": 15.06019111116266,
+        "maxZ": 26.502690891817565
+      },
+      "borderClearance": 4.037309108182434,
+      "modelClearance": 3.787309108182434,
+      "facilityDistance": 5.8042795,
+      "postBuildStandingClearance": 3.5,
+      "constructionTarget": "facility-front",
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "stage",
+      "id": "mozzarella",
+      "key": "mozzarella",
+      "requires": [
+        "mozzarellaMachine"
+      ],
+      "bounds": {
+        "minX": 14.380249879360196,
+        "maxX": 21.8897501206398,
+        "minZ": 14.913214111162667,
+        "maxZ": 26.355713891817572
+      },
+      "borderClearance": 4.184286108182427,
+      "modelClearance": 3.9342861081824267,
+      "facilityDistance": 5.877767999999996,
+      "postBuildStandingClearance": 3.4999999999999964,
+      "constructionTarget": "facility-front",
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "job",
+      "id": "cashier",
+      "key": "job:cashier",
+      "requires": [
+        "secondHarvest"
+      ],
+      "bounds": {
+        "minX": -63.054750120639795,
+        "maxX": -55.5452498793602,
+        "minZ": 4.378750111162663,
+        "maxZ": 15.821249891817569
+      },
+      "borderClearance": 4.115249879360206,
+      "modelClearance": 3.8652498793602064,
+      "facilityDistance": null,
+      "postBuildStandingClearance": null,
+      "constructionTarget": null,
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/tray",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/blender/blender",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.001",
+        "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.003",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/cow/cow",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small/crate_Milk_Small_4x4",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Left",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/fridge01.001",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Right",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/butterChurner/butterChurner",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashier",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashierDesk",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/Cashier Props",
+        "/WenxiongEnvironment/入口/右入口/门柱-1",
+        "/WenxiongEnvironment/入口/右入口/门柱1",
+        "/WenxiongEnvironment/入口/右入口/门楣",
+        "/WenxiongEnvironment/任务/树脂祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "job",
+      "id": "shelver",
+      "key": "job:shelver",
+      "requires": [
+        "sauce",
+        "job:cashier"
+      ],
+      "bounds": {
+        "minX": -63.054750120639795,
+        "maxX": -55.5452498793602,
+        "minZ": -18.621249888837337,
+        "maxZ": -7.178750108182431
+      },
+      "borderClearance": 4.115249879360206,
+      "modelClearance": 3.62168182361102,
+      "facilityDistance": null,
+      "postBuildStandingClearance": null,
+      "constructionTarget": null,
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/cow/cow",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small/crate_Milk_Small_4x4",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Left",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/fridge01.001",
+        "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Right",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/butterChurner/butterChurner",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashier",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashierDesk",
+        "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/Cashier Props",
+        "/WenxiongEnvironment/入口/右入口/门柱-1",
+        "/WenxiongEnvironment/入口/右入口/门柱1",
+        "/WenxiongEnvironment/入口/右入口/门楣",
+        "/WenxiongEnvironment/任务/树脂祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "job",
+      "id": "cashierRight",
+      "key": "job:cashierRight",
+      "requires": [
+        "milkSource",
+        "job:shelver"
+      ],
+      "bounds": {
+        "minX": 58.2452498793602,
+        "maxX": 65.7547501206398,
+        "minZ": -19.621249888837337,
+        "maxZ": -8.178750108182431
+      },
+      "borderClearance": 15.665249879360204,
+      "modelClearance": 9.818348938211287,
+      "facilityDistance": null,
+      "postBuildStandingClearance": null,
+      "constructionTarget": null,
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/butterChurner/butterChurner",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    },
+    {
+      "kind": "job",
+      "id": "shelverRight",
+      "key": "job:shelverRight",
+      "requires": [
+        "butter",
+        "job:cashierRight"
+      ],
+      "bounds": {
+        "minX": 58.2452498793602,
+        "maxX": 65.7547501206398,
+        "minZ": 14.378750111162663,
+        "maxZ": 25.82124989181757
+      },
+      "borderClearance": 4.71875010818243,
+      "modelClearance": 4.052445111162665,
+      "facilityDistance": null,
+      "postBuildStandingClearance": null,
+      "constructionTarget": null,
+      "worldScale": 1,
+      "skippedFutureModels": [
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+        "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+        "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台"
+      ]
+    }
+  ],
+  "modelBounds": [
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato/plant_Tomato/plant_Tomato",
+      "facilityId": "Plant_Tomato",
+      "stages": [
+        "firstHarvest"
+      ],
+      "bounds": {
+        "minX": -35.027872678479135,
+        "minZ": -22.509870746852666,
+        "maxX": -32.9081026788647,
+        "maxZ": -20.068369026010757,
+        "minY": 0.45708343565238235,
+        "maxY": 6.080758243162228
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato2/plant_Tomato/plant_Tomato",
+      "facilityId": "Plant_Tomato2",
+      "stages": [
+        "secondHarvest"
+      ],
+      "bounds": {
+        "minX": -35.22313409792642,
+        "minZ": -29.15471707938147,
+        "maxX": -32.819411351029565,
+        "maxZ": -26.822788510951455,
+        "minY": 0.45708339950121374,
+        "maxY": 6.080759455222766
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato/shelf02/shelf02.002",
+      "facilityId": "Shelf02_Tomato",
+      "stages": [
+        "tomatoShelf"
+      ],
+      "bounds": {
+        "minX": -22.95984561853027,
+        "minZ": 8.361163114440918,
+        "maxX": -18.72015561853027,
+        "maxZ": 8.62225811444092,
+        "minY": 3.9590952645263675,
+        "maxY": 6.959619264526367
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato/shelf02/shelf02.001",
+      "facilityId": "Shelf02_Tomato",
+      "stages": [
+        "tomatoShelf"
+      ],
+      "bounds": {
+        "minX": -24.9070211573504,
+        "minZ": 4.435813462576185,
+        "maxX": -16.910000275882723,
+        "maxZ": 9.267348576730097,
+        "minY": 0.11451199666213983,
+        "maxY": 4.232023996662297
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/tray",
+      "facilityId": "Machine_Blender",
+      "stages": [
+        "sauceMachine"
+      ],
+      "bounds": {
+        "minX": -25.797500000000003,
+        "minZ": 24.689999999999998,
+        "maxX": -21.6975,
+        "maxZ": 28.79,
+        "minY": 2.1020039046325683,
+        "maxY": 2.5989739046325684
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/kitchenCounter/kitchenCounter",
+      "facilityId": "Machine_Blender",
+      "stages": [
+        "sauceMachine"
+      ],
+      "bounds": {
+        "minX": -33.247501,
+        "minZ": 24.74,
+        "maxX": -21.247499,
+        "maxZ": 28.74,
+        "minY": 0.005865,
+        "maxY": 2
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/blender/blender",
+      "facilityId": "Machine_Blender",
+      "stages": [
+        "sauceMachine"
+      ],
+      "bounds": {
+        "minX": -28.496264000000004,
+        "minZ": 25.312593999999997,
+        "maxX": -25.998698,
+        "maxZ": 28.286329,
+        "minY": 1.935259,
+        "maxY": 5.711514
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.001",
+      "facilityId": "Shelf01_TomatoSauce",
+      "stages": [
+        "sauce"
+      ],
+      "bounds": {
+        "minX": -51.325866913284976,
+        "minZ": 23.185892158236392,
+        "maxX": -43.32000218731383,
+        "maxZ": 28.79,
+        "minY": 0.2029321404016411,
+        "maxY": 9.19999890100029
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01.003",
+      "facilityId": "Shelf01_TomatoSauce",
+      "stages": [
+        "sauce"
+      ],
+      "bounds": {
+        "minX": -48.74097905039978,
+        "minZ": 28.53474700816915,
+        "maxX": -45.90394905039978,
+        "maxZ": 28.53474700816915,
+        "minY": 6.124814136550903,
+        "maxY": 8.961845136550904
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/cow/cow",
+      "facilityId": "Animal_Cow",
+      "stages": [
+        "milkSource"
+      ],
+      "bounds": {
+        "minX": 38.25989167735149,
+        "minZ": -29.96027244451131,
+        "maxX": 42.702437896029046,
+        "maxZ": -19.777459894541572,
+        "minY": 0.6104158329985792,
+        "maxY": 5.593420639567431
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small/crate_Milk_Small_4x4",
+      "facilityId": "Animal_Cow",
+      "stages": [
+        "milkSource"
+      ],
+      "bounds": {
+        "minX": 43.32013519166358,
+        "minZ": -30.050000000000004,
+        "maxX": 48.426900941148915,
+        "maxZ": -24.940197731070135,
+        "minY": 0.6060500257955136,
+        "maxY": 2.09395015748417
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow/crate_Milk_Small",
+      "facilityId": "Animal_Cow",
+      "stages": [
+        "milkSource"
+      ],
+      "bounds": {
+        "minX": 43.33876044314396,
+        "minZ": -30.029864118191888,
+        "maxX": 48.4082909484576,
+        "maxZ": -24.96033361287825,
+        "minY": 0.8501960036948338,
+        "maxY": 1.8521510406429884
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Left",
+      "facilityId": "Shelf05_Fridge",
+      "stages": [
+        "milk"
+      ],
+      "bounds": {
+        "minX": 49.61010480926514,
+        "minZ": 6.617914288818358,
+        "maxX": 53.355979809265136,
+        "maxZ": 6.918130288818358,
+        "minY": 2.8545630364227295,
+        "maxY": 9.629888036422729
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/fridge01.001",
+      "facilityId": "Shelf05_Fridge",
+      "stages": [
+        "milk"
+      ],
+      "bounds": {
+        "minX": 49.3575,
+        "minZ": 6.5430199999999985,
+        "maxX": 57.464538,
+        "maxZ": 10.326304999999998,
+        "minY": 0.013518999776482582,
+        "maxY": 10.509999999776483
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/door_Fridge_Right",
+      "facilityId": "Shelf05_Fridge",
+      "stages": [
+        "milk"
+      ],
+      "bounds": {
+        "minX": 53.39234779583527,
+        "minZ": 6.6179161961669895,
+        "maxX": 57.138223818881556,
+        "maxZ": 6.918132196166992,
+        "minY": 2.8519556739163328,
+        "maxY": 9.627281239528068
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter",
+      "facilityId": "Machine_ButterChurner",
+      "stages": [
+        "butterMachine"
+      ],
+      "bounds": {
+        "minX": -1.5349979482421938,
+        "minZ": -30,
+        "maxX": 10.465004051757806,
+        "maxZ": -26,
+        "minY": 0.005865,
+        "maxY": 2
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/tray",
+      "facilityId": "Machine_ButterChurner",
+      "stages": [
+        "butterMachine"
+      ],
+      "bounds": {
+        "minX": 6.3149969482421815,
+        "minZ": -30.05,
+        "maxX": 10.41499694824218,
+        "maxZ": -25.95,
+        "minY": 2.002004,
+        "maxY": 2.498974
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/butterChurner/butterChurner",
+      "facilityId": "Machine_ButterChurner",
+      "stages": [
+        "butterMachine"
+      ],
+      "bounds": {
+        "minX": 2.6161352460816323,
+        "minZ": -29.39266803530941,
+        "maxX": 6.713868164244284,
+        "maxZ": -25.989031415102662,
+        "minY": 1.9854272259901276,
+        "maxY": 7.277118044863299
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.024",
+      "facilityId": "Fridge02_Butter",
+      "stages": [
+        "butter"
+      ],
+      "bounds": {
+        "minX": 0.731667999999984,
+        "minZ": 6.420001064931066,
+        "maxX": 8.598332000000028,
+        "maxZ": 9.325634889072631,
+        "minY": 1.9999997877553057,
+        "maxY": 7.45804315099576
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02.025",
+      "facilityId": "Fridge02_Butter",
+      "stages": [
+        "butter"
+      ],
+      "bounds": {
+        "minX": 0.6649999999999832,
+        "minZ": 5.761666301991615,
+        "maxX": 8.66500000000003,
+        "maxZ": 10.32563458545591,
+        "minY": -3.93439645928666e-7,
+        "maxY": 10.500000120796582
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter",
+      "facilityId": "Machine_Mozzarella",
+      "stages": [
+        "mozzarellaMachine"
+      ],
+      "bounds": {
+        "minX": 40.48249594824219,
+        "minZ": 24.739999999999995,
+        "maxX": 52.482497948242184,
+        "maxZ": 28.739999999999995,
+        "minY": 0.005865,
+        "maxY": 2
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/tray",
+      "facilityId": "Machine_Mozzarella",
+      "stages": [
+        "mozzarellaMachine"
+      ],
+      "bounds": {
+        "minX": 40.532503051757814,
+        "minZ": 24.689999999999994,
+        "maxX": 44.63250305175781,
+        "maxZ": 28.789999999999996,
+        "minY": 2.002004,
+        "maxY": 2.498974
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/machine",
+      "facilityId": "Machine_Mozzarella",
+      "stages": [
+        "mozzarellaMachine"
+      ],
+      "bounds": {
+        "minX": 44.892838,
+        "minZ": 24.181440999999996,
+        "maxX": 47.672162,
+        "maxZ": 28.129661999999996,
+        "minY": 2,
+        "maxY": 5.486427
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01.003",
+      "facilityId": "Shelf03_Mozzarella",
+      "stages": [
+        "mozzarella"
+      ],
+      "bounds": {
+        "minX": 16.71402299999999,
+        "minZ": 28.528729635116576,
+        "maxX": 19.55597899999999,
+        "maxZ": 28.528730635116577,
+        "minY": 2.665178798767089,
+        "maxY": 5.50713579876709
+      }
+    },
+    {
+      "name": "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/Dough_Shelf",
+      "facilityId": "Shelf03_Mozzarella",
+      "stages": [
+        "mozzarella"
+      ],
+      "bounds": {
+        "minX": 13.455823999999991,
+        "minZ": 24.034464,
+        "maxX": 22.81417599999999,
+        "maxZ": 28.79,
+        "minY": -2.881011962330149e-7,
+        "maxY": 5.545291711898804
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_4/stations/CashierDesk2/cashierDesk (1)/cashier",
+      "facilityId": "CashierDesk2",
+      "stages": [
+        "base"
+      ],
+      "bounds": {
+        "minX": -47.96191090734863,
+        "minZ": -3.0599369999999997,
+        "maxX": -42.81622690734863,
+        "maxZ": 0.1752900000000004,
+        "minY": 2.016855032424927,
+        "maxY": 5.510064032424927
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_4/stations/CashierDesk2/cashierDesk (1)/Cashier Props",
+      "facilityId": "CashierDesk2",
+      "stages": [
+        "base"
+      ],
+      "bounds": {
+        "minX": -48.819390820600816,
+        "minZ": -3.1836519632269287,
+        "maxX": -43.20924290849309,
+        "maxZ": 0.25462428197120945,
+        "minY": 2.1059999465942383,
+        "maxY": 7.5023259465942695
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_4/stations/CashierDesk2/cashierDesk (1)/cashierDesk",
+      "facilityId": "CashierDesk2",
+      "stages": [
+        "base"
+      ],
+      "bounds": {
+        "minX": -55.45500022715788,
+        "minZ": -3.557068284571411,
+        "maxX": -37.454999772842115,
+        "maxZ": 0.43706828457141156,
+        "minY": 0.02479799889731412,
+        "maxY": 2.013066998897325
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashier",
+      "facilityId": "CashierDesk",
+      "stages": [
+        "area2"
+      ],
+      "bounds": {
+        "minX": 25.140591,
+        "minZ": -3.0599370000000015,
+        "maxX": 30.286275,
+        "maxZ": 0.1752899999999986,
+        "minY": 2.016855032424927,
+        "maxY": 5.510064032424927
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashierDesk",
+      "facilityId": "CashierDesk",
+      "stages": [
+        "area2"
+      ],
+      "bounds": {
+        "minX": 17.647499772842117,
+        "minZ": -3.5570682845714128,
+        "maxX": 35.647500227157884,
+        "maxZ": 0.4370682845714098,
+        "minY": 0.02479799889731412,
+        "maxY": 2.013066998897325
+      }
+    },
+    {
+      "name": "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/Cashier Props",
+      "facilityId": "CashierDesk",
+      "stages": [
+        "area2"
+      ],
+      "bounds": {
+        "minX": 24.283109179399183,
+        "minZ": -3.1836514863897722,
+        "maxX": 29.89325709150691,
+        "maxZ": 0.2546247588083659,
+        "minY": 2.1059999465942383,
+        "maxY": 7.5023259465942695
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/边界/西侧",
+      "stages": [],
+      "bounds": {
+        "minX": -67.42,
+        "minZ": -35.8,
+        "maxX": -66.92,
+        "maxZ": 30.540000000000003,
+        "minY": 0,
+        "maxY": 1.4
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/边界/南侧",
+      "stages": [],
+      "bounds": {
+        "minX": -67.17,
+        "minZ": -36.05,
+        "maxX": 81.42,
+        "maxZ": -35.55,
+        "minY": 0,
+        "maxY": 1.4
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/边界/东侧",
+      "stages": [],
+      "bounds": {
+        "minX": 81.17,
+        "minZ": -35.8,
+        "maxX": 81.67,
+        "maxZ": 30.540000000000003,
+        "minY": 0,
+        "maxY": 1.4
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/边界/北侧左入口之后",
+      "stages": [],
+      "bounds": {
+        "minX": -54.85000000000001,
+        "minZ": 30.29,
+        "maxX": -10.140000000000004,
+        "maxZ": 30.79,
+        "minY": 0,
+        "maxY": 1.4
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/边界/北侧右入口之前",
+      "stages": [],
+      "bounds": {
+        "minX": -10.14,
+        "minZ": 30.29,
+        "maxX": -4.065000000000001,
+        "maxZ": 30.79,
+        "minY": 0,
+        "maxY": 1.4
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/边界/北侧右入口之后",
+      "stages": [],
+      "bounds": {
+        "minX": 7.935000000000002,
+        "minZ": 30.29,
+        "maxX": 81.42,
+        "maxZ": 30.79,
+        "minY": 0,
+        "maxY": 1.4
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/分区/中央上段",
+      "stages": [],
+      "bounds": {
+        "minX": -10.39,
+        "minZ": 8,
+        "maxX": -9.89,
+        "maxZ": 30.54,
+        "minY": 0,
+        "maxY": 1.4
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/分区/中央下段",
+      "stages": [],
+      "bounds": {
+        "minX": -10.39,
+        "minZ": -35.8,
+        "maxX": -9.89,
+        "maxZ": -10,
+        "minY": 0,
+        "maxY": 1.4
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/入口/左入口/门柱-1",
+      "stages": [],
+      "bounds": {
+        "minX": -66.80499999999999,
+        "minZ": 30.14,
+        "maxX": -66.105,
+        "maxZ": 30.939999999999998,
+        "minY": 0,
+        "maxY": 6
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/入口/左入口/门柱1",
+      "stages": [],
+      "bounds": {
+        "minX": -55.605,
+        "minZ": 30.14,
+        "maxX": -54.904999999999994,
+        "maxZ": 30.939999999999998,
+        "minY": 0,
+        "maxY": 6
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/入口/左入口/门楣",
+      "stages": [],
+      "bounds": {
+        "minX": -66.85499999999999,
+        "minZ": 29.99,
+        "maxX": -54.855,
+        "maxZ": 31.09,
+        "minY": 5.6499999999999995,
+        "maxY": 6.55
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/入口/右入口/门柱-1",
+      "stages": [
+        "area2"
+      ],
+      "bounds": {
+        "minX": -4.015,
+        "minZ": 30.14,
+        "maxX": -3.3149999999999995,
+        "maxZ": 30.939999999999998,
+        "minY": 0,
+        "maxY": 6
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/入口/右入口/门柱1",
+      "stages": [
+        "area2"
+      ],
+      "bounds": {
+        "minX": 7.1850000000000005,
+        "minZ": 30.14,
+        "maxX": 7.885,
+        "maxZ": 30.939999999999998,
+        "minY": 0,
+        "maxY": 6
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/入口/右入口/门楣",
+      "stages": [
+        "area2"
+      ],
+      "bounds": {
+        "minX": -4.0649999999999995,
+        "minZ": 29.99,
+        "maxX": 7.9350000000000005,
+        "maxZ": 31.09,
+        "minY": 5.6499999999999995,
+        "maxY": 6.55
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第1级",
+      "stages": [],
+      "bounds": {
+        "minX": -96,
+        "minZ": -29.5,
+        "maxX": -69,
+        "maxZ": 27.5,
+        "minY": 0,
+        "maxY": 2.4
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第1级横边-1",
+      "stages": [],
+      "bounds": {
+        "minX": -96,
+        "minZ": 27.259999999999998,
+        "maxX": -69,
+        "maxZ": 27.5,
+        "minY": 2.4,
+        "maxY": 2.48
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第1级纵边-1",
+      "stages": [],
+      "bounds": {
+        "minX": -96,
+        "minZ": -29.26,
+        "maxX": -95.75999999999999,
+        "maxZ": 27.26,
+        "minY": 2.4,
+        "maxY": 2.48
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第1级横边1",
+      "stages": [],
+      "bounds": {
+        "minX": -96,
+        "minZ": -29.5,
+        "maxX": -69,
+        "maxZ": -29.259999999999998,
+        "minY": 2.4,
+        "maxY": 2.48
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第1级纵边1",
+      "stages": [],
+      "bounds": {
+        "minX": -69.24000000000001,
+        "minZ": -29.26,
+        "maxX": -69,
+        "maxZ": 27.26,
+        "minY": 2.4,
+        "maxY": 2.48
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第2级",
+      "stages": [],
+      "bounds": {
+        "minX": -94.1,
+        "minZ": -25.6,
+        "maxX": -70.9,
+        "maxZ": 23.6,
+        "minY": 2.2,
+        "maxY": 4.6000000000000005
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第2级横边-1",
+      "stages": [],
+      "bounds": {
+        "minX": -94.1,
+        "minZ": 23.36,
+        "maxX": -70.9,
+        "maxZ": 23.6,
+        "minY": 4.6000000000000005,
+        "maxY": 4.680000000000001
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第2级纵边-1",
+      "stages": [],
+      "bounds": {
+        "minX": -94.10000000000001,
+        "minZ": -25.360000000000003,
+        "maxX": -93.86,
+        "maxZ": 23.360000000000003,
+        "minY": 4.6000000000000005,
+        "maxY": 4.680000000000001
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第2级横边1",
+      "stages": [],
+      "bounds": {
+        "minX": -94.1,
+        "minZ": -25.6,
+        "maxX": -70.9,
+        "maxZ": -25.36,
+        "minY": 4.6000000000000005,
+        "maxY": 4.680000000000001
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第2级纵边1",
+      "stages": [],
+      "bounds": {
+        "minX": -71.14,
+        "minZ": -25.360000000000003,
+        "maxX": -70.89999999999999,
+        "maxZ": 23.360000000000003,
+        "minY": 4.6000000000000005,
+        "maxY": 4.680000000000001
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第3级",
+      "stages": [],
+      "bounds": {
+        "minX": -92.2,
+        "minZ": -21.7,
+        "maxX": -72.8,
+        "maxZ": 19.7,
+        "minY": 4.4,
+        "maxY": 6.800000000000001
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第3级横边-1",
+      "stages": [],
+      "bounds": {
+        "minX": -92.2,
+        "minZ": 19.459999999999997,
+        "maxX": -72.8,
+        "maxZ": 19.7,
+        "minY": 6.800000000000001,
+        "maxY": 6.880000000000001
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第3级纵边-1",
+      "stages": [],
+      "bounds": {
+        "minX": -92.2,
+        "minZ": -21.46,
+        "maxX": -91.96,
+        "maxZ": 19.46,
+        "minY": 6.800000000000001,
+        "maxY": 6.880000000000001
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第3级横边1",
+      "stages": [],
+      "bounds": {
+        "minX": -92.2,
+        "minZ": -21.7,
+        "maxX": -72.8,
+        "maxZ": -21.459999999999997,
+        "minY": 6.800000000000001,
+        "maxY": 6.880000000000001
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第3级纵边1",
+      "stages": [],
+      "bounds": {
+        "minX": -73.04,
+        "minZ": -21.46,
+        "maxX": -72.8,
+        "maxZ": 19.46,
+        "minY": 6.800000000000001,
+        "maxY": 6.880000000000001
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第4级",
+      "stages": [],
+      "bounds": {
+        "minX": -90.3,
+        "minZ": -17.8,
+        "maxX": -74.7,
+        "maxZ": 15.8,
+        "minY": 6.6000000000000005,
+        "maxY": 9
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第4级横边-1",
+      "stages": [],
+      "bounds": {
+        "minX": -90.3,
+        "minZ": 15.56,
+        "maxX": -74.7,
+        "maxZ": 15.799999999999999,
+        "minY": 9,
+        "maxY": 9.079999999999998
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第4级纵边-1",
+      "stages": [],
+      "bounds": {
+        "minX": -90.30000000000001,
+        "minZ": -17.560000000000002,
+        "maxX": -90.06,
+        "maxZ": 15.560000000000002,
+        "minY": 9,
+        "maxY": 9.079999999999998
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第4级横边1",
+      "stages": [],
+      "bounds": {
+        "minX": -90.3,
+        "minZ": -17.8,
+        "maxX": -74.7,
+        "maxZ": -17.56,
+        "minY": 9,
+        "maxY": 9.079999999999998
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第4级纵边1",
+      "stages": [],
+      "bounds": {
+        "minX": -74.94,
+        "minZ": -17.560000000000002,
+        "maxX": -74.69999999999999,
+        "maxZ": 15.560000000000002,
+        "minY": 9,
+        "maxY": 9.079999999999998
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第5级",
+      "stages": [],
+      "bounds": {
+        "minX": -88.4,
+        "minZ": -13.9,
+        "maxX": -76.6,
+        "maxZ": 11.9,
+        "minY": 8.8,
+        "maxY": 11.2
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第5级横边-1",
+      "stages": [],
+      "bounds": {
+        "minX": -88.4,
+        "minZ": 11.660000000000002,
+        "maxX": -76.6,
+        "maxZ": 11.9,
+        "minY": 11.2,
+        "maxY": 11.279999999999998
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第5级纵边-1",
+      "stages": [],
+      "bounds": {
+        "minX": -88.4,
+        "minZ": -13.66,
+        "maxX": -88.16,
+        "maxZ": 11.66,
+        "minY": 11.2,
+        "maxY": 11.279999999999998
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第5级横边1",
+      "stages": [],
+      "bounds": {
+        "minX": -88.4,
+        "minZ": -13.9,
+        "maxX": -76.6,
+        "maxZ": -13.660000000000002,
+        "minY": 11.2,
+        "maxY": 11.279999999999998
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第5级纵边1",
+      "stages": [],
+      "bounds": {
+        "minX": -76.84,
+        "minZ": -13.66,
+        "maxX": -76.6,
+        "maxZ": 11.66,
+        "minY": 11.2,
+        "maxY": 11.279999999999998
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第6级",
+      "stages": [],
+      "bounds": {
+        "minX": -86.5,
+        "minZ": -10,
+        "maxX": -78.5,
+        "maxZ": 8,
+        "minY": 11,
+        "maxY": 13.399999999999999
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第6级横边-1",
+      "stages": [],
+      "bounds": {
+        "minX": -86.5,
+        "minZ": 7.760000000000001,
+        "maxX": -78.5,
+        "maxZ": 8,
+        "minY": 13.399999999999999,
+        "maxY": 13.479999999999997
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第6级纵边-1",
+      "stages": [],
+      "bounds": {
+        "minX": -86.5,
+        "minZ": -9.76,
+        "maxX": -86.25999999999999,
+        "maxZ": 7.76,
+        "minY": 13.399999999999999,
+        "maxY": 13.479999999999997
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第6级横边1",
+      "stages": [],
+      "bounds": {
+        "minX": -86.5,
+        "minZ": -10,
+        "maxX": -78.5,
+        "maxZ": -9.760000000000002,
+        "minY": 13.399999999999999,
+        "maxY": 13.479999999999997
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/景观/金字塔第6级纵边1",
+      "stages": [],
+      "bounds": {
+        "minX": -78.74000000000001,
+        "minZ": -9.76,
+        "maxX": -78.5,
+        "maxZ": 7.76,
+        "minY": 13.399999999999999,
+        "maxY": 13.479999999999997
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/任务/树脂祭祀区/后方矮台",
+      "stages": [
+        "milkSource"
+      ],
+      "bounds": {
+        "minX": 77.89999999999999,
+        "minZ": 14.290211742059672,
+        "maxX": 80.3,
+        "maxZ": 27.060182868142444,
+        "minY": 0,
+        "maxY": 2
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+      "stages": [
+        "butter"
+      ],
+      "bounds": {
+        "minX": 77.89999999999999,
+        "minZ": -9.014985563041385,
+        "maxX": 80.3,
+        "maxZ": 3.7549855630413873,
+        "minY": 0,
+        "maxY": 2
+      }
+    },
+    {
+      "name": "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台",
+      "stages": [
+        "mozzarella"
+      ],
+      "bounds": {
+        "minX": 77.89999999999999,
+        "minZ": -32.320182868142446,
+        "maxX": 80.3,
+        "maxZ": -19.550211742059673,
+        "minY": 0,
+        "maxY": 2
+      }
+    }
+  ],
+  "entranceInteractionChecks": [
+    {
+      "id": "Shelf02_Tomato",
+      "kind": "shelf",
+      "playerPoint": {
+        "x": -25.74,
+        "y": 0.01599999889731407,
+        "z": 0.9813880000000014
+      },
+      "entranceSide": false,
+      "inside": true,
+      "customerDisplaySide": true,
+      "playerDisplaySide": true,
+      "inputSlotsPreserved": true,
+      "modelRotationPreserved": true,
+      "oldDoorDistance": 54.08075921178863,
+      "newDoorDistance": 49.5919994697385
+    },
+    {
+      "id": "Shelf01_TomatoSauce",
+      "kind": "shelf",
+      "playerPoint": {
+        "x": -52.019999999999996,
+        "y": 0,
+        "z": 20.13784436036501
+      },
+      "entranceSide": false,
+      "inside": true,
+      "customerDisplaySide": true,
+      "playerDisplaySide": true,
+      "inputSlotsPreserved": true,
+      "modelRotationPreserved": true,
+      "oldDoorDistance": 21.684115702873704,
+      "newDoorDistance": 18.156684899397362
+    },
+    {
+      "id": "Shelf05_Fridge",
+      "kind": "shelf",
+      "playerPoint": {
+        "x": 48.6075,
+        "y": 0.009999999776482582,
+        "z": 1.9113879237060538
+      },
+      "entranceSide": false,
+      "inside": true,
+      "customerDisplaySide": true,
+      "playerDisplaySide": true,
+      "inputSlotsPreserved": true,
+      "modelRotationPreserved": true,
+      "oldDoorDistance": 62.40269750780009,
+      "newDoorDistance": 57.79581065733099
+    },
+    {
+      "id": "Fridge02_Butter",
+      "kind": "shelf",
+      "playerPoint": {
+        "x": -0.1350000000000311,
+        "y": 0,
+        "z": 1.119999030883816
+      },
+      "entranceSide": false,
+      "inside": true,
+      "customerDisplaySide": true,
+      "playerDisplaySide": true,
+      "inputSlotsPreserved": true,
+      "modelRotationPreserved": true,
+      "oldDoorDistance": 35.38546735596409,
+      "newDoorDistance": 34.94137043113143
+    },
+    {
+      "id": "Shelf03_Mozzarella",
+      "kind": "shelf",
+      "playerPoint": {
+        "x": 13.33499999999999,
+        "y": 0,
+        "z": 19.221058097305296
+      },
+      "entranceSide": false,
+      "inside": true,
+      "customerDisplaySide": true,
+      "playerDisplaySide": true,
+      "inputSlotsPreserved": true,
+      "modelRotationPreserved": true,
+      "oldDoorDistance": 22.657131327685764,
+      "newDoorDistance": 20.28528755955912
+    },
+    {
+      "id": "CashierDesk2",
+      "kind": "cashier",
+      "playerPoint": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      },
+      "serviceOppositeEntrance": true,
+      "queueEntranceSide": true,
+      "queueSlots": [
+        {
+          "id": 16655,
+          "name": "CashierQueuingSlot",
+          "x": -46.455,
+          "y": 0.01599999889731407,
+          "z": 3.019999923706055,
+          "position": [
+            -46.455,
+            0.01599999889731407,
+            -3.019999923706055
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            6.123233995736766e-17
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            -1,
+            0,
+            -1.2246467991473532e-16,
+            -46.455,
+            0,
+            1,
+            0,
+            0.01599999889731407,
+            1.2246467991473532e-16,
+            0,
+            -1,
+            -3.019999923706055,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_4/stations/CashierDesk2/CashierQueuingSlot",
+          "lookAt": {
+            "x": -46.455,
+            "y": 2.015999998897314,
+            "z": -1.5599999999999996
+          },
+          "lookAtTransformId": 20835
+        },
+        {
+          "id": 16151,
+          "name": "CashierQueuingSlot (2)",
+          "x": -38.34500034332275,
+          "y": 0.01599999889731407,
+          "z": 3.0500001335144047,
+          "position": [
+            -38.34500034332275,
+            0.01599999889731407,
+            -3.0500001335144047
+          ],
+          "rotation": [
+            0,
+            0.7084134165817071,
+            0,
+            0.705797726836119
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            -0.003699137585934471,
+            0,
+            0.9999931581671548,
+            -38.34500034332275,
+            0,
+            1,
+            0,
+            0.01599999889731407,
+            -0.9999931581671548,
+            0,
+            -0.003699137585934471,
+            -3.0500001335144047,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_4/stations/CashierDesk2/CashierQueuingSlot (2)",
+          "lookAt": {
+            "x": -46.455,
+            "y": 2.015999998897314,
+            "z": 3.019999923706055
+          },
+          "lookAtTransformId": 16190
+        },
+        {
+          "id": 19115,
+          "name": "CashierQueuingSlot (5)",
+          "x": -32.92500026702881,
+          "y": 0.01599999889731407,
+          "z": 2.9400000000000004,
+          "position": [
+            -32.92500026702881,
+            0.01599999889731407,
+            -2.9400000000000004
+          ],
+          "rotation": [
+            0,
+            0.6998960462716023,
+            0,
+            0.7142447230560259
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.02029104882675835,
+            0,
+            0.9997941154745361,
+            -32.92500026702881,
+            0,
+            1,
+            0,
+            0.01599999889731407,
+            -0.9997941154745361,
+            0,
+            0.02029104882675835,
+            -2.9400000000000004,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_4/stations/CashierDesk2/CashierQueuingSlot (5)",
+          "lookAt": {
+            "x": -38.34500034332275,
+            "y": 2.015999998897314,
+            "z": 3.0500001335144047
+          },
+          "lookAtTransformId": 18057
+        }
+      ]
+    },
+    {
+      "id": "CashierDesk",
+      "kind": "cashier",
+      "playerPoint": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      },
+      "serviceOppositeEntrance": true,
+      "queueEntranceSide": true,
+      "queueSlots": [
+        {
+          "id": 15569,
+          "name": "CashierQueuingSlot",
+          "x": 26.6475,
+          "y": 0.01599999889731407,
+          "z": 3.0199999237060533,
+          "position": [
+            26.6475,
+            0.01599999889731407,
+            -3.0199999237060533
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            0.9999999999999998,
+            1,
+            0.9999999999999998
+          ],
+          "matrix": [
+            2.220446049250313e-16,
+            0,
+            0.9999999999999998,
+            26.6475,
+            0,
+            1,
+            0,
+            0.01599999889731407,
+            -0.9999999999999998,
+            0,
+            2.220446049250313e-16,
+            -3.0199999237060533,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/CashierQueuingSlot",
+          "lookAt": {
+            "x": 26.6475,
+            "y": 2.015999998897314,
+            "z": -0.9800000762939467
+          },
+          "lookAtTransformId": 21890
+        },
+        {
+          "id": 14128,
+          "name": "CashierQueuingSlot (2)",
+          "x": 18.55749984741211,
+          "y": 0.01599999889731407,
+          "z": 3.0199999237060533,
+          "position": [
+            18.55749984741211,
+            0.01599999889731407,
+            -3.0199999237060533
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            0.9999999999999998,
+            1,
+            0.9999999999999998
+          ],
+          "matrix": [
+            2.220446049250313e-16,
+            0,
+            0.9999999999999998,
+            18.55749984741211,
+            0,
+            1,
+            0,
+            0.01599999889731407,
+            -0.9999999999999998,
+            0,
+            2.220446049250313e-16,
+            -3.0199999237060533,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/CashierQueuingSlot (2)",
+          "lookAt": {
+            "x": 14.55749984741211,
+            "y": 2.015999998897314,
+            "z": 3.0199999237060533
+          },
+          "lookAtTransformId": 14610
+        },
+        {
+          "id": 17589,
+          "name": "CashierQueuingSlot (5)",
+          "x": 12.8975,
+          "y": 0.01599999889731407,
+          "z": 3.0199999237060533,
+          "position": [
+            12.8975,
+            0.01599999889731407,
+            -3.0199999237060533
+          ],
+          "rotation": [
+            0,
+            0.7156670777730207,
+            0,
+            0.6984415750739822
+          ],
+          "scale": [
+            0.9999999999999999,
+            1,
+            0.9999999999999999
+          ],
+          "matrix": [
+            -0.024358732416349893,
+            0,
+            0.9997032820567653,
+            12.8975,
+            0,
+            1,
+            0,
+            0.01599999889731407,
+            -0.9997032820567653,
+            0,
+            -0.024358732416349893,
+            -3.0199999237060533,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/CashierQueuingSlot (5)",
+          "lookAt": {
+            "x": 8.898686871772938,
+            "y": 2.015999998897314,
+            "z": 2.922564994040653
+          },
+          "lookAtTransformId": 19466
+        }
+      ]
+    }
+  ],
+  "northernAlignmentChecks": [
+    {
+      "id": "Machine_Blender",
+      "actualNorth": 28.79,
+      "innerWallGap": 1.5
+    },
+    {
+      "id": "Shelf01_TomatoSauce",
+      "actualNorth": 28.79,
+      "innerWallGap": 1.5
+    },
+    {
+      "id": "Machine_Mozzarella",
+      "actualNorth": 28.789999999999996,
+      "innerWallGap": 1.5000000000000036
+    },
+    {
+      "id": "Shelf03_Mozzarella",
+      "actualNorth": 28.79,
+      "innerWallGap": 1.5
+    }
+  ],
+  "southernAlignmentChecks": [
+    {
+      "id": "Animal_Cow",
+      "actualSouth": -30.050000000000004,
+      "innerWallGap": 5.499999999999993
+    },
+    {
+      "id": "Machine_ButterChurner",
+      "actualSouth": -30.05,
+      "innerWallGap": 5.4999999999999964
+    }
+  ],
+  "tomatoClusterSouthGap": 6.395282920618527,
+  "orderedPrefixesChecked": 17,
+  "orderedTargets": [
+    "firstHarvest",
+    "tomatoShelf",
+    "secondHarvest",
+    "job:cashier",
+    "sauceMachine",
+    "sauce",
+    "job:shelver",
+    "area2",
+    "milk",
+    "milkSource",
+    "job:cashierRight",
+    "butterMachine",
+    "butter",
+    "job:shelverRight",
+    "mozzarellaMachine",
+    "mozzarella"
+  ],
+  "issues": []
+}

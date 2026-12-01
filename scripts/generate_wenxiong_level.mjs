@@ -160,10 +160,12 @@ function rotateHalfTurn(value, center, key = '') {
   return result;
 }
 
-/** 读取源节点真实实体南北缘，忽略地垫，供上下排设施按墙内空间对齐。 */
+/** 读取源节点真实实体四缘，忽略地垫，供行列对齐与建设地贴占地中心使用。 */
 function sourceEdges(sceneData, station) {
   let north = -Infinity;
   let south = Infinity;
+  let east = -Infinity;
+  let west = Infinity;
 
   for (const node of sceneData.nodes) {
     const sourcePath = node.extras?.source_path || node.name;
@@ -176,6 +178,8 @@ function sourceEdges(sceneData, station) {
     let maxY = -Infinity;
     let maxZ = -Infinity;
     let minZ = Infinity;
+    let maxX = -Infinity;
+    let minX = Infinity;
 
     for (const part of sceneData.meshes[node.mesh]) {
       for (let index = 0; index < part.positions.length; index += 3) {
@@ -189,21 +193,26 @@ function sourceEdges(sceneData, station) {
 
         maxY = Math.max(maxY, iy * qw - iw * qy - iz * qx + ix * qz + translation[1]);
         const logicalZ = -(iz * qw - iw * qz - ix * qy + iy * qx + translation[2]);
+        const worldX = ix * qw - iw * qx - iy * qz + iz * qy + translation[0];
 
         maxZ = Math.max(maxZ, logicalZ);
         minZ = Math.min(minZ, logicalZ);
+        maxX = Math.max(maxX, worldX);
+        minX = Math.min(minX, worldX);
       }
     }
 
     if (maxY > 0.38) {
       north = Math.max(north, maxZ);
       south = Math.min(south, minZ);
+      east = Math.max(east, maxX);
+      west = Math.min(west, minX);
     }
   }
 
   if (!Number.isFinite(north)) throw new Error(`缺少设施可测北缘：${station.id}`);
 
-  return { north, south };
+  return { north, south, east, west };
 }
 
 /** 将可见色Mat的真实顶点变到本关逻辑平面，不从工作点推测交互范围。 */
@@ -438,8 +447,12 @@ const northernStations = new Set([
   'Machine_Mozzarella',
 ]);
 
+// 北墙恢复原尺寸，南侧仅增加四单位空地；设施保持原版主体行距，把新增空地留给清晰地贴。
 const northernModelEdge = roomLayout.roomBounds.maxZ - roomLayout.innerWallThickness / 2 - 1.5;
-const southernModelEdge = roomLayout.roomBounds.minZ + roomLayout.innerWallThickness / 2 + 1.5;
+
+const southernModelEdge =
+  roomLayout.roomBounds.minZ + roomLayout.innerWallThickness / 2 + 1.5 + roomLayout.southExtension;
+
 const stations = [];
 const sceneNodes = [];
 const slots = {};
@@ -464,9 +477,6 @@ for (const [id, name, cx, cy, stageId, sourceNodeId] of facilities) {
 
   const referenceTarget = boardPoint(cx, cy);
   const target = { ...referenceTarget };
-
-  // 两番茄作为纵向组合跟随南墙移动，保持上下间距与对应棉田关系。
-  if (['Plant_Tomato', 'Plant_Tomato2'].includes(id)) target.z -= wallExtension;
 
   // 香膏机半周转向后输入输出朝店内，实体南缘与底墙保持一米半。
   if (id === 'Machine_ButterChurner')
@@ -518,6 +528,26 @@ for (const [id, name, cx, cy, stageId, sourceNodeId] of facilities) {
   }
 
   stations.push(station);
+  const footprint = sourceEdges(originalScene, sourceStation);
+
+  const constructionCenter = relocate({
+    x: (footprint.west + footprint.east) / 2,
+    z: (footprint.north + footprint.south) / 2,
+  });
+
+  const halfDepth = (footprint.north - footprint.south) / 2;
+  const cotton = ['firstHarvest', 'secondHarvest'].includes(stageId);
+  const frontDirection = ['Animal_Cow', 'Machine_ButterChurner'].includes(id) ? 1 : -1;
+
+  const constructionPad = cotton
+    ? {
+        x: roomLayout.cottonCenterX,
+        z: roomLayout.cottonCenterZ[stageId] + (stageId === 'secondHarvest' ? 0.9 : 0),
+      }
+    : {
+        x: constructionCenter.x,
+        z: constructionCenter.z + frontDirection * (halfDepth + 3.5),
+      };
 
   placements.push({
     stationId: id,
@@ -530,6 +560,10 @@ for (const [id, name, cx, cy, stageId, sourceNodeId] of facilities) {
     target: { ...target, y: sourceStation.y || 0 },
     delta,
     rotationDegreesY: halfTurn ? 180 : 0,
+    constructionCenter,
+    constructionPad,
+    constructionTarget: cotton ? 'cotton-region' : 'facility-front',
+    constructionFrontDirection: frontDirection,
     entranceReferenceUsePoint:
       sourceStation.kind === 'shelf'
         ? translate(sourceStation.usePoint, {
@@ -739,36 +773,71 @@ function stageAt(id, name, cost, requires, x, z) {
   return stage(id, name, cost, requires, 1000 + x / 0.12, 700 - z / 0.12);
 }
 
+/** 设施地贴放室内工作面前方，棉田使用本标区空地，保证模型出现后玩家仍在实体之外。 */
+function facilityStage(id, name, cost, requires) {
+  const placement = placements.find(
+    /** 每个付费设施阶段只绑定自己的目标，不能沿用相邻地贴的空地坐标。 */
+    (entry) => entry.stageId === id,
+  );
+
+  if (!placement) throw new Error(`建设地贴缺少实体占地：${id}`);
+
+  return stageAt(
+    id,
+    name,
+    cost,
+    requires,
+    placement.constructionPad.x,
+    placement.constructionPad.z,
+  );
+}
+
 const stages = [
   stage('base', '开局营业区', 0, [], 717.25, 805),
-  stageAt('firstHarvest', '棉田一', 5, ['base'], -33.93, -29),
-  stageAt('tomatoShelf', '绷带架', 5, ['firstHarvest'], -20.94, 7.62),
-  stageAt('secondHarvest', '棉田二', 10, ['tomatoShelf'], -43, -30.5),
-  stageAt('sauceMachine', '枕头机', 10, ['secondHarvest'], -27.2475, 28),
-  stageAt('sauce', '枕头架', 10, ['sauceMachine'], -47.22, 28),
-  stageAt('area2', '区域2', 40, ['sauce'], 0.94, -4.554),
-  stageAt('milkSource', '树脂', 20, ['area2'], 40.2675, -30),
-  stageAt('milk', '树脂架', 10, ['milkSource'], 53.4075, 8.22),
-  stageAt('butterMachine', '香膏机', 40, ['milk'], 4.665, -29.5),
-  stageAt('butter', '香膏架', 20, ['butterMachine'], 4.665, 8.22),
-  stageAt('mozzarellaMachine', '蜡烛机', 50, ['butter'], 46.2825, 28),
-  stageAt('mozzarella', '蜡烛架', 30, ['mozzarellaMachine'], 18.135, 28),
+  facilityStage('firstHarvest', '棉田一', 10, ['base']),
+  facilityStage('tomatoShelf', '绷带架', 10, ['firstHarvest']),
+  facilityStage('secondHarvest', '棉田二', 10, ['tomatoShelf']),
+  facilityStage('sauceMachine', '枕头机', 20, ['job:cashier']),
+  facilityStage('sauce', '枕头架', 10, ['sauceMachine']),
+  stageAt('area2', '区域2', 40, ['job:shelver'], 0.94, -4.554),
+  facilityStage('milk', '树脂架', 10, ['area2']),
+  facilityStage('milkSource', '树脂', 20, ['milk']),
+  facilityStage('butterMachine', '香膏机', 40, ['job:cashierRight']),
+  facilityStage('butter', '香膏架', 20, ['butterMachine']),
+  facilityStage('mozzarellaMachine', '蜡烛机', 50, ['job:shelverRight']),
+  facilityStage('mozzarella', '蜡烛架', 30, ['mozzarellaMachine']),
 ];
 
+// 两区各有一位收银和补货，四次招聘穿插在建设里程碑中，不能连着显示多个招聘目标。
 const jobs = [
   {
     id: 'cashier',
-    name: '收银员',
+    name: '左区收银员',
     role: 'cashier',
     visualRole: 'worker2',
-    cost: 30,
-    requires: ['sauce'],
+    cost: 20,
+    requires: ['secondHarvest'],
     x: -59.3,
     y: 0.2,
-    z: 22,
+    z: 10,
     spawnPoint: entrancePoint(492.875, 405),
     cashierStationId: 'CashierDesk2',
     stations: ['CashierDesk2'],
+  },
+  {
+    id: 'shelver',
+    name: '左区补货员',
+    role: 'shelf',
+    visualRole: 'worker1',
+    cost: 30,
+    requires: ['sauce', 'job:cashier'],
+    x: -59.3,
+    y: 0.2,
+    z: -13,
+    spawnPoint: entrancePoint(492.875, 405),
+    products: ['tomato', 'sauce'],
+    sourceStations: ['Plant_Tomato', 'Plant_Tomato2', 'Machine_Blender'],
+    targetStations: ['Shelf02_Tomato', 'Shelf01_TomatoSauce'],
   },
   {
     id: 'cashierRight',
@@ -776,7 +845,7 @@ const jobs = [
     role: 'cashier',
     visualRole: 'worker2',
     cost: 30,
-    requires: ['milk'],
+    requires: ['milkSource', 'job:shelver'],
     x: 62,
     y: 0.2,
     z: -14,
@@ -785,32 +854,19 @@ const jobs = [
     stations: ['CashierDesk'],
   },
   {
-    id: 'shelver',
-    name: '补货员',
+    id: 'shelverRight',
+    name: '右区补货员',
     role: 'shelf',
     visualRole: 'worker1',
     cost: 40,
-    requires: ['butter'],
-    x: -59.3,
+    requires: ['butter', 'job:cashierRight'],
+    x: 62,
     y: 0.2,
-    z: -17,
-    spawnPoint: entrancePoint(492.875, 405),
-    products: ['tomato', 'sauce', 'milk', 'butter', 'mozzarella'],
-    sourceStations: [
-      'Plant_Tomato',
-      'Plant_Tomato2',
-      'Machine_Blender',
-      'Animal_Cow',
-      'Machine_ButterChurner',
-      'Machine_Mozzarella',
-    ],
-    targetStations: [
-      'Shelf02_Tomato',
-      'Shelf01_TomatoSauce',
-      'Shelf05_Fridge',
-      'Fridge02_Butter',
-      'Shelf03_Mozzarella',
-    ],
+    z: 20,
+    spawnPoint: entrancePoint(1016.125, 405),
+    products: ['milk', 'butter', 'mozzarella'],
+    sourceStations: ['Animal_Cow', 'Machine_ButterChurner', 'Machine_Mozzarella'],
+    targetStations: ['Shelf05_Fridge', 'Fridge02_Butter', 'Shelf03_Mozzarella'],
   },
 ];
 
@@ -823,7 +879,7 @@ const deliveryTasks = [
     ...boardPoint(1626.625, 522.75),
     z: roomLayout.taskCenterZ.milkOffering,
     radius: 4,
-    requires: ['milk'],
+    requires: ['milkSource'],
     reward: 20,
     requiredForCompletion: true,
   },
@@ -856,7 +912,7 @@ const deliveryTasks = [
 const definition = {
   id: 'minimart-wenxiong1-v1',
   datasetRoot: targetRoot,
-  startingMoney: 10,
+  startingMoney: 20,
   productCatalog: Object.fromEntries(
     ['tomato', 'sauce', 'milk', 'butter', 'mozzarella'].map(
       /** 仅保留已批准的五种商品，阻止顾客生成无法完成的其他订单。 */
@@ -866,6 +922,11 @@ const definition = {
   customerDemand: {
     mode: 'procedural',
     orders: [{ id: 'fallback-tomato', types: [1], required: [1] }],
+    openingOrders: Array.from(
+      { length: 10 },
+      /** 前十位实际分配订单的顾客固定需求两个番茄，之后恢复本区随机订单。 */
+      (_, index) => ({ id: `opening-${index}`, types: [1], required: [2] }),
+    ),
     productTypes: { 1: 'tomato', 3: 'sauce', 12: 'milk', 75: 'butter', 135: 'mozzarella' },
     basicDemandUpToIndex: 0,
     startProceduralFromIndex: 0,
@@ -888,7 +949,7 @@ const definition = {
       id: 'right',
       products: ['milk', 'butter', 'mozzarella'],
       cashierStationId: 'CashierDesk',
-      requires: ['milk'],
+      requires: ['milkSource'],
       mixedAfter: 'butter',
       mixedProducts: ['tomato', 'sauce'],
       mixedChance: 0.25,
@@ -918,7 +979,7 @@ const definition = {
     },
     {
       id: 'guest3',
-      stage: 'milk',
+      stage: 'milkSource',
       customerGroupId: 'right',
       initialPosition: entrancePoint(1016.125, 410),
     },
@@ -926,6 +987,7 @@ const definition = {
   // 旧独立右台阶段通过 retiredStageIds 兼容读档，不再作为零元地贴留在编辑层级或统计里。
   initialUnlockedStages: ['base'],
   retiredStageIds: ['rightCashier'],
+  retiredJobIds: [],
   facilityTransforms: {},
   interactionAreas,
   deliveryTasks,
@@ -945,7 +1007,13 @@ const definition = {
   cameraHighlights: {},
   cameraLandmarks: {},
   upgradeRules: { factories: [], workers: [] },
-  simulation: { maxCustomers: 3, goal: 1000000, capacity: 3, customerSlotJitter: 0 },
+  simulation: {
+    maxCustomers: 3,
+    goal: 1000000,
+    capacity: 3,
+    customerSlotJitter: 0,
+    customerSpawnMinDistance: 3,
+  },
 };
 
 const extraMeshes = environment.meshes.map(
@@ -965,7 +1033,7 @@ const environmentNodes = environment.nodes.map(
     extras: {
       ...node.extras,
       ...(node.name.includes('/任务/树脂祭祀区/')
-        ? { activationStageIds: ['milk'], initiallyActive: false }
+        ? { activationStageIds: ['milkSource'], initiallyActive: false }
         : node.name.includes('/任务/香膏祭祀区/')
           ? { activationStageIds: ['butter'], initiallyActive: false }
           : node.name.includes('/任务/蜡烛祭祀区/')
@@ -1227,8 +1295,9 @@ const padSources = {
   mozzarellaMachine: 'Mat_Activate_Mozzarella',
   mozzarella: 'Mat_Activate_Shelf03_Mozzarella',
   'job:cashier': 'Mat_Activate__Worker_Cashier_Section_1',
-  'job:cashierRight': 'Mat_Activate__Worker_Cashier_Section_1',
   'job:shelver': 'Mat_Activate__Worker_Shelf2_Section_1',
+  'job:cashierRight': 'Mat_Activate__Worker_Cashier_Section_1',
+  'job:shelverRight': 'Mat_Activate__Worker_Shelf2_Section_1',
 };
 
 const padDescriptors = {};

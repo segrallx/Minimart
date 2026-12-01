@@ -1,5 +1,5 @@
 import { copy, clamp } from './SimulationMath.ts';
-import type { SimulationContext, SimulationState } from './SimulationTypes.ts';
+import type { SimulationContext, SimulationState, Worker } from './SimulationTypes.ts';
 import { normalizeOwnerUpgrades, FACTORY_SPEEDS } from '../UpgradeRules.ts';
 
 interface StorageAdapter {
@@ -14,6 +14,89 @@ export class PersistenceSystem {
   /** 接入当前关卡的共享模拟状态，使存档可重绑编辑后的静态配置。 */
   constructor(game: SimulationContext) {
     this.game = game;
+  }
+
+  /** 按当前岗位的显式设施清单或分区回退核对旧任务，规则与员工正常选任务保持一致。 */
+  private workerStationAllowed(
+    worker: Worker,
+    stationId: string | undefined,
+    side: 'source' | 'target',
+  ) {
+    const station = this.game.station(stationId);
+
+    if (!station) return false;
+
+    const ids =
+      side === 'source' ? worker.sourceStations : (worker.targetStations ?? worker.stations);
+
+    return ids
+      ? ids.includes(station.id)
+      : !worker.sectionId || station.sectionId === worker.sectionId;
+  }
+
+  /** 岗位职责变更时中止越界旧任务，合法携货重定向本岗目标，无归属实物交回玩家且不重复生成。 */
+  private constrainWorkerBindings(worker: Worker): void {
+    const game = this.game;
+
+    const allowed = /** 员工未限制商品时继续保留原全店搬运范围。 */ (product: string) =>
+      !worker.products || worker.products.includes(product);
+
+    const inventory = worker.inventory || [];
+
+    for (const product of inventory)
+      if (!allowed(product) && game.products[product]) game.state.player.inventory.push(product);
+
+    worker.inventory = inventory.filter(
+      /** 只移走本岗已不再负责的商品，其他实物仍留给该员工续送。 */ (product) => allowed(product),
+    );
+
+    const taskInvalid =
+      worker.task &&
+      (!allowed(worker.task.product) ||
+        !this.workerStationAllowed(worker, worker.task.dest, 'target') ||
+        (worker.task.phase === 'fetch' &&
+          !this.workerStationAllowed(worker, worker.task.source, 'source')));
+
+    const deliveryInvalid =
+      worker.delivery && !this.workerStationAllowed(worker, worker.delivery.id, 'target');
+
+    if (taskInvalid) worker.task = null;
+
+    if (deliveryInvalid) worker.delivery = null;
+
+    if (worker.inventory.length && !worker.delivery && (taskInvalid || deliveryInvalid)) {
+      const product = worker.inventory[0];
+
+      const destination = game.state.stations.find(
+        /** 当前已建且职责允许的对应货架或投料口优先接收旧背包，禁止继续跨区交付。 */
+        (station) =>
+          station.active &&
+          this.workerStationAllowed(worker, station.id, 'target') &&
+          (worker.role === 'shelf'
+            ? station.kind === 'shelf' && station.product === product
+            : Object.prototype.hasOwnProperty.call(station.recipe || {}, product)),
+      );
+
+      if (destination)
+        worker.delivery = {
+          id: destination.id,
+          point: copy(destination.kind === 'shelf' ? destination.usePoint : destination.inputPoint),
+        };
+      else {
+        // 当前没有合法接货设施时返还真实携货，避免员工带着无目标背包永久卡住。
+        for (const item of worker.inventory)
+          if (game.products[item]) game.state.player.inventory.push(item);
+
+        worker.inventory = [];
+        worker.task = null;
+      }
+    }
+
+    if (taskInvalid || deliveryInvalid) {
+      worker.target = null;
+      worker.path = [];
+      worker.clock = 0;
+    }
   }
 
   /** 序列化动态进度、随机序列和布局指纹，以便确定性继续经营。 */
@@ -119,6 +202,14 @@ export class PersistenceSystem {
         return false;
 
       const retiredStages = new Set(definition.retiredStageIds || []);
+      const retiredJobs = new Set(definition.retiredJobIds || []);
+
+      if (
+        definition.customerDemand?.openingOrders &&
+        state.openingDemandIndex !== undefined &&
+        (!Number.isInteger(state.openingDemandIndex) || state.openingDemandIndex < 0)
+      )
+        return false;
 
       if (
         !Number.isFinite(state.money) ||
@@ -187,6 +278,7 @@ export class PersistenceSystem {
       if (
         state.hired.some(
           /** 查找当前关卡已不再提供的已雇佣岗位。 */ (id: string) =>
+            !retiredJobs.has(id) &&
             !definition.jobs.some(/** 按标识核对当前关卡仍存在该岗位。 */ (job) => job.id === id),
         )
       )
@@ -271,6 +363,48 @@ export class PersistenceSystem {
       loaded.currentDemandIndex = loaded.currentDemandIndex || 0;
       loaded.temporaryDemandIndex = loaded.temporaryDemandIndex || 0;
 
+      if (definition.customerDemand?.openingOrders?.length) {
+        const assigned = Math.max(
+          Number.isInteger(save.nextId) ? save.nextId - 1 : 0,
+          Math.max(loaded.served || 0, loaded.currentDemandIndex) +
+            loaded.customers.filter(
+              /** 老档持单顾客和累计顾客编号共同补足历史消费，离场弃单也不能重放新手订单。 */
+              (customer) =>
+                customer.phase !== 'exit' && !customer.remove && customer.demand?.length,
+            ).length,
+        );
+
+        loaded.openingDemandIndex = Math.min(
+          definition.customerDemand.openingOrders.length,
+          loaded.openingDemandIndex ?? assigned,
+        );
+      }
+
+      if (retiredJobs.size) {
+        for (const worker of loaded.workers) {
+          if (!retiredJobs.has(worker.jobId)) continue;
+
+          // 员工退场时把真实携货交还玩家；可暂时超容量，交付后自然恢复容量约束。
+          for (const product of worker.inventory || [])
+            if (products.has(product)) loaded.player.inventory.push(product);
+        }
+
+        loaded.hired = loaded.hired.filter(
+          /** 仅移除明确退役岗位，保留其他员工的身份和雇佣历史。 */ (id) => !retiredJobs.has(id),
+        );
+
+        loaded.workers = loaded.workers.filter(
+          /** 退休员工不再进入AI与渲染更新，携货已在上一步迁回玩家。 */
+          (worker) => !retiredJobs.has(worker.jobId),
+        );
+
+        for (const id of retiredJobs) {
+          if (loaded.jobPaid) delete loaded.jobPaid[id];
+
+          if (loaded.progressionCompletedAt) delete loaded.progressionCompletedAt[`job:${id}`];
+        }
+      }
+
       loaded.unlockedStages = Array.from(
         new Set([
           ...loaded.unlockedStages.filter(
@@ -287,12 +421,15 @@ export class PersistenceSystem {
 
       if (Array.isArray(loaded.padCashInFlight)) {
         loaded.padCashInFlight = loaded.padCashInFlight.filter(
-          /** 丢弃指向已退役阶段的遗留在途款记录。 */ (bill: { id: string; isJob?: boolean }) =>
-            bill.isJob || !retiredStages.has(bill.id),
+          /** 丢弃指向已退役阶段或岗位的遗留在途款，历史支出保留且不重复退款。 */ (bill: {
+            id: string;
+            isJob?: boolean;
+          }) => (bill.isJob ? !retiredJobs.has(bill.id) : !retiredStages.has(bill.id)),
         );
       }
 
       loaded.stage = loaded.unlockedStages.length;
+      const recordedStartingMoney = loaded.stats.startingMoney;
 
       // 仅对早于开局本金机制的历史旧档做一次幂等补足，防止新增首田/首架费用导致零元死锁。
       if ((definition.startingMoney ?? 0) > 0 && loaded.stats.startingMoney === undefined) {
@@ -336,6 +473,65 @@ export class PersistenceSystem {
 
         loaded.money += grant;
         loaded.stats.startingMoney = grant;
+      }
+
+      // 价格上调后仅补未营业旧档的实际开局缺口，已付与在途纸币及可拾现金不能重复计算。
+      if (
+        Number.isFinite(recordedStartingMoney) &&
+        recordedStartingMoney >= 0 &&
+        recordedStartingMoney < (definition.startingMoney ?? 0)
+      ) {
+        const firstShelfIndex = definition.stages.findIndex(
+          /** 首次销售货架建好后即视为已经营业，不再通过此分支赠送新版本本金差额。 */
+          (stage) =>
+            stage.stations.some(
+              /** 用当前作者设施类型定位首个营业节点，而非写死文兄阶段名称。 */ (id) =>
+                definition.stations.some(
+                  /** 阶段内存在销售货架即属于首次可营业门槛。 */ (station) =>
+                    station.id === id && station.kind === 'shelf',
+                ),
+            ),
+        );
+
+        if (
+          firstShelfIndex >= 0 &&
+          !loaded.unlockedStages.includes(definition.stages[firstShelfIndex].id)
+        ) {
+          const required = definition.stages.slice(0, firstShelfIndex + 1).reduce(
+            /** 只统计开业前尚未建成设施的未支付金额，扣除已扣钱包但尚未飞抵的纸币。 */
+            (sum, stage) => {
+              if (loaded.unlockedStages.includes(stage.id)) return sum;
+
+              const inFlight = (loaded.padCashInFlight || []).reduce(
+                /** 招聘纸币不属于建设本金门槛，也不能替代首田首架付款。 */ (amount, bill) =>
+                  amount + (!bill.isJob && bill.id === stage.id ? bill.amount : 0),
+                0,
+              );
+
+              return (
+                sum + Math.max(0, stage.cost - (loaded.expansionPaid?.[stage.id] || 0) - inFlight)
+              );
+            },
+            0,
+          );
+
+          const cash = [...loaded.cashPickups, ...loaded.initialCash].reduce(
+            /** 可领取现金仍属于原有开局资产，不能因为暂时没捡就再补一份。 */ (sum, note) =>
+              sum + Math.max(0, note.value || 0),
+            0,
+          );
+
+          const grant = Math.max(
+            0,
+            Math.min(
+              definition.startingMoney! - recordedStartingMoney,
+              required - loaded.money - cash,
+            ),
+          );
+
+          loaded.money += grant;
+          loaded.stats.startingMoney = recordedStartingMoney + grant;
+        }
       }
 
       const activated = new Set(loaded.unlockedStages);
@@ -419,6 +615,21 @@ export class PersistenceSystem {
         );
 
         if (job) {
+          const bindingKeys = [
+            'products',
+            'stations',
+            'sourceStations',
+            'targetStations',
+            'sectionId',
+          ];
+
+          const previousBindings = JSON.stringify(
+            bindingKeys.map(
+              /** 在覆盖岗位前保留旧职责指纹，未改职责的原关卡不执行额外任务清理。 */
+              (key) => worker[key],
+            ),
+          );
+
           for (const key of [
             'name',
             'role',
@@ -434,6 +645,8 @@ export class PersistenceSystem {
 
           // 新绑定可在 Editor 中删除，读档时不能继续保留旧存档的分区或柜台。
           for (const key of [
+            'products',
+            'stations',
             'cashierStationId',
             'sectionId',
             'sourceStations',
@@ -441,6 +654,18 @@ export class PersistenceSystem {
             'visualRole',
           ])
             if (job[key] === undefined) delete worker[key];
+
+          const explicitlyBound = bindingKeys.some(
+            /** 只在作者明确保存商品、设施或分区职责时约束旧任务。 */ (key) =>
+              job[key] !== undefined,
+          );
+
+          const nextBindings = JSON.stringify(
+            bindingKeys.map(/** 使用与旧职责相同的字段顺序比较。 */ (key) => worker[key]),
+          );
+
+          if (explicitlyBound && previousBindings !== nextBindings)
+            this.constrainWorkerBindings(worker);
         }
 
         if (worker.role === 'cashier') {

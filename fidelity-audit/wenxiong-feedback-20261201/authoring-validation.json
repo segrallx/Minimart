@@ -1,0 +1,536 @@
+{
+  "startingMoney": 20,
+  "retiredJobIds": [],
+  "stages": [
+    {
+      "cost": 0,
+      "id": "base",
+      "name": "开局营业区",
+      "nodeName": "Wenxiong_base",
+      "requires": [],
+      "requiresAny": [],
+      "stations": [
+        "CashierDesk2"
+      ],
+      "x": -33.93,
+      "y": 0.2,
+      "z": -12.6
+    },
+    {
+      "cost": 10,
+      "id": "firstHarvest",
+      "name": "棉田一",
+      "nodeName": "Wenxiong_firstHarvest",
+      "requires": [
+        "base"
+      ],
+      "requiresAny": [],
+      "stations": [
+        "Plant_Tomato"
+      ],
+      "x": -52.86,
+      "y": 0.2,
+      "z": -21
+    },
+    {
+      "cost": 10,
+      "id": "tomatoShelf",
+      "name": "绷带架",
+      "nodeName": "Wenxiong_tomatoShelf",
+      "requires": [
+        "firstHarvest"
+      ],
+      "requiresAny": [],
+      "stations": [
+        "Shelf02_Tomato"
+      ],
+      "x": -20.908510716616565,
+      "y": 0.2,
+      "z": 0.9358134625761886
+    },
+    {
+      "cost": 10,
+      "id": "secondHarvest",
+      "name": "棉田二",
+      "nodeName": "Wenxiong_secondHarvest",
+      "requires": [
+        "tomatoShelf"
+      ],
+      "requiresAny": [],
+      "stations": [
+        "Plant_Tomato2"
+      ],
+      "x": -52.86,
+      "y": 0.2,
+      "z": -27.3
+    },
+    {
+      "cost": 20,
+      "id": "sauceMachine",
+      "name": "枕头机",
+      "nodeName": "Wenxiong_sauceMachine",
+      "requires": [
+        "job:cashier"
+      ],
+      "requiresAny": [],
+      "stations": [
+        "Machine_Blender"
+      ],
+      "x": -27.2475,
+      "y": 0.2,
+      "z": 21.18999999999999
+    },
+    {
+      "cost": 10,
+      "id": "sauce",
+      "name": "枕头架",
+      "nodeName": "Wenxiong_sauce",
+      "requires": [
+        "sauceMachine"
+      ],
+      "requiresAny": [],
+      "stations": [
+        "Shelf01_TomatoSauce"
+      ],
+      "x": -47.322934550299394,
+      "y": 0.2,
+      "z": 19.685892158236395
+    },
+    {
+      "cost": 40,
+      "id": "area2",
+      "name": "区域2",
+      "nodeName": "Wenxiong_area2",
+      "requires": [
+        "job:shelver"
+      ],
+      "requiresAny": [],
+      "stations": [
+        "CashierDesk"
+      ],
+      "x": 0.9400000000000044,
+      "y": 0.2,
+      "z": -4.554000000000006
+    },
+    {
+      "cost": 10,
+      "id": "milk",
+      "name": "树脂架",
+      "nodeName": "Wenxiong_milk",
+      "requires": [
+        "area2"
+      ],
+      "requiresAny": [],
+      "stations": [
+        "Shelf05_Fridge"
+      ],
+      "x": 53.411019,
+      "y": 0.2,
+      "z": 3.0430199999999923
+    },
+    {
+      "cost": 20,
+      "id": "milkSource",
+      "name": "树脂",
+      "nodeName": "Wenxiong_milkSource",
+      "requires": [
+        "milk"
+      ],
+      "requiresAny": [],
+      "stations": [
+        "Animal_Cow"
+      ],
+      "x": 43.34339630925021,
+      "y": 0.2,
+      "z": -16.27745989454156
+    },
+    {
+      "cost": 40,
+      "id": "butterMachine",
+      "name": "香膏机",
+      "nodeName": "Wenxiong_butterMachine",
+      "requires": [
+        "job:cashierRight"
+      ],
+      "requiresAny": [],
+      "stations": [
+        "Machine_ButterChurner"
+      ],
+      "x": 4.4650030517578125,
+      "y": 0.2,
+      "z": -22.450000000000003
+    },
+    {
+      "cost": 20,
+      "id": "butter",
+      "name": "香膏架",
+      "nodeName": "Wenxiong_butter",
+      "requires": [
+        "butterMachine"
+      ],
+      "requiresAny": [],
+      "stations": [
+        "Fridge02_Butter"
+      ],
+      "x": 4.665,
+      "y": 0.2,
+      "z": 2.261666301991609
+    },
+    {
+      "cost": 50,
+      "id": "mozzarellaMachine",
+      "name": "蜡烛机",
+      "nodeName": "Wenxiong_mozzarellaMachine",
+      "requires": [
+        "job:shelverRight"
+      ],
+      "requiresAny": [],
+      "stations": [
+        "Machine_Mozzarella"
+      ],
+      "x": 46.482496948242186,
+      "y": 0.2,
+      "z": 20.681440999999996
+    },
+    {
+      "cost": 30,
+      "id": "mozzarella",
+      "name": "蜡烛架",
+      "nodeName": "Wenxiong_mozzarella",
+      "requires": [
+        "mozzarellaMachine"
+      ],
+      "requiresAny": [],
+      "stations": [
+        "Shelf03_Mozzarella"
+      ],
+      "x": 18.135,
+      "y": 0.2,
+      "z": 20.534464000000003
+    }
+  ],
+  "jobs": [
+    {
+      "cashierStationId": "CashierDesk2",
+      "cost": 20,
+      "id": "cashier",
+      "name": "左区收银员",
+      "nodeName": "",
+      "requires": [
+        "secondHarvest"
+      ],
+      "requiresAny": [],
+      "role": "cashier",
+      "spawnPoint": {
+        "x": -60.855,
+        "z": 35.4
+      },
+      "stations": [
+        "CashierDesk2"
+      ],
+      "visualRole": "worker2",
+      "x": -59.3,
+      "y": 0.2,
+      "z": 10
+    },
+    {
+      "cost": 30,
+      "id": "shelver",
+      "name": "左区补货员",
+      "nodeName": "",
+      "products": [
+        "tomato",
+        "sauce"
+      ],
+      "requires": [
+        "sauce",
+        "job:cashier"
+      ],
+      "requiresAny": [],
+      "role": "shelf",
+      "sourceStations": [
+        "Plant_Tomato",
+        "Plant_Tomato2",
+        "Machine_Blender"
+      ],
+      "spawnPoint": {
+        "x": -60.855,
+        "z": 35.4
+      },
+      "targetStations": [
+        "Shelf02_Tomato",
+        "Shelf01_TomatoSauce"
+      ],
+      "visualRole": "worker1",
+      "x": -59.3,
+      "y": 0.2,
+      "z": -13
+    },
+    {
+      "cashierStationId": "CashierDesk",
+      "cost": 30,
+      "id": "cashierRight",
+      "name": "右区收银员",
+      "nodeName": "",
+      "requires": [
+        "milkSource",
+        "job:shelver"
+      ],
+      "requiresAny": [],
+      "role": "cashier",
+      "spawnPoint": {
+        "x": 1.935,
+        "z": 35.4
+      },
+      "stations": [
+        "CashierDesk"
+      ],
+      "visualRole": "worker2",
+      "x": 62,
+      "y": 0.2,
+      "z": -14
+    },
+    {
+      "cost": 40,
+      "id": "shelverRight",
+      "name": "右区补货员",
+      "nodeName": "",
+      "products": [
+        "milk",
+        "butter",
+        "mozzarella"
+      ],
+      "requires": [
+        "butter",
+        "job:cashierRight"
+      ],
+      "requiresAny": [],
+      "role": "shelf",
+      "sourceStations": [
+        "Animal_Cow",
+        "Machine_ButterChurner",
+        "Machine_Mozzarella"
+      ],
+      "spawnPoint": {
+        "x": 1.935,
+        "z": 35.4
+      },
+      "targetStations": [
+        "Shelf05_Fridge",
+        "Fridge02_Butter",
+        "Shelf03_Mozzarella"
+      ],
+      "visualRole": "worker1",
+      "x": 62,
+      "y": 0.2,
+      "z": 20
+    }
+  ],
+  "simulation": {
+    "capacity": 3,
+    "customerSlotJitter": 0,
+    "customerSpawnMinDistance": 3,
+    "goal": 1000000,
+    "maxCustomers": 3
+  },
+  "customerActivationSlots": [
+    {
+      "customerGroupId": "left",
+      "id": "guest1",
+      "initialPosition": {
+        "x": -60.855,
+        "z": 33.6
+      },
+      "stage": "tomatoShelf"
+    },
+    {
+      "customerGroupId": "left",
+      "id": "guest2",
+      "initialPosition": {
+        "x": -60.855,
+        "z": 34.8
+      },
+      "stage": "secondHarvest"
+    },
+    {
+      "customerGroupId": "right",
+      "id": "guest3",
+      "initialPosition": {
+        "x": 1.935,
+        "z": 34.8
+      },
+      "stage": "milkSource"
+    }
+  ],
+  "customerDemand": {
+    "basicDemandUpToIndex": 0,
+    "maxUnachievablePressure": 0,
+    "mode": "procedural",
+    "openingOrders": [
+      {
+        "id": "opening-0",
+        "required": [
+          2
+        ],
+        "types": [
+          1
+        ]
+      },
+      {
+        "id": "opening-1",
+        "required": [
+          2
+        ],
+        "types": [
+          1
+        ]
+      },
+      {
+        "id": "opening-2",
+        "required": [
+          2
+        ],
+        "types": [
+          1
+        ]
+      },
+      {
+        "id": "opening-3",
+        "required": [
+          2
+        ],
+        "types": [
+          1
+        ]
+      },
+      {
+        "id": "opening-4",
+        "required": [
+          2
+        ],
+        "types": [
+          1
+        ]
+      },
+      {
+        "id": "opening-5",
+        "required": [
+          2
+        ],
+        "types": [
+          1
+        ]
+      },
+      {
+        "id": "opening-6",
+        "required": [
+          2
+        ],
+        "types": [
+          1
+        ]
+      },
+      {
+        "id": "opening-7",
+        "required": [
+          2
+        ],
+        "types": [
+          1
+        ]
+      },
+      {
+        "id": "opening-8",
+        "required": [
+          2
+        ],
+        "types": [
+          1
+        ]
+      },
+      {
+        "id": "opening-9",
+        "required": [
+          2
+        ],
+        "types": [
+          1
+        ]
+      }
+    ],
+    "orders": [
+      {
+        "id": "fallback-tomato",
+        "required": [
+          1
+        ],
+        "types": [
+          1
+        ]
+      }
+    ],
+    "productTypes": {
+      "1": "tomato",
+      "3": "sauce",
+      "12": "milk",
+      "75": "butter",
+      "135": "mozzarella"
+    },
+    "startCodeProceduralFromIndex": 0,
+    "startProceduralFromIndex": 0
+  },
+  "deliveryTasks": [
+    {
+      "amount": 5,
+      "id": "milkOffering",
+      "name": "树脂祭祀区域",
+      "product": "milk",
+      "radius": 4,
+      "requiredForCompletion": true,
+      "requires": [
+        "milkSource"
+      ],
+      "reward": 20,
+      "unlocks": [],
+      "x": 75.195,
+      "y": 0,
+      "z": 20.675197305101054
+    },
+    {
+      "amount": 5,
+      "id": "butterOffering",
+      "name": "香膏祭祀区域",
+      "product": "butter",
+      "radius": 4,
+      "requiredForCompletion": true,
+      "requires": [
+        "butter"
+      ],
+      "reward": 20,
+      "unlocks": [],
+      "x": 75.195,
+      "y": 0,
+      "z": -2.629999999999999
+    },
+    {
+      "amount": 5,
+      "id": "mozzarellaOffering",
+      "name": "蜡烛祭祀区域",
+      "product": "mozzarella",
+      "radius": 4,
+      "requiredForCompletion": true,
+      "requires": [
+        "mozzarella"
+      ],
+      "reward": 20,
+      "unlocks": [],
+      "x": 75.195,
+      "y": 0,
+      "z": -25.93519730510106
+    }
+  ],
+  "facilityTransforms": {},
+  "project": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/wenxiong-interaction-editor/cocos-first",
+  "mcpPort": 3001,
+  "scene": "Store01_Wenxiong"
+}

@@ -25,9 +25,18 @@ function openThrough(game, stageId) {
   );
 
   for (const stage of game.levelDefinition.stages) {
-    if (stage.id === 'firstHarvest' && !game.state.unlockedStages.includes(stage.id))
-      assert.equal(game.unlock(stage.id), true);
-    else game._openStage(stage.id);
+    if (game.state.unlockedStages.includes(stage.id)) {
+      if (stage.id === stageId) break;
+
+      continue;
+    }
+
+    for (const required of stage.requires)
+      if (required.startsWith('job:') && !game.state.hired.includes(required.slice(4)))
+        assert.equal(game._applyHire(required.slice(4)), true, '分组夹具同步准备串行招聘前置');
+
+    if (stage.id === 'firstHarvest') assert.equal(game.unlock(stage.id), true);
+    else assert.equal(game._openStage(stage.id), true, `夹具必须真实开放阶段${stage.id}`);
 
     if (stage.id === stageId) break;
   }
@@ -57,16 +66,16 @@ test(
     game._updateCustomerPopulation();
     assert.equal(game.state.customers.length, 0, '没有生产来源时不生成空订单顾客');
     assert.equal(game.station('Plant_Tomato').active, false);
-    assert.equal(game.state.money, 10, '初始本金足够逐个建设首产出和首货架');
+    assert.equal(game.state.money, 20, '初始本金足够逐个建设十元首产出和十元首货架');
     assert.equal(game.unlock('firstHarvest'), true);
-    assert.equal(game.state.money, 5);
+    assert.equal(game.state.money, 10);
     game._updateCustomerPopulation();
     assert.equal(game.state.customers.length, 0, '只有产出点但尚未建首架时不应生成顾客');
     assert.equal(game.station('Shelf02_Tomato').active, false);
     assert.equal(game.unlock('tomatoShelf'), true);
     assert.equal(game.state.money, 0, '依次建设首产出和首架正好花完开局本金');
     game._updateCustomerPopulation();
-    assert(game.state.customers.length > 0);
+    assert.equal(game.state.customers.length, 1, '首架开业只激活一位顾客，第二位随第二棉田开放');
 
     assert(
       game.state.customers.every(
@@ -77,7 +86,13 @@ test(
     const leaving = game.state.customers[0];
     const slotId = leaving.populationSlot;
 
+    const left = game.levelDefinition.customerGroups.find(
+      /** 按稳定客群键读取本门补员位置。 */ (group) => group.id === 'left',
+    );
+
     leaving.phase = 'exit';
+    leaving.x = left.spawnPoint.x + 10;
+    leaving.z = left.spawnPoint.z;
     game._updateCustomerPopulation();
 
     const replacement = game.state.customers.find(
@@ -85,14 +100,22 @@ test(
       (customer) => customer.id !== leaving.id && customer.populationSlot === slotId,
     );
 
-    const left = game.levelDefinition.customerGroups.find(
-      /** 按稳定客群键读取本门补员位置。 */ (group) => group.id === 'left',
-    );
-
     assert.equal(replacement.customerGroupId, 'left');
     assert.equal(replacement.x, left.spawnPoint.x);
     assert.equal(replacement.z, left.spawnPoint.z);
     assert.deepEqual(game._exitPoint(replacement), left.exitPoint);
+
+    openThrough(game, 'secondHarvest');
+
+    for (let frame = 0; frame < 30; frame++) game.update(0.05);
+
+    assert.equal(
+      game.state.customers.filter(
+        /** 第二棉田扩展到两位左区顾客，入口拥挤时按间距规则稍后补位。 */
+        (customer) => customer.phase !== 'exit' && !customer.remove,
+      ).length,
+      2,
+    );
 
     openThrough(game, 'area2');
     game._updateCustomerPopulation();
@@ -105,17 +128,17 @@ test(
       ),
     );
 
-    openThrough(game, 'milkSource');
+    openThrough(game, 'milk');
     game._updateCustomerPopulation();
 
     assert(
       !game.state.customers.some(
-        /** 单独建好产奶源还没有牛奶架，不能生成购物空单。 */
+        /** 先建树脂架但还没有产出源，不能生成购物空单。 */
         (customer) => customer.customerGroupId === 'right',
       ),
     );
 
-    openThrough(game, 'milk');
+    openThrough(game, 'milkSource');
     game._updateCustomerPopulation();
 
     const right = game.state.customers.find(
@@ -133,9 +156,12 @@ test(
   'early group orders stay local and never request unbuilt goods',
   /** 核对两区开业后各买本区已建商品，尚未建造的黄油和奶酪不进入需求。 */
   () => {
-    const game = new Game({ levelDefinition: definition() });
+    const game = new Game({
+      levelDefinition: definition(),
+      config: { customerSpawnMinDistance: 0 },
+    });
 
-    openThrough(game, 'milk');
+    openThrough(game, 'milkSource');
 
     for (const groupId of ['left', 'right']) {
       const group = game.levelDefinition.customerGroups.find(
@@ -167,7 +193,10 @@ test(
   'later mixed shoppers buy from both sides and always queue at their own cashier',
   /** 核对跨区比例、两侧需求和固定结账台，队满也不得转去另一侧空柜台。 */
   () => {
-    const game = new Game({ levelDefinition: definition() });
+    const game = new Game({
+      levelDefinition: definition(),
+      config: { customerSpawnMinDistance: 0 },
+    });
 
     openThrough(game, 'mozzarella');
 
@@ -234,6 +263,91 @@ test(
 
       assert(mixed >= 25 && mixed <= 75, `${groupId} mixed count ${mixed}/200`);
     }
+  },
+);
+
+test(
+  'four regional jobs are interleaved in the single construction chain and keep their own facilities',
+  /** 显式资金夹具只验证解锁顺序和岗位归属，不把岗位并行放出或让员工跨区服务。 */
+  () => {
+    const level = definition();
+    const game = new Game({ levelDefinition: level });
+
+    game.state.money = 100000;
+
+    const order = [
+      'firstHarvest',
+      'tomatoShelf',
+      'secondHarvest',
+      'job:cashier',
+      'sauceMachine',
+      'sauce',
+      'job:shelver',
+      'area2',
+      'milk',
+      'milkSource',
+      'job:cashierRight',
+      'butterMachine',
+      'butter',
+      'job:shelverRight',
+      'mozzarellaMachine',
+      'mozzarella',
+    ];
+
+    for (const expected of order) {
+      const visible = [
+        ...game.unlocks
+          .filter(
+            /** 未完成建设必须沿当前唯一前置链逐项开放。 */ (pad) => pad.available && !pad.unlocked,
+          )
+          .map(/** 设施阶段使用自身标识。 */ (pad) => pad.id),
+        ...game.jobs
+          .filter(
+            /** 招聘与建设交替出现，不能一次显示多个可招聘岗位。 */ (job) =>
+              job.available && !job.hired,
+          )
+          .map(/** 岗位标识加前缀以与建设阶段区分。 */ (job) => `job:${job.id}`),
+      ];
+
+      assert.deepEqual(visible, [expected]);
+
+      assert.equal(
+        expected.startsWith('job:') ? game.hire(expected.slice(4)) : game.unlock(expected),
+        true,
+      );
+    }
+
+    assert.deepEqual(game.state.hired, ['cashier', 'shelver', 'cashierRight', 'shelverRight']);
+
+    const worker = /** 通过稳定岗位标识取得实际已雇员工。 */ (id) =>
+      game.state.workers.find(
+        /** 员工角色名不是分区身份，岗位标识才是绑定来源。 */ (entry) => entry.jobId === id,
+      );
+
+    assert.equal(worker('cashier').cashierStationId, 'CashierDesk2');
+    assert.equal(worker('cashierRight').cashierStationId, 'CashierDesk');
+    assert.deepEqual(worker('shelver').products, ['tomato', 'sauce']);
+
+    assert.deepEqual(worker('shelver').sourceStations, [
+      'Plant_Tomato',
+      'Plant_Tomato2',
+      'Machine_Blender',
+    ]);
+
+    assert.deepEqual(worker('shelver').targetStations, ['Shelf02_Tomato', 'Shelf01_TomatoSauce']);
+    assert.deepEqual(worker('shelverRight').products, ['milk', 'butter', 'mozzarella']);
+
+    assert.deepEqual(worker('shelverRight').sourceStations, [
+      'Animal_Cow',
+      'Machine_ButterChurner',
+      'Machine_Mozzarella',
+    ]);
+
+    assert.deepEqual(worker('shelverRight').targetStations, [
+      'Shelf05_Fridge',
+      'Fridge02_Butter',
+      'Shelf03_Mozzarella',
+    ]);
   },
 );
 

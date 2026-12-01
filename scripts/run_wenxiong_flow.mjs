@@ -15,9 +15,14 @@ const definition = JSON.parse(
   ),
 );
 
+const layoutAudit = JSON.parse(
+  await fs.readFile(path.join(output, 'pad-clearance-audit.json'), 'utf8'),
+);
+
 const events = [];
 const stageSnapshots = [];
 const observedStages = new Set();
+const openingAssignments = new Map();
 
 /** 保留实际收银结果的稳定快照，不让后续顾客状态修改覆盖验收证据。 */
 function observe(event) {
@@ -42,14 +47,14 @@ let game = new Game({ levelDefinition: definition, onEvent: observe });
 const driver = new WenxiongFlowDriver();
 
 const startsWithHarvestPad = definition.stages.some(
-  /** 新版首采集点需玩家驻留免费地贴后才启用。 */ (stage) => stage.id === 'firstHarvest',
+  /** 首采集点需玩家按正式价格驻留付款后才启用。 */ (stage) => stage.id === 'firstHarvest',
 );
 
 if (startsWithHarvestPad) {
   assert.deepEqual(
     game.state.stations
       .filter(
-        /** 新档只能使用番茄架与左收银台，生产必须经过实际建设地贴。 */ (station) => station.active,
+        /** 新档只开放左收银台，首树和首架均必须经过实际建设地贴。 */ (station) => station.active,
       )
       .map(/** 只检查设施身份，不依赖静态数组序列。 */ (station) => station.id)
       .sort(),
@@ -70,6 +75,24 @@ try {
     driver.update(game, 0.05);
     game.update(0.05);
 
+    for (const customer of game.state.customers) {
+      const index = customer.authoredDemandIndex;
+      const expected = definition.customerDemand?.openingOrders?.[index];
+
+      if (!expected || customer.authoredDemandId !== expected.id || openingAssignments.has(index))
+        continue;
+
+      const demand = expected.types.map(
+        /** 对照作者前缀核对首次分配的真实订单，不在顾客缺货放弃后才采样。 */ (type, line) => ({
+          product: definition.customerDemand.productTypes[type],
+          quantity: expected.required[line],
+        }),
+      );
+
+      assert.deepEqual(customer.demand, demand);
+      openingAssignments.set(index, { customerId: customer.id, time: game.state.time, demand });
+    }
+
     for (const stage of game.state.unlockedStages) {
       if (observedStages.has(stage)) continue;
 
@@ -85,7 +108,41 @@ try {
           (station) => station.id,
         );
 
-      stageSnapshots.push({ stage, time: game.state.time, active });
+      const built = definition.stages.find(
+        /** 只检查本次刚出现的实体，初始开放区不属于玩家付款落点。 */ (entry) => entry.id === stage,
+      );
+
+      let postBuildClearance = null;
+
+      if (stage !== 'base' && built?.stations.length) {
+        const parts = layoutAudit.modelBounds.filter(
+          /** 使用真实模型网格范围，不能只用设施pivot判断角色是否被新模型压住。 */
+          (model) => built.stations.includes(model.facilityId),
+        );
+
+        postBuildClearance = Math.min(
+          ...parts.map(
+            /** 记录建设真正完成当帧的玩家到模型平面范围距离。 */ ({ bounds }) =>
+              Math.hypot(
+                Math.max(bounds.minX - game.state.player.x, 0, game.state.player.x - bounds.maxX),
+                Math.max(bounds.minZ - game.state.player.z, 0, game.state.player.z - bounds.maxZ),
+              ),
+          ),
+        );
+
+        assert(
+          postBuildClearance >= game.config.radius - 1e-6,
+          `${stage} 建成时玩家站位进入新模型范围：${postBuildClearance}`,
+        );
+      }
+
+      stageSnapshots.push({
+        stage,
+        time: game.state.time,
+        active,
+        player: { x: game.state.player.x, z: game.state.player.z },
+        postBuildClearance,
+      });
 
       if (
         definition.stages.some(
@@ -110,10 +167,10 @@ try {
         if (stage === 'area2')
           assert.deepEqual(right, ['CashierDesk'], '区域2解锁直接启用右收银台，不顺带开生产设备');
 
-        if (stage === 'milkSource')
+        if (stage === 'milk')
           assert.equal(
             game.state.customers.some(
-              /** 没有奶架时右区不可产生无法购买的顾客。 */ (customer) =>
+              /** 树脂架先建设但产出源尚未建设时，右区不可产生无法购买的顾客。 */ (customer) =>
                 customer.customerGroupId === 'right',
             ),
             false,
@@ -121,7 +178,11 @@ try {
       }
     }
 
-    if (!restored && game.state.unlockedStages.includes('milk') && !game.state.player.moving) {
+    if (
+      !restored &&
+      game.state.unlockedStages.includes('milkSource') &&
+      !game.state.player.moving
+    ) {
       const before = game.serialize();
       const saved = JSON.parse(before);
       const resumed = new Game({ levelDefinition: definition, onEvent: observe });
@@ -146,12 +207,36 @@ try {
   }
 
   assert.equal(driver.done, true, '应通过自然经营和三类实物提交完成本关');
-  assert.deepEqual(game.state.hired, [], '自然经营路线不应误踩招聘地贴');
-  assert.equal(game.state.stats.upgradeSpent, 250, '拆开建设后仍只支付批准的主线总额');
+
+  assert.deepEqual(
+    game.state.hired,
+    definition.jobs.map(/** 每个岗位都必须经过一次实际付款。 */ (job) => job.id),
+    '自然经营应按穿插主线完成四次独立招聘',
+  );
+
+  assert.equal(
+    game.state.stats.upgradeSpent,
+    [...definition.stages, ...definition.jobs].reduce(
+      /** 建设和招聘均计入真实支出，不沿用历史总价或意外升级支出。 */
+      (sum, pad) => sum + pad.cost,
+      0,
+    ),
+    '实际支出应等于当前主线建设与招聘总额',
+  );
+
+  assert.equal(definition.jobs.length, 4, '两区各配置补货员和收银员');
+  assert.equal(game.state.workers.length, 4, '每个已付岗位只创建一位员工');
+  assert.equal(openingAssignments.size, 10, '自然流程应实际分配完前十位两番茄订单');
+  assert.equal(game.state.openingDemandIndex, 10, '后续订单不能重复消费开局前缀');
 
   assert.deepEqual(
     game.state.unlockedStages,
-    ['base', ...driver.priority],
+    [
+      'base',
+      ...driver.priority.filter(
+        /** 招聘完成记录独立保存在hired中。 */ (id) => !id.startsWith('job:'),
+      ),
+    ],
     '建设必须按唯一主线逐步开放',
   );
 
@@ -159,7 +244,8 @@ try {
 
   if (
     definition.stages.some(
-      /** 新版逐台建设需要验证三个销售点开放前的真实产出。 */ (stage) => stage.id === 'milkSource',
+      /** 逐台建设仍需验证货架后置的产线，但树脂已改为先架后源。 */ (stage) =>
+        stage.id === 'milkSource',
     )
   ) {
     assert.deepEqual(
@@ -168,8 +254,8 @@ try {
         /** 左区同样拆分生产与货架时，一并检查首采集及酱机的真实取货。 */ (stage) =>
           stage.id === 'sauceMachine',
       )
-        ? ['butter', 'milk', 'mozzarella', 'sauce', 'tomato']
-        : ['butter', 'milk', 'mozzarella'],
+        ? ['butter', 'mozzarella', 'sauce', 'tomato']
+        : ['butter', 'mozzarella'],
     );
   }
 
@@ -241,6 +327,7 @@ const report = {
   stats: game.state.stats,
   stages: game.state.unlockedStages,
   hired: game.state.hired,
+  openingAssignments: [...openingAssignments.values()],
   tasks: game.deliveryTasks,
   lastMission: driver.mission,
   stageSnapshots,

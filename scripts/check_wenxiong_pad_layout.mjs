@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const resourceRoot = path.join(root, 'cocos-first/assets/resources');
 const datasetRoot = path.join(resourceRoot, 'mm/wenxiong1');
-const pattern = { width: 10, depth: 16, clearance: 2.5, surfaceHeight: 0.38, planeZOffset: 0.1 };
 
 /** 只读取生成结果与唯一源网格，检查过程不修改 Creator 作者场景。 */
 function read(filename) {
@@ -80,6 +79,19 @@ const scene = read(path.join(datasetRoot, 'scene.json'));
 const source = read(path.join(resourceRoot, scene.geometryRoot, 'scene.json'));
 const sourceDefinition = read(path.join(resourceRoot, scene.geometryRoot, 'level-definition.json'));
 const layout = read(path.join(datasetRoot, 'layout.json'));
+const padVisuals = read(path.join(datasetRoot, 'pad-visuals.json'));
+const originalVisuals = read(path.join(resourceRoot, padVisuals.visualRoot, 'pad-visuals.json'));
+
+// 完整画布含名称和价格；付款脉冲最大1.15倍，再按单项视觉缩放核对真实最大足迹。
+const pattern = {
+  width: originalVisuals.runtimeLayout.width * 1.15,
+  depth: originalVisuals.runtimeLayout.height * 1.15,
+  clearance: 2.5,
+  surfaceHeight: 0.38,
+  planeZOffset: -originalVisuals.runtimeLayout.renderPlaneZOffset,
+  maximumPulseScale: 1.15,
+};
+
 const storeBounds = layout.roomLayout.roomBounds;
 const halfWall = layout.roomLayout.innerWallThickness / 2;
 const interactionSlots = read(path.join(datasetRoot, 'interaction-slots.json'));
@@ -323,17 +335,45 @@ for (const model of modelBounds)
 if (clusterSouth - storeBounds.minZ - halfWall < 1.5 - 1e-6)
   issues.push('两番茄纵向组合未留足南墙间距');
 
-const remainingStages = definition.stages.filter(
-  /** 开局项固定完成，只枚举正常顺序能够到达的主线前缀。 */
-  (stage) => !definition.initialUnlockedStages.includes(stage.id),
+const remainingPads = [
+  ...definition.stages.map(
+    /** 建设和招聘共享一条顺序链，用稳定键区分身份。 */ (stage) => ({ ...stage, key: stage.id }),
+  ),
+  ...definition.jobs.map(
+    /** 招聘以job前缀连接相邻建设，不能被算作并行免费动作。 */ (job) => ({
+      ...job,
+      key: `job:${job.id}`,
+    }),
+  ),
+].filter(
+  /** 开局项固定完成，不出现付费贴面。 */ (pad) =>
+    !definition.initialUnlockedStages.includes(pad.key),
 );
 
 const completionPrefixes = [new Set(definition.initialUnlockedStages)];
+const orderedPads = [];
 
-for (const stage of remainingStages)
-  completionPrefixes.push(new Set([...completionPrefixes.at(-1), stage.id]));
+while (orderedPads.length < remainingPads.length) {
+  const completed = completionPrefixes.at(-1);
 
-/** 主建设未完成且直接前置满足才可见；可选岗位保持未招聘以覆盖并行显示情形。 */
+  const available = remainingPads.filter(
+    /** 从实际依赖求下一个合法目标，招聘也必须只有一块。 */ (pad) =>
+      visibleAtPrefix(pad, completed),
+  );
+
+  if (available.length !== 1) {
+    issues.push(
+      `串行编排出现${available.length}个下一目标：${available.map(/** 保留冲突身份供作者定位。 */ (pad) => pad.key).join(',')}`,
+    );
+
+    break;
+  }
+
+  orderedPads.push(available[0]);
+  completionPrefixes.push(new Set([...completed, available[0].key]));
+}
+
+/** 建设和招聘均完成直接前置后才出现，保证一次只付费一个目标。 */
 function visibleAtPrefix(pad, completed) {
   return (
     !completed.has(pad.key || pad.id) &&
@@ -354,11 +394,16 @@ for (const [kind, entries] of [
     // 开局已完成阶段没有付款图案；其他地贴检查其真实可见时刻已建成的模型。
     if (kind === 'stage' && definition.initialUnlockedStages.includes(pad.id)) continue;
 
+    const key = kind === 'job' ? `job:${pad.id}` : pad.id;
+    const worldScale = padVisuals.padDescriptors[key]?.worldScale ?? 1;
+
+    if (worldScale < 1) issues.push(`${key} 不能缩小原版地贴而降低文字可读性`);
+
     const bounds = {
-      minX: pad.x - pattern.width / 2,
-      maxX: pad.x + pattern.width / 2,
-      minZ: pad.z + pattern.planeZOffset - pattern.depth / 2,
-      maxZ: pad.z + pattern.planeZOffset + pattern.depth / 2,
+      minX: pad.x - (pattern.width * worldScale) / 2,
+      maxX: pad.x + (pattern.width * worldScale) / 2,
+      minZ: pad.z + pattern.planeZOffset - (pattern.depth * worldScale) / 2,
+      maxZ: pad.z + pattern.planeZOffset + (pattern.depth * worldScale) / 2,
     };
 
     const borderClearance = Math.min(
@@ -377,20 +422,87 @@ for (const [kind, entries] of [
     const skippedFutureModels = [];
     let modelClearance = Infinity;
     let facilityDistance = null;
+    let postBuildStandingClearance = null;
+    let constructionTarget = null;
 
     if (borderClearance < pattern.clearance - 1e-7)
       issues.push(`${kind}:${pad.id} 完整图案未留足店铺边界间距`);
 
     if (kind === 'stage' && pad.stations.length === 1 && pad.id !== 'area2') {
-      const station = definition.stations.find(
-        /** 单设施地贴靠近自己将要建成的实体，区域大解锁地贴则允许留在分区入口处。 */
-        (entry) => entry.id === pad.stations[0],
+      const ownModels = modelBounds.filter(
+        /** 地贴应对应真正可见实体占地，不能把偏到墙边的设施枢轴当成中心。 */
+        (model) => model.facilityId === pad.stations[0],
       );
 
-      facilityDistance = Math.hypot(pad.x - station.x, pad.z - station.z);
+      const center = {
+        x:
+          (Math.min(...ownModels.map(/** 取实体西缘。 */ (model) => model.bounds.minX)) +
+            Math.max(...ownModels.map(/** 取实体东缘。 */ (model) => model.bounds.maxX))) /
+          2,
+        z:
+          (Math.min(...ownModels.map(/** 取实体南缘。 */ (model) => model.bounds.minZ)) +
+            Math.max(...ownModels.map(/** 取实体北缘。 */ (model) => model.bounds.maxZ))) /
+          2,
+      };
 
-      if (facilityDistance > 12)
-        issues.push(`stage:${pad.id} 距对应设施${facilityDistance.toFixed(2)}，超过12单位`);
+      facilityDistance = Math.hypot(pad.x - center.x, pad.z - center.z);
+
+      const ownBounds = {
+        minX: Math.min(
+          ...ownModels.map(/** 合并目标真实实体西缘。 */ (model) => model.bounds.minX),
+        ),
+        maxX: Math.max(
+          ...ownModels.map(/** 合并目标真实实体东缘。 */ (model) => model.bounds.maxX),
+        ),
+        minZ: Math.min(
+          ...ownModels.map(/** 合并目标真实实体南缘。 */ (model) => model.bounds.minZ),
+        ),
+        maxZ: Math.max(
+          ...ownModels.map(/** 合并目标真实实体北缘。 */ (model) => model.bounds.maxZ),
+        ),
+      };
+
+      postBuildStandingClearance = Math.hypot(
+        Math.max(ownBounds.minX - pad.x, 0, pad.x - ownBounds.maxX),
+        Math.max(ownBounds.minZ - pad.z, 0, pad.z - ownBounds.maxZ),
+      );
+
+      const placement = layout.facilities.find(
+        /** 使用目标设施的作者语义判断标区或工作面。 */ (entry) =>
+          entry.stationId === pad.stations[0],
+      );
+
+      constructionTarget = placement.constructionTarget;
+
+      if (constructionTarget === 'cotton-region') {
+        const name = pad.id === 'firstHarvest' ? '棉田一' : '棉田二';
+
+        const region = scene.nodes.find(
+          /** 棉田解锁图案应落在对应平面标区，不挤到旁边种植边栏。 */ (node) =>
+            node.name === `/WenxiongEnvironment/区域/${name}地面`,
+        );
+
+        const plot = nodeBounds(region, meshes);
+
+        if (
+          bounds.minX < plot.minX ||
+          bounds.maxX > plot.maxX ||
+          pad.z < plot.minZ ||
+          pad.z > plot.maxZ
+        )
+          issues.push(`${pad.id} 地贴未落在本棉田标区内的可读空地`);
+      } else {
+        const frontGap =
+          placement.constructionFrontDirection > 0
+            ? pad.z - ownBounds.maxZ
+            : ownBounds.minZ - pad.z;
+
+        if (Math.abs(pad.x - center.x) > 1e-6 || frontGap < 3 || frontGap > 5)
+          issues.push(`${pad.id} 地贴未放在设施朝店内的前方3到5单位`);
+      }
+
+      if (postBuildStandingClearance < 3)
+        issues.push(`${pad.id} 建成后人物站位落入模型或过近：${postBuildStandingClearance}`);
     }
 
     for (const model of modelBounds) {
@@ -422,6 +534,9 @@ for (const [kind, entries] of [
       borderClearance,
       modelClearance,
       facilityDistance,
+      postBuildStandingClearance,
+      constructionTarget,
+      worldScale,
       skippedFutureModels,
     });
   }
@@ -447,15 +562,15 @@ for (let first = 0; first < pads.length; first++) {
 const orderedPrefixesChecked = completionPrefixes.length;
 
 for (const [prefixIndex, completed] of completionPrefixes.entries()) {
-  const visible = remainingStages.filter(
-    /** 仅主线要求最多一块；招聘和提交任务是正常营业的独立可选分支。 */
+  const visible = remainingPads.filter(
+    /** 建设与招聘共用串行付款，实物提交任务不占这条收费队列。 */
     (stage) => visibleAtPrefix(stage, completed),
   );
 
-  const expected = prefixIndex < remainingStages.length ? remainingStages[prefixIndex].id : null;
+  const expected = prefixIndex < orderedPads.length ? orderedPads[prefixIndex].key : null;
 
-  if (visible.length !== (expected ? 1 : 0) || (expected && visible[0].id !== expected))
-    issues.push(`顺序完成前缀${prefixIndex}未只开放下一个主建设：${expected || '全部完成'}`);
+  if (visible.length !== (expected ? 1 : 0) || (expected && visible[0].key !== expected))
+    issues.push(`顺序完成前缀${prefixIndex}未只开放下一块建设或招聘：${expected || '全部完成'}`);
 }
 
 const result = {
@@ -468,6 +583,7 @@ const result = {
   southernAlignmentChecks,
   tomatoClusterSouthGap: clusterSouth - storeBounds.minZ - halfWall,
   orderedPrefixesChecked,
+  orderedTargets: orderedPads.map(/** 输出真实串行序列作为作者同步证据。 */ (pad) => pad.key),
   issues,
 };
 

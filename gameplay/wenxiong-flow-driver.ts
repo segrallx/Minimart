@@ -26,13 +26,17 @@ export class WenxiongFlowDriver {
     'firstHarvest',
     'tomatoShelf',
     'secondHarvest',
+    'job:cashier',
     'sauceMachine',
     'sauce',
+    'job:shelver',
     'area2',
-    'milkSource',
     'milk',
+    'milkSource',
+    'job:cashierRight',
     'butterMachine',
     'butter',
+    'job:shelverRight',
     'mozzarellaMachine',
     'mozzarella',
   ];
@@ -173,18 +177,25 @@ export class WenxiongFlowDriver {
     const bag = state.player.inventory;
 
     const nextStage = this.priority.find(
-      /** 固定主线建设顺序，避免可选招聘提前耗尽扩店资金。 */ (id) =>
-        !state.unlockedStages.includes(id),
+      /** 建设与招聘按同一条穿插主线推进，每个岗位只完成一次。 */ (id) =>
+        id.startsWith('job:')
+          ? !state.hired.includes(id.slice(4))
+          : !state.unlockedStages.includes(id),
     );
 
-    const pad = game.unlocks.find(
-      /** 只走当前已显露的主线建设地贴。 */ (p: any) => p.id === nextStage && p.available,
-    );
+    const pad = nextStage?.startsWith('job:')
+      ? game.jobs.find(
+          /** 招聘仍由普通移动和地贴投币完成，不从驱动直接调用雇佣接口。 */ (p: any) =>
+            p.id === nextStage.slice(4) && p.available && !p.complete,
+        )
+      : game.unlocks.find(
+          /** 只走当前已显露且未完成的主线建设地贴。 */ (p: any) =>
+            p.id === nextStage && p.available && !p.complete,
+        );
 
     const probeProducts: Record<string, string> = {
       tomatoShelf: 'tomato',
       sauce: 'sauce',
-      milk: 'milk',
       butter: 'butter',
       mozzarella: 'mozzarella',
     };
@@ -209,7 +220,7 @@ export class WenxiongFlowDriver {
           game.discardInventory(probeProduct);
           this.delivery = null;
 
-          return { kind: 'pad', key: pad.id, point: pad };
+          return { kind: 'pad', key: nextStage, point: pad };
         }
 
         if (!bag.length) {
@@ -220,7 +231,7 @@ export class WenxiongFlowDriver {
 
           if (probe) return probe;
         }
-      } else return { kind: 'pad', key: pad.id, point: pad };
+      } else return { kind: 'pad', key: nextStage, point: pad };
     }
 
     if (this.delivery && bag.includes(this.delivery.product)) {
@@ -341,16 +352,21 @@ export class WenxiongFlowDriver {
 
       if (mission.kind === 'pad')
         complete =
-          state.unlockedStages.includes(mission.key) ||
+          (mission.key?.startsWith('job:')
+            ? state.hired.includes(mission.key.slice(4))
+            : state.unlockedStages.includes(mission.key)) ||
           (state.money === 0 && !state.padCashInFlight.length && age > 1);
 
-      if (mission.kind === 'fetch')
+      if (mission.kind === 'fetch') {
+        const producer = game.station(mission.station);
+        const target = this.delivery?.station && game.station(this.delivery.station);
+
+        // 补货员可能已经取走产出或补好目标架；重新规划真实货源，不能站在空机器旁一直等。
         complete =
           state.player.inventory.length >= state.player.capacity ||
-          (state.player.inventory.includes(mission.product) &&
-            !game.station(mission.station).stock &&
-            !game.station(mission.station).processing &&
-            age > 2);
+          (target?.kind === 'shelf' && target.stock >= 4) ||
+          (!producer.stock && !producer.processing && age > 2);
+      }
 
       if (mission.kind === 'deliver') {
         const target = game.station(mission.station);
