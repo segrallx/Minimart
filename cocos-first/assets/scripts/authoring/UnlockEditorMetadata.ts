@@ -61,6 +61,10 @@ export function buildUnlockEditorMetadata(
           any: [...(job.requiresAny || [])],
         }),
       ),
+      ...(definition.deliveryTasks || []).map(
+        /** 提交任务也是合法前置，恢复地贴关系时必须保留这些外部完成条件。 */
+        (task) => ({ key: `task:${task.id}`, all: [...task.requires], any: [] }),
+      ),
     ],
     tutorials: classic
       ? CLASSIC_TUTORIAL_TASKS.map(
@@ -93,6 +97,8 @@ export function buildUnlockEditorMetadata(
           '原版方案保留 APK 任务顺序；复制为自定义后可在教程与镜头页同步调整。',
           '首番茄货架的自动展示由教程专例控制；建设映射不包含全部教程镜头。',
         ]
-      : ['本版只读查看大店依赖，尚不支持编辑大店或检查其完整教程。'],
+      : datasetRoot === 'mm/wenxiong1'
+        ? ['本关可编辑建设与招聘关系；提交任务参与前置图，任务内容请在原生 Inspector 编辑。']
+        : ['本版只读查看此店依赖，尚不支持编辑此店或检查其完整教程。'],
   };
 }

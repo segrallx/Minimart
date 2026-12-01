@@ -1,11 +1,12 @@
 # 系统文件、编辑器私有设置与本地 Python 环境。
+.worktrees/
 .DS_Store
 ._*
 .idea/
 **/.vscode/*
 !**/.vscode/settings.json
 !**/.vscode/extensions.json
-.venv/
+.venv
 venv/
 __pycache__/
 *.py[cod]
@@ -36,7 +37,7 @@ __pycache__/
 /cocos-first/settings/tool-manager.json
 /cocos-first/settings/v2/packages/cocos-service.json
 /cocos-first/settings/v2/packages/information.json
-node_modules/
+node_modules
 
 # 原始安装包、录像、下载工具及重复模板源码。
 *.apk

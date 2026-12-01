@@ -1,5 +1,9 @@
 // 为当前 Creator 场景补齐可编辑的设施点位和区域；所有资源、节点及保存均经过 Editor API。
 const colors = ['00d8ff', 'ffd23f', 'd27aff', '42ef86', '4e9aff', '00e6b0', 'ff824a'];
+const refreshMaterials = process.argv.includes('--refresh-materials');
+// Creator GFX 的 SRC_ALPHA 与 ONE_MINUS_SRC_ALPHA，不能套用其他图形接口的枚举值。
+const sourceAlpha = 2;
+const inverseSourceAlpha = 4;
 
 /** 拒绝协议及业务失败，避免将残缺作者场景误报为完成。 */
 async function call(name, args) {
@@ -53,6 +57,10 @@ for (const color of colors) {
   try {
     asset = await call('cocos_asset', { action: 'query_info', url });
   } catch {
+    // 首次创建资源时仍交由 Creator 生成元信息，绝不自行写入资源 UUID。
+  }
+
+  if (!asset || refreshMaterials) {
     const rgb = [0, 2, 4].map(
       /** 从十六进制颜色生成 Creator 原生颜色通道。 */
       (offset) => Number.parseInt(color.slice(offset, offset + 2), 16),
@@ -61,6 +69,7 @@ for (const color of colors) {
     await call('cocos_asset', {
       action: 'create',
       url,
+      overwrite: !!asset,
       content: JSON.stringify(
         {
           __type__: 'cc.Material',
@@ -78,11 +87,28 @@ for (const color of colors) {
             {
               rasterizerState: { cullMode: 0 },
               depthStencilState: { depthTest: false, depthWrite: false },
+              blendState: {
+                targets: [
+                  {
+                    blend: true,
+                    blendSrc: sourceAlpha,
+                    blendDst: inverseSourceAlpha,
+                    blendSrcAlpha: 1,
+                    blendDstAlpha: inverseSourceAlpha,
+                  },
+                ],
+              },
             },
           ],
           _props: [
             {
-              mainColor: { __type__: 'cc.Color', r: rgb[0], g: rgb[1], b: rgb[2], a: 255 },
+              mainColor: {
+                __type__: 'cc.Vec4',
+                x: rgb[0] / 255,
+                y: rgb[1] / 255,
+                z: rgb[2] / 255,
+                w: 1,
+              },
               colorScale: { __type__: 'cc.Vec3', x: 1, y: 1, z: 1 },
             },
           ],

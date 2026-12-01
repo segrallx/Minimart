@@ -13,6 +13,7 @@ function readGraph() {
   const scene = director.getScene();
   const authoringClass = js.getClassByName('LevelAuthoring');
   const padClass = js.getClassByName('UnlockPadAuthoring');
+  const taskClass = js.getClassByName('DeliveryTaskAuthoring');
 
   if (!scene || !authoringClass || !padClass)
     throw new Error('关卡脚本尚未编译完成，请等待 Creator 编译结束后重新读取。');
@@ -28,9 +29,17 @@ function readGraph() {
     throw new Error('解锁编排元数据尚未编译完成，请等待 Creator 编译结束后重新读取。');
 
   const pads = authoring.node.getComponentsInChildren(padClass);
+
+  const tasks = taskClass
+    ? authoring.node.getComponentsInChildren(taskClass).filter(
+        /** 只接收真实提交任务，旧场景及未完成编译的组件不会伪装成任务。 */
+        (task) => Boolean(task.taskId),
+      )
+    : [];
+
   const byNode = new Map();
 
-  for (const pad of pads) byNode.set(pad.node.uuid, pad);
+  for (const entry of [...pads, ...tasks]) byNode.set(entry.node.uuid, entry);
 
   /** 跨关卡或失效引用保留为错误标识，交由面板校验显示，不悄悄删除原前置。 */
   function references(nodes) {
@@ -50,37 +59,62 @@ function readGraph() {
     authoringComponentIndex: authoring.node.getComponents(Component).indexOf(authoring),
     levelId: authoring.levelId,
     datasetRoot: authoring.datasetRoot,
-    editable: scene.name === 'Store01_Classic' && authoring.datasetRoot === 'mm',
+    editable:
+      (scene.name === 'Store01_Classic' && authoring.datasetRoot === 'mm') ||
+      (scene.name === 'Store01_Wenxiong' && authoring.datasetRoot === 'mm/wenxiong1'),
     plan: authoring.getProgressionPlan(),
     layout: authoring.getEditorLayout(),
-    pads: pads.map(
-      /** 保留真实节点及组件身份，应用时可检测外部替换、删改和跨场景操作。 */
-      (pad) => ({
-        key: pad.key,
-        nodeUuid: pad.node.uuid,
-        componentUuid: pad.uuid,
-        componentIndex: pad.node.getComponents(Component).indexOf(pad),
-        kind: pad.kind === 1 ? 'hire' : 'build',
-        label: pad.label,
-        cost: pad.cost,
-        all: references(pad.prerequisites),
-        any: references(pad.prerequisitesAny),
-        stationIds: [...pad.stationIds],
-        ...(pad.hasSectionGate
-          ? {
-              sectionGate: {
-                sectionId: pad.sectionGateSectionId,
-                expansionId: pad.sectionGateExpansionId,
-              },
-            }
-          : {}),
-        position: {
-          x: pad.node.worldPosition.x,
-          y: pad.node.worldPosition.y,
-          z: pad.node.worldPosition.z,
-        },
-      }),
-    ),
+    pads: [
+      ...pads.map(
+        /** 保留真实节点及组件身份，应用时可检测外部替换、删改和跨场景操作。 */
+        (pad) => ({
+          key: pad.key,
+          nodeUuid: pad.node.uuid,
+          componentUuid: pad.uuid,
+          componentIndex: pad.node.getComponents(Component).indexOf(pad),
+          kind: pad.kind === 1 ? 'hire' : 'build',
+          label: pad.label,
+          cost: pad.cost,
+          all: references(pad.prerequisites),
+          any: references(pad.prerequisitesAny),
+          stationIds: [...pad.stationIds],
+          ...(pad.hasSectionGate
+            ? {
+                sectionGate: {
+                  sectionId: pad.sectionGateSectionId,
+                  expansionId: pad.sectionGateExpansionId,
+                },
+              }
+            : {}),
+          position: {
+            x: pad.node.worldPosition.x,
+            y: pad.node.worldPosition.y,
+            z: pad.node.worldPosition.z,
+          },
+        }),
+      ),
+      ...tasks.map(
+        /** 任务参与依赖图并保留真实身份，任务自身规则仍在原生组件中编辑。 */
+        (task) => ({
+          key: task.key,
+          nodeUuid: task.node.uuid,
+          componentUuid: task.uuid,
+          componentIndex: task.node.getComponents(Component).indexOf(task),
+          kind: 'task',
+          label: task.label,
+          cost: 0,
+          all: [...task.requires],
+          any: [],
+          stationIds: [],
+          delivery: { product: task.product, amount: task.amount },
+          position: {
+            x: task.node.worldPosition.x,
+            y: task.node.worldPosition.y,
+            z: task.node.worldPosition.z,
+          },
+        }),
+      ),
+    ],
     initialUnlockedStages: [...authoring.initialUnlockedStages],
     sectionTiles: defaults.sectionTiles || [],
     metadata: authoring.getUnlockEditorMetadata(),

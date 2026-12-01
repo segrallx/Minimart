@@ -299,16 +299,27 @@ test(
       const color = material._props[0].mainColor;
       const expected = name.slice('interaction-'.length, -'.mtl'.length);
 
-      const actual = [color.r, color.g, color.b]
+      assert.equal(color.__type__, 'cc.Vec4', '无光颜色保存为归一化向量，防止编辑器过曝成白色');
+      assert.equal(color.w, 1);
+
+      const actual = [color.x, color.y, color.z]
         .map(
           /** 将持久颜色按资源名格式展开，确保各用途颜色没有保存为同一种默认值。 */
-          (channel) => channel.toString(16).padStart(2, '0'),
+          (channel) =>
+            Math.round(channel * 255)
+              .toString(16)
+              .padStart(2, '0'),
         )
         .join('');
 
       assert.equal(material.__type__, 'cc.Material');
       assert(material._effectAsset?.__uuid__, `${name} 缺少原生效果引用`);
       assert.equal(actual, expected);
+      const blend = material._states[0].blendState.targets[0];
+
+      assert.equal(blend.blend, true, '标记应在实体之后绘制，避免取货点被设施挡住');
+      assert.equal(blend.blendSrc, 2, 'Creator 的 SRC_ALPHA 枚举为 2');
+      assert.equal(blend.blendDst, 4, 'Creator 的 ONE_MINUS_SRC_ALPHA 枚举为 4');
       materialAssets.set(json(root + name + '.meta').uuid, material);
     }
 

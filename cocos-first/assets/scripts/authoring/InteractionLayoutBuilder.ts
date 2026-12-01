@@ -27,13 +27,14 @@ const areaKinds = {
   cash: { label: '现金拾取区域', color: '#ffd23f' },
 };
 
-/** 复用 Creator 内置网格，生成的模型引用可随原生场景保存，不依赖临时程序网格。 */
-async function loadAsset<T>(uuid: string): Promise<T> {
+/** 加载可随场景保存的网格或材质；刷新材质时绕过旧缓存，使颜色修正立即生效。 */
+async function loadAsset<T>(uuid: string, reloadAsset = false): Promise<T> {
   return new Promise(
     /** 原生资源导入失败时立即终止生成，避免保存缺失的编辑标记。 */
     (resolve, reject) =>
       assetManager.loadAny(
         uuid,
+        { reloadAsset },
         /** 保留引擎返回的真实网格或加载错误。 */
         (error, asset) => (error ? reject(error) : resolve(asset as T)),
       ),
@@ -53,7 +54,7 @@ export async function buildFacilityInteractions(
   let areaCount = 0;
 
   for (const [hex, uuid] of Object.entries(palette))
-    materials.set(hex, await loadAsset<Material>(uuid));
+    materials.set(hex, await loadAsset<Material>(uuid, true));
 
   if (materials.size !== 7)
     throw new Error('请通过 scripts/build_interaction_editor.mjs 补齐持久材质');
