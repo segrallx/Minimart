@@ -6,6 +6,11 @@ Creator 场景统一保存在 `cocos-first/assets/scenes/`，采用 `Store{两�
 人名命名、策划白板及自定义设计关，先读 [策划关模板与文兄关经验](PLANNER_LEVEL_TEMPLATE.md)。
 文兄关是该流程的首个样例；新关复用制作方法，各自维护设计、场景与存档。
 
+一权关草稿为 `assets/scenes/Store01_Yiquan.scene`，已通过 Creator 新建并保存。
+当前仅保留空场景，等待布局设计；尚未添加经营数据、网页入口、存档键或构建入口。
+制作正式内容时再同步登记 `SceneCatalog.ts` 和构建配置。对应 worktree 为
+`.worktrees/yiquan-level`，Creator MCP 使用 `http://127.0.0.1:3000/mcp`。
+
 | 场景 | 来源与用途 | 网页入口 | 数据根 |
 | --- | --- | --- | --- |
 | `Store01_Classic.scene` | 原 `Store` 普通店，保留本项目现有还原 | `/?scene=store01-classic` | `mm` |
