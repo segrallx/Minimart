@@ -163,7 +163,6 @@
         "Shelf02_Tomato"
       ],
       "requires": [
-        "base",
         "firstHarvest"
       ],
       "nodeName": "Wenxiong_tomatoShelf"
@@ -179,8 +178,6 @@
         "Plant_Tomato2"
       ],
       "requires": [
-        "base",
-        "firstHarvest",
         "tomatoShelf"
       ],
       "nodeName": "Wenxiong_secondHarvest"
@@ -196,9 +193,6 @@
         "Machine_Blender"
       ],
       "requires": [
-        "base",
-        "firstHarvest",
-        "tomatoShelf",
         "secondHarvest"
       ],
       "nodeName": "Wenxiong_sauceMachine"
@@ -214,10 +208,6 @@
         "Shelf01_TomatoSauce"
       ],
       "requires": [
-        "base",
-        "firstHarvest",
-        "tomatoShelf",
-        "secondHarvest",
         "sauceMachine"
       ],
       "nodeName": "Wenxiong_sauce"
@@ -233,11 +223,6 @@
         "CashierDesk"
       ],
       "requires": [
-        "base",
-        "firstHarvest",
-        "tomatoShelf",
-        "secondHarvest",
-        "sauceMachine",
         "sauce"
       ],
       "nodeName": "Wenxiong_area2"
@@ -253,12 +238,6 @@
         "Animal_Cow"
       ],
       "requires": [
-        "base",
-        "firstHarvest",
-        "tomatoShelf",
-        "secondHarvest",
-        "sauceMachine",
-        "sauce",
         "area2"
       ],
       "nodeName": "Wenxiong_milkSource"
@@ -274,13 +253,6 @@
         "Shelf05_Fridge"
       ],
       "requires": [
-        "base",
-        "firstHarvest",
-        "tomatoShelf",
-        "secondHarvest",
-        "sauceMachine",
-        "sauce",
-        "area2",
         "milkSource"
       ],
       "nodeName": "Wenxiong_milk"
@@ -296,14 +268,6 @@
         "Machine_ButterChurner"
       ],
       "requires": [
-        "base",
-        "firstHarvest",
-        "tomatoShelf",
-        "secondHarvest",
-        "sauceMachine",
-        "sauce",
-        "area2",
-        "milkSource",
         "milk"
       ],
       "nodeName": "Wenxiong_butterMachine"
@@ -319,15 +283,6 @@
         "Fridge02_Butter"
       ],
       "requires": [
-        "base",
-        "firstHarvest",
-        "tomatoShelf",
-        "secondHarvest",
-        "sauceMachine",
-        "sauce",
-        "area2",
-        "milkSource",
-        "milk",
         "butterMachine"
       ],
       "nodeName": "Wenxiong_butter"
@@ -343,16 +298,6 @@
         "Machine_Mozzarella"
       ],
       "requires": [
-        "base",
-        "firstHarvest",
-        "tomatoShelf",
-        "secondHarvest",
-        "sauceMachine",
-        "sauce",
-        "area2",
-        "milkSource",
-        "milk",
-        "butterMachine",
         "butter"
       ],
       "nodeName": "Wenxiong_mozzarellaMachine"
@@ -368,17 +313,6 @@
         "Shelf03_Mozzarella"
       ],
       "requires": [
-        "base",
-        "firstHarvest",
-        "tomatoShelf",
-        "secondHarvest",
-        "sauceMachine",
-        "sauce",
-        "area2",
-        "milkSource",
-        "milk",
-        "butterMachine",
-        "butter",
         "mozzarellaMachine"
       ],
       "nodeName": "Wenxiong_mozzarella"
@@ -392,11 +326,6 @@
       "visualRole": "worker2",
       "cost": 30,
       "requires": [
-        "base",
-        "firstHarvest",
-        "tomatoShelf",
-        "secondHarvest",
-        "sauceMachine",
         "sauce"
       ],
       "x": -59.3,
@@ -418,14 +347,6 @@
       "visualRole": "worker2",
       "cost": 30,
       "requires": [
-        "base",
-        "firstHarvest",
-        "tomatoShelf",
-        "secondHarvest",
-        "sauceMachine",
-        "sauce",
-        "area2",
-        "milkSource",
         "milk"
       ],
       "x": 62,
@@ -447,16 +368,6 @@
       "visualRole": "worker1",
       "cost": 40,
       "requires": [
-        "base",
-        "firstHarvest",
-        "tomatoShelf",
-        "secondHarvest",
-        "sauceMachine",
-        "sauce",
-        "area2",
-        "milkSource",
-        "milk",
-        "butterMachine",
         "butter"
       ],
       "x": -59.3,

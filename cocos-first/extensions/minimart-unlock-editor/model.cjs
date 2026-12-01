@@ -3,6 +3,14 @@
 const EDITABLE_FIELDS = ['all', 'any', 'cost', 'label'];
 const { validatePlan, validateLayout } = require('./progression-model.cjs');
 
+/** 只开放已验证的场景与数据根组合，不能通过伪造 editable 跨关卡写入。 */
+function supportsEditing(snapshot) {
+  return (
+    (snapshot?.scene?.name === 'Store01_Classic' && snapshot.datasetRoot === 'mm') ||
+    (snapshot?.scene?.name === 'Store01_Wenxiong' && snapshot.datasetRoot === 'mm/wenxiong1')
+  );
+}
+
 /** 克隆纯数据快照，让面板草稿与场景读取结果相互独立。 */
 function cloneSnapshot(snapshot) {
   if (snapshot === undefined) return undefined;
@@ -182,11 +190,18 @@ function validateGraph(snapshot) {
     keys.add(key);
 
     if (
-      !['build', 'hire'].includes(pad.kind) ||
-      (pad.kind === 'hire') !== (typeof key === 'string' && key.startsWith('job:'))
+      !['build', 'hire', 'task'].includes(pad.kind) ||
+      (pad.kind === 'hire') !== (typeof key === 'string' && key.startsWith('job:')) ||
+      (pad.kind === 'task') !== (typeof key === 'string' && key.startsWith('task:'))
     ) {
       errors.push({ key, message: '地贴类型与建造／招聘 ID 不一致。' });
     }
+
+    if (
+      pad.kind === 'task' &&
+      (!pad.delivery?.product || !Number.isInteger(pad.delivery.amount) || pad.delivery.amount < 1)
+    )
+      errors.push({ key, message: '提交任务必须保留有效商品与正整数数量。' });
 
     if (!Number.isFinite(pad.cost) || pad.cost < 0) {
       errors.push({ key, message: '地贴费用必须为非负有限数值。' });
@@ -342,6 +357,7 @@ function outgoing(snapshot) {
 function chainEligible(snapshot, pad) {
   return (
     !!pad &&
+    pad.kind !== 'task' &&
     !pad.any.length &&
     pad.all.length <= 1 &&
     !pad.sectionGate &&
@@ -410,6 +426,17 @@ function reorderChain(snapshot, keys, orderedKeys) {
 
   const pads = padMap(snapshot);
   const edges = outgoing(snapshot);
+
+  for (const pad of snapshot.pads) {
+    if (
+      pad.kind === 'task' &&
+      [...pad.all, ...pad.any].some(
+        /** 快捷重排不能隐式改变只读任务的先后条件。 */
+        (parent) => selected.has(parent),
+      )
+    )
+      throw new Error('串行段关联只读提交任务，不能自动重接任务前置。');
+  }
 
   keys.forEach(
     /** 入口只允许在首项，内部不得分支，尾项可以保留段外出口。 */
@@ -487,6 +514,8 @@ function immutableSnapshot(snapshot) {
   const result = cloneSnapshot(snapshot);
 
   for (const pad of result.pads) {
+    if (pad.kind === 'task') continue;
+
     for (const field of EDITABLE_FIELDS) delete pad[field];
   }
 
@@ -501,6 +530,9 @@ function diffDraft(base, draft) {
   if (fingerprint(immutableSnapshot(base)) !== fingerprint(immutableSnapshot(draft))) {
     throw new Error('草稿修改了身份、设施、区域门槛或其他只读配置，请重新读取场景。');
   }
+
+  if (base.datasetRoot !== 'mm' && fingerprint(base.plan) !== fingerprint(draft.plan))
+    throw new Error('本关尚未接入自定义教程镜头，不能修改教程方案。');
 
   const changes = [];
 
@@ -703,6 +735,7 @@ function analyzeImpacts(base, draft) {
 }
 
 module.exports = {
+  supportsEditing,
   cloneSnapshot,
   fingerprint,
   assertUnchanged,

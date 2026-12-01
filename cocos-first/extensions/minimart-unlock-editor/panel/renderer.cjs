@@ -8,6 +8,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const NODE_WIDTH = 204;
 const NODE_HEIGHT = 104;
 const MESSAGE_CHANNEL = 'minimart-unlock-editor';
+const READ_GRAPH_TIMEOUT_MS = 10000;
 
 const FIELD_NAMES = {
   label: '显示名称',
@@ -206,12 +207,11 @@ class UnlockEditorPanel {
     );
   }
 
-  /** 当前版本仅允许小店正式场景编辑；推演与只读查看不打开写入控件。 */
+  /** 小店与文兄关按同一场景白名单编辑，推演与忙碌状态不开放写入。 */
   canEdit() {
     return Boolean(
       this.draft?.editable &&
-      this.draft.datasetRoot === 'mm' &&
-      this.draft.scene.name === 'Store01_Classic' &&
+      model.supportsEditing(this.draft) &&
       !this.busy &&
       this.mode === 'edit',
     );
@@ -253,12 +253,40 @@ class UnlockEditorPanel {
     this.setNotice(pendingText);
     this.renderControls();
     this.renderInspector();
+    let readTimer;
 
     try {
-      return payload === undefined
-        ? await this.editor.Message.request(MESSAGE_CHANNEL, message)
-        : await this.editor.Message.request(MESSAGE_CHANNEL, message, payload);
+      const operation =
+        payload === undefined
+          ? this.editor.Message.request(MESSAGE_CHANNEL, message)
+          : this.editor.Message.request(MESSAGE_CHANNEL, message, payload);
+
+      if (message !== 'read-graph') return await operation;
+
+      return await Promise.race([
+        operation,
+        new Promise(
+          /** 只读请求可释放等待；超时不取消或重发任何场景写入事务。 */
+          (_, reject) => {
+            readTimer = setTimeout(
+              /** 扩展停用或场景未就绪时恢复手动读取入口，保留原有草稿。 */
+              () =>
+                reject(
+                  new Error(
+                    '读取场景超过 10 秒，已停止等待。请确认解锁编排扩展已启用、脚本编译完成，再点击“读取当前场景”。现有草稿已保留。',
+                  ),
+                ),
+              READ_GRAPH_TIMEOUT_MS,
+            );
+          },
+        ),
+      ]);
+    } catch (error) {
+      if (message === 'read-graph') this.setNotice(errorText(error), 'error', true);
+
+      throw error;
     } finally {
+      clearTimeout(readTimer);
       this.busy = false;
 
       if (!this.disposed) {
@@ -327,7 +355,7 @@ class UnlockEditorPanel {
     this.setNotice(
       snapshot.editable
         ? '已读取场景。编辑先进入草稿，应用后才改变场景；切换场景或在 Inspector 修改后请重新读取。'
-        : '当前场景仅供查看与推演。首版仅开放 Store01_Classic 小店的编排写入。',
+        : '当前场景仅供查看与推演；已开放普通小店与文兄关的地贴编排。',
       snapshot.editable ? 'success' : '',
     );
   }
@@ -428,7 +456,7 @@ class UnlockEditorPanel {
     for (const pad of draft.pads) {
       const original = originals.get(pad.key);
 
-      if (!original) continue;
+      if (!original || pad.kind === 'task') continue;
 
       pad.all = [...original.all];
       pad.any = [...original.any];
@@ -592,7 +620,7 @@ class UnlockEditorPanel {
       /** 只修改当前选中项的可编辑字段。 */ (item) => item.key === this.selectedKey,
     );
 
-    if (!pad) return;
+    if (!pad || pad.kind === 'task') return;
 
     pad[field] = value;
     this.replaceDraft(draft, `${FIELD_NAMES[field]}已写入草稿。`, true);
@@ -639,7 +667,9 @@ class UnlockEditorPanel {
       /** 使用统一 key 区分同名设施和岗位。 */ (item) => item.key === key,
     );
 
-    return pad ? `${pad.label}（${pad.kind === 'hire' ? '招聘' : '建造'}）` : key;
+    return pad
+      ? `${pad.label}（${pad.kind === 'task' ? '提交任务' : pad.kind === 'hire' ? '招聘' : '建造'}）`
+      : key;
   }
 
   /** 决定列表过滤及图中强调，搜索不会裁掉依赖边或改变图结构。 */
@@ -664,7 +694,7 @@ class UnlockEditorPanel {
       /** 找到当前修改前置条件的地贴。 */ (item) => item.key === this.selectedKey,
     );
 
-    if (!pad || pad[field].includes(selected)) return;
+    if (!pad || pad.kind === 'task' || pad[field].includes(selected)) return;
 
     pad[field].push(selected);
     this.replaceDraft(draft, `已添加${FIELD_NAMES[field]}。`);
@@ -680,7 +710,7 @@ class UnlockEditorPanel {
       /** 仅删除选中地贴上的指定条件。 */ (item) => item.key === this.selectedKey,
     );
 
-    if (!pad || !['all', 'any'].includes(field)) return;
+    if (!pad || pad.kind === 'task' || !['all', 'any'].includes(field)) return;
 
     pad[field] = pad[field].filter(/** 保留同组其他前置。 */ (item) => item !== key);
     this.replaceDraft(draft, `已移除一条${FIELD_NAMES[field]}。`);
@@ -836,12 +866,7 @@ class UnlockEditorPanel {
     const loaded = Boolean(this.draft);
     const dirty = loaded && this.changes().length > 0;
 
-    const writable = Boolean(
-      loaded &&
-      this.draft.editable &&
-      this.draft.datasetRoot === 'mm' &&
-      this.draft.scene.name === 'Store01_Classic',
-    );
+    const writable = Boolean(loaded && this.draft.editable && model.supportsEditing(this.draft));
 
     const checks = this.checks();
 
@@ -859,7 +884,7 @@ class UnlockEditorPanel {
 
     const badge = this.find('#mode-badge');
 
-    badge.textContent = loaded ? (writable ? '小店可编辑' : '只读查看') : '尚未读取';
+    badge.textContent = loaded ? (writable ? '本关可编辑' : '只读查看') : '尚未读取';
     badge.className = `badge ${loaded ? (writable ? 'editable' : 'readonly') : ''}`;
     this.find('#load-button').disabled = this.busy;
     this.find('#apply-button').disabled = !this.canEdit() || !dirty || checks.errors.length > 0;
@@ -895,7 +920,15 @@ class UnlockEditorPanel {
 
     this.find('#reset-simulation-button').hidden = this.mode !== 'simulate';
     this.find('#auto-layout-button').disabled = !this.canEdit();
-    this.find('#disconnect-button').disabled = !this.canEdit() || !this.graph.selectedEdge;
+
+    const edgeTarget = this.draft?.pads.find(
+      /** 任务输入边只读，工具栏不能暗示可以断开这些条件。 */
+      (pad) => pad.key === this.graph.selectedEdge?.to,
+    );
+
+    this.find('#disconnect-button').disabled =
+      !this.canEdit() || !this.graph.selectedEdge || edgeTarget?.kind === 'task';
+
     this.find('#connection-kind').disabled = !this.canEdit();
 
     this.find('#connection-status').textContent = this.graph.connectionSource
@@ -941,7 +974,7 @@ class UnlockEditorPanel {
           this.document,
           'small',
           '',
-          `${pad.kind === 'hire' ? '招聘' : '建造'} · ${pad.key}`,
+          `${pad.kind === 'task' ? '提交任务' : pad.kind === 'hire' ? '招聘' : '建造'} · ${pad.key}`,
         ),
       );
 
@@ -1264,13 +1297,25 @@ class UnlockEditorPanel {
     const bottom = element(this.document, 'span', 'node-bottom');
 
     top.append(
-      element(this.document, 'span', '', pad.kind === 'hire' ? '招聘' : '建造'),
+      element(
+        this.document,
+        'span',
+        '',
+        pad.kind === 'task' ? '提交任务' : pad.kind === 'hire' ? '招聘' : '建造',
+      ),
       element(this.document, 'span', 'node-key', pad.key),
     );
 
     bottom.append(
       element(this.document, 'span', 'node-status', status),
-      element(this.document, 'span', 'node-cost', `${pad.cost} 金币`),
+      element(
+        this.document,
+        'span',
+        'node-cost',
+        pad.kind === 'task'
+          ? `${pad.delivery.amount} × ${pad.delivery.product}`
+          : `${pad.cost} 金币`,
+      ),
     );
 
     button.append(top, element(this.document, 'strong', '', pad.label), bottom);
@@ -1288,7 +1333,7 @@ class UnlockEditorPanel {
           port,
           className: `node-port ${port}`,
           title: label,
-          disabled: !this.canEdit(),
+          disabled: !this.canEdit() || (port === 'input' && pad.kind === 'task'),
         },
       );
 
@@ -1353,6 +1398,33 @@ class UnlockEditorPanel {
     );
 
     container.append(heading, element(this.document, 'p', 'inspector-key', pad.key));
+
+    if (pad.kind === 'task') {
+      container.append(
+        element(
+          this.document,
+          'p',
+          'inspector-help',
+          `提交 ${pad.delivery.amount} 个 ${pad.delivery.product}。任务内容在原生 Inspector 编辑；此处可把任务完成连接为地贴前置。`,
+        ),
+        element(
+          this.document,
+          'p',
+          'inspector-help',
+          `完成前置：${
+            pad.all
+              .map(
+                /** 任务只读展示真实前置，避免把任务误当作免费建设。 */
+                (key) => this.labelFor(key),
+              )
+              .join('、') || '无'
+          }`,
+        ),
+      );
+
+      return;
+    }
+
     this.inspectorField(container, '显示名称', pad.label, 'label');
     this.inspectorField(container, '解锁价格 · 金币', pad.cost, 'cost', 'number');
     const stations = pad.stationIds.length ? pad.stationIds.join('、') : '此项没有直接解锁的设施';

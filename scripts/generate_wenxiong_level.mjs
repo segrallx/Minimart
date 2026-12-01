@@ -755,23 +755,6 @@ const stages = [
   stageAt('mozzarella', '蜡烛架', 30, ['mozzarellaMachine'], 18.135, 28),
 ];
 
-const mainStageIds = [];
-
-for (const definition of stages) {
-  // 累计依赖也约束旧存档缺失的新阶段，任何历史完成组合都只能出现首个尚未完成的主建设。
-  definition.requires = [...mainStageIds];
-  mainStageIds.push(definition.id);
-}
-
-/** 截取主线截至指定阶段的全部前置，确保招聘在对应区域真实营业后开放。 */
-function stagesUpTo(id) {
-  const index = mainStageIds.indexOf(id);
-
-  if (index < 0) throw new Error(`未知的主线阶段：${id}`);
-
-  return mainStageIds.slice(0, index + 1);
-}
-
 const jobs = [
   {
     id: 'cashier',
@@ -779,7 +762,7 @@ const jobs = [
     role: 'cashier',
     visualRole: 'worker2',
     cost: 30,
-    requires: stagesUpTo('sauce'),
+    requires: ['sauce'],
     x: -59.3,
     y: 0.2,
     z: 22,
@@ -793,7 +776,7 @@ const jobs = [
     role: 'cashier',
     visualRole: 'worker2',
     cost: 30,
-    requires: stagesUpTo('milk'),
+    requires: ['milk'],
     x: 62,
     y: 0.2,
     z: -14,
@@ -807,7 +790,7 @@ const jobs = [
     role: 'shelf',
     visualRole: 'worker1',
     cost: 40,
-    requires: stagesUpTo('butter'),
+    requires: ['butter'],
     x: -59.3,
     y: 0.2,
     z: -17,

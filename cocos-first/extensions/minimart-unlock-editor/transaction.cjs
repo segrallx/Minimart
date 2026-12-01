@@ -19,14 +19,10 @@ function copy(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-/** 第一版只允许小店场景写入，其他场景即便伪造 editable 也不能越过身份限制。 */
+/** 小店与文兄关使用各自数据根写入，其他场景即便伪造 editable 也不能越过身份限制。 */
 function assertEditable(snapshot) {
-  if (
-    !snapshot?.editable ||
-    snapshot.scene?.name !== 'Store01_Classic' ||
-    snapshot.datasetRoot !== 'mm'
-  )
-    throw new Error('当前关卡只读；第一版仅允许编辑 Store01_Classic 小店。');
+  if (!snapshot?.editable || !model.supportsEditing(snapshot))
+    throw new Error('当前关卡只读；仅允许编辑普通小店与文兄关的地贴。');
 }
 
 /** 将模型校验中的明确错误合并展示，警告仍留给作者判断经营和教程影响。 */

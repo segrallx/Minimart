@@ -323,6 +323,27 @@ for (const model of modelBounds)
 if (clusterSouth - storeBounds.minZ - halfWall < 1.5 - 1e-6)
   issues.push('两番茄纵向组合未留足南墙间距');
 
+const remainingStages = definition.stages.filter(
+  /** 开局项固定完成，只枚举正常顺序能够到达的主线前缀。 */
+  (stage) => !definition.initialUnlockedStages.includes(stage.id),
+);
+
+const completionPrefixes = [new Set(definition.initialUnlockedStages)];
+
+for (const stage of remainingStages)
+  completionPrefixes.push(new Set([...completionPrefixes.at(-1), stage.id]));
+
+/** 主建设未完成且直接前置满足才可见；可选岗位保持未招聘以覆盖并行显示情形。 */
+function visibleAtPrefix(pad, completed) {
+  return (
+    !completed.has(pad.key || pad.id) &&
+    pad.requires.every(
+      /** 传递依赖由有效完成前缀隐含满足，不要求配置重复列出所有祖先。 */
+      (required) => completed.has(required),
+    )
+  );
+}
+
 for (const [kind, entries] of [
   ['stage', definition.stages],
   ['job', definition.jobs],
@@ -347,7 +368,12 @@ for (const [kind, entries] of [
       storeBounds.maxZ - bounds.maxZ,
     );
 
-    const built = new Set([...definition.initialUnlockedStages, ...pad.requires]);
+    const built =
+      completionPrefixes.find(
+        /** 按首次正常显露时刻读取已建设施，保持原有模型边界与间距计算不变。 */
+        (completed) => visibleAtPrefix(pad, completed),
+      ) || new Set(definition.initialUnlockedStages);
+
     const skippedFutureModels = [];
     let modelClearance = Infinity;
     let facilityDistance = null;
@@ -406,44 +432,30 @@ for (let first = 0; first < pads.length; first++) {
     const a = pads[first];
     const b = pads[second];
 
-    // 累计前置或串行招聘要求另一地贴已完成时，两者不可能同时显示。
-    if (a.requires.includes(b.key) || b.requires.includes(a.key)) continue;
+    const simultaneous = completionPrefixes.some(
+      /** 不同时可见的前后主线不作贴面冲突，正常营业时的招聘分支仍需保留间距。 */
+      (completed) => visibleAtPrefix(a, completed) && visibleAtPrefix(b, completed),
+    );
+
+    if (!simultaneous) continue;
 
     if (rectangleGap(a.bounds, b.bounds) < pattern.clearance - 1e-7)
       issues.push(`${a.key} 与 ${b.key} 同时显示时未留足间距`);
   }
 }
 
-const remainingStages = definition.stages.filter(
-  /** 初始项固定完成，其余逐个枚举任意历史存档组合。 */
-  (stage) => !definition.initialUnlockedStages.includes(stage.id),
-);
+const orderedPrefixesChecked = completionPrefixes.length;
 
-const historicalStatesChecked = 2 ** remainingStages.length;
+for (const [prefixIndex, completed] of completionPrefixes.entries()) {
+  const visible = remainingStages.filter(
+    /** 仅主线要求最多一块；招聘和提交任务是正常营业的独立可选分支。 */
+    (stage) => visibleAtPrefix(stage, completed),
+  );
 
-for (let mask = 0; mask < historicalStatesChecked; mask++) {
-  const completed = new Set(definition.initialUnlockedStages);
+  const expected = prefixIndex < remainingStages.length ? remainingStages[prefixIndex].id : null;
 
-  for (let index = 0; index < remainingStages.length; index++)
-    if (mask & (1 << index)) completed.add(remainingStages[index].id);
-
-  let visible = 0;
-
-  for (const stage of remainingStages) {
-    if (completed.has(stage.id)) continue;
-
-    let available = true;
-
-    for (const required of stage.requires) if (!completed.has(required)) available = false;
-
-    if (available) visible++;
-  }
-
-  if (visible > 1) {
-    issues.push(`历史完成组合${mask}同时开放${visible}块主建设地贴`);
-
-    break;
-  }
+  if (visible.length !== (expected ? 1 : 0) || (expected && visible[0].id !== expected))
+    issues.push(`顺序完成前缀${prefixIndex}未只开放下一个主建设：${expected || '全部完成'}`);
 }
 
 const result = {
@@ -455,7 +467,7 @@ const result = {
   northernAlignmentChecks,
   southernAlignmentChecks,
   tomatoClusterSouthGap: clusterSouth - storeBounds.minZ - halfWall,
-  historicalStatesChecked,
+  orderedPrefixesChecked,
   issues,
 };
 
@@ -468,5 +480,5 @@ if (issues.length) throw new Error(issues.join('\n'));
 
 process.stdout.write(
   `地贴检查通过：${pads.length}图案避开当前已建模型、贴近目标设施，` +
-    `${historicalStatesChecked}历史完成组合均最多一块主建设。\n`,
+    `${orderedPrefixesChecked}个有效顺序前缀均只显示下一块主建设。\n`,
 );

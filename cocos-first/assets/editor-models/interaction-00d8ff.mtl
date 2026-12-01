@@ -23,17 +23,28 @@
       "depthStencilState": {
         "depthTest": false,
         "depthWrite": false
+      },
+      "blendState": {
+        "targets": [
+          {
+            "blend": true,
+            "blendSrc": 2,
+            "blendDst": 4,
+            "blendSrcAlpha": 1,
+            "blendDstAlpha": 4
+          }
+        ]
       }
     }
   ],
   "_props": [
     {
       "mainColor": {
-        "__type__": "cc.Color",
-        "r": 0,
-        "g": 216,
-        "b": 255,
-        "a": 255
+        "__type__": "cc.Vec4",
+        "x": 0,
+        "y": 0.8470588235294118,
+        "z": 1,
+        "w": 1
       },
       "colorScale": {
         "__type__": "cc.Vec3",

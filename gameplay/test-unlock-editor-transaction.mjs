@@ -72,7 +72,7 @@ function nodeArray(keys, snapshot) {
 
 /** 用原生消息边界模拟 Editor，允许在写入后故障以检验完整恢复而非仅取消记录。 */
 function harness(options = {}) {
-  const current = fixture();
+  const current = options.snapshot ? copy(options.snapshot) : fixture();
   const calls = [];
   let writeCount = 0;
   let failed = false;
@@ -744,5 +744,72 @@ test(
     draft.pads[1].cost = 50;
     await assert.rejects(applyTransaction({ base, draft, ...editor }), /已恢复应用前的场景/);
     assert.deepEqual(editor.current, base);
+  },
+);
+
+test(
+  '文兄关费用和任务前置合并一次原生事务，任务节点引用完整保留',
+  /** 对真实事务执行 Node[] 写入及读回，确保任务不被当作未知地贴过滤掉。 */
+  async () => {
+    const snapshot = fixture();
+
+    snapshot.scene.name = 'Store01_Wenxiong';
+    snapshot.datasetRoot = 'mm/wenxiong1';
+
+    snapshot.pads.push({
+      key: 'task:delivery',
+      nodeUuid: 'node-delivery',
+      componentUuid: 'component-delivery',
+      componentIndex: 0,
+      kind: 'task',
+      label: '提交商品',
+      cost: 0,
+      all: ['a'],
+      any: [],
+      stationIds: [],
+      delivery: { product: 'milk', amount: 5 },
+    });
+
+    const editor = harness({ snapshot });
+    const base = copy(editor.current);
+    const draft = copy(base);
+
+    draft.pads[2].all = ['b', 'task:delivery'];
+    draft.pads[2].cost = 18;
+
+    assert.deepEqual(
+      await applyTransaction({ base, draft, readGraph: editor.readGraph, request: editor.request }),
+      draft,
+    );
+
+    assert.deepEqual(editor.current.pads[2].all, ['b', 'task:delivery']);
+    assert.deepEqual(editor.current.pads[3], base.pads[3]);
+
+    const changes = editor.calls.filter(
+      /** 同一补丁不能顺带写入任务组件字段。 */
+      (call) => call.message === 'set-property',
+    );
+
+    assert.equal(changes.length, 2);
+
+    assert(
+      changes.every(
+        /** 两项写入都属于实际修改的目标地贴。 */
+        (call) => call.args[0].uuid === 'node-c',
+      ),
+    );
+
+    const references = changes.find(
+      /** 检查真正发送到 Creator 的节点数组，而非仅看模型键。 */
+      (call) => call.args[0].path.endsWith('.prerequisites'),
+    ).args[0].dump.value;
+
+    assert.deepEqual(
+      references.map(
+        /** 任务的原生 UUID 作为 Node 引用进入场景。 */
+        (entry) => entry.value.uuid,
+      ),
+      ['node-b', 'node-delivery'],
+    );
   },
 );

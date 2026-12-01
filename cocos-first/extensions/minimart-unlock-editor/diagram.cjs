@@ -655,6 +655,61 @@ function linkClear(grid, from, to, a, b) {
   return grid.links.get(key);
 }
 
+/** 密集累积前置优先使用有限正交候选，保留所有边与避障，不为不可消除的交叉长时间搜索。 */
+function denseRoute(port, nodes, index) {
+  const bottom =
+    Math.max(
+      ...nodes.map(
+        /** 外侧轨道在所有卡片下方，保证长跨层边不会经过文字区域。 */
+        (node) => node.y + node.height,
+      ),
+    ) +
+    24 +
+    index * 10;
+
+  const middle = (port.exit.x + port.entry.x) / 2;
+
+  const candidates = [
+    [
+      port.start,
+      port.exit,
+      { x: middle, y: port.exit.y },
+      { x: middle, y: port.entry.y },
+      port.entry,
+      port.end,
+    ],
+    [port.start, port.exit, { x: port.exit.x, y: port.entry.y }, port.entry, port.end],
+    [port.start, port.exit, { x: port.entry.x, y: port.exit.y }, port.entry, port.end],
+    [
+      port.start,
+      port.exit,
+      { x: port.exit.x, y: bottom },
+      { x: port.entry.x, y: bottom },
+      port.entry,
+      port.end,
+    ],
+  ];
+
+  const obstacles = rectangles(nodes, 0);
+
+  for (const candidate of candidates) {
+    const points = simplify(candidate);
+
+    const blocked = obstacles.some(
+      /** 候选数量有限，但每段仍严格检查真实卡片内部。 */
+      (rect) =>
+        points.some(
+          /** 端口边界允许接触，不能用快速布线掩盖穿过节点。 */
+          (point, pointIndex) => pointIndex && intersectsRect(points[pointIndex - 1], point, rect),
+        ),
+    );
+
+    if (!blocked) return points;
+  }
+
+  return [];
+}
+
 /** 在正交网格搜索最短低交叉路径，方向状态把拐弯代价纳入同一最优状态。 */
 function searchRoute(grid, start, end, paths) {
   const width = grid.xs.length;
@@ -830,7 +885,8 @@ function routeDiagram(input) {
   if (!nodes.length) return { nodes: [], edges: [], width: 480, height: 320, crossings: 0 };
 
   const ports = makePorts(nodes, edges);
-  const grids = [navigationGrid(nodes, ports, 8), navigationGrid(nodes, ports, 0)];
+  const dense = edges.length > nodes.length * 2;
+  const grids = dense ? [] : [navigationGrid(nodes, ports, 8), navigationGrid(nodes, ports, 0)];
   const paths = [];
   const routed = new Map();
 
@@ -851,10 +907,13 @@ function routeDiagram(input) {
     const port = ports.get(edge.index);
     const start = port.exit;
     const end = port.entry;
-    let points = [];
+    let points = dense ? denseRoute(port, nodes, edge.index) : [];
 
-    for (const grid of grids) {
-      const route = searchRoute(grid, start, end, paths);
+    if (!points.length && !grids.length)
+      grids.push(navigationGrid(nodes, ports, 8), navigationGrid(nodes, ports, 0));
+
+    for (const grid of points.length ? [] : grids) {
+      const route = searchRoute(grid, start, end, dense ? [] : paths);
 
       if (!route.length) continue;
 

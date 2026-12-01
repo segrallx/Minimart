@@ -16,6 +16,69 @@ function definition() {
 }
 
 test(
+  'Wenxiong keeps only the immediate main predecessor and three small operating branches',
+  /** 原始首店式主线只保存必要直接前置，招聘与提交任务在对应经营阶段少量并行。 */
+  () => {
+    const level = definition();
+
+    const main = [
+      'base',
+      'firstHarvest',
+      'tomatoShelf',
+      'secondHarvest',
+      'sauceMachine',
+      'sauce',
+      'area2',
+      'milkSource',
+      'milk',
+      'butterMachine',
+      'butter',
+      'mozzarellaMachine',
+      'mozzarella',
+    ];
+
+    assert.deepEqual(
+      level.stages.map(
+        /** 主线身份和先后顺序必须与已确认的建设链一致。 */
+        (stage) => stage.id,
+      ),
+      main,
+    );
+
+    for (const [index, stage] of level.stages.entries())
+      assert.deepEqual(
+        stage.requires,
+        index ? [main[index - 1]] : [],
+        `${stage.id} 只依赖直接上一项，不累计所有历史节点`,
+      );
+
+    assert.deepEqual(
+      level.jobs.map(
+        /** 可选招聘只从对应营业里程碑分出，不互锁或额外等待任务。 */
+        (job) => [job.id, job.requires],
+      ),
+      [
+        ['cashier', ['sauce']],
+        ['cashierRight', ['milk']],
+        ['shelver', ['butter']],
+      ],
+    );
+
+    assert.deepEqual(
+      level.deliveryTasks.map(
+        /** 三个提交目标各跟随本商品货架，不构造额外主线门槛。 */
+        (task) => [task.id, task.requires],
+      ),
+      [
+        ['milkOffering', ['milk']],
+        ['butterOffering', ['butter']],
+        ['mozzarellaOffering', ['mozzarella']],
+      ],
+    );
+  },
+);
+
+test(
   'Wenxiong reveals main construction pads one by one and opens zone hiring during operation',
   /** 主线每次只显露下一块付费建设地贴，左右区招聘在对应区域营业后独立开放。 */
   () => {
@@ -183,35 +246,95 @@ test(
 );
 
 test(
-  'Wenxiong old progress only reveals the earliest missing newly split step',
-  /** 用明确旧进度夹具验证缺少新拆分阶段时仍逐块显露，不把它计为自然经营验收。 */
+  'Wenxiong valid main prefixes keep one next construction while hiring and offering remain optional',
+  /** 只验证正常建设顺序可到达的前缀，不用任意断层旧档逼迫生产图保留传递冗余边。 */
   () => {
-    const game = new Game({ levelDefinition: definition() });
+    const level = definition();
 
-    game.state.unlockedStages = game.levelDefinition.stages
-      .filter(
-        /** 明确模拟拆分前已保存的旧完成记录，不通过新前置接口伪造自然开锁。 */
-        (stage) => !['tomatoShelf', 'sauceMachine'].includes(stage.id),
-      )
-      .map(
-        /** 旧档只有阶段身份，缺少本次新增的两步独立建设。 */
-        (stage) => stage.id,
+    for (let count = 1; count <= level.stages.length; count++) {
+      const game = new Game({ levelDefinition: level });
+
+      for (const stage of level.stages.slice(1, count)) game._openStage(stage.id);
+
+      const completed = new Set(game.state.unlockedStages);
+      const expectedNext = count < level.stages.length ? [level.stages[count].id] : [];
+
+      const visible = game.unlocks
+        .filter(
+          /** 已完成的主线项不参与下一步目标统计。 */
+          (pad) => pad.visible && !pad.complete,
+        )
+        .map(
+          /** 比较真实解锁系统的下一个主目标。 */
+          (pad) => pad.id,
+        );
+
+      assert.deepEqual(visible, expectedNext);
+
+      const expectedJobs = level.jobs
+        .filter(
+          /** 招聘只看自己的营业里程碑，不要求之前岗位已招聘。 */
+          (job) => completed.has(job.requires[0]),
+        )
+        .map(
+          /** 用原岗位标识比较可用分支。 */
+          (job) => job.id,
+        );
+
+      assert.deepEqual(
+        game.jobs
+          .filter(
+            /** 当前阶段的可选岗位允许与唯一主建设同时存在。 */
+            (job) => job.visible && !job.complete,
+          )
+          .map(
+            /** 提取实际已开放招聘，不替测试直接计算结果。 */
+            (job) => job.id,
+          ),
+        expectedJobs,
       );
 
-    game.state.stage = game.state.unlockedStages.length;
+      assert.deepEqual(
+        game.deliveryTaskSystem.tasks
+          .filter(
+            /** 实物提交在对应货架建成后可做，不要求其他提交先完成。 */
+            (task) => task.available,
+          )
+          .map(
+            /** 每个提交任务保留独立完成标识。 */
+            (task) => task.id,
+          ),
+        level.deliveryTasks
+          .filter(
+            /** 任务同样只依赖本商品里程碑。 */
+            (task) => completed.has(task.requires[0]),
+          )
+          .map(
+            /** 配置中的目标身份用于核对真实系统可用列表。 */
+            (task) => task.id,
+          ),
+      );
 
-    const visible =
-      /** 当前已保存旧进度只允许最早缺口的收费点出现。 */
-      () =>
-        game.unlocks
-          .filter(/** 不把已经完成的旧阶段算成新建设地贴。 */ (pad) => pad.visible && !pad.complete)
-          .map(/** 按稳定身份核对新增阶段，不依赖中文名称。 */ (pad) => pad.id);
+      assert.deepEqual(game.state.hired, []);
+      assert.deepEqual(game.state.deliveryTaskProgress, {});
 
-    assert.deepEqual(visible(), ['tomatoShelf']);
-    game._openStage('tomatoShelf');
-    assert.deepEqual(visible(), ['sauceMachine']);
-    game._openStage('sauceMachine');
-    assert.deepEqual(visible(), []);
+      const restored = new Game({ levelDefinition: level });
+
+      assert.equal(restored.load(game.serialize()), true);
+
+      assert.deepEqual(
+        restored.unlocks
+          .filter(
+            /** 保存并恢复正常顺序进度后仍保持同一个下一步。 */
+            (pad) => pad.visible && !pad.complete,
+          )
+          .map(
+            /** 只核对真实读取后的可见目标。 */
+            (pad) => pad.id,
+          ),
+        expectedNext,
+      );
+    }
   },
 );
 

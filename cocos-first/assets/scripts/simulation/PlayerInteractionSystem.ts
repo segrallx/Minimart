@@ -140,10 +140,9 @@ export class PlayerInteractionSystem {
       : null;
   }
 
-  /** 用旋转盒与玩家半径1胶囊的水平接触判定，严格保留原角落和边界。 */
+  /** 用射线奇偶规则兼容作者凹多边形，并保留玩家半径一胶囊的边界接触与退化范围行为。 */
   private withinArea(actor: any, area: NativeInteractionMat['corners']) {
-    let positive = false;
-    let negative = false;
+    let inside = false;
     let distanceSquared = Infinity;
     let twiceArea = 0;
 
@@ -152,15 +151,16 @@ export class PlayerInteractionSystem {
       const b = area[(index + 1) % area.length];
       const dx = b.x - a.x;
       const dz = b.z - a.z;
-      const cross = dx * (actor.z - a.z) - dz * (actor.x - a.x);
       const lengthSquared = dx * dx + dz * dz;
 
       const t = lengthSquared
         ? Math.max(0, Math.min(1, ((actor.x - a.x) * dx + (actor.z - a.z) * dz) / lengthSquared))
         : 0;
 
-      positive ||= cross > 1e-8;
-      negative ||= cross < -1e-8;
+      // 半开区间避免水平边或相邻边共享顶点时重复计数，顺时针与逆时针结果一致。
+      if (a.z > actor.z !== b.z > actor.z && actor.x < a.x + ((actor.z - a.z) * dx) / dz)
+        inside = !inside;
+
       twiceArea += a.x * b.z - b.x * a.z;
 
       distanceSquared = Math.min(
@@ -170,8 +170,7 @@ export class PlayerInteractionSystem {
     }
 
     return (
-      ((!positive || !negative) && Math.abs(twiceArea) > 1e-8) ||
-      distanceSquared <= HARVEST_PLAYER_RADIUS ** 2 + 1e-8
+      (inside && Math.abs(twiceArea) > 1e-8) || distanceSquared <= HARVEST_PLAYER_RADIUS ** 2 + 1e-8
     );
   }
 

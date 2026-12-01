@@ -1,0 +1,162 @@
+{
+  "at": "2026-12-01T09:06:09.646Z",
+  "scene": {
+    "name": "Store01_Wenxiong",
+    "uuid": "006829eb-fae5-47fd-a829-d213dc70c450"
+  },
+  "changed": 14,
+  "beforeEdges": 107,
+  "afterEdges": 18,
+  "nodes": [
+    {
+      "key": "base",
+      "kind": "build",
+      "all": [],
+      "any": []
+    },
+    {
+      "key": "firstHarvest",
+      "kind": "build",
+      "all": [
+        "base"
+      ],
+      "any": []
+    },
+    {
+      "key": "tomatoShelf",
+      "kind": "build",
+      "all": [
+        "firstHarvest"
+      ],
+      "any": []
+    },
+    {
+      "key": "secondHarvest",
+      "kind": "build",
+      "all": [
+        "tomatoShelf"
+      ],
+      "any": []
+    },
+    {
+      "key": "sauceMachine",
+      "kind": "build",
+      "all": [
+        "secondHarvest"
+      ],
+      "any": []
+    },
+    {
+      "key": "sauce",
+      "kind": "build",
+      "all": [
+        "sauceMachine"
+      ],
+      "any": []
+    },
+    {
+      "key": "area2",
+      "kind": "build",
+      "all": [
+        "sauce"
+      ],
+      "any": []
+    },
+    {
+      "key": "milkSource",
+      "kind": "build",
+      "all": [
+        "area2"
+      ],
+      "any": []
+    },
+    {
+      "key": "milk",
+      "kind": "build",
+      "all": [
+        "milkSource"
+      ],
+      "any": []
+    },
+    {
+      "key": "butterMachine",
+      "kind": "build",
+      "all": [
+        "milk"
+      ],
+      "any": []
+    },
+    {
+      "key": "butter",
+      "kind": "build",
+      "all": [
+        "butterMachine"
+      ],
+      "any": []
+    },
+    {
+      "key": "mozzarellaMachine",
+      "kind": "build",
+      "all": [
+        "butter"
+      ],
+      "any": []
+    },
+    {
+      "key": "mozzarella",
+      "kind": "build",
+      "all": [
+        "mozzarellaMachine"
+      ],
+      "any": []
+    },
+    {
+      "key": "job:cashier",
+      "kind": "hire",
+      "all": [
+        "sauce"
+      ],
+      "any": []
+    },
+    {
+      "key": "job:cashierRight",
+      "kind": "hire",
+      "all": [
+        "milk"
+      ],
+      "any": []
+    },
+    {
+      "key": "job:shelver",
+      "kind": "hire",
+      "all": [
+        "butter"
+      ],
+      "any": []
+    },
+    {
+      "key": "task:milkOffering",
+      "kind": "task",
+      "all": [
+        "milk"
+      ],
+      "any": []
+    },
+    {
+      "key": "task:butterOffering",
+      "kind": "task",
+      "all": [
+        "butter"
+      ],
+      "any": []
+    },
+    {
+      "key": "task:mozzarellaOffering",
+      "kind": "task",
+      "all": [
+        "mozzarella"
+      ],
+      "any": []
+    }
+  ]
+}

@@ -368,7 +368,7 @@ class GraphInteraction {
 
     const field = kind === 'any' ? 'any' : 'all';
 
-    if (!source || !target || target[field].includes(from)) return false;
+    if (!source || !target || target.kind === 'task' || target[field].includes(from)) return false;
 
     target[field].push(from);
     this.connectionSource = null;
@@ -385,7 +385,17 @@ class GraphInteraction {
     this.host.renderControls();
     this.host.renderGraph();
     this.host.find('#graph-viewport').focus({ preventScroll: true });
-    this.host.setNotice('已选中连线。点击“断开选中连线”或按 Delete 可移除此依赖。');
+
+    const target = this.host.draft.pads.find(
+      /** 任务规则只在原生组件修改，选线仍可查看但不得误导为可删除。 */
+      (pad) => pad.key === edge.to,
+    );
+
+    this.host.setNotice(
+      target?.kind === 'task'
+        ? '这是提交任务的只读前置；请在该任务的原生 Inspector 修改。'
+        : '已选中连线。点击“断开选中连线”或按 Delete 可移除此依赖。',
+    );
   }
 
   /** 只移除选中分组中的一条边，同一对节点的其他 AND/OR 关系仍保留。 */
@@ -401,7 +411,7 @@ class GraphInteraction {
       /** 从连线目标的前置数组中删除指定来源。 */ (pad) => pad.key === edge.to,
     );
 
-    if (!target) return false;
+    if (!target || target.kind === 'task') return false;
 
     target[edge.kind] = target[edge.kind].filter(
       /** 保留其他来源，不删除节点本身。 */ (key) => key !== edge.from,
