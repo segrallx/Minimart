@@ -1,0 +1,5786 @@
+{
+  "capturedAt": "2026-12-01T10:55:47.922Z",
+  "scope": "local-only",
+  "deployment": "未发布DP5；本次仅验证本机Creator对应的关卡数据与真实经营流程",
+  "completed": true,
+  "failure": null,
+  "restored": true,
+  "simulationSeconds": 427.900000000063,
+  "served": 76,
+  "money": 565,
+  "checkoutRevenue": 775,
+  "stats": {
+    "startingMoney": 20,
+    "initialCashCollected": 0,
+    "harvested": 44,
+    "stocked": 154,
+    "produced": 100,
+    "coinCollected": 755,
+    "upgradeSpent": 270,
+    "deliveryReward": 60
+  },
+  "stages": [
+    "base",
+    "firstHarvest",
+    "tomatoShelf",
+    "secondHarvest",
+    "sauceMachine",
+    "sauce",
+    "area2",
+    "milk",
+    "milkSource",
+    "butterMachine",
+    "butter",
+    "mozzarellaMachine",
+    "mozzarella"
+  ],
+  "hired": [
+    "cashier",
+    "shelver",
+    "cashierRight",
+    "shelverRight"
+  ],
+  "openingAssignments": [
+    {
+      "customerId": "customer1",
+      "time": 8.09999999999998,
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "customerId": "customer2",
+      "time": 9.45,
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "customerId": "customer3",
+      "time": 11.000000000000021,
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "customerId": "customer4",
+      "time": 23.350000000000197,
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "customerId": "customer5",
+      "time": 27.75000000000026,
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "customerId": "customer6",
+      "time": 28.100000000000264,
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "customerId": "customer7",
+      "time": 32.55000000000029,
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "customerId": "customer8",
+      "time": 37.350000000000016,
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "customerId": "customer9",
+      "time": 44.14999999999963,
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "customerId": "customer10",
+      "time": 48.29999999999939,
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "milkOffering",
+      "name": "树脂祭祀区域",
+      "product": "milk",
+      "amount": 5,
+      "x": 75.195,
+      "z": 20.675197305101058,
+      "radius": 4,
+      "requires": [
+        "milkSource"
+      ],
+      "reward": 20,
+      "requiredForCompletion": true,
+      "delivered": 5,
+      "complete": true,
+      "available": true
+    },
+    {
+      "id": "butterOffering",
+      "name": "香膏祭祀区域",
+      "product": "butter",
+      "amount": 5,
+      "x": 75.195,
+      "z": -2.629999999999999,
+      "radius": 4,
+      "requires": [
+        "butter"
+      ],
+      "reward": 20,
+      "requiredForCompletion": true,
+      "delivered": 5,
+      "complete": true,
+      "available": true
+    },
+    {
+      "id": "mozzarellaOffering",
+      "name": "蜡烛祭祀区域",
+      "product": "mozzarella",
+      "amount": 5,
+      "x": 75.195,
+      "z": -25.93519730510106,
+      "radius": 4,
+      "requires": [
+        "mozzarella"
+      ],
+      "reward": 20,
+      "requiredForCompletion": true,
+      "delivered": 5,
+      "complete": true,
+      "available": true
+    }
+  ],
+  "lastMission": {
+    "kind": "task",
+    "taskId": "mozzarellaOffering",
+    "product": "mozzarella",
+    "point": {
+      "id": "mozzarellaOffering",
+      "name": "蜡烛祭祀区域",
+      "product": "mozzarella",
+      "amount": 5,
+      "x": 75.195,
+      "z": -25.93519730510106,
+      "radius": 4,
+      "requires": [
+        "mozzarella"
+      ],
+      "reward": 20,
+      "requiredForCompletion": true,
+      "delivered": 3,
+      "complete": false,
+      "available": true
+    },
+    "started": 425.35000000006244,
+    "served": 75
+  },
+  "stageSnapshots": [
+    {
+      "stage": "base",
+      "time": 0.05,
+      "active": [
+        "CashierDesk2"
+      ],
+      "player": {
+        "x": -37,
+        "z": -9
+      },
+      "postBuildClearance": null
+    },
+    {
+      "stage": "firstHarvest",
+      "time": 2.499999999999999,
+      "active": [
+        "Plant_Tomato",
+        "CashierDesk2"
+      ],
+      "player": {
+        "x": -52.86,
+        "z": -21
+      },
+      "postBuildClearance": 17.832127321520865
+    },
+    {
+      "stage": "tomatoShelf",
+      "time": 7.099999999999983,
+      "active": [
+        "Plant_Tomato",
+        "Shelf02_Tomato",
+        "CashierDesk2"
+      ],
+      "player": {
+        "x": -20.908510716616565,
+        "z": 0.9358134625761886
+      },
+      "postBuildClearance": 3.4999999999999964
+    },
+    {
+      "stage": "secondHarvest",
+      "time": 26.750000000000245,
+      "active": [
+        "Plant_Tomato",
+        "Plant_Tomato2",
+        "Shelf02_Tomato",
+        "CashierDesk2"
+      ],
+      "player": {
+        "x": -52.86,
+        "z": -27.3
+      },
+      "postBuildClearance": 17.63686590207358
+    },
+    {
+      "stage": "sauceMachine",
+      "time": 49.8999999999993,
+      "active": [
+        "Plant_Tomato",
+        "Plant_Tomato2",
+        "Shelf02_Tomato",
+        "Machine_Blender",
+        "CashierDesk2"
+      ],
+      "player": {
+        "x": -27.2475,
+        "z": 21.18999999999999
+      },
+      "postBuildClearance": 3.550000000000008
+    },
+    {
+      "stage": "sauce",
+      "time": 69.4999999999982,
+      "active": [
+        "Plant_Tomato",
+        "Plant_Tomato2",
+        "Shelf02_Tomato",
+        "Machine_Blender",
+        "Shelf01_TomatoSauce",
+        "CashierDesk2"
+      ],
+      "player": {
+        "x": -47.322934550299394,
+        "z": 19.685892158236395
+      },
+      "postBuildClearance": 3.4999999999999964
+    },
+    {
+      "stage": "area2",
+      "time": 77.79999999999772,
+      "active": [
+        "Plant_Tomato",
+        "Plant_Tomato2",
+        "Shelf02_Tomato",
+        "Machine_Blender",
+        "Shelf01_TomatoSauce",
+        "CashierDesk2",
+        "CashierDesk"
+      ],
+      "player": {
+        "x": 0.9400000000000045,
+        "z": -4.554000000000006
+      },
+      "postBuildClearance": 16.73721665943136
+    },
+    {
+      "stage": "milk",
+      "time": 86.44999999999723,
+      "active": [
+        "Plant_Tomato",
+        "Plant_Tomato2",
+        "Shelf02_Tomato",
+        "Machine_Blender",
+        "Shelf01_TomatoSauce",
+        "Shelf05_Fridge",
+        "CashierDesk2",
+        "CashierDesk"
+      ],
+      "player": {
+        "x": 53.411018999999996,
+        "z": 3.0430199999999923
+      },
+      "postBuildClearance": 3.500000000000006
+    },
+    {
+      "stage": "milkSource",
+      "time": 104.99999999999618,
+      "active": [
+        "Plant_Tomato",
+        "Plant_Tomato2",
+        "Shelf02_Tomato",
+        "Machine_Blender",
+        "Shelf01_TomatoSauce",
+        "Animal_Cow",
+        "Shelf05_Fridge",
+        "CashierDesk2",
+        "CashierDesk"
+      ],
+      "player": {
+        "x": 43.34339630925021,
+        "z": -16.27745989454156
+      },
+      "postBuildClearance": 3.558205683694953
+    },
+    {
+      "stage": "butterMachine",
+      "time": 142.2999999999981,
+      "active": [
+        "Plant_Tomato",
+        "Plant_Tomato2",
+        "Shelf02_Tomato",
+        "Machine_Blender",
+        "Shelf01_TomatoSauce",
+        "Animal_Cow",
+        "Shelf05_Fridge",
+        "Machine_ButterChurner",
+        "CashierDesk2",
+        "CashierDesk"
+      ],
+      "player": {
+        "x": 4.4650030517578125,
+        "z": -22.450000000000003
+      },
+      "postBuildClearance": 3.5390314151026594
+    },
+    {
+      "stage": "butter",
+      "time": 153.90000000000074,
+      "active": [
+        "Plant_Tomato",
+        "Plant_Tomato2",
+        "Shelf02_Tomato",
+        "Machine_Blender",
+        "Shelf01_TomatoSauce",
+        "Animal_Cow",
+        "Shelf05_Fridge",
+        "Machine_ButterChurner",
+        "Fridge02_Butter",
+        "CashierDesk2",
+        "CashierDesk"
+      ],
+      "player": {
+        "x": 4.665,
+        "z": 2.2616663019916086
+      },
+      "postBuildClearance": 3.500000000000006
+    },
+    {
+      "stage": "mozzarellaMachine",
+      "time": 174.8500000000055,
+      "active": [
+        "Plant_Tomato",
+        "Plant_Tomato2",
+        "Shelf02_Tomato",
+        "Machine_Blender",
+        "Shelf01_TomatoSauce",
+        "Animal_Cow",
+        "Shelf05_Fridge",
+        "Machine_ButterChurner",
+        "Fridge02_Butter",
+        "Machine_Mozzarella",
+        "CashierDesk2",
+        "CashierDesk"
+      ],
+      "player": {
+        "x": 46.482496948242186,
+        "z": 20.681440999999996
+      },
+      "postBuildClearance": 3.5
+    },
+    {
+      "stage": "mozzarella",
+      "time": 213.15000000001422,
+      "active": [
+        "Plant_Tomato",
+        "Plant_Tomato2",
+        "Shelf02_Tomato",
+        "Machine_Blender",
+        "Shelf01_TomatoSauce",
+        "Animal_Cow",
+        "Shelf05_Fridge",
+        "Machine_ButterChurner",
+        "Fridge02_Butter",
+        "Machine_Mozzarella",
+        "Shelf03_Mozzarella",
+        "CashierDesk2",
+        "CashierDesk"
+      ],
+      "player": {
+        "x": 18.134999999999998,
+        "z": 20.534464000000003
+      },
+      "postBuildClearance": 3.4999999999999964
+    }
+  ],
+  "preShelfProduction": [
+    "tomato",
+    "sauce",
+    "butter",
+    "mozzarella"
+  ],
+  "history": [
+    {
+      "time": 0.15000000000000002,
+      "money": 20,
+      "served": 0,
+      "type": "move",
+      "kind": "pad",
+      "key": "firstHarvest",
+      "point": {
+        "id": "firstHarvest",
+        "name": "棉田一",
+        "cost": 10,
+        "x": -52.86,
+        "z": -21,
+        "y": 0.2,
+        "stations": [
+          "Plant_Tomato"
+        ],
+        "requires": [
+          "base"
+        ],
+        "nodeName": "Wenxiong_firstHarvest",
+        "unlocked": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "remaining": 10,
+        "paid": 0,
+        "visibleRemaining": 10,
+        "complete": false
+      }
+    },
+    {
+      "time": 2.549999999999999,
+      "money": 10,
+      "served": 0,
+      "type": "finished",
+      "mission": "pad",
+      "key": "firstHarvest",
+      "inventory": []
+    },
+    {
+      "time": 2.549999999999999,
+      "money": 10,
+      "served": 0,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 4.749999999999991,
+      "money": 10,
+      "served": 0,
+      "type": "pre-shelf-production",
+      "product": "tomato",
+      "inventory": [
+        "tomato"
+      ],
+      "shelfActive": false
+    },
+    {
+      "time": 4.749999999999991,
+      "money": 10,
+      "served": 0,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": []
+    },
+    {
+      "time": 4.749999999999991,
+      "money": 10,
+      "served": 0,
+      "type": "move",
+      "kind": "pad",
+      "key": "tomatoShelf",
+      "point": {
+        "id": "tomatoShelf",
+        "name": "绷带架",
+        "cost": 10,
+        "x": -20.908510716616565,
+        "z": 0.9358134625761886,
+        "y": 0.2,
+        "stations": [
+          "Shelf02_Tomato"
+        ],
+        "requires": [
+          "firstHarvest"
+        ],
+        "nodeName": "Wenxiong_tomatoShelf",
+        "unlocked": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "remaining": 10,
+        "paid": 0,
+        "visibleRemaining": 10,
+        "complete": false
+      }
+    },
+    {
+      "time": 7.149999999999983,
+      "money": 0,
+      "served": 0,
+      "type": "finished",
+      "mission": "pad",
+      "key": "tomatoShelf",
+      "inventory": []
+    },
+    {
+      "time": 7.149999999999983,
+      "money": 0,
+      "served": 0,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 8.74999999999999,
+      "money": 0,
+      "served": 0,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 8.74999999999999,
+      "money": 0,
+      "served": 0,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Shelf02_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -27.339999999999996,
+        "y": 0.01599999889731407,
+        "z": 0.9813880000000014
+      }
+    },
+    {
+      "time": 9.950000000000006,
+      "money": 0,
+      "served": 0,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Shelf02_Tomato",
+      "inventory": []
+    },
+    {
+      "time": 9.950000000000006,
+      "money": 0,
+      "served": 0,
+      "type": "move",
+      "kind": "idle",
+      "point": {
+        "id": "player",
+        "x": -27.339999999999996,
+        "z": 0.9813880000000014,
+        "yaw": 0.29130117620277235,
+        "inventory": [],
+        "moving": false,
+        "capacity": 3,
+        "path": []
+      }
+    },
+    {
+      "time": 10.95000000000002,
+      "money": 0,
+      "served": 0,
+      "type": "finished",
+      "mission": "idle",
+      "inventory": []
+    },
+    {
+      "time": 10.95000000000002,
+      "money": 0,
+      "served": 0,
+      "type": "move",
+      "kind": "idle",
+      "point": {
+        "id": "player",
+        "x": -27.339999999999996,
+        "z": 0.9813880000000014,
+        "yaw": 0.29130117620277235,
+        "inventory": [],
+        "moving": false,
+        "capacity": 3,
+        "path": []
+      }
+    },
+    {
+      "time": 11.950000000000035,
+      "money": 0,
+      "served": 0,
+      "type": "finished",
+      "mission": "idle",
+      "inventory": []
+    },
+    {
+      "time": 11.950000000000035,
+      "money": 0,
+      "served": 0,
+      "type": "move",
+      "kind": "idle",
+      "point": {
+        "id": "player",
+        "x": -27.339999999999996,
+        "z": 0.9813880000000014,
+        "yaw": 0.29130117620277235,
+        "inventory": [],
+        "moving": false,
+        "capacity": 3,
+        "path": []
+      }
+    },
+    {
+      "time": 12.950000000000049,
+      "money": 0,
+      "served": 0,
+      "type": "finished",
+      "mission": "idle",
+      "inventory": []
+    },
+    {
+      "time": 12.950000000000049,
+      "money": 0,
+      "served": 0,
+      "type": "move",
+      "kind": "idle",
+      "point": {
+        "id": "player",
+        "x": -27.339999999999996,
+        "z": 0.9813880000000014,
+        "yaw": 0.29130117620277235,
+        "inventory": [],
+        "moving": false,
+        "capacity": 3,
+        "path": []
+      }
+    },
+    {
+      "time": 13.950000000000063,
+      "money": 0,
+      "served": 0,
+      "type": "finished",
+      "mission": "idle",
+      "inventory": []
+    },
+    {
+      "time": 13.950000000000063,
+      "money": 0,
+      "served": 0,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 14.950000000000077,
+      "money": 0,
+      "served": 0,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 14.950000000000077,
+      "money": 0,
+      "served": 0,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Shelf02_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -27.339999999999996,
+        "y": 0.01599999889731407,
+        "z": 0.9813880000000014
+      }
+    },
+    {
+      "time": 16.150000000000095,
+      "money": 0,
+      "served": 0,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Shelf02_Tomato",
+      "inventory": []
+    },
+    {
+      "time": 16.150000000000095,
+      "money": 0,
+      "served": 0,
+      "type": "move",
+      "kind": "idle",
+      "point": {
+        "id": "player",
+        "x": -27.339999999999996,
+        "z": 0.9813880000000014,
+        "yaw": 0.29130117620277235,
+        "inventory": [],
+        "moving": false,
+        "capacity": 3,
+        "path": []
+      }
+    },
+    {
+      "time": 17.15000000000011,
+      "money": 0,
+      "served": 0,
+      "type": "finished",
+      "mission": "idle",
+      "inventory": []
+    },
+    {
+      "time": 17.15000000000011,
+      "money": 0,
+      "served": 0,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 18.55000000000013,
+      "money": 0,
+      "served": 0,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 18.55000000000013,
+      "money": 0,
+      "served": 0,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Shelf02_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -27.339999999999996,
+        "y": 0.01599999889731407,
+        "z": 0.9813880000000014
+      }
+    },
+    {
+      "time": 19.750000000000146,
+      "money": 0,
+      "served": 0,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Shelf02_Tomato",
+      "inventory": []
+    },
+    {
+      "time": 19.750000000000146,
+      "money": 0,
+      "served": 0,
+      "type": "move",
+      "kind": "cashier",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 23.350000000000197,
+      "money": 0,
+      "served": 1,
+      "type": "finished",
+      "mission": "cashier",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 23.350000000000197,
+      "money": 0,
+      "served": 1,
+      "type": "move",
+      "kind": "idle",
+      "point": {
+        "id": "player",
+        "x": -46.455,
+        "z": -5.920000133514404,
+        "yaw": 0.9607223108467156,
+        "inventory": [],
+        "moving": false,
+        "capacity": 3,
+        "path": []
+      }
+    },
+    {
+      "time": 24.35000000000021,
+      "money": 8,
+      "served": 1,
+      "type": "finished",
+      "mission": "idle",
+      "inventory": []
+    },
+    {
+      "time": 24.35000000000021,
+      "money": 8,
+      "served": 1,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 24.550000000000214,
+      "money": 10,
+      "served": 1,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 24.550000000000214,
+      "money": 10,
+      "served": 1,
+      "type": "move",
+      "kind": "pad",
+      "key": "secondHarvest",
+      "point": {
+        "id": "secondHarvest",
+        "name": "棉田二",
+        "cost": 10,
+        "x": -52.86,
+        "z": -27.3,
+        "y": 0.2,
+        "stations": [
+          "Plant_Tomato2"
+        ],
+        "requires": [
+          "tomatoShelf"
+        ],
+        "nodeName": "Wenxiong_secondHarvest",
+        "unlocked": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "remaining": 10,
+        "paid": 0,
+        "visibleRemaining": 10,
+        "complete": false
+      }
+    },
+    {
+      "time": 26.750000000000245,
+      "money": 0,
+      "served": 1,
+      "type": "finished",
+      "mission": "pad",
+      "key": "secondHarvest",
+      "inventory": []
+    },
+    {
+      "time": 26.750000000000245,
+      "money": 0,
+      "served": 1,
+      "type": "move",
+      "kind": "idle",
+      "point": {
+        "id": "player",
+        "x": -52.86,
+        "z": -27.3,
+        "yaw": -2.850522098605078,
+        "inventory": [],
+        "moving": false,
+        "capacity": 3,
+        "path": []
+      }
+    },
+    {
+      "time": 27.75000000000026,
+      "money": 0,
+      "served": 2,
+      "type": "finished",
+      "mission": "idle",
+      "inventory": []
+    },
+    {
+      "time": 27.75000000000026,
+      "money": 0,
+      "served": 2,
+      "type": "move",
+      "kind": "idle",
+      "point": {
+        "id": "player",
+        "x": -52.86,
+        "z": -27.3,
+        "yaw": -2.850522098605078,
+        "inventory": [],
+        "moving": false,
+        "capacity": 3,
+        "path": []
+      }
+    },
+    {
+      "time": 28.750000000000274,
+      "money": 0,
+      "served": 2,
+      "type": "finished",
+      "mission": "idle",
+      "inventory": []
+    },
+    {
+      "time": 28.750000000000274,
+      "money": 0,
+      "served": 2,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 30.5500000000003,
+      "money": 10,
+      "served": 2,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 30.5500000000003,
+      "money": 10,
+      "served": 2,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 31.35000000000031,
+      "money": 10,
+      "served": 2,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 31.35000000000031,
+      "money": 10,
+      "served": 2,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Shelf02_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -27.339999999999996,
+        "y": 0.01599999889731407,
+        "z": 0.9813880000000014
+      }
+    },
+    {
+      "time": 32.55000000000029,
+      "money": 10,
+      "served": 3,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Shelf02_Tomato",
+      "inventory": []
+    },
+    {
+      "time": 32.55000000000029,
+      "money": 10,
+      "served": 3,
+      "type": "move",
+      "kind": "idle",
+      "point": {
+        "id": "player",
+        "x": -27.339999999999996,
+        "z": 0.9813880000000014,
+        "yaw": 0.3361837681334818,
+        "inventory": [],
+        "moving": false,
+        "capacity": 3,
+        "path": []
+      }
+    },
+    {
+      "time": 33.75000000000022,
+      "money": 10,
+      "served": 3,
+      "type": "finished",
+      "mission": "idle",
+      "inventory": []
+    },
+    {
+      "time": 33.75000000000022,
+      "money": 10,
+      "served": 3,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 35.35000000000013,
+      "money": 20,
+      "served": 3,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 35.35000000000013,
+      "money": 20,
+      "served": 3,
+      "type": "move",
+      "kind": "pad",
+      "key": "job:cashier",
+      "point": {
+        "id": "cashier",
+        "name": "左区收银员",
+        "role": "cashier",
+        "visualRole": "worker2",
+        "cost": 20,
+        "requires": [
+          "secondHarvest"
+        ],
+        "x": -59.3,
+        "y": 0.2,
+        "z": 10,
+        "spawnPoint": {
+          "x": -60.855,
+          "z": 35.4
+        },
+        "cashierStationId": "CashierDesk2",
+        "stations": [
+          "CashierDesk2"
+        ],
+        "hired": false,
+        "complete": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "paid": 0,
+        "visibleRemaining": 20,
+        "remaining": 20
+      }
+    },
+    {
+      "time": 37.550000000000004,
+      "money": 0,
+      "served": 4,
+      "type": "finished",
+      "mission": "pad",
+      "key": "job:cashier",
+      "inventory": []
+    },
+    {
+      "time": 37.550000000000004,
+      "money": 0,
+      "served": 4,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 39.3499999999999,
+      "money": 7,
+      "served": 4,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 39.3499999999999,
+      "money": 7,
+      "served": 4,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Shelf02_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -27.339999999999996,
+        "y": 0.01599999889731407,
+        "z": 0.9813880000000014
+      }
+    },
+    {
+      "time": 40.549999999999834,
+      "money": 7,
+      "served": 4,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Shelf02_Tomato",
+      "inventory": []
+    },
+    {
+      "time": 40.549999999999834,
+      "money": 7,
+      "served": 4,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 41.54999999999978,
+      "money": 10,
+      "served": 4,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 41.54999999999978,
+      "money": 10,
+      "served": 4,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 43.149999999999686,
+      "money": 10,
+      "served": 4,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 43.149999999999686,
+      "money": 10,
+      "served": 4,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Shelf02_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -27.339999999999996,
+        "y": 0.01599999889731407,
+        "z": 0.9813880000000014
+      }
+    },
+    {
+      "time": 44.34999999999962,
+      "money": 10,
+      "served": 5,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Shelf02_Tomato",
+      "inventory": []
+    },
+    {
+      "time": 44.34999999999962,
+      "money": 10,
+      "served": 5,
+      "type": "move",
+      "kind": "idle",
+      "point": {
+        "id": "player",
+        "x": -27.339999999999996,
+        "z": 0.9813880000000014,
+        "yaw": 0.29130117620277235,
+        "inventory": [],
+        "moving": false,
+        "capacity": 3,
+        "path": []
+      }
+    },
+    {
+      "time": 45.54999999999955,
+      "money": 10,
+      "served": 5,
+      "type": "finished",
+      "mission": "idle",
+      "inventory": []
+    },
+    {
+      "time": 45.54999999999955,
+      "money": 10,
+      "served": 5,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 47.14999999999946,
+      "money": 20,
+      "served": 5,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 47.14999999999946,
+      "money": 20,
+      "served": 5,
+      "type": "move",
+      "kind": "pad",
+      "key": "sauceMachine",
+      "point": {
+        "id": "sauceMachine",
+        "name": "枕头机",
+        "cost": 20,
+        "x": -27.2475,
+        "z": 21.18999999999999,
+        "y": 0.2,
+        "stations": [
+          "Machine_Blender"
+        ],
+        "requires": [
+          "job:cashier"
+        ],
+        "nodeName": "Wenxiong_sauceMachine",
+        "unlocked": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "remaining": 20,
+        "paid": 0,
+        "visibleRemaining": 20,
+        "complete": false
+      }
+    },
+    {
+      "time": 49.9499999999993,
+      "money": 0,
+      "served": 6,
+      "type": "finished",
+      "mission": "pad",
+      "key": "sauceMachine",
+      "inventory": []
+    },
+    {
+      "time": 49.9499999999993,
+      "money": 0,
+      "served": 6,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 52.34999999999916,
+      "money": 10,
+      "served": 6,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 52.34999999999916,
+      "money": 10,
+      "served": 6,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 53.14999999999912,
+      "money": 10,
+      "served": 7,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 53.14999999999912,
+      "money": 10,
+      "served": 7,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Shelf02_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -27.339999999999996,
+        "y": 0.01599999889731407,
+        "z": 0.9813880000000014
+      }
+    },
+    {
+      "time": 54.34999999999905,
+      "money": 10,
+      "served": 7,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Shelf02_Tomato",
+      "inventory": []
+    },
+    {
+      "time": 54.34999999999905,
+      "money": 10,
+      "served": 7,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 55.94999999999896,
+      "money": 20,
+      "served": 7,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 55.94999999999896,
+      "money": 20,
+      "served": 7,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 56.74999999999891,
+      "money": 20,
+      "served": 8,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 56.74999999999891,
+      "money": 20,
+      "served": 8,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_Blender",
+      "product": "tomato",
+      "point": {
+        "x": -23.8174999332428,
+        "y": 2,
+        "z": 21.060000171661375
+      }
+    },
+    {
+      "time": 58.54999999999881,
+      "money": 20,
+      "served": 8,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_Blender",
+      "inventory": []
+    },
+    {
+      "time": 58.54999999999881,
+      "money": 20,
+      "served": 8,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 60.5499999999987,
+      "money": 20,
+      "served": 8,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 60.5499999999987,
+      "money": 20,
+      "served": 8,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_Blender",
+      "product": "tomato",
+      "point": {
+        "x": -23.8174999332428,
+        "y": 2,
+        "z": 21.060000171661375
+      }
+    },
+    {
+      "time": 61.94999999999862,
+      "money": 20,
+      "served": 9,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_Blender",
+      "inventory": []
+    },
+    {
+      "time": 61.94999999999862,
+      "money": 20,
+      "served": 9,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 64.1499999999985,
+      "money": 20,
+      "served": 9,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 64.1499999999985,
+      "money": 20,
+      "served": 9,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_Blender",
+      "product": "tomato",
+      "point": {
+        "x": -23.8174999332428,
+        "y": 2,
+        "z": 21.060000171661375
+      }
+    },
+    {
+      "time": 65.54999999999842,
+      "money": 20,
+      "served": 10,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_Blender",
+      "inventory": []
+    },
+    {
+      "time": 65.54999999999842,
+      "money": 20,
+      "served": 10,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Machine_Blender",
+      "product": "sauce",
+      "point": {
+        "x": -31.28749996185303,
+        "y": 2,
+        "z": 21.74
+      }
+    },
+    {
+      "time": 67.7499999999983,
+      "money": 20,
+      "served": 10,
+      "type": "pre-shelf-production",
+      "product": "sauce",
+      "inventory": [
+        "sauce"
+      ],
+      "shelfActive": false
+    },
+    {
+      "time": 67.7499999999983,
+      "money": 20,
+      "served": 10,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Machine_Blender",
+      "inventory": []
+    },
+    {
+      "time": 67.7499999999983,
+      "money": 20,
+      "served": 10,
+      "type": "move",
+      "kind": "pad",
+      "key": "sauce",
+      "point": {
+        "id": "sauce",
+        "name": "枕头架",
+        "cost": 20,
+        "x": -47.322934550299394,
+        "z": 19.685892158236395,
+        "y": 0.2,
+        "stations": [
+          "Shelf01_TomatoSauce"
+        ],
+        "requires": [
+          "sauceMachine"
+        ],
+        "nodeName": "Wenxiong_sauce",
+        "unlocked": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "remaining": 20,
+        "paid": 0,
+        "visibleRemaining": 20,
+        "complete": false
+      }
+    },
+    {
+      "time": 69.54999999999819,
+      "money": 0,
+      "served": 11,
+      "type": "finished",
+      "mission": "pad",
+      "key": "sauce",
+      "inventory": []
+    },
+    {
+      "time": 69.54999999999819,
+      "money": 0,
+      "served": 11,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 72.34999999999803,
+      "money": 40,
+      "served": 11,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 72.34999999999803,
+      "money": 40,
+      "served": 11,
+      "type": "move",
+      "kind": "pad",
+      "key": "job:shelver",
+      "point": {
+        "id": "shelver",
+        "name": "左区补货员",
+        "role": "shelf",
+        "visualRole": "worker1",
+        "cost": 20,
+        "requires": [
+          "sauce",
+          "job:cashier"
+        ],
+        "x": -59.3,
+        "y": 0.2,
+        "z": -13,
+        "spawnPoint": {
+          "x": -60.855,
+          "z": 35.4
+        },
+        "products": [
+          "tomato",
+          "sauce"
+        ],
+        "sourceStations": [
+          "Plant_Tomato",
+          "Plant_Tomato2",
+          "Machine_Blender"
+        ],
+        "targetStations": [
+          "Shelf02_Tomato",
+          "Shelf01_TomatoSauce"
+        ],
+        "hired": false,
+        "complete": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "paid": 0,
+        "visibleRemaining": 20,
+        "remaining": 20
+      }
+    },
+    {
+      "time": 74.14999999999793,
+      "money": 20,
+      "served": 12,
+      "type": "finished",
+      "mission": "pad",
+      "key": "job:shelver",
+      "inventory": []
+    },
+    {
+      "time": 74.14999999999793,
+      "money": 20,
+      "served": 12,
+      "type": "move",
+      "kind": "pad",
+      "key": "area2",
+      "point": {
+        "id": "area2",
+        "name": "区域2",
+        "cost": 20,
+        "x": 0.9400000000000045,
+        "z": -4.554000000000006,
+        "y": 0.2,
+        "stations": [
+          "CashierDesk"
+        ],
+        "requires": [
+          "job:shelver"
+        ],
+        "nodeName": "Wenxiong_area2",
+        "unlocked": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "remaining": 20,
+        "paid": 0,
+        "visibleRemaining": 20,
+        "complete": false
+      }
+    },
+    {
+      "time": 77.94999999999771,
+      "money": 0,
+      "served": 13,
+      "type": "finished",
+      "mission": "pad",
+      "key": "area2",
+      "inventory": []
+    },
+    {
+      "time": 77.94999999999771,
+      "money": 0,
+      "served": 13,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 80.74999999999756,
+      "money": 10,
+      "served": 13,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 80.74999999999756,
+      "money": 10,
+      "served": 13,
+      "type": "move",
+      "kind": "pad",
+      "key": "milk",
+      "point": {
+        "id": "milk",
+        "name": "树脂架",
+        "cost": 10,
+        "x": 53.411018999999996,
+        "z": 3.0430199999999923,
+        "y": 0.2,
+        "stations": [
+          "Shelf05_Fridge"
+        ],
+        "requires": [
+          "area2"
+        ],
+        "nodeName": "Wenxiong_milk",
+        "unlocked": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "remaining": 10,
+        "paid": 0,
+        "visibleRemaining": 10,
+        "complete": false
+      }
+    },
+    {
+      "time": 86.54999999999723,
+      "money": 0,
+      "served": 15,
+      "type": "finished",
+      "mission": "pad",
+      "key": "milk",
+      "inventory": []
+    },
+    {
+      "time": 86.54999999999723,
+      "money": 0,
+      "served": 15,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 91.94999999999692,
+      "money": 15,
+      "served": 15,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 91.94999999999692,
+      "money": 15,
+      "served": 15,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 92.74999999999687,
+      "money": 15,
+      "served": 15,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 92.74999999999687,
+      "money": 15,
+      "served": 15,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_Blender",
+      "product": "tomato",
+      "point": {
+        "x": -23.8174999332428,
+        "y": 2,
+        "z": 21.060000171661375
+      }
+    },
+    {
+      "time": 94.54999999999677,
+      "money": 15,
+      "served": 15,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_Blender",
+      "inventory": []
+    },
+    {
+      "time": 94.54999999999677,
+      "money": 15,
+      "served": 15,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 96.34999999999667,
+      "money": 15,
+      "served": 15,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 96.34999999999667,
+      "money": 15,
+      "served": 15,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_Blender",
+      "product": "tomato",
+      "point": {
+        "x": -23.8174999332428,
+        "y": 2,
+        "z": 21.060000171661375
+      }
+    },
+    {
+      "time": 98.14999999999657,
+      "money": 15,
+      "served": 16,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_Blender",
+      "inventory": []
+    },
+    {
+      "time": 98.14999999999657,
+      "money": 15,
+      "served": 16,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 99.94999999999646,
+      "money": 20,
+      "served": 16,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 99.94999999999646,
+      "money": 20,
+      "served": 16,
+      "type": "move",
+      "kind": "pad",
+      "key": "milkSource",
+      "point": {
+        "id": "milkSource",
+        "name": "树脂",
+        "cost": 20,
+        "x": 43.34339630925021,
+        "z": -16.27745989454156,
+        "y": 0.2,
+        "stations": [
+          "Animal_Cow"
+        ],
+        "requires": [
+          "milk"
+        ],
+        "nodeName": "Wenxiong_milkSource",
+        "unlocked": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "remaining": 20,
+        "paid": 0,
+        "visibleRemaining": 20,
+        "complete": false
+      }
+    },
+    {
+      "time": 104.99999999999618,
+      "money": 0,
+      "served": 16,
+      "type": "restore-verified"
+    },
+    {
+      "time": 105.14999999999617,
+      "money": 0,
+      "served": 16,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 108.74999999999596,
+      "money": 0,
+      "served": 16,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 108.74999999999596,
+      "money": 0,
+      "served": 16,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_Blender",
+      "product": "tomato",
+      "point": {
+        "x": -23.8174999332428,
+        "y": 2,
+        "z": 21.060000171661375
+      }
+    },
+    {
+      "time": 110.14999999999588,
+      "money": 0,
+      "served": 16,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_Blender",
+      "inventory": []
+    },
+    {
+      "time": 110.14999999999588,
+      "money": 0,
+      "served": 16,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 113.94999999999567,
+      "money": 0,
+      "served": 17,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": [
+        "milk",
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 113.94999999999567,
+      "money": 0,
+      "served": 17,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Shelf05_Fridge",
+      "product": "milk",
+      "point": {
+        "x": 47.0075,
+        "y": 0.009999999776482582,
+        "z": 1.9113879237060538
+      }
+    },
+    {
+      "time": 115.34999999999559,
+      "money": 0,
+      "served": 18,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Shelf05_Fridge",
+      "inventory": []
+    },
+    {
+      "time": 115.34999999999559,
+      "money": 0,
+      "served": 18,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 120.74999999999528,
+      "money": 23,
+      "served": 19,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 120.74999999999528,
+      "money": 23,
+      "served": 19,
+      "type": "move",
+      "kind": "pad",
+      "key": "job:cashierRight",
+      "point": {
+        "id": "cashierRight",
+        "name": "右区收银员",
+        "role": "cashier",
+        "visualRole": "worker2",
+        "cost": 20,
+        "requires": [
+          "milkSource",
+          "job:shelver"
+        ],
+        "x": 62,
+        "y": 0.2,
+        "z": -14,
+        "spawnPoint": {
+          "x": 1.9349999999999998,
+          "z": 35.4
+        },
+        "cashierStationId": "CashierDesk",
+        "stations": [
+          "CashierDesk"
+        ],
+        "hired": false,
+        "complete": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "paid": 0,
+        "visibleRemaining": 20,
+        "remaining": 20
+      }
+    },
+    {
+      "time": 126.94999999999493,
+      "money": 3,
+      "served": 21,
+      "type": "finished",
+      "mission": "pad",
+      "key": "job:cashierRight",
+      "inventory": []
+    },
+    {
+      "time": 126.94999999999493,
+      "money": 3,
+      "served": 21,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 131.94999999999575,
+      "money": 8,
+      "served": 21,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 131.94999999999575,
+      "money": 8,
+      "served": 21,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 135.34999999999653,
+      "money": 16,
+      "served": 22,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 135.34999999999653,
+      "money": 16,
+      "served": 22,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 138.7499999999973,
+      "money": 23,
+      "served": 23,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 138.7499999999973,
+      "money": 23,
+      "served": 23,
+      "type": "move",
+      "kind": "pad",
+      "key": "butterMachine",
+      "point": {
+        "id": "butterMachine",
+        "name": "香膏机",
+        "cost": 20,
+        "x": 4.4650030517578125,
+        "z": -22.450000000000003,
+        "y": 0.2,
+        "stations": [
+          "Machine_ButterChurner"
+        ],
+        "requires": [
+          "job:cashierRight"
+        ],
+        "nodeName": "Wenxiong_butterMachine",
+        "unlocked": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "remaining": 20,
+        "paid": 0,
+        "visibleRemaining": 20,
+        "complete": false
+      }
+    },
+    {
+      "time": 142.34999999999812,
+      "money": 3,
+      "served": 25,
+      "type": "finished",
+      "mission": "pad",
+      "key": "butterMachine",
+      "inventory": []
+    },
+    {
+      "time": 142.34999999999812,
+      "money": 3,
+      "served": 25,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 144.54999999999862,
+      "money": 17,
+      "served": 26,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 144.54999999999862,
+      "money": 17,
+      "served": 26,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 145.7499999999989,
+      "money": 17,
+      "served": 26,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": [
+        "milk",
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 145.7499999999989,
+      "money": 17,
+      "served": 26,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_ButterChurner",
+      "product": "milk",
+      "point": {
+        "x": 8.414999999999994,
+        "y": 2,
+        "z": -23
+      }
+    },
+    {
+      "time": 147.34999999999926,
+      "money": 17,
+      "served": 26,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_ButterChurner",
+      "inventory": []
+    },
+    {
+      "time": 147.34999999999926,
+      "money": 17,
+      "served": 26,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Machine_ButterChurner",
+      "product": "butter",
+      "point": {
+        "x": 1.2049999618530212,
+        "y": 2,
+        "z": -23
+      }
+    },
+    {
+      "time": 151.5500000000002,
+      "money": 17,
+      "served": 27,
+      "type": "pre-shelf-production",
+      "product": "butter",
+      "inventory": [
+        "butter"
+      ],
+      "shelfActive": false
+    },
+    {
+      "time": 151.5500000000002,
+      "money": 17,
+      "served": 27,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Machine_ButterChurner",
+      "inventory": []
+    },
+    {
+      "time": 151.5500000000002,
+      "money": 17,
+      "served": 27,
+      "type": "move",
+      "kind": "pad",
+      "key": "butter",
+      "point": {
+        "id": "butter",
+        "name": "香膏架",
+        "cost": 10,
+        "x": 4.665,
+        "z": 2.2616663019916086,
+        "y": 0.2,
+        "stations": [
+          "Fridge02_Butter"
+        ],
+        "requires": [
+          "butterMachine"
+        ],
+        "nodeName": "Wenxiong_butter",
+        "unlocked": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "remaining": 10,
+        "paid": 0,
+        "visibleRemaining": 10,
+        "complete": false
+      }
+    },
+    {
+      "time": 153.95000000000076,
+      "money": 7,
+      "served": 27,
+      "type": "finished",
+      "mission": "pad",
+      "key": "butter",
+      "inventory": []
+    },
+    {
+      "time": 153.95000000000076,
+      "money": 7,
+      "served": 27,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 157.55000000000157,
+      "money": 35,
+      "served": 27,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 157.55000000000157,
+      "money": 35,
+      "served": 27,
+      "type": "move",
+      "kind": "pad",
+      "key": "job:shelverRight",
+      "point": {
+        "id": "shelverRight",
+        "name": "右区补货员",
+        "role": "shelf",
+        "visualRole": "worker1",
+        "cost": 20,
+        "requires": [
+          "butter",
+          "job:cashierRight"
+        ],
+        "x": 62,
+        "y": 0.2,
+        "z": 20,
+        "spawnPoint": {
+          "x": 1.9349999999999998,
+          "z": 35.4
+        },
+        "products": [
+          "milk",
+          "butter",
+          "mozzarella"
+        ],
+        "sourceStations": [
+          "Animal_Cow",
+          "Machine_ButterChurner",
+          "Machine_Mozzarella"
+        ],
+        "targetStations": [
+          "Shelf05_Fridge",
+          "Fridge02_Butter",
+          "Shelf03_Mozzarella"
+        ],
+        "hired": false,
+        "complete": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "paid": 0,
+        "visibleRemaining": 20,
+        "remaining": 20
+      }
+    },
+    {
+      "time": 163.55000000000294,
+      "money": 15,
+      "served": 28,
+      "type": "finished",
+      "mission": "pad",
+      "key": "job:shelverRight",
+      "inventory": []
+    },
+    {
+      "time": 163.55000000000294,
+      "money": 15,
+      "served": 28,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 169.5500000000043,
+      "money": 30,
+      "served": 30,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 169.5500000000043,
+      "money": 30,
+      "served": 30,
+      "type": "move",
+      "kind": "pad",
+      "key": "mozzarellaMachine",
+      "point": {
+        "id": "mozzarellaMachine",
+        "name": "蜡烛机",
+        "cost": 20,
+        "x": 46.482496948242186,
+        "z": 20.681440999999996,
+        "y": 0.2,
+        "stations": [
+          "Machine_Mozzarella"
+        ],
+        "requires": [
+          "job:shelverRight"
+        ],
+        "nodeName": "Wenxiong_mozzarellaMachine",
+        "unlocked": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "remaining": 20,
+        "paid": 0,
+        "visibleRemaining": 20,
+        "complete": false
+      }
+    },
+    {
+      "time": 174.95000000000553,
+      "money": 10,
+      "served": 30,
+      "type": "finished",
+      "mission": "pad",
+      "key": "mozzarellaMachine",
+      "inventory": []
+    },
+    {
+      "time": 174.95000000000553,
+      "money": 10,
+      "served": 30,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Plant_Tomato",
+      "product": "tomato",
+      "point": {
+        "x": -33.92999988553849,
+        "z": -20.997704971431645
+      }
+    },
+    {
+      "time": 178.95000000000644,
+      "money": 10,
+      "served": 30,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Plant_Tomato",
+      "inventory": [
+        "tomato",
+        "tomato",
+        "tomato"
+      ]
+    },
+    {
+      "time": 178.95000000000644,
+      "money": 10,
+      "served": 30,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_Blender",
+      "product": "tomato",
+      "point": {
+        "x": -23.8174999332428,
+        "y": 2,
+        "z": 21.060000171661375
+      }
+    },
+    {
+      "time": 180.9500000000069,
+      "money": 10,
+      "served": 30,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_Blender",
+      "inventory": []
+    },
+    {
+      "time": 180.9500000000069,
+      "money": 10,
+      "served": 30,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Machine_Blender",
+      "product": "sauce",
+      "point": {
+        "x": -31.28749996185303,
+        "y": 2,
+        "z": 21.74
+      }
+    },
+    {
+      "time": 192.95000000000962,
+      "money": 10,
+      "served": 32,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Machine_Blender",
+      "inventory": [
+        "sauce"
+      ]
+    },
+    {
+      "time": 192.95000000000962,
+      "money": 10,
+      "served": 32,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Shelf01_TomatoSauce",
+      "product": "sauce",
+      "point": {
+        "x": -53.19349635095815,
+        "y": 0,
+        "z": 20.558755373107825
+      }
+    },
+    {
+      "time": 193.35000000000971,
+      "money": 10,
+      "served": 32,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Shelf01_TomatoSauce",
+      "inventory": []
+    },
+    {
+      "time": 193.35000000000971,
+      "money": 10,
+      "served": 32,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 197.55000000001067,
+      "money": 34,
+      "served": 33,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 197.55000000001067,
+      "money": 34,
+      "served": 33,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 199.55000000001112,
+      "money": 34,
+      "served": 33,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": [
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 199.55000000001112,
+      "money": 34,
+      "served": 33,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_Mozzarella",
+      "product": "milk",
+      "point": {
+        "x": 42.5325,
+        "y": 2,
+        "z": 21.739999999999995
+      }
+    },
+    {
+      "time": 201.75000000001162,
+      "money": 34,
+      "served": 34,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_Mozzarella",
+      "inventory": []
+    },
+    {
+      "time": 201.75000000001162,
+      "money": 34,
+      "served": 34,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 205.5500000000125,
+      "money": 34,
+      "served": 35,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": []
+    },
+    {
+      "time": 205.5500000000125,
+      "money": 34,
+      "served": 35,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 208.55000000001317,
+      "money": 34,
+      "served": 36,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": []
+    },
+    {
+      "time": 208.55000000001317,
+      "money": 34,
+      "served": 36,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Machine_Mozzarella",
+      "product": "mozzarella",
+      "point": {
+        "x": 49.74250003814697,
+        "y": 2,
+        "z": 21.739999999999995
+      }
+    },
+    {
+      "time": 210.75000000001367,
+      "money": 34,
+      "served": 36,
+      "type": "pre-shelf-production",
+      "product": "mozzarella",
+      "inventory": [
+        "mozzarella",
+        "mozzarella"
+      ],
+      "shelfActive": false
+    },
+    {
+      "time": 210.75000000001367,
+      "money": 34,
+      "served": 36,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Machine_Mozzarella",
+      "inventory": []
+    },
+    {
+      "time": 210.75000000001367,
+      "money": 34,
+      "served": 36,
+      "type": "move",
+      "kind": "pad",
+      "key": "mozzarella",
+      "point": {
+        "id": "mozzarella",
+        "name": "蜡烛架",
+        "cost": 20,
+        "x": 18.134999999999998,
+        "z": 20.534464000000003,
+        "y": 0.2,
+        "stations": [
+          "Shelf03_Mozzarella"
+        ],
+        "requires": [
+          "mozzarellaMachine"
+        ],
+        "nodeName": "Wenxiong_mozzarella",
+        "unlocked": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "remaining": 20,
+        "paid": 0,
+        "visibleRemaining": 20,
+        "complete": false
+      }
+    },
+    {
+      "time": 213.15000000001422,
+      "money": 14,
+      "served": 36,
+      "type": "finished",
+      "mission": "pad",
+      "key": "mozzarella",
+      "inventory": []
+    },
+    {
+      "time": 213.15000000001422,
+      "money": 14,
+      "served": 36,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 217.9500000000153,
+      "money": 57,
+      "served": 36,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 217.9500000000153,
+      "money": 57,
+      "served": 36,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 221.75000000001617,
+      "money": 73,
+      "served": 36,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 221.75000000001617,
+      "money": 73,
+      "served": 36,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 226.55000000001726,
+      "money": 73,
+      "served": 38,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": [
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 226.55000000001726,
+      "money": 73,
+      "served": 38,
+      "type": "move",
+      "kind": "task",
+      "taskId": "milkOffering",
+      "product": "milk",
+      "point": {
+        "id": "milkOffering",
+        "name": "树脂祭祀区域",
+        "product": "milk",
+        "amount": 5,
+        "x": 75.195,
+        "z": 20.675197305101058,
+        "radius": 4,
+        "requires": [
+          "milkSource"
+        ],
+        "reward": 20,
+        "requiredForCompletion": true,
+        "delivered": 0,
+        "complete": false,
+        "available": true
+      }
+    },
+    {
+      "time": 229.15000000001785,
+      "money": 73,
+      "served": 38,
+      "type": "finished",
+      "mission": "task",
+      "taskId": "milkOffering",
+      "inventory": []
+    },
+    {
+      "time": 229.15000000001785,
+      "money": 73,
+      "served": 38,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 232.55000000001863,
+      "money": 86,
+      "served": 39,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 232.55000000001863,
+      "money": 86,
+      "served": 39,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 237.35000000001972,
+      "money": 120,
+      "served": 40,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 237.35000000001972,
+      "money": 120,
+      "served": 40,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 241.55000000002067,
+      "money": 120,
+      "served": 41,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": [
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 241.55000000002067,
+      "money": 120,
+      "served": 41,
+      "type": "move",
+      "kind": "task",
+      "taskId": "milkOffering",
+      "product": "milk",
+      "point": {
+        "id": "milkOffering",
+        "name": "树脂祭祀区域",
+        "product": "milk",
+        "amount": 5,
+        "x": 75.195,
+        "z": 20.675197305101058,
+        "radius": 4,
+        "requires": [
+          "milkSource"
+        ],
+        "reward": 20,
+        "requiredForCompletion": true,
+        "delivered": 2,
+        "complete": false,
+        "available": true
+      }
+    },
+    {
+      "time": 244.15000000002127,
+      "money": 120,
+      "served": 42,
+      "type": "finished",
+      "mission": "task",
+      "taskId": "milkOffering",
+      "inventory": []
+    },
+    {
+      "time": 244.15000000002127,
+      "money": 120,
+      "served": 42,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 250.75000000002277,
+      "money": 140,
+      "served": 44,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 250.75000000002277,
+      "money": 140,
+      "served": 44,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 254.75000000002368,
+      "money": 161,
+      "served": 45,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 254.75000000002368,
+      "money": 161,
+      "served": 45,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 258.1500000000244,
+      "money": 166,
+      "served": 45,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 258.1500000000244,
+      "money": 166,
+      "served": 45,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 262.3500000000254,
+      "money": 166,
+      "served": 46,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": [
+        "milk",
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 262.3500000000254,
+      "money": 166,
+      "served": 46,
+      "type": "move",
+      "kind": "task",
+      "taskId": "milkOffering",
+      "product": "milk",
+      "point": {
+        "id": "milkOffering",
+        "name": "树脂祭祀区域",
+        "product": "milk",
+        "amount": 5,
+        "x": 75.195,
+        "z": 20.675197305101058,
+        "radius": 4,
+        "requires": [
+          "milkSource"
+        ],
+        "reward": 20,
+        "requiredForCompletion": true,
+        "delivered": 4,
+        "complete": false,
+        "available": true
+      }
+    },
+    {
+      "time": 264.7500000000259,
+      "money": 186,
+      "served": 46,
+      "type": "finished",
+      "mission": "task",
+      "taskId": "milkOffering",
+      "inventory": [
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 264.7500000000259,
+      "money": 186,
+      "served": 46,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 271.3500000000274,
+      "money": 206,
+      "served": 48,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": [
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 271.3500000000274,
+      "money": 206,
+      "served": 48,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 275.1500000000283,
+      "money": 222,
+      "served": 48,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": [
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 275.1500000000283,
+      "money": 222,
+      "served": 48,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 276.1500000000285,
+      "money": 222,
+      "served": 48,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": [
+        "milk",
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 276.1500000000285,
+      "money": 222,
+      "served": 48,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_ButterChurner",
+      "product": "milk",
+      "point": {
+        "x": 8.414999999999994,
+        "y": 2,
+        "z": -23
+      }
+    },
+    {
+      "time": 277.55000000002883,
+      "money": 222,
+      "served": 48,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_ButterChurner",
+      "inventory": []
+    },
+    {
+      "time": 277.55000000002883,
+      "money": 222,
+      "served": 48,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Machine_ButterChurner",
+      "product": "butter",
+      "point": {
+        "x": 1.2049999618530212,
+        "y": 2,
+        "z": -23
+      }
+    },
+    {
+      "time": 286.1500000000308,
+      "money": 222,
+      "served": 48,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Machine_ButterChurner",
+      "inventory": [
+        "butter",
+        "butter"
+      ]
+    },
+    {
+      "time": 286.1500000000308,
+      "money": 222,
+      "served": 48,
+      "type": "move",
+      "kind": "task",
+      "taskId": "butterOffering",
+      "product": "butter",
+      "point": {
+        "id": "butterOffering",
+        "name": "香膏祭祀区域",
+        "product": "butter",
+        "amount": 5,
+        "x": 75.195,
+        "z": -2.629999999999999,
+        "radius": 4,
+        "requires": [
+          "butter"
+        ],
+        "reward": 20,
+        "requiredForCompletion": true,
+        "delivered": 0,
+        "complete": false,
+        "available": true
+      }
+    },
+    {
+      "time": 289.7500000000316,
+      "money": 222,
+      "served": 49,
+      "type": "finished",
+      "mission": "task",
+      "taskId": "butterOffering",
+      "inventory": []
+    },
+    {
+      "time": 289.7500000000316,
+      "money": 222,
+      "served": 49,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 296.7500000000332,
+      "money": 252,
+      "served": 51,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 296.7500000000332,
+      "money": 252,
+      "served": 51,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 300.95000000003415,
+      "money": 252,
+      "served": 52,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": [
+        "milk",
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 300.95000000003415,
+      "money": 252,
+      "served": 52,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_ButterChurner",
+      "product": "milk",
+      "point": {
+        "x": 8.414999999999994,
+        "y": 2,
+        "z": -23
+      }
+    },
+    {
+      "time": 302.5500000000345,
+      "money": 252,
+      "served": 52,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_ButterChurner",
+      "inventory": []
+    },
+    {
+      "time": 302.5500000000345,
+      "money": 252,
+      "served": 52,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 304.55000000003497,
+      "money": 264,
+      "served": 52,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 304.55000000003497,
+      "money": 264,
+      "served": 52,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Machine_ButterChurner",
+      "product": "butter",
+      "point": {
+        "x": 1.2049999618530212,
+        "y": 2,
+        "z": -23
+      }
+    },
+    {
+      "time": 311.15000000003647,
+      "money": 264,
+      "served": 53,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Machine_ButterChurner",
+      "inventory": [
+        "butter"
+      ]
+    },
+    {
+      "time": 311.15000000003647,
+      "money": 264,
+      "served": 53,
+      "type": "move",
+      "kind": "task",
+      "taskId": "butterOffering",
+      "product": "butter",
+      "point": {
+        "id": "butterOffering",
+        "name": "香膏祭祀区域",
+        "product": "butter",
+        "amount": 5,
+        "x": 75.195,
+        "z": -2.629999999999999,
+        "radius": 4,
+        "requires": [
+          "butter"
+        ],
+        "reward": 20,
+        "requiredForCompletion": true,
+        "delivered": 2,
+        "complete": false,
+        "available": true
+      }
+    },
+    {
+      "time": 314.55000000003724,
+      "money": 264,
+      "served": 53,
+      "type": "finished",
+      "mission": "task",
+      "taskId": "butterOffering",
+      "inventory": []
+    },
+    {
+      "time": 314.55000000003724,
+      "money": 264,
+      "served": 53,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 320.1500000000385,
+      "money": 269,
+      "served": 54,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 320.1500000000385,
+      "money": 269,
+      "served": 54,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 324.3500000000395,
+      "money": 271,
+      "served": 54,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": [
+        "milk",
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 324.3500000000395,
+      "money": 271,
+      "served": 54,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_ButterChurner",
+      "product": "milk",
+      "point": {
+        "x": 8.414999999999994,
+        "y": 2,
+        "z": -23
+      }
+    },
+    {
+      "time": 325.95000000003984,
+      "money": 271,
+      "served": 54,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_ButterChurner",
+      "inventory": []
+    },
+    {
+      "time": 325.95000000003984,
+      "money": 271,
+      "served": 54,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 328.7500000000405,
+      "money": 274,
+      "served": 54,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 328.7500000000405,
+      "money": 274,
+      "served": 54,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Machine_ButterChurner",
+      "product": "butter",
+      "point": {
+        "x": 1.2049999618530212,
+        "y": 2,
+        "z": -23
+      }
+    },
+    {
+      "time": 334.5500000000418,
+      "money": 274,
+      "served": 56,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Machine_ButterChurner",
+      "inventory": [
+        "butter",
+        "butter"
+      ]
+    },
+    {
+      "time": 334.5500000000418,
+      "money": 274,
+      "served": 56,
+      "type": "move",
+      "kind": "task",
+      "taskId": "butterOffering",
+      "product": "butter",
+      "point": {
+        "id": "butterOffering",
+        "name": "香膏祭祀区域",
+        "product": "butter",
+        "amount": 5,
+        "x": 75.195,
+        "z": -2.629999999999999,
+        "radius": 4,
+        "requires": [
+          "butter"
+        ],
+        "reward": 20,
+        "requiredForCompletion": true,
+        "delivered": 3,
+        "complete": false,
+        "available": true
+      }
+    },
+    {
+      "time": 338.1500000000426,
+      "money": 294,
+      "served": 57,
+      "type": "finished",
+      "mission": "task",
+      "taskId": "butterOffering",
+      "inventory": []
+    },
+    {
+      "time": 338.1500000000426,
+      "money": 294,
+      "served": 57,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 344.55000000004407,
+      "money": 334,
+      "served": 60,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 344.55000000004407,
+      "money": 334,
+      "served": 60,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 348.95000000004507,
+      "money": 368,
+      "served": 61,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 348.95000000004507,
+      "money": 368,
+      "served": 61,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 350.15000000004534,
+      "money": 368,
+      "served": 62,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": [
+        "milk",
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 350.15000000004534,
+      "money": 368,
+      "served": 62,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_Mozzarella",
+      "product": "milk",
+      "point": {
+        "x": 42.5325,
+        "y": 2,
+        "z": 21.739999999999995
+      }
+    },
+    {
+      "time": 352.35000000004584,
+      "money": 368,
+      "served": 62,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_Mozzarella",
+      "inventory": []
+    },
+    {
+      "time": 352.35000000004584,
+      "money": 368,
+      "served": 62,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 354.55000000004634,
+      "money": 376,
+      "served": 62,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 354.55000000004634,
+      "money": 376,
+      "served": 62,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 358.95000000004734,
+      "money": 396,
+      "served": 64,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 358.95000000004734,
+      "money": 396,
+      "served": 64,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 362.3500000000481,
+      "money": 404,
+      "served": 64,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 362.3500000000481,
+      "money": 404,
+      "served": 64,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 363.5500000000484,
+      "money": 404,
+      "served": 64,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": [
+        "milk",
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 363.5500000000484,
+      "money": 404,
+      "served": 64,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_Mozzarella",
+      "product": "milk",
+      "point": {
+        "x": 42.5325,
+        "y": 2,
+        "z": 21.739999999999995
+      }
+    },
+    {
+      "time": 365.7500000000489,
+      "money": 404,
+      "served": 65,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_Mozzarella",
+      "inventory": []
+    },
+    {
+      "time": 365.7500000000489,
+      "money": 404,
+      "served": 65,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 371.35000000005016,
+      "money": 426,
+      "served": 67,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 371.35000000005016,
+      "money": 426,
+      "served": 67,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 375.150000000051,
+      "money": 442,
+      "served": 67,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 375.150000000051,
+      "money": 442,
+      "served": 67,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Machine_Mozzarella",
+      "product": "mozzarella",
+      "point": {
+        "x": 49.74250003814697,
+        "y": 2,
+        "z": 21.739999999999995
+      }
+    },
+    {
+      "time": 377.7500000000516,
+      "money": 442,
+      "served": 67,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Machine_Mozzarella",
+      "inventory": [
+        "mozzarella",
+        "mozzarella",
+        "mozzarella"
+      ]
+    },
+    {
+      "time": 377.7500000000516,
+      "money": 442,
+      "served": 67,
+      "type": "move",
+      "kind": "task",
+      "taskId": "mozzarellaOffering",
+      "product": "mozzarella",
+      "point": {
+        "id": "mozzarellaOffering",
+        "name": "蜡烛祭祀区域",
+        "product": "mozzarella",
+        "amount": 5,
+        "x": 75.195,
+        "z": -25.93519730510106,
+        "radius": 4,
+        "requires": [
+          "mozzarella"
+        ],
+        "reward": 20,
+        "requiredForCompletion": true,
+        "delivered": 0,
+        "complete": false,
+        "available": true
+      }
+    },
+    {
+      "time": 380.55000000005225,
+      "money": 442,
+      "served": 68,
+      "type": "finished",
+      "mission": "task",
+      "taskId": "mozzarellaOffering",
+      "inventory": []
+    },
+    {
+      "time": 380.55000000005225,
+      "money": 442,
+      "served": 68,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 383.750000000053,
+      "money": 455,
+      "served": 68,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 383.750000000053,
+      "money": 455,
+      "served": 68,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 384.95000000005325,
+      "money": 455,
+      "served": 68,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": [
+        "milk",
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 384.95000000005325,
+      "money": 455,
+      "served": 68,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_Mozzarella",
+      "product": "milk",
+      "point": {
+        "x": 42.5325,
+        "y": 2,
+        "z": 21.739999999999995
+      }
+    },
+    {
+      "time": 387.15000000005375,
+      "money": 455,
+      "served": 69,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_Mozzarella",
+      "inventory": []
+    },
+    {
+      "time": 387.15000000005375,
+      "money": 455,
+      "served": 69,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 392.550000000055,
+      "money": 475,
+      "served": 70,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 392.550000000055,
+      "money": 475,
+      "served": 70,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Machine_Mozzarella",
+      "product": "mozzarella",
+      "point": {
+        "x": 49.74250003814697,
+        "y": 2,
+        "z": 21.739999999999995
+      }
+    },
+    {
+      "time": 399.1500000000565,
+      "money": 475,
+      "served": 71,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Machine_Mozzarella",
+      "inventory": []
+    },
+    {
+      "time": 399.1500000000565,
+      "money": 475,
+      "served": 71,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 402.55000000005725,
+      "money": 515,
+      "served": 72,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 402.55000000005725,
+      "money": 515,
+      "served": 72,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk2",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      }
+    },
+    {
+      "time": 406.95000000005825,
+      "money": 530,
+      "served": 73,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk2",
+      "inventory": []
+    },
+    {
+      "time": 406.95000000005825,
+      "money": 530,
+      "served": 73,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Animal_Cow",
+      "product": "milk",
+      "point": {
+        "x": 45.76177829685851,
+        "z": -27.54420882784116
+      }
+    },
+    {
+      "time": 411.1500000000592,
+      "money": 530,
+      "served": 74,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Animal_Cow",
+      "inventory": [
+        "milk",
+        "milk",
+        "milk"
+      ]
+    },
+    {
+      "time": 411.1500000000592,
+      "money": 530,
+      "served": 74,
+      "type": "move",
+      "kind": "deliver",
+      "station": "Machine_Mozzarella",
+      "product": "milk",
+      "point": {
+        "x": 42.5325,
+        "y": 2,
+        "z": 21.739999999999995
+      }
+    },
+    {
+      "time": 413.3500000000597,
+      "money": 530,
+      "served": 74,
+      "type": "finished",
+      "mission": "deliver",
+      "station": "Machine_Mozzarella",
+      "inventory": []
+    },
+    {
+      "time": 413.3500000000597,
+      "money": 530,
+      "served": 74,
+      "type": "move",
+      "kind": "cash",
+      "station": "CashierDesk",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      }
+    },
+    {
+      "time": 415.9500000000603,
+      "money": 545,
+      "served": 74,
+      "type": "finished",
+      "mission": "cash",
+      "station": "CashierDesk",
+      "inventory": []
+    },
+    {
+      "time": 415.9500000000603,
+      "money": 545,
+      "served": 74,
+      "type": "move",
+      "kind": "fetch",
+      "station": "Machine_Mozzarella",
+      "product": "mozzarella",
+      "point": {
+        "x": 49.74250003814697,
+        "y": 2,
+        "z": 21.739999999999995
+      }
+    },
+    {
+      "time": 425.35000000006244,
+      "money": 545,
+      "served": 75,
+      "type": "finished",
+      "mission": "fetch",
+      "station": "Machine_Mozzarella",
+      "inventory": [
+        "mozzarella",
+        "mozzarella"
+      ]
+    },
+    {
+      "time": 425.35000000006244,
+      "money": 545,
+      "served": 75,
+      "type": "move",
+      "kind": "task",
+      "taskId": "mozzarellaOffering",
+      "product": "mozzarella",
+      "point": {
+        "id": "mozzarellaOffering",
+        "name": "蜡烛祭祀区域",
+        "product": "mozzarella",
+        "amount": 5,
+        "x": 75.195,
+        "z": -25.93519730510106,
+        "radius": 4,
+        "requires": [
+          "mozzarella"
+        ],
+        "reward": 20,
+        "requiredForCompletion": true,
+        "delivered": 3,
+        "complete": false,
+        "available": true
+      }
+    },
+    {
+      "time": 427.850000000063,
+      "money": 565,
+      "served": 76,
+      "type": "complete",
+      "stages": [
+        "base",
+        "firstHarvest",
+        "tomatoShelf",
+        "secondHarvest",
+        "sauceMachine",
+        "sauce",
+        "area2",
+        "milk",
+        "milkSource",
+        "butterMachine",
+        "butter",
+        "mozzarellaMachine",
+        "mozzarella"
+      ],
+      "stats": {
+        "startingMoney": 20,
+        "initialCashCollected": 0,
+        "harvested": 44,
+        "stocked": 154,
+        "produced": 100,
+        "coinCollected": 755,
+        "upgradeSpent": 270,
+        "deliveryReward": 60
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "unlock",
+      "text": "已开放 棉田一",
+      "stage": 1,
+      "stageId": "firstHarvest",
+      "time": 2.499999999999999
+    },
+    {
+      "type": "unlock",
+      "text": "已开放 绷带架",
+      "stage": 2,
+      "stageId": "tomatoShelf",
+      "time": 7.099999999999983
+    },
+    {
+      "type": "sale",
+      "time": 23.350000000000197,
+      "amount": 10,
+      "customerId": "customer1",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "unlock",
+      "text": "已开放 棉田二",
+      "stage": 3,
+      "stageId": "secondHarvest",
+      "time": 26.750000000000245
+    },
+    {
+      "type": "sale",
+      "time": 27.500000000000256,
+      "amount": 10,
+      "customerId": "customer2",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 32.55000000000029,
+      "amount": 10,
+      "customerId": "customer3",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 37.350000000000016,
+      "amount": 10,
+      "customerId": "customer4",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "hire",
+      "text": "已招聘 左区收银员",
+      "jobId": "cashier",
+      "time": 37.550000000000004
+    },
+    {
+      "type": "sale",
+      "time": 44.14999999999963,
+      "amount": 10,
+      "customerId": "customer5",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 48.29999999999939,
+      "amount": 10,
+      "customerId": "customer6",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "unlock",
+      "text": "已开放 枕头机",
+      "stage": 4,
+      "stageId": "sauceMachine",
+      "time": 49.8999999999993
+    },
+    {
+      "type": "sale",
+      "time": 52.44999999999916,
+      "amount": 10,
+      "customerId": "customer7",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 56.59999999999892,
+      "amount": 10,
+      "customerId": "customer8",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 60.749999999998685,
+      "amount": 10,
+      "customerId": "customer9",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 64.89999999999846,
+      "amount": 10,
+      "customerId": "customer10",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 69.04999999999822,
+      "amount": 10,
+      "customerId": "customer11",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "unlock",
+      "text": "已开放 枕头架",
+      "stage": 5,
+      "stageId": "sauce",
+      "time": 69.4999999999982
+    },
+    {
+      "type": "sale",
+      "time": 72.899999999998,
+      "amount": 5,
+      "customerId": "customer12",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "hire",
+      "text": "已招聘 左区补货员",
+      "jobId": "shelver",
+      "time": 73.99999999999794
+    },
+    {
+      "type": "sale",
+      "time": 76.74999999999778,
+      "amount": 5,
+      "customerId": "customer13",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "unlock",
+      "text": "已开放 区域2",
+      "stage": 6,
+      "stageId": "area2",
+      "time": 77.79999999999772
+    },
+    {
+      "type": "sale",
+      "time": 80.89999999999755,
+      "amount": 10,
+      "customerId": "customer14",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 84.74999999999733,
+      "amount": 5,
+      "customerId": "customer15",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "unlock",
+      "text": "已开放 树脂架",
+      "stage": 7,
+      "stageId": "milk",
+      "time": 86.44999999999723
+    },
+    {
+      "type": "sale",
+      "time": 96.79999999999664,
+      "amount": 5,
+      "customerId": "customer18",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "unlock",
+      "text": "已开放 树脂",
+      "stage": 8,
+      "stageId": "milkSource",
+      "time": 104.99999999999618
+    },
+    {
+      "type": "sale",
+      "time": 110.79999999999585,
+      "amount": 5,
+      "customerId": "customer17",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 0
+        },
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 114.69999999999563,
+      "amount": 8,
+      "customerId": "customer21",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 118.84999999999539,
+      "amount": 10,
+      "customerId": "customer20",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 0
+        },
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 122.69999999999517,
+      "amount": 5,
+      "customerId": "customer22",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 126.29999999999497,
+      "amount": 8,
+      "customerId": "customer23",
+      "group": "right",
+      "mixed": false,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "milk",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "hire",
+      "text": "已招聘 右区收银员",
+      "jobId": "cashierRight",
+      "time": 126.84999999999494
+    },
+    {
+      "type": "sale",
+      "time": 134.94999999999644,
+      "amount": 5,
+      "customerId": "customer26",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 135.39999999999654,
+      "amount": 8,
+      "customerId": "customer24",
+      "group": "right",
+      "mixed": false,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "milk",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 138.7999999999973,
+      "amount": 5,
+      "customerId": "customer28",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 139.1499999999974,
+      "amount": 8,
+      "customerId": "customer29",
+      "group": "right",
+      "mixed": false,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "milk",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "unlock",
+      "text": "已开放 香膏机",
+      "stage": 9,
+      "stageId": "butterMachine",
+      "time": 142.2999999999981
+    },
+    {
+      "type": "sale",
+      "time": 142.94999999999825,
+      "amount": 13,
+      "customerId": "customer25",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 1
+        },
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 149.99999999999986,
+      "amount": 10,
+      "customerId": "customer27",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        },
+        {
+          "product": "sauce",
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "type": "unlock",
+      "text": "已开放 香膏架",
+      "stage": 10,
+      "stageId": "butter",
+      "time": 153.90000000000074
+    },
+    {
+      "type": "sale",
+      "time": 160.7500000000023,
+      "amount": 5,
+      "customerId": "customer35",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "hire",
+      "text": "已招聘 右区补货员",
+      "jobId": "shelverRight",
+      "time": 163.50000000000293
+    },
+    {
+      "type": "sale",
+      "time": 164.60000000000318,
+      "amount": 5,
+      "customerId": "customer36",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 168.45000000000405,
+      "amount": 5,
+      "customerId": "customer32",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 0
+        },
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "unlock",
+      "text": "已开放 蜡烛机",
+      "stage": 11,
+      "stageId": "mozzarellaMachine",
+      "time": 174.8500000000055
+    },
+    {
+      "type": "sale",
+      "time": 185.15000000000785,
+      "amount": 24,
+      "customerId": "customer37",
+      "group": "right",
+      "mixed": false,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "milk",
+          "quantity": 0
+        },
+        {
+          "product": "butter",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 192.75000000000958,
+      "amount": 10,
+      "customerId": "customer39",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        },
+        {
+          "product": "sauce",
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 196.90000000001052,
+      "amount": 10,
+      "customerId": "customer41",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 0
+        },
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 200.7500000000114,
+      "amount": 5,
+      "customerId": "customer42",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 0
+        },
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 205.2000000000124,
+      "amount": 18,
+      "customerId": "customer40",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        },
+        {
+          "product": "sauce",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 208.55000000001317,
+      "amount": 16,
+      "customerId": "customer38",
+      "group": "right",
+      "mixed": false,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "milk",
+          "quantity": 2
+        },
+        {
+          "product": "butter",
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "type": "unlock",
+      "text": "已开放 蜡烛架",
+      "stage": 12,
+      "stageId": "mozzarella",
+      "time": 213.15000000001422
+    },
+    {
+      "type": "sale",
+      "time": 225.25000000001697,
+      "amount": 13,
+      "customerId": "customer43",
+      "group": "right",
+      "mixed": true,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "milk",
+          "quantity": 1
+        },
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 226.00000000001714,
+      "amount": 16,
+      "customerId": "customer45",
+      "group": "left",
+      "mixed": true,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 1
+        },
+        {
+          "product": "milk",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 230.15000000001808,
+      "amount": 13,
+      "customerId": "customer44",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 1
+        },
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 234.00000000001896,
+      "amount": 5,
+      "customerId": "customer47",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 238.1500000000199,
+      "amount": 10,
+      "customerId": "customer46",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 0
+        },
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 242.00000000002078,
+      "amount": 5,
+      "customerId": "customer51",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 245.85000000002165,
+      "amount": 5,
+      "customerId": "customer52",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 248.7000000000223,
+      "amount": 21,
+      "customerId": "customer49",
+      "group": "right",
+      "mixed": true,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "milk",
+          "quantity": 2
+        },
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 253.70000000002344,
+      "amount": 5,
+      "customerId": "customer55",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 262.3500000000254,
+      "amount": 10,
+      "customerId": "customer58",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "delivery-task-complete",
+      "text": "已完成 树脂祭祀区域",
+      "taskId": "milkOffering",
+      "reward": 20,
+      "to": {
+        "id": "task:milkOffering",
+        "name": "树脂祭祀区域",
+        "product": "milk",
+        "amount": 5,
+        "x": 75.195,
+        "z": 20.675197305101058,
+        "radius": 4,
+        "requires": [
+          "milkSource"
+        ],
+        "reward": 20,
+        "requiredForCompletion": true
+      },
+      "time": 264.7500000000259
+    },
+    {
+      "type": "sale",
+      "time": 269.80000000002707,
+      "amount": 10,
+      "customerId": "customer54",
+      "group": "left",
+      "mixed": true,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        },
+        {
+          "product": "butter",
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 270.7000000000273,
+      "amount": 16,
+      "customerId": "customer50",
+      "group": "right",
+      "mixed": true,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "milk",
+          "quantity": 2
+        },
+        {
+          "product": "sauce",
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 286.95000000003097,
+      "amount": 10,
+      "customerId": "customer59",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        },
+        {
+          "product": "sauce",
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 291.1000000000319,
+      "amount": 10,
+      "customerId": "customer56",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        },
+        {
+          "product": "sauce",
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 295.25000000003286,
+      "amount": 10,
+      "customerId": "customer63",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 298.4500000000336,
+      "amount": 12,
+      "customerId": "customer62",
+      "group": "right",
+      "mixed": false,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "mozzarella",
+          "quantity": 0
+        },
+        {
+          "product": "butter",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 307.7000000000357,
+      "amount": 5,
+      "customerId": "customer61",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        },
+        {
+          "product": "sauce",
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 319.90000000003846,
+      "amount": 5,
+      "customerId": "customer70",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 331.8500000000412,
+      "amount": 5,
+      "customerId": "customer69",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        },
+        {
+          "product": "sauce",
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 333.2500000000415,
+      "amount": 16,
+      "customerId": "customer68",
+      "group": "right",
+      "mixed": false,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "butter",
+          "quantity": 0
+        },
+        {
+          "product": "milk",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 337.40000000004244,
+      "amount": 16,
+      "customerId": "customer71",
+      "group": "right",
+      "mixed": false,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "milk",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "delivery-task-complete",
+      "text": "已完成 香膏祭祀区域",
+      "taskId": "butterOffering",
+      "reward": 20,
+      "to": {
+        "id": "task:butterOffering",
+        "name": "香膏祭祀区域",
+        "product": "butter",
+        "amount": 5,
+        "x": 75.195,
+        "z": -2.629999999999999,
+        "radius": 4,
+        "requires": [
+          "butter"
+        ],
+        "reward": 20,
+        "requiredForCompletion": true
+      },
+      "time": 338.0000000000426
+    },
+    {
+      "type": "sale",
+      "time": 339.20000000004285,
+      "amount": 8,
+      "customerId": "customer65",
+      "group": "left",
+      "mixed": true,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 0
+        },
+        {
+          "product": "milk",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 343.25000000004377,
+      "amount": 5,
+      "customerId": "customer74",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 344.40000000004403,
+      "amount": 24,
+      "customerId": "customer75",
+      "group": "right",
+      "mixed": false,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "butter",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 348.90000000004505,
+      "amount": 8,
+      "customerId": "customer76",
+      "group": "right",
+      "mixed": false,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "milk",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 350.0000000000453,
+      "amount": 10,
+      "customerId": "customer72",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        },
+        {
+          "product": "sauce",
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 355.10000000004646,
+      "amount": 10,
+      "customerId": "customer78",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 355.90000000004665,
+      "amount": 8,
+      "customerId": "customer79",
+      "group": "right",
+      "mixed": false,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "milk",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 364.5500000000486,
+      "amount": 10,
+      "customerId": "customer82",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 366.00000000004894,
+      "amount": 16,
+      "customerId": "customer81",
+      "group": "right",
+      "mixed": false,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "milk",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 369.7500000000498,
+      "amount": 12,
+      "customerId": "customer77",
+      "group": "left",
+      "mixed": true,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 0
+        },
+        {
+          "product": "butter",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 379.400000000052,
+      "amount": 13,
+      "customerId": "customer84",
+      "group": "right",
+      "mixed": true,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "milk",
+          "quantity": 1
+        },
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 386.70000000005365,
+      "amount": 10,
+      "customerId": "customer83",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        },
+        {
+          "product": "sauce",
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 390.8500000000546,
+      "amount": 10,
+      "customerId": "customer85",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 0
+        },
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 397.4500000000561,
+      "amount": 40,
+      "customerId": "customer87",
+      "group": "right",
+      "mixed": true,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "mozzarella",
+          "quantity": 2
+        },
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 401.450000000057,
+      "amount": 5,
+      "customerId": "customer86",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 1
+        },
+        {
+          "product": "sauce",
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 405.60000000005795,
+      "amount": 10,
+      "customerId": "customer90",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "tomato",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 408.1000000000585,
+      "amount": 15,
+      "customerId": "customer93",
+      "group": "right",
+      "mixed": false,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "mozzarella",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 416.15000000006034,
+      "amount": 5,
+      "customerId": "customer91",
+      "group": "left",
+      "mixed": false,
+      "cashier": "CashierDesk2",
+      "demand": [
+        {
+          "product": "sauce",
+          "quantity": 0
+        },
+        {
+          "product": "tomato",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "type": "sale",
+      "time": 427.4500000000629,
+      "amount": 15,
+      "customerId": "customer89",
+      "group": "right",
+      "mixed": true,
+      "cashier": "CashierDesk",
+      "demand": [
+        {
+          "product": "mozzarella",
+          "quantity": 1
+        },
+        {
+          "product": "sauce",
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "type": "delivery-task-complete",
+      "text": "已完成 蜡烛祭祀区域",
+      "taskId": "mozzarellaOffering",
+      "reward": 20,
+      "to": {
+        "id": "task:mozzarellaOffering",
+        "name": "蜡烛祭祀区域",
+        "product": "mozzarella",
+        "amount": 5,
+        "x": 75.195,
+        "z": -25.93519730510106,
+        "radius": 4,
+        "requires": [
+          "mozzarella"
+        ],
+        "reward": 20,
+        "requiredForCompletion": true
+      },
+      "time": 427.850000000063
+    },
+    {
+      "type": "complete",
+      "text": "文兄关1补给目标全部完成！",
+      "time": 427.850000000063
+    }
+  ]
+}

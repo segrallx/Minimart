@@ -46,7 +46,10 @@ export class CustomerAI {
       initialSlot?.initialPosition ||
       points[Math.floor(game._random() * points.length)];
 
-    const spacing = game.config.customerSpawnMinDistance;
+    const spacing = Math.max(
+      game.config.customerSpawnMinDistance || 0,
+      game.config.customerMinDistance || 0,
+    );
 
     if (
       Number.isFinite(spacing) &&
@@ -765,7 +768,7 @@ export class CustomerAI {
     game._go(customer, customer.shelfApproachPoint);
   }
 
-  /** 为剩余需求选择原货架；槽满时允许重叠取位，缺货架才等待，买齐后转去结账。 */
+  /** 为剩余需求选货架；显式净距关卡槽满时等待，原版仍保留原生随机复用规则。 */
   selectShelf(customer: Customer): void {
     const game = this.game;
 
@@ -777,7 +780,7 @@ export class CustomerAI {
     const nativeProcedural = game.levelDefinition.customerDemand?.mode === 'procedural';
     const requestedDemand = nativeProcedural ? remaining.slice(0, 1) : remaining;
 
-    const shelves = game.state.stations.filter(
+    let shelves = game.state.stations.filter(
       /** 筛选已开放且满足剩余需求的货架；原槽位全满仍允许随机共享。 */ (station: Station) =>
         station.active &&
         station.kind === 'shelf' &&
@@ -788,7 +791,22 @@ export class CustomerAI {
         station.customerSlots.length > 0,
     );
 
+    if (game.config.customerMinDistance > 0)
+      shelves = shelves.filter(
+        /** 开启净距的策划关不能把多位顾客指向同一取货槽，满架时在当前位置等空位。 */
+        (station) =>
+          station.customerSlots.some(
+            /** 空槽只考虑当前顾客之外的预约，允许本人继续本轮采购。 */ (_slot, index) =>
+              game._shelfSlotFree(station, index, customer.id),
+          ),
+      );
+
     if (!shelves.length) {
+      if (game.config.customerMinDistance > 0) {
+        game._releaseShelf(customer);
+        customer.target = null;
+      }
+
       const unlocked = game.state.stations.some(
         /** 判断是否已有匹配货架，以区分等待空位与等待解锁。 */ (station: Station) =>
           station.active &&
@@ -1087,6 +1105,24 @@ export class CustomerAI {
     for (const customer of game.state.customers) {
       customer.moving = !!customer.path?.length;
 
+      if (
+        game.config.customerMinDistance > 0 &&
+        customer.phase === 'browse' &&
+        customer.shelf &&
+        game.state.customers.some(
+          /** 旧档重复预约由后登记者重新取空槽，不挪动既有角色或丢弃已购商品。 */
+          (other) =>
+            other !== customer &&
+            game.state.customers.indexOf(other) < game.state.customers.indexOf(customer) &&
+            other.shelf === customer.shelf &&
+            other.shelfSlot === customer.shelfSlot &&
+            ['browse', 'waiting', 'checkout-wait'].includes(other.phase),
+        )
+      ) {
+        game._releaseShelf(customer);
+        game._selectShelf(customer);
+      }
+
       if (customer.phase === 'entering') {
         customer.entryDelay = Math.max(0, customer.entryDelay - dt);
 
@@ -1126,6 +1162,16 @@ export class CustomerAI {
           game._queue(customer);
         }
 
+        continue;
+      }
+
+      if (
+        customer.phase === 'exit' &&
+        game.config.customerExitRadius > 0 &&
+        distance(customer, game._exitPoint(customer)) <= game.config.customerExitRadius
+      ) {
+        // 显式出口触发区只供策划关使用，顾客走出店门后即可离场，不在同一终点像素互相围堵。
+        customer.remove = true;
         continue;
       }
 

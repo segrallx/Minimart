@@ -16,6 +16,7 @@ const NAVIGATION_NEIGHBORS = [
 /** 独立于引擎的平面网格导航与设施避障近似。 */
 export class Navigation {
   game: SimulationContext;
+  private routingCustomer: any = null;
 
   /** 接入共享模拟状态，用可测试的平面导航处理移动和避障。 */
   constructor(game: SimulationContext) {
@@ -45,6 +46,18 @@ export class Navigation {
     const { minX, maxX, minZ, maxZ } = game.levelDefinition.navigation.bounds;
 
     if (x < minX + r || x > maxX - r || z < minZ + r || z > maxZ - r) return false;
+
+    if (
+      this.routingCustomer &&
+      game.state.customers.some(
+        /** 临时顾客重寻路只加入其他顾客占地，不污染设施导航或原版角色。 */
+        (other) =>
+          other !== this.routingCustomer &&
+          !other.remove &&
+          Math.hypot(x - other.x, z - other.z) < game.config.customerMinDistance - 1e-7,
+      )
+    )
+      return false;
 
     for (const o of game.obstacles) {
       const cx = clamp(x, o.x1, o.x2),
@@ -198,7 +211,7 @@ export class Navigation {
       gid = key(g),
       cacheKey = `${radius}:${start.x}:${start.z}:${goal.x}:${goal.z}`;
 
-    if (game._navCache.has(cacheKey))
+    if (!this.routingCustomer && game._navCache.has(cacheKey))
       return escape.concat(
         game._navCache
           .get(cacheKey)
@@ -279,9 +292,10 @@ export class Navigation {
 
     if (game._clearLine(path[path.length - 1] ?? start, goal, radius)) path.push(goal);
 
-    game._navCache.set(cacheKey, path);
+    // 顾客位置随帧变化，临时绕行路线不得读取或写入只按静态布局索引的共享缓存。
+    if (!this.routingCustomer) game._navCache.set(cacheKey, path);
 
-    if (game._navCache.size > 600) game._navCache.clear();
+    if (!this.routingCustomer && game._navCache.size > 600) game._navCache.clear();
 
     return escape.concat(
       path.map(/** 复制新路径路点，避免调用方移动过程污染缓存。 */ (p) => ({ ...p })),
@@ -323,6 +337,12 @@ export class Navigation {
     navigationRadius: number = a.navigationRadius ?? this.game.config.radius,
   ) {
     const game = this.game;
+
+    if (
+      this.routingCustomer &&
+      !this.customerSegmentClear(a, b, this.routingCustomer, game.config.customerMinDistance)
+    )
+      return false;
 
     const r = navigationRadius,
       rr = r * r - 1e-7;
@@ -419,9 +439,190 @@ export class Navigation {
     actor.path = game.findPath(actor, target);
   }
 
+  /** 检查路线对其他顾客的完整扫掠线；既有交叠只允许逐步扩大距离，绝不推开旁人。 */
+  private customerSegmentClear(start: Point, next: Point, actor: any, spacing: number): boolean {
+    const dx = next.x - start.x;
+    const dz = next.z - start.z;
+    const lengthSquared = dx * dx + dz * dz;
+
+    for (const other of this.game.state.customers) {
+      if (other === actor || other.remove) continue;
+
+      const startSquared = (start.x - other.x) ** 2 + (start.z - other.z) ** 2;
+      const endSquared = (next.x - other.x) ** 2 + (next.z - other.z) ** 2;
+
+      const projection = lengthSquared
+        ? clamp(((other.x - start.x) * dx + (other.z - start.z) * dz) / lengthSquared, 0, 1)
+        : 0;
+
+      const nearestSquared =
+        (start.x + dx * projection - other.x) ** 2 + (start.z + dz * projection - other.z) ** 2;
+
+      if (startSquared < spacing * spacing - 1e-7) {
+        if (nearestSquared < startSquared - 1e-7 || endSquared <= startSquared + 1e-7) return false;
+      } else if (nearestSquared < spacing * spacing - 1e-7) return false;
+    }
+
+    return true;
+  }
+
+  /** 临时按真实顾客圆形占地重建原目标路线，搜索结束恢复，不改变预约或其他角色导航。 */
+  private repathAroundCustomers(actor: any): void {
+    const goal = actor.path?.at(-1);
+
+    if (!goal) return;
+
+    this.routingCustomer = actor;
+
+    try {
+      const path = this.game.findPath(actor, goal);
+
+      if (path.length && distance(path.at(-1), goal) < 1e-6) actor.path = path;
+    } finally {
+      this.routingCustomer = null;
+    }
+  }
+
+  /** 在原路点附近连续侧行避让；双方优先向各自右侧绕开，对向行走不会互相停在中心线。 */
+  private customerStep(actor: any, toward: Point, length: number, spacing: number): boolean {
+    const dx = toward.x - actor.x;
+    const dz = toward.z - actor.z;
+    const heading = Math.atan2(dz, dx);
+    const angles = [0, -Math.PI / 6, Math.PI / 6, -Math.PI / 3, Math.PI / 3];
+
+    angles.push(-Math.PI / 2, Math.PI / 2, (-2 * Math.PI) / 3, (2 * Math.PI) / 3, Math.PI);
+
+    let selected: Point | null = null;
+    let bestScore = Infinity;
+
+    for (const [index, angle] of angles.entries()) {
+      const next = {
+        x: actor.x + Math.cos(heading + angle) * length,
+        z: actor.z + Math.sin(heading + angle) * length,
+      };
+
+      if (
+        !this.game._clearLine(actor, next) ||
+        !this.customerSegmentClear(actor, next, actor, spacing)
+      )
+        continue;
+
+      const score = distance(next, toward) + Math.abs(angle) * 0.05 + index * 1e-5;
+
+      if (score < bestScore) {
+        bestScore = score;
+        selected = next;
+      }
+    }
+
+    if (!selected) return false;
+
+    actor.yaw = Math.atan2(selected.x - actor.x, selected.z - actor.z);
+    actor.x = selected.x;
+    actor.z = selected.z;
+
+    return true;
+  }
+
+  /** 只为显式开启净距的顾客拆分移动；静止、购物、收银及离店者均保留真实占地。 */
+  private walkSpacedCustomer(actor: any, dt: number, speed: number, spacing: number): boolean {
+    let remaining = Math.max(0, dt * speed);
+    let moved = false;
+
+    actor.customerRepathElapsed = (actor.customerRepathElapsed || 0) + dt;
+
+    if (
+      actor.customerRepathElapsed >= 0.5 &&
+      actor.path?.length > 1 &&
+      this.game.state.customers.some(
+        /** 旧拐点被购物或排队者长期占住时，不能只在净距圆边缘反复侧移。 */
+        (other) => other !== actor && !other.remove && distance(actor.path[0], other) < spacing,
+      )
+    ) {
+      actor.customerRepathElapsed = 0;
+      this.repathAroundCustomers(actor);
+    }
+
+    while (remaining > 1e-8) {
+      const overlap = this.game.state.customers.find(
+        /** 已存在的旧档重叠按角色自身步速疏开，检查包括尚未移动的角色。 */
+        (other) => other !== actor && !other.remove && distance(actor, other) < spacing - 1e-6,
+      );
+
+      if (overlap) {
+        const dx = actor.x - overlap.x;
+        const dz = actor.z - overlap.z;
+        const exact = Math.hypot(dx, dz) < 1e-7;
+
+        const away = {
+          x: actor.x + (exact ? (String(actor.id) < String(overlap.id) ? -1 : 1) : dx),
+          z: actor.z + (exact ? 0 : dz),
+        };
+
+        const length = Math.min(0.5, remaining);
+
+        if (!this.customerStep(actor, away, length, spacing)) break;
+
+        remaining -= length;
+        moved = true;
+        continue;
+      }
+
+      if (!actor.path?.length) break;
+
+      // 侧行后视线可能已越过原静态拐点；跳过可直连的中间点，避免绕着被顾客占住的旧拐点打转。
+      while (
+        actor.path.length > 1 &&
+        this.game._clearLine(actor, actor.path[1]) &&
+        this.customerSegmentClear(actor, actor.path[1], actor, spacing)
+      )
+        actor.path.shift();
+
+      const point = actor.path[0];
+      const d = distance(actor, point);
+
+      if (d < 1e-8) {
+        actor.path.shift();
+        continue;
+      }
+
+      if (!this.game._clearLine(actor, point)) {
+        const goal = actor.path[actor.path.length - 1];
+
+        actor.path = this.game.findPath(actor, goal);
+
+        if (!actor.path.length || !this.game._clearLine(actor, actor.path[0])) break;
+
+        continue;
+      }
+
+      const length = Math.min(0.5, d, remaining);
+
+      if (!this.customerStep(actor, point, length, spacing)) break;
+
+      remaining -= length;
+      moved = true;
+
+      if (distance(actor, point) < 1e-8) actor.path.shift();
+    }
+
+    actor.moving = moved;
+
+    return (
+      !actor.path?.length &&
+      !this.game.state.customers.some(
+        /** 尚未恢复净距时不能触发取货或收银到站，下一帧继续正常步行脱离。 */
+        (other) => other !== actor && !other.remove && distance(actor, other) < spacing - 1e-6,
+      )
+    );
+  }
+
   /** 按速度消耗本帧路程并精确经过路点；路线受新障碍阻断时重新寻路。 */
   walk(actor: any, dt: number, speed: number) {
     const game = this.game;
+
+    if (game.config.customerMinDistance > 0 && game.state.customers.includes(actor))
+      return this.walkSpacedCustomer(actor, dt, speed, game.config.customerMinDistance);
 
     if (!actor.path?.length) return true;
 

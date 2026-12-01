@@ -75,7 +75,12 @@ test(
     assert.equal(game.unlock('tomatoShelf'), true);
     assert.equal(game.state.money, 0, '依次建设首产出和首架正好花完开局本金');
     game._updateCustomerPopulation();
-    assert.equal(game.state.customers.length, 1, '首架开业只激活一位顾客，第二位随第二棉田开放');
+
+    assert.equal(
+      game.state.customers.length,
+      1,
+      '首架只立即出现一位，翻倍的第二名额等待入口净距释放',
+    );
 
     assert(
       game.state.customers.every(
@@ -107,14 +112,14 @@ test(
 
     openThrough(game, 'secondHarvest');
 
-    for (let frame = 0; frame < 30; frame++) game.update(0.05);
+    for (let frame = 0; frame < 150; frame++) game.update(0.05);
 
     assert.equal(
       game.state.customers.filter(
-        /** 第二棉田扩展到两位左区顾客，入口拥挤时按间距规则稍后补位。 */
+        /** 第二棉田扩展到四位左区顾客，入口拥挤时按间距规则稍后补位。 */
         (customer) => customer.phase !== 'exit' && !customer.remove,
       ).length,
-      2,
+      4,
     );
 
     openThrough(game, 'area2');

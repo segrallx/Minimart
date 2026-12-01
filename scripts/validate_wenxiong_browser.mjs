@@ -90,6 +90,9 @@ try {
         openingOrders: game.levelDefinition.customerDemand.openingOrders,
         activationSlots: game.levelDefinition.customerActivationSlots,
         customerSpawnMinDistance: game.config.customerSpawnMinDistance,
+        customerMinDistance: game.config.customerMinDistance,
+        customerExitRadius: game.config.customerExitRadius,
+        maxCustomers: game.config.maxCustomers,
         stages: game.levelDefinition.stages.map(
           /** 直接记录实际经营层的前置，不能只看基础 JSON。 */
           (stage) => ({
@@ -113,7 +116,7 @@ try {
 
   assert.equal(initial.scene, 'wenxiong1');
   assert.equal(initial.money, 20);
-  assert.equal(initial.customerSpawnMinDistance, 3);
+  assert.equal(initial.customerSpawnMinDistance, 4.2);
 
   assert.deepEqual(
     initial.jobs.map(/** 四岗位按穿插顺序保留各自分区身份。 */ (job) => job.id),
@@ -129,12 +132,15 @@ try {
 
   assert.deepEqual(
     initial.activationSlots.map(
-      /** 首架只激活一位左客，第二田再加入一位，右区等待树脂完整供应链。 */ (slot) => slot.stage,
+      /** 首架三客错峰、二田补至四客；右区双客等待完整供应链。 */ (slot) => slot.stage,
     ),
-    ['tomatoShelf', 'secondHarvest', 'milkSource'],
+    ['tomatoShelf', 'secondHarvest', 'milkSource', 'tomatoShelf', 'tomatoShelf', 'milkSource'],
   );
 
   assert.equal(initial.hiddenMarkers, true);
+  assert.equal(initial.customerMinDistance, 4.2);
+  assert.equal(initial.customerExitRadius, 4.2);
+  assert.equal(initial.maxCustomers, 6);
   assert.equal(initial.shelfPoints.length, 3);
   assert.equal(initial.queuePoints.length, 3);
 
@@ -226,6 +232,8 @@ try {
       window.__localDriver = new ((0, eval)(`(${driverSource})`))();
       window.__localSales = [];
       window.__localOpening = {};
+      window.__localMinDistance = Infinity;
+      window.__localPadEvents = [];
       const original = game.onEvent;
 
       game.onEvent =
@@ -238,6 +246,12 @@ try {
               group: event.from.customerGroupId,
               cashier: event.to.id,
             });
+
+          if (['unlock', 'hire'].includes(event.type))
+            window.__localPadEvents.push({
+              key: event.type === 'hire' ? `job:${event.jobId}` : event.stageId,
+              time: event.time,
+            });
         };
     },
     WenxiongFlowDriver.toString(),
@@ -245,6 +259,7 @@ try {
 
   let result;
   let restored = false;
+  let openingFrameCaptured = false;
 
   for (let batch = 0; batch < 240; batch++) {
     result = await page.evaluate(
@@ -257,6 +272,19 @@ try {
         for (let step = 0; step < 250 && !driver.done; step++) {
           driver.update(game, 0.05);
           game.update(0.05);
+
+          for (let index = 0; index < game.state.customers.length; index++) {
+            const customer = game.state.customers[index];
+
+            for (const other of game.state.customers.slice(index + 1)) {
+              const distance = Math.hypot(customer.x - other.x, customer.z - other.z);
+
+              window.__localMinDistance = Math.min(window.__localMinDistance, distance);
+
+              if (distance < game.config.customerMinDistance - 1e-6)
+                throw new Error(`顾客重叠：${customer.id}/${other.id} 净距${distance}`);
+            }
+          }
 
           for (const customer of game.state.customers)
             if (customer.authoredDemandId?.startsWith('opening-'))
@@ -288,6 +316,7 @@ try {
           time: game.state.time,
           money: game.state.money,
           served: game.state.served,
+          customerCount: game.state.customers.length,
           unlocked: [...game.state.unlockedStages],
           hired: [...game.state.hired],
           workers: game.state.workers.map(
@@ -301,9 +330,20 @@ try {
             (task) => ({ id: task.id, delivered: task.delivered }),
           ),
           history: driver.history.slice(-3),
+          minimumDistance: window.__localMinDistance,
+          padEvents: window.__localPadEvents,
         };
       },
     );
+
+    if (
+      !openingFrameCaptured &&
+      result.customerCount >= 3 &&
+      !result.unlocked.includes('secondHarvest')
+    ) {
+      await page.screenshot({ path: path.join(output, 'local-html-opening-three.png') });
+      openingFrameCaptured = true;
+    }
 
     if (!restored && result.unlocked.includes('milk')) {
       const reload = await page.evaluate(
