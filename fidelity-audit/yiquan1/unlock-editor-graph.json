@@ -1,0 +1,825 @@
+{
+  "data": {
+    "authoringComponentIndex": 0,
+    "authoringNodeUuid": "3e0RdAMNhM6bvnbtdvehuq",
+    "authoringUuid": "5fqEsSp1pD+pBQ0bxVzHTY",
+    "datasetRoot": "mm/yiquan1",
+    "editable": true,
+    "initialUnlockedStages": [
+      "base"
+    ],
+    "layout": {
+      "positions": {}
+    },
+    "levelId": "minimart-yiquan1-v1",
+    "metadata": {
+      "cameraEvents": [
+        {
+          "key": "base",
+          "targets": []
+        },
+        {
+          "key": "cotton",
+          "targets": []
+        },
+        {
+          "key": "loom1",
+          "targets": []
+        },
+        {
+          "key": "gauzeShelf",
+          "targets": []
+        },
+        {
+          "key": "pillowMachine",
+          "targets": []
+        },
+        {
+          "key": "pillowShelf",
+          "targets": []
+        },
+        {
+          "key": "area2",
+          "targets": []
+        },
+        {
+          "key": "resin1",
+          "targets": []
+        },
+        {
+          "key": "resinShelf",
+          "targets": []
+        },
+        {
+          "key": "balmMachine",
+          "targets": []
+        },
+        {
+          "key": "balmShelf",
+          "targets": []
+        },
+        {
+          "key": "candleMachine",
+          "targets": []
+        },
+        {
+          "key": "candleShelf",
+          "targets": []
+        },
+        {
+          "key": "loom2",
+          "targets": []
+        },
+        {
+          "key": "resin2",
+          "targets": []
+        },
+        {
+          "key": "resin3",
+          "targets": []
+        },
+        {
+          "key": "job:lowerCashier",
+          "targets": []
+        },
+        {
+          "key": "job:upperCashier",
+          "targets": []
+        },
+        {
+          "key": "job:feeder",
+          "targets": []
+        },
+        {
+          "key": "job:shelver",
+          "targets": []
+        }
+      ],
+      "completionAllPads": false,
+      "completionStageId": "candleShelf",
+      "customerSlots": [
+        {
+          "id": "lowerGuest1",
+          "stage": "gauzeShelf"
+        },
+        {
+          "id": "lowerGuest2",
+          "stage": "pillowShelf"
+        },
+        {
+          "id": "upperGuest1",
+          "stage": "resinShelf"
+        },
+        {
+          "id": "upperGuest2",
+          "stage": "balmShelf"
+        }
+      ],
+      "facilities": [
+        {
+          "id": "Cotton1",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "Cotton2",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "Cotton3",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "Cotton4",
+          "kind": "plant",
+          "product": "wheat"
+        },
+        {
+          "id": "Loom1",
+          "kind": "machine",
+          "product": "flour",
+          "recipe": {
+            "wheat": 1
+          }
+        },
+        {
+          "id": "Loom2",
+          "kind": "machine",
+          "product": "flour",
+          "recipe": {
+            "wheat": 1
+          }
+        },
+        {
+          "id": "GauzeShelf",
+          "kind": "shelf",
+          "product": "flour"
+        },
+        {
+          "id": "PillowMachine",
+          "kind": "machine",
+          "product": "sauce",
+          "recipe": {
+            "flour": 1
+          }
+        },
+        {
+          "id": "PillowShelf",
+          "kind": "shelf",
+          "product": "sauce"
+        },
+        {
+          "id": "Resin1",
+          "kind": "animal",
+          "product": "milk",
+          "recipe": {}
+        },
+        {
+          "id": "Resin2",
+          "kind": "animal",
+          "product": "milk",
+          "recipe": {}
+        },
+        {
+          "id": "Resin3",
+          "kind": "animal",
+          "product": "milk",
+          "recipe": {}
+        },
+        {
+          "id": "ResinShelf",
+          "kind": "shelf",
+          "product": "milk"
+        },
+        {
+          "id": "BalmMachine",
+          "kind": "machine",
+          "product": "butter",
+          "recipe": {
+            "milk": 1
+          }
+        },
+        {
+          "id": "BalmShelf",
+          "kind": "shelf",
+          "product": "butter"
+        },
+        {
+          "id": "CandleMachine",
+          "kind": "machine",
+          "product": "mozzarella",
+          "recipe": {
+            "milk": 1
+          }
+        },
+        {
+          "id": "CandleShelf",
+          "kind": "shelf",
+          "product": "mozzarella"
+        },
+        {
+          "id": "AltarCashier",
+          "kind": "cashier",
+          "product": null
+        },
+        {
+          "id": "UpperCashier",
+          "kind": "cashier",
+          "product": null
+        }
+      ],
+      "landmarks": [
+        "nextMart"
+      ],
+      "notes": [
+        "本关可编辑建设与招聘关系；提交任务参与前置图，任务内容请在原生 Inspector 编辑。"
+      ],
+      "originalPads": [
+        {
+          "all": [],
+          "any": [],
+          "key": "base"
+        },
+        {
+          "all": [
+            "base"
+          ],
+          "any": [],
+          "key": "cotton"
+        },
+        {
+          "all": [
+            "cotton"
+          ],
+          "any": [],
+          "key": "loom1"
+        },
+        {
+          "all": [
+            "loom1"
+          ],
+          "any": [],
+          "key": "gauzeShelf"
+        },
+        {
+          "all": [
+            "gauzeShelf"
+          ],
+          "any": [],
+          "key": "pillowMachine"
+        },
+        {
+          "all": [
+            "pillowMachine"
+          ],
+          "any": [],
+          "key": "pillowShelf"
+        },
+        {
+          "all": [
+            "pillowShelf"
+          ],
+          "any": [],
+          "key": "area2"
+        },
+        {
+          "all": [
+            "area2"
+          ],
+          "any": [],
+          "key": "resin1"
+        },
+        {
+          "all": [
+            "resin1"
+          ],
+          "any": [],
+          "key": "resinShelf"
+        },
+        {
+          "all": [
+            "resinShelf"
+          ],
+          "any": [],
+          "key": "balmMachine"
+        },
+        {
+          "all": [
+            "balmMachine"
+          ],
+          "any": [],
+          "key": "balmShelf"
+        },
+        {
+          "all": [
+            "balmShelf"
+          ],
+          "any": [],
+          "key": "candleMachine"
+        },
+        {
+          "all": [
+            "candleMachine"
+          ],
+          "any": [],
+          "key": "candleShelf"
+        },
+        {
+          "all": [
+            "gauzeShelf"
+          ],
+          "any": [],
+          "key": "loom2"
+        },
+        {
+          "all": [
+            "balmShelf"
+          ],
+          "any": [],
+          "key": "resin2"
+        },
+        {
+          "all": [
+            "candleShelf"
+          ],
+          "any": [],
+          "key": "resin3"
+        },
+        {
+          "all": [
+            "pillowShelf"
+          ],
+          "any": [],
+          "key": "job:lowerCashier"
+        },
+        {
+          "all": [
+            "resinShelf"
+          ],
+          "any": [],
+          "key": "job:upperCashier"
+        },
+        {
+          "all": [
+            "pillowShelf"
+          ],
+          "any": [],
+          "key": "job:feeder"
+        },
+        {
+          "all": [
+            "balmShelf"
+          ],
+          "any": [],
+          "key": "job:shelver"
+        }
+      ],
+      "originalPlan": null,
+      "productIds": [
+        "wheat",
+        "flour",
+        "sauce",
+        "milk",
+        "butter",
+        "mozzarella"
+      ],
+      "tutorials": [],
+      "upgradeRules": {
+        "factories": [],
+        "workers": []
+      }
+    },
+    "pads": [
+      {
+        "all": [],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "ecdNX81+9DZZKYDFmQBm97",
+        "cost": 0,
+        "key": "base",
+        "kind": "build",
+        "label": "开局祭台",
+        "nodeUuid": "1cmk/Xdb5BgLqwgzmodVmJ",
+        "position": {
+          "x": 1.5,
+          "y": 0.28,
+          "z": 33.5
+        },
+        "stationIds": [
+          "AltarCashier"
+        ]
+      },
+      {
+        "all": [
+          "base"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "41TcZC9oZBKZg6ibaFh9IC",
+        "cost": 5,
+        "key": "cotton",
+        "kind": "build",
+        "label": "棉花田",
+        "nodeUuid": "15fxzrfkpFUKNah0KSIab4",
+        "position": {
+          "x": -20,
+          "y": 0.28,
+          "z": 13
+        },
+        "stationIds": [
+          "Cotton1",
+          "Cotton2",
+          "Cotton3",
+          "Cotton4"
+        ]
+      },
+      {
+        "all": [
+          "cotton"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "8bYDna4rNG97cZUg6L6S+d",
+        "cost": 5,
+        "key": "loom1",
+        "kind": "build",
+        "label": "纺布机1",
+        "nodeUuid": "346VPrQR5I1LKnpY/pUX21",
+        "position": {
+          "x": -21,
+          "y": 0.28,
+          "z": 10.5
+        },
+        "stationIds": [
+          "Loom1"
+        ]
+      },
+      {
+        "all": [
+          "loom1"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "ec6oi/TrtAbJkZYGkXC/Mh",
+        "cost": 5,
+        "key": "gauzeShelf",
+        "kind": "build",
+        "label": "纱布货架",
+        "nodeUuid": "31Mkc/N1dI8bqLFqngGb/B",
+        "position": {
+          "x": 12,
+          "y": 0.28,
+          "z": 16
+        },
+        "stationIds": [
+          "GauzeShelf"
+        ]
+      },
+      {
+        "all": [
+          "gauzeShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "885aTHK39OqZP/DMZYZss3",
+        "cost": 15,
+        "key": "pillowMachine",
+        "kind": "build",
+        "label": "枕头机",
+        "nodeUuid": "fbSgGjFuRCGorN3RwTQsl7",
+        "position": {
+          "x": 33,
+          "y": 0.28,
+          "z": 15
+        },
+        "stationIds": [
+          "PillowMachine"
+        ]
+      },
+      {
+        "all": [
+          "pillowMachine"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "194kkK37NCQ7jl0Wyl2uwt",
+        "cost": 10,
+        "key": "pillowShelf",
+        "kind": "build",
+        "label": "枕头货架",
+        "nodeUuid": "b6g1CcdTpBJaye72mq0wK0",
+        "position": {
+          "x": 32,
+          "y": 0.28,
+          "z": 35
+        },
+        "stationIds": [
+          "PillowShelf"
+        ]
+      },
+      {
+        "all": [
+          "pillowShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "f85JzIxL5C2YVjeHl+jbm8",
+        "cost": 30,
+        "key": "area2",
+        "kind": "build",
+        "label": "扩建区域",
+        "nodeUuid": "f4TPNoK59DT4rP43rif3WU",
+        "position": {
+          "x": 2,
+          "y": 0.28,
+          "z": 3
+        },
+        "stationIds": [
+          "UpperCashier"
+        ]
+      },
+      {
+        "all": [
+          "area2"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "deuuUuT1BC35VscDtz8W6J",
+        "cost": 10,
+        "key": "resin1",
+        "kind": "build",
+        "label": "树脂树1",
+        "nodeUuid": "4ejddSnHlE6o/ZWbTsjdtP",
+        "position": {
+          "x": -22.5,
+          "y": 0.28,
+          "z": -6
+        },
+        "stationIds": [
+          "Resin1"
+        ]
+      },
+      {
+        "all": [
+          "resin1"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "a3cDNZr+hFkopqfO1Tgm/C",
+        "cost": 10,
+        "key": "resinShelf",
+        "kind": "build",
+        "label": "树脂货架",
+        "nodeUuid": "0elktTDVROWpjOOM/GYPYm",
+        "position": {
+          "x": 12.5,
+          "y": 0.28,
+          "z": -7
+        },
+        "stationIds": [
+          "ResinShelf"
+        ]
+      },
+      {
+        "all": [
+          "resinShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "abkX7790lKHZv3CflCUg0d",
+        "cost": 20,
+        "key": "balmMachine",
+        "kind": "build",
+        "label": "香膏机器",
+        "nodeUuid": "ebHVE3o0VMYKn77fAR4lA2",
+        "position": {
+          "x": 22,
+          "y": 0.28,
+          "z": 0
+        },
+        "stationIds": [
+          "BalmMachine"
+        ]
+      },
+      {
+        "all": [
+          "balmMachine"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "c5pWO1xNZIVK97kzFGHHZW",
+        "cost": 15,
+        "key": "balmShelf",
+        "kind": "build",
+        "label": "香膏货架",
+        "nodeUuid": "749/3XgNJK44wkhuPMydPP",
+        "position": {
+          "x": 34,
+          "y": 0.28,
+          "z": -12.200000000000005
+        },
+        "stationIds": [
+          "BalmShelf"
+        ]
+      },
+      {
+        "all": [
+          "balmShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "f6OytIBedFwrTp8zri98cX",
+        "cost": 25,
+        "key": "candleMachine",
+        "kind": "build",
+        "label": "制烛台",
+        "nodeUuid": "aclR3Dw5RCfZvQ/LsgaiHz",
+        "position": {
+          "x": -19,
+          "y": 0.28,
+          "z": -35
+        },
+        "stationIds": [
+          "CandleMachine"
+        ]
+      },
+      {
+        "all": [
+          "candleMachine"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "f8bb/CWZlGl4OHeJIIUQeV",
+        "cost": 20,
+        "key": "candleShelf",
+        "kind": "build",
+        "label": "蜡烛货架",
+        "nodeUuid": "25L0ZxrBVLVKFaoUUAeymF",
+        "position": {
+          "x": 13,
+          "y": 0.28,
+          "z": -35
+        },
+        "stationIds": [
+          "CandleShelf"
+        ]
+      },
+      {
+        "all": [
+          "gauzeShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "905nGXVydLsbXfp7pes81t",
+        "cost": 10,
+        "key": "loom2",
+        "kind": "build",
+        "label": "纺布机2",
+        "nodeUuid": "dbVYcee5lJFZM0e2gVqeZ6",
+        "position": {
+          "x": -21,
+          "y": 0.28,
+          "z": 0.5
+        },
+        "stationIds": [
+          "Loom2"
+        ]
+      },
+      {
+        "all": [
+          "balmShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "a8r/7ewCJGyKoegQM1JOR3",
+        "cost": 15,
+        "key": "resin2",
+        "kind": "build",
+        "label": "树脂树2",
+        "nodeUuid": "82md8kIx5Cr6FAiIetbEiC",
+        "position": {
+          "x": -22.5,
+          "y": 0.28,
+          "z": -16
+        },
+        "stationIds": [
+          "Resin2"
+        ]
+      },
+      {
+        "all": [
+          "candleShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "b2PlEqADBKb754JMKzJfRe",
+        "cost": 15,
+        "key": "resin3",
+        "kind": "build",
+        "label": "树脂树3",
+        "nodeUuid": "d9yP5xC55GMpKqH7OnVCbD",
+        "position": {
+          "x": -22.5,
+          "y": 0.28,
+          "z": -26
+        },
+        "stationIds": [
+          "Resin3"
+        ]
+      },
+      {
+        "all": [
+          "pillowShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "afhvcwZwtFpKMbQu4zwWPn",
+        "cost": 20,
+        "key": "job:lowerCashier",
+        "kind": "hire",
+        "label": "祭台收银员",
+        "nodeUuid": "de1P+GB91NgpNNBEpGMjk7",
+        "position": {
+          "x": -22,
+          "y": 0.08,
+          "z": 42
+        },
+        "stationIds": [
+          "AltarCashier"
+        ]
+      },
+      {
+        "all": [
+          "resinShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "a4l8slWktF+JzaAr4nvpK1",
+        "cost": 20,
+        "key": "job:upperCashier",
+        "kind": "hire",
+        "label": "扩建区收银员",
+        "nodeUuid": "2a+DRA3FpGqLzjxy61MrKf",
+        "position": {
+          "x": 32,
+          "y": 0.08,
+          "z": -42
+        },
+        "stationIds": [
+          "UpperCashier"
+        ]
+      },
+      {
+        "all": [
+          "pillowShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "21X4zh/R9NsodO1Z/aB9u6",
+        "cost": 25,
+        "key": "job:feeder",
+        "kind": "hire",
+        "label": "原料搬运工",
+        "nodeUuid": "cb2SS+rGRAroHM7vx7n+kN",
+        "position": {
+          "x": -22,
+          "y": 0.08,
+          "z": 35
+        },
+        "stationIds": []
+      },
+      {
+        "all": [
+          "balmShelf"
+        ],
+        "any": [],
+        "componentIndex": 0,
+        "componentUuid": "41+xI/CKBCM6xKJuBJwMRz",
+        "cost": 25,
+        "key": "job:shelver",
+        "kind": "hire",
+        "label": "补货员",
+        "nodeUuid": "84QMx5hkdJbbFZ1ytcpLF+",
+        "position": {
+          "x": 33,
+          "y": 0.08,
+          "z": -31
+        },
+        "stationIds": []
+      }
+    ],
+    "plan": null,
+    "scene": {
+      "name": "Store01_Yiquan",
+      "uuid": "b12a761b-312f-43b9-b9f6-5a0e7ef66522"
+    },
+    "sectionTiles": [],
+    "version": 1
+  },
+  "message": "Scene script minimart-unlock-editor.readGraph executed successfully",
+  "project": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/yiquan-level/cocos-first",
+  "success": true,
+  "warning": "⚠️ NEVER directly edit .scene/.prefab/.anim/.meta files with file-writing tools. Always use cocos_* MCP tools. If unsure, call cocos_do(intent:\"your goal\")."
+}

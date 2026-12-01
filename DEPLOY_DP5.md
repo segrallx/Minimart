@@ -3,6 +3,7 @@
 「MyMinimart 发布」和本项目的「发布到 dp5」默认发布本仓库的 `cocos-first` HTML 版：重新构建，传完整包，校验后切换。此流程不适用于 Unity 项目。
 
 最新发布：`20261201T103240Z-27f5b056e81b`（2026-12-01），详情见文末。
+独立一权关试玩：`20261201T104402Z-15cf35a5f6f5`，使用下方独立入口。
 
 ## 当前服务
 
@@ -33,6 +34,40 @@ $python = Join-Path $env:APPDATA 'uv\python\cpython-3.15.2-windows-x86_64-none\p
   --site myminimart --root "$base\www" --base-url http://127.0.0.1:8787 `
   --release '<保留的版本号>'
 ```
+
+## 独立一权关试玩站点
+
+用户要求一权关单独发包。构建命令使用第三参数登记独立站点身份：
+`zsh scripts/build_dp5.command output/dp5/Yiquan1-web.zip build yiquan1`。
+完整包发布到现有服务的嵌套目录，保留共享首页与各店版本历史：
+
+- 站点为 `yiquan1`，发布 root 为 `%USERPROFILE%\DP5-WebPreview\www\myminimart\previews`。
+- 发布 base URL 为 `http://127.0.0.1:8787/myminimart/previews`。
+- 内网稳定入口为 `http://10.10.128.109:8787/previews/yiquan1/?scene=yiquan1`。
+- 首次发布先创建 `previews` 目录；使用相同的 `deploy_static.py publish`，
+  将 `--site`、`--root`、`--base-url` 替换为上述值。无需更改监听或开放新端口。
+- 构建第三参数缺省仍为 `myminimart`；按本次精确 ZIP 哈希传输与验收，不能复用旧包。
+- 发布前后比对共享入口 SHA-256，证明独立发布未切换其他关卡的共享版本。
+
+### 2026-12-01 一权关首版独立发布
+
+- 从 `codex/yiquan-level` worktree 合并最新 main 后重新完整构建，发布 925 文件。
+  ZIP SHA-256 为 `15cf35a5f6f52977fdb3008dc6ee292d5d11aad6b6580fc4ab27ef9b35be9a72`，
+  版本 `20261201T104402Z-15cf35a5f6f5`；DP5 接收哈希和发布器输出均核对一致。
+- 入口：`http://10.10.128.109:8787/previews/yiquan1/?scene=yiquan1`。
+  使用本关独立版本与存档。经现有内网临时入口交付 ZIP，传完已删除临时软链接，
+  完整 ZIP 保留在 Web 根外。发布脚本及现有监听均未更换。
+- 925 文件经 LAN HTTP 下载，SHA-256 和 MIME 全部匹配原包。
+  517 份 gzip 响应原字节 96,545,526、传输 20,071,953，解压校验全部通过；
+  8 项必验资源的 identity 回退通过，沿用级别 9 无损压缩，未降低素材质量。
+- 共享入口仍为文兄版 `20261201T103240Z-27f5b056e81b`，SHA-256 为
+  `0f3c6d91af7de7fe7deaded587ba69d103aeebdddf2722b0075ce0e2fb99cb7b`，
+  独立发布前后保持一致。
+- 线上独立新档真实浏览器完成 651.7498 模拟秒、48 次成交、五商品首售和全部建设，
+  无误聘或零碎招聘付款；两区收银归属、读档、横竖屏、DPR2 和真实触控通过，
+  零脚本错误与 HTTP 失败。运行时全部 20 个作者地贴的坐标与费用匹配当前正式数据。
+- 证据：`fidelity-audit/yiquan1/dp5-release-validation.json`、`dp5-http-validation.json`。
+  实际玩法与截图见 `dp5-final-validation.json` 及 `dp5-final-*.png`。
 
 ## HTTP 下载优化
 

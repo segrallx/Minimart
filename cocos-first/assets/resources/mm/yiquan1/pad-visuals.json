@@ -1,0 +1,346 @@
+{
+  "visualRoot": "mm/big-store1",
+  "padDescriptors": {
+    "base": {
+      "icon": "Cashier Desk",
+      "title": "开局祭台",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_CashierDesk2"
+    },
+    "cotton": {
+      "icon": "Wheat Self-1",
+      "title": "棉花田",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Plant_Wheat1"
+    },
+    "loom1": {
+      "icon": "Wheat Meal",
+      "title": "纺布机1",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_WheatMill"
+    },
+    "gauzeShelf": {
+      "icon": "big-289af4cd747e",
+      "title": "纱布货架",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Shelf04_FlourBag"
+    },
+    "pillowMachine": {
+      "icon": "Blender",
+      "title": "枕头机",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Blender"
+    },
+    "pillowShelf": {
+      "icon": "Tomato Sauce Shelf",
+      "title": "枕头货架",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Shelf01_TomatoSauce"
+    },
+    "area2": {
+      "icon": "storeExpansionIcon",
+      "title": "扩建区域",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_S2_Expansion_1"
+    },
+    "resin1": {
+      "icon": "Cow",
+      "title": "树脂树1",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Animal_Cow"
+    },
+    "resinShelf": {
+      "icon": "Milk Fridge",
+      "title": "树脂货架",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Shelf05_Fridge"
+    },
+    "balmMachine": {
+      "icon": "big-061021fb82c4",
+      "title": "香膏机器",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_ButterChurner"
+    },
+    "balmShelf": {
+      "icon": "big-e5f2b36917e2",
+      "title": "香膏货架",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Fridge02_Butter"
+    },
+    "candleMachine": {
+      "icon": "big-a59979d7ac24",
+      "title": "制烛台",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Mozzarella"
+    },
+    "candleShelf": {
+      "icon": "big-aabab545006a",
+      "title": "蜡烛货架",
+      "shelf": true,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Shelf03_Mozzarella"
+    },
+    "loom2": {
+      "icon": "Wheat Meal",
+      "title": "纺布机2",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_WheatMill"
+    },
+    "resin2": {
+      "icon": "Cow",
+      "title": "树脂树2",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Animal_Cow"
+    },
+    "resin3": {
+      "icon": "Cow",
+      "title": "树脂树3",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Animal_Cow"
+    },
+    "job:lowerCashier": {
+      "icon": "Cashier",
+      "title": "祭台收银员",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate__Worker_Cashier_Section_1"
+    },
+    "job:upperCashier": {
+      "icon": "Cashier",
+      "title": "扩建区收银员",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate__Worker_Cashier_Section_1"
+    },
+    "job:feeder": {
+      "icon": "Shelver",
+      "title": "原料搬运工",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate__Worker_Shelf2_Section_1"
+    },
+    "job:shelver": {
+      "icon": "Shelver",
+      "title": "补货员",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate__Worker_Shelf2_Section_1"
+    }
+  },
+  "runtimeLayout": {
+    "coordinateSystem": "Canvas centered Unity UI units; +Y upward. Source slight per-node X rotation preserved separately in raw source layout.",
+    "width": 3.9180001258850097,
+    "height": 5.969999885559082,
+    "background": {
+      "spriteKey": "bg-levelUp",
+      "pixelsPerUnit": 166.66666666666669,
+      "x": 0,
+      "y": 0,
+      "width": 3.9180001258850097,
+      "height": 5.969999885559082,
+      "border": {
+        "x": 95,
+        "y": 95,
+        "z": 95,
+        "w": 95
+      },
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "imageType": 1,
+      "fillCenter": true,
+      "sourceCenterRGBA": [
+        29,
+        57,
+        63,
+        89
+      ]
+    },
+    "icon": {
+      "x": 0,
+      "y": 1.6440000057220459,
+      "width": 2.4,
+      "height": 2.2577400684356688,
+      "preserveAspect": true
+    },
+    "shelf": {
+      "x": 0,
+      "y": 1.3799999713897704,
+      "width": 2.4,
+      "height": 2.2577400684356688,
+      "spriteKey": "General Shelf",
+      "preserveAspect": true
+    },
+    "shelfItem": {
+      "x": 0,
+      "y": 1.9182000160217285,
+      "width": 1.3138800144195557,
+      "height": 1.2359999486017386,
+      "preserveAspect": true
+    },
+    "name": {
+      "x": 0,
+      "y": -0.48000000715255736,
+      "width": 3.780000114440918,
+      "height": 1.4794800281524658,
+      "fontSize": 0.7200000286102295,
+      "fontSizeMin": 0.6,
+      "fontSizeMax": 1.0320000171661377,
+      "autoSize": true,
+      "fontColor": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "outlineColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 1
+      },
+      "outlineWidth": 0.07999999821186066,
+      "lineSpacing": -34.36000061035156,
+      "text": "Section\\nGeneral",
+      "fontSource": {
+        "m_FileID": 319,
+        "m_PathID": 153
+      },
+      "sourceMaterialName": "LondrinaSolid-Regular Atlas Material",
+      "sourceMaterialId": 6,
+      "faceDilate": 0.07999999821186066,
+      "gradientScale": 11,
+      "fontPointSize": 25,
+      "outlineScaleRatioA": 0.9090909361839294,
+      "outlineAtlasTexels": 0.800000005960464,
+      "canvasStrokeWidthPerFontSize": 0.032000000238418556
+    },
+    "amount": {
+      "x": 0,
+      "y": -2.0099999427795407,
+      "width": 3.2640000343322755,
+      "height": 1.309380054473877,
+      "fontSize": 0.6299999713897705,
+      "fontSizeMin": 0.6,
+      "fontSizeMax": 0.8999999999999999,
+      "autoSize": true,
+      "fontColor": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "outlineColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 1
+      },
+      "outlineWidth": 0.07999999821186066,
+      "lineSpacing": 0,
+      "text": "<sprite=0> 2000000",
+      "fontSource": {
+        "m_FileID": 319,
+        "m_PathID": 153
+      },
+      "cashSpriteKey": "cashIcon",
+      "sourceFormat": "<sprite=0> {remaining}",
+      "remainingIntegerOnly": true,
+      "sourceMaterialName": "LondrinaSolid-Regular Atlas Material",
+      "sourceMaterialId": 6,
+      "faceDilate": 0.07999999821186066,
+      "gradientScale": 11,
+      "fontPointSize": 25,
+      "outlineScaleRatioA": 0.9090909361839294,
+      "outlineAtlasTexels": 0.800000005960464,
+      "canvasStrokeWidthPerFontSize": 0.032000000238418556
+    },
+    "lockedText": {
+      "x": 0,
+      "y": -1.3559999942779541,
+      "width": 3.780000114440918,
+      "height": 1.4794800281524658,
+      "fontSize": 0.7200000286102295,
+      "fontSizeMin": 0.6,
+      "fontSizeMax": 0.8399999856948852,
+      "autoSize": true,
+      "fontColor": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "outlineColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 1
+      },
+      "outlineWidth": 0.07999999821186066,
+      "lineSpacing": -34.36000061035156,
+      "text": "GENERAL\\nLEVEL 2",
+      "fontSource": {
+        "m_FileID": 319,
+        "m_PathID": 153
+      },
+      "sourceMaterialName": "LondrinaSolid-Regular Atlas Material",
+      "sourceMaterialId": 6,
+      "faceDilate": 0.07999999821186066,
+      "gradientScale": 11,
+      "fontPointSize": 25,
+      "outlineScaleRatioA": 0.9090909361839294,
+      "outlineAtlasTexels": 0.800000005960464,
+      "canvasStrokeWidthPerFontSize": 0.032000000238418556
+    },
+    "colorsChangeOnPayment": false,
+    "fontMetrics": {
+      "sourceName": "LondrinaSolid-Regular SDF",
+      "family": "Londrina Solid",
+      "pointSize": 25,
+      "unitsPerEm": 1000,
+      "faceScale": 1,
+      "atlasWidth": 512,
+      "atlasHeight": 512,
+      "atlasPadding": 10,
+      "gradientScale": 11,
+      "outlineWidth": 0.07999999821186066,
+      "scaleRatioA": 0.9090909361839294,
+      "outlineAtlasTexels": 0.800000005960464,
+      "faceDilate": 0.07999999821186066,
+      "note": "SDF material source values. Canvas stroke width estimate in UI units = outlineAtlasTexels * renderedFontSize / pointSize; outside extension is approximately half this centered width. Exact TMP SDF AA/profile is not identical to Canvas strokeText."
+    },
+    "rootGroundHeight": 0.10000000149011612,
+    "blockedGroundLift": 1,
+    "renderPlaneZOffset": -0.06000000089406967,
+    "surfaceOffset": [
+      0,
+      0.10000000149011612,
+      -0.10000000149011612
+    ],
+    "surfaceOffsetRule": "For each pad: [0, rootGroundHeight + (hasVisualBlockedGround === true ? blockedGroundLift : 0), renderPlaneZOffset]. Unknown bootstrap flags remain null in descriptor; no native value invented.",
+    "lockIcon": {
+      "x": 0,
+      "y": 0.9239999771118164,
+      "width": 2.084493542965538,
+      "height": 2.4278218465075043
+    }
+  }
+}

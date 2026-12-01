@@ -1,0 +1,414 @@
+{
+  "sourceVersion": "一权关1独立布局",
+  "coordinateSystem": "输入和招聘坐标采用 Unity 世界 x/y/z；MAX 采用角色渲染根局部坐标。",
+  "inputs": {
+    "Loom1": {
+      "wheat": {
+        "x": -17.480487079155154,
+        "y": 10,
+        "z": -17.04878048780488,
+        "sourceTransformId": 22763,
+        "sourcePath": "/BigMart01/Section_2/S2_Expansion_1/stations/Machine_WheatMill/inputRequirementTextSlot",
+        "sourceMatInputComponentId": 42434,
+        "sourceFactoryComponentId": 42437,
+        "sourceObjectType": 0
+      }
+    },
+    "Loom2": {
+      "wheat": {
+        "x": -17.480487079155154,
+        "y": 10,
+        "z": -7.048780487804878,
+        "sourceTransformId": 22763,
+        "sourcePath": "/BigMart01/Section_2/S2_Expansion_1/stations/Machine_WheatMill/inputRequirementTextSlot",
+        "sourceMatInputComponentId": 42434,
+        "sourceFactoryComponentId": 42437,
+        "sourceObjectType": 0
+      }
+    },
+    "PillowMachine": {
+      "flour": {
+        "x": 36.80487804878049,
+        "y": 10,
+        "z": -7.951219512195122,
+        "sourceTransformId": 19899,
+        "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/inputRequirementTextSlot",
+        "sourceMatInputComponentId": 39504,
+        "sourceFactoryComponentId": 43500,
+        "sourceObjectType": 2
+      }
+    },
+    "BalmMachine": {
+      "milk": {
+        "x": 29.48049070776962,
+        "y": 10,
+        "z": 4.048780487804876,
+        "sourceTransformId": 15790,
+        "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/inputRequirementTextSlot",
+        "sourceMatInputComponentId": 39035,
+        "sourceFactoryComponentId": 39023,
+        "sourceObjectType": 12
+      }
+    },
+    "CandleMachine": {
+      "milk": {
+        "x": -22.131127994269907,
+        "y": 10,
+        "z": 42.36893290288786,
+        "sourceTransformId": 22776,
+        "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/inputRequirementTextSlot",
+        "sourceMatInputComponentId": 42446,
+        "sourceFactoryComponentId": 42444,
+        "sourceObjectType": 12
+      }
+    }
+  },
+  "maxSlots": {
+    "player": {
+      "sourceTransformId": 14906,
+      "sourcePath": "/PLAYER/Player_Chef/maxSlotTransform",
+      "sourceParent": "/PLAYER/Player_Chef",
+      "localPosition": [
+        0,
+        8,
+        1.350000023841858
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        8,
+        1.350000023841858
+      ]
+    },
+    "Mat_Activate__Worker_Shelf2_Section_1": {
+      "sourceTransformId": 21576,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_2/stations/_Worker_Shelf2_Section_1/maxSlotTransform (1)",
+      "sourceParent": "/BigMart01/Section_1/S1_Expansion_2/stations/_Worker_Shelf2_Section_1",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Farmer1_Section_4": {
+      "sourceTransformId": 18110,
+      "sourcePath": "/BigMart01/Section_4/S4_Expansion_1/stations/_Worker_Farmer1_Section_4/maxSlotTransform (3)",
+      "sourceParent": "/BigMart01/Section_4/S4_Expansion_1/stations/_Worker_Farmer1_Section_4",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Shelf2_Section_4": {
+      "sourceTransformId": 21571,
+      "sourcePath": "/BigMart01/Section_4/S4_Expansion_2/stations/_Worker_Shelf2_Section_4/maxSlotTransform (1)",
+      "sourceParent": "/BigMart01/Section_4/S4_Expansion_2/stations/_Worker_Shelf2_Section_4",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Chef1_Section_3": {
+      "sourceTransformId": 19063,
+      "sourcePath": "/BigMart01/Section_3/S3_Expansion_1/stations/_Worker_Chef1_Section_3/maxSlotTransform (2)",
+      "sourceParent": "/BigMart01/Section_3/S3_Expansion_1/stations/_Worker_Chef1_Section_3",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Farmer2_Section_1": {
+      "sourceTransformId": 18109,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/_Worker_Farmer2_Section_1/maxSlotTransform (3)",
+      "sourceParent": "/BigMart01/Section_1/S1_Expansion_3/stations/_Worker_Farmer2_Section_1",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Shelf2_Section_3": {
+      "sourceTransformId": 21573,
+      "sourcePath": "/BigMart01/Section_3/S3_Expansion_2/stations/_Worker_Shelf2_Section_3/maxSlotTransform (1)",
+      "sourceParent": "/BigMart01/Section_3/S3_Expansion_2/stations/_Worker_Shelf2_Section_3",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Shelf3_Section_1": {
+      "sourceTransformId": 21574,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/_Worker_Shelf3_Section_1/maxSlotTransform (1)",
+      "sourceParent": "/BigMart01/Section_1/S1_Expansion_3/stations/_Worker_Shelf3_Section_1",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Shelf1_Section_2": {
+      "sourceTransformId": 21577,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_1/stations/_Worker_Shelf1_Section_2/maxSlotTransform (1)",
+      "sourceParent": "/BigMart01/Section_2/S2_Expansion_1/stations/_Worker_Shelf1_Section_2",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Farmer1_Section_1": {
+      "sourceTransformId": 18108,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_2/stations/_Worker_Farmer1_Section_1/maxSlotTransform (3)",
+      "sourceParent": "/BigMart01/Section_1/S1_Expansion_2/stations/_Worker_Farmer1_Section_1",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Chef2_Section_3": {
+      "sourceTransformId": 19066,
+      "sourcePath": "/BigMart01/Section_3/S3_Expansion_2/stations/_Worker_Chef2_Section_3/maxSlotTransform (2)",
+      "sourceParent": "/BigMart01/Section_3/S3_Expansion_2/stations/_Worker_Chef2_Section_3",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Shelf3_Section_2": {
+      "sourceTransformId": 21575,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/_Worker_Shelf3_Section_2/maxSlotTransform (1)",
+      "sourceParent": "/BigMart01/Section_2/S2_Expansion_3/stations/_Worker_Shelf3_Section_2",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Chef1_Section_4": {
+      "sourceTransformId": 19060,
+      "sourcePath": "/BigMart01/Section_4/S4_Expansion_2/stations/_Worker_Chef1_Section_4/maxSlotTransform (2)",
+      "sourceParent": "/BigMart01/Section_4/S4_Expansion_2/stations/_Worker_Chef1_Section_4",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Shelf4_Section_2": {
+      "sourceTransformId": 21570,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/_Worker_Shelf4_Section_2/maxSlotTransform (1)",
+      "sourceParent": "/BigMart01/Section_2/S2_Expansion_3/stations/_Worker_Shelf4_Section_2",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Chef3_Section_2": {
+      "sourceTransformId": 19065,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/_Worker_Chef3_Section_2/maxSlotTransform (2)",
+      "sourceParent": "/BigMart01/Section_2/S2_Expansion_3/stations/_Worker_Chef3_Section_2",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Shelf_Section_1": {
+      "sourceTransformId": 20139,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/_Worker_Shelf_Section_1/maxSlotTransform (1)",
+      "sourceParent": "/BigMart01/Section_1/S1_Expansion_1/stations/_Worker_Shelf_Section_1",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Shelf2_Section_2": {
+      "sourceTransformId": 21569,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/_Worker_Shelf2_Section_2/maxSlotTransform (1)",
+      "sourceParent": "/BigMart01/Section_2/S2_Expansion_2/stations/_Worker_Shelf2_Section_2",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Shelf1_Section_4": {
+      "sourceTransformId": 21568,
+      "sourcePath": "/BigMart01/Section_4/S4_Expansion_1/stations/_Worker_Shelf1_Section_4/maxSlotTransform (1)",
+      "sourceParent": "/BigMart01/Section_4/S4_Expansion_1/stations/_Worker_Shelf1_Section_4",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Shelf1_Section_3": {
+      "sourceTransformId": 21572,
+      "sourcePath": "/BigMart01/Section_3/S3_Expansion_1/stations/_Worker_Shelf1_Section_3/maxSlotTransform (1)",
+      "sourceParent": "/BigMart01/Section_3/S3_Expansion_1/stations/_Worker_Shelf1_Section_3",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Farmer3_Section_1": {
+      "sourceTransformId": 18111,
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/_Worker_Farmer3_Section_1/maxSlotTransform (3)",
+      "sourceParent": "/BigMart01/Section_1/S1_Expansion_3/stations/_Worker_Farmer3_Section_1",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Chef1_Section_2": {
+      "sourceTransformId": 19064,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_1/stations/_Worker_Chef1_Section_2/maxSlotTransform (2)",
+      "sourceParent": "/BigMart01/Section_2/S2_Expansion_1/stations/_Worker_Chef1_Section_2",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Chef4_Section_2": {
+      "sourceTransformId": 19062,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/_Worker_Chef4_Section_2/maxSlotTransform (2)",
+      "sourceParent": "/BigMart01/Section_2/S2_Expansion_3/stations/_Worker_Chef4_Section_2",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    },
+    "Mat_Activate__Worker_Chef2_Section_2": {
+      "sourceTransformId": 19061,
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/_Worker_Chef2_Section_2/maxSlotTransform (2)",
+      "sourceParent": "/BigMart01/Section_2/S2_Expansion_2/stations/_Worker_Chef2_Section_2",
+      "localPosition": [
+        0,
+        10,
+        1.409999966621399
+      ],
+      "nativeOwnerLocalPosition": [
+        0,
+        10,
+        1.409999966621399
+      ]
+    }
+  },
+  "jobs": {}
+}

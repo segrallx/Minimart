@@ -96,6 +96,15 @@ export const SCENE_CATALOG: readonly ReconstructionScene[] = [
     qaSaveKey: 'mm-cocos-wenxiong1-qa-v1',
     qaHistoryKey: 'mm-wenxiong1-history',
   },
+  {
+    id: 'yiquan1',
+    title: '一权关1',
+    sceneName: 'Store01_Yiquan',
+    datasetRoot: 'mm/yiquan1',
+    saveKey: 'mm-cocos-yiquan1-v1',
+    qaSaveKey: 'mm-cocos-yiquan1-qa-v1',
+    qaHistoryKey: 'mm-yiquan1-history',
+  },
 ];
 
 /** 只接受已登记的入口标识，避免把任意 URL 参数当成 Creator 场景名称加载。 */

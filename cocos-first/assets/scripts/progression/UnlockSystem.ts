@@ -514,7 +514,9 @@ export class UnlockSystem {
         distance(p, a) - distance(p, b),
     )[0];
 
-    const near = g && distance(p, g) < 4.5;
+    // 只有关卡显式覆盖才改变付款半径；旧关仍使用原4.5，不能误读全局历史默认5。
+    const range = game.levelDefinition.simulation?.padRange ?? 4.5;
+    const near = g && distance(p, g) < range;
 
     if (!near) {
       this.leaveExpansionPad();
