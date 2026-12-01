@@ -34,6 +34,20 @@ $python = Join-Path $env:APPDATA 'uv\python\cpython-3.15.2-windows-x86_64-none\p
   --release '<保留的版本号>'
 ```
 
+## 独立一权关试玩站点
+
+用户要求一权关单独发包。构建命令使用第三参数登记独立站点身份：
+`zsh scripts/build_dp5.command output/dp5/Yiquan1-web.zip build yiquan1`。
+完整包发布到现有服务的嵌套目录，保留共享首页与各店版本历史：
+
+- 站点为 `yiquan1`，发布 root 为 `%USERPROFILE%\DP5-WebPreview\www\myminimart\previews`。
+- 发布 base URL 为 `http://127.0.0.1:8787/myminimart/previews`。
+- 内网稳定入口为 `http://10.10.128.109:8787/previews/yiquan1/?scene=yiquan1`。
+- 首次发布先创建 `previews` 目录；使用相同的 `deploy_static.py publish`，
+  将 `--site`、`--root`、`--base-url` 替换为上述值。无需更改监听或开放新端口。
+- 构建第三参数缺省仍为 `myminimart`；按本次精确 ZIP 哈希传输与验收，不能复用旧包。
+- 发布前后比对共享入口 SHA-256，证明独立发布未切换其他关卡的共享版本。
+
 ## HTTP 下载优化
 
 DP5 在发布暂存阶段给可有效压缩的静态资源生成 gzip 副本。支持 gzip 的浏览器自动接收，

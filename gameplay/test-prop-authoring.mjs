@@ -62,10 +62,16 @@ test(
     );
 
     // 关卡预先转向后的源记录仍保留烘焙旋转，动态动画不能抵消这次作者旋转。
-    source.extras = { ...source.extras, originalRotation: [...source.rotation] };
+    source.extras = {
+      ...source.extras,
+      originalRotation: [...source.rotation],
+      originalScale: [...source.scale],
+    };
+
     const rebasedRotation = Quat.fromEuler(new Quat(), 0, 180, 0);
 
     source.rotation = [rebasedRotation.x, rebasedRotation.y, rebasedRotation.z, rebasedRotation.w];
+    source.scale = [1.3, 1.1, 0.6];
 
     const scene = new Node('scene'),
       facility = new Node('edited facility'),

@@ -1,0 +1,737 @@
+{
+  "version": 1,
+  "title": "一权关1",
+  "sourceDocument": "UxkJsmCyXhddBetaD0AcqANknSc",
+  "sourceSheet": "7Zq4au",
+  "sourceRevision": 3445,
+  "sourcePolicy": "用户确认以当前色块图为准，旧坐标清单不参与施工",
+  "geometryRoot": "mm/big-store1",
+  "boardTransform": {
+    "offsetX": -42,
+    "offsetZ": -48,
+    "unitsPerCell": 1
+  },
+  "roomLayout": {
+    "source": "飞书横屏设计图1 revision 3445 当前色块，用户确认优先于旧坐标清单",
+    "sourceOffset": {
+      "x": -42,
+      "z": -48
+    },
+    "roomBounds": {
+      "minX": -42,
+      "maxX": 42,
+      "minZ": -48,
+      "maxZ": 48
+    },
+    "navigationBounds": {
+      "minX": -43,
+      "maxX": 51,
+      "minZ": -49,
+      "maxZ": 49
+    },
+    "sourceFloorPolygon": [
+      [
+        14,
+        0
+      ],
+      [
+        84,
+        0
+      ],
+      [
+        84,
+        96
+      ],
+      [
+        14,
+        96
+      ],
+      [
+        14,
+        78
+      ],
+      [
+        0,
+        78
+      ],
+      [
+        0,
+        23
+      ],
+      [
+        14,
+        23
+      ]
+    ],
+    "divisionZ": 0,
+    "innerWallThickness": 0.5,
+    "doors": [
+      {
+        "id": "lower",
+        "center": {
+          "x": 42,
+          "z": -39.5
+        },
+        "spawn": {
+          "x": 48,
+          "z": -39.5
+        },
+        "exit": {
+          "x": 49,
+          "z": -39.5
+        },
+        "stage": "base",
+        "width": 17,
+        "sourceRoot": "/YiquanEnvironment/入口/下区右门"
+      },
+      {
+        "id": "upper",
+        "center": {
+          "x": 42,
+          "z": 39.5
+        },
+        "spawn": {
+          "x": 48,
+          "z": 39.5
+        },
+        "exit": {
+          "x": 49,
+          "z": 39.5
+        },
+        "stage": "area2",
+        "width": 17,
+        "sourceRoot": "/YiquanEnvironment/入口/上区右门"
+      }
+    ],
+    "altarBounds": {
+      "x1": -6,
+      "x2": 11,
+      "z1": -48,
+      "z2": -25
+    },
+    "planningBounds": {
+      "x1": 4,
+      "x2": 11,
+      "z1": -48,
+      "z2": -40
+    },
+    "planningOnly": true
+  },
+  "facilities": [
+    {
+      "stationId": "Cotton1",
+      "sourceStationId": "Plant_Wheat1",
+      "name": "棉花",
+      "stageId": "cotton",
+      "source": {
+        "x": -7.932602882385254,
+        "z": -49.207218021154404
+      },
+      "target": {
+        "x": -38.5,
+        "z": -16.5
+      },
+      "scale": 1,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/Cotton1",
+      "originalSourceRoot": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat1"
+    },
+    {
+      "stationId": "Cotton2",
+      "sourceStationId": "Plant_Wheat2",
+      "name": "棉花",
+      "stageId": "cotton",
+      "source": {
+        "x": -2.832599639892578,
+        "z": -49.33719238638878
+      },
+      "target": {
+        "x": -31.5,
+        "z": -16.5
+      },
+      "scale": 1,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/Cotton2",
+      "originalSourceRoot": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat2"
+    },
+    {
+      "stationId": "Cotton3",
+      "sourceStationId": "Plant_Wheat3",
+      "name": "棉花",
+      "stageId": "cotton",
+      "source": {
+        "x": 1.6674003601074219,
+        "z": -49.037189334630966
+      },
+      "target": {
+        "x": -38.5,
+        "z": -9.5
+      },
+      "scale": 1,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/Cotton3",
+      "originalSourceRoot": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat3"
+    },
+    {
+      "stationId": "Cotton4",
+      "sourceStationId": "Plant_Wheat4",
+      "name": "棉花",
+      "stageId": "cotton",
+      "source": {
+        "x": -7.932602882385254,
+        "z": -54.33719238638878
+      },
+      "target": {
+        "x": -31.5,
+        "z": -9.5
+      },
+      "scale": 1,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/Cotton4",
+      "originalSourceRoot": "/BigMart01/Section_1/S1_Expansion_2/stations/WheatFields/WheatField01/Plant_Wheat4"
+    },
+    {
+      "stationId": "Loom1",
+      "sourceStationId": "Machine_WheatMill",
+      "name": "纺布机1",
+      "stageId": "loom1",
+      "source": {
+        "x": 25.75,
+        "z": 2.3799991607666016
+      },
+      "target": {
+        "x": -20.80975537183808,
+        "z": -18
+      },
+      "scale": 0.951219512195122,
+      "radians": 3.141592653589793,
+      "rotationDegreesY": 180,
+      "sourceRoot": "/Yiquan/Loom1",
+      "originalSourceRoot": "/BigMart01/Section_2/S2_Expansion_1/stations/Machine_WheatMill",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": 19.949999762939452,
+          "maxX": 31.950001762939454,
+          "minZ": 0.32999916076660174,
+          "maxZ": 4.429999160766601
+        },
+        "desiredCenter": {
+          "x": -21,
+          "z": -18
+        },
+        "footprint": [
+          12,
+          4
+        ]
+      }
+    },
+    {
+      "stationId": "Loom2",
+      "sourceStationId": "Machine_WheatMill",
+      "name": "纺布机2",
+      "stageId": "loom2",
+      "source": {
+        "x": 25.75,
+        "z": 2.3799991607666016
+      },
+      "target": {
+        "x": -20.80975537183808,
+        "z": -8
+      },
+      "scale": 0.951219512195122,
+      "radians": 3.141592653589793,
+      "rotationDegreesY": 180,
+      "sourceRoot": "/Yiquan/Loom2",
+      "originalSourceRoot": "/BigMart01/Section_2/S2_Expansion_1/stations/Machine_WheatMill",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": 19.949999762939452,
+          "maxX": 31.950001762939454,
+          "minZ": 0.32999916076660174,
+          "maxZ": 4.429999160766601
+        },
+        "desiredCenter": {
+          "x": -21,
+          "z": -8
+        },
+        "footprint": [
+          12,
+          4
+        ]
+      }
+    },
+    {
+      "stationId": "GauzeShelf",
+      "sourceStationId": "Shelf04_FlourBag",
+      "name": "纱布货架",
+      "stageId": "gauzeShelf",
+      "source": {
+        "x": 37.589996337890625,
+        "z": 24.279998779296875
+      },
+      "target": {
+        "x": 11.997106277710154,
+        "z": -8.799505437576078
+      },
+      "scale": 0.9867765694275384,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/GauzeShelf",
+      "originalSourceRoot": "/BigMart01/Section_2/S2_Expansion_1/stations/Shelf04_FlourBag",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": 33.589996337890625,
+          "maxX": 41.595861337890625,
+          "minZ": 22.779020779296875,
+          "maxZ": 26.388014779296874
+        },
+        "desiredCenter": {
+          "x": 12,
+          "z": -8.5
+        },
+        "footprint": [
+          8,
+          5
+        ]
+      }
+    },
+    {
+      "stationId": "PillowMachine",
+      "sourceStationId": "Machine_Blender",
+      "name": "枕头机",
+      "stageId": "pillowMachine",
+      "source": {
+        "x": 48.44999694824219,
+        "z": 1.4799995422363281
+      },
+      "target": {
+        "x": 33,
+        "z": -7
+      },
+      "scale": 0.951219512195122,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/PillowMachine",
+      "originalSourceRoot": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": 42.44999594824219,
+          "maxX": 54.449997948242185,
+          "minZ": -0.5700004577636717,
+          "maxZ": 3.529999542236328
+        },
+        "desiredCenter": {
+          "x": 33,
+          "z": -7
+        },
+        "footprint": [
+          12,
+          4
+        ]
+      }
+    },
+    {
+      "stationId": "PillowShelf",
+      "sourceStationId": "Shelf01_TomatoSauce",
+      "name": "枕头货架",
+      "stageId": "pillowShelf",
+      "source": {
+        "x": 2.4087142944335938,
+        "z": -9.072904586791992
+      },
+      "target": {
+        "x": 32.101573405896715,
+        "z": -27.83885613399009
+      },
+      "scale": 0.9867766032034345,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/PillowShelf",
+      "originalSourceRoot": "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": -1.6971526188513826,
+          "maxX": 6.30871210711976,
+          "minZ": -11.024861199664201,
+          "maxZ": -5.420753357900594
+        },
+        "desiredCenter": {
+          "x": 32,
+          "z": -27
+        },
+        "footprint": [
+          8,
+          6
+        ]
+      }
+    },
+    {
+      "stationId": "Resin1",
+      "sourceStationId": "Animal_Cow",
+      "name": "树脂树1",
+      "stageId": "resin1",
+      "source": {
+        "x": 51.383880615234375,
+        "z": -78.37999725341797
+      },
+      "target": {
+        "x": -34.365489021567775,
+        "z": 0.8746831683563041
+      },
+      "scale": 0.7690405604551735,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/Resin1",
+      "originalSourceRoot": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": 49.37627229258587,
+          "maxX": 59.54328155638329,
+          "minZ": -76.85170746991415,
+          "maxZ": -66.57916736445571
+        },
+        "desiredCenter": {
+          "x": -32,
+          "z": 6
+        },
+        "footprint": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "stationId": "Resin2",
+      "sourceStationId": "Animal_Cow02",
+      "name": "树脂树2",
+      "stageId": "resin2",
+      "source": {
+        "x": 53.65390157699585,
+        "z": -91.21000099182129
+      },
+      "target": {
+        "x": -32.364075850147174,
+        "z": 12.383350891045396
+      },
+      "scale": 0.5927903390327001,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/Resin2",
+      "originalSourceRoot": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow02",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": 48.646962544382475,
+          "maxX": 59.88918670830329,
+          "minZ": -91.7723429685636,
+          "maxZ": -78.445540084274
+        },
+        "desiredCenter": {
+          "x": -32,
+          "z": 16
+        },
+        "footprint": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "stationId": "Resin3",
+      "sourceStationId": "Animal_Cow03",
+      "name": "树脂树3",
+      "stageId": "resin3",
+      "source": {
+        "x": 43.133901596069336,
+        "z": -84.81000113487244
+      },
+      "target": {
+        "x": -31.470909427659016,
+        "z": 22.385638346524868
+      },
+      "scale": 0.5675851361791563,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/Resin3",
+      "originalSourceRoot": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow03",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": 36.754955730649975,
+          "maxX": 47.64849077342356,
+          "minZ": -85.40134563128456,
+          "maxZ": -71.48272885216863
+        },
+        "desiredCenter": {
+          "x": -32,
+          "z": 26
+        },
+        "footprint": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "stationId": "ResinShelf",
+      "sourceStationId": "Shelf07_Wheat",
+      "name": "树脂货架",
+      "stageId": "resinShelf",
+      "source": {
+        "x": -36.01609802246094,
+        "z": -26.73999786376953
+      },
+      "target": {
+        "x": 12.498153808541588,
+        "z": 15.73178684614596
+      },
+      "scale": 0.9430165386227846,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/ResinShelf",
+      "originalSourceRoot": "/BigMart01/Section_1/S1_Expansion_2/stations/Shelf07_Wheat",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": -38.612185904564214,
+          "maxX": -33.416094638597514,
+          "minZ": -29.496789838217744,
+          "maxZ": -24.474791851290703
+        },
+        "desiredCenter": {
+          "x": 12.5,
+          "z": 15.5
+        },
+        "footprint": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "stationId": "BalmMachine",
+      "sourceStationId": "Machine_ButterChurner",
+      "name": "香膏机器",
+      "stageId": "balmMachine",
+      "source": {
+        "x": 72.39999389648438,
+        "z": -43.560001373291016
+      },
+      "target": {
+        "x": 32.80975900045255,
+        "z": 5
+      },
+      "scale": 0.9512195121951232,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/BalmMachine",
+      "originalSourceRoot": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": 66.59998984472657,
+          "maxX": 78.59999184472656,
+          "minZ": -45.61000137329101,
+          "maxZ": -41.51000137329102
+        },
+        "desiredCenter": {
+          "x": 33,
+          "z": 5
+        },
+        "footprint": [
+          12,
+          4
+        ]
+      }
+    },
+    {
+      "stationId": "BalmShelf",
+      "sourceStationId": "Fridge02_Butter",
+      "name": "香膏货架",
+      "stageId": "balmShelf",
+      "source": {
+        "x": 94.75,
+        "z": 23.93000030517578
+      },
+      "target": {
+        "x": 34,
+        "z": 20.150694138688287
+      },
+      "scale": 0.8545195228744423,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/BalmShelf",
+      "originalSourceRoot": "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": 90.74999999999997,
+          "maxX": 98.75000000000003,
+          "minZ": 21.471666607167396,
+          "maxZ": 26.035634890631695
+        },
+        "desiredCenter": {
+          "x": 34,
+          "z": 20
+        },
+        "footprint": [
+          8,
+          4
+        ]
+      }
+    },
+    {
+      "stationId": "CandleMachine",
+      "sourceStationId": "Machine_Mozzarella",
+      "name": "制烛台",
+      "stageId": "candleMachine",
+      "source": {
+        "x": 72.60000610351562,
+        "z": -22.62000274658203
+      },
+      "target": {
+        "x": -19.169247718895328,
+        "z": 43.215184410137745
+      },
+      "scale": 0.8462515072498801,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/CandleMachine",
+      "originalSourceRoot": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": 66.80000205175782,
+          "maxX": 78.80000405175781,
+          "minZ": -25.17856174658203,
+          "maxZ": -20.57000274658203
+        },
+        "desiredCenter": {
+          "x": -19,
+          "z": 43
+        },
+        "footprint": [
+          12,
+          4
+        ]
+      }
+    },
+    {
+      "stationId": "CandleShelf",
+      "sourceStationId": "Shelf03_Mozzarella",
+      "name": "蜡烛货架",
+      "stageId": "candleShelf",
+      "source": {
+        "x": 94.5,
+        "z": -2.970001220703125
+      },
+      "target": {
+        "x": 13,
+        "z": 42.9252293661627
+      },
+      "scale": 0.8200968303047228,
+      "radians": 0,
+      "rotationDegreesY": 0,
+      "sourceRoot": "/Yiquan/CandleShelf",
+      "originalSourceRoot": "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": 89.820824,
+          "maxX": 99.179176,
+          "minZ": -5.2565962871246334,
+          "maxZ": -0.5010602871246337
+        },
+        "desiredCenter": {
+          "x": 13,
+          "z": 43
+        },
+        "footprint": [
+          8,
+          4
+        ]
+      }
+    },
+    {
+      "stationId": "AltarCashier",
+      "sourceStationId": "CashierDesk2",
+      "name": "祭台收银台",
+      "stageId": "base",
+      "source": {
+        "x": -24.479999542236328,
+        "z": 6.694204330444336
+      },
+      "target": {
+        "x": 1.5,
+        "z": -33.5
+      },
+      "scale": 0.9388888651915547,
+      "radians": 1.5707963267948966,
+      "rotationDegreesY": 90,
+      "sourceRoot": "/Yiquan/AltarCashier",
+      "originalSourceRoot": "/BigMart01/Section_1/S1_Expansion_4/stations/CashierDesk2",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": -33.47999976939421,
+          "maxX": -15.479999315078446,
+          "minZ": 4.6971360458729245,
+          "maxZ": 8.691272615015746
+        },
+        "desiredCenter": {
+          "x": 1.5,
+          "z": -33.5
+        },
+        "footprint": [
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "stationId": "UpperCashier",
+      "sourceStationId": "CashierDesk",
+      "name": "扩建区收银台",
+      "stageId": "area2",
+      "source": {
+        "x": -24.479999542236328,
+        "z": 20.10524559020996
+      },
+      "target": {
+        "x": -3,
+        "z": 27
+      },
+      "scale": 0.8833333110382083,
+      "radians": 1.5707963267948966,
+      "rotationDegreesY": 90,
+      "sourceRoot": "/Yiquan/UpperCashier",
+      "originalSourceRoot": "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk",
+      "meshFit": {
+        "sourceBounds": {
+          "minX": -33.47999976939421,
+          "maxX": -15.479999315078446,
+          "minZ": 18.10817730563855,
+          "maxZ": 22.102313874781373
+        },
+        "desiredCenter": {
+          "x": -3,
+          "z": 27
+        },
+        "footprint": [
+          4,
+          16
+        ]
+      }
+    }
+  ],
+  "resourceMapping": {
+    "wheat": "棉花",
+    "flour": "纱布",
+    "sauce": "枕头",
+    "milk": "树脂",
+    "butter": "香膏",
+    "mozzarella": "蜡烛"
+  },
+  "notes": [
+    "祭台就是收银台，停尸区仅为无业务规划区域。",
+    "棉花使用原版小麦模型，纱布使用面粉，枕头使用番茄酱外观。",
+    "树脂使用自动产奶牛与牛奶外观；香膏、蜡烛分别使用黄油、马苏里拉外观。",
+    "所有世界点、槽位、触发和模型统一变换，正式运行读取保存作者节点。"
+  ]
+}

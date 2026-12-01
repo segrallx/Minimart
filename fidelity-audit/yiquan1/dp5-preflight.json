@@ -1,0 +1,91 @@
+{
+  "capturedAt": "2026-12-01T10:40:54.284210+00:00",
+  "siteBase": "http://10.10.128.109:8787/",
+  "checks": [
+    {
+      "url": "http://10.10.128.109:8787/",
+      "status": 200,
+      "bytes": 1699,
+      "sha256": "0f3c6d91af7de7fe7deaded587ba69d103aeebdddf2722b0075ce0e2fb99cb7b",
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "releaseIds": [
+        "20261201T103240Z-27f5b056e81b"
+      ]
+    },
+    {
+      "url": "http://10.10.128.109:8787/index.html",
+      "status": 200,
+      "bytes": 1699,
+      "sha256": "0f3c6d91af7de7fe7deaded587ba69d103aeebdddf2722b0075ce0e2fb99cb7b",
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "releaseIds": [
+        "20261201T103240Z-27f5b056e81b"
+      ]
+    },
+    {
+      "url": "http://10.10.128.109:8787/previews/",
+      "status": 404
+    },
+    {
+      "url": "http://10.10.128.109:8787/previews/yiquan1/",
+      "status": 404
+    }
+  ],
+  "sharedRootIndexSha256": "0f3c6d91af7de7fe7deaded587ba69d103aeebdddf2722b0075ce0e2fb99cb7b",
+  "sharedRootReleaseIds": [
+    "20261201T103240Z-27f5b056e81b"
+  ],
+  "proposed": {
+    "site": "yiquan1",
+    "root": "%USERPROFILE%\\DP5-WebPreview\\www\\myminimart\\previews",
+    "baseUrl": "http://127.0.0.1:8787/myminimart/previews",
+    "lanEntry": "http://10.10.128.109:8787/previews/yiquan1/?scene=yiquan1",
+    "requiresExistingRootDirectory": true,
+    "requiresNewListener": false,
+    "sharedMarkerUntouchedByPublisher": true
+  },
+  "baselineHistory": [
+    {
+      "capturedAt": "2026-12-01T10:28:47.949733+00:00",
+      "checks": [
+        {
+          "url": "http://10.10.128.109:8787/",
+          "status": 200,
+          "bytes": 1699,
+          "sha256": "e77b86a0cd17f57bf671e63f41173bea7547842cefdca0429d638e489375aea1",
+          "contentType": "text/html",
+          "cacheControl": "no-store",
+          "releaseIds": [
+            "20261201T093356Z-0e6efb55a541"
+          ]
+        },
+        {
+          "url": "http://10.10.128.109:8787/index.html",
+          "status": 200,
+          "bytes": 1699,
+          "sha256": "e77b86a0cd17f57bf671e63f41173bea7547842cefdca0429d638e489375aea1",
+          "contentType": "text/html",
+          "cacheControl": "no-store",
+          "releaseIds": [
+            "20261201T093356Z-0e6efb55a541"
+          ]
+        },
+        {
+          "url": "http://10.10.128.109:8787/previews/",
+          "status": 404
+        },
+        {
+          "url": "http://10.10.128.109:8787/previews/yiquan1/",
+          "status": 404
+        }
+      ],
+      "sharedRootIndexSha256": "e77b86a0cd17f57bf671e63f41173bea7547842cefdca0429d638e489375aea1",
+      "sharedRootReleaseIds": [
+        "20261201T093356Z-0e6efb55a541"
+      ]
+    }
+  ],
+  "baselineRefreshReason": "并行文兄任务合法发布共享站后、独立一权站发布前刷新；此前基线保留在历史字段"
+}

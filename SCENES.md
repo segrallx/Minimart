@@ -6,10 +6,9 @@ Creator 场景统一保存在 `cocos-first/assets/scenes/`，采用 `Store{两�
 人名命名、策划白板及自定义设计关，先读 [策划关模板与文兄关经验](PLANNER_LEVEL_TEMPLATE.md)。
 文兄关是该流程的首个样例；新关复用制作方法，各自维护设计、场景与存档。
 
-一权关草稿为 `assets/scenes/Store01_Yiquan.scene`，已通过 Creator 新建并保存。
-当前仅保留空场景，等待布局设计；尚未添加经营数据、网页入口、存档键或构建入口。
-制作正式内容时再同步登记 `SceneCatalog.ts` 和构建配置。对应 worktree 为
-`.worktrees/yiquan-level`，Creator MCP 使用 `http://127.0.0.1:3000/mcp`。
+一权关为 `assets/scenes/Store01_Yiquan.scene`，按用户确认的飞书当前色块图保存原生作者布局。
+对应 worktree 为 `.worktrees/yiquan-level`，Creator MCP 使用 3000；文兄工程独立使用 3001。
+经营定义、网页入口、正式与 QA 存档及构建入口均独立登记；设计与资源映射见 `PLANNING_YIQUAN1.md`。
 
 | 场景 | 来源与用途 | 网页入口 | 数据根 |
 | --- | --- | --- | --- |
@@ -18,6 +17,7 @@ Creator 场景统一保存在 `cocos-first/assets/scenes/`，采用 `Store{两�
 | `Store03_Portrait.scene` | 竖屏，原常规超市 03（`Store_3 / level3`） | `/?scene=store03-portrait` | `mm/store03` |
 | `Store13_Cross.scene` | 十字超市，原常规超市 13（`Store_13 / level18`） | `/?scene=store13-cross` | `mm/store13` |
 | `Store01_Wenxiong.scene` | 文兄关1，按飞书白板制作的独立自定义关 | `/?scene=wenxiong1` | `mm/wenxiong1` |
+| `Store01_Yiquan.scene` | 一权关1，上下分区、双右门与祭台收银的独立策划关 | `/?scene=yiquan1` | `mm/yiquan1` |
 
 原普通店场景的 UUID 和正式存档键保持不变；重命名不清空现有进度。
 大店版使用独立正式存档、QA 存档和 QA 轨迹键。切换场景只保存和读取各自进度。

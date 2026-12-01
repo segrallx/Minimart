@@ -685,6 +685,47 @@ test(
 );
 
 test(
+  '一权关事务写入真实地贴字段，重读保留直接前置和独立场景身份',
+  /** 使用同一生产事务与原生属性夹具验证新场景获准后可应用并重读，身份切换仍被拒绝。 */
+  async () => {
+    const base = fixture();
+
+    base.scene = { uuid: 'yiquan-scene', name: 'Store01_Yiquan' };
+    base.levelId = 'yiquan1';
+    base.datasetRoot = 'mm/yiquan1';
+
+    const editor = harness({ snapshot: base });
+    const draft = copy(base);
+
+    draft.pads[2].all = ['a'];
+    draft.pads[2].cost = 8;
+
+    const applied = await applyTransaction({ base, draft, ...editor });
+    const reread = await editor.readGraph();
+
+    assert.deepEqual(applied, draft);
+    assert.deepEqual(reread, draft);
+    assert.equal(reread.scene.name, 'Store01_Yiquan');
+    assert.equal(reread.datasetRoot, 'mm/yiquan1');
+    assert.deepEqual(reread.pads[2].all, ['a']);
+
+    const foreign = copy(draft);
+
+    foreign.datasetRoot = 'mm/wenxiong1';
+
+    const before = editor.calls.length;
+
+    await assert.rejects(
+      applyTransaction({ base: foreign, draft: copy(foreign), ...editor }),
+      /只读/,
+    );
+
+    assert.equal(editor.calls.length, before);
+    assert.deepEqual(editor.current, draft);
+  },
+);
+
+test(
   '未知数组元素类型不使用猜测序列化',
   /** 拒绝非 Node 数组，避免将错误引用写进可保存的 Creator 场景。 */
   () => {

@@ -21,7 +21,7 @@ function readGraph() {
   const authors = scene.getComponentsInChildren(authoringClass);
 
   if (authors.length !== 1)
-    throw new Error('当前场景必须恰好包含一个关卡编辑入口，请先打开完整的小店场景。');
+    throw new Error('当前场景必须恰好包含一个关卡编辑入口，请先打开完整的关卡场景。');
 
   const authoring = authors[0];
 
@@ -61,7 +61,8 @@ function readGraph() {
     datasetRoot: authoring.datasetRoot,
     editable:
       (scene.name === 'Store01_Classic' && authoring.datasetRoot === 'mm') ||
-      (scene.name === 'Store01_Wenxiong' && authoring.datasetRoot === 'mm/wenxiong1'),
+      (scene.name === 'Store01_Wenxiong' && authoring.datasetRoot === 'mm/wenxiong1') ||
+      (scene.name === 'Store01_Yiquan' && authoring.datasetRoot === 'mm/yiquan1'),
     plan: authoring.getProgressionPlan(),
     layout: authoring.getEditorLayout(),
     pads: [
