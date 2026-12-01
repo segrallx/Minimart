@@ -3,6 +3,7 @@ import { Mesh, Material, Color, Vec3, utils, primitives, JsonAsset, Texture2D } 
 import { animationBounds } from '../AnimationPlayback';
 import { checkoutPackageData } from '../CheckoutPresentation';
 import { loadResource, flatMaterial, shadedGeometry, expandedGeometry } from './RenderPrimitives';
+import { propsForScene } from './PropSceneAliases';
 
 /** 共享不可变几何与材质；各渲染器独立管理实例节点和动态网格。 */
 export class RenderAssets {
@@ -325,20 +326,7 @@ export class RenderAssets {
     this.propsData = (await loadResource<JsonAsset>(this.geometryRoot + '/props', JsonAsset)).json;
 
     if (this.geometryRoot !== this.datasetRoot) {
-      const selected = new Set(
-        this.sceneData.nodes.map(
-          /** 独立布局只加载本关绑定设施的动画，避免原店其他设施残留在地图外。 */
-          (node: any) => node.extras?.facilityId,
-        ),
-      );
-
-      this.propsData = {
-        ...this.propsData,
-        items: this.propsData.items.filter(
-          /** 动画仍复用原世界姿态，由保存的源节点差量转换到本关位置。 */
-          (item: any) => selected.has(item.stationId),
-        ),
-      };
+      this.propsData = propsForScene(this.propsData, this.sceneData.nodes);
     }
 
     for (const [key, source] of Object.entries<any>(this.propsData.materials)) {

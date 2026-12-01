@@ -207,7 +207,7 @@ class UnlockEditorPanel {
     );
   }
 
-  /** 小店与文兄关按同一场景白名单编辑，推演与忙碌状态不开放写入。 */
+  /** 已登记关卡按同一场景白名单编辑，推演与忙碌状态不开放写入。 */
   canEdit() {
     return Boolean(
       this.draft?.editable &&
@@ -355,7 +355,7 @@ class UnlockEditorPanel {
     this.setNotice(
       snapshot.editable
         ? '已读取场景。编辑先进入草稿，应用后才改变场景；切换场景或在 Inspector 修改后请重新读取。'
-        : '当前场景仅供查看与推演；已开放普通小店与文兄关的地贴编排。',
+        : '当前场景仅供查看与推演；已开放普通小店、文兄关与一权关的地贴编排。',
       snapshot.editable ? 'success' : '',
     );
   }

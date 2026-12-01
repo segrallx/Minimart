@@ -19,10 +19,10 @@ function copy(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-/** 小店与文兄关使用各自数据根写入，其他场景即便伪造 editable 也不能越过身份限制。 */
+/** 已登记关卡使用各自数据根写入，其他场景即便伪造 editable 也不能越过身份限制。 */
 function assertEditable(snapshot) {
   if (!snapshot?.editable || !model.supportsEditing(snapshot))
-    throw new Error('当前关卡只读；仅允许编辑普通小店与文兄关的地贴。');
+    throw new Error('当前关卡只读；仅允许编辑普通小店、文兄关与一权关的地贴。');
 }
 
 /** 将模型校验中的明确错误合并展示，警告仍留给作者判断经营和教程影响。 */

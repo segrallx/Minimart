@@ -7,7 +7,8 @@ const { validatePlan, validateLayout } = require('./progression-model.cjs');
 function supportsEditing(snapshot) {
   return (
     (snapshot?.scene?.name === 'Store01_Classic' && snapshot.datasetRoot === 'mm') ||
-    (snapshot?.scene?.name === 'Store01_Wenxiong' && snapshot.datasetRoot === 'mm/wenxiong1')
+    (snapshot?.scene?.name === 'Store01_Wenxiong' && snapshot.datasetRoot === 'mm/wenxiong1') ||
+    (snapshot?.scene?.name === 'Store01_Yiquan' && snapshot.datasetRoot === 'mm/yiquan1')
   );
 }
 

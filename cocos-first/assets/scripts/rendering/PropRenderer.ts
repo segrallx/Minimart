@@ -57,7 +57,8 @@ export class PropRenderer {
           if (bound && source) {
             // 姿态帧包含原始世界位置，以三个 TRS 节点表达 E * inverse(S)，避免分解含非均匀缩放的逆矩阵。
             // E 使用编辑后叶节点的完整世界变换，使设施和独立叶节点编辑各生效一次。
-            const scale = source.scale || [1, 1, 1];
+            // 初建时按本关占地缩放的设施也保留烘焙缩放，不能把这次作者缩放一并抵消。
+            const scale = source.extras?.originalScale || source.scale || [1, 1, 1];
 
             if (
               scale.some(

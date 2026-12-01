@@ -97,7 +97,7 @@ export function buildUnlockEditorMetadata(
           '原版方案保留 APK 任务顺序；复制为自定义后可在教程与镜头页同步调整。',
           '首番茄货架的自动展示由教程专例控制；建设映射不包含全部教程镜头。',
         ]
-      : datasetRoot === 'mm/wenxiong1'
+      : datasetRoot === 'mm/wenxiong1' || datasetRoot === 'mm/yiquan1'
         ? ['本关可编辑建设与招聘关系；提交任务参与前置图，任务内容请在原生 Inspector 编辑。']
         : ['本版只读查看此店依赖，尚不支持编辑此店或检查其完整教程。'],
   };
