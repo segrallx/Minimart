@@ -4,6 +4,7 @@ import { PosePlayback, animationBounds, sampleInterval } from '../AnimationPlayb
 import { deliveryMotion } from '../DeliveryPresentation';
 import { AnimatedPart } from './AnimatedMesh';
 import { sourceFacilityId } from './RenderPrimitives';
+import { NativePropAnimator } from './NativePropAnimator';
 import type { RenderAssets } from './RenderAssets';
 import type { RenderSpace } from './RenderSpace';
 
@@ -152,7 +153,20 @@ export class PropRenderer {
         );
       }
 
-      this.props.push({ item, node, renderers, pose, stationId, authoredRoots, clipTime: 0 });
+      const nativeAnimator = item.nativeAnimator
+        ? new NativePropAnimator(item.nativeAnimator, item.clips)
+        : null;
+
+      this.props.push({
+        item,
+        node,
+        renderers,
+        pose,
+        stationId,
+        authoredRoots,
+        nativeAnimator,
+        clipTime: 0,
+      });
     }
   }
 
@@ -170,6 +184,23 @@ export class PropRenderer {
       for (const root of prop.authoredRoots) root.active = prop.node.active;
 
       if (!prop.node.active) continue;
+
+      if (prop.nativeAnimator) {
+        // 自动产出在未满容量时持续生产，不能仅在完全零库存时播放原工作动作。
+        const producing =
+          station.kind === 'plant'
+            ? Number(station.stock) < Number(station.capacity)
+            : !!station.processing;
+
+        const sample = prop.nativeAnimator.update(producing, dt, station.animationSpeed || 1);
+
+        prop.pose.transition = sample.transition;
+        prop.pose.update(sample.action, sample.time, sample.blendDt);
+
+        for (const pair of prop.renderers) pair.part.update(prop.pose.positions[pair.r]);
+
+        continue;
+      }
 
       let action: string;
 

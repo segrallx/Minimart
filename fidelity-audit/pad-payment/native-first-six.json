@@ -1,0 +1,85 @@
+{
+  "cost": 3200,
+  "wallet": 100000,
+  "initialState": {
+    "delayClock": 0,
+    "paymentClock": 0,
+    "increaseClock": 0,
+    "multiplier": 1,
+    "amount": 1,
+    "step": 4
+  },
+  "precision": "IEEE754 float32；每次原生浮点写回取整至 float32；timer 达阈值置0，非while补帧",
+  "runs": [
+    {
+      "fps": 30,
+      "events": [
+        {
+          "frame": 11,
+          "time": 0.36666666666666664,
+          "amount": 13
+        },
+        {
+          "frame": 14,
+          "time": 0.4666666666666667,
+          "amount": 25
+        },
+        {
+          "frame": 17,
+          "time": 0.5666666666666667,
+          "amount": 37
+        },
+        {
+          "frame": 20,
+          "time": 0.6666666666666666,
+          "amount": 49
+        },
+        {
+          "frame": 23,
+          "time": 0.7666666666666667,
+          "amount": 61
+        },
+        {
+          "frame": 25,
+          "time": 0.8333333333333334,
+          "amount": 69
+        }
+      ]
+    },
+    {
+      "fps": 60,
+      "events": [
+        {
+          "frame": 23,
+          "time": 0.38333333333333336,
+          "amount": 25
+        },
+        {
+          "frame": 29,
+          "time": 0.48333333333333334,
+          "amount": 49
+        },
+        {
+          "frame": 34,
+          "time": 0.5666666666666667,
+          "amount": 69
+        },
+        {
+          "frame": 39,
+          "time": 0.65,
+          "amount": 89
+        },
+        {
+          "frame": 44,
+          "time": 0.7333333333333333,
+          "amount": 109
+        },
+        {
+          "frame": 49,
+          "time": 0.8166666666666667,
+          "amount": 129
+        }
+      ]
+    }
+  ]
+}

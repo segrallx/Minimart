@@ -4,14 +4,24 @@ from pathlib import Path
 import json
 import base64
 import math
+import argparse
 import UnityPy
 from UnityPy.helpers.MeshHelper import MeshHandler
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "work/base-res/assets/aa/Android"
-OUT = ROOT / "cocos-first/assets/resources/mm/big-store1"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--reference-stores", action="store_true")
+reference_stores = parser.parse_args().reference_stores
+ROOT_RESOURCES = ROOT / "cocos-first/assets/resources/mm"
+OUT = ROOT_RESOURCES / ("reference-products" if reference_stores else "big-store1")
 OUT.mkdir(parents=True, exist_ok=True)
 ENV = UnityPy.load(str(SOURCE))
+DATA = (ROOT / "work/base-res/assets/bin/Data").resolve()
+SHARED = UnityPy.Environment()
+SHARED.path = str(DATA)
+if reference_stores:
+    SHARED.load_file(str(DATA / "sharedassets1.assets.split0"))
 NAMES = {
     "tomato": ("veg_Tomato", 1),
     "wheat": ("veg_Wheat", 0),
@@ -32,6 +42,17 @@ NAMES = {
     "cola": ("cola", 59),
 }
 
+if reference_stores:
+    NAMES = {key: NAMES[key] for key in ("wheat", "tomato", "sauce", "flour", "pizza")} | {
+        "orange": ("fruit_Orange", 24),
+        "orangeJuice": ("orangeJuice", 30),
+        "cheese": ("cheese", 52),
+        "zucchini": ("zucchini", 107),
+        "olive": ("olive", 108),
+        "oliveOil": ("oliveOil", 109),
+        "ratatouille": ("ratatouille", 110),
+    }
+
 
 def resolve(ref, asset):
     """解析 Unity 本地或外部对象引用；空引用返回空值，缺失依赖则中止资源导出。"""
@@ -39,7 +60,13 @@ def resolve(ref, asset):
         return None
     if ref["m_FileID"] == 0:
         return asset.objects[ref["m_PathID"]]
-    cab = ENV.get_cab(asset.externals[ref["m_FileID"] - 1].path.rsplit("/", 1)[-1])
+    dependency = asset.externals[ref["m_FileID"] - 1].path.rsplit("/", 1)[-1]
+    cab = ENV.get_cab(dependency) or SHARED.get_cab(dependency)
+    if cab is None and reference_stores:
+        try:
+            cab = SHARED.load_file(str(DATA / dependency))
+        except (FileNotFoundError, ValueError):
+            pass
     if cab is None:
         raise RuntimeError("Missing asset dependency")
     return cab.objects[ref["m_PathID"]]
@@ -47,18 +74,24 @@ def resolve(ref, asset):
 
 meshes = {}
 mesh_renderers = {}
-for obj in ENV.objects:
+for obj in list(ENV.objects) + (list(SHARED.objects) if reference_stores else []):
     if obj.type.name == "Mesh":
         data = obj.read()
         if data.m_Name in {n[0] for n in NAMES.values()}:
-            meshes[data.m_Name] = obj
+            meshes.setdefault(data.m_Name, obj)
     elif obj.type.name == "GameObject":
         data = obj.read_typetree()
-        components = [resolve(c["component"], obj.assets_file) for c in data["m_Component"]]
+        try:
+            components = [resolve(c["component"], obj.assets_file) for c in data["m_Component"]]
+        except (KeyError, RuntimeError):
+            continue
         mf = next((c for c in components if c and c.type.name == "MeshFilter"), None)
         mr = next((c for c in components if c and c.type.name == "MeshRenderer"), None)
         if mf and mr:
-            mo = resolve(mf.read_typetree()["m_Mesh"], mf.assets_file)
+            try:
+                mo = resolve(mf.read_typetree()["m_Mesh"], mf.assets_file)
+            except (KeyError, RuntimeError):
+                continue
             if mo:
                 mesh_renderers[(mo.assets_file.name, mo.path_id)] = mr
 
@@ -74,10 +107,18 @@ for product_id, (name, enum) in NAMES.items():
     submeshes = [
         [i for tri in sub for i in (tri[0], tri[2], tri[1])] for sub in handler.get_triangles()
     ]
-    renderer = mesh_renderers[(obj.assets_file.name, obj.path_id)]
-    mat_ids = []
-    for ref in renderer.read_typetree()["m_Materials"]:
-        mat_obj = resolve(ref, renderer.assets_file)
+    renderer = mesh_renderers.get((obj.assets_file.name, obj.path_id))
+    if renderer:
+        source_mats = [
+            resolve(ref, renderer.assets_file) for ref in renderer.read_typetree()["m_Materials"]
+        ]
+    elif reference_stores and product_id == "cheese":
+        # 奶酪保留共享包原网格，同批商品用原共享调色板。
+        source_mats = []
+    else:
+        raise KeyError((product_id, obj.assets_file.name, obj.path_id))
+    mat_ids = [next(iter(materials))] if not source_mats else []
+    for mat_obj in source_mats:
         key = str(mat_obj.path_id)
         mat_ids.append(key)
         if key in materials:
@@ -134,7 +175,7 @@ for product_id, (name, enum) in NAMES.items():
 
 payload = {
     "source": str(SOURCE),
-    "scene": "Big_Store_1",
+    "scene": "Store_3 / Store_13" if reference_stores else "Big_Store_1",
     "schema": "original-product-materials-v1",
     "version": "My Mini Mart 1.89.5",
     "coordinate_basis": (
@@ -185,6 +226,16 @@ ICON_NAMES = {
     "mozzerella_input": "mozzarella",
     "colaIcon": "cola",
 }
+if reference_stores:
+    ICON_NAMES = {k: v for k, v in ICON_NAMES.items() if v in NAMES} | {
+        "orangeIcon": "orange",
+        "orangeJuiceIcon": "orangeJuice",
+        "cheeseIcon": "cheese",
+        "zucchiniIcon": "zucchini",
+        "oliveIcon": "olive",
+        "oliveOilIcon": "oliveOil",
+        "ratatouilleIcon": "ratatouille",
+    }
 icons = {}
 icon_dir = OUT / "ui-icons"
 icon_dir.mkdir(exist_ok=True)

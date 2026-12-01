@@ -540,4 +540,79 @@ export class LevelAuthoring extends Component {
 
     return buildDefaultLevel(this, JSON.parse(meshMapJson));
   }
+
+  /** 显式同步修正后的原版规则和标记，保留已保存的地形、设施变换及游玩镜头。 */
+  async syncDefaultRules(meshMapJson: string) {
+    if (!EDITOR) throw new Error('只允许在 Creator 编辑器同步关卡规则');
+
+    const defaults = this.getDefaultDefinition();
+
+    for (const station of defaults.stations)
+      if (!this.getFacilityNode(station.id))
+        throw new Error(`缺少设施作者节点，不能仅同步规则：${station.id}`);
+
+    const temporary = new Node('原版规则同步 · 临时构建');
+
+    this.node.parent!.addChild(temporary);
+    const source = temporary.addComponent(LevelAuthoring);
+
+    source.baseDefinition = this.baseDefinition;
+    source.datasetRoot = this.datasetRoot;
+
+    try {
+      const result = await buildDefaultLevel(source, JSON.parse(meshMapJson));
+
+      if (result.errors.length) throw new Error(`原版规则无效：${result.errors.join('\n')}`);
+
+      const prefixes = ['03 ', '04 ', '05 ', '06 '];
+
+      const replaced = this.node.children.filter(
+        /** 仅替换规则分组，作者编辑的模型和镜头不参与同步。 */
+        (child) =>
+          prefixes.some(
+            /** 分组前缀与首次建场入口保持一致。 */ (prefix) => child.name.startsWith(prefix),
+          ),
+      );
+
+      /** 检查标记是否属于待替换分组，避免留下已销毁节点的序列化引用。 */
+      const isReplaced = (node: Node): boolean => {
+        for (let ancestor: Node | null = node; ancestor; ancestor = ancestor.parent)
+          if (replaced.includes(ancestor)) return true;
+
+        return false;
+      };
+
+      this.editorOnlyNodes = this.editorOnlyNodes.filter(
+        /** 保留模型层自有的调试节点；新规则的定位标记随后单独接入。 */
+        (node) => node?.isValid && !isReplaced(node),
+      );
+
+      for (const group of replaced) {
+        group.removeFromParent();
+        group.destroy();
+      }
+
+      for (const group of [...temporary.children])
+        if (
+          prefixes.some(
+            /** 仅转移原生规则节点；临时模型和相机随临时根销毁。 */
+            (prefix) => group.name.startsWith(prefix),
+          )
+        )
+          group.setParent(this.node, true);
+
+      this.editorOnlyNodes.push(...source.editorOnlyNodes);
+      this.levelId = source.levelId;
+      this.initialUnlockedStages = [...source.initialUnlockedStages];
+      this.minX = source.minX;
+      this.maxX = source.maxX;
+      this.minZ = source.minZ;
+      this.maxZ = source.maxZ;
+
+      return { ...result, camera: this.camera?.node.uuid, errors: this.validate() };
+    } finally {
+      temporary.removeFromParent();
+      temporary.destroy();
+    }
+  }
 }

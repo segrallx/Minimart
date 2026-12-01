@@ -10,6 +10,7 @@ export class AnimatedPart {
   indices: Uint16Array;
   normals: any;
   width: number;
+  private uploaded = false;
 
   /** 按原始拓扑创建可更新网格和可选轮廓，固定包围盒覆盖完整动画范围。 */
   constructor(mr: any, omr: any, geometry: any, bounds: any, width: number, flip = false) {
@@ -56,8 +57,21 @@ export class AnimatedPart {
     }
   }
 
-  /** 覆写已分配的顶点缓冲并沿原法线更新轮廓，保持索引和纹理拓扑不变。 */
+  /** 首次完整挤出轮廓；其后只有顶点真正变化时上传，索引仍按 Creator 动态网格约定传入。 */
   update(p: Float32Array) {
+    let changed = !this.uploaded;
+
+    if (!changed) {
+      for (let index = 0; index < p.length; index++) {
+        if (p[index] !== this.positions[index]) {
+          changed = true;
+          break;
+        }
+      }
+    }
+
+    if (!changed) return false;
+
     this.positions.set(p);
     this.mesh.updateSubMesh(0, { positions: this.positions, indices16: this.indices });
 
@@ -67,6 +81,10 @@ export class AnimatedPart {
 
       this.outline.updateSubMesh(0, { positions: this.outlinePositions, indices16: this.indices });
     }
+
+    this.uploaded = true;
+
+    return true;
   }
 
   /** 释放本动画部件的动态基础网格与可选轮廓。 */

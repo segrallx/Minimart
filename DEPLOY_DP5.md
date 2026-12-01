@@ -1,12 +1,12 @@
 # MyMinimart 发布到 DP5
 
-「发布到 dp5」默认发布本仓库的 `cocos-first` HTML 版：重新构建，传完整包，校验后切换。此流程不适用于 Unity 项目。
+「MyMinimart 发布」和本项目的「发布到 dp5」默认发布本仓库的 `cocos-first` HTML 版：重新构建，传完整包，校验后切换。此流程不适用于 Unity 项目。
 
 ## 当前服务
 
-- DP5 预览进程仅监听 `127.0.0.1:8787`，仅供 DP5 本机浏览器访问。Mac / 手机的访问入口尚未配置，不对公网开放。
+- MyMinimart 的内网入口是 `http://10.10.128.109:8787/`。Mac 已经通过现有 VPN 路由验收。它仅绑定 DP5 内网地址，未开放公网。
 - 用户登录时由 Windows 任务 `DP5 Static Web Preview` 启动。DP5 的 `%USERPROFILE%\DP5-WebPreview\www` 是专用站点根目录，脚本和上传包放在其外部。
-- MyMinimart 固定入口：`http://127.0.0.1:8787/myminimart/`。第一次实际发布前该路径不会显示游戏。
+- DP5 本机发布验收使用 `http://127.0.0.1:8787/myminimart/`。内网任务 `DP5 MyMinimart LAN Preview` 仅提供 MyMinimart 目录，不影响其他项目；两者读取同一个版本入口。
 - 小店、大店使用同一版本入口，附 `?scene=store01-classic` 或 `?scene=store01-big`；跳转保留查询参数和锚点。
 
 ## 从会话发起发布
@@ -32,9 +32,65 @@ $python = Join-Path $env:APPDATA 'uv\python\cpython-3.15.2-windows-x86_64-none\p
   --release '<保留的版本号>'
 ```
 
+## HTTP 下载优化
+
+DP5 在发布暂存阶段给可有效压缩的静态资源生成 gzip 副本。支持 gzip 的浏览器自动接收，
+其他客户端仍下载原文件。解压内容和构建产物一致，不改原始素材、画质或存档。
+压缩副本不加入交付 ZIP。固定入口不缓存，版本目录允许浏览器私有缓存。
+已有版本可以用 `deploy_static.py compress --site myminimart --root <www> --release <版本>` 补齐，
+不会切换生效版本。停用压缩可恢复升级前的服务脚本，无需重新发布游戏。
+
 ## 以后增加其他发布项目
 
 在各项目配置自己的构建命令、静态输出目录、`--site` 和必验资源。通用脚本使用
 `pack --site 项目名 --source 构建目录 --output 发布包.zip`，可重复传 `--require`，
 再用上述 `publish` 对应项目名。每个项目用独立 URL 和版本历史，不覆盖 MyMinimart。
 服务不接受 HTTP 上传，只发布已授权接收的完整静态产物。不默认开放 LAN 或公网。
+
+### 2026-11-29 首次发布
+
+- 版本：`20261129T133432Z-f63d3e00a014`（616 个文件）。
+- DP5 完整包校验通过；Mac 从内网取得首页、设置、脚本和资源配置，均为 HTTP 200。未做实际玩法验收。
+
+### iOS 全屏入口
+
+支持原生网页全屏时直接进入；iOS 无法原生全屏时，先保存当前店铺，再进入固定地址 `?home=1`。
+从该页通过 Safari 添加到主屏幕，独立窗口会打开最新版本。普通 Safari 与独立窗口的本地存档不自动迁移。
+非 iOS 无法进入全屏时保留在游戏页面。
+
+## 无损压缩验收
+
+发布到 dp5 默认使用静态发布器生成 gzip（级别 9）和未压缩原文件，按浏览器请求协商；图片、音频等已压缩类型保持原质量。传输 ZIP 必须为 `build_dp5.command` 从完整 Web 构建生成的带哈希包。发布验收检查稳定入口、代表性脚本或资源的 `Content-Encoding: gzip`、解压后与原文件的字节一致性，并在内网浏览器实际走一遍新增交互。新关卡用独立 URL 和存档验证，不复用旧关进度。
+
+
+### 2026-12-01 新关卡与投币加速发布
+
+- 已重新运行 `zsh scripts/build_dp5.command`，发布完整 890 文件 Web 包；版本为 `20261201T032751Z-744c1631c918`，ZIP SHA-256 为 `744c1631c9188e0c1d6d34eb1f51e71fdc56279ef51cbef22415ea3eee07c887`。
+- 经现有内网 HTTP 临时入口传递该 ZIP，DP5 接收哈希一致；两端 `deploy_static.py` 的 SHA-256 均为 `ceab452867ef79ec79ab99f8090311cdcc5f24412a043ba6f3fa1957ba8b1a2f`，无需替换服务脚本。传输后已清理临时入口，ZIP 保留在发布目录之外。Windows App 输入须选择“连接 → 键盘模式 → Unicode”，避免扫描码模式丢失修饰键导致命令变化。
+- 发布器完成逐文件清单校验和本机 HTTP 验收后切换稳定入口；旧版本 `20261130T134025Z-ff1367356e1d` 保留可回退。
+- 内网入口 `http://10.10.128.109:8787/` 已核验新版。9 份代表性页面、配置、脚本和引擎资源均为 HTTP 200，原文件与 gzip 协商响应解压后的 SHA-256 都与本次 ZIP 清单一致，MIME 正确。
+- 全部 484 个 gzip 副本在 DP5 解压后逐字节匹配原文件，使用级别 9；相应原文件共 95,328,041 字节，gzip 共 19,838,293 字节。素材质量和玩法未为压缩改动。
+- 实际浏览器运行新两关：竖屏关首个 140 金币地贴约 1.37 秒、十字关 3200 金币约 2.00 秒完成，钱包、支付总额和统计守恒。横竖屏的两次确认重置、取消、同关重开及其他店存档保留均通过，无浏览器运行异常。
+- 默认入口、小店和大店均已在全新浏览器实际加载本次版本，无运行异常，见 `fidelity-audit/pad-payment/dp5-existing-scenes-smoke.json`。
+- 构建与资源证据见 `fidelity-audit/pad-payment/dp5-release-validation.json`、`dp5-resource-validation.json`、`dp5-http-validation.json`，重置证据见 `fidelity-audit/editor/dp5-reset-http-final-20261201.json`。
+
+
+### 2026-12-01 性能优化版发布
+
+- 用户本地验证后授权发布。重新运行 `zsh scripts/build_dp5.command`，完整 890 文件包已发布为 `20261201T035936Z-d50c5f04b234`，ZIP 为 28,874,305 字节，SHA-256 为 `d50c5f04b234a0570ddf2018124748ed40ee3387e7e0a9c192016fee9f06dcd6`。
+- 本次包含所有关卡共用的渲染/动画/寻路优化，以及 `finish_web.py` 的 Creator 3.8.6 Web VSync 限帧修正。DP5 接收 ZIP 的 SHA-256 与本机一致；发布脚本仍为 `ceab452867ef79ec79ab99f8090311cdcc5f24412a043ba6f3fa1957ba8b1a2f`，未替换服务或开放新端口。
+- 沿用现有内网 HTTP 临时入口交付 ZIP。DP5 可用 `curl.exe --fail --silent --show-error --output <文件> <临时地址>` 下载，避免 Windows PowerShell 进度显示拖慢传输。传完已删除本机临时入口，完整 ZIP 保留在 Web 根目录外。
+- 原子发布后，从 Mac 经内网 HTTP 下载全部 890 份文件，并将解压后的 SHA-256 与本次 ZIP 原字节清单逐项比对，全部通过。其中 484 份响应采用 gzip（级别 9），原大小 95,330,387 字节，压缩后 19,839,228 字节，零不一致；9 份代表资源的 identity 回退、MIME 和 gzip 协商也通过。
+- 默认入口与小店、大店、竖屏、十字四个显式场景均在独立浏览器加载成功，均确认实际执行新版 Web VSync，零运行异常。
+- 线上十字关店内通道连续移动约 8 秒：约 60 FPS，最长帧约 16.8 ms，485 个显示间隔对应 485 次引擎更新，漏更新 0，相机与角色偏差为 0。完整性能采样仍以此前本机对照报告为准，不把此冒烟验证扩称为各店完整性能采样。
+- 旧版本 `20261201T032751Z-744c1631c918` 保留可回退。已停留旧版本路径的页面，应重新打开稳定入口 `http://10.10.128.109:8787/`，以进入本次版本。
+- 证据：`fidelity-audit/performance-20261201/dp5-release-validation.json`、`dp5-all-files-validation.json`、`dp5-resource-validation.json`、`dp5-movement-validation.json`、`dp5-scenes-smoke.json`。
+
+### 2026-12-01 首店重置后键盘修复发布
+
+- 已按 `zsh scripts/build_dp5.command` 重新构建并发布完整 890 文件包，版本 `20261201T043125Z-c9bf7d55b1b5`，ZIP SHA-256 为 `c9bf7d55b1b5179d36c25e8cf8465574653ed55b193028e59058a9efab9b8838`。DP5 接收哈希一致，稳定入口经内网确认已切换；旧版本 `20261201T035936Z-d50c5f04b234` 保留可回退。
+- 输入修复优先读取物理键位，兼容输入法 `Process` 事件；教程镜头锁控期间保留按住状态、暂停方向输出，展示结束自动恢复。菜单、失焦与松键仍清理对应输入，镜头时序未改。
+- 线上独立浏览器执行第一关两次确认重置，重开后钱包为 0、设施和按键为空。用测试夹具建立截图中的收银台、首货架、剩余 3 元进度，英文 W/A/S/D 与输入法事件四方向共 8 项均实际移动，无运行异常；未把夹具验证称为完整自然游玩。
+- 线上真实教程镜头期间按住 D，400 ms 内角色静止、方向为零；展示结束无额外 keydown 即恢复，250 ms 移动约 5.74 单位，松键后方向归零。
+- 内网 HTTP 下载全部 890 份文件，与交付包原字节清单逐项比对全部通过。484 份 gzip 响应的原字节共 95,330,883、压缩字节共 19,839,435，零不一致；9 份代表资源的 identity 回退和 MIME 均通过。沿用原发布器的级别 9 压缩和原文件回退，未降低素材质量。
+- 证据：`fidelity-audit/keyboard-20261201/validation.json`、`classic-keyboard-dp5.json`、`classic-held-dp5.json`、`dp5-all-files-validation.json` 与 `键盘修复核对.md`。请从稳定入口 `http://10.10.128.109:8787/?scene=store01-classic` 进入新版，旧版本路径刷新仍会留在旧版。

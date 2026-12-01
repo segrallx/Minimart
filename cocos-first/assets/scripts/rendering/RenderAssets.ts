@@ -48,6 +48,7 @@ export class RenderAssets {
   constructor(
     readonly datasetRoot = 'mm',
     readonly sourceSceneType = 1,
+    readonly archiveLayout = false,
   ) {
     this.outlineMat = this.material('#141817', undefined, true);
     this.shadowMat = this.material('#789280');
@@ -107,7 +108,9 @@ export class RenderAssets {
 
   /** 载入 APK 商品、交互槽与静态场景，保留原始网格、纹理和基础面剔除方式。 */
   async loadWorld(): Promise<void> {
-    const products = (await loadResource<JsonAsset>(this.datasetRoot + '/products', JsonAsset))
+    const productRoot = this.archiveLayout ? 'mm/reference-products' : this.datasetRoot;
+
+    const products = (await loadResource<JsonAsset>(productRoot + '/products', JsonAsset))
       .json as any;
 
     this.productData = products.products;
@@ -125,7 +128,7 @@ export class RenderAssets {
         this.productMeshes[id + '-outline'] = this.mesh(expandedGeometry(geometry, 0.035));
       }
     } else {
-      await this.loadProductParts(products);
+      await this.loadProductParts(products, productRoot);
     }
 
     this.slots = (
@@ -175,7 +178,9 @@ export class RenderAssets {
         ),
     );
 
-    const ground = (await loadResource<JsonAsset>(this.datasetRoot + '/original-ground', JsonAsset))
+    const groundRoot = this.archiveLayout ? 'mm' : this.datasetRoot;
+
+    const ground = (await loadResource<JsonAsset>(groundRoot + '/original-ground', JsonAsset))
       .json as any;
 
     const groundMaterialIndex = ground.materialIndex ?? ground.material;
@@ -187,7 +192,7 @@ export class RenderAssets {
     } else {
       this.groundMaterial = this.material(
         '#ffffff',
-        await loadResource<Texture2D>(this.datasetRoot + '/texture0/texture', Texture2D),
+        await loadResource<Texture2D>(groundRoot + '/texture0/texture', Texture2D),
       );
 
       this.groundMaterial.setProperty('colorScale', new Vec3(1.415, 1.35, 1.12));
@@ -203,13 +208,13 @@ export class RenderAssets {
   }
 
   /** 按新数据集的原子网格和材质绑定建立商品资源，避免以通用盒子或单材质代替商品。 */
-  private async loadProductParts(products: any): Promise<void> {
+  private async loadProductParts(products: any, productRoot: string): Promise<void> {
     const materials: Record<string, Material> = {};
     const textures: Record<string, Texture2D> = {};
 
     for (const [key, source] of Object.entries<any>(products.textures || {})) {
       textures[key] = await loadResource<Texture2D>(
-        this.datasetRoot + '/' + source.file.replace(/\.png$/, '') + '/texture',
+        productRoot + '/' + source.file.replace(/\.png$/, '') + '/texture',
         Texture2D,
       );
     }

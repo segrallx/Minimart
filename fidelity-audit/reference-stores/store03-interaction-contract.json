@@ -1,0 +1,4429 @@
+{
+  "interactionAreas": {
+    "restored-CashierDesk": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -19.0,
+        "y": 0.0,
+        "z": -14.039999008178711
+      },
+      "input": [],
+      "output": [],
+      "service": [
+        {
+          "corners": [
+            {
+              "x": -26.000000268717713,
+              "y": 0.0,
+              "z": -9.039997395872433
+            },
+            {
+              "x": -26.000001612306278,
+              "y": 0.0,
+              "z": -19.039998739460998
+            },
+            {
+              "x": -20.00000080615314,
+              "y": 0.0,
+              "z": -19.039999545614137
+            },
+            {
+              "x": -19.999999462564574,
+              "y": 0.0,
+              "z": -9.039998202025572
+            }
+          ],
+          "contactId": "mm/store03:restored-CashierDesk:service:24105:18122",
+          "product": ""
+        }
+      ],
+      "cash": [
+        {
+          "corners": [
+            {
+              "x": -14.999997346412576,
+              "y": 4.0,
+              "z": -2.5399985043331434
+            },
+            {
+              "x": -25.000000033589707,
+              "y": 4.0,
+              "z": -2.5399958171556527
+            },
+            {
+              "x": -25.000004467432564,
+              "y": 4.0,
+              "z": -19.040000250997917
+            },
+            {
+              "x": -15.000001780255435,
+              "y": 4.0,
+              "z": -19.04000293817541
+            }
+          ],
+          "contactId": "mm/store03:restored-CashierDesk:cash:27097:18161",
+          "product": ""
+        }
+      ]
+    },
+    "restored-Shelf02_Tomato": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": 9.5,
+        "y": 0.0,
+        "z": 11.5
+      },
+      "input": [
+        {
+          "corners": [
+            {
+              "x": 3.0000023841862067,
+              "y": 0.0,
+              "z": 3.999995887279894
+            },
+            {
+              "x": 16.000002384185375,
+              "y": 0.0,
+              "z": 4.000000536442187
+            },
+            {
+              "x": 15.999998807906689,
+              "y": 0.0,
+              "z": 14.000000536441547
+            },
+            {
+              "x": 2.99999880790752,
+              "y": 0.0,
+              "z": 13.999995887279255
+            }
+          ],
+          "contactId": "mm/store03:restored-Shelf02_Tomato:input:25927:18014",
+          "product": "tomato"
+        }
+      ],
+      "output": []
+    },
+    "restored-Shelf07_Wheat": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -14.0,
+        "y": 0.0,
+        "z": 11.5
+      },
+      "input": [
+        {
+          "corners": [
+            {
+              "x": -19.0,
+              "y": 2.0,
+              "z": 4.0
+            },
+            {
+              "x": -9.0,
+              "y": 2.0,
+              "z": 4.0
+            },
+            {
+              "x": -9.0,
+              "y": 2.0,
+              "z": 14.0
+            },
+            {
+              "x": -19.0,
+              "y": 2.0,
+              "z": 14.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Shelf07_Wheat:input:23815:17698",
+          "product": "wheat"
+        }
+      ],
+      "output": []
+    },
+    "restored-Shelf01_TomatoSauce": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": 21.0,
+        "y": 0.0,
+        "z": -9.499998092651367
+      },
+      "input": [
+        {
+          "corners": [
+            {
+              "x": 14.500004758838827,
+              "y": 0.0,
+              "z": -14.490005969998212
+            },
+            {
+              "x": 27.500004758832915,
+              "y": 0.0,
+              "z": -14.489993572233576
+            },
+            {
+              "x": 27.499995222090888,
+              "y": 0.0,
+              "z": -4.489993572238125
+            },
+            {
+              "x": 14.4999952220968,
+              "y": 0.0,
+              "z": -4.49000597000276
+            }
+          ],
+          "contactId": "mm/store03:restored-Shelf01_TomatoSauce:input:24268:17800",
+          "product": "sauce"
+        }
+      ],
+      "output": []
+    },
+    "restored-Machine_PizzaOven": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -46.0,
+        "y": 2.0,
+        "z": 26.600000381469727
+      },
+      "input": [
+        {
+          "corners": [
+            {
+              "x": -58.0,
+              "y": 2.0,
+              "z": 19.600000381469727
+            },
+            {
+              "x": -38.0,
+              "y": 2.0,
+              "z": 19.600000381469727
+            },
+            {
+              "x": -38.0,
+              "y": 2.0,
+              "z": 29.600000381469727
+            },
+            {
+              "x": -58.0,
+              "y": 2.0,
+              "z": 29.600000381469727
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_PizzaOven:input:24037:17738",
+          "product": "flour"
+        },
+        {
+          "corners": [
+            {
+              "x": -58.0,
+              "y": 2.0,
+              "z": 19.600000381469727
+            },
+            {
+              "x": -38.0,
+              "y": 2.0,
+              "z": 19.600000381469727
+            },
+            {
+              "x": -38.0,
+              "y": 2.0,
+              "z": 29.600000381469727
+            },
+            {
+              "x": -58.0,
+              "y": 2.0,
+              "z": 29.600000381469727
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_PizzaOven:input:26002:17905",
+          "product": "sauce"
+        }
+      ],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -44.0,
+              "y": 4.0,
+              "z": 19.600000381469727
+            },
+            {
+              "x": -38.0,
+              "y": 4.0,
+              "z": 19.600000381469727
+            },
+            {
+              "x": -38.0,
+              "y": 4.0,
+              "z": 29.600000381469727
+            },
+            {
+              "x": -44.0,
+              "y": 4.0,
+              "z": 29.600000381469727
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_PizzaOven:output:24034:17735",
+          "product": "pizza"
+        }
+      ]
+    },
+    "restored-Machine_WheatMill": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -61.41999816894531,
+        "y": 2.0,
+        "z": 9.380000114440918
+      },
+      "input": [
+        {
+          "corners": [
+            {
+              "x": -54.41999642228018,
+              "y": 4.0,
+              "z": 3.3800002487997745
+            },
+            {
+              "x": -54.41999830330417,
+              "y": 4.0,
+              "z": 17.380002129823765
+            },
+            {
+              "x": -64.41999964689273,
+              "y": 4.0,
+              "z": 17.3800007862352
+            },
+            {
+              "x": -64.41999776586874,
+              "y": 4.0,
+              "z": 3.3799989052112096
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_WheatMill:input:25853:18027",
+          "product": "wheat"
+        }
+      ],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -56.419996556639035,
+              "y": 2.0,
+              "z": 2.379999845723205
+            },
+            {
+              "x": -56.419997362792174,
+              "y": 2.0,
+              "z": 8.380000651876344
+            },
+            {
+              "x": -66.41999870638074,
+              "y": 2.0,
+              "z": 8.379999308287779
+            },
+            {
+              "x": -66.4199979002276,
+              "y": 2.0,
+              "z": 2.37999850213464
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_WheatMill:output:25847:18021",
+          "product": "flour"
+        }
+      ]
+    },
+    "restored-Tree_Orange": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -44.0,
+        "y": 0.0,
+        "z": -41.400001525878906
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -48.00229169024074,
+              "y": 0.9999995701212596,
+              "z": -45.400001309867
+            },
+            {
+              "x": -40.00229216749629,
+              "y": 0.9999996025777818,
+              "z": -45.400001305978165
+            },
+            {
+              "x": -40.002292172845266,
+              "y": 1.0000006293866712,
+              "z": -37.40000227118226
+            },
+            {
+              "x": -48.002291695589705,
+              "y": 1.000000596930149,
+              "z": -37.4000022750711
+            }
+          ],
+          "contactId": "mm/store03:restored-Tree_Orange:output:25526:17969",
+          "product": "orange"
+        }
+      ]
+    },
+    "restored-Tree_Orange2": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -41.0,
+        "y": 0.0,
+        "z": -56.400001525878906
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -37.65387472711767,
+              "y": 1.9999995701212587,
+              "z": -62.623070564356496
+            },
+            {
+              "x": -36.264731604624956,
+              "y": 1.9999996025777809,
+              "z": -54.74460107455624
+            },
+            {
+              "x": -44.14320061414276,
+              "y": 2.0000006293866703,
+              "z": -53.35545803823028
+            },
+            {
+              "x": -45.532343736635475,
+              "y": 2.0000005969301484,
+              "z": -61.23392752803053
+            }
+          ],
+          "contactId": "mm/store03:restored-Tree_Orange2:output:25525:17968",
+          "product": "orange"
+        }
+      ]
+    },
+    "restored-Shelf04_FlourBag": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -2.0,
+        "y": 0.0,
+        "z": -9.5
+      },
+      "input": [
+        {
+          "corners": [
+            {
+              "x": -8.499992847440524,
+              "y": 0.0,
+              "z": -17.000006198878907
+            },
+            {
+              "x": 4.5000071525535645,
+              "y": 0.0,
+              "z": -16.99999380111427
+            },
+            {
+              "x": 4.499997615811537,
+              "y": 0.0,
+              "z": -6.999993801118819
+            },
+            {
+              "x": -8.500002384182551,
+              "y": 0.0,
+              "z": -7.0000061988834545
+            }
+          ],
+          "contactId": "mm/store03:restored-Shelf04_FlourBag:input:26574:17965",
+          "product": "flour"
+        }
+      ],
+      "output": []
+    },
+    "restored-Machine_Juicer_Orange": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": 0.20000000298023224,
+        "y": 2.0,
+        "z": -60.79999923706055
+      },
+      "input": [
+        {
+          "corners": [
+            {
+              "x": -7.0,
+              "y": 2.0,
+              "z": -67.79999923706055
+            },
+            {
+              "x": 7.0,
+              "y": 2.0,
+              "z": -67.79999923706055
+            },
+            {
+              "x": 7.0,
+              "y": 2.0,
+              "z": -57.79999923706055
+            },
+            {
+              "x": -7.0,
+              "y": 2.0,
+              "z": -57.79999923706055
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_Juicer_Orange:input:24357:17670",
+          "product": "orange"
+        }
+      ],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": 1.2000000029802322,
+              "y": 2.0,
+              "z": -67.79999923706055
+            },
+            {
+              "x": 7.200000002980232,
+              "y": 2.0,
+              "z": -67.79999923706055
+            },
+            {
+              "x": 7.200000002980232,
+              "y": 2.0,
+              "z": -57.79999923706055
+            },
+            {
+              "x": 1.2000000029802322,
+              "y": 2.0,
+              "z": -57.79999923706055
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_Juicer_Orange:output:23713:17667",
+          "product": "orangeJuice"
+        }
+      ]
+    },
+    "restored-Plant_Tomato4": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -45.66999816894531,
+        "y": 1.0,
+        "z": -20.0
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -40.011523007027264,
+              "y": 3.9999997946287644,
+              "z": -20.001618610975434
+            },
+            {
+              "x": -45.66837994395375,
+              "y": 3.9999997946287644,
+              "z": -14.344766099591958
+            },
+            {
+              "x": -51.32523206808563,
+              "y": 3.9999997946287644,
+              "z": -20.001622649266547
+            },
+            {
+              "x": -45.668375131159145,
+              "y": 3.9999997946287644,
+              "z": -25.65847516065002
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Tomato4:output:23113:17592",
+          "product": "tomato"
+        }
+      ]
+    },
+    "restored-Machine_Blender": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -41.0,
+        "y": 2.0,
+        "z": 11.0
+      },
+      "input": [
+        {
+          "corners": [
+            {
+              "x": -48.20000021159649,
+              "y": 2.0,
+              "z": 4.000000214576724
+            },
+            {
+              "x": -34.20000021159649,
+              "y": 2.0,
+              "z": 3.999999797344211
+            },
+            {
+              "x": -34.199999913573265,
+              "y": 2.0,
+              "z": 13.999999797344206
+            },
+            {
+              "x": -48.199999913573265,
+              "y": 2.0,
+              "z": 14.000000214576719
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_Blender:input:23798:17776",
+          "product": "tomato"
+        }
+      ],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -48.00000020861626,
+              "y": 2.0,
+              "z": 4.00000020861626
+            },
+            {
+              "x": -42.00000020861626,
+              "y": 2.0,
+              "z": 4.000000029802326
+            },
+            {
+              "x": -41.99999991059303,
+              "y": 2.0,
+              "z": 14.00000002980232
+            },
+            {
+              "x": -47.99999991059303,
+              "y": 2.0,
+              "z": 14.000000208616255
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_Blender:output:24181:17778",
+          "product": "sauce"
+        }
+      ]
+    },
+    "restored-Shelf02_Orange": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -21.0,
+        "y": 0.0,
+        "z": -46.5
+      },
+      "input": [
+        {
+          "corners": [
+            {
+              "x": -27.500000798641672,
+              "y": 0.0,
+              "z": -53.599999129974655
+            },
+            {
+              "x": -14.499999496947405,
+              "y": 0.0,
+              "z": -53.599999129974655
+            },
+            {
+              "x": -14.499999496947405,
+              "y": 0.0,
+              "z": -43.59999812867137
+            },
+            {
+              "x": -27.500000798641672,
+              "y": 0.0,
+              "z": -43.59999812867137
+            }
+          ],
+          "contactId": "mm/store03:restored-Shelf02_Orange:input:24899:17898",
+          "product": "orange"
+        }
+      ],
+      "output": []
+    },
+    "restored-Fridge02_OrangeJuice": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": 21.0,
+        "y": 0.0,
+        "z": -46.39999771118164
+      },
+      "input": [
+        {
+          "corners": [
+            {
+              "x": 14.5,
+              "y": 0.0,
+              "z": -53.89999771118164
+            },
+            {
+              "x": 27.5,
+              "y": 0.0,
+              "z": -53.89999771118164
+            },
+            {
+              "x": 27.5,
+              "y": 0.0,
+              "z": -43.89999771118164
+            },
+            {
+              "x": 14.5,
+              "y": 0.0,
+              "z": -43.89999771118164
+            }
+          ],
+          "contactId": "mm/store03:restored-Fridge02_OrangeJuice:input:24836:18053",
+          "product": "orangeJuice"
+        }
+      ],
+      "output": []
+    },
+    "restored-Plant_Wheat4": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -62.0,
+        "y": 0.0,
+        "z": -12.5
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -15.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -15.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -10.0
+            },
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -10.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat4:output:24161:17765",
+          "product": "wheat"
+        }
+      ]
+    },
+    "restored-Plant_Wheat7": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -57.0,
+        "y": 0.0,
+        "z": -22.5
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -25.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -25.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -20.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -20.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat7:output:24157:17762",
+          "product": "wheat"
+        }
+      ]
+    },
+    "restored-Plant_Wheat2": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -62.0,
+        "y": 0.0,
+        "z": -7.5
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -10.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -10.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -5.0
+            },
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -5.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat2:output:24153:17759",
+          "product": "wheat"
+        }
+      ]
+    },
+    "restored-Plant_Wheat1": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -57.0,
+        "y": 0.0,
+        "z": -7.5
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -10.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -10.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -5.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -5.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat1:output:24172:17772",
+          "product": "wheat"
+        }
+      ]
+    },
+    "restored-Plant_Wheat8": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -62.0,
+        "y": 0.0,
+        "z": -22.5
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -25.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -25.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -20.0
+            },
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -20.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat8:output:24173:17773",
+          "product": "wheat"
+        }
+      ]
+    },
+    "restored-Plant_Wheat5": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -57.0,
+        "y": 0.0,
+        "z": -17.5
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -20.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -20.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -15.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -15.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat5:output:24167:17769",
+          "product": "wheat"
+        }
+      ]
+    },
+    "restored-Plant_Wheat3": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -57.0,
+        "y": 0.0,
+        "z": -12.5
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -15.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -15.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -10.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -10.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat3:output:24166:17768",
+          "product": "wheat"
+        }
+      ]
+    },
+    "restored-Plant_Wheat6": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -62.0,
+        "y": 0.0,
+        "z": -17.5
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -20.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -20.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -15.0
+            },
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -15.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat6:output:24165:17767",
+          "product": "wheat"
+        }
+      ]
+    },
+    "restored-Tree_Orange3": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -59.0,
+        "y": 0.0,
+        "z": -46.900001525878906
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -53.0724320622045,
+              "y": 2.9999995701212585,
+              "z": -50.12017510819829
+            },
+            {
+              "x": -57.19869098450911,
+              "y": 2.999999602577781,
+              "z": -43.26641942346968
+            },
+            {
+              "x": -64.05244625044958,
+              "y": 3.0000006293866703,
+              "z": -47.392678095349936
+            },
+            {
+              "x": -59.92618732814498,
+              "y": 3.0000005969301484,
+              "z": -54.246433780078554
+            }
+          ],
+          "contactId": "mm/store03:restored-Tree_Orange3:output:23757:17686",
+          "product": "orange"
+        }
+      ]
+    },
+    "restored-Shelf09_Pizza": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -34.0
+      },
+      "input": [
+        {
+          "corners": [
+            {
+              "x": -6.5,
+              "y": 0.0,
+              "z": -41.5
+            },
+            {
+              "x": 6.5,
+              "y": 0.0,
+              "z": -41.5
+            },
+            {
+              "x": 6.5,
+              "y": 0.0,
+              "z": -31.5
+            },
+            {
+              "x": -6.5,
+              "y": 0.0,
+              "z": -31.5
+            }
+          ],
+          "contactId": "mm/store03:restored-Shelf09_Pizza:input:25880:17602",
+          "product": "pizza"
+        }
+      ],
+      "output": []
+    },
+    "restored-Plant_Tomato2": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -37.16987991333008,
+        "y": 1.0,
+        "z": -20.0
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -37.17157015103491,
+              "y": 3.9999997946287644,
+              "z": -25.658474690248966
+            },
+            {
+              "x": -31.514646484327788,
+              "y": 3.9999997946287644,
+              "z": -20.001689810692028
+            },
+            {
+              "x": -37.17143097663776,
+              "y": 3.9999997946287644,
+              "z": -14.344766531241367
+            },
+            {
+              "x": -42.82835464334489,
+              "y": 3.9999997946287644,
+              "z": -20.001551410798307
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Tomato2:output:25118:17922",
+          "product": "tomato"
+        }
+      ]
+    },
+    "restored-Plant_Tomato": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -37.16999816894531,
+        "y": 1.0,
+        "z": -10.0
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -33.17004696049622,
+              "y": 3.9999997946287644,
+              "z": -14.002340807958943
+            },
+            {
+              "x": -33.16994958062526,
+              "y": 3.9999997946287644,
+              "z": -6.002340407736481
+            },
+            {
+              "x": -41.169949433191064,
+              "y": 3.9999997946287644,
+              "z": -6.002243027872183
+            },
+            {
+              "x": -41.17004681306203,
+              "y": 3.9999997946287644,
+              "z": -14.002243428094644
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Tomato:output:26626:18108",
+          "product": "tomato"
+        }
+      ]
+    },
+    "restored-Plant_Tomato3": {
+      "dataset": "mm/store03",
+      "root": {
+        "x": -45.66999816894531,
+        "y": 1.0,
+        "z": -10.0
+      },
+      "input": [],
+      "output": [
+        {
+          "corners": [
+            {
+              "x": -41.66770815849269,
+              "y": 3.9999997946287644,
+              "z": -5.999998365387037
+            },
+            {
+              "x": -49.66770815849269,
+              "y": 3.9999997946287644,
+              "z": -6.000002180083848
+            },
+            {
+              "x": -49.66770434379613,
+              "y": 3.9999997946287644,
+              "z": -14.000001632427221
+            },
+            {
+              "x": -41.66770434379613,
+              "y": 3.9999997946287644,
+              "z": -13.99999781773041
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Tomato3:output:26465:18082",
+          "product": "tomato"
+        }
+      ]
+    }
+  },
+  "cashPickupAreas": {
+    "restored-CashierDesk": [
+      {
+        "x": -14.999997346412576,
+        "y": 4.0,
+        "z": -2.5399985043331434
+      },
+      {
+        "x": -25.000000033589707,
+        "y": 4.0,
+        "z": -2.5399958171556527
+      },
+      {
+        "x": -25.000004467432564,
+        "y": 4.0,
+        "z": -19.040000250997917
+      },
+      {
+        "x": -15.000001780255435,
+        "y": 4.0,
+        "z": -19.04000293817541
+      }
+    ]
+  },
+  "evidence": {
+    "source": "APK 1.89.5 level3",
+    "assetSHA256": "27987a5b190047c056ba84f36a8064e9ab5f29cbb83dba30f23d2e39af35fea0",
+    "coordinateSystem": "Unity 世界逻辑坐标；运行时设施编辑矩阵只应用一次",
+    "facilities": [
+      {
+        "stationId": "restored-CashierDesk",
+        "side": "service",
+        "componentId": 24105,
+        "componentClass": "CashierController",
+        "transformId": 9154,
+        "path": "PROGRESS MANAGER/CashierDesk",
+        "collider": {
+          "id": 18122,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 698
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": false,
+            "m_Size": {
+              "x": 10.0,
+              "y": 10.0,
+              "z": 6.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -4.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            -1.3435885648505064e-07,
+            0.0,
+            1.0000001343588565,
+            -19.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0000001343588565,
+            0.0,
+            -1.3435885648505064e-07,
+            -14.039999008178711
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -26.000000268717713,
+              "y": 0.0,
+              "z": -9.039997395872433
+            },
+            {
+              "x": -26.000001612306278,
+              "y": 0.0,
+              "z": -19.039998739460998
+            },
+            {
+              "x": -20.00000080615314,
+              "y": 0.0,
+              "z": -19.039999545614137
+            },
+            {
+              "x": -19.999999462564574,
+              "y": 0.0,
+              "z": -9.039998202025572
+            }
+          ],
+          "contactId": "mm/store03:restored-CashierDesk:service:24105:18122",
+          "product": ""
+        }
+      },
+      {
+        "stationId": "restored-CashierDesk",
+        "side": "cash",
+        "componentId": 27097,
+        "componentClass": "MatCashOutputController",
+        "transformId": 14645,
+        "path": "PROGRESS MANAGER/CashierDesk/Mat_Output (2)",
+        "collider": {
+          "id": 18161,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 8174
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 10.0,
+              "y": 8.0,
+              "z": 16.5
+            },
+            "m_Center": {
+              "x": 1.0,
+              "y": 2.0,
+              "z": 8.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            -1.000000268717713,
+            0.0,
+            -2.687177490747059e-07,
+            -18.999998488462865
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.0
+          ],
+          [
+            2.687177490747059e-07,
+            0.0,
+            -1.000000268717713,
+            -2.7899974966415755
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -14.999997346412576,
+              "y": 4.0,
+              "z": -2.5399985043331434
+            },
+            {
+              "x": -25.000000033589707,
+              "y": 4.0,
+              "z": -2.5399958171556527
+            },
+            {
+              "x": -25.000004467432564,
+              "y": 4.0,
+              "z": -19.040000250997917
+            },
+            {
+              "x": -15.000001780255435,
+              "y": 4.0,
+              "z": -19.04000293817541
+            }
+          ],
+          "contactId": "mm/store03:restored-CashierDesk:cash:27097:18161",
+          "product": ""
+        }
+      },
+      {
+        "stationId": "restored-Shelf02_Tomato",
+        "side": "input",
+        "componentId": 25927,
+        "componentClass": "MatShelfController",
+        "transformId": 9424,
+        "path": "PROGRESS MANAGER/Shelf02_Tomato/Mat_Shelf",
+        "collider": {
+          "id": 18014,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 5037
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 13.0,
+              "y": 16.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            0.999999999999936,
+            0.0,
+            -3.5762786865234375e-07,
+            9.500000238418579
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.5762786865234375e-07,
+            0.0,
+            0.999999999999936,
+            9.999998211860657
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": 3.0000023841862067,
+              "y": 0.0,
+              "z": 3.999995887279894
+            },
+            {
+              "x": 16.000002384185375,
+              "y": 0.0,
+              "z": 4.000000536442187
+            },
+            {
+              "x": 15.999998807906689,
+              "y": 0.0,
+              "z": 14.000000536441547
+            },
+            {
+              "x": 2.99999880790752,
+              "y": 0.0,
+              "z": 13.999995887279255
+            }
+          ],
+          "contactId": "mm/store03:restored-Shelf02_Tomato:input:25927:18014",
+          "product": "tomato"
+        }
+      },
+      {
+        "stationId": "restored-Shelf07_Wheat",
+        "side": "input",
+        "componentId": 23815,
+        "componentClass": "MatShelfController",
+        "transformId": 9812,
+        "path": "PROGRESS MANAGER/Shelf07_Wheat/Mat_Shelf",
+        "collider": {
+          "id": 17698,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 1935
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 10.0,
+              "y": 20.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.0,
+              "z": -1.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -14.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            10.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -19.0,
+              "y": 2.0,
+              "z": 4.0
+            },
+            {
+              "x": -9.0,
+              "y": 2.0,
+              "z": 4.0
+            },
+            {
+              "x": -9.0,
+              "y": 2.0,
+              "z": 14.0
+            },
+            {
+              "x": -19.0,
+              "y": 2.0,
+              "z": 14.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Shelf07_Wheat:input:23815:17698",
+          "product": "wheat"
+        }
+      },
+      {
+        "stationId": "restored-Shelf01_TomatoSauce",
+        "side": "input",
+        "componentId": 24268,
+        "componentClass": "MatShelfController",
+        "transformId": 10609,
+        "path": "PROGRESS MANAGER/Shelf01_TomatoSauce/Mat_Shelf",
+        "collider": {
+          "id": 17800,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2838
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 13.0,
+              "y": 16.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -2.5
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            0.9999999999995453,
+            0.0,
+            -9.536742027194123e-07,
+            20.99999760627935
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            9.536742027194123e-07,
+            0.0,
+            0.9999999999995453,
+            -6.989999771119305
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": 14.500004758838827,
+              "y": 0.0,
+              "z": -14.490005969998212
+            },
+            {
+              "x": 27.500004758832915,
+              "y": 0.0,
+              "z": -14.489993572233576
+            },
+            {
+              "x": 27.499995222090888,
+              "y": 0.0,
+              "z": -4.489993572238125
+            },
+            {
+              "x": 14.4999952220968,
+              "y": 0.0,
+              "z": -4.49000597000276
+            }
+          ],
+          "contactId": "mm/store03:restored-Shelf01_TomatoSauce:input:24268:17800",
+          "product": "sauce"
+        }
+      },
+      {
+        "stationId": "restored-Machine_PizzaOven",
+        "side": "input",
+        "componentId": 24037,
+        "componentClass": "MatInputController",
+        "transformId": 10204,
+        "path": "PROGRESS MANAGER/Machine_PizzaOven/Mat_Input_1",
+        "collider": {
+          "id": 17738,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2388
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 20.0,
+              "y": 10.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -2.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -48.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            26.600000381469727
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -58.0,
+              "y": 2.0,
+              "z": 19.600000381469727
+            },
+            {
+              "x": -38.0,
+              "y": 2.0,
+              "z": 19.600000381469727
+            },
+            {
+              "x": -38.0,
+              "y": 2.0,
+              "z": 29.600000381469727
+            },
+            {
+              "x": -58.0,
+              "y": 2.0,
+              "z": 29.600000381469727
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_PizzaOven:input:24037:17738",
+          "product": "flour"
+        }
+      },
+      {
+        "stationId": "restored-Machine_PizzaOven",
+        "side": "input",
+        "componentId": 26002,
+        "componentClass": "MatInputController",
+        "transformId": 10539,
+        "path": "PROGRESS MANAGER/Machine_PizzaOven/Mat_Input_2",
+        "collider": {
+          "id": 17905,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 1333
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 20.0,
+              "y": 10.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -2.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -48.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            26.600000381469727
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -58.0,
+              "y": 2.0,
+              "z": 19.600000381469727
+            },
+            {
+              "x": -38.0,
+              "y": 2.0,
+              "z": 19.600000381469727
+            },
+            {
+              "x": -38.0,
+              "y": 2.0,
+              "z": 29.600000381469727
+            },
+            {
+              "x": -58.0,
+              "y": 2.0,
+              "z": 29.600000381469727
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_PizzaOven:input:26002:17905",
+          "product": "sauce"
+        }
+      },
+      {
+        "stationId": "restored-Machine_PizzaOven",
+        "side": "output",
+        "componentId": 24034,
+        "componentClass": "MatOutputController",
+        "transformId": 10197,
+        "path": "PROGRESS MANAGER/Machine_PizzaOven/Mat_Output (2)",
+        "collider": {
+          "id": 17735,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2381
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 6.0,
+              "y": 10.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": 5.0,
+              "y": 2.0,
+              "z": -2.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -46.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            26.600000381469727
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -44.0,
+              "y": 4.0,
+              "z": 19.600000381469727
+            },
+            {
+              "x": -38.0,
+              "y": 4.0,
+              "z": 19.600000381469727
+            },
+            {
+              "x": -38.0,
+              "y": 4.0,
+              "z": 29.600000381469727
+            },
+            {
+              "x": -44.0,
+              "y": 4.0,
+              "z": 29.600000381469727
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_PizzaOven:output:24034:17735",
+          "product": "pizza"
+        }
+      },
+      {
+        "stationId": "restored-Machine_WheatMill",
+        "side": "input",
+        "componentId": 25853,
+        "componentClass": "MatInputController",
+        "transformId": 13092,
+        "path": "PROGRESS MANAGER/Machine_WheatMill/Mat_Input_Gray",
+        "collider": {
+          "id": 18027,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 5980
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 14.0,
+              "y": 10.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": 1.0,
+              "y": 2.0,
+              "z": -2.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            -1.3435885648505064e-07,
+            0.0,
+            -1.0000001343588565,
+            -61.41999816894531
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.0
+          ],
+          [
+            1.0000001343588565,
+            0.0,
+            -1.3435885648505064e-07,
+            9.380000114440918
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -54.41999642228018,
+              "y": 4.0,
+              "z": 3.3800002487997745
+            },
+            {
+              "x": -54.41999830330417,
+              "y": 4.0,
+              "z": 17.380002129823765
+            },
+            {
+              "x": -64.41999964689273,
+              "y": 4.0,
+              "z": 17.3800007862352
+            },
+            {
+              "x": -64.41999776586874,
+              "y": 4.0,
+              "z": 3.3799989052112096
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_WheatMill:input:25853:18027",
+          "product": "wheat"
+        }
+      },
+      {
+        "stationId": "restored-Machine_WheatMill",
+        "side": "output",
+        "componentId": 25847,
+        "componentClass": "MatOutputController",
+        "transformId": 13086,
+        "path": "PROGRESS MANAGER/Machine_WheatMill/Mat_Output",
+        "collider": {
+          "id": 18021,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 5974
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 6.0,
+              "y": 10.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": -4.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            -1.3435885648505064e-07,
+            0.0,
+            -1.0000001343588565,
+            -61.41999816894531
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.0
+          ],
+          [
+            1.0000001343588565,
+            0.0,
+            -1.3435885648505064e-07,
+            9.380000114440918
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -56.419996556639035,
+              "y": 2.0,
+              "z": 2.379999845723205
+            },
+            {
+              "x": -56.419997362792174,
+              "y": 2.0,
+              "z": 8.380000651876344
+            },
+            {
+              "x": -66.41999870638074,
+              "y": 2.0,
+              "z": 8.379999308287779
+            },
+            {
+              "x": -66.4199979002276,
+              "y": 2.0,
+              "z": 2.37999850213464
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_WheatMill:output:25847:18021",
+          "product": "flour"
+        }
+      },
+      {
+        "stationId": "restored-Tree_Orange",
+        "side": "output",
+        "componentId": 25526,
+        "componentClass": "MatOutputController",
+        "transformId": 12586,
+        "path": "PROGRESS MANAGER/Tree_Orange/tree_Orange/Rig_Tree/Bone_Main/Bone_Main.001/Bone_Main.002/Mat_Output (1)",
+        "collider": {
+          "id": 17969,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 5263
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 8.0,
+              "y": 8.0,
+              "z": 8.0
+            },
+            "m_Center": {
+              "x": -0.0022919178009033203,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            0.9999999403430552,
+            -9.985681334894351e-09,
+            -6.686210330796409e-10,
+            -43.999999993907466
+          ],
+          [
+            4.057065268752237e-09,
+            0.9999998198884048,
+            1.2835111118992042e-07,
+            -0.9999995400135459
+          ],
+          [
+            4.861050927922383e-10,
+            -1.245549664738023e-07,
+            0.9999998793494879,
+            -41.40000154141359
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -48.00229169024074,
+              "y": 0.9999995701212596,
+              "z": -45.400001309867
+            },
+            {
+              "x": -40.00229216749629,
+              "y": 0.9999996025777818,
+              "z": -45.400001305978165
+            },
+            {
+              "x": -40.002292172845266,
+              "y": 1.0000006293866712,
+              "z": -37.40000227118226
+            },
+            {
+              "x": -48.002291695589705,
+              "y": 1.000000596930149,
+              "z": -37.4000022750711
+            }
+          ],
+          "contactId": "mm/store03:restored-Tree_Orange:output:25526:17969",
+          "product": "orange"
+        }
+      },
+      {
+        "stationId": "restored-Tree_Orange2",
+        "side": "output",
+        "componentId": 25525,
+        "componentClass": "MatOutputController",
+        "transformId": 12585,
+        "path": "PROGRESS MANAGER/Tree_Orange2/tree_Orange/Rig_Tree/Bone_Main/Bone_Main.001/Bone_Main.002/Mat_Output (1)",
+        "collider": {
+          "id": 17968,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 5262
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 8.0,
+              "y": 8.0,
+              "z": 8.0
+            },
+            "m_Center": {
+              "x": -0.0022919178009033203,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            0.1736428903115888,
+            1.2092887752417248e-07,
+            -0.9848086261897253,
+            -40.898139937256666
+          ],
+          [
+            4.057065268752237e-09,
+            0.9999998198884048,
+            1.2835111118992042e-07,
+            4.59986453310538e-07
+          ],
+          [
+            0.9848086862250313,
+            -3.1462072035657656e-08,
+            0.17364287954074561,
+            -57.9870071378108
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -37.65387472711767,
+              "y": 1.9999995701212587,
+              "z": -62.623070564356496
+            },
+            {
+              "x": -36.264731604624956,
+              "y": 1.9999996025777809,
+              "z": -54.74460107455624
+            },
+            {
+              "x": -44.14320061414276,
+              "y": 2.0000006293866703,
+              "z": -53.35545803823028
+            },
+            {
+              "x": -45.532343736635475,
+              "y": 2.0000005969301484,
+              "z": -61.23392752803053
+            }
+          ],
+          "contactId": "mm/store03:restored-Tree_Orange2:output:25525:17968",
+          "product": "orange"
+        }
+      },
+      {
+        "stationId": "restored-Shelf04_FlourBag",
+        "side": "input",
+        "componentId": 26574,
+        "componentClass": "MatShelfController",
+        "transformId": 13009,
+        "path": "PROGRESS MANAGER/Shelf04_FlourBag/Mat_Shelf",
+        "collider": {
+          "id": 17965,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4403
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 13.0,
+              "y": 16.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -2.5
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            0.9999999999995453,
+            0.0,
+            -9.536742027194123e-07,
+            -2.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            9.536742027194123e-07,
+            0.0,
+            0.9999999999995453,
+            -9.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -8.499992847440524,
+              "y": 0.0,
+              "z": -17.000006198878907
+            },
+            {
+              "x": 4.5000071525535645,
+              "y": 0.0,
+              "z": -16.99999380111427
+            },
+            {
+              "x": 4.499997615811537,
+              "y": 0.0,
+              "z": -6.999993801118819
+            },
+            {
+              "x": -8.500002384182551,
+              "y": 0.0,
+              "z": -7.0000061988834545
+            }
+          ],
+          "contactId": "mm/store03:restored-Shelf04_FlourBag:input:26574:17965",
+          "product": "flour"
+        }
+      },
+      {
+        "stationId": "restored-Machine_Juicer_Orange",
+        "side": "input",
+        "componentId": 24357,
+        "componentClass": "MatInputController",
+        "transformId": 10861,
+        "path": "PROGRESS MANAGER/Machine_Juicer_Orange/Mat_Input_Gray",
+        "collider": {
+          "id": 17670,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2601
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 14.0,
+              "y": 8.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": -0.20000000298023224,
+              "y": 0.0,
+              "z": -2.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.20000000298023224
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -60.79999923706055
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -7.0,
+              "y": 2.0,
+              "z": -67.79999923706055
+            },
+            {
+              "x": 7.0,
+              "y": 2.0,
+              "z": -67.79999923706055
+            },
+            {
+              "x": 7.0,
+              "y": 2.0,
+              "z": -57.79999923706055
+            },
+            {
+              "x": -7.0,
+              "y": 2.0,
+              "z": -57.79999923706055
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_Juicer_Orange:input:24357:17670",
+          "product": "orange"
+        }
+      },
+      {
+        "stationId": "restored-Machine_Juicer_Orange",
+        "side": "output",
+        "componentId": 23713,
+        "componentClass": "MatOutputController",
+        "transformId": 9671,
+        "path": "PROGRESS MANAGER/Machine_Juicer_Orange/Mat_Output (1)",
+        "collider": {
+          "id": 17667,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 1667
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 6.0,
+              "y": 10.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": 4.0,
+              "y": 0.0,
+              "z": -2.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.20000000298023224
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -60.79999923706055
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": 1.2000000029802322,
+              "y": 2.0,
+              "z": -67.79999923706055
+            },
+            {
+              "x": 7.200000002980232,
+              "y": 2.0,
+              "z": -67.79999923706055
+            },
+            {
+              "x": 7.200000002980232,
+              "y": 2.0,
+              "z": -57.79999923706055
+            },
+            {
+              "x": 1.2000000029802322,
+              "y": 2.0,
+              "z": -57.79999923706055
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_Juicer_Orange:output:23713:17667",
+          "product": "orangeJuice"
+        }
+      },
+      {
+        "stationId": "restored-Plant_Tomato4",
+        "side": "output",
+        "componentId": 23113,
+        "componentClass": "MatOutputController",
+        "transformId": 8574,
+        "path": "PROGRESS MANAGER/Plant_Tomato4/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+        "collider": {
+          "id": 17592,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 399
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 8.0,
+              "y": 8.0,
+              "z": 8.0
+            },
+            "m_Center": {
+              "x": -0.0022919178009033203,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            -0.707107117115811,
+            1.3234889800848443e-23,
+            -0.707106515516485,
+            -45.66999816894531
+          ],
+          [
+            0.0,
+            0.9999999315429215,
+            0.0,
+            1.9999999315429215
+          ],
+          [
+            0.7071065639229346,
+            -1.3234889800848443e-23,
+            -0.7071070687093235,
+            -20.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -40.011523007027264,
+              "y": 3.9999997946287644,
+              "z": -20.001618610975434
+            },
+            {
+              "x": -45.66837994395375,
+              "y": 3.9999997946287644,
+              "z": -14.344766099591958
+            },
+            {
+              "x": -51.32523206808563,
+              "y": 3.9999997946287644,
+              "z": -20.001622649266547
+            },
+            {
+              "x": -45.668375131159145,
+              "y": 3.9999997946287644,
+              "z": -25.65847516065002
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Tomato4:output:23113:17592",
+          "product": "tomato"
+        }
+      },
+      {
+        "stationId": "restored-Machine_Blender",
+        "side": "input",
+        "componentId": 23798,
+        "componentClass": "MatInputController",
+        "transformId": 10015,
+        "path": "PROGRESS MANAGER/Machine_Blender/Mat_Input_Gray",
+        "collider": {
+          "id": 17776,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 1751
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 14.0,
+              "y": 8.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": -0.20000000298023224,
+              "y": 0.0,
+              "z": -2.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            0.9999999999999996,
+            0.0,
+            2.9802322387695312e-08,
+            -41.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.0
+          ],
+          [
+            -2.9802322387695312e-08,
+            0.0,
+            0.9999999999999996,
+            11.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -48.20000021159649,
+              "y": 2.0,
+              "z": 4.000000214576724
+            },
+            {
+              "x": -34.20000021159649,
+              "y": 2.0,
+              "z": 3.999999797344211
+            },
+            {
+              "x": -34.199999913573265,
+              "y": 2.0,
+              "z": 13.999999797344206
+            },
+            {
+              "x": -48.199999913573265,
+              "y": 2.0,
+              "z": 14.000000214576719
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_Blender:input:23798:17776",
+          "product": "tomato"
+        }
+      },
+      {
+        "stationId": "restored-Machine_Blender",
+        "side": "output",
+        "componentId": 24181,
+        "componentClass": "MatOutputController",
+        "transformId": 10478,
+        "path": "PROGRESS MANAGER/Machine_Blender/Mat_Output (1)",
+        "collider": {
+          "id": 17778,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2663
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 6.0,
+              "y": 10.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": -4.0,
+              "y": 0.0,
+              "z": -2.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            0.9999999999999996,
+            0.0,
+            2.9802322387695312e-08,
+            -41.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.0
+          ],
+          [
+            -2.9802322387695312e-08,
+            0.0,
+            0.9999999999999996,
+            11.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -48.00000020861626,
+              "y": 2.0,
+              "z": 4.00000020861626
+            },
+            {
+              "x": -42.00000020861626,
+              "y": 2.0,
+              "z": 4.000000029802326
+            },
+            {
+              "x": -41.99999991059303,
+              "y": 2.0,
+              "z": 14.00000002980232
+            },
+            {
+              "x": -47.99999991059303,
+              "y": 2.0,
+              "z": 14.000000208616255
+            }
+          ],
+          "contactId": "mm/store03:restored-Machine_Blender:output:24181:17778",
+          "product": "sauce"
+        }
+      },
+      {
+        "stationId": "restored-Shelf02_Orange",
+        "side": "input",
+        "componentId": 24899,
+        "componentClass": "MatShelfController",
+        "transformId": 13915,
+        "path": "PROGRESS MANAGER/Shelf02_Orange/Mat_Shelf",
+        "collider": {
+          "id": 17898,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 3086
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 13.0,
+              "y": 16.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.000000100130328,
+            0.0,
+            0.0,
+            -21.000000147794537
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.000000100130328,
+            -47.59999852919269
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -27.500000798641672,
+              "y": 0.0,
+              "z": -53.599999129974655
+            },
+            {
+              "x": -14.499999496947405,
+              "y": 0.0,
+              "z": -53.599999129974655
+            },
+            {
+              "x": -14.499999496947405,
+              "y": 0.0,
+              "z": -43.59999812867137
+            },
+            {
+              "x": -27.500000798641672,
+              "y": 0.0,
+              "z": -43.59999812867137
+            }
+          ],
+          "contactId": "mm/store03:restored-Shelf02_Orange:input:24899:17898",
+          "product": "orange"
+        }
+      },
+      {
+        "stationId": "restored-Fridge02_OrangeJuice",
+        "side": "input",
+        "componentId": 24836,
+        "componentClass": "MatShelfController",
+        "transformId": 9485,
+        "path": "PROGRESS MANAGER/Fridge02_OrangeJuice/Mat_Shelf",
+        "collider": {
+          "id": 18053,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2856
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 13.0,
+              "y": 20.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -2.5
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            21.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -46.39999771118164
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": 14.5,
+              "y": 0.0,
+              "z": -53.89999771118164
+            },
+            {
+              "x": 27.5,
+              "y": 0.0,
+              "z": -53.89999771118164
+            },
+            {
+              "x": 27.5,
+              "y": 0.0,
+              "z": -43.89999771118164
+            },
+            {
+              "x": 14.5,
+              "y": 0.0,
+              "z": -43.89999771118164
+            }
+          ],
+          "contactId": "mm/store03:restored-Fridge02_OrangeJuice:input:24836:18053",
+          "product": "orangeJuice"
+        }
+      },
+      {
+        "stationId": "restored-Plant_Wheat4",
+        "side": "output",
+        "componentId": 24161,
+        "componentClass": "MatOutputController",
+        "transformId": 10445,
+        "path": "PROGRESS MANAGER/Plant_Wheat4/Mat_Output",
+        "collider": {
+          "id": 17765,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2628
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 5.0,
+              "y": 5.0,
+              "z": 5.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -12.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -15.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -15.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -10.0
+            },
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -10.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat4:output:24161:17765",
+          "product": "wheat"
+        }
+      },
+      {
+        "stationId": "restored-Plant_Wheat7",
+        "side": "output",
+        "componentId": 24157,
+        "componentClass": "MatOutputController",
+        "transformId": 10437,
+        "path": "PROGRESS MANAGER/Plant_Wheat7/Mat_Output",
+        "collider": {
+          "id": 17762,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2620
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 5.0,
+              "y": 5.0,
+              "z": 5.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -57.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -22.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -25.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -25.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -20.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -20.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat7:output:24157:17762",
+          "product": "wheat"
+        }
+      },
+      {
+        "stationId": "restored-Plant_Wheat2",
+        "side": "output",
+        "componentId": 24153,
+        "componentClass": "MatOutputController",
+        "transformId": 10431,
+        "path": "PROGRESS MANAGER/Plant_Wheat2/Mat_Output",
+        "collider": {
+          "id": 17759,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2614
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 5.0,
+              "y": 5.0,
+              "z": 5.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -7.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -10.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -10.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -5.0
+            },
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -5.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat2:output:24153:17759",
+          "product": "wheat"
+        }
+      },
+      {
+        "stationId": "restored-Plant_Wheat1",
+        "side": "output",
+        "componentId": 24172,
+        "componentClass": "MatOutputController",
+        "transformId": 10464,
+        "path": "PROGRESS MANAGER/Plant_Wheat1/Mat_Output",
+        "collider": {
+          "id": 17772,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2647
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 5.0,
+              "y": 5.0,
+              "z": 5.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -57.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -7.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -10.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -10.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -5.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -5.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat1:output:24172:17772",
+          "product": "wheat"
+        }
+      },
+      {
+        "stationId": "restored-Plant_Wheat8",
+        "side": "output",
+        "componentId": 24173,
+        "componentClass": "MatOutputController",
+        "transformId": 10465,
+        "path": "PROGRESS MANAGER/Plant_Wheat8/Mat_Output",
+        "collider": {
+          "id": 17773,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2648
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 5.0,
+              "y": 5.0,
+              "z": 5.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -22.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -25.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -25.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -20.0
+            },
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -20.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat8:output:24173:17773",
+          "product": "wheat"
+        }
+      },
+      {
+        "stationId": "restored-Plant_Wheat5",
+        "side": "output",
+        "componentId": 24167,
+        "componentClass": "MatOutputController",
+        "transformId": 10457,
+        "path": "PROGRESS MANAGER/Plant_Wheat5/Mat_Output",
+        "collider": {
+          "id": 17769,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2640
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 5.0,
+              "y": 5.0,
+              "z": 5.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -57.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -17.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -20.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -20.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -15.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -15.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat5:output:24167:17769",
+          "product": "wheat"
+        }
+      },
+      {
+        "stationId": "restored-Plant_Wheat3",
+        "side": "output",
+        "componentId": 24166,
+        "componentClass": "MatOutputController",
+        "transformId": 10455,
+        "path": "PROGRESS MANAGER/Plant_Wheat3/Mat_Output",
+        "collider": {
+          "id": 17768,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2638
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 5.0,
+              "y": 5.0,
+              "z": 5.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -57.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -12.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -15.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -15.0
+            },
+            {
+              "x": -54.5,
+              "y": 3.0,
+              "z": -10.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -10.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat3:output:24166:17768",
+          "product": "wheat"
+        }
+      },
+      {
+        "stationId": "restored-Plant_Wheat6",
+        "side": "output",
+        "componentId": 24165,
+        "componentClass": "MatOutputController",
+        "transformId": 10454,
+        "path": "PROGRESS MANAGER/Plant_Wheat6/Mat_Output",
+        "collider": {
+          "id": 17767,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2637
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 5.0,
+              "y": 5.0,
+              "z": 5.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -17.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -20.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -20.0
+            },
+            {
+              "x": -59.5,
+              "y": 3.0,
+              "z": -15.0
+            },
+            {
+              "x": -64.5,
+              "y": 3.0,
+              "z": -15.0
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Wheat6:output:24165:17767",
+          "product": "wheat"
+        }
+      },
+      {
+        "stationId": "restored-Tree_Orange3",
+        "side": "output",
+        "componentId": 23757,
+        "componentClass": "MatOutputController",
+        "transformId": 9725,
+        "path": "PROGRESS MANAGER/Tree_Orange3/tree_Orange/Rig_Tree/Bone_Main/Bone_Main.001/Bone_Main.002/Mat_Output (1)",
+        "collider": {
+          "id": 17686,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 1822
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 8.0,
+              "y": 8.0,
+              "z": 8.0
+            },
+            "m_Center": {
+              "x": -0.0022919178009033203,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            -0.5157823652880762,
+            1.1185910873491104e-07,
+            -0.8567194082425591,
+            -58.563621510829655
+          ],
+          [
+            4.057065268752237e-09,
+            0.9999998198884048,
+            1.2835111118992042e-07,
+            1.0000004599864534
+          ],
+          [
+            0.856719460591077,
+            5.568833095929391e-08,
+            -0.5157823339850329,
+            -48.75446318256867
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -53.0724320622045,
+              "y": 2.9999995701212585,
+              "z": -50.12017510819829
+            },
+            {
+              "x": -57.19869098450911,
+              "y": 2.999999602577781,
+              "z": -43.26641942346968
+            },
+            {
+              "x": -64.05244625044958,
+              "y": 3.0000006293866703,
+              "z": -47.392678095349936
+            },
+            {
+              "x": -59.92618732814498,
+              "y": 3.0000005969301484,
+              "z": -54.246433780078554
+            }
+          ],
+          "contactId": "mm/store03:restored-Tree_Orange3:output:23757:17686",
+          "product": "orange"
+        }
+      },
+      {
+        "stationId": "restored-Shelf09_Pizza",
+        "side": "input",
+        "componentId": 25880,
+        "componentClass": "MatShelfController",
+        "transformId": 13910,
+        "path": "PROGRESS MANAGER/Shelf09_Pizza/Mat_Shelf",
+        "collider": {
+          "id": 17602,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4895
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 13.0,
+              "y": 20.0,
+              "z": 10.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -2.5
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -34.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -6.5,
+              "y": 0.0,
+              "z": -41.5
+            },
+            {
+              "x": 6.5,
+              "y": 0.0,
+              "z": -41.5
+            },
+            {
+              "x": 6.5,
+              "y": 0.0,
+              "z": -31.5
+            },
+            {
+              "x": -6.5,
+              "y": 0.0,
+              "z": -31.5
+            }
+          ],
+          "contactId": "mm/store03:restored-Shelf09_Pizza:input:25880:17602",
+          "product": "pizza"
+        }
+      },
+      {
+        "stationId": "restored-Plant_Tomato2",
+        "side": "output",
+        "componentId": 25118,
+        "componentClass": "MatOutputController",
+        "transformId": 12007,
+        "path": "PROGRESS MANAGER/Plant_Tomato2/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+        "collider": {
+          "id": 17922,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4545
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 8.0,
+              "y": 8.0,
+              "z": 8.0
+            },
+            "m_Center": {
+              "x": -0.0022919178009033203,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            0.7071154583383912,
+            -1.3234889800848443e-23,
+            -0.7070980615387463,
+            -37.16987991333008
+          ],
+          [
+            0.0,
+            0.9999999315429215,
+            0.0,
+            1.9999999315429215
+          ],
+          [
+            0.7070981099446172,
+            -1.3234889800848443e-23,
+            0.7071154099313327,
+            -20.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -37.17157015103491,
+              "y": 3.9999997946287644,
+              "z": -25.658474690248966
+            },
+            {
+              "x": -31.514646484327788,
+              "y": 3.9999997946287644,
+              "z": -20.001689810692028
+            },
+            {
+              "x": -37.17143097663776,
+              "y": 3.9999997946287644,
+              "z": -14.344766531241367
+            },
+            {
+              "x": -42.82835464334489,
+              "y": 3.9999997946287644,
+              "z": -20.001551410798307
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Tomato2:output:25118:17922",
+          "product": "tomato"
+        }
+      },
+      {
+        "stationId": "restored-Plant_Tomato",
+        "side": "output",
+        "componentId": 26626,
+        "componentClass": "MatOutputController",
+        "transformId": 13860,
+        "path": "PROGRESS MANAGER/Plant_Tomato/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+        "collider": {
+          "id": 18108,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 7308
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 8.0,
+              "y": 8.0,
+              "z": 8.0
+            },
+            "m_Center": {
+              "x": -0.0022919178009033203,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.2172483870642736e-05,
+            0.0,
+            -0.9999999815707257,
+            -37.16999816894531
+          ],
+          [
+            0.0,
+            0.9999999315429215,
+            0.0,
+            1.9999999315429215
+          ],
+          [
+            1.0000000500278077,
+            0.0,
+            1.2172483037350053e-05,
+            -10.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -33.17004696049622,
+              "y": 3.9999997946287644,
+              "z": -14.002340807958943
+            },
+            {
+              "x": -33.16994958062526,
+              "y": 3.9999997946287644,
+              "z": -6.002340407736481
+            },
+            {
+              "x": -41.169949433191064,
+              "y": 3.9999997946287644,
+              "z": -6.002243027872183
+            },
+            {
+              "x": -41.17004681306203,
+              "y": 3.9999997946287644,
+              "z": -14.002243428094644
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Tomato:output:26626:18108",
+          "product": "tomato"
+        }
+      },
+      {
+        "stationId": "restored-Plant_Tomato3",
+        "side": "output",
+        "componentId": 26465,
+        "componentClass": "MatOutputController",
+        "transformId": 13665,
+        "path": "PROGRESS MANAGER/Plant_Tomato3/plant_Tomato/Rig_Plant/Bone_Main/Mat_Output (1)",
+        "collider": {
+          "id": 18082,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 7022
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 8.0,
+              "y": 8.0,
+              "z": 8.0
+            },
+            "m_Center": {
+              "x": -0.0022919178009033203,
+              "y": 2.0,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            -1.0,
+            0.0,
+            4.7683706871683126e-07,
+            -45.66999816894531
+          ],
+          [
+            0.0,
+            0.9999999315429215,
+            0.0,
+            1.9999999315429215
+          ],
+          [
+            -4.7683710135970614e-07,
+            0.0,
+            -0.9999999315429215,
+            -10.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shape": {
+          "corners": [
+            {
+              "x": -41.66770815849269,
+              "y": 3.9999997946287644,
+              "z": -5.999998365387037
+            },
+            {
+              "x": -49.66770815849269,
+              "y": 3.9999997946287644,
+              "z": -6.000002180083848
+            },
+            {
+              "x": -49.66770434379613,
+              "y": 3.9999997946287644,
+              "z": -14.000001632427221
+            },
+            {
+              "x": -41.66770434379613,
+              "y": 3.9999997946287644,
+              "z": -13.99999781773041
+            }
+          ],
+          "contactId": "mm/store03:restored-Plant_Tomato3:output:26465:18082",
+          "product": "tomato"
+        }
+      }
+    ],
+    "doors": [
+      {
+        "transformId": 9752,
+        "path": "PROGRESS MANAGER/Door_Sliding",
+        "collider": {
+          "id": 17949,
+          "class": "BoxCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2711
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Size": {
+              "x": 30.0,
+              "y": 20.0,
+              "z": 30.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.299999952316284,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            0.9999999999995453,
+            0.0,
+            -9.536742027194123e-07,
+            -14.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            9.536742027194123e-07,
+            0.0,
+            0.9999999999995453,
+            29.75
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "player": [
+      {
+        "transformId": 11738,
+        "path": "PLAYER/Player_Chef",
+        "collider": {
+          "id": 18383,
+          "class": "CapsuleCollider",
+          "data": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4232
+            },
+            "m_Material": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_IncludeLayers": {
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": true,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "m_Radius": 1.0,
+            "m_Height": 5.099999904632568,
+            "m_Direction": 1,
+            "m_Center": {
+              "x": 0.0,
+              "y": 2.5,
+              "z": 0.0
+            }
+          }
+        },
+        "worldMatrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -15.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -31.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ]
+  }
+}

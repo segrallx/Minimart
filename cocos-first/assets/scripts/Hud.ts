@@ -43,6 +43,7 @@ export class Hud {
   private lastMenu = '';
   private lastRefresh = 0;
   private completedShown = false;
+  private resetConfirmationStep = 0;
   private upgradesOpen = false;
   private upgradeCategory = 'workers';
   private lastUpgradeMarkup = '';
@@ -84,7 +85,9 @@ export class Hud {
       `</button><button class="mm-gear" `,
       `data-cmd="settings" aria-label="设置" title="设置">`,
       `<img class="mm-tool-icon" src="${Hud.sideIcons.settings}" alt="" `,
-      `draggable="false"/></button></div>`,
+      `draggable="false"/></button>`,
+      this.scenePickerButton(),
+      `</div>`,
       `<button class="mm-camera-task" data-cmd="focus-task" hidden `,
       `aria-label="查看当前任务目标"></button>
    <div class="mm-toast" role="status" `,
@@ -421,6 +424,12 @@ export class Hud {
       return;
     }
 
+    if (cmd === 'scene-picker') {
+      this.showScenePicker();
+
+      return;
+    }
+
     if (cmd === 'settings') {
       this.showSettings();
 
@@ -488,19 +497,22 @@ export class Hud {
     }
 
     if (cmd === 'ask-reset') {
-      this.showDialog(
-        [
-          [`<span class="mm-kicker">重新开始</span><h2>重新经营第一家超市？</h2><p>`].join(''),
-          [`这会清除本机这一关的经营进度。</p><div class="mm-dialog-actions">`].join(''),
-          `<button data-cmd="dismiss">保留进度</button>`,
-          `<button data-cmd="reset" class="mm-primary">重新开始</button></div>`,
-        ].join(''),
-      );
+      this.showResetConfirmation(1);
+
+      return;
+    }
+
+    if (cmd === 'confirm-reset') {
+      if (this.resetConfirmationStep !== 1) return;
+
+      this.showResetConfirmation(2);
 
       return;
     }
 
     if (cmd === 'reset') {
+      if (this.resetConfirmationStep !== 2) return;
+
       this.completedShown = false;
       this.hideUpgrades();
       this.closeOverlay();
@@ -1136,8 +1148,16 @@ export class Hud {
     );
 
     this.text('progress', `已建设 ${typeof stage === 'number' ? stage : count} / ${total}`);
-    (this.q('.mm-progress i') as HTMLElement).style.width = `${percent}%`;
-    this.q('.mm-progress').setAttribute('aria-valuenow', String(percent));
+    const progressFill = this.q('.mm-progress i') as HTMLElement;
+    const progress = this.q('.mm-progress');
+    const width = `${percent}%`;
+    const progressValue = String(percent);
+
+    if (progressFill.style.width !== width) progressFill.style.width = width;
+
+    if (progress.getAttribute('aria-valuenow') !== progressValue)
+      progress.setAttribute('aria-valuenow', progressValue);
+
     const grouped: any = {};
 
     for (const id of state.player?.inventory || []) grouped[id] = (grouped[id] || 0) + 1;
@@ -1172,14 +1192,15 @@ export class Hud {
             s.product === id && this.active(s),
         );
 
-        (el as HTMLButtonElement).disabled = !unlocked;
+        if ((el as HTMLButtonElement).disabled !== !unlocked)
+          (el as HTMLButtonElement).disabled = !unlocked;
       },
     );
 
     const menuStatus = this.q('.mm-menu-status');
 
-    if (menuStatus)
-      menuStatus.textContent = [
+    if (menuStatus) {
+      const status = [
         `背包 `,
         `${state.player?.inventory?.length || 0}`,
         ` / `,
@@ -1191,6 +1212,9 @@ export class Hud {
         ` / `,
         `${total}`,
       ].join('');
+
+      if (menuStatus.textContent !== status) menuStatus.textContent = status;
+    }
 
     const now = Date.now();
 
@@ -1251,6 +1275,7 @@ export class Hud {
   private showDialog(content: string) {
     const overlay = this.q('.mm-overlay');
 
+    this.resetConfirmationStep = 0;
     overlay.hidden = false;
     delete overlay.dataset.kind;
     this.q('.mm-dialog-content').innerHTML = content;
@@ -1258,15 +1283,21 @@ export class Hud {
 
     setTimeout(
       /* 等弹窗内容插入后再聚焦首个按钮，保证键盘可直接操作。 */ () =>
-        this.q('.mm-dialog button')?.focus(),
+        this.q('.mm-dialog button:not(:disabled)')?.focus(),
       0,
     );
   }
 
   /** 隐藏通用弹窗并清除类型标记，避免后续状态误判为暂停弹窗。 */
   private closeOverlay() {
-    this.q('.mm-overlay').hidden = true;
-    delete this.q('.mm-overlay').dataset.kind;
+    const overlay = this.q('.mm-overlay');
+    const fromScenePicker = overlay.dataset.kind === 'scene-picker';
+
+    this.resetConfirmationStep = 0;
+    overlay.hidden = true;
+    delete overlay.dataset.kind;
+
+    if (fromScenePicker) this.q('.mm-scene-launch')?.focus();
   }
 
   /** 打开设置前关闭其他菜单，保持单一交互层和可预期的返回路径。 */
@@ -1285,11 +1316,73 @@ export class Hud {
         `</button><button data-cmd="music" aria-pressed="${this.music}">`,
         `${this.music ? '关闭背景音乐' : '开启背景音乐'}`,
         `</button><button data-cmd="help">操作帮助</button><button data-cmd="pause">`,
-        `暂停营业</button><button data-cmd="ask-reset">重新开始</button>`,
+        `暂停营业</button><button data-cmd="ask-reset">重置本关</button>`,
+        this.scenePickerButton(true),
         `<button data-cmd="dismiss" class="mm-primary">返回游戏</button></div>`,
-        this.sceneChoices(),
       ].join(''),
     );
+  }
+
+  /** 两次独立确认均标明当前关卡；取消或切换弹窗会清空阶段，不能直接跳到执行。 */
+  private showResetConfirmation(step: 1 | 2) {
+    const current = this.handlers.sceneOptions?.find(
+      /** 使用统一入口提供的当前关卡名称，不把新店文案写死成第一家超市。 */
+      (option) => option.current,
+    );
+
+    const title = this.esc(current?.title || '当前关卡');
+
+    this.hideUpgrades();
+    this.setMenu(false);
+
+    this.showDialog(
+      [
+        `<span class="mm-kicker">重置本关 · 第 ${step} 次确认 / 共 2 次</span>`,
+        `<h2>${step === 1 ? '要重置' : '确定清除'}「${title}」${step === 1 ? '？' : '的进度？'}</h2>`,
+        '<p>将清除本机当前关卡的经营进度，从本关初始状态重新开始。其他关卡进度不受影响。</p>',
+        step === 2 ? '<p><strong>清除后无法恢复，请再次确认。</strong></p>' : '',
+        '<div class="mm-dialog-actions"><button type="button" data-cmd="dismiss">取消，保留进度</button>',
+        step === 1
+          ? '<button type="button" data-cmd="confirm-reset" class="mm-primary">继续确认</button>'
+          : '<button type="button" data-cmd="reset" class="mm-danger">清除并重新开始</button>',
+        '</div>',
+      ].join(''),
+    );
+
+    this.resetConfirmationStep = step;
+  }
+
+  /** 关卡入口直接显示在侧栏；设置里的快捷方式使用同一个选择弹窗。 */
+  private scenePickerButton(inSettings = false): string {
+    if (!this.handlers.selectScene || (this.handlers.sceneOptions?.length ?? 0) < 2) return '';
+
+    const style = inSettings ? '' : ' class="mm-scene-launch"';
+
+    return (
+      `<button type="button"${style} data-cmd="scene-picker" ` +
+      `aria-label="切换关卡" aria-haspopup="dialog">关卡</button>`
+    );
+  }
+
+  /** 关卡列表显示当前店型；打开或取消均不修改运行状态与存档。 */
+  private showScenePicker() {
+    const choices = this.sceneChoices();
+
+    if (!choices) return;
+
+    this.hideUpgrades();
+    this.setMenu(false);
+
+    this.showDialog(
+      [
+        '<h2>切换关卡</h2>',
+        choices,
+        '<div class="mm-dialog-actions"><button data-cmd="ask-reset">重置本关</button>',
+        '<button data-cmd="dismiss">返回游戏</button></div>',
+      ].join(''),
+    );
+
+    this.q('.mm-overlay').dataset.kind = 'scene-picker';
   }
 
   /** 仅在主入口提供多个可选还原场景时显示选择，切换和独立存档仍由场景管理负责。 */
@@ -1299,8 +1392,8 @@ export class Hud {
     if (!this.handlers.selectScene || !options || options.length < 2) return '';
 
     return [
-      '<section class="mm-scene-picker" aria-label="还原场景"><h3>还原场景</h3>',
-      '<p>两个版本均为第1店，各自保留经营进度。</p><div>',
+      '<section class="mm-scene-picker" aria-label="可选关卡">',
+      '<p>各关卡经营进度分别保存。</p><div>',
       options
         .map(
           /** 明确标记当前场景并只输出已登记的标识，避免误当成下一关或覆盖其他进度。 */

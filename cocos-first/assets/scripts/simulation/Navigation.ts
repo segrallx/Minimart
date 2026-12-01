@@ -1,6 +1,18 @@
 import type { SimulationContext, Point } from './SimulationTypes.ts';
 import { P, distance, clamp, copy } from './SimulationMath.ts';
 
+// 固定邻居顺序决定等分路径的取舍；跨搜索复用偏移，不改变原轴向与对角访问顺序。
+const NAVIGATION_NEIGHBORS = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+  [1, 1],
+  [-1, 1],
+  [1, -1],
+  [-1, -1],
+] as const;
+
 /** 独立于引擎的平面网格导航与设施避障近似。 */
 export class Navigation {
   game: SimulationContext;
@@ -133,8 +145,21 @@ export class Navigation {
     const point = /** 把网格索引还原为用于碰撞检测和行走的世界坐标。 */ ([x, z]: number[]) =>
       P(minX + x * step, minZ + z * step);
 
-    const free = /** 检查网格中心是否容得下当前半径的角色。 */ (c) =>
-      game.isWalkable(minX + c[0] * step, minZ + c[1] * step, radius);
+    // 只在当前同步搜索内复用碰撞结果；下一次搜索必须读取最新设施与角色半径。
+    const walkableCells = new Map<number, boolean>();
+
+    const free = /** 同一网格中心只检测一次完整碰撞，连不可站立结果也缓存。 */ (c) => {
+      const id = c[0] + c[1] * nx;
+      const cached = walkableCells.get(id);
+
+      if (cached !== undefined) return cached;
+
+      const walkable = game.isWalkable(minX + c[0] * step, minZ + c[1] * step, radius);
+
+      walkableCells.set(id, walkable);
+
+      return walkable;
+    };
 
     const near = /** 寻找可与实际起终点直连的邻近网格，避免路径首尾穿过障碍。 */ (c, anchor) => {
       const valid = /** 同时验证网格边界、站立空间和锚点连线，确保入口可达。 */ (n) =>
@@ -206,25 +231,17 @@ export class Navigation {
       const cx = current % nx,
         cz = Math.floor(current / nx);
 
-      for (const [dx, dz] of [
-        [1, 0],
-        [-1, 0],
-        [0, 1],
-        [0, -1],
-        [1, 1],
-        [-1, 1],
-        [1, -1],
-        [-1, -1],
-      ]) {
+      for (const [dx, dz] of NAVIGATION_NEIGHBORS) {
         const cc = [cx + dx, cz + dz];
 
-        if (cc[0] < 0 || cc[1] < 0 || cc[0] >= nx || cc[1] >= nz || !free(cc)) continue;
-
-        if (!game._clearLine(point([cx, cz]), point(cc), radius)) continue;
+        if (cc[0] < 0 || cc[1] < 0 || cc[0] >= nx || cc[1] >= nz) continue;
 
         const id = key(cc);
 
-        if (closed.has(id)) continue;
+        // 已关闭节点不会再次改善路径；先跳过，避免为无效邻居重复检查整段碰撞。
+        if (closed.has(id) || !free(cc)) continue;
+
+        if (!game._clearLine(point([cx, cz]), point(cc), radius)) continue;
 
         const nc = cost.get(current) + Math.hypot(dx, dz);
 

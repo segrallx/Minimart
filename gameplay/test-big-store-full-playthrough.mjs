@@ -37,12 +37,14 @@ const pickedUp = new Set();
 const inputProducts = new Set();
 const paidPads = new Set();
 let paymentCount = 0;
+let paymentTotal = 0;
+const paidAmounts = new Map();
 let invalidPayment = false;
 
 const game = new Game({
   levelDefinition: definition,
   onEvent:
-    /** 只记录真实经营和逐币付款事件，作为普通输入通关没有注资或直接解锁的证据。 */
+    /** 只记录真实经营和递增付款事件，作为普通输入通关没有注资或直接解锁的证据。 */
     (event) => {
       if (event.type === 'stock' && event.to?.kind === 'shelf') stocked.add(event.product);
 
@@ -57,7 +59,20 @@ const game = new Game({
         paymentCount++;
         paidPads.add((event.isJob ? 'job:' : '') + event.stageId);
 
-        if (event.amount !== 1 || event.from.id !== 'player') invalidPayment = true;
+        const key = (event.isJob ? 'job:' : '') + event.stageId;
+        const paid = (paidAmounts.get(key) || 0) + event.amount;
+
+        if (
+          !Number.isInteger(event.amount) ||
+          event.amount <= 0 ||
+          event.from.id !== 'player' ||
+          event.paid !== paid ||
+          paid > event.cost
+        )
+          invalidPayment = true;
+
+        paidAmounts.set(key, paid);
+        paymentTotal += event.amount;
       }
     },
 });
@@ -210,7 +225,7 @@ assert.equal(
 );
 
 assert.equal(game.state.stats.upgradeSpent, apkExpectations.cashPadCostTotal);
-assert.equal(paymentCount, game.state.stats.upgradeSpent);
+assert.equal(paymentTotal, game.state.stats.upgradeSpent);
 assert.equal(invalidPayment, false);
 assert.equal(JSON.stringify(game.config), originalConfig);
 const expectedProduction = [];

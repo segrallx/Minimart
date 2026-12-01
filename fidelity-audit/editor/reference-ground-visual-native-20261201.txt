@@ -1,0 +1,71 @@
+
+### __Funflare.Scripts.RemoteConfigsSO.RemoteConfigContainer {'index': 40318, 'name': 'IsNewMatGroundVisualsActive', 'token': 100669278, 'nargs': 0, 'returnType': 17216, 'rva': 33020896, 'offset': 33004512}
+0x1f7dbe0 str x30, [sp, #-0x20]! 
+0x1f7dbe4 stp x20, x19, [sp, #0x10] 
+0x1f7dbe8 adrp x19, #0x4bf1000 
+0x1f7dbec ldrb w8, [x19, #0x9bb] 
+0x1f7dbf0 tbnz w8, #0, #0x1f7dc14 
+0x1f7dbf4 adrp x0, #0x48d1000 
+0x1f7dbf8 ldr x0, [x0, #0x8b8] 
+0x1f7dbfc bl #0x1daed30 
+0x1f7dc00 adrp x0, #0x48d1000 
+0x1f7dc04 ldr x0, [x0, #0x8c0] 
+0x1f7dc08 bl #0x1daed30 
+0x1f7dc0c mov w8, #1 
+0x1f7dc10 strb w8, [x19, #0x9bb] 
+0x1f7dc14 mov x0, xzr 
+0x1f7dc18 bl #0x1f51278 __Funflare.Scripts.FunflareSceneUtil.VirtualSceneIndex
+0x1f7dc1c cmp w0, #6 
+0x1f7dc20 b.gt #0x1f7dc94 
+0x1f7dc24 adrp x19, #0x48d1000 
+0x1f7dc28 ldr x19, [x19, #0x8c0] 
+0x1f7dc2c ldr x0, [x19] 
+0x1f7dc30 ldr w8, [x0, #0xe4] 
+0x1f7dc34 cbnz w8, #0x1f7dc3c 
+0x1f7dc38 bl #0x1daee80 
+0x1f7dc3c adrp x20, #0x4bf1000 
+0x1f7dc40 ldrb w8, [x20, #0x58c] 
+0x1f7dc44 cbnz w8, #0x1f7dc5c 
+0x1f7dc48 adrp x0, #0x48d1000 
+0x1f7dc4c ldr x0, [x0, #0x8c0] 
+0x1f7dc50 bl #0x1daed30 
+0x1f7dc54 mov w8, #1 
+0x1f7dc58 strb w8, [x20, #0x58c] 
+0x1f7dc5c ldr x0, [x19] 
+0x1f7dc60 ldr w8, [x0, #0xe4] 
+0x1f7dc64 cbnz w8, #0x1f7dc70 
+0x1f7dc68 bl #0x1daee80 
+0x1f7dc6c ldr x0, [x19] 
+0x1f7dc70 ldr x8, [x0, #0xb8] 
+0x1f7dc74 ldr x0, [x8, #0x30] 
+0x1f7dc78 cbz x0, #0x1f7dca4 
+0x1f7dc7c adrp x8, #0x48d1000 
+0x1f7dc80 ldr x8, [x8, #0x8b8] 
+0x1f7dc84 ldr x1, [x8] 
+0x1f7dc88 bl #0x2d411d4 
+0x1f7dc8c ubfx x0, x0, #0x18, #1 
+0x1f7dc90 b #0x1f7dc98 
+0x1f7dc94 mov w0, wzr 
+0x1f7dc98 ldp x20, x19, [sp, #0x10] 
+0x1f7dc9c ldr x30, [sp], #0x20 
+0x1f7dca0 ret  
+0x1f7dca4 bl #0x1daefac 
+
+ {'index': 37408, 'name': 'GetFactoryName', 'token': 100666368, 'nargs': 0, 'returnType': 29619, 'rva': 34061096, 'offset': 34044712}
+0x207bb28 str x30, [sp, #-0x20]! 
+0x207bb2c stp x20, x19, [sp, #0x10] 
+0x207bb30 adrp x19, #0x4bf2000 
+0x207bb34 adrp x20, #0x48cc000 
+0x207bb38 ldrb w8, [x19, #0x439] 
+0x207bb3c ldr x20, [x20, #0x6a0] 
+0x207bb40 tbnz w8, #0, #0x207bb58 
+0x207bb44 adrp x0, #0x48cc000 
+0x207bb48 ldr x0, [x0, #0x6a0] 
+0x207bb4c bl #0x1daed30 
+0x207bb50 mov w8, #1 
+0x207bb54 strb w8, [x19, #0x439] 
+0x207bb58 ldr x0, [x20] 
+0x207bb5c ldp x20, x19, [sp, #0x10] 
+0x207bb60 ldr x30, [sp], #0x20 
+0x207bb64 ret  
+

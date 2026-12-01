@@ -128,8 +128,9 @@ test(
       const { game, event, target, transfer } = paymentFixture(id, isJob);
       const business = businessSnapshot(game);
 
-      assert.equal(game.state.money, 99);
-      assert.equal(event.amount, 1);
+      assert(Number.isInteger(event.amount) && event.amount > 0);
+      assert.equal(game.state.money, 100 - event.amount);
+      assert.equal(game.state[isJob ? 'jobPaid' : 'expansionPaid'][id], event.amount);
       assert.equal(event.to.kind, isJob ? 'hire' : 'build');
       assert.equal(transfer.kind, 'payment');
       assert.equal(transfer.product, 'cash');
@@ -210,13 +211,13 @@ test(
 );
 
 test(
-  'last payment continues after pad completes and its source snapshots the original player cash slot',
-  /** 验证最后一币解锁后仍飞完，移动玩家不会使已发出的纸币重新追踪起点。 */ () => {
+  'last payment completes the pad only after landing and keeps its original player cash slot',
+  /** 验证尾款落地才解锁，移动玩家不会使已发出的纸币重新追踪起点。 */ () => {
     const { game, event, transfer } = paymentFixture('tomato2', false, 1);
     const business = businessSnapshot(game);
     const source = [...transfer.from.position];
 
-    assert(game.state.unlockedStages.includes('tomato2'));
+    assert(!game.state.unlockedStages.includes('tomato2'));
     assert.equal(transfer.destination.kind, 'pad');
     game.state.player.x += 20;
     game.state.player.yaw += 1;
@@ -228,6 +229,10 @@ test(
     view.sync(game.state, game);
     assert.equal(view.interactionRenderer.activeCount, 0);
     assert.equal(businessSnapshot(game), business);
+    game.update(0, { controlsLocked: true });
+    assert(game.state.unlockedStages.includes('tomato2'));
+    assert.equal(game.state.money, 99);
+    assert.equal(game.state.padCashInFlight.length, 0);
   },
 );
 

@@ -1,8 +1,8 @@
 import type { Point } from './SimulationTypes.ts';
 import type { NativeHarvestArea } from './HarvestTriggerData.ts';
 
-/** 输入与输出各自使用原 Mat 的盒，员工停靠点不参与玩家吸附范围。 */
-export type InteractionSide = 'input' | 'output';
+/** 输入、输出、收银与拾钞各自使用原 Mat 的盒，员工停靠点不参与玩家吸附范围。 */
+export type InteractionSide = 'input' | 'output' | 'service' | 'cash';
 
 export interface NativeInteractionMat {
   contactId: string;
@@ -16,6 +16,10 @@ export interface NativeInteractionStation {
   root: Point;
   input: readonly NativeInteractionMat[];
   output: readonly NativeInteractionMat[];
+  /** 收银根盒与提醒用 PlayerDetector 球分开；省略时保持旧关已验证入口。 */
+  service?: readonly NativeInteractionMat[];
+  /** 拾钞 Mat 与收银工作盒独立，使用原盒和玩家胶囊接触，不能套用工作站位。 */
+  cash?: readonly NativeInteractionMat[];
 }
 
 /** 来自原APK工厂引用绑定的22设施44个盒与4个胶囊；双输入保留独立Mat及商品，不能按节点名猜配方。 */

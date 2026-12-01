@@ -1,4 +1,5 @@
 import { Camera, Node, Vec3 } from 'cc';
+import type { CameraDefinition } from '../level/LevelDefinition';
 import type { CameraFocus } from './UnlockCameraDirector';
 import { cameraOrbitPose, clampCameraPitch } from './CameraOrbit';
 import type { OrbitQuaternion } from './CameraOrbit';
@@ -38,18 +39,25 @@ export class CameraRig {
   private pitch = 0;
 
   /** 优先使用 Editor 镜头，仅在缺少配置时创建原参数镜头，并保存相对玩家的跟随偏移。 */
-  constructor(parent: Node, spawn: GroundPoint, authoredCamera?: Camera | null) {
+  constructor(
+    parent: Node,
+    spawn: GroundPoint,
+    authoredCamera?: Camera | null,
+    sourceCamera?: CameraDefinition,
+  ) {
     this.camera = authoredCamera || new Node('Follow camera').addComponent(Camera);
 
     if (!authoredCamera) {
       parent.addChild(this.camera.node);
       this.camera.projection = Camera.ProjectionType.ORTHO;
-      this.camera.orthoHeight = 35;
+      this.camera.orthoHeight = sourceCamera?.orthoHeight ?? 35;
       this.camera.near = 0.1;
       this.camera.far = 1000;
       this.camera.visibility = 0xffffffff;
       this.target.set(spawn.x, 0, -spawn.z);
-      this.camera.node.setWorldPosition(spawn.x + 77.379997, 253.929993, -spawn.z + 310.619995);
+      const offset = sourceCamera?.offset ?? { x: 77.379997, y: 253.929993, z: 310.619995 };
+
+      this.camera.node.setWorldPosition(spawn.x + offset.x, offset.y, -spawn.z + offset.z);
       this.camera.node.lookAt(this.target);
     }
 
@@ -90,10 +98,13 @@ export class CameraRig {
     if (overview) {
       this.target.set(overview.center.x, overview.center.y, overview.center.z);
       this.orbitOffset.set(overview.offset.x, overview.offset.y, overview.offset.z);
-      this.camera.far = overview.far;
+
+      if (this.camera.far !== overview.far) this.camera.far = overview.far;
+
       this.overviewAdjusted = true;
 
-      if (orthographic) this.camera.orthoHeight = overview.orthoHeight;
+      if (orthographic && this.camera.orthoHeight !== overview.orthoHeight)
+        this.camera.orthoHeight = overview.orthoHeight;
     } else {
       const subject = !allMap && focus ? focus : player;
 
@@ -106,21 +117,39 @@ export class CameraRig {
       }
 
       if (orthographic) {
-        this.camera.orthoHeight = allMap
+        const height = allMap
           ? Math.max(65, 96 / aspect)
           : responsiveOrthoHeight(zoom * (focus?.lensScale || 1), innerWidth, innerHeight);
+
+        // 相同景别也会令 Creator 投影矩阵失效，移动跟随只需更新实际改变的位置。
+        if (this.camera.orthoHeight !== height) this.camera.orthoHeight = height;
       }
     }
 
     Vec3.add(this.position, this.target, this.orbitOffset);
-    this.camera.node.setWorldPosition(this.position);
+    const currentPosition = this.camera.node.worldPosition;
 
-    this.camera.node.setWorldRotation(
-      orbit.rotation.x,
-      orbit.rotation.y,
-      orbit.rotation.z,
-      orbit.rotation.w,
-    );
+    if (
+      currentPosition.x !== this.position.x ||
+      currentPosition.y !== this.position.y ||
+      currentPosition.z !== this.position.z
+    )
+      this.camera.node.setWorldPosition(this.position);
+
+    const currentRotation = this.camera.node.worldRotation;
+
+    if (
+      currentRotation.x !== orbit.rotation.x ||
+      currentRotation.y !== orbit.rotation.y ||
+      currentRotation.z !== orbit.rotation.z ||
+      currentRotation.w !== orbit.rotation.w
+    )
+      this.camera.node.setWorldRotation(
+        orbit.rotation.x,
+        orbit.rotation.y,
+        orbit.rotation.z,
+        orbit.rotation.w,
+      );
   }
 
   /** 显式配置当前场景全图范围；省略或无效范围退回经典店行为，不影响普通跟随。 */

@@ -1,4 +1,4 @@
-import { Node, isValid } from 'cc';
+import { Node, isValid, Material, Texture2D, Vec3 } from 'cc';
 import { createShape } from './RenderPrimitives';
 import type { RenderAssets } from './RenderAssets';
 import type { RenderSpace } from './RenderSpace';
@@ -38,6 +38,9 @@ export class MarkerRenderer {
   private ready = false;
   private destroyed = false;
   private mesh: ReturnType<RenderAssets['mesh']>;
+  private legacyMesh: ReturnType<RenderAssets['mesh']> | null = null;
+  private legacyMaterial: Material | null = null;
+  private legacyTexture: Texture2D | null = null;
 
   /** 异步解码原图资源；未加载前不生成旧版悬浮卡片或虚构替代图案。 */
   constructor(
@@ -71,6 +74,19 @@ export class MarkerRenderer {
           colors: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
           indices: [0, 2, 1, 0, 3, 2],
         });
+
+        const legacy = this.source.data.legacyGeometry;
+
+        if (this.source.data.visualMode === 'legacy-amount' && legacy) {
+          this.legacyMesh = assets.mesh(legacy);
+          const image = this.source.images.get(legacy.spriteKey)!;
+
+          this.legacyTexture = new Texture2D();
+          this.legacyTexture.reset({ width: image.width, height: image.height });
+          this.legacyTexture.uploadData(image);
+          this.legacyMaterial = assets.material('#ffffff', this.legacyTexture);
+          this.legacyMaterial.setProperty('colorScale', new Vec3(1, 1, 1));
+        }
 
         this.ready = true;
       },
@@ -132,7 +148,10 @@ export class MarkerRenderer {
 
       const scale = groundPadScale(state.time, record.appearedAt, record.retiringAt, timing);
 
-      record.visual.setScale(scale, 1, scale);
+      const currentScale = record.visual.scale;
+
+      if (currentScale.x !== scale || currentScale.y !== 1 || currentScale.z !== scale)
+        record.visual.setScale(scale, 1, scale);
 
       if (state.time - record.retiringAt >= timing.completionScaleToZeroSeconds) {
         this.release(record, false);
@@ -160,17 +179,32 @@ export class MarkerRenderer {
 
         const texture = new GroundPadTexture(this.source);
 
+        const offset = groundPadLocalOffset(
+          this.source.data.runtimeLayout,
+          groundPadDescriptor(this.source.data, id, pad.nodeName)?.hasVisualBlockedGround,
+        );
+
         const visual = createShape(
           'APK mobile ground pad ' + id,
           this.mesh,
           texture.material,
-          groundPadLocalOffset(
-            this.source.data.runtimeLayout,
-            groundPadDescriptor(this.source.data, id, pad.nodeName)?.hasVisualBlockedGround,
-          ),
+          offset,
         );
 
         anchor.addChild(visual);
+
+        if (this.legacyMesh && this.legacyMaterial) {
+          // 原角框相对地贴根保留原顶点高度；抵消金额平面的离地与 Z 偏移，避免叠加两次。
+          const border = createShape(
+            'APK legacy mat_Gray geometry ' + id,
+            this.legacyMesh,
+            this.legacyMaterial,
+            [-offset[0], -offset[1] - 0.08, -offset[2]],
+          );
+
+          visual.addChild(border);
+        }
+
         texture.draw(id, remaining, pad.name || pad.id, pad);
 
         record = {
@@ -212,7 +246,10 @@ export class MarkerRenderer {
         groundAmountScale(state.time, record.changedAt, timing.remainingAmountPunchSeconds);
 
       // 仅缩放视觉子节点，Editor 中的地贴平移、旋转和非均匀缩放完整保留。
-      record.visual.setScale(scale, 1, scale);
+      const currentScale = record.visual.scale;
+
+      if (currentScale.x !== scale || currentScale.y !== 1 || currentScale.z !== scale)
+        record.visual.setScale(scale, 1, scale);
     }
   }
 
@@ -238,5 +275,7 @@ export class MarkerRenderer {
 
     this.records.clear();
     this.markers.clear();
+    this.legacyTexture?.destroy();
+    this.legacyTexture = null;
   }
 }

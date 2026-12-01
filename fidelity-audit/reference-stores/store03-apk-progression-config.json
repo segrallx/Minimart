@@ -1,0 +1,480 @@
+{
+  "asset": "b50293d8b782adc49a5abbf6d82ae5bc",
+  "pathId": 1,
+  "rawSHA256": "171e11955c2ad0cdec36ff862d6b01c9df05cf96b5a3f171b5d95721bcc0af26",
+  "data": {
+    "m_GameObject": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    },
+    "m_Enabled": 1,
+    "m_Script": {
+      "m_FileID": 16777216,
+      "m_PathID": 9227468800
+    },
+    "m_Name": "RC_MartProgression_Store_3",
+    "isOverrideTestConfig": false,
+    "remoteKey": "rc_mart_progression_store_3",
+    "useDefaultIfKeyNotPresent": false,
+    "useCachedValueIfPossible": true,
+    "defaultValues": {
+      "matActivateControllers": [
+        {
+          "matName": "Mat_Activate_CashierDesk",
+          "objectType": 11,
+          "objectTypeReq": 140,
+          "objectToActivateList": [
+            "CashierDesk",
+            "Mat_Activate_Tomato_Shelf"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_Activate_Tomato_Shelf",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Tomato_Shelf",
+          "objectType": 11,
+          "objectTypeReq": 180,
+          "objectToActivateList": [
+            "Shelf02_Tomato",
+            "Mat_Activate_Plant_Tomato",
+            "_CustomerAgent_1"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_Activate_Plant_Tomato",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Plant_Tomato",
+          "objectType": 11,
+          "objectTypeReq": 230,
+          "objectToActivateList": [
+            "Plant_Tomato",
+            "Mat_Activate_Plant_Tomato2",
+            "_CustomerAgent_2"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "null",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Plant_Tomato2",
+          "objectType": 11,
+          "objectTypeReq": 290,
+          "objectToActivateList": [
+            "Plant_Tomato2",
+            "Mat_Activate_Wheat_Shelf",
+            "_CustomerAgent_3"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "null",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Plant_Tomato3",
+          "objectType": 11,
+          "objectTypeReq": 450,
+          "objectToActivateList": [
+            "Plant_Tomato3",
+            "Mat_Activate_Plant_Tomato4"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "null",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Plant_Tomato4",
+          "objectType": 11,
+          "objectTypeReq": 610,
+          "objectToActivateList": [
+            "Plant_Tomato4"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "null",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Wheat_Shelf",
+          "objectType": 11,
+          "objectTypeReq": 480,
+          "objectToActivateList": [
+            "Shelf07_Wheat",
+            "Mat_Activate_Plant_Wheat1",
+            "Mat_Unlock_Worker_CashierA",
+            "Mat_Activate_Plant_Tomato3"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_Activate_Plant_Wheat1",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Unlock_Worker_CashierA",
+          "objectType": 11,
+          "objectTypeReq": 350,
+          "objectToActivateList": [
+            "_Worker_CashierA"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "_Worker_CashierA",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Plant_Wheat1",
+          "objectType": 11,
+          "objectTypeReq": 300,
+          "objectToActivateList": [
+            "Plant_Wheat1",
+            "Mat_Activate_Plant_Wheat2",
+            "_ActivateCarCustomer"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "null",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Plant_Wheat2",
+          "objectType": 11,
+          "objectTypeReq": 350,
+          "objectToActivateList": [
+            "Plant_Wheat2",
+            "Mat_Activate_Plant_Wheat3",
+            "_CustomerAgent_4",
+            "Mat_Unlock_Worker_ShelfA"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_Unlock_Worker_ShelfA",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Plant_Wheat3",
+          "objectType": 11,
+          "objectTypeReq": 455,
+          "objectToActivateList": [
+            "Plant_Wheat3",
+            "Mat_Activate_Plant_Wheat4"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "null",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Plant_Wheat4",
+          "objectType": 11,
+          "objectTypeReq": 560,
+          "objectToActivateList": [
+            "Plant_Wheat4",
+            "Mat_Activate_Store3_Tile1",
+            "Mat_Activate_Plant_Wheat5"
+          ],
+          "objectToActivateDelays": [
+            0.0,
+            0.0,
+            3.0
+          ],
+          "objectToHighlight": "Mat_Activate_Store3_Tile1",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Plant_Wheat5",
+          "objectType": 11,
+          "objectTypeReq": 790,
+          "objectToActivateList": [
+            "Plant_Wheat5",
+            "Mat_Activate_Plant_Wheat6"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "null",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Plant_Wheat6",
+          "objectType": 11,
+          "objectTypeReq": 920,
+          "objectToActivateList": [
+            "Plant_Wheat6",
+            "Mat_Activate_Plant_Wheat7"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "null",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Plant_Wheat7",
+          "objectType": 11,
+          "objectTypeReq": 1080,
+          "objectToActivateList": [
+            "Plant_Wheat7",
+            "Mat_Activate_Plant_Wheat8"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "null",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Plant_Wheat8",
+          "objectType": 11,
+          "objectTypeReq": 1280,
+          "objectToActivateList": [
+            "Plant_Wheat8"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "null",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Unlock_Worker_ShelfA",
+          "objectType": 11,
+          "objectTypeReq": 515,
+          "objectToActivateList": [
+            "_Worker_ShelfA"
+          ],
+          "objectToActivateDelays": [
+            0.0,
+            5.0
+          ],
+          "objectToHighlight": "_Worker_ShelfA",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Store3_Tile1",
+          "objectType": 11,
+          "objectTypeReq": 845,
+          "objectToActivateList": [
+            "Store3_Tile1",
+            "_ActivateThief",
+            "Mat_Activate_TomatoSauce_Shelf",
+            "Mat_Activate_FlourBag_Shelf",
+            "_CustomerAgent_5"
+          ],
+          "objectToActivateDelays": [
+            0.0,
+            0.0,
+            3.0
+          ],
+          "objectToHighlight": "Mat_Activate_TomatoSauce_Shelf",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_TomatoSauce_Shelf",
+          "objectType": 11,
+          "objectTypeReq": 370,
+          "objectToActivateList": [
+            "Shelf01_TomatoSauce",
+            "Mat_Activate_Blender",
+            "Mat_Activate_FlourBag_Shelf"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_Activate_Blender",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Blender",
+          "objectType": 11,
+          "objectTypeReq": 500,
+          "objectToActivateList": [
+            "Machine_Blender",
+            "_CustomerAgent_6",
+            "Mat_Activate_Store3_Tile2"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_Activate_Store3_Tile2",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Store3_Tile2",
+          "objectType": 11,
+          "objectTypeReq": 1655,
+          "objectToActivateList": [
+            "Store3_Tile2",
+            "Mat_Activate_Pizza_Shelf",
+            "Mat_Unlock_Worker_ChefA"
+          ],
+          "objectToActivateDelays": [
+            0.0,
+            3.0
+          ],
+          "objectToHighlight": "Mat_Unlock_Worker_ChefA",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Pizza_Shelf",
+          "objectType": 11,
+          "objectTypeReq": 850,
+          "objectToActivateList": [
+            "Shelf09_Pizza",
+            "Mat_Activate_PizzaOven"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_Activate_PizzaOven",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_PizzaOven",
+          "objectType": 11,
+          "objectTypeReq": 1270,
+          "objectToActivateList": [
+            "Machine_PizzaOven",
+            "Mat_Activate_Orange_Shelf",
+            "Mat_Unlock_Worker_ShelfB"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_Unlock_Worker_ShelfB",
+          "secondObjectToHighlight": "Mat_Activate_Store3_Tile2"
+        },
+        {
+          "matName": "Mat_Unlock_Worker_ChefA",
+          "objectType": 11,
+          "objectTypeReq": 950,
+          "objectToActivateList": [
+            "_Worker_ChefA"
+          ],
+          "objectToActivateDelays": [
+            0.0,
+            5.0
+          ],
+          "objectToHighlight": "_Worker_ChefA",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_FlourBag_Shelf",
+          "objectType": 11,
+          "objectTypeReq": 370,
+          "objectToActivateList": [
+            "Shelf04_FlourBag",
+            "Mat_Activate_WheatMill"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_Activate_WheatMill",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_WheatMill",
+          "objectType": 11,
+          "objectTypeReq": 500,
+          "objectToActivateList": [
+            "Machine_WheatMill",
+            "Mat_Unlock_Worker_ChefA",
+            "_CustomerAgent_7"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_Unlock_Worker_ChefA",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Unlock_Worker_ShelfB",
+          "objectType": 11,
+          "objectTypeReq": 1010,
+          "objectToActivateList": [
+            "_Worker_ShelfB"
+          ],
+          "objectToActivateDelays": [
+            0.0,
+            5.0
+          ],
+          "objectToHighlight": "_Worker_ShelfB",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Orange_Shelf",
+          "objectType": 11,
+          "objectTypeReq": 1160,
+          "objectToActivateList": [
+            "Shelf02_Orange",
+            "Mat_Activate_Tree_Orange",
+            "Mat_Unlock_Worker_ChefB"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_Unlock_Worker_ChefB",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Tree_Orange",
+          "objectType": 11,
+          "objectTypeReq": 975,
+          "objectToActivateList": [
+            "Tree_Orange",
+            "Mat_Activate_Tree_Orange2",
+            "Mat_Activate_Fridge_OrangeJuice"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_Activate_Fridge_OrangeJuice",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Tree_Orange2",
+          "objectType": 11,
+          "objectTypeReq": 1555,
+          "objectToActivateList": [
+            "Tree_Orange2",
+            "Mat_Activate_Tree_Orange3"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "null",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Unlock_Worker_ChefB",
+          "objectType": 11,
+          "objectTypeReq": 1325,
+          "objectToActivateList": [
+            "_Worker_ChefB"
+          ],
+          "objectToActivateDelays": [
+            0.0,
+            5.0
+          ],
+          "objectToHighlight": "_Worker_ChefB",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Fridge_OrangeJuice",
+          "objectType": 11,
+          "objectTypeReq": 1360,
+          "objectToActivateList": [
+            "Fridge02_OrangeJuice",
+            "Mat_Activate_Juicer_Orange"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "null",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Juicer_Orange",
+          "objectType": 11,
+          "objectTypeReq": 1580,
+          "objectToActivateList": [
+            "Machine_Juicer_Orange",
+            "Mat_Activate_NextMart"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_Activate_NextMart",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_Tree_Orange3",
+          "objectType": 11,
+          "objectTypeReq": 2180,
+          "objectToActivateList": [
+            "Tree_Orange3"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "null",
+          "secondObjectToHighlight": "null"
+        },
+        {
+          "matName": "Mat_Activate_NextMart",
+          "objectType": 11,
+          "objectTypeReq": 3000,
+          "objectToActivateList": [
+            "Mat_NextMart"
+          ],
+          "objectToActivateDelays": [],
+          "objectToHighlight": "Mat_NextMart",
+          "secondObjectToHighlight": "null"
+        }
+      ],
+      "startingCashAmount": 0
+    },
+    "martSceneName": "Store_3"
+  }
+}

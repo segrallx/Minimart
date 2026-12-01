@@ -20,6 +20,6 @@ esac
 
 python3 "$ROOT/scripts/deploy_static.py" pack \
   --site myminimart --source "$BUILD" --output "$ARCHIVE" --cocos \
-  --require src/settings.json --require src/import-map.json \
+  --require src/settings.json --require src/import-map.json --require app.webmanifest \
   --require cocos-js/cc.js --require src/chunks/bundle.js \
   --require assets/main/config.json --require assets/resources/config.json

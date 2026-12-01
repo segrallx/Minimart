@@ -2,6 +2,7 @@ import { copy } from '../simulation/SimulationMath.ts';
 import type { Point, ProductCatalog, Slot, Station } from '../simulation/SimulationTypes.ts';
 import { createDefaultLevelDefinition } from './LevelDefaults.ts';
 import type { AuthoredProgressionPlan } from '../runtime/ProgressionPlan.ts';
+import type { NativeInteractionStation } from '../simulation/InteractionTriggerData.ts';
 
 /** 原版大店通过分区中已解锁地块的最大扩张序号控制地贴锁。 */
 export interface SectionGate {
@@ -23,6 +24,8 @@ export interface UnlockDefinition extends Point {
   requires: string[];
   /** 激活事件来源为或关系；同时仍须满足 requires 中全部额外门槛。 */
   requiresAny?: string[];
+  /** 原激活来源完成后等待的模拟秒数；缺省来源立即显露，多个来源仍保持或关系。 */
+  requiresAnyDelays?: Record<string, number>;
   sectionGate?: SectionGate;
   nodeName?: string;
 }
@@ -35,6 +38,8 @@ export interface WorkerJobDefinition extends Point {
   requires: string[];
   /** 任一来源完成即可显露岗位地贴，额外依赖仍由 requires 限制。 */
   requiresAny?: string[];
+  /** 仅对明确配置的原激活来源延迟开放，不能把其他招聘统一延时。 */
+  requiresAnyDelays?: Record<string, number>;
   sectionGate?: SectionGate;
   nodeName?: string;
   spawnPoint?: Point;
@@ -130,6 +135,8 @@ export interface LevelDefinition {
   progressionPlan?: AuthoredProgressionPlan | null;
   /** 原始模型和交互资源的数据根；旧关省略时继续使用 mm。 */
   datasetRoot?: string;
+  /** 新关卡按各自原 Mat 保存触发几何，同名设施不会跨店复用另一张场景的盒。 */
+  interactionAreas?: Record<string, NativeInteractionStation>;
   /** 独立店铺的完整商品目录；省略时保留旧店七种商品与价格。 */
   productCatalog?: ProductCatalog;
   customerDemand?: CustomerDemandDefinition;
@@ -532,6 +539,11 @@ export function validateLevelDefinition(level: LevelDefinition): void {
         : stages.has(required);
 
       if (!exists) throw new Error(`Unknown prerequisite ${required} on ${pad.id}`);
+    }
+
+    for (const [source, delay] of Object.entries(pad.requiresAnyDelays || {})) {
+      if (!(pad.requiresAny || []).includes(source) || !Number.isFinite(delay) || delay < 0)
+        throw new Error(`Invalid activation delay ${source} on ${pad.id}`);
     }
   }
 

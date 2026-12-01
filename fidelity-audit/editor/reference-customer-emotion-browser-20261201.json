@@ -1,0 +1,454 @@
+{
+  "capturedAt": "2026-12-01T02:21:39.947Z",
+  "runtime": "Built local HTTP 8768; isolated contexts; accelerated simulation snapshots explicitly separate from stockout placement fixture",
+  "stores": [
+    {
+      "scene": "store03-portrait",
+      "natural": {
+        "snapshots": [
+          {
+            "time": 0.016900000035762787,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "entering",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              },
+              {
+                "id": "customer2",
+                "phase": "entering",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              },
+              {
+                "id": "customer3",
+                "phase": "entering",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              },
+              {
+                "id": "customer4",
+                "phase": "entering",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              }
+            ]
+          },
+          {
+            "time": 5.016900000035753,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              },
+              {
+                "id": "customer2",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              },
+              {
+                "id": "customer3",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              },
+              {
+                "id": "customer4",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              }
+            ]
+          },
+          {
+            "time": 10.016900000035772,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "queue",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": [
+                  "tomato"
+                ]
+              },
+              {
+                "id": "customer2",
+                "phase": "queue",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": [
+                  "tomato"
+                ]
+              },
+              {
+                "id": "customer3",
+                "phase": "queue",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": [
+                  "tomato"
+                ]
+              },
+              {
+                "id": "customer4",
+                "phase": "queue",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": [
+                  "tomato"
+                ]
+              }
+            ]
+          },
+          {
+            "time": 20.016900000035914,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "queue",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": [
+                  "tomato"
+                ]
+              },
+              {
+                "id": "customer2",
+                "phase": "queue",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": [
+                  "tomato"
+                ]
+              },
+              {
+                "id": "customer3",
+                "phase": "queue",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": [
+                  "tomato"
+                ]
+              },
+              {
+                "id": "customer4",
+                "phase": "queue",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": [
+                  "tomato"
+                ]
+              }
+            ]
+          }
+        ],
+        "queueIcons": [
+          {
+            "id": "customer1",
+            "angry": false,
+            "checkoutIcon": true,
+            "angryIcon": false
+          },
+          {
+            "id": "customer2",
+            "angry": false,
+            "checkoutIcon": true,
+            "angryIcon": false
+          },
+          {
+            "id": "customer3",
+            "angry": false,
+            "checkoutIcon": true,
+            "angryIcon": false
+          },
+          {
+            "id": "customer4",
+            "angry": false,
+            "checkoutIcon": true,
+            "angryIcon": false
+          }
+        ]
+      },
+      "stockoutFixture": {
+        "phases": [
+          {
+            "elapsed": 2.8999999999999977,
+            "angry": false,
+            "phase": "browse",
+            "patienceVisible": false,
+            "itemStageElapsed": 2.8999999999999977
+          },
+          {
+            "elapsed": 3.099999999999997,
+            "angry": false,
+            "phase": "browse",
+            "patienceVisible": true,
+            "itemStageElapsed": 3.099999999999997
+          },
+          {
+            "elapsed": 12.900000000000048,
+            "angry": false,
+            "phase": "browse",
+            "patienceVisible": true,
+            "itemStageElapsed": 12.900000000000048
+          },
+          {
+            "elapsed": 13.100000000000051,
+            "angry": true,
+            "phase": "exit",
+            "patienceVisible": false,
+            "itemStageElapsed": 0
+          }
+        ],
+        "replacement": {
+          "angry": false,
+          "phase": "browse",
+          "itemStageElapsed": 0
+        },
+        "restore": {
+          "accepted": true,
+          "moneyBefore": 0,
+          "moneyAfter": 0,
+          "oldCustomer": {
+            "phase": "exit",
+            "angry": true
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "scene": "store13-cross",
+      "natural": {
+        "snapshots": [
+          {
+            "time": 0.01680000001192093,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "entering",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              },
+              {
+                "id": "customer2",
+                "phase": "entering",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              },
+              {
+                "id": "customer3",
+                "phase": "entering",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              }
+            ]
+          },
+          {
+            "time": 5.016800000011911,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              },
+              {
+                "id": "customer2",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              },
+              {
+                "id": "customer3",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              }
+            ]
+          },
+          {
+            "time": 10.01680000001193,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              },
+              {
+                "id": "customer2",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              },
+              {
+                "id": "customer3",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": []
+              }
+            ]
+          },
+          {
+            "time": 20.016800000012072,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "queue",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": [
+                  "tomato"
+                ]
+              },
+              {
+                "id": "customer2",
+                "phase": "queue",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": [
+                  "tomato"
+                ]
+              },
+              {
+                "id": "customer3",
+                "phase": "queue",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "basket": [
+                  "tomato"
+                ]
+              }
+            ]
+          }
+        ],
+        "queueIcons": [
+          {
+            "id": "customer1",
+            "angry": false,
+            "checkoutIcon": true,
+            "angryIcon": false
+          },
+          {
+            "id": "customer2",
+            "angry": false,
+            "checkoutIcon": true,
+            "angryIcon": false
+          },
+          {
+            "id": "customer3",
+            "angry": false,
+            "checkoutIcon": true,
+            "angryIcon": false
+          }
+        ]
+      },
+      "stockoutFixture": {
+        "phases": [
+          {
+            "elapsed": 2.8999999999999977,
+            "angry": false,
+            "phase": "browse",
+            "patienceVisible": false,
+            "itemStageElapsed": 2.8999999999999977
+          },
+          {
+            "elapsed": 3.099999999999997,
+            "angry": false,
+            "phase": "browse",
+            "patienceVisible": true,
+            "itemStageElapsed": 3.099999999999997
+          },
+          {
+            "elapsed": 12.900000000000048,
+            "angry": false,
+            "phase": "browse",
+            "patienceVisible": true,
+            "itemStageElapsed": 12.900000000000048
+          },
+          {
+            "elapsed": 13.100000000000051,
+            "angry": true,
+            "phase": "exit",
+            "patienceVisible": false,
+            "itemStageElapsed": 0
+          }
+        ],
+        "replacement": {
+          "angry": false,
+          "phase": "browse",
+          "itemStageElapsed": 0
+        },
+        "restore": {
+          "accepted": true,
+          "moneyBefore": 0,
+          "moneyAfter": 0,
+          "oldCustomer": {
+            "phase": "exit",
+            "angry": true
+          }
+        }
+      },
+      "errors": []
+    }
+  ],
+  "scope": "Baseline existing HTTP build before replacing provisional all-open layouts with verified native progression; final rebuilt levels require a separate acceptance run.",
+  "nativeEvidence": {
+    "spawnReset": "fidelity-audit/full-run/customer-spawn-native.txt: SpawnNewCustomer@0x207342c calls ResetForNewUse@0x2071488; CompletedLoop@0x2071f6c calls ResetPatienceTimerProgress@0x20720e8",
+    "angerTrigger": "fidelity-audit/camera-state/customer-patience-disassembly.txt: OnPatienceTimerComplete@0x2072f24 calls OpenAngryFacePopUp@0x207309c when current demand incomplete",
+    "timerReset": "fidelity-audit/camera-state/customer-patience-item-reset.txt: ResetPatienceTimerProgress@0x20720e8 opens default canvas and closes angry popup",
+    "apkDefault": "fidelity-audit/camera-state/remote-config-decoded.json: RC_PatienceTimer.defaultValue enabled=true; startingMart=1; itemWait=3; itemPatience=10",
+    "appearance": "CharacterPresentation.characterAction uses Idle_Happy/Idle_Happy_Carry and Run/Run_Carry, not angry animation; customerHat uses original ordinaryCustomerHats. Checkout laptop icon is selected separately in WorldLabelOverlay."
+  }
+}

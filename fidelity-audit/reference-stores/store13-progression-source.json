@@ -1,0 +1,358 @@
+{
+  "asset": "sharedassets18.assets",
+  "pathId": 60,
+  "data": {
+    "m_Name": "Store_13_Progression",
+    "m_Script": "Name,Cost,,Name,Cost,,Name,Cost,,Name,Cost\nCashierDesk,3200,,,,,,,,,\n\"Shelf02_Zucchini, Zoom\",4600,,,,,,,,,\nPlant_Zucchini,5700,---------------------------------------------------------------------------------------------------------------------,_Worker_CashierA,7000,,,,,,\n\"Fridge02_Cheese, Zoom, Cust\",6250,,,,,,,,,\n\"Animal_Goat_Cheese, Zoom\",7850,---------------------------------------------------------------------------------------------------------------------,Plant_Zucchini2,8600,,,,,,\n\"Store13_Tile1, Zoom, Thief\",11950,,Plant_Zucchini3,15400,,,,,,\n\"Shelf_Olive, Zoom, Cust\",13000,---------------------------------------------------------------------------------------------------------------------,,,,_Worker_FarmerA,15100,,,\n\"Tree_Olive, Car\",18950,---------------------------------------------------------------------------------------------------------------------,Plant_Zucchini4,32700,,,,,,\n\"Shelf01_OliveOil, Zoom,Cust\",19800,---------------------------------------------------------------------------------------------------------------------,,,,_Worker_ShelfA,26750,---------------------------------------------------------------------------------------------------------------------,Tree_Olive2,25450\n\"Machine_FruitPresser_OliveOil, Zoom, Cust\",27700,---------------------------------------------------------------------------------------------------------------------,Animal_Goat_Cheese2,26400,,,,,Tree_Olive3,34750\nShelf02_Tomato,31850,---------------------------------------------------------------------------------------------------------------------,,,,_Worker_ChefA,44450,,,\nPlant_Tomato,35800,,,,,,,,,\n\"Store13_Tile2, Zoom\",38500,--------------------------------------------------------------------------------------------------------------------------------------------------------------,_Worker_ShelfB,46900,,,,,,\n\"Shelf01_TomatoSauce, Zoom, Cust\",42600,,,,,,,,,\n\"Machine_Blender, Zoom\",50500,---------------------------------------------------------------------------------------------------------------------,Plant_Tomato2,41800,,,,,,\n\"BainMarie02_Ratatouille, Zoom\",58700,,Plant_Tomato3,43650,,,,,,\n\"Machine_Oven_Ratatouille, Zoom\",66700,,Plant_Tomato4,49650,,,,,,\n_Worker_ChefB,76000,,,,,,,,,\n\"Mat_NextMart, Zoom\",150000,,,,,,,,,\n"
+  },
+  "rawSHA256": "8bf6b07bba1916eb6edd16f6a6f66ec8188480fe9e3d40a25fc1e76d1642129a",
+  "component": {
+    "level": 18,
+    "class": "ProgressionData",
+    "componentId": 21918,
+    "node": 7991,
+    "name": "PROGRESS MANAGER",
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 107
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 19629342720
+      },
+      "m_Name": "",
+      "mode": 0,
+      "progressionData": {
+        "m_FileID": 6,
+        "m_PathID": 60
+      },
+      "matActivatePrefab": {
+        "m_FileID": 3,
+        "m_PathID": 53
+      },
+      "matActivateUpgradePrefab": {
+        "m_FileID": 3,
+        "m_PathID": 54
+      },
+      "matPlaceholder": {
+        "m_FileID": 3,
+        "m_PathID": 40
+      },
+      "cashierIcon": {
+        "m_FileID": 2,
+        "m_PathID": 90
+      },
+      "shelverIcon": {
+        "m_FileID": 2,
+        "m_PathID": 110
+      },
+      "cookIcon": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "farmerIcon": {
+        "m_FileID": 2,
+        "m_PathID": 104
+      },
+      "nextMartIcon": {
+        "m_FileID": 2,
+        "m_PathID": 105
+      },
+      "customerManager": {
+        "m_FileID": 0,
+        "m_PathID": 21921
+      },
+      "ignoreMissing": false,
+      "activateAll": false
+    }
+  },
+  "dataItems": [
+    {
+      "level": 18,
+      "class": "ProgressionDataItem",
+      "componentId": 22003,
+      "node": 12609,
+      "name": "Tree_Olive3",
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 5719
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 59659780096
+        },
+        "m_Name": "",
+        "isUnlocked": false,
+        "cost": -1,
+        "matPos": {
+          "m_FileID": 0,
+          "m_PathID": 57
+        },
+        "matOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "matActivate": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "level": 18,
+      "class": "ProgressionDataItem",
+      "componentId": 22028,
+      "node": 13694,
+      "name": "Machine_Blender",
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 7056
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 59659780096
+        },
+        "m_Name": "",
+        "isUnlocked": false,
+        "cost": -1,
+        "matPos": {
+          "m_FileID": 0,
+          "m_PathID": 39
+        },
+        "matOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "matActivate": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "level": 18,
+      "class": "ProgressionDataItem",
+      "componentId": 22032,
+      "node": 12606,
+      "name": "Tree_Olive2",
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 5716
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 59659780096
+        },
+        "m_Name": "",
+        "isUnlocked": false,
+        "cost": -1,
+        "matPos": {
+          "m_FileID": 0,
+          "m_PathID": 113
+        },
+        "matOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "matActivate": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "level": 18,
+      "class": "ProgressionDataItem",
+      "componentId": 22053,
+      "node": 8245,
+      "name": "Mat_NextMart",
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 428
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 59659780096
+        },
+        "m_Name": "",
+        "isUnlocked": false,
+        "cost": -1,
+        "matPos": {
+          "m_FileID": 0,
+          "m_PathID": 77
+        },
+        "matOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "matActivate": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "level": 18,
+      "class": "ProgressionDataItem",
+      "componentId": 22353,
+      "node": 8518,
+      "name": "Store13_Tile2",
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 678
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 59659780096
+        },
+        "m_Name": "",
+        "isUnlocked": false,
+        "cost": -1,
+        "matPos": {
+          "m_FileID": 0,
+          "m_PathID": 635
+        },
+        "matOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "matActivate": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "level": 18,
+      "class": "ProgressionDataItem",
+      "componentId": 22560,
+      "node": 8852,
+      "name": "Store13_Tile1",
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1140
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 59659780096
+        },
+        "m_Name": "",
+        "isUnlocked": false,
+        "cost": -1,
+        "matPos": {
+          "m_FileID": 0,
+          "m_PathID": 67
+        },
+        "matOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "matActivate": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "level": 18,
+      "class": "ProgressionDataItem",
+      "componentId": 24258,
+      "node": 11390,
+      "name": "Machine_FruitPresser_OliveOil",
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4230
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 59659780096
+        },
+        "m_Name": "",
+        "isUnlocked": false,
+        "cost": -1,
+        "matPos": {
+          "m_FileID": 0,
+          "m_PathID": 4410
+        },
+        "matOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "matActivate": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "level": 18,
+      "class": "ProgressionDataItem",
+      "componentId": 25032,
+      "node": 12877,
+      "name": "Tree_Olive",
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 6141
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 59659780096
+        },
+        "m_Name": "",
+        "isUnlocked": false,
+        "cost": -1,
+        "matPos": {
+          "m_FileID": 0,
+          "m_PathID": 64
+        },
+        "matOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "matActivate": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    }
+  ],
+  "jobUiPrefab": {
+    "sourceAsset": "sharedassets4.assets",
+    "sourceGameObjectId": 54,
+    "sourceComponentId": 102,
+    "sourceTransformId": 71,
+    "localPosition": {
+      "x": 0.800000011920929,
+      "y": 8,
+      "z": -2
+    },
+    "identityWorldTransform": true,
+    "nativeCall": "CreateProgressBranch 0x20b1480..0x20b14bc Instantiate(prefab, ProgressManager.transform); 0x20b17f4..0x20b1830 SetPosition only; six jobs have no matPos"
+  }
+}

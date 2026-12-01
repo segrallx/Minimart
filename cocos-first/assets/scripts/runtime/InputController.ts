@@ -6,6 +6,7 @@ export interface InputAxis {
 interface InputOptions {
   axis: InputAxis;
   blocked: () => boolean;
+  suspended?: () => boolean;
   moveTo: (clientX: number, clientY: number) => void;
   zoom: (direction: number) => void;
   pinch?: (distanceRatio: number) => void;
@@ -25,6 +26,24 @@ const MOVEMENT_KEYS = new Set([
   'arrowleft',
   'arrowright',
 ]);
+
+const MOVEMENT_CODES: Record<string, string> = {
+  KeyW: 'w',
+  KeyA: 'a',
+  KeyS: 's',
+  KeyD: 'd',
+  ArrowUp: 'arrowup',
+  ArrowDown: 'arrowdown',
+  ArrowLeft: 'arrowleft',
+  ArrowRight: 'arrowright',
+};
+
+/** 优先识别物理键位，使中文输入法的 Process 和布局切换不会丢失按下、松开配对。 */
+function movementKey(event: KeyboardEvent): string | null {
+  const key = MOVEMENT_CODES[event.code] || event.key?.toLowerCase();
+
+  return MOVEMENT_KEYS.has(key) ? key : null;
+}
 
 /** 默认单指浮动摇杆优先，显式视角模式才转镜，并集中处理系统手势中断。 */
 export class InputController {
@@ -127,16 +146,23 @@ export class InputController {
     this.listen(
       window,
       'keydown',
-      /* 菜单和文本输入不接收移动键，避免操作界面时角色行走。 */ (event: KeyboardEvent) => {
+      /* 菜单、文本输入和浏览器组合快捷键不移动；中文输入法仍按物理 WASD 识别。 */ (
+        event: KeyboardEvent,
+      ) => {
         if (
-          options.blocked() ||
-          (event.target as HTMLElement)?.closest('input,textarea,[contenteditable=true]')
+          (options.blocked() && !options.suspended?.()) ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.altKey ||
+          (event.target as HTMLElement)?.closest?.(
+            'input,textarea,select,[contenteditable]:not([contenteditable="false"])',
+          )
         )
           return;
 
-        const key = event.key.toLowerCase();
+        const key = movementKey(event);
 
-        if (MOVEMENT_KEYS.has(key)) {
+        if (key) {
           event.preventDefault();
           this.keys.add(key);
         }
@@ -146,8 +172,13 @@ export class InputController {
     this.listen(
       window,
       'keyup',
-      /* 松键即移除方向，避免释放后持续移动。 */ (event: KeyboardEvent) =>
-        this.keys.delete(event.key.toLowerCase()),
+      /* 松开始终按同一物理键清理，即使输入法或菜单状态在按住期间改变也不粘键。 */ (
+        event: KeyboardEvent,
+      ) => {
+        const key = movementKey(event);
+
+        if (key) this.keys.delete(key);
+      },
     );
 
     this.listen(
@@ -408,10 +439,18 @@ export class InputController {
   screenAxis(): InputAxis {
     const blocked = this.options.blocked();
 
-    if (blocked) this.cancel();
+    // 教程镜头仅暂停输出，保留仍按住的物理键；菜单、失焦和系统中断仍完全清空。
+    if (blocked) this.cancel(!this.options.suspended?.());
 
-    this.viewButton.disabled = this.resetButton.disabled = blocked;
-    this.viewButton.style.opacity = this.resetButton.style.opacity = blocked ? '0.45' : '1';
+    const opacity = blocked ? '0.45' : '1';
+
+    for (const button of [this.viewButton, this.resetButton]) {
+      if (button.disabled !== blocked) button.disabled = blocked;
+
+      if (button.style.opacity !== opacity) button.style.opacity = opacity;
+    }
+
+    if (blocked) return { x: 0, z: 0 };
 
     return {
       x:

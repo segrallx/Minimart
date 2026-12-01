@@ -1,0 +1,1467 @@
+{
+  "stages": [
+    {
+      "id": "build-CashierDesk",
+      "name": "CashierDesk",
+      "x": 25.744121251189256,
+      "y": 0.0,
+      "z": 42.75005932915717,
+      "cost": 3200,
+      "requires": [],
+      "requiresAny": [],
+      "nodeName": "CashierDesk_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 13592,
+      "sourceCsvRow": 1,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-CashierDesk"
+      ]
+    },
+    {
+      "id": "build-Shelf02_Zucchini",
+      "name": "Shelf02_Zucchini",
+      "x": 13.45997589589814,
+      "y": 0.0,
+      "z": 17.14497456103595,
+      "cost": 4600,
+      "requires": [],
+      "requiresAny": [
+        "build-CashierDesk"
+      ],
+      "nodeName": "Shelf02_Zucchini_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 10691,
+      "sourceCsvRow": 2,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-Shelf02_Zucchini"
+      ]
+    },
+    {
+      "id": "build-Plant_Zucchini",
+      "name": "Plant_Zucchini",
+      "x": 8.0,
+      "y": 0.0,
+      "z": 35.5,
+      "cost": 5700,
+      "requires": [],
+      "requiresAny": [
+        "build-Shelf02_Zucchini"
+      ],
+      "nodeName": "Plant_Zucchini_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 9203,
+      "sourceCsvRow": 3,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-Plant_Zucchini"
+      ]
+    },
+    {
+      "id": "build-Fridge02_Cheese",
+      "name": "Fridge02_Cheese",
+      "x": 20.099998474121094,
+      "y": 0.0,
+      "z": -9.350000381469727,
+      "cost": 6250,
+      "requires": [],
+      "requiresAny": [
+        "build-Plant_Zucchini"
+      ],
+      "nodeName": "Fridge02_Cheese_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 10195,
+      "sourceCsvRow": 4,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-Fridge02_Cheese"
+      ]
+    },
+    {
+      "id": "build-Animal_Goat_Cheese",
+      "name": "Animal_Goat_Cheese",
+      "x": -4.7177737040463015,
+      "y": 0.0,
+      "z": -21.64843566055147,
+      "cost": 7850,
+      "requires": [],
+      "requiresAny": [
+        "build-Fridge02_Cheese"
+      ],
+      "nodeName": "Animal_Goat_Cheese_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 12768,
+      "sourceCsvRow": 5,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-Animal_Goat_Cheese"
+      ]
+    },
+    {
+      "id": "build-Plant_Zucchini2",
+      "name": "Plant_Zucchini2",
+      "x": 14.919633865356445,
+      "y": 0.0,
+      "z": 35.7508430480957,
+      "cost": 8600,
+      "requires": [],
+      "requiresAny": [
+        "build-Fridge02_Cheese"
+      ],
+      "nodeName": "Plant_Zucchini2_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 8900,
+      "sourceCsvRow": 5,
+      "sourceCsvColumn": 3,
+      "stations": [
+        "restored-Plant_Zucchini2"
+      ]
+    },
+    {
+      "id": "build-Plant_Zucchini3",
+      "name": "Plant_Zucchini3",
+      "x": 15.04883861541748,
+      "y": 0.0,
+      "z": 42.48340606689453,
+      "cost": 15400,
+      "requires": [],
+      "requiresAny": [
+        "build-Plant_Zucchini2"
+      ],
+      "nodeName": "Plant_Zucchini3_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 8915,
+      "sourceCsvRow": 6,
+      "sourceCsvColumn": 3,
+      "stations": [
+        "restored-Plant_Zucchini3"
+      ]
+    },
+    {
+      "id": "build-Store13_Tile1",
+      "name": "Store13_Tile1",
+      "x": 63.85000228881836,
+      "y": 0.0,
+      "z": 1.0,
+      "cost": 11950,
+      "requires": [],
+      "requiresAny": [
+        "build-Animal_Goat_Cheese"
+      ],
+      "nodeName": "Store13_Tile1_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 8852,
+      "sourceCsvRow": 6,
+      "sourceCsvColumn": 0,
+      "stations": []
+    },
+    {
+      "id": "build-Shelf_Olive",
+      "name": "Shelf_Olive",
+      "x": 67.25,
+      "y": 0.0,
+      "z": 52.0,
+      "cost": 13000,
+      "requires": [],
+      "requiresAny": [
+        "build-Store13_Tile1"
+      ],
+      "nodeName": "Shelf_Olive_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 12599,
+      "sourceCsvRow": 7,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-Shelf_Olive"
+      ]
+    },
+    {
+      "id": "build-Tree_Olive",
+      "name": "Tree_Olive",
+      "x": 76.62059783935547,
+      "y": 0.0,
+      "z": 44.119998931884766,
+      "cost": 18950,
+      "requires": [],
+      "requiresAny": [
+        "build-Shelf_Olive"
+      ],
+      "nodeName": "Tree_Olive_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 12877,
+      "sourceCsvRow": 8,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-Tree_Olive"
+      ]
+    },
+    {
+      "id": "build-Plant_Zucchini4",
+      "name": "Plant_Zucchini4",
+      "x": 7.774713516235352,
+      "y": 0.0,
+      "z": 42.65766525268555,
+      "cost": 32700,
+      "requires": [],
+      "requiresAny": [
+        "build-Shelf_Olive"
+      ],
+      "nodeName": "Plant_Zucchini4_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 8907,
+      "sourceCsvRow": 8,
+      "sourceCsvColumn": 3,
+      "stations": [
+        "restored-Plant_Zucchini4"
+      ]
+    },
+    {
+      "id": "build-Shelf01_OliveOil",
+      "name": "Shelf01_OliveOil",
+      "x": 63.58155822753906,
+      "y": 0.0,
+      "z": 10.217632293701172,
+      "cost": 19800,
+      "requires": [],
+      "requiresAny": [
+        "build-Tree_Olive"
+      ],
+      "nodeName": "Shelf01_OliveOil_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 12473,
+      "sourceCsvRow": 9,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-Shelf01_OliveOil"
+      ]
+    },
+    {
+      "id": "build-Tree_Olive2",
+      "name": "Tree_Olive2",
+      "x": 82.20802360877515,
+      "y": 0.0,
+      "z": 28.137464317708417,
+      "cost": 25450,
+      "requires": [],
+      "requiresAny": [
+        "build-Tree_Olive"
+      ],
+      "nodeName": "Tree_Olive2_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 12606,
+      "sourceCsvRow": 9,
+      "sourceCsvColumn": 9,
+      "stations": [
+        "restored-Tree_Olive2"
+      ]
+    },
+    {
+      "id": "build-Tree_Olive3",
+      "name": "Tree_Olive3",
+      "x": 98.67060826773405,
+      "y": 0.0,
+      "z": 25.723846620309434,
+      "cost": 34750,
+      "requires": [],
+      "requiresAny": [
+        "build-Tree_Olive2"
+      ],
+      "nodeName": "Tree_Olive3_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 12609,
+      "sourceCsvRow": 10,
+      "sourceCsvColumn": 9,
+      "stations": [
+        "restored-Tree_Olive3"
+      ]
+    },
+    {
+      "id": "build-Machine_FruitPresser_OliveOil",
+      "name": "Machine_FruitPresser_OliveOil",
+      "x": 89.99999999999989,
+      "y": 0.0,
+      "z": 8.99999999999923,
+      "cost": 27700,
+      "requires": [],
+      "requiresAny": [
+        "build-Shelf01_OliveOil"
+      ],
+      "nodeName": "Machine_FruitPresser_OliveOil_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 11390,
+      "sourceCsvRow": 10,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-Machine_FruitPresser_OliveOil"
+      ]
+    },
+    {
+      "id": "build-Animal_Goat_Cheese2",
+      "name": "Animal_Goat_Cheese2",
+      "x": 8.024855434894903,
+      "y": 0.0,
+      "z": -48.39107894897384,
+      "cost": 26400,
+      "requires": [],
+      "requiresAny": [
+        "build-Shelf01_OliveOil"
+      ],
+      "nodeName": "Animal_Goat_Cheese2_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 12758,
+      "sourceCsvRow": 10,
+      "sourceCsvColumn": 3,
+      "stations": [
+        "restored-Animal_Goat_Cheese2"
+      ]
+    },
+    {
+      "id": "build-Shelf02_Tomato",
+      "name": "Shelf02_Tomato",
+      "x": 90.5,
+      "y": 0.0,
+      "z": -14.700000762939453,
+      "cost": 31850,
+      "requires": [],
+      "requiresAny": [
+        "build-Machine_FruitPresser_OliveOil"
+      ],
+      "nodeName": "Shelf02_Tomato_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 13054,
+      "sourceCsvRow": 11,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-Shelf02_Tomato"
+      ]
+    },
+    {
+      "id": "build-Plant_Tomato",
+      "name": "Plant_Tomato",
+      "x": 95.87210845947266,
+      "y": 0.0,
+      "z": -32.30374526977539,
+      "cost": 35800,
+      "requires": [],
+      "requiresAny": [
+        "build-Shelf02_Tomato"
+      ],
+      "nodeName": "Plant_Tomato_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 13420,
+      "sourceCsvRow": 12,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-Plant_Tomato"
+      ]
+    },
+    {
+      "id": "build-Store13_Tile2",
+      "name": "Store13_Tile2",
+      "x": 47.5,
+      "y": 0.0,
+      "z": -25.0,
+      "cost": 38500,
+      "requires": [],
+      "requiresAny": [
+        "build-Plant_Tomato"
+      ],
+      "nodeName": "Store13_Tile2_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 8518,
+      "sourceCsvRow": 13,
+      "sourceCsvColumn": 0,
+      "stations": []
+    },
+    {
+      "id": "build-Shelf01_TomatoSauce",
+      "name": "Shelf01_TomatoSauce",
+      "x": 62.09671401977539,
+      "y": 0.0,
+      "z": -52.294342041015625,
+      "cost": 42600,
+      "requires": [],
+      "requiresAny": [
+        "build-Store13_Tile2"
+      ],
+      "nodeName": "Shelf01_TomatoSauce_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 9999,
+      "sourceCsvRow": 14,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-Shelf01_TomatoSauce"
+      ]
+    },
+    {
+      "id": "build-Machine_Blender",
+      "name": "Machine_Blender",
+      "x": 62.024269104003906,
+      "y": 0.0,
+      "z": -31.351226806640625,
+      "cost": 50500,
+      "requires": [],
+      "requiresAny": [
+        "build-Shelf01_TomatoSauce"
+      ],
+      "nodeName": "Machine_Blender_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 13694,
+      "sourceCsvRow": 15,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-Machine_Blender"
+      ]
+    },
+    {
+      "id": "build-Plant_Tomato2",
+      "name": "Plant_Tomato2",
+      "x": 95.87210845947266,
+      "y": 0.0,
+      "z": -25.80374526977539,
+      "cost": 41800,
+      "requires": [],
+      "requiresAny": [
+        "build-Shelf01_TomatoSauce"
+      ],
+      "nodeName": "Plant_Tomato2_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 13411,
+      "sourceCsvRow": 15,
+      "sourceCsvColumn": 3,
+      "stations": [
+        "restored-Plant_Tomato2"
+      ]
+    },
+    {
+      "id": "build-Plant_Tomato3",
+      "name": "Plant_Tomato3",
+      "x": 87.87210845947266,
+      "y": 0.0,
+      "z": -39.30374526977539,
+      "cost": 43650,
+      "requires": [],
+      "requiresAny": [
+        "build-Plant_Tomato2"
+      ],
+      "nodeName": "Plant_Tomato3_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 13416,
+      "sourceCsvRow": 16,
+      "sourceCsvColumn": 3,
+      "stations": [
+        "restored-Plant_Tomato3"
+      ]
+    },
+    {
+      "id": "build-Plant_Tomato4",
+      "name": "Plant_Tomato4",
+      "x": 80.53982543945312,
+      "y": 0.0,
+      "z": -39.22603225708008,
+      "cost": 49650,
+      "requires": [],
+      "requiresAny": [
+        "build-Plant_Tomato3"
+      ],
+      "nodeName": "Plant_Tomato4_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 13403,
+      "sourceCsvRow": 17,
+      "sourceCsvColumn": 3,
+      "stations": [
+        "restored-Plant_Tomato4"
+      ]
+    },
+    {
+      "id": "build-BainMarie02_Ratatouille",
+      "name": "BainMarie02_Ratatouille",
+      "x": 35.70000076293945,
+      "y": 0.0,
+      "z": -41.599998474121094,
+      "cost": 58700,
+      "requires": [],
+      "requiresAny": [
+        "build-Machine_Blender"
+      ],
+      "nodeName": "BainMarie02_Ratatouille_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 11553,
+      "sourceCsvRow": 16,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-BainMarie02_Ratatouille"
+      ]
+    },
+    {
+      "id": "build-Machine_Oven_Ratatouille",
+      "name": "Machine_Oven_Ratatouille",
+      "x": 47.7885856628418,
+      "y": 2.0,
+      "z": -5.090505599975586,
+      "cost": 66700,
+      "requires": [],
+      "requiresAny": [
+        "build-BainMarie02_Ratatouille"
+      ],
+      "nodeName": "Machine_Oven_Ratatouille_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 14203,
+      "sourceCsvRow": 17,
+      "sourceCsvColumn": 0,
+      "stations": [
+        "restored-Machine_Oven_Ratatouille"
+      ]
+    },
+    {
+      "id": "build-Mat_NextMart",
+      "name": "前往下一家超市",
+      "x": 49.29999923706055,
+      "y": 0.0,
+      "z": 51.79999923706055,
+      "cost": 150000,
+      "requires": [],
+      "requiresAny": [
+        "job:_Worker_ChefB"
+      ],
+      "nodeName": "Mat_NextMart_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 8245,
+      "sourceCsvRow": 19,
+      "sourceCsvColumn": 0,
+      "stations": []
+    }
+  ],
+  "jobs": [
+    {
+      "id": "_Worker_CashierA",
+      "name": "_Worker_CashierA",
+      "x": 47.25,
+      "y": 0.0,
+      "z": 35.75000762939453,
+      "cost": 7000,
+      "requires": [],
+      "requiresAny": [
+        "build-Shelf02_Zucchini"
+      ],
+      "nodeName": "_Worker_CashierA_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 10360,
+      "sourceCsvRow": 3,
+      "sourceCsvColumn": 3,
+      "role": "cashier",
+      "spawnPoint": {
+        "x": 43.75,
+        "y": 0.0,
+        "z": 91.25
+      },
+      "nativeWorkerName": "_Worker_CashierA",
+      "sourceWorkerComponentId": 23424,
+      "workerSourceComponentId": 23424,
+      "visualRole": "worker2",
+      "cashierStationId": "restored-CashierDesk",
+      "stations": [
+        "restored-CashierDesk"
+      ]
+    },
+    {
+      "id": "_Worker_FarmerA",
+      "name": "_Worker_FarmerA",
+      "x": 19.80721664428711,
+      "y": 0.0,
+      "z": -24.98455810546875,
+      "cost": 15100,
+      "requires": [],
+      "requiresAny": [
+        "build-Store13_Tile1"
+      ],
+      "nodeName": "_Worker_FarmerA_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 12655,
+      "sourceCsvRow": 7,
+      "sourceCsvColumn": 6,
+      "role": "feed",
+      "spawnPoint": {
+        "x": -29.5,
+        "y": 0.0,
+        "z": -23.75
+      },
+      "nativeWorkerName": "_Worker_FarmerA",
+      "sourceWorkerComponentId": 21932,
+      "workerSourceComponentId": 21932,
+      "visualRole": "worker4",
+      "sourceStations": [
+        "restored-Plant_Zucchini",
+        "restored-Plant_Zucchini3",
+        "restored-Plant_Zucchini4",
+        "restored-Plant_Zucchini2"
+      ],
+      "targetStations": [
+        "restored-Animal_Goat_Cheese2",
+        "restored-Animal_Goat_Cheese"
+      ],
+      "stations": [
+        "restored-Animal_Goat_Cheese2",
+        "restored-Animal_Goat_Cheese"
+      ],
+      "responsibleObjectTypes": [
+        52
+      ]
+    },
+    {
+      "id": "_Worker_ShelfA",
+      "name": "_Worker_ShelfA",
+      "x": 46.849998474121094,
+      "y": 0.0,
+      "z": 22.299999237060547,
+      "cost": 26750,
+      "requires": [],
+      "requiresAny": [
+        "build-Tree_Olive"
+      ],
+      "nodeName": "_Worker_ShelfA_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 12805,
+      "sourceCsvRow": 9,
+      "sourceCsvColumn": 6,
+      "role": "shelf",
+      "spawnPoint": {
+        "x": 43.75,
+        "y": 0.0,
+        "z": 91.25
+      },
+      "nativeWorkerName": "_Worker_ShelfA",
+      "sourceWorkerComponentId": 21934,
+      "workerSourceComponentId": 21934,
+      "visualRole": "worker1",
+      "sourceStations": [
+        "restored-Tree_Olive",
+        "restored-Plant_Zucchini",
+        "restored-Tree_Olive3",
+        "restored-Tree_Olive2",
+        "restored-Animal_Goat_Cheese2",
+        "restored-Animal_Goat_Cheese",
+        "restored-Plant_Zucchini3",
+        "restored-Plant_Zucchini4",
+        "restored-Plant_Zucchini2",
+        "restored-Machine_FruitPresser_OliveOil"
+      ],
+      "targetStations": [
+        "restored-Shelf_Olive",
+        "restored-Fridge02_Cheese",
+        "restored-Shelf02_Zucchini",
+        "restored-Shelf01_OliveOil"
+      ],
+      "stations": [
+        "restored-Shelf_Olive",
+        "restored-Fridge02_Cheese",
+        "restored-Shelf02_Zucchini",
+        "restored-Shelf01_OliveOil"
+      ],
+      "responsibleObjectTypes": [
+        107,
+        52,
+        108,
+        109
+      ]
+    },
+    {
+      "id": "_Worker_ChefA",
+      "name": "_Worker_ChefA",
+      "x": 67.93640899658203,
+      "y": 0.0,
+      "z": -10.740382194519043,
+      "cost": 44450,
+      "requires": [],
+      "requiresAny": [
+        "build-Machine_FruitPresser_OliveOil"
+      ],
+      "nodeName": "_Worker_ChefA_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 14034,
+      "sourceCsvRow": 11,
+      "sourceCsvColumn": 6,
+      "role": "feed",
+      "spawnPoint": {
+        "x": 134.0,
+        "y": 0.0,
+        "z": -14.449996948242188
+      },
+      "nativeWorkerName": "_Worker_ChefA",
+      "sourceWorkerComponentId": 21931,
+      "workerSourceComponentId": 21931,
+      "visualRole": "worker3",
+      "sourceStations": [
+        "restored-Tree_Olive",
+        "restored-Tree_Olive3",
+        "restored-Tree_Olive2",
+        "restored-Plant_Tomato",
+        "restored-Plant_Tomato3",
+        "restored-Plant_Tomato2",
+        "restored-Plant_Tomato4"
+      ],
+      "targetStations": [
+        "restored-Machine_Blender",
+        "restored-Machine_FruitPresser_OliveOil"
+      ],
+      "stations": [
+        "restored-Machine_Blender",
+        "restored-Machine_FruitPresser_OliveOil"
+      ],
+      "responsibleObjectTypes": [
+        109,
+        3
+      ]
+    },
+    {
+      "id": "_Worker_ShelfB",
+      "name": "_Worker_ShelfB",
+      "x": 49.703182220458984,
+      "y": 0.0,
+      "z": -37.379032135009766,
+      "cost": 46900,
+      "requires": [],
+      "requiresAny": [
+        "build-Plant_Tomato"
+      ],
+      "nodeName": "_Worker_ShelfB_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 9845,
+      "sourceCsvRow": 13,
+      "sourceCsvColumn": 3,
+      "role": "shelf",
+      "spawnPoint": {
+        "x": -29.5,
+        "y": 0.0,
+        "z": -23.75
+      },
+      "nativeWorkerName": "_Worker_ShelfB",
+      "sourceWorkerComponentId": 21933,
+      "workerSourceComponentId": 21933,
+      "visualRole": "worker1",
+      "sourceStations": [
+        "restored-Machine_Blender",
+        "restored-Machine_Oven_Ratatouille",
+        "restored-Plant_Tomato",
+        "restored-Plant_Tomato3",
+        "restored-Plant_Tomato2",
+        "restored-Plant_Tomato4"
+      ],
+      "targetStations": [
+        "restored-Shelf02_Tomato",
+        "restored-Shelf01_TomatoSauce",
+        "restored-BainMarie02_Ratatouille"
+      ],
+      "stations": [
+        "restored-Shelf02_Tomato",
+        "restored-Shelf01_TomatoSauce",
+        "restored-BainMarie02_Ratatouille"
+      ],
+      "responsibleObjectTypes": [
+        1,
+        3,
+        110
+      ]
+    },
+    {
+      "id": "_Worker_ChefB",
+      "name": "_Worker_ChefB",
+      "x": 33.79999923706055,
+      "y": 0.0,
+      "z": 4.051994323730469,
+      "cost": 76000,
+      "requires": [],
+      "requiresAny": [
+        "build-Machine_Oven_Ratatouille"
+      ],
+      "nodeName": "_Worker_ChefB_MatActivate",
+      "hasVisualBlockedGround": false,
+      "sourceTargetTransformId": 8377,
+      "sourceCsvRow": 18,
+      "sourceCsvColumn": 0,
+      "role": "feed",
+      "spawnPoint": {
+        "x": 134.0,
+        "y": 0.0,
+        "z": -14.449996948242188
+      },
+      "nativeWorkerName": "_Worker_ChefB",
+      "sourceWorkerComponentId": 21930,
+      "workerSourceComponentId": 21930,
+      "visualRole": "worker3",
+      "sourceStations": [
+        "restored-Tree_Olive",
+        "restored-Plant_Zucchini",
+        "restored-Tree_Olive3",
+        "restored-Tree_Olive2",
+        "restored-Plant_Zucchini3",
+        "restored-Plant_Zucchini4",
+        "restored-Plant_Zucchini2",
+        "restored-Plant_Tomato",
+        "restored-Plant_Tomato3",
+        "restored-Plant_Tomato2",
+        "restored-Plant_Tomato4"
+      ],
+      "targetStations": [
+        "restored-Machine_Oven_Ratatouille"
+      ],
+      "stations": [
+        "restored-Machine_Oven_Ratatouille"
+      ],
+      "responsibleObjectTypes": [
+        110
+      ]
+    }
+  ],
+  "initialUnlockedStages": [],
+  "customerActivationSlots": [
+    {
+      "id": "native-customer-12030",
+      "stage": "build-Plant_Zucchini",
+      "initialPosition": {
+        "x": 143.4000015258789,
+        "y": 0.0,
+        "z": -15.099998474121094
+      },
+      "originalName": "_CustomerAgent_1",
+      "sourceTransformId": 12030
+    },
+    {
+      "id": "native-customer-8090",
+      "stage": "build-Shelf01_OliveOil",
+      "initialPosition": {
+        "x": 127.5999984741211,
+        "y": 0.0,
+        "z": -20.5
+      },
+      "originalName": "_CustomerAgent_4",
+      "sourceTransformId": 8090
+    },
+    {
+      "id": "native-customer-8091",
+      "stage": "build-Tree_Olive",
+      "initialPosition": {
+        "x": 121.69999694824219,
+        "y": 0.0,
+        "z": -15.600006103515625
+      },
+      "originalName": "_CustomerAgent_3",
+      "sourceTransformId": 8091
+    },
+    {
+      "id": "native-customer-8092",
+      "stage": "build-Store13_Tile2",
+      "initialPosition": {
+        "x": 122.60000610351562,
+        "y": 0.0,
+        "z": 11.899993896484375
+      },
+      "originalName": "_CustomerAgent_5",
+      "sourceTransformId": 8092
+    },
+    {
+      "id": "native-customer-8109",
+      "stage": "build-Store13_Tile1",
+      "initialPosition": {
+        "x": 111.10000610351562,
+        "y": 0.0,
+        "z": 27.300003051757812
+      },
+      "originalName": "_CustomerAgent_2",
+      "sourceTransformId": 8109
+    }
+  ],
+  "initialCash": [],
+  "stationInitialStates": {
+    "restored-Tree_Olive": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Shelf_Olive": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Plant_Zucchini": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Machine_Blender": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-CashierDesk": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Tree_Olive3": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Tree_Olive2": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Animal_Goat_Cheese2": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Animal_Goat_Cheese": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Shelf02_Tomato": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Fridge02_Cheese": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Plant_Zucchini3": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Plant_Zucchini4": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Plant_Zucchini2": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Shelf02_Zucchini": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Shelf01_TomatoSauce": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Machine_Oven_Ratatouille": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-BainMarie02_Ratatouille": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Shelf01_OliveOil": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Machine_FruitPresser_OliveOil": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Plant_Tomato": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Plant_Tomato3": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Plant_Tomato2": {
+      "active": false,
+      "unlocked": false
+    },
+    "restored-Plant_Tomato4": {
+      "active": false,
+      "unlocked": false
+    }
+  },
+  "visualActivation": {
+    "/PROGRESS MANAGER/CashierDesk": {
+      "activationStageIds": [
+        "build-CashierDesk"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Shelf02_Zucchini": {
+      "activationStageIds": [
+        "build-Shelf02_Zucchini"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Plant_Zucchini": {
+      "activationStageIds": [
+        "build-Plant_Zucchini"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Fridge02_Cheese": {
+      "activationStageIds": [
+        "build-Fridge02_Cheese"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Animal_Goat_Cheese": {
+      "activationStageIds": [
+        "build-Animal_Goat_Cheese"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Plant_Zucchini2": {
+      "activationStageIds": [
+        "build-Plant_Zucchini2"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Plant_Zucchini3": {
+      "activationStageIds": [
+        "build-Plant_Zucchini3"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Store13_Tile1": {
+      "activationStageIds": [
+        "build-Store13_Tile1"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Shelf_Olive": {
+      "activationStageIds": [
+        "build-Shelf_Olive"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Tree_Olive": {
+      "activationStageIds": [
+        "build-Tree_Olive"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Plant_Zucchini4": {
+      "activationStageIds": [
+        "build-Plant_Zucchini4"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Shelf01_OliveOil": {
+      "activationStageIds": [
+        "build-Shelf01_OliveOil"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Tree_Olive2": {
+      "activationStageIds": [
+        "build-Tree_Olive2"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Tree_Olive3": {
+      "activationStageIds": [
+        "build-Tree_Olive3"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Machine_FruitPresser_OliveOil": {
+      "activationStageIds": [
+        "build-Machine_FruitPresser_OliveOil"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Animal_Goat_Cheese2": {
+      "activationStageIds": [
+        "build-Animal_Goat_Cheese2"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Shelf02_Tomato": {
+      "activationStageIds": [
+        "build-Shelf02_Tomato"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Plant_Tomato": {
+      "activationStageIds": [
+        "build-Plant_Tomato"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Store13_Tile2": {
+      "activationStageIds": [
+        "build-Store13_Tile2"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Shelf01_TomatoSauce": {
+      "activationStageIds": [
+        "build-Shelf01_TomatoSauce"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Machine_Blender": {
+      "activationStageIds": [
+        "build-Machine_Blender"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Plant_Tomato2": {
+      "activationStageIds": [
+        "build-Plant_Tomato2"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Plant_Tomato3": {
+      "activationStageIds": [
+        "build-Plant_Tomato3"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Plant_Tomato4": {
+      "activationStageIds": [
+        "build-Plant_Tomato4"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/BainMarie02_Ratatouille": {
+      "activationStageIds": [
+        "build-BainMarie02_Ratatouille"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Machine_Oven_Ratatouille": {
+      "activationStageIds": [
+        "build-Machine_Oven_Ratatouille"
+      ],
+      "initiallyActive": false
+    },
+    "/PROGRESS MANAGER/Mat_NextMart": {
+      "activationStageIds": [
+        "build-Mat_NextMart"
+      ],
+      "initiallyActive": false
+    }
+  },
+  "cameraHighlights": {
+    "build-CashierDesk": [
+      {
+        "kind": "pad",
+        "id": "build-Shelf02_Zucchini"
+      }
+    ],
+    "build-Plant_Zucchini": [
+      {
+        "kind": "pad",
+        "id": "build-Fridge02_Cheese"
+      }
+    ],
+    "build-Fridge02_Cheese": [
+      {
+        "kind": "pad",
+        "id": "build-Animal_Goat_Cheese"
+      }
+    ],
+    "build-Animal_Goat_Cheese": [
+      {
+        "kind": "pad",
+        "id": "build-Store13_Tile1"
+      }
+    ],
+    "build-Store13_Tile1": [
+      {
+        "kind": "pad",
+        "id": "build-Shelf_Olive"
+      }
+    ],
+    "build-Tree_Olive": [
+      {
+        "kind": "pad",
+        "id": "build-Shelf01_OliveOil"
+      }
+    ],
+    "build-Shelf01_OliveOil": [
+      {
+        "kind": "pad",
+        "id": "build-Machine_FruitPresser_OliveOil"
+      }
+    ],
+    "build-Plant_Tomato": [
+      {
+        "kind": "pad",
+        "id": "build-Store13_Tile2"
+      }
+    ],
+    "build-Store13_Tile2": [
+      {
+        "kind": "pad",
+        "id": "build-Shelf01_TomatoSauce"
+      }
+    ],
+    "build-Shelf01_TomatoSauce": [
+      {
+        "kind": "pad",
+        "id": "build-Machine_Blender"
+      }
+    ],
+    "build-Machine_Blender": [
+      {
+        "kind": "pad",
+        "id": "build-BainMarie02_Ratatouille"
+      }
+    ],
+    "build-BainMarie02_Ratatouille": [
+      {
+        "kind": "pad",
+        "id": "build-Machine_Oven_Ratatouille"
+      }
+    ],
+    "job:_Worker_ChefB": [
+      {
+        "kind": "pad",
+        "id": "build-Mat_NextMart"
+      }
+    ]
+  },
+  "jobUiPrefab": {
+    "sourceAsset": "sharedassets4.assets",
+    "sourceGameObjectId": 54,
+    "sourceComponentId": 102,
+    "sourceTransformId": 71,
+    "localPosition": {
+      "x": 0.800000011920929,
+      "y": 8,
+      "z": -2
+    },
+    "identityWorldTransform": true
+  },
+  "completionStageId": "build-Mat_NextMart",
+  "upgradeRules": {
+    "factories": [
+      {
+        "stationId": "restored-Machine_Blender",
+        "stageId": "build-Machine_Blender"
+      },
+      {
+        "stationId": "restored-Animal_Goat_Cheese2",
+        "stageId": "build-Animal_Goat_Cheese2"
+      },
+      {
+        "stationId": "restored-Animal_Goat_Cheese",
+        "stageId": "build-Animal_Goat_Cheese"
+      },
+      {
+        "stationId": "restored-Machine_Oven_Ratatouille",
+        "stageId": "build-Machine_Oven_Ratatouille"
+      },
+      {
+        "stationId": "restored-Machine_FruitPresser_OliveOil",
+        "stageId": "build-Machine_FruitPresser_OliveOil"
+      }
+    ],
+    "workers": [
+      "_Worker_FarmerA",
+      "_Worker_ShelfA",
+      "_Worker_ChefA",
+      "_Worker_ShelfB",
+      "_Worker_ChefB"
+    ]
+  },
+  "sourceEvidence": [
+    {
+      "target": "CashierDesk",
+      "row": 1,
+      "column": 0,
+      "cost": 3200
+    },
+    {
+      "target": "Shelf02_Zucchini",
+      "row": 2,
+      "column": 0,
+      "cost": 4600
+    },
+    {
+      "target": "Plant_Zucchini",
+      "row": 3,
+      "column": 0,
+      "cost": 5700
+    },
+    {
+      "target": "_Worker_CashierA",
+      "row": 3,
+      "column": 3,
+      "cost": 7000
+    },
+    {
+      "target": "Fridge02_Cheese",
+      "row": 4,
+      "column": 0,
+      "cost": 6250
+    },
+    {
+      "target": "Animal_Goat_Cheese",
+      "row": 5,
+      "column": 0,
+      "cost": 7850
+    },
+    {
+      "target": "Plant_Zucchini2",
+      "row": 5,
+      "column": 3,
+      "cost": 8600
+    },
+    {
+      "target": "Plant_Zucchini3",
+      "row": 6,
+      "column": 3,
+      "cost": 15400
+    },
+    {
+      "target": "Store13_Tile1",
+      "row": 6,
+      "column": 0,
+      "cost": 11950
+    },
+    {
+      "target": "Shelf_Olive",
+      "row": 7,
+      "column": 0,
+      "cost": 13000
+    },
+    {
+      "target": "_Worker_FarmerA",
+      "row": 7,
+      "column": 6,
+      "cost": 15100
+    },
+    {
+      "target": "Tree_Olive",
+      "row": 8,
+      "column": 0,
+      "cost": 18950
+    },
+    {
+      "target": "Plant_Zucchini4",
+      "row": 8,
+      "column": 3,
+      "cost": 32700
+    },
+    {
+      "target": "Shelf01_OliveOil",
+      "row": 9,
+      "column": 0,
+      "cost": 19800
+    },
+    {
+      "target": "_Worker_ShelfA",
+      "row": 9,
+      "column": 6,
+      "cost": 26750
+    },
+    {
+      "target": "Tree_Olive2",
+      "row": 9,
+      "column": 9,
+      "cost": 25450
+    },
+    {
+      "target": "Tree_Olive3",
+      "row": 10,
+      "column": 9,
+      "cost": 34750
+    },
+    {
+      "target": "Machine_FruitPresser_OliveOil",
+      "row": 10,
+      "column": 0,
+      "cost": 27700
+    },
+    {
+      "target": "Animal_Goat_Cheese2",
+      "row": 10,
+      "column": 3,
+      "cost": 26400
+    },
+    {
+      "target": "Shelf02_Tomato",
+      "row": 11,
+      "column": 0,
+      "cost": 31850
+    },
+    {
+      "target": "_Worker_ChefA",
+      "row": 11,
+      "column": 6,
+      "cost": 44450
+    },
+    {
+      "target": "Plant_Tomato",
+      "row": 12,
+      "column": 0,
+      "cost": 35800
+    },
+    {
+      "target": "Store13_Tile2",
+      "row": 13,
+      "column": 0,
+      "cost": 38500
+    },
+    {
+      "target": "_Worker_ShelfB",
+      "row": 13,
+      "column": 3,
+      "cost": 46900
+    },
+    {
+      "target": "Shelf01_TomatoSauce",
+      "row": 14,
+      "column": 0,
+      "cost": 42600
+    },
+    {
+      "target": "Machine_Blender",
+      "row": 15,
+      "column": 0,
+      "cost": 50500
+    },
+    {
+      "target": "Plant_Tomato2",
+      "row": 15,
+      "column": 3,
+      "cost": 41800
+    },
+    {
+      "target": "Plant_Tomato3",
+      "row": 16,
+      "column": 3,
+      "cost": 43650
+    },
+    {
+      "target": "Plant_Tomato4",
+      "row": 17,
+      "column": 3,
+      "cost": 49650
+    },
+    {
+      "target": "BainMarie02_Ratatouille",
+      "row": 16,
+      "column": 0,
+      "cost": 58700
+    },
+    {
+      "target": "Machine_Oven_Ratatouille",
+      "row": 17,
+      "column": 0,
+      "cost": 66700
+    },
+    {
+      "target": "_Worker_ChefB",
+      "row": 18,
+      "column": 0,
+      "cost": 76000
+    },
+    {
+      "target": "Mat_NextMart",
+      "row": 19,
+      "column": 0,
+      "cost": 150000
+    }
+  ],
+  "boundaries": [
+    "原 RC startingCashAmount=0 且场景没有开局现金；后期店钱包由跨店存档带入。独立试玩需用户显式手动补款。",
+    "原机在线 RemoteConfigCache 未在本轮取得，契约恢复 APK 序列化及内置默认分支。",
+    "CSV 的 Zoom 标签保留激活引用；镜头运行时序和动态地贴 prefab 视觉尚需逐调用核对。"
+  ]
+}

@@ -10,6 +10,7 @@ export default [
     ignores: [
       'node_modules/**',
       '.venv/**',
+      '.perf-runs/**',
       'cocos-first/library/**',
       'cocos-first/temp/**',
       'cocos-first/build/**',

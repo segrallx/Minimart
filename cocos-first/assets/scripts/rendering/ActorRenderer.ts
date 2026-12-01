@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { Node, MeshRenderer, isValid } from 'cc';
+import { Node, MeshRenderer, Quat, isValid } from 'cc';
 import { PosePlayback, smoothYaw } from '../AnimationPlayback';
 import {
   characterRole,
@@ -73,13 +73,28 @@ export class ActorRenderer {
     return transformPoint(local, [p.x, p.y, p.z], 180 - (actor.yaw * 180) / Math.PI);
   }
 
-  /** 把已取走的打包箱挂到原顾客箱子槽位，并恢复箱子自身的编排缩放。 */
-  mountCheckoutPackage(actor: any, node: any) {
+  /** 让普通封箱对准顾客躯干中线；保留原槽位高度、前伸距离和箱盖朝向。 */
+  checkoutPackagePose() {
     const slot = this.assets.presentation.anchors.customer.box;
 
+    return {
+      position: [0, slot.position[1], slot.position[2]],
+      rotation: Quat.fromEuler(
+        new Quat(),
+        0,
+        (Math.atan2(slot.matrix[2], slot.matrix[0]) * 180) / Math.PI,
+        0,
+      ),
+    };
+  }
+
+  /** 把已取走的封箱挂到与取箱终点相同的姿势，转身离店时保持在躯干正前方。 */
+  mountCheckoutPackage(actor: any, node: any) {
+    const pose = this.checkoutPackagePose();
+
     actor.node.addChild(node);
-    node.setPosition(...slot.position);
-    node.setRotationFromEuler(0, (Math.atan2(slot.matrix[2], slot.matrix[0]) * 180) / Math.PI, 0);
+    node.setPosition(...pose.position);
+    node.setRotation(pose.rotation);
     const scale = node.authoredScale;
 
     node.setScale(scale?.x ?? 1, scale?.y ?? 1, scale?.z ?? 1);
@@ -218,8 +233,18 @@ export class ActorRenderer {
     } else a.dustClock = 0;
 
     a.yaw = smoothYaw(a.yaw, e.yaw || 0, dt);
-    a.node.setPosition(...characterRootPosition(e, a.yaw));
-    a.node.setRotationFromEuler(0, 180 - (a.yaw * 180) / Math.PI, 0);
+    const position = characterRootPosition(e, a.yaw);
+    const current = a.node.position;
+
+    // Creator 相同值的 setter 也会使整棵角色树失效，站立时保留原变换即可。
+    if (current.x !== position[0] || current.y !== position[1] || current.z !== position[2])
+      a.node.setPosition(...position);
+
+    if (a.renderedYaw !== a.yaw) {
+      a.node.setRotationFromEuler(0, 180 - (a.yaw * 180) / Math.PI, 0);
+      a.renderedYaw = a.yaw;
+    }
+
     const inventory = e.role === 'customer' ? visibleCustomerItems(e) : e.inventory || [];
 
     e.checkoutCarryWhileFlying =
@@ -309,7 +334,11 @@ export class ActorRenderer {
           e.phase !== 'exit' &&
           !['pickup', 'payment-wait', 'cash-flight', 'complete'].includes(e.checkoutPhase);
 
-        if (e.checkoutPhase !== 'closing') a.trolley.setScale(1, 1, 1);
+        if (e.checkoutPhase !== 'closing') {
+          const scale = a.trolley.scale;
+
+          if (scale.x !== 1 || scale.y !== 1 || scale.z !== 1) a.trolley.setScale(1, 1, 1);
+        }
       }
 
       if (

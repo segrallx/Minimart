@@ -5,8 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 
 const finisher = fileURLToPath(new URL('../scripts/finish_web.py', import.meta.url));
+
+const deployScripts = fileURLToPath(new URL('../scripts', import.meta.url));
 
 const settings = {
   CocosEngine: '3.8.6',
@@ -74,8 +77,23 @@ test(
 
     assert.match(html, /<div\s+id="GameDiv"\s+cc_exact_fit_screen="true"/);
     assert.match(html, /viewport-fit=cover/);
+    assert.match(html, /apple-mobile-web-app-status-bar-style/);
+
+    const manifestUrl =
+      'http://dp5/myminimart/releases/20261130T015407Z-b4ebb1766046/app.webmanifest';
+
+    const app = JSON.parse(web.read('app.webmanifest'));
+
+    assert.equal(app.display, 'standalone');
+    assert.equal(new URL(app.start_url, manifestUrl).pathname, '/myminimart/');
+    assert.equal(new URL(app.start_url, manifestUrl).search, '?home=1');
+    assert.equal(new URL(app.scope, manifestUrl).pathname, '/myminimart/');
     assert.doesNotMatch(html, /screen-orientation|class="header"|class="footer"/);
     assert.match(html, /height="720"/);
+    assert.match(html, /<progress max="100" aria-label="加载进度"><\/progress>/);
+    assert.match(html, /data-loading-stage role="status"/);
+    assert.match(html, /data-loading-retry hidden/);
+    assert.match(web.read('style.css'), /#mm-loading\[hidden\]/);
     assert.match(html, /System\.import\("\.\/index\.js"\)/);
 
     assert.match(
@@ -92,14 +110,14 @@ test(
 
     web.run();
 
-    const first = ['index.html', 'src/settings.json', 'style.css'].map(
+    const first = ['index.html', 'src/settings.json', 'style.css', 'app.webmanifest'].map(
       /** 保存首次输出，以同时核对 HTML、设置和 CSS 的重复处理结果。 */ (name) => web.read(name),
     );
 
     web.run();
     web.run();
 
-    const final = ['index.html', 'src/settings.json', 'style.css'].map(
+    const final = ['index.html', 'src/settings.json', 'style.css', 'app.webmanifest'].map(
       /** 再读完整文件，避免只数加载层却漏掉其余设置漂移。 */ (name) => web.read(name),
     );
 
@@ -127,5 +145,65 @@ test(
     assert.match(html, /<div id='mm-loading'>保留此加载提示<\/div>/);
     assert.equal((html.match(/\bid=['"]mm-loading['"]/g) || []).length, 1);
     assert.equal(JSON.parse(web.read('src/settings.json')).screen.exactFitScreen, true);
+  },
+);
+
+test(
+  'iPhone 安装链接停在固定入口，从主屏幕打开则进入当前版本',
+  /** 覆盖普通导航、浏览器安装和主屏幕启动；从稳定入口保存，不锁死发布版本。 */
+  () => {
+    const release = '20261130T015407Z-b4ebb1766046';
+
+    const html = execFileSync(
+      'python3',
+      [
+        '-c',
+        'from deploy_static import marker; import sys; print(marker(sys.argv[1], True).decode())',
+        release,
+      ],
+      { cwd: deployScripts, encoding: 'utf8' },
+    );
+
+    assert.match(html, /rel="manifest"/);
+    assert.match(html, /apple-mobile-web-app-capable/);
+
+    const scripts = [...html.matchAll(/<script>(.*?)<\/script>/g)];
+    const script = scripts[0][1];
+
+    /** 模拟浏览器与主屏幕两套显示模式，捕获固定入口实际跳转而非猜测脚本意图。 */
+    function run(search, standalone = false, displayMode = false) {
+      let redirect;
+      const link = {};
+
+      const context = {
+        URLSearchParams,
+        navigator: { standalone },
+        /** 模拟由浏览器报告的独立窗口显示模式。 */
+        matchMedia: () => ({ matches: displayMode }),
+        document: {
+          /** 安装页链接接收保留的关卡参数与锚点。 */
+          getElementById: () => link,
+        },
+        location: {
+          search,
+          hash: '#test',
+          /** 捕获同源版本跳转目标，不打开任何实际页面。 */
+          replace: (url) => {
+            redirect = url;
+          },
+        },
+      };
+
+      runInNewContext(script + scripts[1][1], context);
+
+      return { redirect, href: link.href };
+    }
+
+    const past = 'releases/' + release + '/?scene=store01-big#test';
+
+    assert.deepEqual(run('?home=1&scene=store01-big'), { redirect: undefined, href: past });
+    assert.equal(run('?scene=store01-big').redirect, past);
+    assert.equal(run('?home=1&scene=store01-big', true).redirect, past);
+    assert.equal(run('?home=1&scene=store01-big', false, true).redirect, past);
   },
 );

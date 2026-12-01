@@ -34,8 +34,13 @@ export class SceneView {
   private lastTime: number | null = null;
 
   /** 组装各独立渲染器并共享资源与坐标空间，关卡规则仍由 Game 和 LevelAuthoring 维护。 */
-  constructor(parent: Node, bindings?: RenderSceneBindings, datasetRoot = 'mm') {
-    this.assets = new RenderAssets(datasetRoot);
+  constructor(
+    parent: Node,
+    bindings?: RenderSceneBindings,
+    datasetRoot = 'mm',
+    archiveLayout = false,
+  ) {
+    this.assets = new RenderAssets(datasetRoot, 1, archiveLayout);
     this.space = new RenderSpace(parent, bindings);
     this.factory = new RenderableFactory(this.assets);
     this.staticRenderer = new StaticSceneRenderer(this.assets, this.space);

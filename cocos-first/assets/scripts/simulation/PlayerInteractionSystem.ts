@@ -53,7 +53,10 @@ export class PlayerInteractionSystem {
 
     if (cached[side]) return cached[side];
 
-    const facility = NATIVE_INTERACTION_AREAS[station.id];
+    const facility =
+      this.game.levelDefinition.interactionAreas?.[station.id] ||
+      NATIVE_INTERACTION_AREAS[station.id];
+
     const tree = side === 'output' ? NATIVE_HARVEST_AREAS[station.id] : null;
     const native = facility || tree;
     const dataset = this.game.levelDefinition.datasetRoot || 'mm';
@@ -63,7 +66,7 @@ export class PlayerInteractionSystem {
     const matrix = this.game.levelDefinition.facilityTransforms[station.id];
 
     const mats: readonly NativeInteractionMat[] = facility
-      ? facility[side]
+      ? facility[side] || []
       : [
           {
             contactId: `${dataset}:${station.id}:harvest`,
@@ -123,6 +126,18 @@ export class PlayerInteractionSystem {
   /** 保留采集验收读取原番茄盒的入口，实际判定统一走独立 Mat 几何。 */
   private harvestArea(station: any) {
     return this.interactionAreas(station, 'output')?.[0]?.corners || null;
+  }
+
+  /** 供拾钞等独立状态机共享原 Mat 判定；返回空值时明确保留旧关已有路径。 */
+  nativeContact(actor: any, station: any, side: InteractionSide): boolean | null {
+    const areas = this.interactionAreas(station, side);
+
+    return areas
+      ? areas.some(
+          /** 只检测本关已声明的独立 Mat，不回退到更大的工作点距离。 */
+          (mat) => this.withinMat(actor, mat),
+        )
+      : null;
   }
 
   /** 用旋转盒与玩家半径1胶囊的水平接触判定，严格保留原角落和边界。 */
@@ -369,12 +384,12 @@ export class PlayerInteractionSystem {
       if (!s.active) continue;
 
       if (s.kind === 'shelf') {
-        if (distance(actor, s.usePoint) <= game.config.interactRange) {
+        for (const trigger of this.contactTriggers(actor, s, 'input', s.usePoint)) {
           const has = inventory.includes(s.product);
 
           actions.push({
             s,
-            contactId: `${s.id}:input`,
+            contactId: trigger.contactId,
             point: s.usePoint,
             priority: has && s.stock < s.capacity ? 100 : 5,
             kind: 'stock',
@@ -454,7 +469,10 @@ export class PlayerInteractionSystem {
                 ? '等待配送'
                 : '等待生长',
         });
-      } else if (s.kind === 'cashier' && distance(actor, s.usePoint) <= game.config.interactRange) {
+      } else if (
+        s.kind === 'cashier' &&
+        this.contactTriggers(actor, s, 'service', s.usePoint).length
+      ) {
         const ready = game._cashierReady(s);
 
         actions.push({

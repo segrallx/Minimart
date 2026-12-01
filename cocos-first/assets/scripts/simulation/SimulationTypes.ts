@@ -143,6 +143,10 @@ export interface SimulationState {
   workers: Worker[];
   unlockedStages: string[];
   hired: string[];
+  /** 保存原激活事件完成时间，使延迟地贴在读档后继续等待剩余时长。 */
+  progressionCompletedAt?: Record<string, number>;
+  /** 已扣款但尚未落入地贴的纸币；保存后按模拟时间继续完成，防止重复扣款。 */
+  padCashInFlight?: { id: string; isJob: boolean; amount: number; arrivesAt: number }[];
   money: number;
   time: number;
   paused: boolean;

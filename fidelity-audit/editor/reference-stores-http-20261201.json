@@ -1,0 +1,194 @@
+{
+  "capturedAt": "2026-12-01T02:12:22.699Z",
+  "server": "http://10.10.129.241:8768",
+  "checks": [
+    {
+      "url": "http://127.0.0.1:8768/?scene=store03-portrait",
+      "mobile": false,
+      "result": {
+        "id": "store03-portrait",
+        "datasetRoot": "mm/store03",
+        "author": true,
+        "sourceNodes": 92,
+        "boundNodes": 92,
+        "facilityCount": 27,
+        "playerSpawn": {
+          "x": -15,
+          "z": -31
+        },
+        "cameraHeight": 35,
+        "canvas": {
+          "width": 1280,
+          "height": 720
+        },
+        "sample": [
+          {
+            "id": "restored-CashierDesk",
+            "x": -19,
+            "z": -14.039999008178711,
+            "usePoint": {
+              "x": -23.360000719319036,
+              "z": -14.03999842237408
+            }
+          },
+          {
+            "id": "restored-Shelf02_Tomato",
+            "x": 9.5,
+            "z": 11.5,
+            "usePoint": {
+              "x": 5.50000524520874,
+              "z": 4.999991416931152
+            }
+          }
+        ]
+      },
+      "errors": [],
+      "failed": [],
+      "screenshot": "fidelity-audit/editor/store03-portrait-http-desktop-20261201.png"
+    },
+    {
+      "url": "http://10.10.129.241:8768/?scene=store03-portrait",
+      "mobile": true,
+      "result": {
+        "id": "store03-portrait",
+        "datasetRoot": "mm/store03",
+        "author": true,
+        "sourceNodes": 92,
+        "boundNodes": 92,
+        "facilityCount": 27,
+        "playerSpawn": {
+          "x": -15,
+          "z": -31
+        },
+        "cameraHeight": 35,
+        "canvas": {
+          "width": 390,
+          "height": 844
+        },
+        "sample": [
+          {
+            "id": "restored-CashierDesk",
+            "x": -19,
+            "z": -14.039999008178711,
+            "usePoint": {
+              "x": -23.360000719319036,
+              "z": -14.03999842237408
+            }
+          },
+          {
+            "id": "restored-Shelf02_Tomato",
+            "x": 9.5,
+            "z": 11.5,
+            "usePoint": {
+              "x": 5.50000524520874,
+              "z": 4.999991416931152
+            }
+          }
+        ]
+      },
+      "errors": [],
+      "failed": [],
+      "screenshot": "fidelity-audit/editor/store03-portrait-http-mobile-20261201.png"
+    },
+    {
+      "url": "http://127.0.0.1:8768/?scene=store13-cross",
+      "mobile": false,
+      "result": {
+        "id": "store13-cross",
+        "datasetRoot": "mm/store13",
+        "author": true,
+        "sourceNodes": 102,
+        "boundNodes": 102,
+        "facilityCount": 24,
+        "playerSpawn": {
+          "x": 38.040000915527344,
+          "z": 17.760000228881836
+        },
+        "cameraHeight": 35,
+        "canvas": {
+          "width": 1280,
+          "height": 720
+        },
+        "sample": [
+          {
+            "id": "restored-Tree_Olive",
+            "x": 82.77059936523438,
+            "z": 44.06999969482422,
+            "usePoint": {
+              "x": 82.77059936523438,
+              "z": 44.06999969482422
+            }
+          },
+          {
+            "id": "restored-Shelf_Olive",
+            "x": 67.25,
+            "z": 58,
+            "usePoint": {
+              "x": 75.24000549316406,
+              "z": 56.8900066614151
+            }
+          }
+        ]
+      },
+      "errors": [],
+      "failed": [],
+      "screenshot": "fidelity-audit/editor/store13-cross-http-desktop-20261201.png"
+    },
+    {
+      "url": "http://10.10.129.241:8768/?scene=store13-cross",
+      "mobile": true,
+      "result": {
+        "id": "store13-cross",
+        "datasetRoot": "mm/store13",
+        "author": true,
+        "sourceNodes": 102,
+        "boundNodes": 102,
+        "facilityCount": 24,
+        "playerSpawn": {
+          "x": 38.040000915527344,
+          "z": 17.760000228881836
+        },
+        "cameraHeight": 35,
+        "canvas": {
+          "width": 390,
+          "height": 844
+        },
+        "sample": [
+          {
+            "id": "restored-Tree_Olive",
+            "x": 82.77059936523438,
+            "z": 44.06999969482422,
+            "usePoint": {
+              "x": 82.77059936523438,
+              "z": 44.06999969482422
+            }
+          },
+          {
+            "id": "restored-Shelf_Olive",
+            "x": 67.25,
+            "z": 58,
+            "usePoint": {
+              "x": 75.24000549316406,
+              "z": 56.8900066614151
+            }
+          }
+        ]
+      },
+      "errors": [],
+      "failed": [],
+      "screenshot": "fidelity-audit/editor/store13-cross-http-mobile-20261201.png"
+    }
+  ],
+  "validation": {
+    "build": "Creator web-desktop build success; finish_web.py completed",
+    "format": "npm run format and format:check passed",
+    "comments": "npm run check:comments passed",
+    "types": "npm run typecheck passed",
+    "targetedTests": {
+      "passed": 21,
+      "failed": 0
+    },
+    "fullVerify": "Stopped during existing BigStore1 full-playthrough long simulation at gameSeconds 10000.05; no complete full-suite result",
+    "dp5": "Not deployed; awaiting user local acceptance"
+  }
+}

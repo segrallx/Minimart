@@ -135,6 +135,12 @@ export class CashSystem {
     const station = game.station(cashierId),
       area = station?.cashPickupArea;
 
+    if (station && game.levelDefinition.interactionAreas?.[station.id]?.cash) {
+      const contact = game.playerInteractions.nativeContact(player, station, 'cash');
+
+      if (contact !== null) return contact;
+    }
+
     if (area?.length) {
       if (
         player.x <

@@ -1,0 +1,102 @@
+{
+  "capturedAt": "2026-12-01T04:03:31.514309+00:00",
+  "release": "20261201T035936Z-d50c5f04b234",
+  "previousRelease": "20261201T032751Z-744c1631c918",
+  "origin": "http://10.10.128.109:8787/",
+  "archiveSha256": "d50c5f04b234a0570ddf2018124748ed40ee3387e7e0a9c192016fee9f06dcd6",
+  "zipBytes": 28874305,
+  "files": 890,
+  "publisherScriptSha256": "ceab452867ef79ec79ab99f8090311cdcc5f24412a043ba6f3fa1957ba8b1a2f",
+  "fullRebuild": true,
+  "allFilesVerified": 890,
+  "gzipFilesVerified": 484,
+  "gzipBytes": 19839228,
+  "gzipRawBytes": 95330387,
+  "gzipLevel": 9,
+  "gzipMismatches": 0,
+  "movement": {
+    "tag": "dp5-movement",
+    "lane": {
+      "x": 36,
+      "z": 18,
+      "span": 32
+    },
+    "frames": 486,
+    "fps": 60.00247432883828,
+    "frameMs": {
+      "p50": 16.69999999999891,
+      "p95": 16.700000000000728,
+      "p99": 16.799999999999272,
+      "max": 16.80000000000109
+    },
+    "over25ms": 0,
+    "over50ms": 0,
+    "cameraOffsetMax": 0,
+    "screenRange": {
+      "x": 1.5916157281026244e-12,
+      "y": 1.4779288903810084e-12
+    },
+    "speedRange": {
+      "min": 0,
+      "max": 24.385542201708027
+    },
+    "errors": [],
+    "displayIntervals": 485,
+    "engineUpdates": 485,
+    "engineSkippedFrames": 0
+  },
+  "sceneChecks": [
+    {
+      "requested": "default",
+      "url": "http://10.10.128.109:8787/releases/20261201T035936Z-d50c5f04b234/",
+      "state": {
+        "id": "store01-classic",
+        "time": 0.016899999976158143,
+        "pacingPatch": true
+      },
+      "errors": []
+    },
+    {
+      "requested": "store01-classic",
+      "url": "http://10.10.128.109:8787/releases/20261201T035936Z-d50c5f04b234/?scene=store01-classic",
+      "state": {
+        "id": "store01-classic",
+        "time": 0.016899999976158143,
+        "pacingPatch": true
+      },
+      "errors": []
+    },
+    {
+      "requested": "store01-big",
+      "url": "http://10.10.128.109:8787/releases/20261201T035936Z-d50c5f04b234/?scene=store01-big",
+      "state": {
+        "id": "store01-big",
+        "time": 0.016700000047683714,
+        "pacingPatch": true
+      },
+      "errors": []
+    },
+    {
+      "requested": "store03-portrait",
+      "url": "http://10.10.128.109:8787/releases/20261201T035936Z-d50c5f04b234/?scene=store03-portrait",
+      "state": {
+        "id": "store03-portrait",
+        "time": 0.0165,
+        "pacingPatch": true
+      },
+      "errors": []
+    },
+    {
+      "requested": "store13-cross",
+      "url": "http://10.10.128.109:8787/releases/20261201T035936Z-d50c5f04b234/?scene=store13-cross",
+      "state": {
+        "id": "store13-cross",
+        "time": 0.017399999976158143,
+        "pacingPatch": true
+      },
+      "errors": []
+    }
+  ],
+  "temporaryTransferEndpointRemoved": true,
+  "previousReleaseRetained": true
+}

@@ -8,28 +8,70 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 LOADING = (
     '<div id="mm-loading"><strong>MINI MART</strong>'
-    "<span>正在布置你的第一间超市…</span><i></i></div>"
+    "<span data-loading-title>正在加载超市</span>"
+    '<progress max="100" aria-label="加载进度"></progress>'
+    '<span data-loading-stage role="status">正在启动游戏…</span>'
+    '<button type="button" data-loading-retry hidden>重新加载</button></div>'
 )
 SHELL_STYLE = (
     "*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;"
-    "height:100%;overflow:hidden;background:#a7cf82;font-family:syste"
-    "m-ui,-apple-system,sans-serif}#GameDiv{position:fixed;inset:0;wi"
-    "dth:100%!important;height:100%!important;border:0}#Cocos3dGameCo"
-    "ntainer,canvas{width:100%!important;height:100%!important;displa"
-    "y:block;outline:none;touch-action:none}#mm-loading{position:fixe"
-    "d;inset:0;z-index:100;display:flex;align-items:center;justify-co"
-    "ntent:center;flex-direction:column;gap:18px;color:#245e36;backgr"
-    "ound:#e8f0d7}#mm-loading strong{font-size:38px;letter-spacing:3p"
-    "x}#mm-loading span{font-size:14px}#mm-loading i{width:100px;heig"
-    "ht:5px;border-radius:6px;background:linear-gradient(90deg,#62a54"
-    "b,#d8e9bb,#62a54b);background-size:200% 100%;animation:loading 1"
-    ".3s linear infinite}@keyframes loading{to{background-position:20"
-    "0% 0}}"
+    "height:100%;overflow:hidden;background:#a7cf82;font-family:system-ui,-apple-system,sans-serif}"
+    "#GameDiv{position:fixed;inset:0;width:100%!important;height:100%!important;border:0}"
+    "#Cocos3dGameContainer,canvas{width:100%!important;height:100%!important;display:block;"
+    "outline:none;touch-action:none}"
+    "#mm-loading{position:fixed;inset:0;z-index:100;display:grid;align-content:center;"
+    "justify-items:center;gap:12px;text-align:center;padding:24px;color:#244b31;background:#e8f0d7}"
+    "#mm-loading[hidden],#mm-loading [hidden]{display:none!important}"
+    "#mm-loading strong{font-size:clamp(28px,7vw,38px);letter-spacing:3px}"
+    "#mm-loading [data-loading-title]{font-size:19px;font-weight:750}"
+    "#mm-loading [data-loading-stage]{font-size:14px;font-variant-numeric:tabular-nums}"
+    "#mm-loading progress{width:min(70vw,300px);height:14px;accent-color:#467946}"
+    "#mm-loading button{min-height:44px;padding:8px 20px;border:1px solid #467946;"
+    "border-radius:10px;background:#f7fbed;color:#244b31;font:inherit;cursor:pointer}"
 )
+
+
+def prepare_frame_pacing(web):
+    """修正 Creator 3.8.6 Web 限帧相位：使用 VSync 时间并容纳时间戳取整，仍每帧最多更新一次。"""
+    engine = web / "cocos-js/cc.js"
+
+    # 外壳单元夹具没有引擎文件；真实构建由打包器额外要求完整 cc.js。
+    if not engine.is_file():
+        return False
+
+    source = engine.read_text()
+    marker = "/* MyMinimart Web VSync 3.8.6：对齐显示帧，保留原循环 */"
+
+    if marker in source:
+        return False
+
+    original = (
+        "this._handleRAF=function(){var e=performance.now(),"
+        "i=e-t._ccprivate$_startTime,n=Math.floor(i/t._ccprivate$_frameTime);"
+    )
+    replacement = (
+        "this._handleRAF=function(stamp){"
+        + marker
+        + "var e=Number.isFinite(stamp)?stamp:performance.now(),"
+        "i=e-t._ccprivate$_startTime,n=t._ccprivate$_frameCount;"
+        "0===n||i<0?t._ccprivate$_startTime=e:"
+        "i+.5>=t._ccprivate$_frameTime?"
+        "t._ccprivate$_startTime=e-Math.max(0,i-t._ccprivate$_frameTime)"
+        "%t._ccprivate$_frameTime:n--;"
+    )
+
+    if source.count(original) != 1:
+        raise ValueError("未识别 Creator 3.8.6 Web 限帧器，请核对引擎版本后再构建。")
+
+    # 保留高刷屏的余相位；实际刷新率略快于60或时间戳量化时，不让误差累计成漏一帧再追两步。
+    # 不更改目标帧率、模拟时差、回调顺序和后台暂停，仍每个显示帧至多执行一次原回调。
+    engine.write_text(source.replace(original, replacement, 1))
+    return True
 
 
 def prepare_web(web):
     """只修改指定构建的外壳和满屏标记；保留场景及资源配置，并允许重复执行。"""
+    prepare_frame_pacing(web)
     index_path = web / "index.html"
     settings_path = web / "src/settings.json"
     source = index_path.read_text()
@@ -72,6 +114,24 @@ def prepare_web(web):
             raise ValueError("构建缺少 body，不能插入加载提示。")
         source = source[: body.end()] + "\n" + LOADING + source[body.end() :]
 
+    if "apple-mobile-web-app-status-bar-style" not in source:
+        source = source.replace(
+            "</head>",
+            '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
+            "</head>",
+        )
+
+    manifest = {
+        "id": "../../",
+        "name": "My Mini Mart",
+        "short_name": "Mini Mart",
+        "start_url": "../../?home=1",
+        "scope": "../../",
+        "display": "standalone",
+        "background_color": "#e8f0d7",
+        "theme_color": "#e8f0d7",
+    }
+    (web / "app.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     index_path.write_text(source)
     settings_path.write_text(json.dumps(settings, ensure_ascii=False, indent=2) + "\n")
     (web / "style.css").write_text(SHELL_STYLE)

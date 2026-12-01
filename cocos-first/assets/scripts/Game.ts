@@ -114,6 +114,11 @@ export class Game implements SimulationContext {
     this._expansionFocus = null;
     this._expansionClock = 0;
     this._expansionDwell = 0;
+    this._expansionCashAmount = 1;
+    this._expansionIncreaseAmount = 1;
+    this._expansionIncreaseClock = 0;
+    this._expansionMultiplier = 1;
+    this._expansionStopIncrease = false;
     this._actionClock = 0;
     this._coinClock = 0;
     this._padClock = 0;
@@ -153,6 +158,7 @@ export class Game implements SimulationContext {
       unlockedStages: [...definition.initialUnlockedStages],
       hired: [],
       money: 0,
+      padCashInFlight: [],
       initialCash: copy(definition.initialCash),
       earned: 0,
       served: 0,
@@ -239,6 +245,7 @@ export class Game implements SimulationContext {
 
     dt = clamp(Number.isFinite(dt) ? dt : 0, 0, 0.1);
     this.state.time += dt;
+    this.unlockSystem.settlePadCash();
     const controlsLocked = !!input.controlsLocked;
 
     if (controlsLocked) this.cancelMove();

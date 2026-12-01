@@ -40,6 +40,34 @@ export class UnlockSystem {
     return req.every(completed) && (!anyReq.length || anyReq.some(completed));
   }
 
+  /** 逐来源核对原激活延时；旧存档缺少时间戳时视为历史已完成，避免读档后重复等待。 */
+  private activationReady(
+    req: string[],
+    anyReq: string[] = [],
+    delays: Record<string, number> = {},
+  ): boolean {
+    if (!this.requirements(req, anyReq)) return false;
+
+    return (
+      !anyReq.length ||
+      anyReq.some(
+        /** 任一已完成且延时已到的来源就能显露，不要求等待另一条更慢的支路。 */
+        (source) => {
+          if (!this.requirements([source])) return false;
+
+          const delay = delays[source] || 0;
+          const completedAt = this.game.state.progressionCompletedAt?.[source];
+
+          return (
+            !delay ||
+            !Number.isFinite(completedAt) ||
+            this.game.state.time + 1e-7 >= completedAt! + delay
+          );
+        },
+      )
+    );
+  }
+
   /** 复现大店分区门槛：首分区首扩张直接开放，其他门槛取已解锁地块的最大扩张序号。 */
   sectionUnlocked(gate?: SectionGate): boolean {
     if (
@@ -119,7 +147,7 @@ export class UnlockSystem {
 
     return game.levelDefinition.stages.map(
       /** 区分激活来源决定的可见状态与分区门槛决定的收款状态。 */ (g, i) => {
-        const visible = game._requirements(g.requires, g.requiresAny);
+        const visible = this.activationReady(g.requires, g.requiresAny, g.requiresAnyDelays);
         const sectionOpen = this.sectionGateOpen(`stage:${g.id}`, g.sectionGate, visible);
 
         return {
@@ -130,6 +158,10 @@ export class UnlockSystem {
           available: visible && sectionOpen,
           remaining: Math.max(0, g.cost - (game.state.expansionPaid?.[g.id] || 0)),
           paid: game.state.expansionPaid?.[g.id] || 0,
+          visibleRemaining: Math.max(
+            0,
+            g.cost - (game.state.expansionPaid?.[g.id] || 0) + this.cashInFlight(g.id, false),
+          ),
         };
       },
     );
@@ -150,7 +182,7 @@ export class UnlockSystem {
 
     return game.levelDefinition.jobs.map(
       /** 岗位显露依赖激活链，分区锁只阻止收款而不隐藏已出现的地贴。 */ (j) => {
-        const visible = game._requirements(j.requires, j.requiresAny);
+        const visible = this.activationReady(j.requires, j.requiresAny, j.requiresAnyDelays);
         const sectionOpen = this.sectionGateOpen(`job:${j.id}`, j.sectionGate, visible);
 
         return {
@@ -161,6 +193,10 @@ export class UnlockSystem {
           lockedBySection: visible && !sectionOpen,
           available: visible && sectionOpen,
           paid: game.state.jobPaid?.[j.id] || 0,
+          visibleRemaining: Math.max(
+            0,
+            j.cost - (game.state.jobPaid?.[j.id] || 0) + this.cashInFlight(j.id, true),
+          ),
           remaining: Math.max(0, j.cost - (game.state.jobPaid?.[j.id] || 0)),
         };
       },
@@ -172,7 +208,14 @@ export class UnlockSystem {
     const game = this.game;
     const g = game.expansions.find(/** 定位本次请求解锁的建设选项。 */ (g) => g.id === id);
 
-    if (!g || g.unlocked || !g.available || game.state.money < g.remaining) return false;
+    if (
+      !g ||
+      g.unlocked ||
+      !g.available ||
+      this.cashInFlight(id, false) > 0 ||
+      game.state.money < g.remaining
+    )
+      return false;
 
     game.state.money -= g.remaining;
     game.state.stats.upgradeSpent += g.remaining;
@@ -191,9 +234,10 @@ export class UnlockSystem {
     if (
       index < 0 ||
       game.state.unlockedStages.includes(id) ||
-      !game._requirements(
+      !this.activationReady(
         game.levelDefinition.stages[index].requires,
         game.levelDefinition.stages[index].requiresAny,
+        game.levelDefinition.stages[index].requiresAnyDelays,
       ) ||
       !this.sectionUnlocked(game.levelDefinition.stages[index].sectionGate)
     )
@@ -201,6 +245,7 @@ export class UnlockSystem {
 
     game.state.stage++;
     game.state.unlockedStages.push(id);
+    (game.state.progressionCompletedAt ??= {})[id] = game.state.time;
 
     for (const s of game.state.stations)
       if (game.levelDefinition.stages[index].stations.includes(s.id)) s.active = s.unlocked = true;
@@ -231,7 +276,14 @@ export class UnlockSystem {
     const game = this.game;
     const j = game.jobs.find(/** 定位本次请求招聘的岗位。 */ (j) => j.id === id);
 
-    if (!j || j.hired || !j.available || game.state.money < j.remaining) return false;
+    if (
+      !j ||
+      j.hired ||
+      !j.available ||
+      this.cashInFlight(id, true) > 0 ||
+      game.state.money < j.remaining
+    )
+      return false;
 
     game.state.money -= j.remaining;
     game.state.stats.upgradeSpent += j.remaining;
@@ -246,12 +298,19 @@ export class UnlockSystem {
 
     if (!j || j.hired) return false;
 
+    if (
+      j.requiresAnyDelays &&
+      !this.activationReady(j.requires, j.requiresAny, j.requiresAnyDelays)
+    )
+      return false;
+
     const cashier = j.role === 'cashier' ? game.station(j.cashierStationId || j.id) : null;
     const spawn = j.spawnPoint || (j.role === 'cashier' ? cashier?.usePoint : j);
 
     if (!spawn) return false;
 
     game.state.hired.push(id);
+    (game.state.progressionCompletedAt ??= {})[`job:${id}`] = game.state.time;
 
     game.state.workers.push({
       ...j,
@@ -361,8 +420,63 @@ export class UnlockSystem {
     const game = this.game;
   }
 
-  /** 在最近的可建设或招聘地贴上停稳后逐币投入，累计足额时自动开放阶段或招聘员工。 */
+  /** 区分已预留款与已落地款，防止多张在途纸币重复覆盖同一余款。 */
+  private cashInFlight(id: string, isJob: boolean): number {
+    let amount = 0;
+
+    for (const bill of this.game.state.padCashInFlight || []) {
+      if (bill.id === id && bill.isJob === isJob) amount += bill.amount;
+    }
+
+    return amount;
+  }
+
+  /** 原版到达回调才推进可见进度并激活设施；锁控期间和读档后也必须完成已扣的款。 */
+  settlePadCash() {
+    const game = this.game;
+    const pending = game.state.padCashInFlight || [];
+
+    const arrived = pending.filter(
+      /** 到达判定采用模拟时钟，暂停时不让设施提前开放。 */ (bill) =>
+        bill.arrivesAt <= game.state.time + 1e-7,
+    );
+
+    if (!arrived.length) return;
+
+    game.state.padCashInFlight = pending.filter(
+      /** 先移除本帧全部到达项，再判断同一地贴是否仍有尾款在飞。 */ (bill) =>
+        bill.arrivesAt > game.state.time + 1e-7,
+    );
+
+    for (const bill of arrived) {
+      if (this.cashInFlight(bill.id, bill.isJob) > 0) continue;
+
+      const pad = (bill.isJob ? this.jobs : this.expansions).find(
+        /** 保存的标识只在当前关卡定义中查找，不能激活其他店的同名设施。 */ (entry) =>
+          entry.id === bill.id,
+      );
+
+      if (!pad || pad.remaining > 0) continue;
+
+      if (bill.isJob) game._applyHire(bill.id);
+      else game._openStage(bill.id);
+    }
+  }
+
+  /** 离开原收现金触发区时仅重置增额与倍率，保留玩家已累计的进入延迟和支付计时。 */
+  private leaveExpansionPad() {
+    const game = this.game;
+
+    game._expansionFocus = null;
+    game._expansionCashAmount = 1;
+    game._expansionIncreaseClock = 0;
+    game._expansionMultiplier = 1;
+    game._expansionStopIncrease = false;
+  }
+
+  /** 按原玩家逐帧递增单笔金额与支付频率；大额地贴加快扣款，但不改总价或追帧连付。 */
   updateExpansionPads(dt: number) {
+    this.settlePadCash();
     const game = this.game;
 
     const p = game.state.player,
@@ -392,63 +506,91 @@ export class UnlockSystem {
         distance(p, a) - distance(p, b),
     )[0];
 
-    if (!g) return;
-
-    const near = !p.moving && distance(p, g) < 4.5;
+    const near = g && distance(p, g) < 4.5;
 
     if (!near) {
-      game._expansionFocus = null;
-      game._expansionDwell = 0;
-      game._expansionClock = 0;
+      this.leaveExpansionPad();
 
       return;
     }
 
     if (game._expansionFocus !== g.padId) {
+      // 当前单目标近似在切换最近地贴时模拟一次退出和进入，不能继承上一垫的高额单笔。
+      this.leaveExpansionPad();
       game._expansionFocus = g.padId;
-      game._expansionDwell = 0;
-      game._expansionClock = 0;
+      game._expansionIncreaseAmount = Math.ceil(g.remaining / game.config.padCashIncreaseDivisor);
     }
 
-    game._expansionDwell = (game._expansionDwell || 0) + dt;
+    // 原字段均为 float；逐次写回 float32，保留不同帧率下的原阈值和每帧一次行为。
+    game._expansionDwell = Math.fround((game._expansionDwell || 0) + dt);
 
-    if (game._expansionDwell < 0.4) return;
+    if (game._expansionDwell < game.config.padDwell) return;
 
-    if (g.remaining <= 0) {
+    if (g.remaining <= 0 && this.cashInFlight(g.id, g.isJob) === 0) {
       if (g.isJob) game._applyHire(g.id);
       else game._openStage(g.id);
 
       return;
     }
 
-    if (game.state.money < 1) return;
+    game._expansionIncreaseClock = Math.fround((game._expansionIncreaseClock || 0) + dt);
 
-    game._expansionClock = (game._expansionClock || 0) + dt;
+    if (game._expansionIncreaseClock >= game.config.padCashIncreaseInterval) {
+      if (!game._expansionStopIncrease) game._expansionCashAmount += game._expansionIncreaseAmount;
 
-    if (game._expansionClock < 0.035) return;
+      game._expansionIncreaseClock = 0;
+    }
+
+    const multiplier = game._expansionMultiplier;
+
+    game._expansionClock = Math.fround((game._expansionClock || 0) + Math.fround(dt * multiplier));
+
+    game._expansionMultiplier = Math.fround(
+      multiplier + Math.fround(dt * game.config.padCashPaymentSpeedIncrease),
+    );
+
+    if (game._expansionClock < game.config.padPaymentInterval) return;
 
     game._expansionClock = 0;
+
+    // 原余额检查晚于计时与增额；钱用尽后留在同一垫子上仍会继续累计加速。
+    if (g.remaining <= game.config.padCashTailThreshold) {
+      game._expansionCashAmount = 1;
+      game._expansionStopIncrease = true;
+    } else game._expansionStopIncrease = false;
+
+    if (game.state.money < 1 || g.remaining <= 0) return;
+
+    const amount = Math.min(game._expansionCashAmount, game.state.money, g.remaining);
+
+    if (amount < game._expansionCashAmount) {
+      game._expansionCashAmount = amount;
+      game._expansionStopIncrease = true;
+    }
+
     const field = g.isJob ? 'jobPaid' : 'expansionPaid';
 
     game.state[field] = game.state[field] || {};
-    game.state[field][g.id] = (game.state[field][g.id] || 0) + 1;
-    game.state.money--;
-    game.state.stats.upgradeSpent++;
+    game.state[field][g.id] = (game.state[field][g.id] || 0) + amount;
+    game.state.money -= amount;
+    game.state.stats.upgradeSpent += amount;
 
-    game._emit('expansion-payment', '建设投入 1 金币', {
+    (game.state.padCashInFlight ??= []).push({
+      id: g.id,
+      isJob: g.isJob,
+      amount,
+      arrivesAt: game.state.time + game.config.padCashFlightDuration,
+    });
+
+    game._emit('expansion-payment', `建设投入 ${amount} 金币`, {
       stageId: g.id,
       paid: game.state[field][g.id],
       cost: g.cost,
       isJob: g.isJob,
-      amount: 1,
+      amount,
       from: { id: p.id, x: p.x, y: p.y || 0, z: p.z, yaw: p.yaw },
       to: { id: g.id, x: g.x, y: g.y || 0, z: g.z, kind: g.isJob ? 'hire' : 'build' },
     });
-
-    if (game.state[field][g.id] >= g.cost) {
-      if (g.isJob) game._applyHire(g.id);
-      else game._openStage(g.id);
-    }
   }
 
   /** 根据开店资金、首个生产点、补货和首单进度生成引导文案，并补认最终阶段完成状态。 */

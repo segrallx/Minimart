@@ -1,0 +1,733 @@
+{
+  "capturedAt": "2026-12-01T02:45:51.611Z",
+  "runtime": "Final local HTTP 8768; separate fresh contexts; unlock fixture uses existing cash button and actual game.unlock, harvest/replenish uses real player interaction API",
+  "stores": [
+    {
+      "scene": "store03-portrait",
+      "initial": {
+        "id": "store03-portrait",
+        "mode": "legacy-amount",
+        "customers": 0,
+        "unlocked": [],
+        "activeStations": [],
+        "available": [
+          {
+            "id": "Mat_Activate_CashierDesk",
+            "remaining": 140
+          }
+        ],
+        "frames": [
+          {
+            "id": "Mat_Activate_CashierDesk",
+            "nativeFrame": true,
+            "mesh": 248
+          }
+        ]
+      },
+      "firstFlow": {
+        "unlocks": [
+          {
+            "id": "Mat_Activate_CashierDesk",
+            "accepted": true
+          },
+          {
+            "id": "Mat_Activate_Tomato_Shelf",
+            "accepted": true
+          },
+          {
+            "id": "Mat_Activate_Plant_Tomato",
+            "accepted": true
+          }
+        ],
+        "inventoryAfterHarvest": [
+          "tomato",
+          "tomato",
+          "tomato"
+        ],
+        "stockAfterReplenish": 2,
+        "snapshots": [
+          {
+            "time": 3.5002666666905045,
+            "customers": []
+          },
+          {
+            "time": 6.6002666666904934,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "currentProduct": "tomato",
+                "position": {
+                  "x": -27.547926305164008,
+                  "z": 69.47005890870221
+                },
+                "pathLength": 1,
+                "target": {
+                  "id": 12610,
+                  "name": "SlotCustomer (4)",
+                  "x": 17.208103810437024,
+                  "y": 3.75,
+                  "z": 12.411262050736696,
+                  "slotIndex": 0,
+                  "position": [
+                    17.000003337860107,
+                    3.75,
+                    -11.500010013580322
+                  ],
+                  "rotation": [
+                    0,
+                    -0.7071068882942056,
+                    0,
+                    0.7071066740788733
+                  ],
+                  "scale": [
+                    1.0000001343588951,
+                    1,
+                    1.0000001343588951
+                  ]
+                },
+                "basket": []
+              }
+            ]
+          },
+          {
+            "time": 9.700266666690514,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "currentProduct": "tomato",
+                "position": {
+                  "x": -8.415521027552293,
+                  "z": 45.07844009622451
+                },
+                "pathLength": 1,
+                "target": {
+                  "id": 12610,
+                  "name": "SlotCustomer (4)",
+                  "x": 17.208103810437024,
+                  "y": 3.75,
+                  "z": 12.411262050736696,
+                  "slotIndex": 0,
+                  "position": [
+                    17.000003337860107,
+                    3.75,
+                    -11.500010013580322
+                  ],
+                  "rotation": [
+                    0,
+                    -0.7071068882942056,
+                    0,
+                    0.7071066740788733
+                  ],
+                  "scale": [
+                    1.0000001343588951,
+                    1,
+                    1.0000001343588951
+                  ]
+                },
+                "basket": []
+              },
+              {
+                "id": "customer2",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "currentProduct": "tomato",
+                "position": {
+                  "x": -21.196693561693642,
+                  "z": 64.01602907078352
+                },
+                "pathLength": 1,
+                "target": {
+                  "id": 11821,
+                  "name": "SlotCustomer (3)",
+                  "x": 14.576056047808379,
+                  "y": 3.75,
+                  "z": 5.580839895643294,
+                  "slotIndex": 1,
+                  "position": [
+                    14.960005283355713,
+                    3.75,
+                    -6.21000337600708
+                  ],
+                  "rotation": [
+                    0,
+                    0.9238796756912301,
+                    0,
+                    -0.38268308669794593
+                  ],
+                  "scale": [
+                    1.0000000382901153,
+                    1,
+                    1.0000000382901153
+                  ]
+                },
+                "basket": []
+              }
+            ]
+          },
+          {
+            "time": 15.7502666666906,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "queue",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "currentProduct": "tomato",
+                "position": {
+                  "x": 7.051514189070287,
+                  "z": 3.5177988747211186
+                },
+                "pathLength": 1,
+                "target": {
+                  "id": 9125,
+                  "name": "CashierQueuingSlot",
+                  "x": -12.99999919384739,
+                  "y": 0,
+                  "z": -14.040003748238934,
+                  "slotIndex": 0,
+                  "position": [
+                    -12.99999919384739,
+                    0,
+                    14.040003748238934
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "scale": [
+                    1.000000268717749,
+                    1,
+                    1.000000268717749
+                  ]
+                },
+                "basket": [
+                  "tomato"
+                ]
+              },
+              {
+                "id": "customer2",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "currentProduct": "tomato",
+                "position": {
+                  "x": 10.391112118238814,
+                  "z": 12.416992913827679
+                },
+                "pathLength": 1,
+                "target": {
+                  "id": 11821,
+                  "name": "SlotCustomer (3)",
+                  "x": 14.576056047808379,
+                  "y": 3.75,
+                  "z": 5.580839895643294,
+                  "slotIndex": 1,
+                  "position": [
+                    14.960005283355713,
+                    3.75,
+                    -6.21000337600708
+                  ],
+                  "rotation": [
+                    0,
+                    0.9238796756912301,
+                    0,
+                    -0.38268308669794593
+                  ],
+                  "scale": [
+                    1.0000000382901153,
+                    1,
+                    1.0000000382901153
+                  ]
+                },
+                "basket": []
+              }
+            ]
+          }
+        ],
+        "queueIcons": [
+          {
+            "id": "customer1",
+            "angry": false,
+            "slot": 0,
+            "position": {
+              "x": 7.051514189070287,
+              "z": 3.5177988747211186
+            },
+            "target": {
+              "id": 9125,
+              "name": "CashierQueuingSlot",
+              "x": -12.99999919384739,
+              "y": 0,
+              "z": -14.040003748238934,
+              "slotIndex": 0,
+              "position": [
+                -12.99999919384739,
+                0,
+                14.040003748238934
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.000000268717749,
+                1,
+                1.000000268717749
+              ]
+            },
+            "checkoutIcon": true,
+            "angryIcon": false
+          }
+        ],
+        "allCustomers": [
+          {
+            "id": "customer1",
+            "phase": "queue",
+            "angry": false,
+            "elapsed": 0,
+            "patienceVisible": false,
+            "currentProduct": "tomato",
+            "position": {
+              "x": 7.051514189070287,
+              "z": 3.5177988747211186
+            },
+            "pathLength": 1,
+            "target": {
+              "id": 9125,
+              "name": "CashierQueuingSlot",
+              "x": -12.99999919384739,
+              "y": 0,
+              "z": -14.040003748238934,
+              "slotIndex": 0,
+              "position": [
+                -12.99999919384739,
+                0,
+                14.040003748238934
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.000000268717749,
+                1,
+                1.000000268717749
+              ]
+            },
+            "basket": [
+              "tomato"
+            ]
+          },
+          {
+            "id": "customer2",
+            "phase": "browse",
+            "angry": false,
+            "elapsed": 0,
+            "patienceVisible": false,
+            "currentProduct": "tomato",
+            "position": {
+              "x": 10.391112118238814,
+              "z": 12.416992913827679
+            },
+            "pathLength": 1,
+            "target": {
+              "id": 11821,
+              "name": "SlotCustomer (3)",
+              "x": 14.576056047808379,
+              "y": 3.75,
+              "z": 5.580839895643294,
+              "slotIndex": 1,
+              "position": [
+                14.960005283355713,
+                3.75,
+                -6.21000337600708
+              ],
+              "rotation": [
+                0,
+                0.9238796756912301,
+                0,
+                -0.38268308669794593
+              ],
+              "scale": [
+                1.0000000382901153,
+                1,
+                1.0000000382901153
+              ]
+            },
+            "basket": []
+          }
+        ],
+        "bounds": {
+          "minX": -70,
+          "maxX": 33,
+          "minZ": -73,
+          "maxZ": 100.05
+        }
+      },
+      "stockout": {
+        "config": {
+          "wait": 3,
+          "patience": 10
+        },
+        "phases": [
+          {
+            "elapsed": 2.8999999999999977,
+            "angry": false,
+            "phase": "browse",
+            "patienceVisible": false
+          },
+          {
+            "elapsed": 3.099999999999997,
+            "angry": false,
+            "phase": "browse",
+            "patienceVisible": true
+          },
+          {
+            "elapsed": 12.900000000000048,
+            "angry": false,
+            "phase": "browse",
+            "patienceVisible": true
+          },
+          {
+            "elapsed": 13.100000000000051,
+            "angry": true,
+            "phase": "exit",
+            "patienceVisible": false
+          }
+        ],
+        "replacement": {
+          "angry": false,
+          "phase": "browse"
+        }
+      },
+      "errors": []
+    },
+    {
+      "scene": "store13-cross",
+      "initial": {
+        "id": "store13-cross",
+        "mode": "legacy-amount",
+        "customers": 0,
+        "unlocked": [],
+        "activeStations": [],
+        "available": [
+          {
+            "id": "build-CashierDesk",
+            "remaining": 3200
+          }
+        ],
+        "frames": [
+          {
+            "id": "build-CashierDesk",
+            "nativeFrame": true,
+            "mesh": 248
+          }
+        ]
+      },
+      "firstFlow": {
+        "unlocks": [
+          {
+            "id": "build-CashierDesk",
+            "accepted": true
+          },
+          {
+            "id": "build-Shelf02_Zucchini",
+            "accepted": true
+          },
+          {
+            "id": "build-Plant_Zucchini",
+            "accepted": true
+          }
+        ],
+        "inventoryAfterHarvest": [
+          "zucchini",
+          "zucchini",
+          "zucchini"
+        ],
+        "stockAfterReplenish": 3,
+        "snapshots": [
+          {
+            "time": 3.517999999999996,
+            "customers": []
+          },
+          {
+            "time": 6.617999999999985,
+            "customers": []
+          },
+          {
+            "time": 9.718000000000005,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "currentProduct": "zucchini",
+                "position": {
+                  "x": 123.64717113327632,
+                  "z": -9.615867596663312
+                },
+                "pathLength": 1,
+                "target": {
+                  "id": 8159,
+                  "name": "SlotCustomer (4)",
+                  "x": 26.812767813340685,
+                  "y": 3.75,
+                  "z": 17.2690157690109,
+                  "slotIndex": 0,
+                  "position": [
+                    26.95997662552159,
+                    3.75,
+                    -17.544975246770797
+                  ],
+                  "rotation": [
+                    0,
+                    -0.707107123717431,
+                    0,
+                    0.7071064386554982
+                  ],
+                  "scale": [
+                    1.0000000500651627,
+                    1,
+                    1.0000000500651627
+                  ]
+                },
+                "basket": []
+              }
+            ]
+          },
+          {
+            "time": 15.768000000000091,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 0,
+                "patienceVisible": false,
+                "currentProduct": "zucchini",
+                "position": {
+                  "x": 65.35223265754672,
+                  "z": 6.569006456321896
+                },
+                "pathLength": 1,
+                "target": {
+                  "id": 8159,
+                  "name": "SlotCustomer (4)",
+                  "x": 26.812767813340685,
+                  "y": 3.75,
+                  "z": 17.2690157690109,
+                  "slotIndex": 0,
+                  "position": [
+                    26.95997662552159,
+                    3.75,
+                    -17.544975246770797
+                  ],
+                  "rotation": [
+                    0,
+                    -0.707107123717431,
+                    0,
+                    0.7071064386554982
+                  ],
+                  "scale": [
+                    1.0000000500651627,
+                    1,
+                    1.0000000500651627
+                  ]
+                },
+                "basket": []
+              }
+            ]
+          },
+          {
+            "time": 20.76800000000016,
+            "customers": [
+              {
+                "id": "customer1",
+                "phase": "browse",
+                "angry": false,
+                "elapsed": 1.0500000000000003,
+                "patienceVisible": false,
+                "currentProduct": "zucchini",
+                "position": {
+                  "x": 26.812767813340685,
+                  "z": 17.2690157690109
+                },
+                "pathLength": 0,
+                "target": {
+                  "id": 8159,
+                  "name": "SlotCustomer (4)",
+                  "x": 26.812767813340685,
+                  "y": 3.75,
+                  "z": 17.2690157690109,
+                  "slotIndex": 0,
+                  "position": [
+                    26.95997662552159,
+                    3.75,
+                    -17.544975246770797
+                  ],
+                  "rotation": [
+                    0,
+                    -0.707107123717431,
+                    0,
+                    0.7071064386554982
+                  ],
+                  "scale": [
+                    1.0000000500651627,
+                    1,
+                    1.0000000500651627
+                  ]
+                },
+                "basket": [
+                  "zucchini"
+                ]
+              }
+            ]
+          }
+        ],
+        "queueIcons": [
+          {
+            "id": "customer1",
+            "angry": false,
+            "slot": 0,
+            "position": {
+              "x": 26.812767813340685,
+              "z": 17.2690157690109
+            },
+            "target": {
+              "id": 13697,
+              "name": "CashierQueuingSlot",
+              "x": 37.74412185183809,
+              "y": 0,
+              "z": 42.74997881781549,
+              "slotIndex": 0,
+              "position": [
+                37.74412185183809,
+                0,
+                -42.74997881781549
+              ],
+              "rotation": [
+                0,
+                -0.000003287459649433082,
+                0,
+                0.9999999999945963
+              ],
+              "scale": [
+                1.0000001844354487,
+                1,
+                1.0000001844354487
+              ]
+            },
+            "checkoutIcon": true,
+            "angryIcon": false
+          }
+        ],
+        "allCustomers": [
+          {
+            "id": "customer1",
+            "phase": "queue",
+            "angry": false,
+            "elapsed": 0,
+            "patienceVisible": false,
+            "currentProduct": "zucchini",
+            "position": {
+              "x": 26.812767813340685,
+              "z": 17.2690157690109
+            },
+            "pathLength": 3,
+            "target": {
+              "id": 13697,
+              "name": "CashierQueuingSlot",
+              "x": 37.74412185183809,
+              "y": 0,
+              "z": 42.74997881781549,
+              "slotIndex": 0,
+              "position": [
+                37.74412185183809,
+                0,
+                -42.74997881781549
+              ],
+              "rotation": [
+                0,
+                -0.000003287459649433082,
+                0,
+                0.9999999999945963
+              ],
+              "scale": [
+                1.0000001844354487,
+                1,
+                1.0000001844354487
+              ]
+            },
+            "basket": [
+              "zucchini",
+              "zucchini"
+            ]
+          }
+        ],
+        "bounds": {
+          "minX": -12,
+          "maxX": 146.45000152587892,
+          "minZ": -66,
+          "maxZ": 167.92488219213635
+        }
+      },
+      "stockout": {
+        "config": {
+          "wait": 3,
+          "patience": 10
+        },
+        "phases": [
+          {
+            "elapsed": 2.8999999999999977,
+            "angry": false,
+            "phase": "browse",
+            "patienceVisible": false
+          },
+          {
+            "elapsed": 3.099999999999997,
+            "angry": false,
+            "phase": "browse",
+            "patienceVisible": true
+          },
+          {
+            "elapsed": 12.900000000000048,
+            "angry": false,
+            "phase": "browse",
+            "patienceVisible": true
+          },
+          {
+            "elapsed": 13.100000000000051,
+            "angry": true,
+            "phase": "exit",
+            "patienceVisible": false
+          }
+        ],
+        "replacement": {
+          "angry": false,
+          "phase": "browse"
+        }
+      },
+      "errors": []
+    }
+  ]
+}

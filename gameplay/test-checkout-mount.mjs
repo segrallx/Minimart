@@ -88,8 +88,8 @@ test(
 );
 
 test(
-  'pickup endpoint and mounted paper box preserve the complete native pose at every heading',
-  /** 覆盖转身、世界高度和非零导航位置，验证接取结束换父后矩阵连续且没有柜台三倍缩放。 */
+  'pickup endpoint and mounted paper box stay centered and level at every heading',
+  /** 覆盖转身与非零导航位置；只修正原始横向偏移，保持其余姿态及接取连续。 */
   () => {
     for (const yaw of [0, 0.37, Math.PI / 2, Math.PI, -2.4]) {
       const root = new Node('scene');
@@ -138,10 +138,19 @@ test(
       renderer.sync(state);
       const visual = renderer.checkoutVisuals.get('cashierA');
       const before = visual.box.worldMatrix.a;
-      const native = sourceMatrix(evidence.stores.level1[0].normalizedMatrix);
-      const expected = Mat4.multiply(new Mat4(), actor.node.worldMatrix, native).a;
+      const original = evidence.stores.level1[0].normalizedMatrix;
 
-      close(before, expected, '取箱终点应等于原完整槽位矩阵');
+      const centeredRows = original.map(
+        /** 清除原矩阵的横向偏移，分别保留原朝向、高度和前伸距离。 */
+        (row, index) => (index === 0 ? [...row.slice(0, 3), 0] : row),
+      );
+
+      const centered = sourceMatrix(centeredRows);
+      const expected = Mat4.multiply(new Mat4(), actor.node.worldMatrix, centered).a;
+      const old = Mat4.multiply(new Mat4(), actor.node.worldMatrix, sourceMatrix(original)).a;
+
+      assert(Math.hypot(before[12] - old[12], before[14] - old[14]) > 0.4);
+      close(before, expected, '取箱终点应在顾客躯干正前方，保持水平');
       checkout.phase = 'payment-wait';
       checkout.timer = 0;
       renderer.sync(state);
@@ -157,10 +166,10 @@ test(
 
       actor.node.setPosition(11, 2, -7);
       actor.node.setRotation(Quat.fromEuler(new Quat(), 0, -35, 0));
-      const followed = Mat4.multiply(new Mat4(), actor.node.worldMatrix, native);
+      const followed = Mat4.multiply(new Mat4(), actor.node.worldMatrix, centered);
       const pivot = Vec3.transformMat4(new Vec3(), new Vec3(), followed);
 
-      close(visual.box.worldMatrix.a, followed.a, '离店转身继续保持原挂点');
+      close(visual.box.worldMatrix.a, followed.a, '离店转身继续保持居中挂点');
 
       close(
         [visual.box.worldPosition.x, visual.box.worldPosition.y, visual.box.worldPosition.z],

@@ -1,0 +1,531 @@
+{
+  "capturedAt": "2026-12-01T03:57:13.078252+00:00",
+  "target": "本机Chrome，十字关",
+  "origin": "http://10.10.129.241:8768/?scene=store13-cross",
+  "hardware": "Apple M5 Pro / ANGLE Metal",
+  "viewport": {
+    "css": [
+      1440,
+      900
+    ],
+    "canvas": [
+      2880,
+      1800
+    ],
+    "dpr": 2
+  },
+  "fixture": "新浏览器独立配置；明确通过测试注资及真实解锁API准备24个设施/14角色营业场景；数据不写入用户浏览器或DP5。移动测试保留最后换店地贴未建，真实键盘输入往返。",
+  "cpuComparison": {
+    "sampleSeconds": 15,
+    "beforeMainUpdateMeanMs": 3.0735555563370385,
+    "afterMainUpdateMeanMs": 1.3534444436762068,
+    "reductionPercent": 55.96486157910232,
+    "before": [
+      {
+        "scene": "store13-cross",
+        "mode": "opening",
+        "frames": 900,
+        "fps": 60.002800130672725,
+        "frameMs": {
+          "p50": 16.69999999999891,
+          "p95": 16.700000000000728,
+          "p99": 16.80000000000109,
+          "max": 16.80000000000109
+        },
+        "over25ms": 0,
+        "over50ms": 0,
+        "longTasks": [],
+        "meters": {
+          "simulation": {
+            "calls": 901,
+            "total": 137.2999997138977,
+            "max": 0.5999999642372131
+          },
+          "propRenderer": {
+            "calls": 901,
+            "total": 11.500000655651093,
+            "max": 0.20000004768371582
+          },
+          "staticRenderer": {
+            "calls": 901,
+            "total": 84.09999990463257,
+            "max": 0.30000001192092896
+          },
+          "stockRenderer": {
+            "calls": 901,
+            "total": 15.900000214576721,
+            "max": 0.19999998807907104
+          },
+          "actorRenderer": {
+            "calls": 901,
+            "total": 69.1000000834465,
+            "max": 0.30000001192092896
+          },
+          "interactionRenderer": {
+            "calls": 901,
+            "total": 0.6999999284744263,
+            "max": 0.10000002384185791
+          },
+          "checkoutRenderer": {
+            "calls": 901,
+            "total": 3.399999976158142,
+            "max": 0.10000002384185791
+          },
+          "cashRenderer": {
+            "calls": 901,
+            "total": 1.1999998092651367,
+            "max": 0.10000002384185791
+          },
+          "markerRenderer": {
+            "calls": 901,
+            "total": 156.09999990463257,
+            "max": 2.700000047683716
+          },
+          "hud": {
+            "calls": 901,
+            "total": 241.30000030994415,
+            "max": 2.699999988079071
+          },
+          "MiniMart.update": {
+            "calls": 901,
+            "total": 788.9000005126,
+            "max": 3.699999988079071
+          },
+          "labels": {
+            "calls": 901,
+            "total": 166.6000007390976,
+            "max": 0.5
+          },
+          "MiniMart.lateUpdate": {
+            "calls": 901,
+            "total": 180.3000007867813,
+            "max": 0.5
+          },
+          "save": {
+            "calls": 4,
+            "total": 5.400000035762787,
+            "max": 2.400000035762787
+          }
+        },
+        "heap": 117394463,
+        "canvas": {
+          "width": 2880,
+          "height": 1800
+        },
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+        "actors": 1,
+        "activeStations": 0,
+        "openPads": 0,
+        "props": 16,
+        "errors": []
+      },
+      {
+        "scene": "store13-cross",
+        "mode": "operating",
+        "frames": 899,
+        "fps": 59.80256505774041,
+        "frameMs": {
+          "p50": 16.69999999999709,
+          "p95": 16.799999999995634,
+          "p99": 16.80000000000291,
+          "max": 33.400000000001455
+        },
+        "over25ms": 3,
+        "over50ms": 0,
+        "longTasks": [],
+        "meters": {
+          "simulation": {
+            "calls": 900,
+            "total": 387.900000333786,
+            "max": 7.400000035762787
+          },
+          "propRenderer": {
+            "calls": 900,
+            "total": 366.39999920129776,
+            "max": 3.899999976158142
+          },
+          "staticRenderer": {
+            "calls": 900,
+            "total": 255.40000092983246,
+            "max": 2.400000035762787
+          },
+          "stockRenderer": {
+            "calls": 900,
+            "total": 174.39999932050705,
+            "max": 2
+          },
+          "actorRenderer": {
+            "calls": 900,
+            "total": 801.2999997138977,
+            "max": 4.5
+          },
+          "interactionRenderer": {
+            "calls": 900,
+            "total": 31.00000035762787,
+            "max": 0.30000001192092896
+          },
+          "checkoutRenderer": {
+            "calls": 900,
+            "total": 44.899999380111694,
+            "max": 3
+          },
+          "cashRenderer": {
+            "calls": 900,
+            "total": 23.30000066757202,
+            "max": 1.899999976158142
+          },
+          "markerRenderer": {
+            "calls": 900,
+            "total": 175.700000166893,
+            "max": 1.5
+          },
+          "hud": {
+            "calls": 900,
+            "total": 270.900000333786,
+            "max": 1.5
+          },
+          "MiniMart.update": {
+            "calls": 900,
+            "total": 2766.200000703335,
+            "max": 11.099999964237213
+          },
+          "labels": {
+            "calls": 900,
+            "total": 308.799999833107,
+            "max": 1.7000000476837158
+          },
+          "MiniMart.lateUpdate": {
+            "calls": 900,
+            "total": 320.79999989271164,
+            "max": 1.7000000476837158
+          },
+          "save": {
+            "calls": 4,
+            "total": 5.199999988079071,
+            "max": 1.5
+          }
+        },
+        "heap": 138844797,
+        "canvas": {
+          "width": 2880,
+          "height": 1800
+        },
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+        "actors": 14,
+        "activeStations": 24,
+        "openPads": 27,
+        "props": 16,
+        "errors": []
+      }
+    ],
+    "after": [
+      {
+        "scene": "store13-cross",
+        "mode": "opening",
+        "frames": 899,
+        "fps": 60.002536258484774,
+        "frameMs": {
+          "p50": 16.69999999999891,
+          "p95": 16.700000000000728,
+          "p99": 16.80000000000109,
+          "max": 16.80000000000291
+        },
+        "over25ms": 0,
+        "over50ms": 0,
+        "longTasks": [],
+        "meters": {
+          "simulation": {
+            "calls": 898,
+            "total": 139.40000081062317,
+            "max": 0.30000001192092896
+          },
+          "propRenderer": {
+            "calls": 898,
+            "total": 12.199999630451202,
+            "max": 0.10000002384185791
+          },
+          "staticRenderer": {
+            "calls": 898,
+            "total": 71.79999929666519,
+            "max": 0.2999999523162842
+          },
+          "stockRenderer": {
+            "calls": 898,
+            "total": 16.79999977350235,
+            "max": 0.10000002384185791
+          },
+          "actorRenderer": {
+            "calls": 898,
+            "total": 61.90000092983246,
+            "max": 0.20000004768371582
+          },
+          "interactionRenderer": {
+            "calls": 898,
+            "total": 0.5999999642372131,
+            "max": 0.10000002384185791
+          },
+          "checkoutRenderer": {
+            "calls": 898,
+            "total": 2.5000001788139343,
+            "max": 0.10000002384185791
+          },
+          "cashRenderer": {
+            "calls": 898,
+            "total": 1.5000001192092896,
+            "max": 0.10000002384185791
+          },
+          "markerRenderer": {
+            "calls": 898,
+            "total": 173.8999987244606,
+            "max": 0.5
+          },
+          "hud": {
+            "calls": 898,
+            "total": 236.3000014424324,
+            "max": 0.6000000238418579
+          },
+          "MiniMart.update": {
+            "calls": 898,
+            "total": 771.9000006318092,
+            "max": 3.300000011920929
+          },
+          "labels": {
+            "calls": 898,
+            "total": 186.89999955892563,
+            "max": 0.5
+          },
+          "MiniMart.lateUpdate": {
+            "calls": 898,
+            "total": 188.59999960660934,
+            "max": 0.5
+          },
+          "save": {
+            "calls": 4,
+            "total": 6.299999952316284,
+            "max": 2.199999988079071
+          }
+        },
+        "heap": 86457638,
+        "canvas": {
+          "width": 2880,
+          "height": 1800
+        },
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+        "actors": 1,
+        "activeStations": 0,
+        "openPads": 0,
+        "props": 16,
+        "errors": []
+      },
+      {
+        "scene": "store13-cross",
+        "mode": "operating",
+        "frames": 900,
+        "fps": 59.93566904855455,
+        "frameMs": {
+          "p50": 16.69999999999709,
+          "p95": 16.799999999995634,
+          "p99": 16.80000000000291,
+          "max": 33.29999999999927
+        },
+        "over25ms": 1,
+        "over50ms": 0,
+        "longTasks": [],
+        "meters": {
+          "simulation": {
+            "calls": 900,
+            "total": 194.10000103712082,
+            "max": 3.599999964237213
+          },
+          "propRenderer": {
+            "calls": 900,
+            "total": 106.30000013113022,
+            "max": 0.3999999761581421
+          },
+          "staticRenderer": {
+            "calls": 900,
+            "total": 124.2999997138977,
+            "max": 0.30000001192092896
+          },
+          "stockRenderer": {
+            "calls": 900,
+            "total": 27.099999845027924,
+            "max": 0.30000001192092896
+          },
+          "actorRenderer": {
+            "calls": 900,
+            "total": 391.89999997615814,
+            "max": 1.100000023841858
+          },
+          "interactionRenderer": {
+            "calls": 900,
+            "total": 12.20000034570694,
+            "max": 0.20000004768371582
+          },
+          "checkoutRenderer": {
+            "calls": 900,
+            "total": 20.600000023841858,
+            "max": 1.899999976158142
+          },
+          "cashRenderer": {
+            "calls": 900,
+            "total": 9.59999966621399,
+            "max": 1.100000023841858
+          },
+          "markerRenderer": {
+            "calls": 900,
+            "total": 89.29999989271164,
+            "max": 0.30000001192092896
+          },
+          "hud": {
+            "calls": 900,
+            "total": 134.89999932050705,
+            "max": 0.30000001192092896
+          },
+          "MiniMart.update": {
+            "calls": 900,
+            "total": 1218.0999993085861,
+            "max": 5.400000035762787
+          },
+          "labels": {
+            "calls": 900,
+            "total": 158.09999990463257,
+            "max": 0.40000003576278687
+          },
+          "MiniMart.lateUpdate": {
+            "calls": 900,
+            "total": 159.299999833107,
+            "max": 0.40000003576278687
+          },
+          "save": {
+            "calls": 4,
+            "total": 3.700000047683716,
+            "max": 1.100000023841858
+          }
+        },
+        "heap": 73721060,
+        "canvas": {
+          "width": 2880,
+          "height": 1800
+        },
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+        "actors": 14,
+        "activeStations": 24,
+        "openPads": 27,
+        "props": 16,
+        "errors": []
+      }
+    ]
+  },
+  "movement": [
+    {
+      "tag": "move-final-1",
+      "lane": {
+        "x": 24,
+        "z": -54,
+        "span": 32
+      },
+      "frames": 481,
+      "fps": 60.00225008437817,
+      "frameMs": {
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.80000000000109,
+        "max": 16.80000000000109
+      },
+      "over25ms": 0,
+      "over50ms": 0,
+      "cameraOffsetMax": 0,
+      "screenRange": {
+        "x": 1.1368683772161603e-12,
+        "y": 1.8189894035458565e-12
+      },
+      "speedRange": {
+        "min": 21.622754474601486,
+        "max": 23.826347321806278
+      },
+      "errors": [],
+      "engineSkippedFrames": 0,
+      "engineUpdates": 480,
+      "displayIntervals": 480
+    },
+    {
+      "tag": "move-final-2",
+      "lane": {
+        "x": 24,
+        "z": -54,
+        "span": 32
+      },
+      "frames": 482,
+      "fps": 60.00199590838781,
+      "frameMs": {
+        "p50": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000109,
+        "max": 16.80000000000109
+      },
+      "over25ms": 0,
+      "over50ms": 0,
+      "cameraOffsetMax": 0,
+      "screenRange": {
+        "x": 1.1368683772161603e-12,
+        "y": 1.5916157281026244e-12
+      },
+      "speedRange": {
+        "min": 0,
+        "max": 29.096385542169433
+      },
+      "errors": [],
+      "engineSkippedFrames": 0,
+      "engineUpdates": 481,
+      "displayIntervals": 481
+    },
+    {
+      "tag": "move-final-interior",
+      "lane": {
+        "x": 36,
+        "z": 18,
+        "span": 32
+      },
+      "frames": 484,
+      "fps": 60.00223610817794,
+      "frameMs": {
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "max": 16.80000000000109
+      },
+      "over25ms": 0,
+      "over50ms": 0,
+      "cameraOffsetMax": 0,
+      "screenRange": {
+        "x": 1.1368683772161603e-12,
+        "y": 1.4779288903810084e-12
+      },
+      "speedRange": {
+        "min": 21.614457864358833,
+        "max": 24.385542201708027
+      },
+      "errors": [],
+      "engineSkippedFrames": 0,
+      "engineUpdates": 483,
+      "displayIntervals": 483
+    }
+  ],
+  "tests": {
+    "broadRegressionPassed": 414,
+    "finalFocusedPassed": 39,
+    "exclusions": [
+      "已知耗时过长的大店自然通关",
+      "既有fullscreen测试VM缺navigator",
+      "既有unlock-editor-runtime新增场景full-run旧预期"
+    ],
+    "fullVerifyClaimed": false
+  },
+  "dp5": {
+    "changed": false,
+    "release": "20261201T032751Z-744c1631c918"
+  },
+  "rawEvidence": ".perf-runs/（本机忽略目录，含隔离Chrome配置、cpuprofile及逐帧轨迹）",
+  "boundary": "帧率数字不是移动稳定性的完整指标；本轮检查引擎更新与显示帧一致性。保持名义60fps并容忍刷新率/时间戳微小误差。高刷和后台恢复另有确定性测试；未实测物理120/144Hz显示器。Web限帧修正由finish_web.py应用，只对标准构建生效，Creator源码预览仍用原引擎。"
+}

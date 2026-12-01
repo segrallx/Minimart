@@ -1,0 +1,39 @@
+{
+  "capturedAt": "2026-12-01T04:32:40.978567+00:00",
+  "trigger": "普通首店重置后，已建收银台和番茄货架，剩3元并引导建番茄田",
+  "issues": [
+    "只读event.key漏掉中文输入法Process的物理WASD键位",
+    "原教程镜头清空按住键，若无系统重复keydown则锁控结束后不恢复"
+  ],
+  "fixes": [
+    "优先KeyboardEvent.code，保留key回退；输入框、菜单与系统组合键受保护",
+    "镜头暂停只抑制方向输出，保留按下/松开配对；结束恢复仍按住的键，失焦或菜单仍清空"
+  ],
+  "testsPassed": 59,
+  "localDirectionChecksPassed": 8,
+  "localHeldResumeDistance": 5.73159999972582,
+  "formatTypeCommentsPassed": true,
+  "archiveSha256": "c9bf7d55b1b5179d36c25e8cf8465574653ed55b193028e59058a9efab9b8838",
+  "files": 890,
+  "archiveReceivedByDP5Sha256Verified": true,
+  "published": true,
+  "currentDP5Release": "20261201T043125Z-c9bf7d55b1b5",
+  "temporaryTransferEndpointRemoved": true,
+  "previousDP5Release": "20261201T035936Z-d50c5f04b234",
+  "dp5DirectionChecksPassed": 8,
+  "dp5ResetMoney": 0,
+  "dp5ResetUnlockedStages": [],
+  "dp5HeldResumeDistance": 5.740799999177459,
+  "dp5CameraLockedMovementDistance": 0,
+  "dp5ReleasedAxis": {
+    "x": 0,
+    "z": 0
+  },
+  "dp5BrowserErrors": [],
+  "dp5HttpFilesVerified": 890,
+  "dp5HttpMismatches": 0,
+  "dp5GzipFilesVerified": 484,
+  "dp5GzipRawBytes": 95330883,
+  "dp5GzipTransferBytes": 19839435,
+  "dp5StableUrl": "http://10.10.128.109:8787/?scene=store01-classic"
+}

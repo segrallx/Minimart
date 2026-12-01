@@ -1,6 +1,7 @@
 """打包、校验和发布静态网页。每个项目有独立入口和不可变版本。"""
 
 import argparse
+import gzip
 import hashlib
 import html
 import json
@@ -8,6 +9,7 @@ import mimetypes
 import os
 import re
 import shutil
+import sys
 import tempfile
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -18,6 +20,9 @@ from urllib.request import urlopen
 from zipfile import ZIP_DEFLATED, ZipFile
 
 MANIFEST = ".dp5-manifest.json"
+HTTP_CACHE = ".dp5-http"
+GZIP_SUFFIXES = {".html", ".css", ".js", ".mjs", ".json", ".wasm", ".bin", ".svg"}
+CACHE_VERSIONED = "private, max-age=31536000, immutable"
 MAX_BYTES = 1024**3
 SLUG = r"[a-z0-9][a-z0-9-]{0,49}"
 RELEASE = r"[0-9]{8}T[0-9]{6}Z-[0-9a-f]{12}"
@@ -27,6 +32,7 @@ MIME = {
     ".js": "application/javascript",
     ".mjs": "application/javascript",
     ".json": "application/json",
+    ".webmanifest": "application/manifest+json",
     ".wasm": "application/wasm",
 }
 
@@ -36,6 +42,7 @@ def digest(path):
     sha = hashlib.sha256()
 
     with path.open("rb") as stream:
+        # 每次只拉取固定大小的块，遇到空字节串结束。
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             sha.update(block)
 
@@ -169,6 +176,7 @@ def check(url, name, expected):
         actual = response.headers.get_content_type()
         sha = hashlib.sha256()
 
+        # 逐块读取 HTTP 内容，避免大资源占用整段内存。
         for block in iter(lambda: response.read(1024 * 1024), b""):
             sha.update(block)
 
@@ -179,10 +187,38 @@ def check(url, name, expected):
             raise ValueError(f"HTTP hash mismatch: {name}")
 
 
-def marker(release):
-    """生成不缓存的稳定入口，跳转时保留场景参数和锚点。"""
+def marker(release, home_screen=False):
+    """生成固定入口及可选 iPhone 安装页，独立窗口打开时跳转到当前版本。"""
     url = f"releases/{release}/"
     link = html.escape(url)
+
+    if home_screen:
+        return (
+            '<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
+            "<title>My Mini Mart</title>"
+            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+            '<meta name="apple-mobile-web-app-capable" content="yes">'
+            '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
+            f'<link rel="manifest" href="{link}app.webmanifest">'
+            "<script>/* 普通链接直接开游戏；仅 Safari 安装页保留分享入口。 */"
+            f'const release = "{url}";'
+            "const query = new URLSearchParams(location.search);"
+            'const installing = query.get("home") === "1";query.delete("home");'
+            "const suffix = query.toString();"
+            'const game = release + (suffix ? "?" + suffix : "") + location.hash;'
+            'if (!installing || navigator.standalone || matchMedia("(display-mode: standalone)").matches)'
+            "location.replace(game);</script>"
+            "<style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;"
+            "place-items:center;color:#244b31;background:#e8f0d7;font:17px/1.5 system-ui,sans-serif;"
+            "padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) "
+            "max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}"
+            "main{max-width:420px}a{display:inline-block;padding:12px 16px;background:#244b31;"
+            "color:white;border-radius:8px;text-decoration:none}</style>"
+            "<main><h1>My Mini Mart</h1><p>在 iPhone Safari 点「分享」→「添加到主屏幕」。</p>"
+            "<p>如有「作为网页 App 打开」选项，请打开。之后从主屏幕图标进入最新版。</p>"
+            f'<a id="game-link" href="{link}">先在 Safari 游玩</a></main>'
+            '<script>document.getElementById("game-link").href = game;</script></html>'
+        ).encode("utf-8")
 
     return (
         '<!doctype html><meta charset="utf-8"><title>Preview</title>'
@@ -194,7 +230,8 @@ def marker(release):
 def activate(site_dir, url, release):
     """切换稳定入口；入口 HTTP 校验失败时恢复原文件。"""
     entry = site_dir / "index.html"
-    content = marker(release)
+    manifest = site_dir / "releases" / release / "app.webmanifest"
+    content = marker(release, home_screen=manifest.is_file())
     old = entry.read_bytes() if entry.exists() else None
 
     with tempfile.TemporaryDirectory(dir=site_dir.parent.parent) as tmp:
@@ -212,6 +249,88 @@ def activate(site_dir, url, release):
                 os.replace(draft, entry)
 
             raise
+
+
+def gzip_release(root):
+    """为可有效压缩的静态文件生成私有副本，保留原始发布文件和校验值。"""
+    count = raw = compressed = 0
+
+    for asset in sorted(root.rglob("*")):
+        relative = asset.relative_to(root)
+
+        if HTTP_CACHE in relative.parts or asset.is_symlink() or not asset.is_file():
+            continue
+
+        if asset.suffix.lower() not in GZIP_SUFFIXES or asset.stat().st_size < 1024:
+            continue
+
+        sidecar = root / HTTP_CACHE / relative.with_name(relative.name + ".gz")
+        sidecar.parent.mkdir(parents=True, exist_ok=True)
+        size = asset.stat().st_size
+
+        with tempfile.TemporaryDirectory(dir=sidecar.parent) as tmp:
+            draft = Path(tmp) / "asset.gz"
+
+            with asset.open("rb") as source, draft.open("wb") as output:
+                with gzip.GzipFile(
+                    filename="", mode="wb", fileobj=output, compresslevel=9, mtime=0
+                ) as dest:
+                    shutil.copyfileobj(source, dest)
+
+            packed = draft.stat().st_size
+
+            if packed * 100 >= size * 95:
+                sidecar.unlink(missing_ok=True)
+                continue
+
+            # 当前线上旧副本已经校验；只有更小时才原子替换，访问中的文件保持原样。
+            existing = sidecar.stat().st_size if sidecar.is_file() else size
+
+            if packed >= existing:
+                packed = existing
+            else:
+                try:
+                    os.replace(draft, sidecar)
+                except PermissionError:
+                    if not sidecar.is_file():
+                        raise
+
+                    packed = existing
+
+        count += 1
+        raw += size
+        compressed += packed
+
+    return dict(compressed_files=count, original_bytes=raw, gzip_bytes=compressed)
+
+
+def gzip_allowed(header):
+    """尊重浏览器对 gzip 的权重；未声明或明确 q=0 时仍返回原文件。"""
+    qualities = {}
+
+    for segment in header.lower().split(","):
+        name, _, options = segment.strip().partition(";")
+        q = re.search(r"(?:^|;)\s*q\s*=\s*([0-9.]+)\s*(?:;|$)", options)
+
+        try:
+            qualities[name.strip()] = float(q.group(1)) if q else 1
+        except ValueError:
+            qualities[name.strip()] = 0
+
+    return qualities.get("gzip", qualities.get("*", 0)) > 0
+
+
+def compress(args):
+    """为指定的现存版本补做 HTTP 压缩，不切换版本、也不修改原文件。"""
+    if not re.fullmatch(RELEASE, args.release):
+        raise ValueError("Invalid release ID")
+
+    root = args.root.resolve(strict=True) / args.site / "releases" / args.release
+
+    if not (root / "index.html").is_file() or root.resolve() != root:
+        raise ValueError("Release not found in this site")
+
+    print(json.dumps(gzip_release(root)))
 
 
 def publish(args):
@@ -238,6 +357,7 @@ def publish(args):
         stage = Path(tmp) / "build"
         stage.mkdir()
         manifest = unpack(path, stage, args.site)
+        gzip_release(stage)
         stage.rename(releases / release)
 
     for name in manifest["required"]:
@@ -269,16 +389,72 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, **MIME}
 
+    def log_message(self, format, *args):
+        """无控制台的 Windows 后台进程没有标准错误流，不因日志中断 HTTP 响应。"""
+        if sys.stderr is not None:
+            super().log_message(format, *args)
+
     def list_directory(self, _path):
         """不允许浏览预览目录清单。"""
         self.send_error(404)
         return None
 
-    def end_headers(self):
-        """禁止缓存稳定入口，避免继续看见旧版本。"""
-        if "/releases/" not in self.path.partition("?")[0]:
-            self.send_header("Cache-Control", "no-store")
+    def send_head(self):
+        """为版本目录协商压缩副本，保持原 URL、类型和未压缩协商回退。"""
+        root = Path(self.directory)
+        source = Path(self.translate_path(self.path))
+        relative = source.relative_to(root)
 
+        if HTTP_CACHE in (part.casefold() for part in relative.parts):
+            self.send_error(404)
+            return None
+
+        self.version_asset = False
+        self.negotiated_asset = False
+
+        if source.is_dir() and self.path.partition("?")[0].endswith("/"):
+            source /= "index.html"
+            relative = source.relative_to(root)
+
+        parts = relative.parts
+
+        for i, part in enumerate(parts[:-1]):
+            if part == "releases" and re.fullmatch(RELEASE, parts[i + 1]):
+                self.version_asset = source.is_file()
+                self.negotiated_asset = (
+                    self.version_asset and source.suffix.lower() in GZIP_SUFFIXES
+                )
+                break
+        else:
+            return super().send_head()
+
+        if not self.negotiated_asset or not gzip_allowed(self.headers.get("Accept-Encoding", "")):
+            return super().send_head()
+
+        release_root = root.joinpath(*parts[: i + 2])
+        asset_relative = source.relative_to(release_root)
+        sidecar = release_root / HTTP_CACHE / asset_relative.with_name(asset_relative.name + ".gz")
+
+        try:
+            stream = sidecar.open("rb")
+        except OSError:
+            return super().send_head()
+
+        self.send_response(200)
+        self.send_header("Content-Type", self.guess_type(str(source)))
+        self.send_header("Content-Encoding", "gzip")
+        self.send_header("Content-Length", str(os.fstat(stream.fileno()).st_size))
+        self.end_headers()
+        return stream
+
+    def end_headers(self):
+        """稳定入口禁止缓存；已经发布的版本资源不变，允许浏览器复用。"""
+        if getattr(self, "negotiated_asset", False):
+            self.send_header("Vary", "Accept-Encoding")
+
+        cache = CACHE_VERSIONED if getattr(self, "version_asset", False) else "no-store"
+
+        self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
         super().end_headers()
 
@@ -313,11 +489,12 @@ def main():
     package.add_argument("--require", action="append", default=[])
     package.add_argument("--cocos", action="store_true")
 
-    for action in ("publish", "rollback"):
+    for action in ("publish", "rollback", "compress"):
         command = commands.add_parser(action)
         command.add_argument("--site", type=site_slug, required=True)
         command.add_argument("--root", type=Path, required=True)
-        command.add_argument("--base-url", required=True)
+        if action != "compress":
+            command.add_argument("--base-url", required=True)
 
         if action == "publish":
             command.add_argument("--archive", type=Path, required=True)

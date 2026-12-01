@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-12-01T02:48:13.455Z",
+  "entrypoints": [
+    "http://10.10.129.241:8768/?scene=store03-portrait",
+    "http://10.10.129.241:8768/?scene=store13-cross"
+  ],
+  "build": "Creator web-desktop successful; full HTML/scripts/resources served locally",
+  "bundleSHA256": "67f37078aa74acda0c15f9b749a5eff21e7ac8101e0efc62e4c9bb5607da3e68",
+  "checks": {
+    "format": "passed",
+    "pythonFormat": "passed",
+    "chineseComments": "passed",
+    "types": "passed",
+    "targetedNode": {
+      "passed": 74,
+      "failed": 0
+    },
+    "python": {
+      "passed": 8,
+      "failed": 0
+    },
+    "browserCheckout": "both stores walked from original external spawn, queued in native slot 0, no anger, completed payment; zero browser errors",
+    "browserReset": "390x844 and 844x390: cancel at either step preserves progress; two confirmations clear current save and history then reload same store; other store preserved",
+    "browserAnimations": "all 19/16 native animators bound, working vertices move, full stock stops; zero errors"
+  },
+  "evidence": [
+    "fidelity-audit/editor/reference-original-browser-20261201.json",
+    "fidelity-audit/editor/reset-http-final-20261201.json",
+    "fidelity-audit/editor/reference-customer-legacy-final-browser-20261201.json",
+    "fidelity-audit/reference-stores/prop-animation-http-final-20261201.json",
+    "fidelity-audit/editor/reference-original-rules-editor-20261201.json"
+  ],
+  "fullSuite": "Not completed: stopped existing BigStore1 long natural-playthrough after checkpoint gameSeconds=20000.05; no full-suite pass claimed",
+  "dp5": "Not deployed; waiting for user local validation",
+  "remaining": "RemoteConfig live overrides, special Car/Thief gameplay and exact particle/shader/vertex blend/TMP effects remain bounded in the native audit; no claim of complete frame-by-frame identity"
+}

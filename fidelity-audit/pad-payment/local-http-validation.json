@@ -1,0 +1,218 @@
+{
+  "capturedAt": "2026-12-01T03:16:44.559Z",
+  "origin": "http://127.0.0.1:8768",
+  "checks": [
+    {
+      "scene": "store03-portrait",
+      "initial": {
+        "id": "Mat_Activate_CashierDesk",
+        "cost": 140,
+        "wallet": 140,
+        "flight": 0.45
+      },
+      "result": {
+        "id": "Mat_Activate_CashierDesk",
+        "cost": 140,
+        "start": 0.5330999999642374,
+        "wall": 4596.099999964237,
+        "events": [
+          {
+            "time": 0.9327999999523162,
+            "amount": 7,
+            "paid": 7,
+            "cost": 140
+          },
+          {
+            "time": 1.033199999988079,
+            "amount": 13,
+            "paid": 20,
+            "cost": 140
+          },
+          {
+            "time": 1.117199999988079,
+            "amount": 18,
+            "paid": 38,
+            "cost": 140
+          },
+          {
+            "time": 1.199599999964237,
+            "amount": 23,
+            "paid": 61,
+            "cost": 140
+          },
+          {
+            "time": 1.2831999999880785,
+            "amount": 28,
+            "paid": 89,
+            "cost": 140
+          },
+          {
+            "time": 1.3661999999880785,
+            "amount": 33,
+            "paid": 122,
+            "cost": 140
+          },
+          {
+            "time": 1.4333999999761573,
+            "amount": 18,
+            "paid": 140,
+            "cost": 140
+          }
+        ],
+        "completed": {
+          "time": 1.8833999999761564,
+          "wall": 5943.399999976158
+        },
+        "seconds": 1.350300000011919,
+        "wallSeconds": 1.3473000000119209,
+        "money": 0,
+        "paid": 140,
+        "spent": 140,
+        "pending": 0
+      },
+      "errors": []
+    },
+    {
+      "scene": "store13-cross",
+      "initial": {
+        "id": "build-CashierDesk",
+        "cost": 3200,
+        "wallet": 3200,
+        "flight": 0.45
+      },
+      "result": {
+        "id": "build-CashierDesk",
+        "cost": 3200,
+        "start": 0.5167999999523164,
+        "wall": 4802.799999952316,
+        "events": [
+          {
+            "time": 0.8999999999999999,
+            "amount": 25,
+            "paid": 25,
+            "cost": 3200
+          },
+          {
+            "time": 0.9999999999999998,
+            "amount": 49,
+            "paid": 74,
+            "cost": 3200
+          },
+          {
+            "time": 1.083299999952316,
+            "amount": 69,
+            "paid": 143,
+            "cost": 3200
+          },
+          {
+            "time": 1.166599999964237,
+            "amount": 89,
+            "paid": 232,
+            "cost": 3200
+          },
+          {
+            "time": 1.2498999999761575,
+            "amount": 109,
+            "paid": 341,
+            "cost": 3200
+          },
+          {
+            "time": 1.3331999999880784,
+            "amount": 129,
+            "paid": 470,
+            "cost": 3200
+          },
+          {
+            "time": 1.3998999999761574,
+            "amount": 141,
+            "paid": 611,
+            "cost": 3200
+          },
+          {
+            "time": 1.4665999999642365,
+            "amount": 157,
+            "paid": 768,
+            "cost": 3200
+          },
+          {
+            "time": 1.5332999999523156,
+            "amount": 173,
+            "paid": 941,
+            "cost": 3200
+          },
+          {
+            "time": 1.5999999999999992,
+            "amount": 189,
+            "paid": 1130,
+            "cost": 3200
+          },
+          {
+            "time": 1.666699999988078,
+            "amount": 205,
+            "paid": 1335,
+            "cost": 3200
+          },
+          {
+            "time": 1.733399999976157,
+            "amount": 221,
+            "paid": 1556,
+            "cost": 3200
+          },
+          {
+            "time": 1.7999999999999987,
+            "amount": 237,
+            "paid": 1793,
+            "cost": 3200
+          },
+          {
+            "time": 1.8499999999999988,
+            "amount": 249,
+            "paid": 2042,
+            "cost": 3200
+          },
+          {
+            "time": 1.8998999999761568,
+            "amount": 261,
+            "paid": 2303,
+            "cost": 3200
+          },
+          {
+            "time": 1.9500999999642357,
+            "amount": 273,
+            "paid": 2576,
+            "cost": 3200
+          },
+          {
+            "time": 1.9999999999999982,
+            "amount": 285,
+            "paid": 2861,
+            "cost": 3200
+          },
+          {
+            "time": 2.049999999999998,
+            "amount": 297,
+            "paid": 3158,
+            "cost": 3200
+          },
+          {
+            "time": 2.099899999976156,
+            "amount": 42,
+            "paid": 3200,
+            "cost": 3200
+          }
+        ],
+        "completed": {
+          "time": 2.5499999999999967,
+          "wall": 6834.099999964237
+        },
+        "seconds": 2.0332000000476804,
+        "wallSeconds": 2.031300000011921,
+        "money": 0,
+        "paid": 3200,
+        "spent": 3200,
+        "pending": 0
+      },
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,1161 @@
+{
+  "scene": "level18",
+  "sceneSHA256": "0ff70be10342bd7a59e19b4da86ddd377759a2d50b7549525230be77ad64dfe2",
+  "items": [
+    {
+      "stationId": "restored-Plant_Zucchini2",
+      "sourceAnimatorId": 17765,
+      "sourcePath": "PROGRESS MANAGER/Plant_Zucchini2",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Plant_Idle",
+            "speed": 1.0,
+            "loop": false,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "Plant_Work",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Plant_Work",
+          "duration": 1.3333333730697632,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Plant_Idle",
+          "duration": 1.0,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        18069
+      ]
+    },
+    {
+      "stationId": "restored-Plant_Zucchini4",
+      "sourceAnimatorId": 17766,
+      "sourcePath": "PROGRESS MANAGER/Plant_Zucchini4",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Plant_Idle",
+            "speed": 1.0,
+            "loop": false,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "Plant_Work",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Plant_Work",
+          "duration": 1.3333333730697632,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Plant_Idle",
+          "duration": 1.0,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        18070
+      ]
+    },
+    {
+      "stationId": "restored-Plant_Zucchini3",
+      "sourceAnimatorId": 17767,
+      "sourcePath": "PROGRESS MANAGER/Plant_Zucchini3",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Plant_Idle",
+            "speed": 1.0,
+            "loop": false,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "Plant_Work",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Plant_Work",
+          "duration": 1.3333333730697632,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Plant_Idle",
+          "duration": 1.0,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        18068
+      ]
+    },
+    {
+      "stationId": "restored-Plant_Zucchini",
+      "sourceAnimatorId": 17775,
+      "sourcePath": "PROGRESS MANAGER/Plant_Zucchini",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Plant_Idle",
+            "speed": 1.0,
+            "loop": false,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "Plant_Work",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Plant_Work",
+          "duration": 1.3333333730697632,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Plant_Idle",
+          "duration": 1.0,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        18071
+      ]
+    },
+    {
+      "stationId": "restored-Machine_FruitPresser_OliveOil",
+      "sourceAnimatorId": 17822,
+      "sourcePath": "PROGRESS MANAGER/Machine_FruitPresser_OliveOil",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "CoffeeGrinder_Idle",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "CoffeeGrinder_Work",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.875,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "CoffeeGrinder_Work",
+          "duration": 2.0,
+          "matchedTracks": 12,
+          "totalTracks": 12,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "CoffeeGrinder_Idle",
+          "duration": 1.0,
+          "matchedTracks": 12,
+          "totalTracks": 12,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        18084
+      ]
+    },
+    {
+      "stationId": "restored-Tree_Olive2",
+      "sourceAnimatorId": 17868,
+      "sourcePath": "PROGRESS MANAGER/Tree_Olive2",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Tree_Idle",
+            "speed": 1.0,
+            "loop": false,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "Tree_Work",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": true,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Tree_Work",
+          "duration": 2.0,
+          "matchedTracks": 15,
+          "totalTracks": 15,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Tree_Idle",
+          "duration": 1.0,
+          "matchedTracks": 15,
+          "totalTracks": 15,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        18102
+      ]
+    },
+    {
+      "stationId": "restored-Tree_Olive3",
+      "sourceAnimatorId": 17869,
+      "sourcePath": "PROGRESS MANAGER/Tree_Olive3",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Tree_Idle",
+            "speed": 1.0,
+            "loop": false,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "Tree_Work",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": true,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Tree_Work",
+          "duration": 2.0,
+          "matchedTracks": 15,
+          "totalTracks": 15,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Tree_Idle",
+          "duration": 1.0,
+          "matchedTracks": 15,
+          "totalTracks": 15,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        18103
+      ]
+    },
+    {
+      "stationId": "restored-Animal_Goat_Cheese2",
+      "sourceAnimatorId": 17873,
+      "sourcePath": "PROGRESS MANAGER/Animal_Goat_Cheese2",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Goat_Idle",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": true,
+                "exitTime": 0.9166666865348816,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Eat",
+            "clip": "Goat_Eat",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.9166666865348816,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "New State",
+            "clip": null,
+            "speed": 5.0,
+            "loop": true,
+            "transitions": []
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Goat_Eat",
+          "duration": 4.0,
+          "matchedTracks": 106,
+          "totalTracks": 106,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Goat_Idle",
+          "duration": 1.3333333730697632,
+          "matchedTracks": 106,
+          "totalTracks": 106,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        18065
+      ]
+    },
+    {
+      "stationId": "restored-Animal_Goat_Cheese",
+      "sourceAnimatorId": 17874,
+      "sourcePath": "PROGRESS MANAGER/Animal_Goat_Cheese",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Goat_Idle",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": true,
+                "exitTime": 0.9166666865348816,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Eat",
+            "clip": "Goat_Eat",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.9166666865348816,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "New State",
+            "clip": null,
+            "speed": 5.0,
+            "loop": true,
+            "transitions": []
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Goat_Eat",
+          "duration": 4.0,
+          "matchedTracks": 106,
+          "totalTracks": 106,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Goat_Idle",
+          "duration": 1.3333333730697632,
+          "matchedTracks": 106,
+          "totalTracks": 106,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        18064
+      ]
+    },
+    {
+      "stationId": "restored-Tree_Olive",
+      "sourceAnimatorId": 17880,
+      "sourcePath": "PROGRESS MANAGER/Tree_Olive",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Tree_Idle",
+            "speed": 1.0,
+            "loop": false,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "Tree_Work",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": true,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Tree_Work",
+          "duration": 2.0,
+          "matchedTracks": 15,
+          "totalTracks": 15,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Tree_Idle",
+          "duration": 1.0,
+          "matchedTracks": 15,
+          "totalTracks": 15,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        18036
+      ]
+    },
+    {
+      "stationId": "restored-Plant_Tomato4",
+      "sourceAnimatorId": 17892,
+      "sourcePath": "PROGRESS MANAGER/Plant_Tomato4",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Plant_Idle",
+            "speed": 1.0,
+            "loop": false,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "Plant_Work",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Plant_Work",
+          "duration": 1.3333333730697632,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Plant_Idle",
+          "duration": 1.0,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        17972
+      ]
+    },
+    {
+      "stationId": "restored-Plant_Tomato2",
+      "sourceAnimatorId": 17893,
+      "sourcePath": "PROGRESS MANAGER/Plant_Tomato2",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Plant_Idle",
+            "speed": 1.0,
+            "loop": false,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "Plant_Work",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Plant_Work",
+          "duration": 1.3333333730697632,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Plant_Idle",
+          "duration": 1.0,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        17971
+      ]
+    },
+    {
+      "stationId": "restored-Plant_Tomato3",
+      "sourceAnimatorId": 17894,
+      "sourcePath": "PROGRESS MANAGER/Plant_Tomato3",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Plant_Idle",
+            "speed": 1.0,
+            "loop": false,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "Plant_Work",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Plant_Work",
+          "duration": 1.3333333730697632,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Plant_Idle",
+          "duration": 1.0,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        17970
+      ]
+    },
+    {
+      "stationId": "restored-Plant_Tomato",
+      "sourceAnimatorId": 17895,
+      "sourcePath": "PROGRESS MANAGER/Plant_Tomato",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Plant_Idle",
+            "speed": 1.0,
+            "loop": false,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "Plant_Work",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Plant_Work",
+          "duration": 1.3333333730697632,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Plant_Idle",
+          "duration": 1.0,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        17969
+      ]
+    },
+    {
+      "stationId": "restored-Machine_Blender",
+      "sourceAnimatorId": 17896,
+      "sourcePath": "PROGRESS MANAGER/Machine_Blender",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Machine_Idle",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "Machine_Shake",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.949999988079071,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Machine_Shake",
+          "duration": 2.0,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Machine_Idle",
+          "duration": 1.0,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        18096
+      ]
+    },
+    {
+      "stationId": "restored-Machine_Oven_Ratatouille",
+      "sourceAnimatorId": 17907,
+      "sourcePath": "PROGRESS MANAGER/Machine_Oven_Ratatouille",
+      "nativeAnimator": {
+        "initialState": 0,
+        "states": [
+          {
+            "name": "Idle",
+            "clip": "Machine_Idle",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 1,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Working",
+            "clip": "Machine_Work",
+            "speed": 1.0,
+            "loop": true,
+            "transitions": [
+              {
+                "to": 0,
+                "duration": 0.25,
+                "fixedDuration": true,
+                "hasExitTime": false,
+                "exitTime": 0.75,
+                "conditions": [
+                  {
+                    "parameter": "isInProduction",
+                    "mode": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip": "Machine_Work",
+          "duration": 2.0,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        },
+        {
+          "clip": "Machine_Idle",
+          "duration": 1.0,
+          "matchedTracks": 9,
+          "totalTracks": 9,
+          "unresolvedHashes": []
+        }
+      ],
+      "renderers": [
+        18100
+      ]
+    }
+  ],
+  "boundaries": [
+    "只包含原有效设施根 Animator；未默认开启升级装饰 Animator",
+    "粒子与着色器顶点动画不伪装成骨骼动作",
+    "混合权重沿用现有 PosePlayback 平滑曲线，尚未逐帧比对原 Animator 底层混合权重"
+  ]
+}

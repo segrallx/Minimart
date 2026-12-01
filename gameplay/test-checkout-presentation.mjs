@@ -13,6 +13,7 @@ const json =
 
 const original = json('../cocos-first/assets/resources/mm/characters/checkout.json');
 const body = json('../cocos-first/assets/resources/mm/characters/presentation.json');
+const { Quat } = createRequire(import.meta.url)('./helpers/rendering-harness.cjs');
 
 test(
   [
@@ -162,7 +163,7 @@ class FakeNode {
 
   /** 记录欧拉旋转参数，让渲染器可在无引擎环境下更新朝向。 */
   setRotationFromEuler(...r) {
-    this.rotation = r;
+    this.rotation = Quat.fromEuler(new Quat(), ...r);
   }
 
   /** 记录四元数旋转，保留渲染器传入的姿态供测试检查。 */
@@ -279,6 +280,7 @@ test(
       () => {
         actor.node.setPosition(c.x, 0, -c.z);
         actor.yaw = c.yaw;
+        actor.node.setRotationFromEuler(0, 180 - (c.yaw * 180) / Math.PI, 0);
         view.syncCheckouts(game.state);
       };
 
@@ -332,14 +334,15 @@ test(
 
     assert.strictEqual(box.parent, view.root);
     tick(0.25);
-    const target = view.actorPoint(actor, body.anchors.customer.box.position);
+    const centered = [0, ...body.anchors.customer.box.position.slice(1)];
+    const target = view.actorPoint(actor, centered);
 
     assert(Math.abs(box.position[1] - (target[1] + 3)) < 1e-5);
     tick(0.25);
     assert.equal(station.checkout.phase, 'payment-wait');
     assert.strictEqual(box.parent, actor.node);
     assert.strictEqual(actor.package, box);
-    assert.deepEqual(box.position, body.anchors.customer.box.position);
+    assert.deepEqual(box.position, centered);
     tick(0.5);
     assert.equal(station.checkout.phase, 'cash-flight');
     assert.equal(view.cashFlightNotes.length, 8);

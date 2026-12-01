@@ -1,0 +1,850 @@
+{
+  "sourceScene": "Store_13 / level18",
+  "queueRule": {
+    "nativeAwake": "CashierController.Awake 0x206e2e8..0x206e348",
+    "nativeSelection": "CashierController.GetQueueSlot 0x206f238..0x206f2bc",
+    "rule": "GetComponentsInChildren(true) 子树顺序决定 slotIndex，不能使用组件文件顺序。"
+  },
+  "cashiers": [
+    {
+      "sourceComponentId": 24751,
+      "sourcePath": "/PROGRESS MANAGER/CashierDesk",
+      "queueSlots": [
+        {
+          "id": 13697,
+          "name": "CashierQueuingSlot",
+          "x": 37.74412185183809,
+          "y": 0.0,
+          "z": 42.74997881781549,
+          "position": [
+            37.74412185183809,
+            0.0,
+            -42.74997881781549
+          ],
+          "rotation": [
+            0.0,
+            -3.287459649433082e-06,
+            0.0,
+            0.9999999999945963
+          ],
+          "scale": [
+            1.0000001844354487,
+            1.0,
+            1.0000001844354487
+          ],
+          "slotIndex": 0
+        },
+        {
+          "id": 14186,
+          "name": "CashierQueuingSlot (2)",
+          "x": 44.24413266759475,
+          "y": 0.0,
+          "z": 42.749933300086305,
+          "position": [
+            44.24413266759475,
+            0.0,
+            -42.749933300086305
+          ],
+          "rotation": [
+            0.0,
+            0.707104409094535,
+            0.0,
+            0.7071091532706026
+          ],
+          "scale": [
+            1.0000000500765764,
+            1.0,
+            1.0000000500765764
+          ],
+          "slotIndex": 1
+        },
+        {
+          "id": 12590,
+          "name": "CashierQueuingSlot (5)",
+          "x": 51.05934214691394,
+          "y": 0.0,
+          "z": 42.1439743823632,
+          "position": [
+            51.05934214691394,
+            0.0,
+            -42.1439743823632
+          ],
+          "rotation": [
+            0.0,
+            0.6087585584386341,
+            0.0,
+            0.7933555429488824
+          ],
+          "scale": [
+            1.000000046640058,
+            1.0,
+            1.000000046640058
+          ],
+          "slotIndex": 2
+        },
+        {
+          "id": 9215,
+          "name": "CashierQueuingSlot (6)",
+          "x": 57.054268240585124,
+          "y": 0.0,
+          "z": 38.63428375449865,
+          "position": [
+            57.054268240585124,
+            0.0,
+            -38.63428375449865
+          ],
+          "rotation": [
+            0.0,
+            0.3826805497507714,
+            0.0,
+            0.9238807265239639
+          ],
+          "scale": [
+            1.0000000561087439,
+            1.0,
+            1.0000000561087439
+          ],
+          "slotIndex": 3
+        },
+        {
+          "id": 13837,
+          "name": "CashierQueuingSlot (7)",
+          "x": 61.107369484307895,
+          "y": 0.0,
+          "z": 31.87921414658283,
+          "position": [
+            61.107369484307895,
+            0.0,
+            -31.87921414658283
+          ],
+          "rotation": [
+            0.0,
+            0.13052339768974341,
+            0.0,
+            0.9914452292766984
+          ],
+          "scale": [
+            1.0000001752808574,
+            1.0,
+            1.0000001752808574
+          ],
+          "slotIndex": 4
+        },
+        {
+          "id": 8641,
+          "name": "CashierQueuingSlot (8)",
+          "x": 62.78968141754943,
+          "y": 0.0,
+          "z": 25.60068005348085,
+          "position": [
+            62.78968141754943,
+            0.0,
+            -25.60068005348085
+          ],
+          "rotation": [
+            0.0,
+            0.13052290644959308,
+            0.0,
+            0.9914452939481587
+          ],
+          "scale": [
+            1.0000002194834974,
+            1.0,
+            1.0000002194834974
+          ],
+          "slotIndex": 5
+        }
+      ],
+      "lookAtPoints": [
+        {
+          "id": 10141,
+          "name": "LookAtTransform",
+          "x": 33.744121114182754,
+          "y": 2.0,
+          "z": 42.75000511749754,
+          "position": [
+            33.744121114182754,
+            2.0,
+            -42.75000511749754
+          ],
+          "rotation": [
+            0.0,
+            -4.1219245625963496e-06,
+            0.0,
+            0.9999999999915049
+          ],
+          "scale": [
+            1.0000001844354487,
+            1.0,
+            1.0000001844354487
+          ]
+        },
+        {
+          "id": 14168,
+          "name": "LookAtTransform",
+          "x": 40.24413246737847,
+          "y": 2.0,
+          "z": 42.7499601372002,
+          "position": [
+            40.24413246737847,
+            2.0,
+            -42.7499601372002
+          ],
+          "rotation": [
+            0.0,
+            0.707104409094535,
+            0.0,
+            0.7071091532706026
+          ],
+          "scale": [
+            1.0000000500765764,
+            1.0,
+            1.0000000500765764
+          ]
+        },
+        {
+          "id": 11780,
+          "name": "LookAtTransform",
+          "x": 47.195646153472055,
+          "y": 2.0,
+          "z": 43.179278570871574,
+          "position": [
+            47.195646153472055,
+            2.0,
+            -43.179278570871574
+          ],
+          "rotation": [
+            0.0,
+            0.6087585584386341,
+            0.0,
+            0.7933555429488824
+          ],
+          "scale": [
+            1.000000046640058,
+            1.0,
+            1.000000046640058
+          ]
+        },
+        {
+          "id": 10305,
+          "name": "LookAtTransform",
+          "x": 54.22585860724396,
+          "y": 2.0,
+          "z": 41.46272868793871,
+          "position": [
+            54.22585860724396,
+            2.0,
+            -41.46272868793871
+          ],
+          "rotation": [
+            0.0,
+            0.3826805497507714,
+            0.0,
+            0.9238807265239639
+          ],
+          "scale": [
+            1.0000000561087439,
+            1.0,
+            1.0000000561087439
+          ]
+        },
+        {
+          "id": 13356,
+          "name": "LookAtTransform",
+          "x": 60.07211490325977,
+          "y": 2.0,
+          "z": 35.74292396506128,
+          "position": [
+            60.07211490325977,
+            2.0,
+            -35.74292396506128
+          ],
+          "rotation": [
+            0.0,
+            0.13052339768974341,
+            0.0,
+            0.9914452292766984
+          ],
+          "scale": [
+            1.0000001752808574,
+            1.0,
+            1.0000001752808574
+          ]
+        },
+        {
+          "id": 11959,
+          "name": "LookAtTransform",
+          "x": 61.75443061951394,
+          "y": 2.0,
+          "z": 29.464391068637077,
+          "position": [
+            61.75443061951394,
+            2.0,
+            -29.464391068637077
+          ],
+          "rotation": [
+            0.0,
+            0.13052290644959308,
+            0.0,
+            0.9914452939481587
+          ],
+          "scale": [
+            1.0000002194834974,
+            1.0,
+            1.0000002194834974
+          ]
+        }
+      ]
+    }
+  ],
+  "customerManager": {
+    "sourceComponentId": 21921,
+    "data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 21
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 16777216,
+        "m_PathID": 51891929088
+      },
+      "m_Name": "",
+      "numberOfCustomerForTesting": 0,
+      "customerPool": {
+        "m_FileID": 0,
+        "m_PathID": 22578
+      },
+      "forCPIVideo": false,
+      "customerDemandPrefab": {
+        "m_FileID": 5,
+        "m_PathID": 23651
+      },
+      "basicDemandUpToIndex": 0,
+      "currentDemandIndex": 0,
+      "cafeTile1": {
+        "m_FileID": 0,
+        "m_PathID": 22559
+      },
+      "temporaryDemandIndex": 0,
+      "startProceduralFromIndex": 0,
+      "startCodeProceduralFromIndex": 5,
+      "customerDemands": [],
+      "progressManagerInstance": {
+        "m_FileID": 0,
+        "m_PathID": 21919
+      },
+      "shelfManagerInstance": {
+        "m_FileID": 0,
+        "m_PathID": 21917
+      },
+      "currentNumberOfThiefAppeared": 0,
+      "currentNumberOfCustomers": 0,
+      "currentNumberOfThiefUnlocked": 0,
+      "currentNumberOfCarUnlocked": 0,
+      "customerAgentObj": {
+        "m_FileID": 5,
+        "m_PathID": 1657
+      },
+      "allowVIPOnGame": false,
+      "vipSpawnTimerMin": 90.0,
+      "vipSpawnTimerMax": 180.0,
+      "currentVIPSpawnTimer": 0.0,
+      "thiefProbabilty": 0.5,
+      "customerSpawnPointList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 7933
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 7925
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 7903
+        }
+      ],
+      "customerSpawnPointCafe1List": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 7963
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 7977
+        }
+      ],
+      "exitPointList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 7911
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 7945
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 7949
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 7987
+        }
+      ],
+      "carPoint": {
+        "m_FileID": 0,
+        "m_PathID": 7998
+      },
+      "thiefExitPointList": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 7920
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 7984
+        }
+      ],
+      "numberOfCustomersWithDemandUnachieable": 0,
+      "maxPercetageOfDemandUnachievable": 0.699999988079071,
+      "storeSales": 0,
+      "numberOfItemsSold": 0,
+      "thiefPrefab": {
+        "m_FileID": 5,
+        "m_PathID": 25418
+      },
+      "carAgentPrefab": {
+        "m_FileID": 5,
+        "m_PathID": 21076
+      },
+      "thiefSpawnTimer": 300.0,
+      "currentThiefSpawnTimer": 0.0,
+      "cheatForceSpawnThief": false,
+      "currentThiefSpawnedOnGame": 0,
+      "hasCopiedAcrossObjectSold": false,
+      "currentCarSpawnTimer": 0.0
+    }
+  },
+  "nativeDemands": [
+    {
+      "class": "CustomerDemand",
+      "id": 22012,
+      "node": 7965,
+      "name": "CustomerDemand",
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 76
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 21659385856
+        },
+        "m_Name": "",
+        "objectTypeList": [
+          107
+        ],
+        "objectTypeReqList": [
+          1
+        ],
+        "demandUnachievable": false,
+        "demandToHelpPlayers": false
+      }
+    },
+    {
+      "class": "CustomerDemand",
+      "id": 21953,
+      "node": 7913,
+      "name": "CustomerDemand",
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 17
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 21659385856
+        },
+        "m_Name": "",
+        "objectTypeList": [
+          107
+        ],
+        "objectTypeReqList": [
+          1
+        ],
+        "demandUnachievable": false,
+        "demandToHelpPlayers": false
+      }
+    },
+    {
+      "class": "CustomerDemand",
+      "id": 21967,
+      "node": 7929,
+      "name": "CustomerDemand",
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 36
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 21659385856
+        },
+        "m_Name": "",
+        "objectTypeList": [
+          107
+        ],
+        "objectTypeReqList": [
+          2
+        ],
+        "demandUnachievable": false,
+        "demandToHelpPlayers": false
+      }
+    },
+    {
+      "class": "CustomerDemand",
+      "id": 22042,
+      "node": 7990,
+      "name": "CustomerDemand",
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 106
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 21659385856
+        },
+        "m_Name": "",
+        "objectTypeList": [
+          107
+        ],
+        "objectTypeReqList": [
+          2
+        ],
+        "demandUnachievable": false,
+        "demandToHelpPlayers": false
+      }
+    },
+    {
+      "class": "CustomerDemand",
+      "id": 21980,
+      "node": 7938,
+      "name": "CustomerDemand",
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 47
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 16777216,
+          "m_PathID": 21659385856
+        },
+        "m_Name": "",
+        "objectTypeList": [
+          107
+        ],
+        "objectTypeReqList": [
+          3
+        ],
+        "demandUnachievable": false,
+        "demandToHelpPlayers": false
+      }
+    }
+  ],
+  "progression": [
+    {
+      "target": "CashierDesk",
+      "row": 1,
+      "column": 0,
+      "cost": 3200
+    },
+    {
+      "target": "Shelf02_Zucchini",
+      "row": 2,
+      "column": 0,
+      "cost": 4600
+    },
+    {
+      "target": "Plant_Zucchini",
+      "row": 3,
+      "column": 0,
+      "cost": 5700
+    },
+    {
+      "target": "_Worker_CashierA",
+      "row": 3,
+      "column": 3,
+      "cost": 7000
+    },
+    {
+      "target": "Fridge02_Cheese",
+      "row": 4,
+      "column": 0,
+      "cost": 6250
+    },
+    {
+      "target": "Animal_Goat_Cheese",
+      "row": 5,
+      "column": 0,
+      "cost": 7850
+    },
+    {
+      "target": "Plant_Zucchini2",
+      "row": 5,
+      "column": 3,
+      "cost": 8600
+    },
+    {
+      "target": "Plant_Zucchini3",
+      "row": 6,
+      "column": 3,
+      "cost": 15400
+    },
+    {
+      "target": "Store13_Tile1",
+      "row": 6,
+      "column": 0,
+      "cost": 11950
+    },
+    {
+      "target": "Shelf_Olive",
+      "row": 7,
+      "column": 0,
+      "cost": 13000
+    },
+    {
+      "target": "_Worker_FarmerA",
+      "row": 7,
+      "column": 6,
+      "cost": 15100
+    },
+    {
+      "target": "Tree_Olive",
+      "row": 8,
+      "column": 0,
+      "cost": 18950
+    },
+    {
+      "target": "Plant_Zucchini4",
+      "row": 8,
+      "column": 3,
+      "cost": 32700
+    },
+    {
+      "target": "Shelf01_OliveOil",
+      "row": 9,
+      "column": 0,
+      "cost": 19800
+    },
+    {
+      "target": "_Worker_ShelfA",
+      "row": 9,
+      "column": 6,
+      "cost": 26750
+    },
+    {
+      "target": "Tree_Olive2",
+      "row": 9,
+      "column": 9,
+      "cost": 25450
+    },
+    {
+      "target": "Tree_Olive3",
+      "row": 10,
+      "column": 9,
+      "cost": 34750
+    },
+    {
+      "target": "Machine_FruitPresser_OliveOil",
+      "row": 10,
+      "column": 0,
+      "cost": 27700
+    },
+    {
+      "target": "Animal_Goat_Cheese2",
+      "row": 10,
+      "column": 3,
+      "cost": 26400
+    },
+    {
+      "target": "Shelf02_Tomato",
+      "row": 11,
+      "column": 0,
+      "cost": 31850
+    },
+    {
+      "target": "_Worker_ChefA",
+      "row": 11,
+      "column": 6,
+      "cost": 44450
+    },
+    {
+      "target": "Plant_Tomato",
+      "row": 12,
+      "column": 0,
+      "cost": 35800
+    },
+    {
+      "target": "Store13_Tile2",
+      "row": 13,
+      "column": 0,
+      "cost": 38500
+    },
+    {
+      "target": "_Worker_ShelfB",
+      "row": 13,
+      "column": 3,
+      "cost": 46900
+    },
+    {
+      "target": "Shelf01_TomatoSauce",
+      "row": 14,
+      "column": 0,
+      "cost": 42600
+    },
+    {
+      "target": "Machine_Blender",
+      "row": 15,
+      "column": 0,
+      "cost": 50500
+    },
+    {
+      "target": "Plant_Tomato2",
+      "row": 15,
+      "column": 3,
+      "cost": 41800
+    },
+    {
+      "target": "Plant_Tomato3",
+      "row": 16,
+      "column": 3,
+      "cost": 43650
+    },
+    {
+      "target": "Plant_Tomato4",
+      "row": 17,
+      "column": 3,
+      "cost": 49650
+    },
+    {
+      "target": "BainMarie02_Ratatouille",
+      "row": 16,
+      "column": 0,
+      "cost": 58700
+    },
+    {
+      "target": "Machine_Oven_Ratatouille",
+      "row": 17,
+      "column": 0,
+      "cost": 66700
+    },
+    {
+      "target": "_Worker_ChefB",
+      "row": 18,
+      "column": 0,
+      "cost": 76000
+    },
+    {
+      "target": "Mat_NextMart",
+      "row": 19,
+      "column": 0,
+      "cost": 150000
+    }
+  ],
+  "boundaries": [
+    "原 RC startingCashAmount=0 且场景没有开局现金；后期店钱包由跨店存档带入。独立试玩需用户显式手动补款。",
+    "原机在线 RemoteConfigCache 未在本轮取得，契约恢复 APK 序列化及内置默认分支。",
+    "CSV 的 Zoom 标签保留激活引用；镜头运行时序和动态地贴 prefab 视觉尚需逐调用核对。"
+  ],
+  "products": [
+    {
+      "runtimeIndex": 1,
+      "sourceComponentId": 22306,
+      "sourceTransformId": 8402,
+      "sourcePath": "MyObjectManager/Tomato",
+      "objectType": 1,
+      "price": 1.0,
+      "demandQuota": 6,
+      "rawSHA256": "296901b5944091175ebe53f86f046c16f5daeefabc597a6d919e2d5438ea1588"
+    },
+    {
+      "runtimeIndex": 3,
+      "sourceComponentId": 22291,
+      "sourceTransformId": 8386,
+      "sourcePath": "MyObjectManager/TomatoSauce",
+      "objectType": 3,
+      "price": 3.0,
+      "demandQuota": 4,
+      "rawSHA256": "d841d57a2d118c89c4e1e8378a4dc03c7329755cff7cffeb5f83ea1826162d9b"
+    },
+    {
+      "runtimeIndex": 52,
+      "sourceComponentId": 23594,
+      "sourceTransformId": 11952,
+      "sourcePath": "MyObjectManager/Cheese",
+      "objectType": 13,
+      "price": 1.0,
+      "demandQuota": 5,
+      "rawSHA256": "59668459c90a47763d1f0e8989aadbe9e10cbf70f809626db42968a7a7603ddf"
+    },
+    {
+      "runtimeIndex": 107,
+      "sourceComponentId": 24334,
+      "sourceTransformId": 8363,
+      "sourcePath": "MyObjectManager/Zucchini",
+      "objectType": 107,
+      "price": 1.0,
+      "demandQuota": 6,
+      "rawSHA256": "30cc1acf1884a9ed654f8fa25609e0c26e6cdadc68fb604a6362445c598fcc8c"
+    },
+    {
+      "runtimeIndex": 108,
+      "sourceComponentId": 22837,
+      "sourceTransformId": 10457,
+      "sourcePath": "MyObjectManager/Olive",
+      "objectType": 108,
+      "price": 1.0,
+      "demandQuota": 6,
+      "rawSHA256": "ca0644fedeac78de8efaafd00f4c51582c51b6c7d30f9d8c083cb8f8ed2f3b21"
+    },
+    {
+      "runtimeIndex": 109,
+      "sourceComponentId": 23331,
+      "sourceTransformId": 14094,
+      "sourcePath": "MyObjectManager/OliveOil",
+      "objectType": 109,
+      "price": 3.0,
+      "demandQuota": 4,
+      "rawSHA256": "a8d88ee95b35c9c6661e1d841da19ea1f4e612e550b6ded7dae661c9eab429c6"
+    },
+    {
+      "runtimeIndex": 110,
+      "sourceComponentId": 23484,
+      "sourceTransformId": 12595,
+      "sourcePath": "MyObjectManager/Ratatouille",
+      "objectType": 110,
+      "price": 4.0,
+      "demandQuota": 4,
+      "rawSHA256": "e8616c45879405948defd822233099365f508cd4a8f148bb989e86e23a7d3065"
+    }
+  ],
+  "pricingScope": {
+    "source": "本场景 MyObjectManager.GetComponentsInChildren<MyObject> 枚举索引与原序列化字段",
+    "rawOffsets": {
+      "objectType": 32,
+      "price": 64,
+      "demandQuota": 68
+    },
+    "remoteConfig": "APK 默认价格表 isOverride=false/useDefault=0/useCached=0；未提供远端覆盖。",
+    "nativeAdjuster": "ItemPricesAdjuster.Awake 0x1f8345c；仅 HasRemoteValue 或 isOverride 才应用",
+    "remoteLookup": "RC_ItemPrices.TryFind 按 MyObject.objectType 首次匹配；不按 runtimeIndex 取 RC 行。"
+  }
+}

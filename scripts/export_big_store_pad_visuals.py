@@ -224,7 +224,11 @@ class PadExporter:
         canvas.save(output, format="PNG")
         data = output.getvalue()
         identity = f"{filename}:{obj.path_id}"
-        key = "big-" + hashlib.sha256(identity.encode()).hexdigest()[:12]
+        key = (
+            getattr(self, "sprite_prefix", "big")
+            + "-"
+            + hashlib.sha256(identity.encode()).hexdigest()[:12]
+        )
         target = self.images / (key + ".png")
         target.write_bytes(data)
         self.result["sprites"][key] = {

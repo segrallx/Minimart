@@ -1,0 +1,61 @@
+{
+  "sourceVersion": "My Mini Mart APK 1.89.5",
+  "nativeLibrarySHA256": "cc1f53c9e3f45c6b7a1b2744fef99b7a86487b451e240f5497438d1fd24a6707",
+  "activation": {
+    "method": "RemoteConfigContainer.IsNewMatGroundVisualsActive",
+    "rva": "0x1f7dbe0",
+    "sceneGate": "VirtualSceneIndex <= 6; larger index returns false before reading remote value",
+    "instructions": [
+      "0x1f7dc18 bl FunflareSceneUtil.VirtualSceneIndex",
+      "0x1f7dc1c cmp w0, #6",
+      "0x1f7dc20 b.gt #0x1f7dc94",
+      "0x1f7dc94 mov w0, wzr"
+    ],
+    "scene03": "index3 eligible; bundled RC false, remote override not verified",
+    "scene13": "level18/Store13 index18 >6; always legacy in this method"
+  },
+  "bundledConfig": {
+    "path": "work/base-res/assets/bin/Data/8815ab322f1c04c5ba58a54f1ec3fe8d",
+    "sha256": "076d8127e06f4b80248951c72199843b88fc35a4feccfbd9754fcfdd13710bc0",
+    "objectId": 1,
+    "class": "RC_ToggleNewGroundMaterial",
+    "remoteKey": "toggle_new_ground_material",
+    "defaultValue": {
+      "isEnabled": false
+    },
+    "getter": "RC_ToggleNewGroundMaterial.get_DefaultValue@0x1f7d6d8 reads bool +0x2d"
+  },
+  "geometry": {
+    "sourceRenderer": "level3:18491 / PROGRESS MANAGER/Mat_Activate_Plant_Tomato/mat_Gray/mat_Gray",
+    "mesh": "sharedassets1.assets:764",
+    "vertices": 248,
+    "sourceBounds": {
+      "x": [
+        -3,
+        3
+      ],
+      "y": [
+        0.10000000149011612,
+        0.4000000059604645
+      ],
+      "z": [
+        -3,
+        3
+      ]
+    },
+    "material": "sharedassets0.assets:4 aToon_Palette_Outline",
+    "texture": "sharedassets0.assets:8",
+    "noInventedModel": true
+  },
+  "legacyPresentation": {
+    "cashSprite": "Original cashIcon",
+    "font": "Original Londrina Solid",
+    "noFacilityIconOrTitle": true,
+    "mode": "legacy-amount",
+    "limits": [
+      "Original skinned UI_ScaleSin idle deformation and TMP-vs-Canvas rasterization are not claimed bit-identical.",
+      "Legacy world-canvas amount is projected onto local ground plane using original 5x2 text bounds; original complete world-canvas orientation not yet verified.",
+      "No live remote override for Store03 has been read; bundled default used."
+    ]
+  }
+}

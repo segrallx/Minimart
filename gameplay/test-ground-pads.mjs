@@ -26,6 +26,77 @@ const original = JSON.parse(
 );
 
 test(
+  '两张新店即使共用原角色模型，也从各自地编数据根读取地贴图文',
+  /** 防止 archiveLayout 将西葫芦、橄榄及本店招聘入口误映射到普通首店。 */
+  async () => {
+    const MarkerRenderer = loadRenderer();
+
+    for (const datasetRoot of ['mm/store03', 'mm/store13']) {
+      const renderer = new MarkerRenderer(
+        {
+          datasetRoot,
+          archiveLayout: true,
+          /** 原平面生成与数据根选择互不影响，复用真实构造函数的加载流程。 */
+          mesh(geometry) {
+            return geometry;
+          },
+        },
+        { root: new NodeStub('本关世界') },
+      );
+
+      await Promise.resolve();
+      assert.equal(renderer.source.loadedRoot, datasetRoot);
+      renderer.destroy();
+    }
+  },
+);
+
+test(
+  '新两店按原生开关使用旧金额地贴，并保留原角框几何和独立目标映射',
+  /** 核对完整关卡资源及包内默认；十字店不能被全局新版开关强行套上缺失设施图文。 */
+  () => {
+    for (const number of ['03', '13']) {
+      const root = `../cocos-first/assets/resources/mm/store${number}/`;
+      const data = JSON.parse(readFileSync(new URL(root + 'pad-visuals.json', import.meta.url)));
+
+      const definition = JSON.parse(
+        readFileSync(new URL(root + 'level-definition.json', import.meta.url)),
+      );
+
+      assert.equal(data.visualMode, 'legacy-amount');
+      assert.equal(data.nativeVisualActivation.apkDefaultEnabled, false);
+      assert.equal(data.legacyGeometry.sourceMesh, 'sharedassets1.assets:764');
+      assert.equal(data.legacyGeometry.positions.length, 248 * 3);
+      assert.equal(data.legacyGeometry.colors.length, 248 * 4);
+      assert.equal(data.legacyGeometry.uvs.length, 248 * 2);
+
+      assert.equal(
+        Object.keys(data.padDescriptors).length,
+        definition.stages.length + definition.jobs.length,
+      );
+
+      for (const [kind, pads] of [
+        ['build', definition.stages],
+        ['hire', definition.jobs],
+      ]) {
+        for (const pad of pads) {
+          const key = kind === 'hire' ? `job:${pad.id}` : pad.id;
+          const descriptor = data.padDescriptors[key];
+
+          assert(descriptor, key);
+          assert.equal(descriptor.hasVisualBlockedGround, pad.hasVisualBlockedGround);
+
+          if (descriptor.icon) assert(data.sprites[descriptor.icon], key);
+          else assert.equal(descriptor.nativeVisualFieldsEmpty, true, key);
+
+          if (kind === 'hire') assert(descriptor.sourceClass.includes('Worker'), key);
+        }
+      }
+    }
+  },
+);
+
+test(
   'Big 店内地贴与城市建筑分离，原 Section 锁定态可见但不冒充可收款地贴',
   /** 核对真实导出的 124 店内描述、17 世界建筑清单和 Section 名，覆盖原节点别名回溯。 */
   () => {
@@ -338,6 +409,11 @@ test(
           entry[0] === 'sprite' && entry[1] === 'icon-lock',
       ),
     );
+
+    draws.length = 0;
+    texture.source = { data: { ...big, visualMode: 'legacy-amount' } };
+    texture.draw(pad.id, 13, '不得显示的新标题', pad);
+    assert.deepEqual(draws, [['amount', '13'], 'upload']);
   },
 );
 

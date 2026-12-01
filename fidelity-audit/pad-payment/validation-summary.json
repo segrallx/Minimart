@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-01",
+  "scope": "原版递增付款、在途现金和完成回调",
+  "targetedTests": {
+    "passed": 26,
+    "failed": 0
+  },
+  "relatedRegressions": {
+    "passed": 30,
+    "failed": 0
+  },
+  "nativePaymentTests": {
+    "passed": 13,
+    "failed": 0
+  },
+  "httpEvidence": "local-http-validation.json",
+  "bigNaturalPlaythrough": "首单正常完成；完整通关仍耗时过长，本轮终止，未宣称通过",
+  "wideRegressionBeforeFixtureFix": {
+    "total": 404,
+    "passed": 396,
+    "failed": 8,
+    "failures": [
+      "原新测试夹具初始化1项，现已修正并通过",
+      "全屏VM缺navigator的6项，与付款无关",
+      "新增场景full-run入口旧预期1项，与付款无关"
+    ]
+  },
+  "deployment": "仅重新构建本地HTTP；DP5按用户要求暂停",
+  "highAmountIsolatedFixture": {
+    "fps": 60,
+    "cost": 150000,
+    "seconds": 2.1333333333333306,
+    "bills": 21,
+    "walletAfter": 0,
+    "paid": 150000,
+    "spent": 150000,
+    "pending": 0
+  }
+}

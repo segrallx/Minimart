@@ -364,7 +364,10 @@ sceneHud.closeOverlay = /** 记录选择后关闭弹窗，不在 HUD 中自行�
   closedSceneDialog++;
 };
 
-assert(sceneHud.sceneChoices().includes('两个版本均为第1店'));
+assert.match(sceneHud.scenePickerButton(), /mm-scene-launch/);
+assert.match(sceneHud.scenePickerButton(true), /data-cmd="scene-picker"/);
+assert.doesNotMatch(sceneHud.scenePickerButton(true), /mm-scene-launch/);
+assert(sceneHud.sceneChoices().includes('各关卡经营进度分别保存'));
 assert(sceneHud.sceneChoices().includes('data-scene="store01-big"'));
 assert(sceneHud.sceneChoices().includes('disabled aria-current="true"'));
 

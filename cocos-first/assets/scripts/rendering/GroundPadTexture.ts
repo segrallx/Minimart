@@ -16,6 +16,15 @@ export interface PadRect {
 }
 
 export interface GroundPadAssets {
+  visualMode?: 'legacy-amount';
+  legacyGeometry?: {
+    spriteKey: string;
+    positions: number[];
+    normals: number[];
+    uvs: number[];
+    colors: number[];
+    indices: number[];
+  };
   sprites: Record<
     string,
     { dataUri: string; border: { x: number; y: number; z: number; w: number } }
@@ -114,6 +123,15 @@ export class GroundPadTexture {
     const descriptor = groundPadDescriptor(this.source.data, key, state?.nodeName);
 
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+    // 原生后期店明确禁用新版设施图文；旧款只显示现金余款，角框由原网格独立呈现。
+    if (this.source.data.visualMode === 'legacy-amount') {
+      this.drawAmount(String(remaining));
+      this.texture.uploadData(this.canvas);
+
+      return;
+    }
+
     this.drawBackground();
 
     if (state?.lockedBySection) {

@@ -1,12 +1,44 @@
 // 仅处理采样与表现，保持原片段时长和模拟玩法不变。
-/** 按原片段时间轴寻找相邻采样帧与插值权重，循环末段衔接首帧以避免跑步跳帧。 */
+const constantClips = new WeakMap<object, boolean>();
+
+/** 原始片段在加载后不再改写；共享静止判定，避免每个同类角色重复扫描整段帧数据。 */
+function constantClip(clip: any, flat: boolean): boolean {
+  const cached = constantClips.get(clip);
+
+  if (cached !== undefined) return cached;
+
+  const first = flat ? [clip.frames[0]] : clip.frames[0];
+
+  for (let frame = 1; frame < clip.frames.length; frame++) {
+    const current = flat ? [clip.frames[frame]] : clip.frames[frame];
+
+    for (let renderer = 0; renderer < first.length; renderer++) {
+      for (let vertex = 0; vertex < first[renderer].length; vertex++) {
+        if (current[renderer][vertex] !== first[renderer][vertex]) {
+          constantClips.set(clip, false);
+
+          return false;
+        }
+      }
+    }
+  }
+
+  constantClips.set(clip, true);
+
+  return true;
+}
+
+/** 按原时间轴插值；循环动作末段衔接首帧，显式非循环的原设施动作保留最后一帧。 */
 export function sampleInterval(clip: any, time: number) {
   const count = clip.frames.length,
     duration = clip.duration;
 
   if (count < 2 || !(duration > 0)) return { left: 0, right: 0, alpha: 0 };
 
-  const t = ((time % duration) + duration) % duration,
+  const t =
+      clip.loop === false
+        ? Math.max(0, Math.min(duration, time))
+        : ((time % duration) + duration) % duration,
     times = clip.times;
 
   const stamp =
@@ -27,7 +59,8 @@ export function sampleInterval(clip: any, time: number) {
     end = Math.min(duration, stamp(hi));
 
   // Run 烘焙末帧与首帧略有差异，最后采样区间接回首帧，避免每轮循环时突跳。
-  const endpoint = hi === count - 1 && Math.abs(stamp(hi) - duration) < 0.0001;
+  const endpoint =
+    clip.loop !== false && hi === count - 1 && Math.abs(stamp(hi) - duration) < 0.0001;
 
   return {
     left: lo,
@@ -55,6 +88,12 @@ export class PosePlayback {
   action = '';
   blend = 1;
   transition = 0.12;
+  revision = 0;
+  private sampledClip: any;
+  private sampledLeft = -1;
+  private sampledRight = -1;
+  private sampledAlpha = -1;
+  private sampledWeight = -1;
 
   /** 从首个姿态建立可复用的顶点与过渡缓冲；单网格配饰和多网格身体统一处理。 */
   constructor(clips: any, flat = false) {
@@ -76,7 +115,7 @@ export class PosePlayback {
 
   flat: boolean;
 
-  /** 采样当前动作并混合切换前姿态，原地更新顶点缓冲以保持动作连续。 */
+  /** 采样并混合当前姿态；静止片段、暂停及非循环终点的相同采样不重复覆写缓冲。 */
   update(action: string, time: number, dt: number) {
     const clip = this.clips[action] || this.clips[Object.keys(this.clips)[0]];
 
@@ -91,12 +130,32 @@ export class PosePlayback {
       }
 
       this.action = action;
+      // 不同动作名可能引用同一片段，切换后的混合起点改变时不能沿用旧采样签名。
+      this.sampledClip = undefined;
     }
 
     this.blend = Math.min(1, this.blend + Math.max(0, dt) / this.transition);
 
-    const w = this.blend * this.blend * (3 - 2 * this.blend),
-      { left, right, alpha } = sampleInterval(clip, time);
+    const w = this.blend * this.blend * (3 - 2 * this.blend);
+
+    const { left, right, alpha } = constantClip(clip, this.flat)
+      ? { left: 0, right: 0, alpha: 0 }
+      : sampleInterval(clip, time);
+
+    if (
+      this.sampledClip === clip &&
+      this.sampledLeft === left &&
+      this.sampledRight === right &&
+      this.sampledAlpha === alpha &&
+      this.sampledWeight === w
+    )
+      return false;
+
+    this.sampledClip = clip;
+    this.sampledLeft = left;
+    this.sampledRight = right;
+    this.sampledAlpha = alpha;
+    this.sampledWeight = w;
 
     const l = this.flat ? [clip.frames[left]] : clip.frames[left],
       r = this.flat ? [clip.frames[right]] : clip.frames[right];
@@ -113,6 +172,10 @@ export class PosePlayback {
         out[i] = w === 1 ? target : from[i] + (target - from[i]) * w;
       }
     }
+
+    this.revision++;
+
+    return true;
   }
 }
 

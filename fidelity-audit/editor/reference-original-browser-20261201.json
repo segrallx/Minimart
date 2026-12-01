@@ -1,0 +1,217 @@
+{
+  "capturedAt": "2026-12-01T02:46:04.125Z",
+  "origin": "http://127.0.0.1:8768",
+  "fixture": "fresh isolated browser; explicit existing cash assistance and real unlock API; shelf stock and player placement prepared only for checkout observation",
+  "checks": [
+    {
+      "id": "store03-portrait",
+      "fresh": {
+        "id": "store03-portrait",
+        "money": 0,
+        "active": 0,
+        "customers": 0,
+        "stages": 30,
+        "jobs": 5,
+        "props": 19,
+        "nativeAnimators": 19,
+        "author": true,
+        "storeCamera": true,
+        "padsReady": true,
+        "padMode": "legacy-amount",
+        "sourceBindings": 92
+      },
+      "observation": {
+        "built": [
+          {
+            "id": "Mat_Activate_CashierDesk",
+            "cost": 140
+          },
+          {
+            "id": "Mat_Activate_Tomato_Shelf",
+            "cost": 180
+          },
+          {
+            "id": "Mat_Activate_Plant_Tomato",
+            "cost": 230
+          },
+          {
+            "id": "Mat_Activate_Plant_Tomato2",
+            "cost": 290
+          },
+          {
+            "id": "Mat_Activate_Wheat_Shelf",
+            "cost": 480
+          },
+          {
+            "id": "Mat_Activate_Plant_Wheat1",
+            "cost": 300
+          },
+          {
+            "id": "Mat_Activate_Plant_Wheat2",
+            "cost": 350
+          },
+          {
+            "id": "Mat_Activate_Plant_Tomato3",
+            "cost": 450
+          },
+          {
+            "id": "Mat_Activate_Plant_Tomato4",
+            "cost": 610
+          }
+        ],
+        "queue": {
+          "customerId": "customer4",
+          "x": -12.79732475050666,
+          "z": -13.829608772373227,
+          "slot": 0,
+          "slotId": 9125,
+          "target": {
+            "id": 9125,
+            "name": "CashierQueuingSlot",
+            "x": -12.99999919384739,
+            "y": 0,
+            "z": -14.040003748238934,
+            "slotIndex": 0,
+            "position": [
+              -12.99999919384739,
+              0,
+              14.040003748238934
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1.000000268717749,
+              1,
+              1.000000268717749
+            ]
+          },
+          "distanceToSlot": 0.29213520132467236,
+          "distanceToCounter": 6.000000806154482,
+          "angry": false,
+          "phase": "queue"
+        },
+        "service": {
+          "x": -23.50000120922971,
+          "z": -18.17397373875313
+        },
+        "customers": [
+          {
+            "phase": "browse",
+            "angry": false
+          },
+          {
+            "phase": "queue",
+            "angry": false
+          },
+          {
+            "phase": "browse",
+            "angry": false
+          },
+          {
+            "phase": "queue",
+            "angry": false
+          }
+        ],
+        "stock": 3
+      },
+      "checkout": {
+        "served": 1,
+        "revenue": 1,
+        "customerAngry": false,
+        "customerPhase": "exit"
+      },
+      "errors": []
+    },
+    {
+      "id": "store13-cross",
+      "fresh": {
+        "id": "store13-cross",
+        "money": 0,
+        "active": 0,
+        "customers": 0,
+        "stages": 27,
+        "jobs": 6,
+        "props": 16,
+        "nativeAnimators": 16,
+        "author": true,
+        "storeCamera": true,
+        "padsReady": true,
+        "padMode": "legacy-amount",
+        "sourceBindings": 102
+      },
+      "observation": {
+        "built": [
+          {
+            "id": "build-CashierDesk",
+            "cost": 3200
+          },
+          {
+            "id": "build-Shelf02_Zucchini",
+            "cost": 4600
+          },
+          {
+            "id": "build-Plant_Zucchini",
+            "cost": 5700
+          }
+        ],
+        "queue": {
+          "customerId": "customer1",
+          "x": 37.803106163885346,
+          "z": 42.57709580714561,
+          "slot": 0,
+          "slotId": 13697,
+          "target": {
+            "id": 13697,
+            "name": "CashierQueuingSlot",
+            "x": 37.74412185183809,
+            "y": 0,
+            "z": 42.74997881781549,
+            "slotIndex": 0,
+            "position": [
+              37.74412185183809,
+              0,
+              -42.74997881781549
+            ],
+            "rotation": [
+              0,
+              -0.000003287459649433082,
+              0,
+              0.9999999999945963
+            ],
+            "scale": [
+              1.0000001844354487,
+              1,
+              1.0000001844354487
+            ]
+          },
+          "distanceToSlot": 0.18266823600716534,
+          "distanceToCounter": 6.000000300459459,
+          "angry": false,
+          "phase": "queue"
+        },
+        "service": {
+          "x": 27.24408780490503,
+          "z": 38.616071064114315
+        },
+        "customers": [
+          {
+            "phase": "queue",
+            "angry": false
+          }
+        ],
+        "stock": 2
+      },
+      "checkout": {
+        "served": 1,
+        "revenue": 2,
+        "customerAngry": false,
+        "customerPhase": "exit"
+      },
+      "errors": []
+    }
+  ]
+}

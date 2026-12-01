@@ -123,6 +123,7 @@ function fixture() {
 
   const data = {
     blocked: false,
+    suspended: false,
     zoom: 35,
     gestures: 0,
     starts: 0,
@@ -136,6 +137,7 @@ function fixture() {
   const input = new inputModule.InputController(canvas, {
     axis,
     blocked: /** 模拟菜单或暂停阻挡状态。 */ () => data.blocked,
+    suspended: /** 仅教程镜头保留仍按住的物理键，普通菜单不保留。 */ () => data.suspended,
     moveTo: /** 收集普通轻点寻路目标。 */ (...point) => data.moves.push(point),
     zoom: /** 记录滚轮高度，核对菜单阻挡。 */ (direction) => {
       data.zoom += direction * 3;
@@ -422,5 +424,125 @@ test(
     assert.equal(calls.cinematic, 2);
     assert.equal(component.zoom, 17.5);
     component.inputController.destroy();
+  },
+);
+
+test(
+  '中文输入法 Process 事件仍能按物理 WASD 与方向键移动并松开',
+  /** 对照每个方向及组合，不能靠忽略 isComposing 让中文输入法直接吞掉移动。 */ () => {
+    const f = fixture();
+
+    for (const [code, expected] of [
+      ['KeyW', [0, 1]],
+      ['KeyS', [0, -1]],
+      ['KeyA', [-1, 0]],
+      ['KeyD', [1, 0]],
+      ['ArrowUp', [0, 1]],
+      ['ArrowDown', [0, -1]],
+      ['ArrowLeft', [-1, 0]],
+      ['ArrowRight', [1, 0]],
+    ]) {
+      const event = f.window.emit('keydown', { key: 'Process', code, isComposing: true });
+      const axis = f.input.screenAxis();
+
+      assert.deepEqual([axis.x, axis.z], expected);
+      assert.equal(event.prevented, true);
+      f.window.emit('keyup', { key: 'Unidentified', code });
+      assert.deepEqual(Object.values(f.input.screenAxis()), [0, 0]);
+    }
+
+    f.window.emit('keydown', { key: 'Process', code: 'KeyW', isComposing: true });
+    f.window.emit('keydown', { key: 'Process', code: 'KeyD', isComposing: true });
+    assert.deepEqual(Object.values(f.input.screenAxis()), [1, 1]);
+    f.window.emit('keyup', { key: 'Process', code: 'KeyW' });
+    f.window.emit('keyup', { key: 'Process', code: 'KeyD' });
+    assert.deepEqual(Object.values(f.input.screenAxis()), [0, 0]);
+  },
+);
+
+test(
+  '按住时切换输入法仍可靠松开，文本与浏览器快捷键保持独立',
+  /** 原英文回退继续可用；输入框、可编辑区域、菜单以及系统快捷键不会触发移动。 */ () => {
+    const f = fixture();
+
+    f.window.emit('keydown', { key: 'W', code: 'KeyW' });
+    assert.equal(f.input.screenAxis().z, 1);
+    f.window.emit('keyup', { key: 'Process', code: 'KeyW', isComposing: true });
+    assert.equal(f.input.screenAxis().z, 0);
+
+    for (const modifier of ['ctrlKey', 'metaKey', 'altKey']) {
+      f.window.emit('keydown', { key: 'w', code: 'KeyW', [modifier]: true });
+      assert.equal(f.input.screenAxis().z, 0);
+    }
+
+    for (const name of ['input', 'textarea', 'select', 'contenteditable']) {
+      f.window.emit('keydown', {
+        key: 'Process',
+        code: 'KeyW',
+        isComposing: true,
+        target: {
+          /** 模拟被浏览器确认的可输入元素，让事件走真实保护条件。 */
+          closest(selector) {
+            assert(selector.includes(name));
+
+            return this;
+          },
+        },
+      });
+
+      assert.equal(f.input.screenAxis().z, 0);
+    }
+
+    f.data.blocked = true;
+    f.window.emit('keydown', { key: 'Process', code: 'KeyD', isComposing: true });
+    assert.equal(f.input.screenAxis().x, 0);
+    f.data.blocked = false;
+    f.window.emit('keydown', { key: 'w' });
+    assert.equal(f.input.screenAxis().z, 1);
+    f.window.emit('keyup', { key: 'w' });
+    assert.equal(f.input.screenAxis().z, 0);
+  },
+);
+
+test(
+  '按住方向穿过教程展示，锁定期间不移动，结束后无须额外按键即可恢复',
+  /** 无系统重复 keydown 也应恢复；松键、菜单和失焦仍彻底清理，避免恢复后自行走动。 */ () => {
+    const f = fixture();
+
+    f.window.emit('keydown', { key: 'd', code: 'KeyD' });
+    assert.equal(f.input.screenAxis().x, 1);
+    f.data.blocked = true;
+    f.data.suspended = true;
+
+    for (let frame = 0; frame < 180; frame++) {
+      f.input.cancel(false);
+      assert.deepEqual(Object.values(f.input.screenAxis()), [0, 0]);
+    }
+
+    f.data.blocked = false;
+    f.data.suspended = false;
+    assert.equal(f.input.screenAxis().x, 1);
+    f.window.emit('keyup', { key: 'Process', code: 'KeyD' });
+    assert.equal(f.input.screenAxis().x, 0);
+    f.data.blocked = true;
+    f.data.suspended = true;
+    f.window.emit('keydown', { key: 'Process', code: 'KeyW' });
+    assert.equal(f.input.screenAxis().z, 0);
+    f.window.emit('keyup', { key: 'Process', code: 'KeyW' });
+    f.data.blocked = false;
+    f.data.suspended = false;
+    assert.equal(f.input.screenAxis().z, 0);
+    f.window.emit('keydown', { key: 'w', code: 'KeyW' });
+    f.data.blocked = true;
+    f.input.screenAxis();
+    f.data.blocked = false;
+    assert.equal(f.input.screenAxis().z, 0);
+    f.window.emit('keydown', { key: 'w', code: 'KeyW' });
+    f.data.blocked = true;
+    f.data.suspended = true;
+    f.window.emit('blur');
+    f.data.blocked = false;
+    f.data.suspended = false;
+    assert.equal(f.input.screenAxis().z, 0);
   },
 );

@@ -53,16 +53,9 @@ export class CheckoutRenderer {
     ];
   }
 
-  /** 组合顾客朝向与原箱子槽位朝向，计算取箱路径结束时的世界旋转。 */
-  private targetBoxRotation(actor: any): Quat {
-    const slot = this.assets.presentation.anchors.customer.box;
-
-    const yaw =
-      180 -
-      (actor.yaw * 180) / Math.PI +
-      (Math.atan2(slot.matrix[2], slot.matrix[0]) * 180) / Math.PI;
-
-    return Quat.fromEuler(new Quat(), 0, yaw, 0);
+  /** 以场景根为共同基准组合持箱朝向，保证飞到手里和正式挂载时方向一致。 */
+  private targetBoxRotation(actor: any, localRotation: Quat): Quat {
+    return Quat.multiply(new Quat(), actor.node.rotation, localRotation);
   }
 
   /** 按现金输出槽循环分配落点，并沿设施编排的堆叠步长增加后续层。 */
@@ -117,8 +110,6 @@ export class CheckoutRenderer {
       }
 
       const late = ['pickup', 'payment-wait', 'cash-flight'].includes(checkout.phase);
-      const slot = this.assets.presentation.anchors.customer.box;
-      const target = this.actorRenderer.actorPoint(actor, slot.position);
 
       this.factory.animatePackage?.(visual.box, checkout.phase, checkout.timer, state.time);
       this.factory.setPackageClosed(visual.box, late);
@@ -128,11 +119,18 @@ export class CheckoutRenderer {
         if (visual.box.parent !== this.space.root) this.space.root.addChild(visual.box);
 
         const progress = Math.min(1, checkout.timer / checkout.duration);
+        const pose = this.actorRenderer.checkoutPackagePose();
+        const target = this.actorRenderer.actorPoint(actor, pose.position);
 
         visual.box.setPosition(...pickupBoxPoint(anchor.position, target, progress));
 
         visual.box.setRotation(
-          Quat.slerp(new Quat(), anchor.rotation, this.targetBoxRotation(actor), progress),
+          Quat.slerp(
+            new Quat(),
+            anchor.rotation,
+            this.targetBoxRotation(actor, pose.rotation),
+            progress,
+          ),
         );
 
         visual.box.setScale(1, 1, 1);

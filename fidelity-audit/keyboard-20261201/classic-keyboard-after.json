@@ -1,0 +1,142 @@
+{
+  "origin": "http://127.0.0.1:8768",
+  "progress": {
+    "money": 3,
+    "unlocked": [
+      "cashierA",
+      "tomatoShelf"
+    ],
+    "task": {
+      "id": "waitForTomatoes",
+      "name": "建造番茄田",
+      "label": "",
+      "target": {
+        "kind": "pad",
+        "id": "tomato1"
+      },
+      "action": "unlock",
+      "actionType": 8,
+      "index": 0
+    },
+    "blocked": false,
+    "locked": false,
+    "active": false,
+    "paused": false,
+    "focus": "BODY"
+  },
+  "checks": [
+    {
+      "mode": "english",
+      "code": "KeyW",
+      "distance": 4.954200000822544,
+      "finish": {
+        "x": 5.216649668248251,
+        "z": 6.221493288750439,
+        "keys": [
+          "w"
+        ],
+        "blocked": false,
+        "locked": false
+      }
+    },
+    {
+      "mode": "english",
+      "code": "KeyA",
+      "distance": 5.939315623802365,
+      "finish": {
+        "x": 0.4776471417414059,
+        "z": 1.2335226313025496,
+        "keys": [
+          "a"
+        ],
+        "blocked": false,
+        "locked": false
+      }
+    },
+    {
+      "mode": "english",
+      "code": "KeyS",
+      "distance": 1.3893742667760396,
+      "finish": {
+        "x": 7.8035878291491345,
+        "z": 1.414213562373095,
+        "keys": [
+          "s"
+        ],
+        "blocked": false,
+        "locked": false
+      }
+    },
+    {
+      "mode": "english",
+      "code": "KeyD",
+      "distance": 5.747700000822546,
+      "finish": {
+        "x": 11.991461489922596,
+        "z": 2.8035878294805174,
+        "keys": [
+          "d"
+        ],
+        "blocked": false,
+        "locked": false
+      }
+    },
+    {
+      "mode": "ime",
+      "code": "KeyW",
+      "distance": 6.5250999997258186,
+      "finish": {
+        "x": 4.8369207272174135,
+        "z": 7.745807146818359,
+        "keys": [
+          "w"
+        ],
+        "blocked": false,
+        "locked": false
+      }
+    },
+    {
+      "mode": "ime",
+      "code": "KeyA",
+      "distance": 5.930392593890056,
+      "finish": {
+        "x": 0.4865743100893797,
+        "z": 1.233522631633935,
+        "keys": [
+          "a"
+        ],
+        "blocked": false,
+        "locked": false
+      }
+    },
+    {
+      "mode": "ime",
+      "code": "KeyS",
+      "distance": 1.3899302390041957,
+      "finish": {
+        "x": 7.804143801377291,
+        "z": 1.414213562373095,
+        "keys": [
+          "s"
+        ],
+        "blocked": false,
+        "locked": false
+      }
+    },
+    {
+      "mode": "ime",
+      "code": "KeyD",
+      "distance": 6.124900000274183,
+      "finish": {
+        "x": 12.3574753589332,
+        "z": 2.894767253026639,
+        "keys": [
+          "d"
+        ],
+        "blocked": false,
+        "locked": false
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,745 @@
+{
+  "apkVersion": "1.89.5",
+  "auditDate": "2026-12-01",
+  "scope": "只读读取本场景原 NavMeshAgent；不修改导出器、资源或 Editor 节点",
+  "scenes": [
+    {
+      "sceneName": "Store_3",
+      "asset": "level3",
+      "sourceAssetSHA256": "27987a5b190047c056ba84f36a8064e9ab5f29cbb83dba30f23d2e39af35fea0",
+      "sourceTransformSnapshotSHA256": "be4971f33b464786bddd47e2ebc0a0e75486827965cbb81cd5b659e428e808bb",
+      "agents": [
+        {
+          "name": "_CustomerAgent_1",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_1",
+          "transformId": 12556,
+          "gameObjectId": 5201,
+          "componentId": 18632,
+          "worldPosition": [
+            -40.20000076293945,
+            0.0,
+            85.60000038146973
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "cf73367d8e6277596a084baed3362a4398af1955640c016c0f8c6b9d39b5ff90",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 5201
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_4",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_4",
+          "transformId": 8498,
+          "gameObjectId": 305,
+          "componentId": 18618,
+          "worldPosition": [
+            -7.199999809265137,
+            0.0,
+            87.5
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "34bc0e781f229ba5e2f02fbf9e289d3132442434e12a2b2e2b621223039a1752",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 305
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_3",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_3",
+          "transformId": 8499,
+          "gameObjectId": 306,
+          "componentId": 18619,
+          "worldPosition": [
+            -25.300000190734863,
+            0.0,
+            97.0
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "6c79d387ce4de84e9c3053ff929091e1411150b38ad46f28cae5695b71dd34a3",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 306
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_5",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_5",
+          "transformId": 8500,
+          "gameObjectId": 307,
+          "componentId": 18620,
+          "worldPosition": [
+            1.1000003814697266,
+            0.0,
+            76.10000038146973
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "856ea9d78d04c85de45826c3c328425ee6dc7d52f7e03e84caa9178744203381",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 307
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_7",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_7",
+          "transformId": 8504,
+          "gameObjectId": 311,
+          "componentId": 18621,
+          "worldPosition": [
+            27.599998474121094,
+            0.0,
+            80.89999961853027
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "a68def248f39c2e01a8ee2b59ce468882a6a4b9ef4d23d312eaa838e5c9186b7",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 311
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_8",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_8",
+          "transformId": 8506,
+          "gameObjectId": 313,
+          "componentId": 18622,
+          "worldPosition": [
+            -24.300000190734863,
+            0.0,
+            90.39999961853027
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "7070887ad25032cfbb69030f0b1355737ff4cbda26ea69161603776a7cf6e1ef",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 313
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_2",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_2",
+          "transformId": 8510,
+          "gameObjectId": 317,
+          "componentId": 18624,
+          "worldPosition": [
+            -31.899999618530273,
+            0.0,
+            81.5
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "aea00c918934bd395d30c63bceed0f20e87bb807bb7b2b068f25ec5f448ca690",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 317
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_6",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_6",
+          "transformId": 8509,
+          "gameObjectId": 316,
+          "componentId": 18623,
+          "worldPosition": [
+            -49.900001525878906,
+            0.0,
+            91.0
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "73f27901de8058e5207d03cc601fff041d220ded8d0fff72c6f001a126f095fb",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 316
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        }
+      ]
+    },
+    {
+      "sceneName": "Store_13",
+      "asset": "level18",
+      "sourceAssetSHA256": "0ff70be10342bd7a59e19b4da86ddd377759a2d50b7549525230be77ad64dfe2",
+      "sourceTransformSnapshotSHA256": "54f35bb76d66014523ba5fb3fe32dfc47b88565cda73d7eaa706129bf818575d",
+      "agents": [
+        {
+          "name": "_CustomerAgent_1",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_1",
+          "transformId": 12030,
+          "gameObjectId": 4932,
+          "componentId": 18134,
+          "worldPosition": [
+            143.4000015258789,
+            0.0,
+            -15.099998474121094
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "bdc7546ac377ccf3d5fbd3ba84e2a873de2ca743a16721568889a1f5a2dc067d",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4932
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_4",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_4",
+          "transformId": 8090,
+          "gameObjectId": 214,
+          "componentId": 18118,
+          "worldPosition": [
+            127.5999984741211,
+            0.0,
+            -20.5
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "13df9c1997b4824d2c452509d970e07852c7d1e81fa2af3b0c49dfc1b5411cf8",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 214
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_3",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_3",
+          "transformId": 8091,
+          "gameObjectId": 215,
+          "componentId": 18119,
+          "worldPosition": [
+            121.69999694824219,
+            0.0,
+            -15.600006103515625
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "c7bec1c50420ba2bff3612728e3748b4e57a54987bd1357607506ddeaeef1070",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 215
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_5",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_5",
+          "transformId": 8092,
+          "gameObjectId": 216,
+          "componentId": 18120,
+          "worldPosition": [
+            122.60000610351562,
+            0.0,
+            11.899993896484375
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "2e82f29baa58a96d9f58776b3d9fcbce0a88ef8826c1ea7cf2e9e1ef19b1f3f8",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 216
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_7",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_7",
+          "transformId": 8096,
+          "gameObjectId": 220,
+          "componentId": 18121,
+          "worldPosition": [
+            135.4000015258789,
+            0.0,
+            20.400001525878906
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "4043ffa1e6ef82bd3f5a64b0b9abb81f936f62f0ea20e6d2668db20d8a7121d5",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 220
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_11",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_11",
+          "transformId": 8097,
+          "gameObjectId": 221,
+          "componentId": 18122,
+          "worldPosition": [
+            151.0999984741211,
+            0.0,
+            3.9000015258789062
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "e037542edae5cccd1d9e1bc156394b50c91bef46fa05b0f1ed21fea6c1297013",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 221
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_9",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_9",
+          "transformId": 8100,
+          "gameObjectId": 224,
+          "componentId": 18123,
+          "worldPosition": [
+            131.3000030517578,
+            0.0,
+            9.400001525878906
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "1ab1391188f52d50a13a895cd4a2bed187ba0186d1165c17d4cef991b022386e",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 224
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_8",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_8",
+          "transformId": 8101,
+          "gameObjectId": 225,
+          "componentId": 18124,
+          "worldPosition": [
+            134.0999984741211,
+            0.0,
+            0.40000152587890625
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "0569be24fb5a9f15fb5f6dd5e317d05a9de6390ac3af234f0dceb71e3620be09",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 225
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_12",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_12",
+          "transformId": 8104,
+          "gameObjectId": 228,
+          "componentId": 18125,
+          "worldPosition": [
+            133.6999969482422,
+            0.0,
+            16.900001525878906
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "3b9817375fdfda7318043969cda0d1a90f58d3d148d66889fc847ee48f038e0b",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 228
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_2",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_2",
+          "transformId": 8109,
+          "gameObjectId": 233,
+          "componentId": 18128,
+          "worldPosition": [
+            111.10000610351562,
+            0.0,
+            27.300003051757812
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "88dc15941fed3ddf4b556337dfc49ffc815dce10acc3959e503a2746a4959749",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 233
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_10",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_10",
+          "transformId": 8106,
+          "gameObjectId": 230,
+          "componentId": 18126,
+          "worldPosition": [
+            135.10000610351562,
+            0.0,
+            1.9000015258789062
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "afd28fc78b450a540e953edbfd2ea1093a258a1e5166cea501871474f82ed0a6",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 230
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        },
+        {
+          "name": "_CustomerAgent_6",
+          "sourcePath": "CUSTOMERS/_CustomerAgent_6",
+          "transformId": 8107,
+          "gameObjectId": 231,
+          "componentId": 18127,
+          "worldPosition": [
+            131.5999984741211,
+            0.0,
+            23.799999237060547
+          ],
+          "activeInHierarchy": false,
+          "componentRawSHA256": "e74c10c588d13475b837d68f5fe3d20c2210864ee4562ddbbc0ba54e7ef8dad9",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 231
+            },
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 3.0,
+            "m_Speed": 10.0,
+            "m_Acceleration": 100.0,
+            "avoidancePriority": 50,
+            "m_AngularSpeed": 1000.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 2.0,
+            "m_BaseOffset": 0.0,
+            "m_WalkableMask": 7,
+            "m_ObstacleAvoidanceType": 0
+          }
+        }
+      ]
+    }
+  ],
+  "runtimeFinding": {
+    "configurationSource": "cocos-first/assets/scripts/level/LevelDefaults.ts:CONFIG",
+    "inheritedRadius": 3,
+    "inheritedCustomerSpeed": 10,
+    "inheritedGridSize": 2,
+    "definitionSimulation": {
+      "maxCustomers": null
+    },
+    "navigationChecks": "Navigation.isWalkable 和 clearLine 都要求原点至少距 navigation.bounds 边界一个导航半径；clearLine 同时检查起点与终点。",
+    "rejectedSourcePoint": {
+      "scene": "Store_13 / level18",
+      "transformId": 12030,
+      "gameObjectId": 4932,
+      "navMeshAgentComponentId": 18134,
+      "x": 143.4000015258789,
+      "z": -15.099998474121094,
+      "previousMaxX": 145.4000015258789,
+      "previousPadding": 2,
+      "requiredRadius": 3
+    },
+    "repairConstraint": "保留原始出生、出口与首次顾客坐标；扩展本地二维近似边界至原半径3加数值余量，例如3.05。不得通过减小原顾客半径或移动出生点掩盖边界错误。"
+  }
+}

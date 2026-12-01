@@ -27,7 +27,7 @@ test(
           (scene) => [scene.saveKey, scene.qaSaveKey, scene.qaHistoryKey],
         ),
       ).size,
-      6,
+      SCENE_CATALOG.length * 3,
     );
   },
 );

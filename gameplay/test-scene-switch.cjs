@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const test = require('node:test');
+const { setImmediate: flushSceneTasks } = require('node:timers/promises');
 const ts = require('../node_modules/typescript');
 
 const scripts = path.resolve(__dirname, '../cocos-first/assets/scripts');
@@ -96,6 +97,11 @@ function fixture({ from, qa = false, fail = false }) {
   }
 
   const director = {
+    /** 让已有进度层走真实场景切换分支而不下载测试资源。 */
+    preloadScene(_name, progress, finish) {
+      progress(1, 1);
+      finish(null);
+    },
     /** 新组件开始时返回已经装载的新场景，而回调尚未通知旧组件。 */
     getScene: () => currentScene,
     /** 模拟 Creator 先运行新场景组件，再触发场景加载完成回调的真实顺序。 */
@@ -122,6 +128,8 @@ function fixture({ from, qa = false, fail = false }) {
 
       callback(null, currentScene);
       events.push('callback');
+
+      return true;
     },
   };
 
@@ -138,6 +146,16 @@ function fixture({ from, qa = false, fail = false }) {
         },
       },
       './level/SceneCatalog': catalog,
+      './ui/LoadingProgress': {
+        /** 测试只校验实际切店、地址与存档，加载层不写 DOM。 */
+        showLoading() {},
+        /** 模拟资源阶段刷新，不改变切店事件顺序。 */
+        updateLoading() {},
+        /** 模拟加载失败回收外壳，不覆盖组件自身状态回滚。 */
+        hideLoading() {},
+        /** 保留真实代码的异步绘制边界，避免同步复现掩盖竞态。 */
+        afterLoadingPaint: () => Promise.resolve(),
+      },
     },
     {
       location,
@@ -181,7 +199,7 @@ function fixture({ from, qa = false, fail = false }) {
 
 test(
   'scene switches publish the target route before new components prepare and load the target only once',
-  /** 双向切店及正式、独立 QA 存档都按回调前的新 URL 选择，避免反向重载。 */ () => {
+  /** 双向切店及正式、独立 QA 存档都按回调前的新 URL 选择，避免反向重载。 */ async () => {
     for (const qa of [false, true]) {
       for (const from of ['store01-big', 'store01-classic']) {
         const to = from === 'store01-big' ? 'store01-classic' : 'store01-big';
@@ -190,6 +208,7 @@ test(
         const target = f.catalog.reconstructionScene(to);
 
         f.old.selectScene(to);
+        await flushSceneTasks();
         assert.equal(f.loads.length, 1, from);
         assert.equal(f.loads[0].name, target.sceneName);
         assert.equal(f.loads[0].ready, false);
@@ -227,13 +246,14 @@ test(
 
 test(
   'failed scene loads roll the URL and readiness back without losing or duplicating the source save',
-  /** 构建场景缺失时恢复完整旧地址和旧组件输入条件，只保存一次原场景进度。 */ () => {
+  /** 构建场景缺失时恢复完整旧地址和旧组件输入条件，只保存一次原场景进度。 */ async () => {
     for (const from of ['store01-big', 'store01-classic']) {
       const to = from === 'store01-big' ? 'store01-classic' : 'store01-big';
       const f = fixture({ from, qa: true, fail: true });
       const source = f.catalog.reconstructionScene(from);
 
       f.old.selectScene(to);
+      await flushSceneTasks();
       assert.equal(f.loads.length, 1);
       assert.equal(f.loads[0].ready, false);
       assert.equal(new URL(f.loads[0].url).searchParams.get('scene'), to);
@@ -246,7 +266,7 @@ test(
       assert.deepEqual(f.counts(), { serialized: 1, cancelled: 1 });
       assert.equal(f.saves.length, 1);
       assert.equal(f.saves[0].key, source.qaSaveKey);
-      assert(f.toasts.at(-1).includes('场景载入失败'));
+      assert(f.toasts.at(-1).includes('关卡载入失败'));
     }
   },
 );

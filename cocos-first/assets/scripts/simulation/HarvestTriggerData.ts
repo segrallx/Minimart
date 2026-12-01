@@ -1,10 +1,10 @@
 import type { Point } from './SimulationTypes.ts';
 
-/** 原 APK 两店玩家物理胶囊半径；导航烘焙半径不能替代真实触发接触范围。 */
+/** 原 APK 四张已核对场景的玩家物理胶囊半径；导航烘焙半径不能替代真实接触范围。 */
 export const HARVEST_PLAYER_RADIUS = 1;
 
 export interface NativeHarvestArea {
-  dataset: 'mm' | 'mm/big-store1';
+  dataset: 'mm' | 'mm/big-store1' | 'mm/store03' | 'mm/store13';
   root: Point;
   corners: readonly Point[];
 }

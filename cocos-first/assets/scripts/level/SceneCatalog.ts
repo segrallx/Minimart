@@ -3,6 +3,8 @@ export interface ReconstructionScene {
   title: string;
   sceneName: string;
   datasetRoot: string;
+  /** 截图对应的新关卡在运行时读取独立原版坐标与模型包。 */
+  archiveLayout?: boolean;
   saveKey: string;
   qaSaveKey: string;
   qaHistoryKey: string;
@@ -40,7 +42,7 @@ export function reconstructionSaveSlot(
   return {
     saveKey: automaticRun ? scene.qaSaveKey : scene.saveKey,
     qaHistoryKey: scene.qaHistoryKey,
-    automaticRun,
+    automaticRun: automaticRun && !scene.archiveLayout,
     unlockEditor: false,
   };
 }
@@ -64,6 +66,26 @@ export const SCENE_CATALOG: readonly ReconstructionScene[] = [
     saveKey: 'mm-cocos-store01-big-v1',
     qaSaveKey: 'mm-cocos-store01-big-qa-full-run',
     qaHistoryKey: 'mm-store01-big-full-run-history',
+  },
+  {
+    id: 'store03-portrait',
+    title: '竖屏',
+    sceneName: 'Store03_Portrait',
+    datasetRoot: 'mm/store03',
+    archiveLayout: true,
+    saveKey: 'mm-cocos-store03-portrait-v1',
+    qaSaveKey: 'mm-cocos-store03-portrait-qa-v1',
+    qaHistoryKey: 'mm-store03-portrait-history',
+  },
+  {
+    id: 'store13-cross',
+    title: '十字超市',
+    sceneName: 'Store13_Cross',
+    datasetRoot: 'mm/store13',
+    archiveLayout: true,
+    saveKey: 'mm-cocos-store13-cross-v1',
+    qaSaveKey: 'mm-cocos-store13-cross-qa-v1',
+    qaHistoryKey: 'mm-store13-cross-history',
   },
 ];
 

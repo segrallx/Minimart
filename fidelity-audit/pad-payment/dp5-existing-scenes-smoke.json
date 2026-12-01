@@ -1,0 +1,32 @@
+{
+  "capturedAt": "2026-12-01T03:29:39.355Z",
+  "checks": [
+    {
+      "requested": "default",
+      "url": "http://10.10.128.109:8787/releases/20261201T032751Z-744c1631c918/",
+      "state": {
+        "id": "store01-classic",
+        "time": 0.01669999998807907
+      },
+      "errors": []
+    },
+    {
+      "requested": "store01-classic",
+      "url": "http://10.10.128.109:8787/releases/20261201T032751Z-744c1631c918/?scene=store01-classic",
+      "state": {
+        "id": "store01-classic",
+        "time": 0.015899999976158142
+      },
+      "errors": []
+    },
+    {
+      "requested": "store01-big",
+      "url": "http://10.10.128.109:8787/releases/20261201T032751Z-744c1631c918/?scene=store01-big",
+      "state": {
+        "id": "store01-big",
+        "time": 0.01669999998807907
+      },
+      "errors": []
+    }
+  ]
+}

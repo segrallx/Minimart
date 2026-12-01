@@ -1,0 +1,180 @@
+{
+  "release": "20261201T032751Z-744c1631c918",
+  "url": "http://10.10.128.109:8787/",
+  "archiveSha256": "744c1631c9188e0c1d6d34eb1f51e71fdc56279ef51cbef22415ea3eee07c887",
+  "capturedAt": "2026-12-01T03:28:25.631873+00:00",
+  "filesInBuild": 890,
+  "resourceChecks": [
+    {
+      "path": "index.html",
+      "identity": {
+        "status": 200,
+        "encoding": null,
+        "mime": "text/html",
+        "bytes": 1791,
+        "rawBytes": 1791,
+        "sha256Verified": true
+      },
+      "gzip": {
+        "status": 200,
+        "encoding": "gzip",
+        "mime": "text/html",
+        "bytes": 867,
+        "rawBytes": 1791,
+        "sha256Verified": true
+      }
+    },
+    {
+      "path": "src/settings.json",
+      "identity": {
+        "status": 200,
+        "encoding": null,
+        "mime": "application/json",
+        "bytes": 22532,
+        "rawBytes": 22532,
+        "sha256Verified": true
+      },
+      "gzip": {
+        "status": 200,
+        "encoding": "gzip",
+        "mime": "application/json",
+        "bytes": 16624,
+        "rawBytes": 22532,
+        "sha256Verified": true
+      }
+    },
+    {
+      "path": "src/import-map.json",
+      "identity": {
+        "status": 200,
+        "encoding": null,
+        "mime": "application/json",
+        "bytes": 40,
+        "rawBytes": 40,
+        "sha256Verified": true
+      },
+      "gzip": {
+        "status": 200,
+        "encoding": null,
+        "mime": "application/json",
+        "bytes": 40,
+        "rawBytes": 40,
+        "sha256Verified": true
+      }
+    },
+    {
+      "path": "src/chunks/bundle.js",
+      "identity": {
+        "status": 200,
+        "encoding": null,
+        "mime": "application/javascript",
+        "bytes": 10738,
+        "rawBytes": 10738,
+        "sha256Verified": true
+      },
+      "gzip": {
+        "status": 200,
+        "encoding": "gzip",
+        "mime": "application/javascript",
+        "bytes": 4013,
+        "rawBytes": 10738,
+        "sha256Verified": true
+      }
+    },
+    {
+      "path": "cocos-js/cc.js",
+      "identity": {
+        "status": 200,
+        "encoding": null,
+        "mime": "application/javascript",
+        "bytes": 2121621,
+        "rawBytes": 2121621,
+        "sha256Verified": true
+      },
+      "gzip": {
+        "status": 200,
+        "encoding": "gzip",
+        "mime": "application/javascript",
+        "bytes": 534861,
+        "rawBytes": 2121621,
+        "sha256Verified": true
+      }
+    },
+    {
+      "path": "assets/main/config.json",
+      "identity": {
+        "status": 200,
+        "encoding": null,
+        "mime": "application/json",
+        "bytes": 22365,
+        "rawBytes": 22365,
+        "sha256Verified": true
+      },
+      "gzip": {
+        "status": 200,
+        "encoding": "gzip",
+        "mime": "application/json",
+        "bytes": 5999,
+        "rawBytes": 22365,
+        "sha256Verified": true
+      }
+    },
+    {
+      "path": "assets/resources/config.json",
+      "identity": {
+        "status": 200,
+        "encoding": null,
+        "mime": "application/json",
+        "bytes": 24334,
+        "rawBytes": 24334,
+        "sha256Verified": true
+      },
+      "gzip": {
+        "status": 200,
+        "encoding": "gzip",
+        "mime": "application/json",
+        "bytes": 7069,
+        "rawBytes": 24334,
+        "sha256Verified": true
+      }
+    },
+    {
+      "path": "assets/main/index.js",
+      "identity": {
+        "status": 200,
+        "encoding": null,
+        "mime": "application/javascript",
+        "bytes": 736255,
+        "rawBytes": 736255,
+        "sha256Verified": true
+      },
+      "gzip": {
+        "status": 200,
+        "encoding": "gzip",
+        "mime": "application/javascript",
+        "bytes": 353518,
+        "rawBytes": 736255,
+        "sha256Verified": true
+      }
+    },
+    {
+      "path": "assets/resources/index.js",
+      "identity": {
+        "status": 200,
+        "encoding": null,
+        "mime": "application/javascript",
+        "bytes": 605,
+        "rawBytes": 605,
+        "sha256Verified": true
+      },
+      "gzip": {
+        "status": 200,
+        "encoding": null,
+        "mime": "application/javascript",
+        "bytes": 605,
+        "rawBytes": 605,
+        "sha256Verified": true
+      }
+    }
+  ]
+}

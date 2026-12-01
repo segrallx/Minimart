@@ -1,0 +1,55 @@
+{
+  "capturedAt": "2026-12-01T04:02:56.795Z",
+  "checks": [
+    {
+      "requested": "default",
+      "url": "http://10.10.128.109:8787/releases/20261201T035936Z-d50c5f04b234/",
+      "state": {
+        "id": "store01-classic",
+        "time": 0.016899999976158143,
+        "pacingPatch": true
+      },
+      "errors": []
+    },
+    {
+      "requested": "store01-classic",
+      "url": "http://10.10.128.109:8787/releases/20261201T035936Z-d50c5f04b234/?scene=store01-classic",
+      "state": {
+        "id": "store01-classic",
+        "time": 0.016899999976158143,
+        "pacingPatch": true
+      },
+      "errors": []
+    },
+    {
+      "requested": "store01-big",
+      "url": "http://10.10.128.109:8787/releases/20261201T035936Z-d50c5f04b234/?scene=store01-big",
+      "state": {
+        "id": "store01-big",
+        "time": 0.016700000047683714,
+        "pacingPatch": true
+      },
+      "errors": []
+    },
+    {
+      "requested": "store03-portrait",
+      "url": "http://10.10.128.109:8787/releases/20261201T035936Z-d50c5f04b234/?scene=store03-portrait",
+      "state": {
+        "id": "store03-portrait",
+        "time": 0.0165,
+        "pacingPatch": true
+      },
+      "errors": []
+    },
+    {
+      "requested": "store13-cross",
+      "url": "http://10.10.128.109:8787/releases/20261201T035936Z-d50c5f04b234/?scene=store13-cross",
+      "state": {
+        "id": "store13-cross",
+        "time": 0.017399999976158143,
+        "pacingPatch": true
+      },
+      "errors": []
+    }
+  ]
+}

@@ -230,8 +230,14 @@ export class StaticSceneRenderer {
 
       const scale = group.motion.sync(occupants, dt);
 
-      for (const source of [group.left, group.right])
-        source.node.setScale(source.baseScale.x * scale, source.baseScale.y, source.baseScale.z);
+      for (const source of [group.left, group.right]) {
+        const x = source.baseScale.x * scale;
+        const current = source.node.scale;
+
+        // 开关补间仍逐帧推进，完全静止时不让相同缩放反复污染门和子节点的矩阵。
+        if (current.x !== x || current.y !== source.baseScale.y || current.z !== source.baseScale.z)
+          source.node.setScale(x, source.baseScale.y, source.baseScale.z);
+      }
     }
   }
 

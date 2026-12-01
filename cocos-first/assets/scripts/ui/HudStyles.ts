@@ -101,6 +101,14 @@ export const HUD_CSS = `
   padding: 5px;
   box-shadow: none;
 }
+#mm-hud .mm-scene-launch {
+  border: 2px solid #9771b9;
+  background: #fbf3e5;
+  color: #452c57;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
 .mm-tool-icon {
   width: 100%;
   height: 100%;
@@ -157,22 +165,16 @@ export const HUD_CSS = `
     transform 0.15s;
 }
 .mm-scene-picker {
-  margin-top: 16px;
-  border-top: 1px solid #ded3e5;
-  padding-top: 12px;
-}
-.mm-scene-picker h3 {
-  margin: 0 0 5px;
-  font-size: 18px;
+  margin: 0 0 16px;
 }
 .mm-scene-picker p {
-  font-size: 12px;
+  font-size: 14px;
   color: #675273;
   line-height: 1.5;
 }
 .mm-scene-picker > div {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
   gap: 8px;
 }
 .mm-scene-picker button {
@@ -405,10 +407,15 @@ export const HUD_CSS = `
   margin-top: 18px;
 }
 .mm-dialog-actions button {
+  min-height: 44px;
   padding: 9px 17px;
   background: #e4d6ed;
   border-radius: 10px;
   font-size: 13px !important;
+}
+.mm-dialog-actions .mm-danger {
+  background: #b83c43;
+  color: #ffffff;
 }
 .mm-settings-grid {
   display: grid;

@@ -121,27 +121,38 @@ export class StockRenderer {
     }
 
     items.forEach(
-      /** 复用已有商品实例，按库存显隐并写入对应槽位的原始变换。 */
+      /** 按库存显隐；只写入改变的槽变换，动态货槽每帧仍逐值比较以保持跟随。 */
       (node, index) => {
         node.active = index < amount;
 
         if (!node.active) return;
 
         const slot = slots[index];
+        const x = slot?.position[0] ?? station.outputPoint?.x ?? station.x;
 
-        if (slot) {
-          node.setPosition(...slot.position);
+        const y =
+          slot?.position[1] ??
+          (station.outputPoint?.y ?? station.y ?? 0) + 1.2 + Math.floor(index / 3) * 1.05;
 
-          if (slot.rotation) node.setRotation(new Quat(...slot.rotation));
+        const z = slot?.position[2] ?? -(station.outputPoint?.z ?? station.z);
+        const position = node.position;
 
-          if (slot.scale) node.setScale(...slot.scale);
-        } else {
-          // 未配置原始库存槽位的自定义关卡使用 Game 已解析的坐标，不能再套设施差量。
-          node.setPosition(
-            station.outputPoint?.x ?? station.x,
-            (station.outputPoint?.y ?? station.y ?? 0) + 1.2 + Math.floor(index / 3) * 1.05,
-            -(station.outputPoint?.z ?? station.z),
-          );
+        // Creator 的相同值赋值也会递归标脏，避免静态商品连同轮廓每帧重算世界矩阵和 UBO。
+        if (position.x !== x || position.y !== y || position.z !== z) node.setPosition(x, y, z);
+
+        if (slot?.rotation) {
+          const rotation = node.rotation;
+          const [x, y, z, w] = slot.rotation;
+
+          if (rotation.x !== x || rotation.y !== y || rotation.z !== z || rotation.w !== w)
+            node.setRotation(new Quat(x, y, z, w));
+        }
+
+        if (slot?.scale) {
+          const scale = node.scale;
+          const [x, y, z] = slot.scale;
+
+          if (scale.x !== x || scale.y !== y || scale.z !== z) node.setScale(x, y, z);
         }
       },
     );

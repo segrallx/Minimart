@@ -5,6 +5,7 @@ export interface PadVisualState {
   cost: number;
   paid?: number;
   remaining?: number;
+  visibleRemaining?: number;
   complete?: boolean;
   available?: boolean;
   visible?: boolean;
@@ -92,7 +93,7 @@ export function groundPadKey(pad: Pick<PadVisualState, 'id' | 'kind'>): string {
 
 /** 以模拟系统给出的余额为准；兼容仅暴露已付金额的升级地贴。 */
 export function groundPadRemaining(pad: PadVisualState): number {
-  return Math.max(0, pad.remaining ?? pad.cost - (pad.paid || 0));
+  return Math.max(0, pad.visibleRemaining ?? pad.remaining ?? pad.cost - (pad.paid || 0));
 }
 
 /** 沿用 DOTween 默认 OutQuad，出场与完成均只缩放运行时视觉子节点。 */

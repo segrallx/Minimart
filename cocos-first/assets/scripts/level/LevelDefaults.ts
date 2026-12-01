@@ -79,8 +79,13 @@ export const CONFIG = {
   coinPickupRange: 5.8,
   coinPickupDelay: 0,
   padRange: 5,
-  padDwell: 0.3,
-  padPaymentInterval: 0.1,
+  padDwell: 0.30000001192092896,
+  padPaymentInterval: 0.10000000149011612,
+  padCashIncreaseInterval: 0.009999999776482582,
+  padCashIncreaseDivisor: 1000,
+  padCashPaymentSpeedIncrease: 1,
+  padCashTailThreshold: 10,
+  padCashFlightDuration: 0.45,
 };
 
 export const RECONSTRUCTION = {

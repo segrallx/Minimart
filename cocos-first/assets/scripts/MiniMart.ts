@@ -15,7 +15,14 @@ import {
 } from 'cc';
 import { Game } from './Game';
 import { Hud } from './Hud';
-import { SceneView } from './SceneView';
+import { SceneView, loadResource } from './SceneView';
+import {
+  afterLoadingPaint,
+  failLoading,
+  hideLoading,
+  showLoading,
+  updateLoading,
+} from './ui/LoadingProgress';
 import { FullRunDriver } from './qa/FullRunDriver';
 import { BigStoreRunDriver } from './qa/BigStoreRunDriver';
 import { LevelAuthoring } from './authoring/LevelAuthoring';
@@ -49,6 +56,7 @@ export class MiniMart extends Component {
   hud: Hud;
   camera: Camera;
   ready = false;
+  private resetting = false;
   keys = new Set<string>();
   allMap = false;
   saveClock = 0;
@@ -81,7 +89,20 @@ export class MiniMart extends Component {
 
   /** 先辨认当前场景和明确 URL 入口，再决定存档键；Editor 直接预览不被跳回旧场景。 */
   prepareScene(): boolean {
-    const actualName = director.getScene()?.name;
+    let actualName = director.getScene()?.name;
+
+    // Creator 的 current_scene 预览可能没有场景名；仅此时用已保存作者入口恢复店型。
+    if (!actualName) {
+      const authoring =
+        this.node?.getComponentInChildren(LevelAuthoring) ||
+        this.node?.getComponent(LevelAuthoring);
+
+      actualName = SCENE_CATALOG.find(
+        /** 数据根只补足匿名预览身份，具名的自定义场景仍保留自己的独立存档。 */
+        (scene) => scene.datasetRoot === authoring?.datasetRoot,
+      )?.sceneName;
+    }
+
     const requested = reconstructionScene(new URLSearchParams(location.search).get('scene'));
 
     this.sceneInfo = resolveReconstructionScene(location.search, actualName);
@@ -94,23 +115,12 @@ export class MiniMart extends Component {
     const current = resolveReconstructionScene('', actualName);
 
     if (requested && current.id !== requested.id) {
-      director.loadScene(
+      showLoading(`正在进入${requested.title}`, '准备地图资源', 10);
+
+      this.loadSceneWithProgress(
         requested.sceneName,
-        /** 保留旧 Scene 节点名的资源也归一为入口名；加载失败则明确显示原因。 */ (
-          error,
-          loadedScene,
-        ) => {
-          if (!error) {
-            if (loadedScene) loadedScene.name = requested.sceneName;
-
-            return;
-          }
-
-          console.error('Scene entry could not be loaded', error);
-          const loading = document.querySelector('#mm-loading');
-
-          if (loading) loading.textContent = `场景载入失败：${requested.title}`;
-        },
+        /** 直达链接没有可回退的已运行店铺，失败时在加载层显示重试。 */ () =>
+          failLoading('关卡加载失败，请重试。'),
       );
 
       return false;
@@ -119,34 +129,69 @@ export class MiniMart extends Component {
     return true;
   }
 
+  /** 先让进度层绘制，再按 Cocos 资源回调推进场景下载；加载成功后由新场景接管进度。 */
+  private async loadSceneWithProgress(sceneName: string, failed: () => void): Promise<void> {
+    await afterLoadingPaint();
+
+    try {
+      director.preloadScene(
+        sceneName,
+        /** 将已经下载的资源数映射到地图下载阶段，后续店铺初始化另行计数。 */ (done, total) => {
+          const percent = total > 0 ? Math.floor((done / total) * 18) : 0;
+
+          updateLoading('加载地图资源', 10 + percent);
+        },
+        /** 场景文件准备好后正式切换；实例的资源初始化尚未完成。 */ (preloadError) => {
+          if (preloadError) {
+            failed();
+
+            return;
+          }
+
+          updateLoading('进入场景', 30);
+
+          const accepted = director.loadScene(
+            sceneName,
+            /** 保留官方地图名，防止旧资源别名导致 URL 意外反向切换。 */ (error, loadedScene) => {
+              if (error) failed();
+              else if (loadedScene) loadedScene.name = sceneName;
+            },
+          );
+
+          if (!accepted) failed();
+        },
+      );
+    } catch (error) {
+      console.error('Scene could not be loaded', error);
+      failed();
+    }
+  }
+
   /** 切场景前保存进度并先发布目标路由，使新组件 start 不会按旧 URL 反向加载；失败回滚。 */
   selectScene(id: string): void {
     const target = reconstructionScene(id);
 
-    if (!target || target.id === this.sceneInfo.id) return;
+    if (!this.ready || !target || target.id === this.sceneInfo.id) return;
 
     this.save();
     this.inputController?.cancel();
     this.ready = false;
-    this.hud?.toast(`正在载入${target.title}…`);
+    showLoading(`正在切换到${target.title}`, '准备地图资源', 10);
     const previousUrl = location.href;
 
     history.replaceState(null, '', reconstructionSceneUrl(target.id, previousUrl));
 
-    director.loadScene(
-      target.sceneName,
-      /** 失败时继续当前场景，成功时让新组件按新的 URL 读取独立存档。 */ (error, loadedScene) => {
-        if (error) {
-          history.replaceState(null, '', previousUrl);
-          this.ready = true;
-          this.hud?.toast('场景载入失败，请检查构建场景列表');
+    /** 恢复当前店和路由；同步拒绝与异步失败都走此入口，避免卡在不可操作状态。 */
+    const recover = () => {
+      if (this.ready) return;
 
-          return;
-        }
+      history.replaceState(null, '', previousUrl);
+      this.ready = true;
+      hideLoading();
+      this.hud?.toast('关卡载入失败，请重试');
+    };
 
-        if (loadedScene) loadedScene.name = target.sceneName;
-      },
-    );
+    this.loadSceneWithProgress(target.sceneName, recover);
   }
 
   /** 载入场景配置和存档后组装经营、渲染与输入；QA 使用独立存档，避免覆盖正常试玩进度。 */
@@ -155,6 +200,8 @@ export class MiniMart extends Component {
       if (!this.prepareScene()) return;
 
       document.title = 'My Mini Mart · ' + this.sceneInfo.title;
+      updateLoading('准备店铺与存档', 34);
+      await afterLoadingPaint();
 
       document
         .querySelectorAll('.header,.footer')
@@ -198,7 +245,10 @@ export class MiniMart extends Component {
 
       this.hud = new Hud({
         audioSettings: this.audio.settings,
-        cameraControls: ['store01-classic', 'store01-big'].includes(this.sceneInfo.id),
+        cameraControls: SCENE_CATALOG.some(
+          /** 只有正式登记的地图显示公共的手动镜头操作。 */ (scene) =>
+            scene.id === this.sceneInfo.id,
+        ),
         tap: /** 点击界面按钮使用原版轻触音，不修改经营或移动输入。 */ () => this.beep('move'),
         sceneOptions: SCENE_CATALOG.map(
           /** 菜单只读取统一入口表，不维护另一份场景身份或存档规则。 */ (scene) => ({
@@ -227,7 +277,17 @@ export class MiniMart extends Component {
       this.levelAuthoring =
         this.node.getComponentInChildren(LevelAuthoring) || this.node.getComponent(LevelAuthoring);
 
-      const levelDefinition = this.levelAuthoring?.compile();
+      // 所有关卡优先编译已保存的地编节点；尚未制作作者场景的旧入口才读取基础 JSON。
+      const levelDefinition = this.levelAuthoring
+        ? this.levelAuthoring.compile()
+        : this.sceneInfo.archiveLayout
+          ? (
+              await loadResource<JsonAsset>(
+                this.sceneInfo.datasetRoot + '/level-definition',
+                JsonAsset,
+              )
+            ).json
+          : undefined;
 
       this.datasetRoot = levelDefinition?.datasetRoot || this.sceneInfo.datasetRoot;
 
@@ -263,6 +323,7 @@ export class MiniMart extends Component {
         this.node,
         this.simulation.levelDefinition?.playerSpawn || { x: 5, z: -45 },
         authoredCamera,
+        this.sceneInfo.archiveLayout ? this.simulation.levelDefinition.camera : undefined,
       );
 
       if (this.sceneInfo.id !== 'store01-classic')
@@ -278,7 +339,8 @@ export class MiniMart extends Component {
 
       if (this.sceneInfo.id === 'store01-classic')
         this.storeCamera = new ClassicCameraController(this.simulation, this.unlockCamera);
-      else if (this.sceneInfo.id === 'store01-big')
+      else if (this.sceneInfo.id === 'store01-big' || this.sceneInfo.archiveLayout)
+        // 新店只注入各自原版目标表；升级沿用已核验的共用 SkillUpgrade 展示与锁控。
         this.storeCamera = new StoreCameraController(this.simulation, this.unlockCamera, {
           cameraHighlights: this.simulation.levelDefinition.cameraHighlights || {},
         });
@@ -288,17 +350,29 @@ export class MiniMart extends Component {
 
       if (!authoredCamera) this.camera.clearColor = new Color(126, 188, 100, 255);
 
-      this.sceneView = new SceneView(this.node, this.levelAuthoring, this.datasetRoot);
+      this.sceneView = new SceneView(
+        this.node,
+        this.levelAuthoring,
+        this.datasetRoot,
+        !!this.sceneInfo.archiveLayout,
+      );
+
+      updateLoading('载入店铺与场景模型', 40);
       await this.sceneView.load();
+      updateLoading('载入顾客与角色', 57);
       await this.sceneView.loadCharacters();
+      updateLoading('载入设施与商品', 71);
       await this.sceneView.loadProps();
+      updateLoading('载入附件与包装', 82);
       await this.sceneView.loadAccessories();
+      updateLoading('载入界面资源', 90);
 
       this.uiIcons = (
         await new Promise<JsonAsset>(
           /* 异步读取原商品与表情图标，载入失败时让启动流程统一处理异常。 */ (resolve, reject) =>
             resources.load(
-              this.datasetRoot + '/ui-icons',
+              (this.sceneInfo.archiveLayout ? 'mm/reference-products' : this.datasetRoot) +
+                '/ui-icons',
               JsonAsset,
               /* 将资源加载的错误或图标资源交还等待中的启动流程。 */ (e, a) =>
                 e ? reject(e) : resolve(a),
@@ -321,6 +395,7 @@ export class MiniMart extends Component {
       this.worldUiAnchors = JSON.parse(JSON.stringify(anchorsAsset.json));
 
       this.cashIcon = this.uiIcons.cash || '';
+      updateLoading('准备营业', 96);
       this.applyWorldUiAuthoring();
       this.bindInput();
       this.labels = document.createElement('div');
@@ -356,14 +431,22 @@ export class MiniMart extends Component {
         );
       }
 
-      document.querySelector('#mm-loading')?.remove();
-      this.ready = true;
-
       this.fullscreenControl = new FullscreenControl(
         /* 把全屏控制的浏览器限制反馈显示到现有提示层。 */ (message) => this.hud.toast(message),
+        /* iOS 进入安装页之前保存正在玩的店铺，返回后可继续。 */ () => this.save(),
       );
 
-      this.hud.toast('单指拖动移动 · 轻点寻路 · 双指缩放 · 右侧视角按钮调镜头');
+      // 原版后期店依赖跨店钱包；独立直达只提示显式补款入口，不擅自赠资或预开设施。
+      const needsEntryCash =
+        this.sceneInfo.archiveLayout &&
+        this.simulation.state.money === 0 &&
+        !this.simulation.state.unlockedStages.length;
+
+      this.hud.toast(
+        needsEntryCash
+          ? '本关原版沿用上关现金 · 独立试玩可点左上现金补款'
+          : '单指拖动移动 · 轻点寻路 · 双指缩放 · 右侧视角按钮调镜头',
+      );
 
       // 保留状态诊断与普通输入入口，便于复现浏览器试玩；经营仍由同一模拟规则推进。
       (window as any).miniMart = {
@@ -378,9 +461,12 @@ export class MiniMart extends Component {
       };
 
       (window as any).__mm = this;
+      this.ready = true;
+      updateLoading('加载完成', 100);
+      hideLoading();
     } catch (e) {
       console.error('MiniMart startup failed', e);
-      this.hud?.toast('载入失败：' + e.message);
+      failLoading('游戏加载失败，请重试。');
     }
   }
 
@@ -395,6 +481,12 @@ export class MiniMart extends Component {
         this.hud.blocksInput ||
         this.simulation.state.paused ||
         this.unlockCamera.blocksMovement,
+      suspended:
+        /* 仅原展示临时暂停键盘输出；菜单与暂停优先清键，展示结束恢复仍按住的方向。 */ () =>
+          this.ready &&
+          !this.hud.blocksInput &&
+          !this.simulation.state.paused &&
+          this.unlockCamera.blocksMovement,
       moveTo: /* 把画布点击投影到地面，仅对有效交点发出普通寻路目标。 */ (x, y) => {
         if (this.unlockCamera.blocksMovement) return;
 
@@ -566,7 +658,7 @@ export class MiniMart extends Component {
 
   /** 处理菜单、手动补款、暂停和重开并刷新存档；补款不计经营收入，也不代付地贴。 */
   action(name: string, payload: any) {
-    if (!this.simulation) return;
+    if (!this.simulation || this.resetting) return;
 
     const s = this.simulation.state;
 
@@ -580,12 +672,9 @@ export class MiniMart extends Component {
       this.unlockCamera?.clear();
       this.hud.toast(this.allMap ? '全图视角 · 再点返回跟随' : '跟随视角');
     } else if (name === 'reset') {
-      this.unlockCamera?.clear();
-      this.simulation.reset();
-      this.storeCamera?.reset();
-      this.clearLabels();
-      localStorage.removeItem(this.saveKey);
-      this.allMap = false;
+      this.resetCurrentLevel();
+
+      return;
     } else if (name === 'unlock-cash') {
       const amount = addUnlockCash(this.simulation);
 
@@ -619,6 +708,29 @@ export class MiniMart extends Component {
     this.save();
   }
 
+  /** 只清理当前存档槽及其轨迹并重载本关；先禁止保存，防止离页时旧进度被写回。 */
+  private resetCurrentLevel() {
+    if (!this.ready || this.resetting) return;
+
+    this.resetting = true;
+    this.ready = false;
+    this.inputController?.cancel();
+
+    try {
+      localStorage.removeItem(this.saveKey);
+      sessionStorage.removeItem(this.qaHistoryKey);
+      showLoading(`正在重置${this.sceneInfo.title}`, '清理进度并重新开始本关', 10);
+      location.reload();
+    } catch (error) {
+      this.resetting = false;
+      this.ready = true;
+      hideLoading();
+      this.save();
+      this.hud?.toast('重置失败，当前进度已保留，请重试');
+      console.error('关卡重置失败', error);
+    }
+  }
+
   /** 经营使用限幅时差，原门补间保留真实渲染时差；加速只用于独立 QA。 */
   update(dt: number) {
     if (!this.ready) return;
@@ -633,7 +745,7 @@ export class MiniMart extends Component {
     }
 
     if (this.unlockCamera.blocksMovement) {
-      this.inputController.cancel();
+      this.inputController.cancel(false);
       this.simulation.cancelMove();
     }
 
@@ -667,7 +779,7 @@ export class MiniMart extends Component {
     const focus = this.unlockCamera.update(s.paused ? 0 : dt, s.player);
 
     if (this.unlockCamera.blocksMovement) {
-      this.inputController.cancel();
+      this.inputController.cancel(false);
       this.simulation.cancelMove();
       s.player.moving = false;
     }
@@ -708,6 +820,8 @@ export class MiniMart extends Component {
 
   /** 序列化当前经营状态到对应存档槽，正常游玩与独立 QA 互不覆盖。 */
   save() {
+    if (this.resetting) return;
+
     if (this.simulation)
       try {
         localStorage.setItem(this.saveKey, this.simulation.serialize());
