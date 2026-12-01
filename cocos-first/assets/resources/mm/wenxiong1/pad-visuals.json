@@ -94,10 +94,17 @@
     },
     "job:cashier": {
       "icon": "Cashier",
-      "title": "收银员",
+      "title": "左区收银员",
       "shelf": false,
       "hasVisualBlockedGround": false,
       "sourceDescriptor": "Mat_Activate__Worker_Cashier_Section_1"
+    },
+    "job:shelver": {
+      "icon": "Shelver",
+      "title": "左区补货员",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate__Worker_Shelf2_Section_1"
     },
     "job:cashierRight": {
       "icon": "Cashier",
@@ -106,9 +113,9 @@
       "hasVisualBlockedGround": false,
       "sourceDescriptor": "Mat_Activate__Worker_Cashier_Section_1"
     },
-    "job:shelver": {
+    "job:shelverRight": {
       "icon": "Shelver",
-      "title": "补货员",
+      "title": "右区补货员",
       "shelf": false,
       "hasVisualBlockedGround": false,
       "sourceDescriptor": "Mat_Activate__Worker_Shelf2_Section_1"

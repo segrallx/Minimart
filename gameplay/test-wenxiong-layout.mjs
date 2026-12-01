@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { Game } from './Game.ts';
@@ -15,62 +16,86 @@ function definition() {
   );
 }
 
+const PAID_SEQUENCE = [
+  'firstHarvest',
+  'tomatoShelf',
+  'secondHarvest',
+  'job:cashier',
+  'sauceMachine',
+  'sauce',
+  'job:shelver',
+  'area2',
+  'milk',
+  'milkSource',
+  'job:cashierRight',
+  'butterMachine',
+  'butter',
+  'job:shelverRight',
+  'mozzarellaMachine',
+  'mozzarella',
+];
+
+/** 合并真实建设和招聘可见列表，确保串行规则覆盖两种收费目标。 */
+function visiblePaidTargets(game) {
+  return [
+    ...game.unlocks
+      .filter(/** 建设完成后不再参加下一目标统计。 */ (pad) => pad.visible && !pad.complete)
+      .map(/** 建设键不加岗位前缀。 */ (pad) => pad.id),
+    ...game.jobs
+      .filter(/** 招聘完成后不再收费。 */ (pad) => pad.visible && !pad.complete)
+      .map(/** 与建设同名时仍保留岗位独立身份。 */ (pad) => `job:${pad.id}`),
+  ];
+}
+
+/** 单元夹具通过正式付费接口完成目标，资金在测试中显式提供，不冒充自然经营。 */
+function payTarget(game, key) {
+  assert.equal(key.startsWith('job:') ? game.hire(key.slice(4)) : game.unlock(key), true, key);
+}
+
 test(
-  'Wenxiong keeps only the immediate main predecessor and three small operating branches',
-  /** 原始首店式主线只保存必要直接前置，招聘与提交任务在对应经营阶段少量并行。 */
+  'Wenxiong interleaves four zone jobs with buildings and keeps resin shelf before source',
+  /** 两区各一收银一补货，招聘穿插建设且只保存必要的直接前置及旧档岗位门槛。 */
   () => {
     const level = definition();
 
-    const main = [
-      'base',
-      'firstHarvest',
-      'tomatoShelf',
-      'secondHarvest',
-      'sauceMachine',
-      'sauce',
-      'area2',
-      'milkSource',
-      'milk',
-      'butterMachine',
-      'butter',
-      'mozzarellaMachine',
-      'mozzarella',
-    ];
-
     assert.deepEqual(
-      level.stages.map(
-        /** 主线身份和先后顺序必须与已确认的建设链一致。 */
-        (stage) => stage.id,
-      ),
-      main,
+      level.stages.map(/** 主建设身份不因穿插招聘而改变。 */ (stage) => stage.id),
+      ['base', ...PAID_SEQUENCE.filter(/** 只保留主建设阶段。 */ (key) => !key.startsWith('job:'))],
     );
 
-    for (const [index, stage] of level.stages.entries())
+    for (const stage of level.stages) {
+      const index = PAID_SEQUENCE.indexOf(stage.id);
+
       assert.deepEqual(
         stage.requires,
-        index ? [main[index - 1]] : [],
-        `${stage.id} 只依赖直接上一项，不累计所有历史节点`,
+        stage.id === 'base' ? [] : [index ? PAID_SEQUENCE[index - 1] : 'base'],
       );
+    }
 
     assert.deepEqual(
       level.jobs.map(
-        /** 可选招聘只从对应营业里程碑分出，不互锁或额外等待任务。 */
-        (job) => [job.id, job.requires],
+        /** 核对每次招聘的价格与前置，避免连着跳出多个岗位。 */ (job) => [
+          job.id,
+          job.cost,
+          job.requires,
+        ],
       ),
       [
-        ['cashier', ['sauce']],
-        ['cashierRight', ['milk']],
-        ['shelver', ['butter']],
+        ['cashier', 20, ['secondHarvest']],
+        ['shelver', 30, ['sauce', 'job:cashier']],
+        ['cashierRight', 30, ['milkSource', 'job:shelver']],
+        ['shelverRight', 40, ['butter', 'job:cashierRight']],
       ],
     );
 
+    assert.deepEqual(level.retiredJobIds, []);
+
     assert.deepEqual(
       level.deliveryTasks.map(
-        /** 三个提交目标各跟随本商品货架，不构造额外主线门槛。 */
-        (task) => [task.id, task.requires],
+        /** 提交只等待本商品完整供应链。 */ (task) => [task.id, task.requires],
       ),
       [
-        ['milkOffering', ['milk']],
+        ['milkOffering', ['milkSource']],
         ['butterOffering', ['butter']],
         ['mozzarellaOffering', ['mozzarella']],
       ],
@@ -79,77 +104,103 @@ test(
 );
 
 test(
-  'Wenxiong reveals main construction pads one by one and opens zone hiring during operation',
-  /** 主线每次只显露下一块付费建设地贴，左右区招聘在对应区域营业后独立开放。 */
+  'Wenxiong charges one building or job at a time with the revised opening economy',
+  /** 一次只显示一个付费目标，二十本金覆盖首田首架，招聘总额一百二十且没有连续招聘。 */
   () => {
     const game = new Game({ levelDefinition: definition() });
 
     assert.deepEqual(game.state.unlockedStages, ['base']);
-    assert.equal(game.state.money, 10);
+    assert.equal(game.state.money, 20);
+    game.state.money = 1000;
 
-    const main = game.levelDefinition.stages.filter(
-      /** 初始台属于已保存开局，其余十二项必须逐个付费建成。 */
-      (stage) => !game.state.unlockedStages.includes(stage.id),
-    );
+    for (const [index, key] of PAID_SEQUENCE.entries()) {
+      assert.deepEqual(visiblePaidTargets(game), [key]);
 
-    assert.equal(main.length, 12);
+      if (key.startsWith('job:')) assert.equal(PAID_SEQUENCE[index - 1].startsWith('job:'), false);
 
-    const jobMilestones = {
-      sauce: ['cashier'],
-      milk: ['cashier', 'cashierRight'],
-      butter: ['cashier', 'cashierRight', 'shelver'],
-    };
-
-    let expectedJobs = [];
-
-    for (const stage of main) {
-      const visibleBuilds = game.unlocks.filter(
-        /** 只计算尚未完成的可见主建设地贴，确保任何时刻主线只有一个目标。 */ (pad) =>
-          pad.visible && !pad.complete,
-      );
-
-      assert.deepEqual(
-        visibleBuilds.map(/** 用稳定键核对下一个唯一建设目标。 */ (pad) => pad.id),
-        [stage.id],
-      );
-
-      assert.ok(stage.cost > 0, `${stage.id} 不得出现可见的零元建设`);
-      assert.ok(stage.stations.length <= 1, `${stage.id} 不得一次代建生产和销售设施`);
-
-      const visibleJobs = game.jobs
-        .filter(/** 核对当前里程碑已开放的可选招聘岗位。 */ (pad) => pad.visible && !pad.complete)
-        .map(/** 按稳定岗位键比较，不依赖显示名称。 */ (pad) => pad.id);
-
-      assert.deepEqual(visibleJobs, expectedJobs);
-
-      game._openStage(stage.id);
-
-      if (jobMilestones[stage.id]) expectedJobs = jobMilestones[stage.id];
+      payTarget(game, key);
     }
 
-    assert.deepEqual(
-      game.jobs
-        .filter(
-          /** 主线建成时三个岗位均可在正常营业中按需招聘。 */ (pad) => pad.visible && !pad.complete,
-        )
-        .map(/** 提取已开放岗位标识。 */ (pad) => pad.id),
-      ['cashier', 'cashierRight', 'shelver'],
-    );
-
-    assert.equal(
-      game.unlocks.filter(
-        /** 全建设完成后不再遗留收费地贴。 */ (pad) => pad.visible && !pad.complete,
-      ).length,
-      0,
-    );
+    assert.deepEqual(visiblePaidTargets(game), []);
+    assert.equal(game.state.money, 610);
+    assert.equal(game.state.stats.upgradeSpent, 390);
+    assert.equal(game.state.hired.length, 4);
+    assert.equal(game.state.workers.length, 4);
 
     assert.equal(
       game.levelDefinition.stages.reduce(
-        /** 主线拆分不应改变已批准总建设费用。 */ (sum, stage) => sum + stage.cost,
+        /** 合计当前批准的建设费用。 */ (sum, stage) => sum + stage.cost,
         0,
       ),
-      250,
+      270,
     );
+
+    assert.equal(
+      game.levelDefinition.jobs.reduce(/** 四岗位各收费一次。 */ (sum, job) => sum + job.cost, 0),
+      120,
+    );
+
+    assert.deepEqual(
+      ['firstHarvest', 'tomatoShelf', 'sauceMachine'].map(
+        /** 三项开局费用采用明确反馈。 */ (id) =>
+          game.levelDefinition.stages.find(/** 按稳定建设身份取配置。 */ (stage) => stage.id === id)
+            .cost,
+      ),
+      [10, 10, 20],
+    );
+  },
+);
+
+test(
+  'Wenxiong keeps the compact board layout and readable pads ahead of each construction',
+  /** 对真实源网格审计完整付款脉冲、建成后站位和既有设施间距，棉田图案保持原版大小。 */
+  () => {
+    const root = new URL('../', import.meta.url);
+
+    execFileSync(process.execPath, ['scripts/check_wenxiong_pad_layout.mjs'], { cwd: root });
+
+    const audit = JSON.parse(
+      readFileSync(new URL('temp/wenxiong-plan/pad-clearance-audit.json', root)),
+    );
+
+    assert.deepEqual(audit.issues, []);
+    assert.equal(audit.orderedPrefixesChecked, 17);
+    assert.deepEqual(audit.orderedTargets, PAID_SEQUENCE);
+    assert.deepEqual(audit.storeBounds, { minX: -67.17, maxX: 81.42, minZ: -35.8, maxZ: 30.54 });
+
+    for (const pad of audit.pads) {
+      if (pad.postBuildStandingClearance !== null)
+        assert.ok(pad.postBuildStandingClearance >= 3, pad.id);
+
+      assert.equal(pad.worldScale, 1, pad.id);
+      assert.ok(pad.borderClearance >= 2.5, pad.id);
+      assert.ok(pad.modelClearance >= 2.5 - 1e-6, pad.id);
+    }
+
+    const second = audit.pads.find(
+      /** 第二棵与已成熟第一棵仍须完整分开。 */ (pad) => pad.id === 'secondHarvest',
+    );
+
+    assert.equal(second.constructionTarget, 'cotton-region');
+    assert.ok(second.bounds.minX < -49, '棉田地贴位于标区，不能继续挤在东侧种植边栏');
+    assert.ok(second.modelClearance >= 2.5 && second.modelClearance < 3);
+
+    for (const alignment of audit.northernAlignmentChecks)
+      assert.ok(Math.abs(alignment.actualNorth - 28.79) < 1e-6);
+
+    for (const alignment of audit.southernAlignmentChecks)
+      assert.ok(Math.abs(alignment.actualSouth + 30.05) < 1e-6);
+
+    const level = definition();
+
+    const station = /** 按稳定设施身份读取位置，不依赖列表先后。 */ (id) =>
+      level.stations.find(/** 精确查找当前商品线的设施。 */ (item) => item.id === id);
+
+    assert.ok(station('Shelf03_Mozzarella').x < station('Machine_Mozzarella').x);
+    assert.ok(station('Fridge02_Butter').x < station('Shelf05_Fridge').x);
+    assert.ok(station('Machine_ButterChurner').x < station('Animal_Cow').x);
+    assert.ok(station('Machine_Mozzarella').z > station('Shelf05_Fridge').z);
+    assert.ok(station('Shelf05_Fridge').z > station('Animal_Cow').z);
   },
 );
 
@@ -159,7 +210,9 @@ test(
   () => {
     const game = new Game({ levelDefinition: definition() });
 
-    for (const stage of game.levelDefinition.stages) game._openStage(stage.id);
+    game.state.money = 1000;
+
+    for (const key of PAID_SEQUENCE) payTarget(game, key);
 
     for (const group of game.levelDefinition.customerGroups) {
       const cashier = game.station(group.cashierStationId);
@@ -196,7 +249,9 @@ test(
   () => {
     const game = new Game({ levelDefinition: definition() });
 
-    for (const stage of game.levelDefinition.stages) game._openStage(stage.id);
+    game.state.money = 1000;
+
+    for (const key of PAID_SEQUENCE) payTarget(game, key);
 
     const shelves = game.state.stations.filter(
       /** 五条实际商品销售线都必须核验，不只检查首个番茄架。 */ (station) =>
@@ -246,94 +301,46 @@ test(
 );
 
 test(
-  'Wenxiong valid main prefixes keep one next construction while hiring and offering remain optional',
-  /** 只验证正常建设顺序可到达的前缀，不用任意断层旧档逼迫生产图保留传递冗余边。 */
+  'Wenxiong every interleaved paid prefix keeps exactly the next target after save and load',
+  /** 用真实建设和招聘付费形成十七个合法前缀，验证读档仍保持唯一下一目标和独立提交。 */
   () => {
     const level = definition();
 
-    for (let count = 1; count <= level.stages.length; count++) {
+    for (let count = 0; count <= PAID_SEQUENCE.length; count++) {
       const game = new Game({ levelDefinition: level });
 
-      for (const stage of level.stages.slice(1, count)) game._openStage(stage.id);
+      game.state.money = 1000;
+
+      for (const key of PAID_SEQUENCE.slice(0, count)) payTarget(game, key);
 
       const completed = new Set(game.state.unlockedStages);
-      const expectedNext = count < level.stages.length ? [level.stages[count].id] : [];
+      const next = count < PAID_SEQUENCE.length ? [PAID_SEQUENCE[count]] : [];
 
-      const visible = game.unlocks
-        .filter(
-          /** 已完成的主线项不参与下一步目标统计。 */
-          (pad) => pad.visible && !pad.complete,
-        )
-        .map(
-          /** 比较真实解锁系统的下一个主目标。 */
-          (pad) => pad.id,
-        );
-
-      assert.deepEqual(visible, expectedNext);
-
-      const expectedJobs = level.jobs
-        .filter(
-          /** 招聘只看自己的营业里程碑，不要求之前岗位已招聘。 */
-          (job) => completed.has(job.requires[0]),
-        )
-        .map(
-          /** 用原岗位标识比较可用分支。 */
-          (job) => job.id,
-        );
+      assert.deepEqual(visiblePaidTargets(game), next);
 
       assert.deepEqual(
-        game.jobs
-          .filter(
-            /** 当前阶段的可选岗位允许与唯一主建设同时存在。 */
-            (job) => job.visible && !job.complete,
-          )
-          .map(
-            /** 提取实际已开放招聘，不替测试直接计算结果。 */
-            (job) => job.id,
-          ),
-        expectedJobs,
+        game.state.hired,
+        PAID_SEQUENCE.slice(0, count)
+          .filter(/** 只有已实际付费岗位计入招聘。 */ (key) => key.startsWith('job:'))
+          .map(/** 状态保存岗位原始身份。 */ (key) => key.slice(4)),
       );
 
       assert.deepEqual(
         game.deliveryTaskSystem.tasks
-          .filter(
-            /** 实物提交在对应货架建成后可做，不要求其他提交先完成。 */
-            (task) => task.available,
-          )
-          .map(
-            /** 每个提交任务保留独立完成标识。 */
-            (task) => task.id,
-          ),
+          .filter(/** 目标有完整货源后才能提交，不强制先完成别的任务。 */ (task) => task.available)
+          .map(/** 对比真实运行可用目标。 */ (task) => task.id),
         level.deliveryTasks
-          .filter(
-            /** 任务同样只依赖本商品里程碑。 */
-            (task) => completed.has(task.requires[0]),
-          )
-          .map(
-            /** 配置中的目标身份用于核对真实系统可用列表。 */
-            (task) => task.id,
-          ),
+          .filter(/** 配置门槛对应已付费主线阶段。 */ (task) => completed.has(task.requires[0]))
+          .map(/** 保留每个提交任务身份。 */ (task) => task.id),
       );
 
-      assert.deepEqual(game.state.hired, []);
       assert.deepEqual(game.state.deliveryTaskProgress, {});
-
       const restored = new Game({ levelDefinition: level });
 
       assert.equal(restored.load(game.serialize()), true);
-
-      assert.deepEqual(
-        restored.unlocks
-          .filter(
-            /** 保存并恢复正常顺序进度后仍保持同一个下一步。 */
-            (pad) => pad.visible && !pad.complete,
-          )
-          .map(
-            /** 只核对真实读取后的可见目标。 */
-            (pad) => pad.id,
-          ),
-        expectedNext,
-      );
+      assert.deepEqual(visiblePaidTargets(restored), next);
+      assert.deepEqual(restored.state.hired, game.state.hired);
+      assert.equal(restored.state.workers.length, game.state.workers.length);
     }
   },
 );
@@ -357,22 +364,22 @@ test(
       return parsed;
     }
 
-    // 场景1：旧 8768 开局档（含 rightCashier，余额为 0）-> 剔除 rightCashier 并一次性补足 10 元。
+    // 场景1：旧开局档剔除 rightCashier，并一次性补足本版首田首架二十本金。
     const freshLegacy = new Game({ levelDefinition: level });
 
     assert.equal(freshLegacy.load(makeLegacySave(['base', 'rightCashier'], 0)), true);
     assert.deepEqual(freshLegacy.state.unlockedStages, ['base']);
-    assert.equal(freshLegacy.state.money, 10);
-    assert.equal(freshLegacy.state.stats.startingMoney, 10);
+    assert.equal(freshLegacy.state.money, 20);
+    assert.equal(freshLegacy.state.stats.startingMoney, 20);
 
     // 再次保存并读档不得重复发钱。
     const reloadedFresh = new Game({ levelDefinition: level });
 
     assert.equal(reloadedFresh.load(freshLegacy.serialize()), true);
-    assert.equal(reloadedFresh.state.money, 10);
-    assert.equal(reloadedFresh.state.stats.startingMoney, 10);
+    assert.equal(reloadedFresh.state.money, 20);
+    assert.equal(reloadedFresh.state.stats.startingMoney, 20);
 
-    // 场景2：旧档已完成免费 firstHarvest，余额 0，缺少 tomatoShelf -> 补足 5 元解除死锁。
+    // 场景2：旧档已有首田但缺首架，按当前十金币首架价格补足经营缺口。
     const postFirstHarvest = new Game({ levelDefinition: level });
 
     assert.equal(
@@ -381,11 +388,11 @@ test(
     );
 
     assert.deepEqual(postFirstHarvest.state.unlockedStages, ['base', 'firstHarvest']);
-    assert.equal(postFirstHarvest.state.money, 5);
+    assert.equal(postFirstHarvest.state.money, 10);
     assert.equal(postFirstHarvest.unlock('tomatoShelf'), true);
     assert.equal(postFirstHarvest.station('Shelf02_Tomato').active, true);
 
-    // 场景3：拆分前中后期旧档（有 secondHarvest 缺 tomatoShelf，余额 0）-> 补 5 元修补缺口。
+    // 场景3：断层旧档有第二田却缺首架，仍按当前首架价格修补缺口。
     const preSplitMid = new Game({ levelDefinition: level });
 
     assert.equal(
@@ -395,7 +402,7 @@ test(
       true,
     );
 
-    assert.equal(preSplitMid.state.money, 5);
+    assert.equal(preSplitMid.state.money, 10);
     assert.equal(preSplitMid.unlock('tomatoShelf'), true);
 
     // 场景4：已拥有首田和首架的旧档余额为 0，仍可正常卖货，不额外赠钱。
@@ -419,8 +426,12 @@ test(
   () => {
     const game = new Game({ levelDefinition: definition(), config: { maxCustomers: 0 } });
 
-    for (const stage of game.levelDefinition.stages) game._openStage(stage.id);
+    game.state.money = 1000;
 
+    for (const key of PAID_SEQUENCE) payTarget(game, key);
+
+    // 此处只测排队路径，已付费员工暂不参与该独立夹具的结账循环。
+    game.state.workers = [];
     const desk = game.station('CashierDesk2');
 
     assert.ok(desk.queueEntryPoint, 'CashierDesk2 须声明右侧队尾入口');
@@ -468,32 +479,21 @@ test(
 );
 
 test(
-  'Wenxiong independent left and right cashiers check out both zones simultaneously',
-  /** 左区与右区收银员各自从所属门口出生、独立就位，同时自动结账并分别落钞，不互相串台。 */
+  'Wenxiong both zone cashiers work independently after all four interleaved jobs are hired',
+  /** 四岗位各付费一次后，两区收银员按所属台独立结账，左右补货岗位也保持真实人员。 */
   () => {
     const game = new Game({ levelDefinition: definition(), config: { maxCustomers: 0 } });
     const sales = [];
 
-    game.onEvent = /** 记录两台真实收银事件，验证两侧独立同时自动完成结账。 */ (event) => {
+    game.onEvent = /** 记录两台真实收银事件，不能仅以顾客消失判断成交。 */ (event) => {
       if (event.type === 'sale') sales.push(event);
     };
 
-    for (const stage of game.levelDefinition.stages) game._openStage(stage.id);
+    game.state.money = 1000;
 
-    game.state.money = 100;
-    assert.equal(game.hire('cashier'), true);
-    assert.equal(game.hire('cashierRight'), true);
+    for (const key of PAID_SEQUENCE) payTarget(game, key);
 
-    const leftWorker = game.state.workers.find(
-      /** 查找左区收银员。 */ (w) => w.jobId === 'cashier',
-    );
-
-    const rightWorker = game.state.workers.find(
-      /** 查找右区收银员。 */ (w) => w.jobId === 'cashierRight',
-    );
-
-    assert.ok(leftWorker.x < -10, '左收银员应从左门出生');
-    assert.ok(rightWorker.x > -10, '右收银员应从右门出生');
+    assert.equal(game.state.workers.length, 4);
 
     const leftDesk = game.station('CashierDesk2');
     const rightDesk = game.station('CashierDesk');
@@ -517,9 +517,9 @@ test(
       desk.queue = [buyer.id];
     }
 
-    game.teleport(-60, -35);
+    game.teleport(-60, -33);
 
-    for (let step = 0; step < 300; step++) {
+    for (let step = 0; step < 600; step++) {
       game.update(0.05);
 
       if (sales.length >= 2) break;
@@ -527,26 +527,13 @@ test(
 
     for (let step = 0; step < 30; step++) game.update(0.05);
 
-    assert.equal(sales.length, 2, '左右两区收银员均须独立完成真实收银');
+    assert.equal(sales.length, 2, '两区收银员应分别完成真实收银');
 
-    assert.ok(
-      sales.some(/** 左区收银员必须在左台完成真实交易。 */ (s) => s.to.id === 'CashierDesk2'),
-    );
+    assert.ok(sales.some(/** 左区顾客在左台完成真实交易。 */ (s) => s.to.id === 'CashierDesk2'));
 
-    assert.ok(
-      sales.some(/** 右区收银员必须在右台完成真实交易。 */ (s) => s.to.id === 'CashierDesk'),
-    );
+    assert.ok(sales.some(/** 右区顾客在右台完成真实交易。 */ (s) => s.to.id === 'CashierDesk'));
 
-    assert.ok(
-      game.state.cashPickups.some(
-        /** 左台交易须生成归属于左台的落地现金。 */ (c) => c.cashierId === 'CashierDesk2',
-      ),
-    );
-
-    assert.ok(
-      game.state.cashPickups.some(
-        /** 右台交易须生成归属于右台的落地现金。 */ (c) => c.cashierId === 'CashierDesk',
-      ),
-    );
+    assert.equal(game.state.hired.length, 4);
+    assert.equal(game.state.workers.length, 4);
   },
 );

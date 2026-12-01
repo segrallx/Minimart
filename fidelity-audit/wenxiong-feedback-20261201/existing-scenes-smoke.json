@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-01T10:23:05.070Z",
+  "results": [
+    {
+      "scene": "default",
+      "actual": "store01-classic",
+      "url": "http://127.0.0.1:8769/",
+      "errors": []
+    },
+    {
+      "scene": "store01-classic",
+      "actual": "store01-classic",
+      "url": "http://127.0.0.1:8769/?scene=store01-classic",
+      "errors": []
+    },
+    {
+      "scene": "store01-big",
+      "actual": "store01-big",
+      "url": "http://127.0.0.1:8769/?scene=store01-big",
+      "errors": []
+    },
+    {
+      "scene": "store03-portrait",
+      "actual": "store03-portrait",
+      "url": "http://127.0.0.1:8769/?scene=store03-portrait",
+      "errors": []
+    },
+    {
+      "scene": "store13-cross",
+      "actual": "store13-cross",
+      "url": "http://127.0.0.1:8769/?scene=store13-cross",
+      "errors": []
+    }
+  ]
+}
