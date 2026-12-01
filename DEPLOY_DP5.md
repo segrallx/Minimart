@@ -2,6 +2,8 @@
 
 「MyMinimart 发布」和本项目的「发布到 dp5」默认发布本仓库的 `cocos-first` HTML 版：重新构建，传完整包，校验后切换。此流程不适用于 Unity 项目。
 
+最新发布：`20261201T093356Z-0e6efb55a541`（2026-12-01），详情见文末。
+
 ## 当前服务
 
 - MyMinimart 的内网入口是 `http://10.10.128.109:8787/`。Mac 已经通过现有 VPN 路由验收。它仅绑定 DP5 内网地址，未开放公网。
@@ -115,3 +117,25 @@ DP5 在发布暂存阶段给可有效压缩的静态资源生成 gzip 副本。�
 - 全905文件经内网HTTP下载校验与原包一致，498份gzip响应原字节95,737,452、压缩后19,902,797，零不一致；9份identity回退通过。沿用级别9无损压缩与原文件回退，未调整素材质量。
 - 静态格式、行宽、中文函数注释、类型和Python格式检查通过。全量验收曾因13项旧测试夹具失败，夹具已修复，其余82文件452测试随后全部通过；耗时的大店完整自然经营用例在该次全量中已通过，未重复运行。没有将先前失败的整条 `npm run verify` 写为成功。
 - 证据：`fidelity-audit/wenxiong1/validation.json`、`update-dp5-browser-flow.json`、`update-dp5-ui-validation.json`、`update-dp5-farm-visibility.json`、`dp5-http-validation.json`、`pad-clearance-audit.json`。
+
+### 2026-12-01 文兄关简化解锁与原生交互作者版发布
+
+- 从已合并 main 的同源 worktree 重新运行 `zsh scripts/build_dp5.command`，完整包907文件。
+  版本 `20261201T093356Z-0e6efb55a541`，ZIP SHA-256 为
+  `0e6efb55a54168c9be0dfb584e80926b9c294d874d21c9cb02317d0453e9bf05`。
+  DP5接收哈希一致，发布器返回907文件及成功版本；两端发布脚本哈希仍为
+  `ceab452867ef79ec79ab99f8090311cdcc5f24412a043ba6f3fa1957ba8b1a2f`。
+- 本次包含文兄关直接前置简化、招聘/任务分支修正、可保存的取货/排队/工作点和互动区域编译，
+  以及凹多边形交互判定。Editor 彩色标记在游玩中隐藏；辅助编辑能力在 Creator 使用。
+- 内网入口 `http://10.10.128.109:8787/?scene=wenxiong1` 已确认切换。
+  实际浏览器以独立新档自然经营，1041.33模拟秒、93单成交，三个实物提交目标各5件，
+  中途保存读档成功；左右顾客均回所属收银台，主线每次只开放下一块建设地贴。
+  手机触控、横竖屏/DPR2画布与相机比例通过，零脚本异常、零HTTP失败。
+  默认入口及普通店、大店、竖屏、十字四个显式入口均在独立浏览器冷加载成功，零运行异常。
+- 从Mac经内网HTTP下载全部907文件，解压后SHA-256逐一与交付清单匹配，MIME通过。
+  500份gzip响应原字节95,979,617，压缩后19,987,448，零不一致；8项必验资源的identity回退通过。
+  沿用原发布器级别9压缩与原文件回退，未降低素材质量。
+- 临时ZIP传输入口已移除，完整ZIP留在Web根外；旧版 `20261201T061835Z-0e110ea2c9b0` 保留回退。
+  已停在旧版本目录的页面需要重新打开稳定入口。
+- 证据位于 `fidelity-audit/editor/`：`dp5-validation.json`、`dp5-mobile.png`、
+  `dp5-completed.png`、`dp5-http-validation.json` 和 `dp5-scenes-smoke.json`。
