@@ -464,6 +464,16 @@ export function validateLevelDefinition(level: LevelDefinition): void {
   if (spawnSpacing !== undefined && (!Number.isFinite(spawnSpacing) || spawnSpacing < 0))
     throw new Error('Invalid customer spawn spacing');
 
+  const customerSpacing = level.simulation?.customerMinDistance;
+
+  if (customerSpacing !== undefined && (!Number.isFinite(customerSpacing) || customerSpacing < 0))
+    throw new Error('Invalid customer movement spacing');
+
+  const exitRadius = level.simulation?.customerExitRadius;
+
+  if (exitRadius !== undefined && (!Number.isFinite(exitRadius) || exitRadius < 0))
+    throw new Error('Invalid customer exit radius');
+
   const demand = level.customerDemand;
 
   if (demand) {

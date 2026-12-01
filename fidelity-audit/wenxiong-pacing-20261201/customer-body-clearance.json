@@ -1,0 +1,116 @@
+{
+  "capturedAt": "2026-12-01",
+  "scope": "真实顾客本体动画顶点的水平包围；不将帽子、商品、购物车或封箱计入本体",
+  "sources": {
+    "animation": {
+      "path": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/wenxiong-interaction-editor/cocos-first/assets/resources/mm/characters/customer-play.json",
+      "sha256": "cc2a548f266ab42f2860f0b9101097032f842a92cdf292e249dda982f8feb592"
+    },
+    "rootTransform": {
+      "path": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/wenxiong-interaction-editor/cocos-first/assets/scripts/CharacterTransform.ts",
+      "line": 5,
+      "detail": "顾客网格根相对导航根沿朝向后退0.5；世界位置[e.x-sin(yaw)*.5,e.y,-e.z+cos(yaw)*.5]"
+    },
+    "rotation": {
+      "path": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/wenxiong-interaction-editor/cocos-first/assets/scripts/rendering/ActorRenderer.ts",
+      "line": 244,
+      "detail": "角色世界Y旋转180-yawDegrees"
+    },
+    "outline": {
+      "path": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/wenxiong-interaction-editor/cocos-first/assets/scripts/rendering/ActorRenderer.ts",
+      "line": 168,
+      "width": 0.085
+    },
+    "animationSelection": {
+      "path": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/wenxiong-interaction-editor/cocos-first/assets/scripts/CharacterPresentation.ts",
+      "line": 44,
+      "excludedClip": "Work_Cashier仅适用于收银员工，不是普通顾客动作"
+    }
+  },
+  "clips": [
+    {
+      "clip": "Idle_Happy",
+      "frames": 41,
+      "sampledVertices": 25420,
+      "maximumRadiusFromMeshRoot": 1.4593782922875067,
+      "maximumRadiusFromNavigationRoot": 1.9292366366000828
+    },
+    {
+      "clip": "Run",
+      "frames": 8,
+      "sampledVertices": 4960,
+      "maximumRadiusFromMeshRoot": 1.4174752202419625,
+      "maximumRadiusFromNavigationRoot": 1.8328218680493749
+    },
+    {
+      "clip": "Idle_Happy_Carry",
+      "frames": 41,
+      "sampledVertices": 25420,
+      "maximumRadiusFromMeshRoot": 1.4601729349635268,
+      "maximumRadiusFromNavigationRoot": 1.9303885619221843
+    },
+    {
+      "clip": "Run_Carry",
+      "frames": 8,
+      "sampledVertices": 4960,
+      "maximumRadiusFromMeshRoot": 1.394472301625242,
+      "maximumRadiusFromNavigationRoot": 1.7364599045183855
+    }
+  ],
+  "maximumBodyRadiusFromNavigationRoot": 1.9303885619221843,
+  "bodyAndOutlineMinimumNavigationRootDistance": 4.030777123844369,
+  "proposedMinimumDistance": 4.2,
+  "safetyMarginBeyondActualBodyAndOutline": 0.16922287615563114,
+  "conservativeIndependentBound": 4.090345869927054,
+  "proof": "旋转不改变水平半径；动画过渡对同拓扑顶点线性插值，范数不超过端点最大值；平滑显示朝向同样被圆包围。",
+  "counterexampleAt2Point5": {
+    "clip": "Idle_Happy",
+    "frame": 0,
+    "headYBand": [
+      3.8,
+      4.8
+    ],
+    "first": {
+      "navigationPoint": [
+        0,
+        0
+      ],
+      "yawRadians": 3.141592653589793,
+      "headWorldBounds": {
+        "x": [
+          -0.8310000000000001,
+          1.193
+        ],
+        "y": [
+          3.887,
+          4.799
+        ],
+        "z": [
+          -1.914,
+          0.04800000000000004
+        ]
+      }
+    },
+    "second": {
+      "navigationPoint": [
+        0,
+        2.5
+      ],
+      "yawRadians": 0,
+      "headWorldBounds": {
+        "x": [
+          -1.193,
+          0.831
+        ],
+        "y": [
+          3.887,
+          4.799
+        ],
+        "z": [
+          -2.548,
+          -0.5860000000000001
+        ]
+      }
+    }
+  }
+}

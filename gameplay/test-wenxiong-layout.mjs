@@ -16,6 +16,45 @@ function definition() {
   );
 }
 
+test(
+  'Wenxiong opening income advances pads in short loops while staggered guests remain separated',
+  /** 不注资的真实经营须覆盖首轮与后续推进，不能只增加人口配置而仍让玩家长时间等钱。 */
+  () => {
+    const root = new URL('../', import.meta.url);
+    const output = new URL('temp/wenxiong-plan/pacing-regression.json', root);
+
+    execFileSync(process.execPath, ['scripts/measure_wenxiong_pacing.mjs', '', output.pathname], {
+      cwd: root,
+      timeout: 60000,
+    });
+
+    const report = JSON.parse(readFileSync(output));
+
+    const areaIndex = report.events.findIndex(
+      /** 前区节奏以跨区开放为止，跨区搬运和提交另记录实际边界。 */ (event) =>
+        event.key === 'area2',
+    );
+
+    assert.equal(report.completed, true);
+    assert(report.minimumDistance >= 4.2 - 1e-6);
+    assert(report.simulationSeconds < 600);
+    assert(report.arrivals[1].time - report.arrivals[0].time >= 0.25);
+    assert(report.arrivals[2].time > report.arrivals[1].time);
+
+    const secondField = report.events.find(
+      /** 首次真实采集与收银保留实际耗时，不用免费货币把它强压到十秒。 */
+      (event) => event.key === 'secondHarvest',
+    );
+
+    assert(secondField.interval <= 28);
+    assert(areaIndex >= 0);
+
+    for (const event of report.events.slice(3, areaIndex + 1)) {
+      assert(event.interval >= 4 && event.interval <= 18, JSON.stringify(event));
+    }
+  },
+);
+
 const PAID_SEQUENCE = [
   'firstHarvest',
   'tomatoShelf',
@@ -82,9 +121,9 @@ test(
       ),
       [
         ['cashier', 20, ['secondHarvest']],
-        ['shelver', 30, ['sauce', 'job:cashier']],
-        ['cashierRight', 30, ['milkSource', 'job:shelver']],
-        ['shelverRight', 40, ['butter', 'job:cashierRight']],
+        ['shelver', 20, ['sauce', 'job:cashier']],
+        ['cashierRight', 20, ['milkSource', 'job:shelver']],
+        ['shelverRight', 20, ['butter', 'job:cashierRight']],
       ],
     );
 
@@ -105,7 +144,7 @@ test(
 
 test(
   'Wenxiong charges one building or job at a time with the revised opening economy',
-  /** 一次只显示一个付费目标，二十本金覆盖首田首架，招聘总额一百二十且没有连续招聘。 */
+  /** 一次只显示一个付费目标，二十本金覆盖首田首架，招聘总额八十且没有连续招聘。 */
   () => {
     const game = new Game({ levelDefinition: definition() });
 
@@ -122,8 +161,8 @@ test(
     }
 
     assert.deepEqual(visiblePaidTargets(game), []);
-    assert.equal(game.state.money, 610);
-    assert.equal(game.state.stats.upgradeSpent, 390);
+    assert.equal(game.state.money, 730);
+    assert.equal(game.state.stats.upgradeSpent, 270);
     assert.equal(game.state.hired.length, 4);
     assert.equal(game.state.workers.length, 4);
 
@@ -132,12 +171,12 @@ test(
         /** 合计当前批准的建设费用。 */ (sum, stage) => sum + stage.cost,
         0,
       ),
-      270,
+      190,
     );
 
     assert.equal(
       game.levelDefinition.jobs.reduce(/** 四岗位各收费一次。 */ (sum, job) => sum + job.cost, 0),
-      120,
+      80,
     );
 
     assert.deepEqual(

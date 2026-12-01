@@ -59,6 +59,24 @@ function entrancePoint(cx, cy) {
   return point;
 }
 
+/** 顾客从门口左侧进店，与右侧离店动线保持四单位横向净距。 */
+function customerEntrancePoint(cx, cy) {
+  const point = entrancePoint(cx, cy);
+
+  point.x -= 2;
+
+  return point;
+}
+
+/** 同门离店使用右侧通道，不与补员在门外共用一个终点。 */
+function customerExitPoint(cx, cy) {
+  const point = entrancePoint(cx, cy);
+
+  point.x += 2;
+
+  return point;
+}
+
 /** 平移逻辑点及嵌套槽位；原网格坐标和向量不经过此函数。 */
 function translate(value, delta, key = '') {
   if (Array.isArray(value)) {
@@ -798,14 +816,14 @@ const stages = [
   facilityStage('tomatoShelf', '绷带架', 10, ['firstHarvest']),
   facilityStage('secondHarvest', '棉田二', 10, ['tomatoShelf']),
   facilityStage('sauceMachine', '枕头机', 20, ['job:cashier']),
-  facilityStage('sauce', '枕头架', 10, ['sauceMachine']),
-  stageAt('area2', '区域2', 40, ['job:shelver'], 0.94, -4.554),
+  facilityStage('sauce', '枕头架', 20, ['sauceMachine']),
+  stageAt('area2', '区域2', 20, ['job:shelver'], 0.94, -4.554),
   facilityStage('milk', '树脂架', 10, ['area2']),
   facilityStage('milkSource', '树脂', 20, ['milk']),
-  facilityStage('butterMachine', '香膏机', 40, ['job:cashierRight']),
-  facilityStage('butter', '香膏架', 20, ['butterMachine']),
-  facilityStage('mozzarellaMachine', '蜡烛机', 50, ['job:shelverRight']),
-  facilityStage('mozzarella', '蜡烛架', 30, ['mozzarellaMachine']),
+  facilityStage('butterMachine', '香膏机', 20, ['job:cashierRight']),
+  facilityStage('butter', '香膏架', 10, ['butterMachine']),
+  facilityStage('mozzarellaMachine', '蜡烛机', 20, ['job:shelverRight']),
+  facilityStage('mozzarella', '蜡烛架', 20, ['mozzarellaMachine']),
 ];
 
 // 两区各有一位收银和补货，四次招聘穿插在建设里程碑中，不能连着显示多个招聘目标。
@@ -829,7 +847,7 @@ const jobs = [
     name: '左区补货员',
     role: 'shelf',
     visualRole: 'worker1',
-    cost: 30,
+    cost: 20,
     requires: ['sauce', 'job:cashier'],
     x: -59.3,
     y: 0.2,
@@ -844,7 +862,7 @@ const jobs = [
     name: '右区收银员',
     role: 'cashier',
     visualRole: 'worker2',
-    cost: 30,
+    cost: 20,
     requires: ['milkSource', 'job:shelver'],
     x: 62,
     y: 0.2,
@@ -858,7 +876,7 @@ const jobs = [
     name: '右区补货员',
     role: 'shelf',
     visualRole: 'worker1',
-    cost: 40,
+    cost: 20,
     requires: ['butter', 'job:cashierRight'],
     x: 62,
     y: 0.2,
@@ -909,6 +927,9 @@ const deliveryTasks = [
   },
 ];
 
+// 每单约覆盖一块早期地贴的收入，建设仍须正常采集、补货、收银与驻留付款。
+const plannerPrices = { tomato: 5, sauce: 8, milk: 8, butter: 12, mozzarella: 15 };
+
 const definition = {
   id: 'minimart-wenxiong1-v1',
   datasetRoot: targetRoot,
@@ -916,7 +937,7 @@ const definition = {
   productCatalog: Object.fromEntries(
     ['tomato', 'sauce', 'milk', 'butter', 'mozzarella'].map(
       /** 仅保留已批准的五种商品，阻止顾客生成无法完成的其他订单。 */
-      (id) => [id, original.productCatalog[id]],
+      (id) => [id, { ...original.productCatalog[id], price: plannerPrices[id] }],
     ),
   ),
   customerDemand: {
@@ -942,8 +963,8 @@ const definition = {
       mixedAfter: 'butter',
       mixedProducts: ['milk', 'butter', 'mozzarella'],
       mixedChance: 0.25,
-      spawnPoint: entrancePoint(492.875, 400),
-      exitPoint: entrancePoint(492.875, 390),
+      spawnPoint: customerEntrancePoint(492.875, 400),
+      exitPoint: customerExitPoint(492.875, 390),
     },
     {
       id: 'right',
@@ -953,8 +974,8 @@ const definition = {
       mixedAfter: 'butter',
       mixedProducts: ['tomato', 'sauce'],
       mixedChance: 0.25,
-      spawnPoint: entrancePoint(1016.125, 400),
-      exitPoint: entrancePoint(1016.125, 390),
+      spawnPoint: customerEntrancePoint(1016.125, 400),
+      exitPoint: customerExitPoint(1016.125, 390),
     },
   ],
   playerSpawn: { x: -37, z: -9 },
@@ -962,26 +983,45 @@ const definition = {
   stages,
   jobs,
   stations,
-  customerSpawns: [entrancePoint(492.875, 400), entrancePoint(1016.125, 400)],
-  customerExits: [entrancePoint(492.875, 390), entrancePoint(1016.125, 390)],
+  customerSpawns: [customerEntrancePoint(492.875, 400), customerEntrancePoint(1016.125, 400)],
+  customerExits: [customerExitPoint(492.875, 390), customerExitPoint(1016.125, 390)],
   customerActivationSlots: [
     {
       id: 'guest1',
       stage: 'tomatoShelf',
       customerGroupId: 'left',
-      initialPosition: entrancePoint(492.875, 420),
+      initialPosition: customerEntrancePoint(492.875, 420),
     },
     {
       id: 'guest2',
       stage: 'secondHarvest',
       customerGroupId: 'left',
-      initialPosition: entrancePoint(492.875, 410),
+      initialPosition: customerEntrancePoint(492.875, 410),
     },
     {
       id: 'guest3',
       stage: 'milkSource',
       customerGroupId: 'right',
-      initialPosition: entrancePoint(1016.125, 410),
+      initialPosition: customerEntrancePoint(1016.125, 410),
+    },
+    // 新名额与旧名额共用首次入口，净距释放后才入场，避免同帧叠生两个人。
+    {
+      id: 'guest4',
+      stage: 'tomatoShelf',
+      customerGroupId: 'left',
+      initialPosition: customerEntrancePoint(492.875, 420),
+    },
+    {
+      id: 'guest5',
+      stage: 'tomatoShelf',
+      customerGroupId: 'left',
+      initialPosition: customerEntrancePoint(492.875, 410),
+    },
+    {
+      id: 'guest6',
+      stage: 'milkSource',
+      customerGroupId: 'right',
+      initialPosition: customerEntrancePoint(1016.125, 410),
     },
   ],
   // 旧独立右台阶段通过 retiredStageIds 兼容读档，不再作为零元地贴留在编辑层级或统计里。
@@ -1008,11 +1048,13 @@ const definition = {
   cameraLandmarks: {},
   upgradeRules: { factories: [], workers: [] },
   simulation: {
-    maxCustomers: 3,
+    maxCustomers: 6,
     goal: 1000000,
     capacity: 3,
     customerSlotJitter: 0,
-    customerSpawnMinDistance: 3,
+    customerSpawnMinDistance: 4.2,
+    customerMinDistance: 4.2,
+    customerExitRadius: 4.2,
   },
 };
 
@@ -1122,7 +1164,7 @@ for (const station of stations) {
         ),
       );
 
-      preferred = { ...preferred, x: minX + 1.7, z: Math.min(minZ + 0.4, frontObstacle - 3.05) };
+      preferred = { ...preferred, x: minX + 0.1, z: Math.min(minZ + 0.4, frontObstacle - 3.05) };
       displayFrontLimit = Math.min(minZ + 2, frontObstacle - 1.05);
     }
 
@@ -1186,7 +1228,7 @@ for (const station of stations) {
   const looks = [];
 
   for (let index = 0; index < 3; index++) {
-    const point = { x: station.x + (index - 1) * 2.8, y: oldSlots[index]?.y || 3.75, z: frontZ };
+    const point = { x: station.x + (index - 1) * 4.2, y: oldSlots[index]?.y || 3.75, z: frontZ };
     let nearestProduct = station.inputSlots[0];
     let nearestDistance = Infinity;
 

@@ -1,0 +1,969 @@
+{
+  "capturedAt": "2026-12-01T10:49:45.233Z",
+  "scope": "真实寻路、采集、补货、收银和地贴付款；不注资、不造货；不加建架前取货丢弃的专项往返",
+  "scene": "minimart-wenxiong1-v1",
+  "completed": true,
+  "simulationSeconds": 1010.7499999996285,
+  "firstSale": 19.600000000000144,
+  "served": 137,
+  "minimumDistance": 0.07025245889905085,
+  "nearestPair": {
+    "time": 574.3500000000254,
+    "ids": [
+      "customer82",
+      "customer85"
+    ]
+  },
+  "costs": {
+    "stages": [
+      [
+        "base",
+        0
+      ],
+      [
+        "firstHarvest",
+        10
+      ],
+      [
+        "tomatoShelf",
+        10
+      ],
+      [
+        "secondHarvest",
+        10
+      ],
+      [
+        "sauceMachine",
+        20
+      ],
+      [
+        "sauce",
+        10
+      ],
+      [
+        "area2",
+        40
+      ],
+      [
+        "milk",
+        10
+      ],
+      [
+        "milkSource",
+        20
+      ],
+      [
+        "butterMachine",
+        40
+      ],
+      [
+        "butter",
+        20
+      ],
+      [
+        "mozzarellaMachine",
+        50
+      ],
+      [
+        "mozzarella",
+        30
+      ]
+    ],
+    "jobs": [
+      [
+        "cashier",
+        20
+      ],
+      [
+        "shelver",
+        30
+      ],
+      [
+        "cashierRight",
+        30
+      ],
+      [
+        "shelverRight",
+        40
+      ]
+    ]
+  },
+  "prices": {
+    "tomato": 1,
+    "sauce": 3,
+    "milk": 2,
+    "butter": 3,
+    "mozzarella": 2
+  },
+  "stats": {
+    "startingMoney": 20,
+    "initialCashCollected": 0,
+    "harvested": 159,
+    "stocked": 278,
+    "produced": 185,
+    "coinCollected": 433,
+    "upgradeSpent": 390,
+    "deliveryReward": 60
+  },
+  "events": [
+    {
+      "key": "firstHarvest",
+      "time": 2.499999999999999,
+      "interval": 2.499999999999999,
+      "money": 10,
+      "served": 0
+    },
+    {
+      "key": "tomatoShelf",
+      "time": 5.449999999999989,
+      "interval": 2.9499999999999895,
+      "money": 0,
+      "served": 0
+    },
+    {
+      "key": "secondHarvest",
+      "time": 73.14999999999799,
+      "interval": 67.699999999998,
+      "money": 0,
+      "served": 5
+    },
+    {
+      "key": "job:cashier",
+      "time": 154.1500000000008,
+      "interval": 81.00000000000281,
+      "money": 1,
+      "served": 17
+    },
+    {
+      "key": "sauceMachine",
+      "time": 230.50000000001816,
+      "interval": 76.35000000001736,
+      "money": 1,
+      "served": 29
+    },
+    {
+      "key": "sauce",
+      "time": 273.0500000000278,
+      "interval": 42.550000000009646,
+      "money": 1,
+      "served": 37
+    },
+    {
+      "key": "job:shelver",
+      "time": 351.4000000000456,
+      "interval": 78.35000000001781,
+      "money": 4,
+      "served": 46
+    },
+    {
+      "key": "area2",
+      "time": 420.4500000000613,
+      "interval": 69.0500000000157,
+      "money": 2,
+      "served": 56
+    },
+    {
+      "key": "milk",
+      "time": 444.85000000006687,
+      "interval": 24.400000000005548,
+      "money": 4,
+      "served": 60
+    },
+    {
+      "key": "milkSource",
+      "time": 478.8000000000746,
+      "interval": 33.95000000000772,
+      "money": 2,
+      "served": 64
+    },
+    {
+      "key": "job:cashierRight",
+      "time": 522.4000000000726,
+      "interval": 43.59999999999803,
+      "money": 0,
+      "served": 73
+    },
+    {
+      "key": "butterMachine",
+      "time": 592.9000000000085,
+      "interval": 70.49999999993588,
+      "money": 8,
+      "served": 84
+    },
+    {
+      "key": "butter",
+      "time": 618.2999999999854,
+      "interval": 25.3999999999769,
+      "money": 0,
+      "served": 88
+    },
+    {
+      "key": "job:shelverRight",
+      "time": 693.0999999999174,
+      "interval": 74.79999999993197,
+      "money": 5,
+      "served": 100
+    },
+    {
+      "key": "mozzarellaMachine",
+      "time": 790.6499999998287,
+      "interval": 97.54999999991128,
+      "money": 5,
+      "served": 112
+    },
+    {
+      "key": "mozzarella",
+      "time": 826.1999999997963,
+      "interval": 35.54999999996767,
+      "money": 0,
+      "served": 115
+    }
+  ],
+  "arrivals": [
+    {
+      "id": "customer1",
+      "time": 5.449999999999989,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer2",
+      "time": 19.600000000000144,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer3",
+      "time": 31.500000000000313,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer4",
+      "time": 44.5999999999996,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer5",
+      "time": 57.599999999998865,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer6",
+      "time": 69.4999999999982,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer7",
+      "time": 73.29999999999798,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer8",
+      "time": 82.39999999999746,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer9",
+      "time": 88.19999999999713,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer10",
+      "time": 94.29999999999679,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer11",
+      "time": 101.99999999999635,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer12",
+      "time": 107.79999999999602,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer13",
+      "time": 113.89999999999567,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer14",
+      "time": 121.29999999999525,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer15",
+      "time": 125.14999999999503,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer16",
+      "time": 133.99999999999622,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer17",
+      "time": 137.8499999999971,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer18",
+      "time": 146.79999999999913,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer19",
+      "time": 150.95000000000007,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer20",
+      "time": 160.50000000000225,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer21",
+      "time": 164.35000000000312,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer22",
+      "time": 172.40000000000495,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer23",
+      "time": 177.000000000006,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer24",
+      "time": 184.30000000000766,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer25",
+      "time": 189.60000000000886,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer26",
+      "time": 196.20000000001036,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer27",
+      "time": 202.20000000001173,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer28",
+      "time": 207.25000000001288,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer29",
+      "time": 214.10000000001443,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer30",
+      "time": 219.00000000001555,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer31",
+      "time": 226.00000000001714,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer32",
+      "time": 230.75000000001822,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer33",
+      "time": 237.05000000001965,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer34",
+      "time": 242.5000000000209,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer35",
+      "time": 248.95000000002236,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer36",
+      "time": 255.10000000002375,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer37",
+      "time": 260.00000000002484,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer38",
+      "time": 267.00000000002643,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer39",
+      "time": 271.7500000000275,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer40",
+      "time": 278.05000000002894,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer41",
+      "time": 284.3500000000304,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer42",
+      "time": 295.4000000000329,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer43",
+      "time": 302.20000000003444,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer44",
+      "time": 312.6000000000368,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer45",
+      "time": 316.75000000003774,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer46",
+      "time": 329.60000000004067,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer47",
+      "time": 336.20000000004217,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer48",
+      "time": 342.4500000000436,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer49",
+      "time": 354.8000000000464,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer50",
+      "time": 358.65000000004727,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer51",
+      "time": 366.8000000000491,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer52",
+      "time": 376.4000000000513,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer53",
+      "time": 380.2500000000522,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer54",
+      "time": 387.4500000000538,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer55",
+      "time": 399.7000000000566,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer56",
+      "time": 403.85000000005755,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer57",
+      "time": 409.20000000005876,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer58",
+      "time": 414.2000000000599,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer59",
+      "time": 426.20000000006263,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer60",
+      "time": 430.3500000000636,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer61",
+      "time": 436.550000000065,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer62",
+      "time": 440.75000000006594,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer63",
+      "time": 446.05000000006714,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer64",
+      "time": 458.80000000007004,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer65",
+      "time": 462.6500000000709,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer66",
+      "time": 470.70000000007275,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer67",
+      "time": 478.8000000000746,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer68",
+      "time": 481.25000000007515,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer69",
+      "time": 488.5500000000768,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer70",
+      "time": 493.2500000000779,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer71",
+      "time": 499.6000000000793,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer72",
+      "time": 504.0000000000803,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer73",
+      "time": 505.00000000008055,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer74",
+      "time": 509.9500000000817,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer75",
+      "time": 521.9000000000731,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer76",
+      "time": 522.000000000073,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer77",
+      "time": 526.1500000000692,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer78",
+      "time": 531.5000000000643,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer79",
+      "time": 538.8500000000577,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer80",
+      "time": 544.000000000053,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer81",
+      "time": 550.550000000047,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer82",
+      "time": 558.3500000000399,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer83",
+      "time": 563.1000000000356,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer84",
+      "time": 566.000000000033,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer85",
+      "time": 573.3500000000263,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer86",
+      "time": 574.800000000025,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer87",
+      "time": 584.1000000000165,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer88",
+      "time": 588.2500000000127,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer89",
+      "time": 598.6000000000033,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer90",
+      "time": 598.950000000003,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer91",
+      "time": 611.4999999999916,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer92",
+      "time": 613.5999999999897,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer93",
+      "time": 614.0999999999892,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer94",
+      "time": 626.1499999999783,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer95",
+      "time": 630.5999999999742,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer96",
+      "time": 631.7499999999732,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer97",
+      "time": 637.1999999999682,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer98",
+      "time": 643.4499999999625,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer99",
+      "time": 652.1999999999546,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer100",
+      "time": 658.0999999999492,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer101",
+      "time": 663.2499999999445,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer102",
+      "time": 670.7999999999377,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer103",
+      "time": 675.6499999999332,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer104",
+      "time": 680.3999999999289,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer105",
+      "time": 681.1499999999282,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer106",
+      "time": 691.8999999999185,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer107",
+      "time": 708.5999999999033,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer108",
+      "time": 712.7499999998995,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer109",
+      "time": 727.9999999998856,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer110",
+      "time": 732.7999999998813,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer111",
+      "time": 742.2999999998726,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer112",
+      "time": 748.499999999867,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer113",
+      "time": 750.2499999998654,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer114",
+      "time": 762.1499999998546,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer115",
+      "time": 774.0499999998437,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer116",
+      "time": 784.0499999998347,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer117",
+      "time": 784.5499999998342,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer118",
+      "time": 788.3999999998307,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer119",
+      "time": 796.5499999998233,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer120",
+      "time": 802.4999999998179,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer121",
+      "time": 819.3999999998025,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer122",
+      "time": 830.2999999997926,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer123",
+      "time": 836.5499999997869,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer124",
+      "time": 840.3999999997834,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer125",
+      "time": 847.5999999997769,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer126",
+      "time": 855.6499999997695,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer127",
+      "time": 861.1999999997645,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer128",
+      "time": 863.1999999997627,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer129",
+      "time": 877.2499999997499,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer130",
+      "time": 879.7999999997476,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer131",
+      "time": 891.5499999997369,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer132",
+      "time": 893.2999999997353,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer133",
+      "time": 895.3999999997334,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer134",
+      "time": 905.0499999997246,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer135",
+      "time": 906.4499999997233,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer136",
+      "time": 915.6999999997149,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer137",
+      "time": 921.6999999997095,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer138",
+      "time": 927.5999999997041,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer139",
+      "time": 939.4499999996933,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer140",
+      "time": 950.799999999683,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer141",
+      "time": 953.5499999996805,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer142",
+      "time": 954.9499999996792,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer143",
+      "time": 961.849999999673,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer144",
+      "time": 969.9499999996656,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer145",
+      "time": 977.0999999996591,
+      "slot": "guest2"
+    },
+    {
+      "id": "customer146",
+      "time": 977.2499999996589,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer147",
+      "time": 984.9499999996519,
+      "slot": "guest1"
+    },
+    {
+      "id": "customer148",
+      "time": 989.8499999996475,
+      "slot": "guest3"
+    },
+    {
+      "id": "customer149",
+      "time": 1002.1499999996363,
+      "slot": "guest2"
+    }
+  ]
+}
