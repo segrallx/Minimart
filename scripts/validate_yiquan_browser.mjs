@@ -11,6 +11,13 @@ import { reconstructionScene } from '../cocos-first/assets/scripts/level/SceneCa
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+const definitionFile = path.join(
+  root,
+  'cocos-first/assets/resources/mm/yiquan1/level-definition.json',
+);
+
+const expectedDefinition = JSON.parse(await fs.readFile(definitionFile, 'utf8'));
+
 const dependency =
   process.env.MINIMART_PLAYWRIGHT ||
   path.join(
@@ -70,6 +77,7 @@ const report = {
     naturalCompletion: false,
     continueAfterComplete: null,
     authoredEditPropagation: null,
+    authoredPadPositions: false,
   },
   screenshots,
   sizes,
@@ -221,6 +229,31 @@ function assertAuthoredValue(actual, expected, field) {
   assert.deepEqual(actual, expected, field);
 }
 
+/** 对照正式数据中的全部建设与招聘地贴，省略未显式配置的高度并保持稳定 ID 顺序。 */
+function padCoordinates(definition) {
+  const result = {};
+
+  for (const kind of ['stages', 'jobs']) {
+    result[kind] = definition[kind]
+      .map(
+        /** 位置和费用同时比较，防止旧作者缓存保留同名但已经过期的地贴配置。 */
+        (pad) => ({
+          id: pad.id,
+          x: pad.x,
+          z: pad.z,
+          ...(typeof pad.y === 'number' ? { y: pad.y } : {}),
+          cost: pad.cost,
+        }),
+      )
+      .sort(
+        /** 按稳定业务 ID 比较，不把 Creator 层级顺序变化误判为坐标变化。 */ (a, b) =>
+          a.id.localeCompare(b.id),
+      );
+  }
+
+  return result;
+}
+
 let failure;
 
 try {
@@ -275,6 +308,40 @@ try {
   assert.equal(initial.formalSave, null);
   assert.deepEqual(initial.activeCashiers, ['AltarCashier']);
   report.coverage.nativeAuthoring = true;
+
+  const compiledPads = await page.evaluate(
+    /** 从浏览器实际编译结果取全量地贴，不通过基础 JSON 或编辑器 UI 反推运行位置。 */
+    () => {
+      const definition = window.__mm.simulation.levelDefinition;
+
+      return { stages: definition.stages, jobs: definition.jobs };
+    },
+  );
+
+  const expectedPads = padCoordinates(expectedDefinition);
+  const actualPads = padCoordinates(compiledPads);
+
+  assert.equal(expectedPads.stages.length + expectedPads.jobs.length, 20);
+  assertAuthoredValue(actualPads, expectedPads, 'pads');
+
+  const paidPads = [...actualPads.stages, ...actualPads.jobs].filter(
+    /** base 是初始完成别名，其余十九块应是正式正价建设或招聘地贴。 */
+    (pad) => pad.id !== 'base',
+  );
+
+  assert.equal(paidPads.length, 19);
+  assert(paidPads.every(/** 所有实际付费地贴都必须保留正价。 */ (pad) => pad.cost > 0));
+
+  report.padCompilation = {
+    expectedDefinition: path.relative(root, definitionFile),
+    stageCount: actualPads.stages.length,
+    jobCount: actualPads.jobs.length,
+    paidPadCount: paidPads.length,
+    expected: expectedPads,
+    actual: actualPads,
+  };
+
+  report.coverage.authoredPadPositions = true;
 
   if (authoringExpected) {
     assert(authoringExpected.fields, '作者结果预期文件必须包含 fields');
