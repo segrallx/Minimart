@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-01T11:23:29.399110+00:00",
+  "implementation": "f87aaa0",
+  "mainIntegratedAt": "9dd8aeb",
+  "fullVerify": {
+    "command": "npm run verify",
+    "scope": "文兄关变更完整检查；在整合一权main之前启动，原版大店长测持续至最终完成",
+    "exitCode": 0,
+    "tests": 520,
+    "passed": 520,
+    "failed": 0
+  },
+  "integratedRegression": {
+    "command": "node --test --test-concurrency=4 (全部test-*.mjs/cjs，除已在全量中运行的大店完整长测)",
+    "tests": 533,
+    "passed": 533,
+    "failed": 0,
+    "bigStoreNaturalPlaythrough": "由完整npm run verify单独覆盖且通过，未重复跑长测"
+  },
+  "integratedStatic": [
+    "format:check",
+    "format:python:check",
+    "check:comments",
+    "typecheck"
+  ],
+  "staticResult": "全部通过",
+  "browser": {
+    "local": true,
+    "localIntegrated": true,
+    "dp5": true,
+    "dp5Seconds": 440.8943000000779,
+    "dp5Sales": 76,
+    "minimumCustomerRootDistance": 4.2,
+    "javascriptErrors": [],
+    "httpErrors": []
+  },
+  "authoring": {
+    "populationSlots": 6,
+    "spawnMarkers": 15,
+    "editorOnlyReferences": 360,
+    "pointsSynchronized": 35
+  },
+  "deployment": {
+    "release": "20261201T110319Z-cbdc2ca2a10b",
+    "files": 925,
+    "sha256": "cbdc2ca2a10b7128267197efbb7ce6844882f87b301692c363ea3fadbe605078",
+    "privateDeliveryVerified": true
+  }
+}
