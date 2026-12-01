@@ -23,6 +23,7 @@ node_modules/
 cocos-first/extensions/*
 !cocos-first/extensions/minimart-editor-camera/
 !cocos-first/extensions/minimart-unlock-editor/
+!cocos-first/extensions/minimart-interaction-editor/
 cocos-first/library/
 cocos-first/temp/
 cocos-first/build/
@@ -46,3 +47,7 @@ cocos-first/settings/v2/packages/information.json
 
 # 性能采样、隔离浏览器配置和原始追踪留在本机。
 .perf-runs/
+
+# 文兄关导入素材和本机临时取证保留各自原格式。
+cocos-first/assets/editor-models-wenxiong1/
+temp/

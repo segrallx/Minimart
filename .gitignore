@@ -29,6 +29,7 @@ __pycache__/
 /cocos-first/extensions/*
 !/cocos-first/extensions/minimart-editor-camera/
 !/cocos-first/extensions/minimart-unlock-editor/
+!/cocos-first/extensions/minimart-interaction-editor/
 /cocos-first/settings/mcp-*/
 /cocos-first/settings/mcp-*.json
 /cocos-first/settings/.mcp*
@@ -94,3 +95,6 @@ node_modules/
 
 # 性能采样、隔离浏览器配置和原始追踪留在本机。
 .perf-runs/
+
+# 本机关卡方案原图、临时构建映射与浏览器验收脚本。
+/temp/

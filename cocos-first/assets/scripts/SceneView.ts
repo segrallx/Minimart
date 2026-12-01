@@ -127,8 +127,27 @@ export class SceneView {
     this.markerRenderer.sync(state, game);
   }
 
-  /** 把模拟交互事件同时分发给烟雾反馈与物品转移表现。 */
+  /** 把模拟交互事件分发给烟雾与转移表现，提交任务只复用飞行动画而不创建库存。 */
   feedback(event: any): void {
+    if (event.type === 'delivery-task-progress') {
+      const transfer = {
+        ...event,
+        type: 'stock',
+        to: { ...event.to, id: `delivery-task:${event.taskId}`, stock: 1 },
+      };
+
+      this.puffRenderer.feedback(transfer);
+      this.interactionRenderer.feedback(transfer);
+
+      return;
+    }
+
+    if (event.type === 'delivery-task-complete' && event.to) {
+      this.puffRenderer.emitPuff(event.to.x, (event.to.y || 0) + 1, -event.to.z, 1.8, 0.5);
+
+      return;
+    }
+
     this.puffRenderer.feedback(event);
     this.interactionRenderer.feedback(event);
   }

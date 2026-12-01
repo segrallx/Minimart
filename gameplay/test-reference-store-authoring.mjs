@@ -23,6 +23,48 @@ const stores = [
   { number: '13', name: 'Store13_Cross' },
 ];
 
+test(
+  'deleting the last authored delivery point removes its base task and completion gate',
+  /** 从真实作者场景添加再删除最后一个任务，验证运行不会恢复基础 JSON 中的隐藏任务。 */
+  () => {
+    const { author, types, definition } = fixture(stores[0]);
+    const Task = types.get(scriptType('DeliveryTaskAuthoring'));
+    const taskNode = new Node('可删除的作者提交点');
+
+    author.node.addChild(taskNode);
+    const task = new Task();
+
+    task.node = taskNode;
+    taskNode.components.push(task);
+    task.taskId = 'editable-goal';
+    task.label = '可删除目标';
+    task.product = 'tomato';
+    task.amount = 5;
+    task.requiredForCompletion = true;
+
+    author.baseDefinition = {
+      json: {
+        ...definition,
+        deliveryTasks: [JSON.parse(JSON.stringify(task.compile()))],
+      },
+    };
+
+    const before = new Game({ levelDefinition: JSON.parse(JSON.stringify(author.compile())) });
+
+    assert.equal(before.deliveryTasks.length, 1);
+    assert.equal(before.deliveryTaskSystem.hasCompletionTasks, true);
+
+    taskNode.components = [];
+    const compiled = JSON.parse(JSON.stringify(author.compile()));
+    const after = new Game({ levelDefinition: compiled });
+
+    assert.deepEqual(compiled.deliveryTasks, []);
+    assert.equal(after.deliveryTasks.length, 0);
+    assert.equal(after.deliveryTaskSystem.hasCompletionTasks, false);
+    assert.equal(after.levelDefinition.completionAllPads, definition.completionAllPads);
+  },
+);
+
 /** 读取工作区实际保存的数据，场景未补地编时直接失败。 */
 function read(relative) {
   return readFileSync(new URL(relative, import.meta.url), 'utf8');
@@ -131,6 +173,7 @@ function loadAuthoringModules() {
     'SpawnMarker',
     'ObstacleAuthoring',
     'UnlockPadAuthoring',
+    'DeliveryTaskAuthoring',
   ])
     types.set(scriptType(name), load(name)[name]);
 

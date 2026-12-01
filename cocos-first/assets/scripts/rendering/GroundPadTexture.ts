@@ -16,6 +16,8 @@ export interface PadRect {
 }
 
 export interface GroundPadAssets {
+  /** 自定义关卡可复用已导入图集，只覆盖自己的地贴描述。 */
+  visualRoot?: string;
   visualMode?: 'legacy-amount';
   legacyGeometry?: {
     spriteKey: string;
@@ -61,8 +63,21 @@ export class GroundPadTextureSource {
 
   /** 先载入原始图集裁片和原字体，避免首次绘制缓存系统回退字体。 */
   async load(datasetRoot = 'mm'): Promise<void> {
-    this.data = (await loadResource<JsonAsset>(`${datasetRoot}/pad-visuals`, JsonAsset))
+    const authored = (await loadResource<JsonAsset>(`${datasetRoot}/pad-visuals`, JsonAsset))
       .json as GroundPadAssets;
+
+    if (authored.visualRoot) {
+      const original = (
+        await loadResource<JsonAsset>(`${authored.visualRoot}/pad-visuals`, JsonAsset)
+      ).json as GroundPadAssets;
+
+      this.data = {
+        ...original,
+        ...authored,
+        padDescriptors: { ...original.padDescriptors, ...authored.padDescriptors },
+        padNodeDescriptors: { ...original.padNodeDescriptors, ...authored.padNodeDescriptors },
+      };
+    } else this.data = authored;
 
     await Promise.all(
       Object.entries(this.data.sprites).map(

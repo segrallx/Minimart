@@ -113,6 +113,8 @@ export class StaticSceneRenderer {
       }
     }
 
+    if (this.assets.sceneData.omitGround) return;
+
     const bound = this.space.bindings?.getSourceNode('__originalGround');
 
     if (bound) {

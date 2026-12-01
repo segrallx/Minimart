@@ -1,5 +1,9 @@
 import { AUTHORED_DEMANDS } from '../SlotData.ts';
-import type { AuthoredCustomerDemand } from '../level/LevelDefinition.ts';
+import type {
+  AuthoredCustomerDemand,
+  CustomerGroupDefinition,
+  PopulationSlot,
+} from '../level/LevelDefinition.ts';
 import { clamp, distance } from '../simulation/SimulationMath.ts';
 import type {
   Customer,
@@ -10,12 +14,6 @@ import type {
   Station,
 } from '../simulation/SimulationTypes.ts';
 
-interface PopulationSlot {
-  id: string;
-  stage: string;
-  initialPosition: Point;
-}
-
 /** 管理普通顾客的人口、需求、站位预约、购物与耐心状态。 */
 export class CustomerAI {
   private game: SimulationContext;
@@ -25,13 +23,28 @@ export class CustomerAI {
     this.game = game;
   }
 
-  /** 创建顾客；首次激活使用关卡指定出生位并延迟进场，补员立即开始购物。 */
-  spawnCustomer(initialSlot: PopulationSlot | null = null): Customer {
+  /** 创建顾客；分区补员继承人口槽的入口和收银绑定，旧关仍沿用原随机补员。 */
+  spawnCustomer(initialSlot: PopulationSlot | null = null, replacement = false): Customer {
     const game = this.game;
     const points = game.levelDefinition.customerSpawns;
+    const groups = game.levelDefinition.customerGroups;
+
+    if (groups?.length && !initialSlot) {
+      const slots = this.activePopulationSlots();
+
+      initialSlot = slots[Math.floor(game._random() * slots.length)] || null;
+      replacement = true;
+    }
+
+    const group = groups?.find(
+      /** 人口槽决定客群，不根据人物当前位置猜测其所属区域。 */
+      (entry) => entry.id === initialSlot?.customerGroupId,
+    );
 
     const spawn =
-      initialSlot?.initialPosition || points[Math.floor(game._random() * points.length)];
+      (replacement ? group?.spawnPoint : undefined) ||
+      initialSlot?.initialPosition ||
+      points[Math.floor(game._random() * points.length)];
 
     const customer: Customer = {
       id: `customer${game._nextId++}`,
@@ -42,7 +55,7 @@ export class CustomerAI {
       ...(Number.isFinite(game.config.customerNavigationRadius)
         ? { navigationRadius: game.config.customerNavigationRadius }
         : {}),
-      phase: initialSlot ? 'entering' : 'browse',
+      phase: initialSlot && !replacement ? 'entering' : 'browse',
       basket: [],
       desired: 0,
       demand: null,
@@ -52,17 +65,135 @@ export class CustomerAI {
       wait: 0,
       color: Math.floor(game._random() * 9),
       hatVariant: Math.floor(game._random() * 8),
-      ...(initialSlot ? { entryDelay: 1, populationSlot: initialSlot.id } : {}),
+      ...(initialSlot ? { populationSlot: initialSlot.id } : {}),
+      ...(initialSlot && !replacement ? { entryDelay: 1 } : {}),
+      ...(group ? { customerGroupId: group.id, cashierStationId: group.cashierStationId } : {}),
     };
 
     game.state.customers.push(customer);
 
-    if (!initialSlot) {
+    if (!initialSlot || replacement) {
       game._assignDemand(customer);
       game._selectShelf(customer);
     }
 
     return customer;
+  }
+
+  /** 读取当前客群定义；读档仍按人口槽补齐归属，不接受旧存档中的过期收银绑定。 */
+  private customerGroup(customer: Customer): CustomerGroupDefinition | undefined {
+    const definition = this.game.levelDefinition;
+
+    const slot = definition.customerActivationSlots.find(
+      /** 原生人口槽是客群身份的权威来源，人物位置只影响行走。 */
+      (entry) => entry.id === customer.populationSlot,
+    );
+
+    const id = slot?.customerGroupId || customer.customerGroupId;
+
+    return definition.customerGroups?.find(
+      /** 每关只解析自身定义，避免跨关同名客群和柜台串用。 */ (entry) => entry.id === id,
+    );
+  }
+
+  /** 只向已有完整供应链的客群补员，区域或收银台未开放时不产生等待空单顾客。 */
+  private groupAvailable(group: CustomerGroupDefinition): boolean {
+    const game = this.game;
+
+    return (
+      game._requirements(group.requires || []) &&
+      !!game.station(group.cashierStationId)?.active &&
+      this.groupProducts(group.products).length > 0
+    );
+  }
+
+  /** 客群商品只依赖已开放货架和来源，不因临时缺货改变采购范围。 */
+  private groupProducts(products: string[]): string[] {
+    const stations = this.game.state.stations;
+
+    return products.filter(
+      /** 同类商品必须同时存在销售点和已开放产出点，杜绝购买尚未建设的商品。 */
+      (product) =>
+        stations.some(
+          /** 找到当前商品已经开放的销售货架。 */
+          (station) => station.active && station.kind === 'shelf' && station.product === product,
+        ) &&
+        stations.some(
+          /** 农作物、动物、加工机和补货车都可成为本关明确的供货来源。 */
+          (station) =>
+            station.active &&
+            station.product === product &&
+            (['plant', 'animal', 'machine', 'delivery'].includes(station.kind) ||
+              station.demandSource === true),
+        ),
+    );
+  }
+
+  /** 生成本区订单；后期跨区样本保证两侧各买一种，整单始终归出生区收银台。 */
+  private assignGroupDemand(customer: Customer, group: CustomerGroupDefinition): void {
+    const game = this.game;
+    const own = this.groupProducts(group.products);
+
+    const other = this.groupProducts(group.mixedProducts || []).filter(
+      /** 跨区商品必须来自另一侧，不能把同一商品重复计为跨区采购。 */
+      (product) => !group.products.includes(product),
+    );
+
+    const mixed =
+      !!group.mixedAfter &&
+      game.state.unlockedStages.includes(group.mixedAfter) &&
+      own.length > 0 &&
+      other.length > 0 &&
+      game._random() < clamp(group.mixedChance ?? 0.25, 0, 1);
+
+    const selected = own.length ? [own.splice(Math.floor(game._random() * own.length), 1)[0]] : [];
+
+    if (mixed) selected.push(other[Math.floor(game._random() * other.length)]);
+    else if (own.length && game._random() < 0.35)
+      selected.push(own[Math.floor(game._random() * own.length)]);
+
+    customer.customerGroupId = group.id;
+    customer.cashierStationId = group.cashierStationId;
+    customer.mixedShopping = mixed;
+
+    customer.demand = selected.map(
+      /** 每种已选商品取一到两件，保持首版搬运与排队节奏可控。 */
+      (product) => ({ product, quantity: 1 + Math.floor(game._random() * 2) }),
+    );
+
+    customer.desired = customer.demand.reduce(
+      /** 合计本次实际清单数量，供购物完成与界面进度使用。 */
+      (sum, line) => sum + line.quantity,
+      0,
+    );
+
+    customer.authoredDemandId = null;
+    customer.authoredDemandIndex = null;
+    customer.demandCountedProducts = undefined;
+    customer.proceduralDemandReleased = true;
+  }
+
+  /** 恢复当前作者定义中的客群与柜台，重排尚未开始付款的失效队列。 */
+  restoreCustomerGroup(customer: Customer): void {
+    const group = this.customerGroup(customer);
+
+    if (!group) return;
+
+    customer.customerGroupId = group.id;
+    customer.cashierStationId = group.cashierStationId;
+
+    if (customer.phase !== 'queue' || customer.cashier === group.cashierStationId) return;
+
+    for (const station of this.game.state.stations)
+      if (station.kind === 'cashier') {
+        const index = station.queue.indexOf(customer.id);
+
+        if (index >= 0) station.queue.splice(index, 1);
+      }
+
+    customer.phase = 'checkout-wait';
+    customer.path = [];
+    customer.target = null;
   }
 
   /** 汇总已开放阶段对应的人口槽，同时兼容旧存档中已拥有的设施。 */
@@ -76,8 +207,19 @@ export class CustomerAI {
     }
 
     return game.levelDefinition.customerActivationSlots.filter(
-      /** 仅保留前置阶段或旧设施已经开放的人口槽。 */ (slot: PopulationSlot) =>
-        opened.has(slot.stage),
+      /** 分区人口槽还要求本客群可营业；旧关不启用分组时保留原开放条件。 */ (
+        slot: PopulationSlot,
+      ) => {
+        if (!opened.has(slot.stage)) return false;
+
+        if (!game.levelDefinition.customerGroups?.length) return true;
+
+        const group = game.levelDefinition.customerGroups.find(
+          /** 根据人口槽的作者字段匹配客群。 */ (entry) => entry.id === slot.customerGroupId,
+        );
+
+        return !!group && this.groupAvailable(group);
+      },
     );
   }
 
@@ -101,6 +243,31 @@ export class CustomerAI {
 
     if (!missing) return;
 
+    if (game.levelDefinition.customerGroups?.length) {
+      const activated = (game.state.customerActivatedSlots ??= []);
+
+      for (const slot of activeSlots.slice(0, limit)) {
+        if (!missing) break;
+
+        const occupied = game.state.customers.some(
+          /** 每个人口槽单独补员，离场顾客不阻止同门的新顾客进入。 */
+          (customer) =>
+            customer.populationSlot === slot.id && customer.phase !== 'exit' && !customer.remove,
+        );
+
+        if (occupied) continue;
+
+        const replacement = activated.includes(slot.id);
+
+        if (!replacement) activated.push(slot.id);
+
+        this.spawnCustomer(slot, replacement);
+        missing--;
+      }
+
+      return;
+    }
+
     const activated = game.state.customerActivatedSlots || (game.state.customerActivatedSlots = []);
 
     for (const slot of activeSlots) {
@@ -118,6 +285,10 @@ export class CustomerAI {
 
   /** 选择离顾客最近的出口，排序副本以保护关卡原始配置。 */
   exitPoint(customer: Customer): Point {
+    const group = this.customerGroup(customer);
+
+    if (group?.exitPoint) return group.exitPoint;
+
     // 只排序副本，保持关卡原始出口顺序不变。
     return [...this.game.levelDefinition.customerExits].sort(
       /** 按到顾客的距离排列出口，优先使用最近位置。 */ (a: Point, b: Point) =>
@@ -277,6 +448,14 @@ export class CustomerAI {
     if (customer.demand?.length) return;
 
     const game = this.game;
+
+    const group = this.customerGroup(customer);
+
+    if (group) {
+      this.assignGroupDemand(customer, group);
+
+      return;
+    }
 
     const demandConfig = game.levelDefinition.customerDemand;
 
@@ -491,6 +670,35 @@ export class CustomerAI {
     return fallback;
   }
 
+  /** 固定展示面布局读档后重新采用作者站位，不能继续走向旧版本缓存的背面目标。 */
+  private restoreAuthoredShelfTarget(customer: Customer): void {
+    const game = this.game;
+
+    if (game.config.customerSlotJitter !== 0 || customer.phase !== 'browse') return;
+
+    const station = game.station(customer.shelf);
+    const point = station?.customerSlots?.[customer.shelfSlot];
+
+    if (!point) return;
+
+    const previous = customer.shelfRequestedPoint;
+
+    if (previous && distance(previous, point) < 1e-7) return;
+
+    customer.shelfRequestedPoint = { ...point };
+
+    customer.shelfApproachPoint = this.shelfApproachPoint(
+      customer,
+      station,
+      customer.shelfSlot,
+      point,
+    );
+
+    customer.shelfFacingTarget = null;
+    customer.shelfFacingElapsed = 0;
+    game._go(customer, customer.shelfApproachPoint);
+  }
+
   /** 为剩余需求选择原货架；槽满时允许重叠取位，缺货架才等待，买齐后转去结账。 */
   selectShelf(customer: Customer): void {
     const game = this.game;
@@ -601,10 +809,14 @@ export class CustomerAI {
     const offsets = station.customerSlotOffsets || (station.customerSlotOffsets = []);
     const previous = offsets[index] || { x: 0, z: 0 };
 
-    const offset = {
-      x: previous.x + game._random() * 2 - 1,
-      z: previous.z + game._random() * 2 - 1,
-    };
+    // 仅显式固定作者槽的关卡关闭累计扰动；原版关卡保留原随机调用与运算顺序。
+    const offset =
+      game.config.customerSlotJitter === 0
+        ? { x: 0, z: 0 }
+        : {
+            x: previous.x + game._random() * 2 - 1,
+            z: previous.z + game._random() * 2 - 1,
+          };
 
     // 原 RequestShelfSlot 修改槽位世界坐标；子注视点同移，但不改 APK 静态定义。
     offsets[index] = offset;
@@ -645,17 +857,21 @@ export class CustomerAI {
     game._go(customer, approach);
   }
 
-  /** 优先加入人数更少且更近的收银队伍；无空位时保留待结账状态重试。 */
+  /** 分区顾客固定回出生区收银，旧关优先短队和近台；无空位时等待而不越区排队。 */
   queue(customer: Customer): void {
     const game = this.game;
+    const group = this.customerGroup(customer);
+
+    if (group) customer.cashierStationId = group.cashierStationId;
 
     customer.angry = false;
     game._resetPatience(customer);
 
     const cashiers = game.state.stations.filter(
-      /** 只考虑已经开放且队列仍有站位的收银台。 */ (station: Station) =>
+      /** 分区顾客只排绑定柜台；旧关仍从全部开放且有空槽的柜台选择。 */ (station: Station) =>
         station.active &&
         station.kind === 'cashier' &&
+        (!group || station.id === group.cashierStationId) &&
         station.queue.length < station.queueSlots.length,
     );
 
@@ -684,6 +900,7 @@ export class CustomerAI {
     customer.path = [];
     customer.queueFacingTarget = null;
     customer.queueFacingElapsed = 0;
+    customer.queueEntryReachedFor = null;
     game._queueTarget(customer, cashier);
   }
 
@@ -693,6 +910,22 @@ export class CustomerAI {
     const point = station.queueSlots[index];
 
     if (!point) return;
+
+    const entry = station.queueEntryPoint;
+
+    if (entry && customer.queueEntryReachedFor !== station.id) {
+      // 原有队列成员已站好时不强迫重走；新成员从指定队尾入口进入，避免横穿左侧人流。
+      if (distance(customer, entry) > 0.3 && distance(customer, point) > 0.3) {
+        if (!customer.target || distance(customer.target, entry) > 0.01)
+          this.game._go(customer, entry);
+
+        return;
+      }
+
+      customer.queueEntryReachedFor = station.id;
+      customer.queueFacingTarget = null;
+      customer.queueFacingElapsed = 0;
+    }
 
     if (customer.queueSlot !== index || customer.queueSlotId !== point.id) {
       customer.queueFacingTarget = null;
@@ -844,6 +1077,7 @@ export class CustomerAI {
         continue;
       }
 
+      this.restoreAuthoredShelfTarget(customer);
       const arrived = game._walk(customer, dt, game.config.customerSpeed);
 
       if (!arrived) continue;

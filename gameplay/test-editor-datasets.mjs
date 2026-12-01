@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
-import { createDefaultLevelDefinition } from '../cocos-first/assets/scripts/level/LevelDefaults.ts';
+import {
+  createDefaultLevelDefinition,
+  PRODUCTS,
+} from '../cocos-first/assets/scripts/level/LevelDefaults.ts';
 
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
@@ -24,6 +27,15 @@ class SpawnStub {}
 /** 用类型身份区分障碍列表。 */
 class ObstacleStub {}
 
+/** 用类型身份区分新任务作者列表，未配置任务的夹具必须仍返回空集合。 */
+class DeliveryTaskStub {}
+
+/** 用类型身份区分新点位作者列表，旧数据包夹具没有独立点位。 */
+class InteractionPointStub {}
+
+/** 用类型身份区分新区域作者列表，旧数据包夹具继续读取原始交互范围。 */
+class InteractionAreaStub {}
+
 /** 兼容作者组件中读取的节点坐标。 */
 class VecStub {
   /** 保存向量值，不模拟引擎矩阵计算。 */
@@ -34,6 +46,11 @@ class VecStub {
 
 /** 本测试只要求单位差量序列化，完整矩阵行为由现有布局回归覆盖。 */
 class MatStub {
+  /** 此夹具仅包含单位设施差量，求逆结果继续保持单位矩阵。 */
+  static invert(out, matrix) {
+    return matrix;
+  }
+
   /** 返回设施夹具提供的列主序值，保留真实编译器的单位矩阵筛选逻辑。 */
   static toArray(out, matrix) {
     return matrix;
@@ -94,7 +111,7 @@ function loadAuthoring() {
           },
         };
 
-      if (path.includes('LevelDefaults')) return { createDefaultLevelDefinition };
+      if (path.includes('LevelDefaults')) return { createDefaultLevelDefinition, PRODUCTS };
 
       if (path === './FacilityAuthoring') return { FacilityAuthoring: FacilityStub };
 
@@ -104,6 +121,14 @@ function loadAuthoring() {
       if (path === './SpawnMarker') return { SpawnMarker: SpawnStub, SpawnRole: roles };
 
       if (path === './ObstacleAuthoring') return { ObstacleAuthoring: ObstacleStub };
+
+      if (path === './DeliveryTaskAuthoring') return { DeliveryTaskAuthoring: DeliveryTaskStub };
+
+      if (path === './InteractionPointAuthoring')
+        return { InteractionPointAuthoring: InteractionPointStub };
+
+      if (path === './InteractionAreaAuthoring')
+        return { InteractionAreaAuthoring: InteractionAreaStub };
 
       if (path === './StaticSourceAuthoring') return { StaticSourceAuthoring: class {} };
 
@@ -253,6 +278,7 @@ test(
 
     const facility = {
       stationId: 'big-cashier',
+      node: editorNode({ x: 0, y: 0, z: 0 }),
       /** 默认单位差量不应产生多余设施覆盖矩阵。 */
       getDelta() {
         return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];

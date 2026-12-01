@@ -1,0 +1,117 @@
+{
+  "visualRoot": "mm/big-store1",
+  "padDescriptors": {
+    "base": {
+      "icon": "Cashier Desk",
+      "title": "开局营业区",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_CashierDesk2"
+    },
+    "firstHarvest": {
+      "icon": "Tomato Plant",
+      "title": "棉田一",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Plant_Tomato2"
+    },
+    "tomatoShelf": {
+      "icon": "big-f9e981bf7c34",
+      "title": "绷带架",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Shelf02_Tomato"
+    },
+    "secondHarvest": {
+      "icon": "Tomato Plant",
+      "title": "棉田二",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Plant_Tomato2"
+    },
+    "sauceMachine": {
+      "icon": "Blender",
+      "title": "枕头机",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Blender"
+    },
+    "sauce": {
+      "icon": "Tomato Sauce Shelf",
+      "title": "枕头架",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Shelf01_TomatoSauce"
+    },
+    "area2": {
+      "icon": "storeExpansionIcon",
+      "title": "区域2解锁",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_S2_Expansion_1"
+    },
+    "milkSource": {
+      "icon": "Cow",
+      "title": "树脂",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Animal_Cow"
+    },
+    "milk": {
+      "icon": "Milk Fridge",
+      "title": "树脂架",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Shelf05_Fridge"
+    },
+    "butterMachine": {
+      "icon": "big-061021fb82c4",
+      "title": "香膏机",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_ButterChurner"
+    },
+    "butter": {
+      "icon": "big-e5f2b36917e2",
+      "title": "香膏架",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Fridge02_Butter"
+    },
+    "mozzarellaMachine": {
+      "icon": "big-a59979d7ac24",
+      "title": "蜡烛机",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Mozzarella"
+    },
+    "mozzarella": {
+      "icon": "big-aabab545006a",
+      "title": "蜡烛架",
+      "shelf": true,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate_Shelf03_Mozzarella"
+    },
+    "job:cashier": {
+      "icon": "Cashier",
+      "title": "收银员",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate__Worker_Cashier_Section_1"
+    },
+    "job:cashierRight": {
+      "icon": "Cashier",
+      "title": "右区收银员",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate__Worker_Cashier_Section_1"
+    },
+    "job:shelver": {
+      "icon": "Shelver",
+      "title": "补货员",
+      "shelf": false,
+      "hasVisualBlockedGround": false,
+      "sourceDescriptor": "Mat_Activate__Worker_Shelf2_Section_1"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { copy } from '../simulation/SimulationMath.ts';
 import type { Point, ProductCatalog, Slot, Station } from '../simulation/SimulationTypes.ts';
-import { createDefaultLevelDefinition } from './LevelDefaults.ts';
+import { createDefaultLevelDefinition, PRODUCTS } from './LevelDefaults.ts';
 import type { AuthoredProgressionPlan } from '../runtime/ProgressionPlan.ts';
 import type { NativeInteractionStation } from '../simulation/InteractionTriggerData.ts';
 
@@ -61,6 +61,8 @@ export interface PopulationSlot {
   id: string;
   stage: string;
   initialPosition: Point;
+  /** 自定义分区客流继承同一人口槽的商品范围、出入口和收银台。 */
+  customerGroupId?: string;
   originalName?: string;
   componentId?: number;
 }
@@ -119,6 +121,19 @@ export interface CustomerDemandDefinition {
   maxUnachievablePressure?: number;
 }
 
+/** 自定义关卡的分区客群；跨区购物仍回到出生客群绑定的收银台整单付款。 */
+export interface CustomerGroupDefinition {
+  id: string;
+  products: string[];
+  cashierStationId: string;
+  requires?: string[];
+  mixedAfter?: string;
+  mixedProducts?: string[];
+  mixedChance?: number;
+  spawnPoint?: Point;
+  exitPoint?: Point;
+}
+
 /** 将原版同一套升级算法绑定到当前店铺的真实设施和激活地贴。 */
 export interface UpgradeDefinition {
   factories: Array<{ stationId: string; stageId: string }>;
@@ -129,7 +144,24 @@ export interface UpgradeDefinition {
 /** Cocos 列主序世界矩阵：将原版渲染坐标 (x,y,-logicalZ) 转为编辑后的渲染坐标。 */
 export type FacilityTransform = number[];
 
+/** 自定义关卡的实物交付点；坐标由 Creator 作者节点编译，任务完成可解锁建设阶段。 */
+export interface DeliveryTaskDefinition extends Point {
+  id: string;
+  name: string;
+  product: string;
+  amount: number;
+  radius?: number;
+  requires: string[];
+  unlocks?: string[];
+  reward?: number;
+  requiredForCompletion?: boolean;
+}
+
 export interface LevelDefinition {
+  deliveryTasks?: DeliveryTaskDefinition[];
+  customerGroups?: CustomerGroupDefinition[];
+  /** 自定义关卡直接发到钱包的开局本金；省略时旧关仍从零开始收取场景纸钞。 */
+  startingMoney?: number;
   id: string;
   /** 留空时完整沿用 APK 原版教程与镜头；自定义方案仅对当前小店生效。 */
   progressionPlan?: AuthoredProgressionPlan | null;
@@ -160,6 +192,8 @@ export interface LevelDefinition {
   customerExits: Point[];
   customerActivationSlots: PopulationSlot[];
   initialUnlockedStages: string[];
+  /** 已合并或退役的旧阶段标识，仅用于兼容历史存档读档，不再作为场景地贴出现。 */
+  retiredStageIds?: string[];
   facilityTransforms: Record<string, FacilityTransform>;
   navigation: NavigationDefinition;
   camera?: CameraDefinition;
@@ -252,7 +286,7 @@ function transformStation(
   result.y = center.y;
   result.z = center.z;
 
-  for (const key of ['usePoint', 'customerPoint', 'inputPoint', 'outputPoint']) {
+  for (const key of ['usePoint', 'customerPoint', 'inputPoint', 'outputPoint', 'queueEntryPoint']) {
     if (
       !result[key] ||
       (!explicitMatrix &&
@@ -418,6 +452,9 @@ export function resolveLevelDefinition(input: LevelDefinitionInput | null = null
 
 /** 拒绝重复标识、无效边界与费用、缺失依赖及循环解锁链，保证编辑关卡可运行。 */
 export function validateLevelDefinition(level: LevelDefinition): void {
+  if (!Number.isFinite(level.startingMoney ?? 0) || (level.startingMoney ?? 0) < 0)
+    throw new Error('Invalid starting money');
+
   const demand = level.customerDemand;
 
   if (demand) {
@@ -516,7 +553,52 @@ export function validateLevelDefinition(level: LevelDefinition): void {
 
   const stages = unique(level.stages, 'unlock'),
     jobs = unique(level.jobs, 'job'),
-    stations = unique(level.stations, 'station');
+    stations = unique(level.stations, 'station'),
+    tasks = unique(level.deliveryTasks || [], 'delivery task');
+
+  const groups = unique(level.customerGroups || [], 'customer group');
+
+  for (const group of level.customerGroups || []) {
+    const catalog = level.productCatalog || PRODUCTS;
+
+    if (
+      !group.id ||
+      !group.products.length ||
+      new Set(group.products).size !== group.products.length ||
+      [...group.products, ...(group.mixedProducts || [])].some(
+        /** 分区订单只能引用当前关卡的有效商品，不允许静默换成其他货物。 */
+        (product) => !catalog[product],
+      ) ||
+      !level.stations.some(
+        /** 客群的收银绑定必须是当前场景真实存在的柜台。 */
+        (station) => station.id === group.cashierStationId && station.kind === 'cashier',
+      ) ||
+      (group.mixedAfter && !stages.has(group.mixedAfter)) ||
+      !Number.isFinite(group.mixedChance ?? 0.25) ||
+      (group.mixedChance ?? 0.25) < 0 ||
+      (group.mixedChance ?? 0.25) > 1
+    )
+      throw new Error(`Invalid customer group ${group.id}`);
+
+    for (const point of [group.spawnPoint, group.exitPoint])
+      if (point && ![point.x, point.z].every(Number.isFinite))
+        throw new Error(`Invalid customer group point on ${group.id}`);
+
+    for (const id of group.requires || []) {
+      const exists = id.startsWith('task:')
+        ? tasks.has(id.slice(5))
+        : id.startsWith('job:')
+          ? jobs.has(id.slice(4))
+          : stages.has(id);
+
+      if (!exists) throw new Error(`Unknown customer group prerequisite ${id} on ${group.id}`);
+    }
+  }
+
+  if (groups.size)
+    for (const slot of level.customerActivationSlots)
+      if (!groups.has(slot.customerGroupId))
+        throw new Error(`Unknown customer group ${slot.customerGroupId} on ${slot.id}`);
 
   const bounds = level.navigation.bounds;
 
@@ -530,13 +612,18 @@ export function validateLevelDefinition(level: LevelDefinition): void {
   for (const id of level.initialUnlockedStages)
     if (!stages.has(id)) throw new Error(`Unknown initial unlock ${id}`);
 
+  for (const id of level.retiredStageIds || [])
+    if (!id || stages.has(id)) throw new Error(`Invalid retired stage ${id}`);
+
   for (const pad of [...level.stages, ...level.jobs]) {
     if (!Number.isFinite(pad.cost) || pad.cost < 0) throw new Error(`Invalid cost on ${pad.id}`);
 
     for (const required of [...pad.requires, ...(pad.requiresAny || [])]) {
-      const exists = required.startsWith('job:')
-        ? jobs.has(required.slice(4))
-        : stages.has(required);
+      const exists = required.startsWith('task:')
+        ? tasks.has(required.slice(5))
+        : required.startsWith('job:')
+          ? jobs.has(required.slice(4))
+          : stages.has(required);
 
       if (!exists) throw new Error(`Unknown prerequisite ${required} on ${pad.id}`);
     }
@@ -551,6 +638,33 @@ export function validateLevelDefinition(level: LevelDefinition): void {
     for (const id of stage.stations)
       if (!stations.has(id)) throw new Error(`Unknown facility ${id} on ${stage.id}`);
 
+  for (const task of level.deliveryTasks || []) {
+    if (
+      !task.id ||
+      !task.name ||
+      !(level.productCatalog || PRODUCTS)[task.product] ||
+      !Number.isInteger(task.amount) ||
+      task.amount < 1 ||
+      ![task.x, task.z, task.radius ?? 4, task.reward ?? 0].every(Number.isFinite) ||
+      (task.radius ?? 4) <= 0 ||
+      (task.reward ?? 0) < 0
+    )
+      throw new Error(`Invalid delivery task ${task.id}`);
+
+    for (const id of task.unlocks || [])
+      if (!stages.has(id)) throw new Error(`Unknown delivery unlock ${id} on ${task.id}`);
+
+    for (const id of task.requires) {
+      const exists = id.startsWith('task:')
+        ? tasks.has(id.slice(5))
+        : id.startsWith('job:')
+          ? jobs.has(id.slice(4))
+          : stages.has(id);
+
+      if (!exists) throw new Error(`Unknown delivery prerequisite ${id} on ${task.id}`);
+    }
+  }
+
   const pads = new Map<
     string,
     {
@@ -559,6 +673,10 @@ export function validateLevelDefinition(level: LevelDefinition): void {
     }
   >([
     ...level.stages.map(/** 以阶段标识建立扩建前置依赖表。 */ (p) => [p.id, p] as const),
+    ...(level.deliveryTasks || []).map(
+      /** 任务节点参与依赖检查，防止提交与建设互相等待而无法开局。 */ (task) =>
+        [`task:${task.id}`, task] as const,
+    ),
     ...level.jobs.map(
       /** 给岗位添加命名空间，避免与同名扩建阶段冲突。 */ (p) => [`job:${p.id}`, p] as const,
     ),

@@ -1,18 +1,28 @@
 import { _decorator, Camera, CCString, Component, JsonAsset, Mat4, Node, Vec3 } from 'cc';
 import { EDITOR } from 'cc/env';
-import { createDefaultLevelDefinition } from '../level/LevelDefaults';
+import { createDefaultLevelDefinition, PRODUCTS } from '../level/LevelDefaults';
 import type { LevelDefinition, WorkerJobDefinition } from '../level/LevelDefinition';
 import { FacilityAuthoring } from './FacilityAuthoring';
 import { StaticSourceAuthoring } from './StaticSourceAuthoring';
 import { UnlockPadAuthoring, UnlockPadKind } from './UnlockPadAuthoring';
 import { SpawnMarker, SpawnRole } from './SpawnMarker';
 import { ObstacleAuthoring } from './ObstacleAuthoring';
-import { buildDefaultLevel } from './LevelEditorBuilder';
+import { DeliveryTaskAuthoring } from './DeliveryTaskAuthoring';
+import { InteractionPointAuthoring } from './InteractionPointAuthoring';
+import { InteractionAreaAuthoring } from './InteractionAreaAuthoring';
+import { buildDefaultLevel, buildFacilityInteractions } from './LevelEditorBuilder';
 import { buildUnlockEditorMetadata } from './UnlockEditorMetadata';
 import { validateProgressionPlan } from '../runtime/ProgressionPlan';
 import type { AuthoredProgressionPlan } from '../runtime/ProgressionPlan';
 
 const { ccclass, property, menu, executeInEditMode } = _decorator;
+
+/** 普通节点引用既可指向建设招聘，也可指向独立提交任务，统一转换成稳定前置键。 */
+function dependencyKey(node: Node): string | undefined {
+  return (
+    node.getComponent(UnlockPadAuthoring)?.key || node.getComponent(DeliveryTaskAuthoring)?.key
+  );
+}
 
 /** 已保存的 Creator 场景决定布局；编辑器 API 不进入纯模拟层。 */
 
@@ -95,6 +105,75 @@ export class LevelAuthoring extends Component {
     return this.baseDefinition
       ? JSON.parse(JSON.stringify(this.baseDefinition.json))
       : createDefaultLevelDefinition();
+  }
+
+  /** 将保存点位和真实互动几何写回基准定义，后续统一设施变换恰好作用一次。 */
+  private compileFacilityInteractions(defaults: LevelDefinition) {
+    for (const facility of this.node.getComponentsInChildren(FacilityAuthoring)) {
+      const station = defaults.stations.find(
+        /** 只覆盖本场景设施，不改变共享资源或另一关卡的配置。 */
+        (entry) => entry.id === facility.stationId,
+      );
+
+      if (!station) continue;
+
+      const inverse = Mat4.invert(new Mat4(), facility.getDelta());
+      const points = facility.node.getComponentsInChildren(InteractionPointAuthoring);
+      const groups = new Map<string, InteractionPointAuthoring[]>();
+
+      for (const point of points) {
+        const entries = groups.get(point.kind) || [];
+
+        entries.push(point);
+        groups.set(point.kind, entries);
+      }
+
+      for (const [kind, entries] of groups) {
+        entries.sort(
+          /** 队列以明确顺序推进，不能由模型层级顺序改变队首或商品朝向对应关系。 */
+          (a, b) => a.index - b.index,
+        );
+
+        station[kind] =
+          kind.endsWith('Slots') || kind === 'lookAtPoints'
+            ? entries.map(
+                /** 每个站位保留原始 ID，仅更新作者保存的坐标。 */
+                (point) => point.compilePoint(inverse),
+              )
+            : entries[0].compilePoint(inverse);
+      }
+
+      if (groups.has('customerSlots') && station.customerSlots?.length)
+        station.customerPoint = { ...station.customerSlots[0] };
+
+      if (groups.has('queueSlots') && station.queueSlots?.length) {
+        station.customerPoint = { ...station.queueSlots[0] };
+        station.capacity = station.queueSlots.length;
+      }
+
+      const areas = facility.node.getComponentsInChildren(InteractionAreaAuthoring);
+      const interaction = defaults.interactionAreas?.[station.id];
+
+      if (!interaction) continue;
+
+      for (const side of ['input', 'output', 'service', 'cash'] as const) {
+        const entries = areas
+          .filter(
+            /** 不同商品输入或输出仍保留独立判定区域。 */
+            (area) => area.side === side,
+          )
+          .sort(
+            /** 依照作者顺序保留原生接触对象对应关系。 */
+            (a, b) => a.index - b.index,
+          );
+
+        if (entries.length)
+          interaction[side] = entries.map(
+            /** 互动实际使用顶点，彩色显示与运行几何来源一致。 */
+            (area) => area.compile(inverse),
+          );
+      }
+    }
   }
 
   /** 空字符串保留原版入口；无效 JSON 明确报错，避免悄悄回退后保存错误方案。 */
@@ -227,7 +306,7 @@ export class LevelAuthoring extends Component {
     if (!(this.minX < this.maxX && this.minZ < this.maxZ))
       errors.push('可行走范围的最小值必须小于最大值');
 
-    const byKey = new Map<string, UnlockPadAuthoring>();
+    const byKey = new Map<string, UnlockPadAuthoring | DeliveryTaskAuthoring>();
     const facilities = new Set<string>();
 
     for (const f of this.node.getComponentsInChildren(FacilityAuthoring)) {
@@ -262,7 +341,38 @@ export class LevelAuthoring extends Component {
         if (!facilities.has(id)) errors.push(`${pad.key} 引用了不存在的设施 ${id}`);
     }
 
+    const tasks = this.node.getComponentsInChildren(DeliveryTaskAuthoring);
+    const defaults = this.getDefaultDefinition();
+
+    for (const task of tasks) {
+      if (!task.taskId || byKey.has(task.key)) errors.push(`任务 ID 为空或重复：${task.key}`);
+
+      if (
+        !(defaults.productCatalog || PRODUCTS)[task.product] ||
+        !Number.isInteger(task.amount) ||
+        task.amount < 1 ||
+        !Number.isFinite(task.radius) ||
+        task.radius <= 0 ||
+        !Number.isFinite(task.reward) ||
+        task.reward < 0
+      )
+        errors.push(`提交任务商品、数量、半径或奖励无效：${task.key}`);
+
+      byKey.set(task.key, task);
+    }
+
     const edges = new Map<string, { all: string[]; any: string[] }>();
+
+    for (const task of tasks) {
+      edges.set(task.key, { all: [...task.requires], any: [] });
+
+      for (const id of task.requires)
+        if (!byKey.has(id)) errors.push(`${task.key} 引用了不存在的前置 ${id}`);
+
+      for (const id of task.unlocks)
+        if (!(byKey.get(id) instanceof UnlockPadAuthoring))
+          errors.push(`${task.key} 引用了不存在的建设阶段 ${id}`);
+    }
 
     const references =
       /** 保留 AND/OR 各自语义，检查跨关卡、失效与重复节点引用。 */
@@ -270,7 +380,8 @@ export class LevelAuthoring extends Component {
         const keys: string[] = [];
 
         for (const ref of nodes || []) {
-          const target = ref?.getComponent(UnlockPadAuthoring);
+          const target =
+            ref?.getComponent(UnlockPadAuthoring) || ref?.getComponent(DeliveryTaskAuthoring);
 
           if (!target || byKey.get(target.key) !== target)
             errors.push(`${pad.key} 的${label}引用已丢失或属于其他关卡`);
@@ -321,6 +432,41 @@ export class LevelAuthoring extends Component {
     for (const key of edges.keys())
       if (!reachable.has(key)) errors.push(`解锁链循环或无法从开局到达：${key}`);
 
+    const groups = this.getDefaultDefinition().customerGroups || [];
+
+    if (groups.length) {
+      const markers = this.node.getComponentsInChildren(SpawnMarker);
+
+      for (const marker of markers) {
+        if (
+          ![
+            SpawnRole.InitialCustomer,
+            SpawnRole.CustomerReplacement,
+            SpawnRole.CustomerExit,
+          ].includes(marker.role)
+        )
+          continue;
+
+        if (
+          !groups.some(
+            /** 每个分区顾客标记都应绑定本关有效客群，空值不能悄悄使用基础数据。 */
+            (group) => group.id === marker.customerGroupId,
+          )
+        )
+          errors.push(`顾客标记缺少有效分区：${marker.node.name}`);
+      }
+
+      for (const group of groups)
+        for (const role of [SpawnRole.CustomerReplacement, SpawnRole.CustomerExit]) {
+          const count = markers.filter(
+            /** 同一分区每种入口都要有唯一作者节点，避免重复锚点读取顺序不确定。 */
+            (marker) => marker.role === role && marker.customerGroupId === group.id,
+          ).length;
+
+          if (count !== 1) errors.push(`分区 ${group.id} 的顾客入口或出口必须恰好一个`);
+        }
+    }
+
     try {
       const plan = this.getProgressionPlan();
 
@@ -343,6 +489,8 @@ export class LevelAuthoring extends Component {
 
     const defaults = this.getDefaultDefinition();
     const pads = this.node.getComponentsInChildren(UnlockPadAuthoring);
+
+    this.compileFacilityInteractions(defaults);
 
     const markers = this.node.getComponentsInChildren(SpawnMarker).sort(
       /** 按 Inspector 中的顺序字段稳定排列出生标记。 */
@@ -368,11 +516,11 @@ export class LevelAuthoring extends Component {
         z: -pad.node.worldPosition.z,
         requires: pad.prerequisites.map(
           /** 把拖入的节点引用转换为模拟层使用的唯一前置键。 */
-          (ref) => ref.getComponent(UnlockPadAuthoring)!.key,
+          (ref) => dependencyKey(ref)!,
         ),
         requiresAny: (pad.prerequisitesAny || []).map(
           /** 任一入边独立保存，不折叠成全部前置。 */
-          (ref) => ref.getComponent(UnlockPadAuthoring)!.key,
+          (ref) => dependencyKey(ref)!,
         ),
         sectionGate: pad.hasSectionGate
           ? { sectionId: pad.sectionGateSectionId, expansionId: pad.sectionGateExpansionId }
@@ -397,6 +545,8 @@ export class LevelAuthoring extends Component {
 
     const result: Partial<LevelDefinition> = {
       ...(this.baseDefinition ? defaults : {}),
+      stations: defaults.stations,
+      ...(defaults.interactionAreas ? { interactionAreas: defaults.interactionAreas } : {}),
       id: this.levelId,
       datasetRoot: this.datasetRoot,
       ...(this.datasetRoot === 'mm' ? { progressionPlan: this.getProgressionPlan() } : {}),
@@ -445,6 +595,10 @@ export class LevelAuthoring extends Component {
               : {}),
           }),
         ),
+      deliveryTasks: this.node.getComponentsInChildren(DeliveryTaskAuthoring).map(
+        /** 空数组也覆盖基础 JSON，删除全部作者任务后不得恢复隐藏的提交点与通关门槛。 */
+        (task) => task.compile(),
+      ),
       facilityTransforms: transforms,
       initialUnlockedStages: [...this.initialUnlockedStages],
     };
@@ -484,7 +638,32 @@ export class LevelAuthoring extends Component {
           id: m.markerId,
           stage: m.activationStage,
           initialPosition: point(m),
+          ...(defaults.customerGroups?.length ? { customerGroupId: m.customerGroupId } : {}),
         }),
+      );
+
+    if (defaults.customerGroups?.length)
+      result.customerGroups = defaults.customerGroups.map(
+        /** 补员和离店入口分别读取同分区作者节点，拖动后不再沿用基础 JSON 坐标。 */
+        (group) => {
+          const spawn = markers.find(
+            /** 每个分区使用自己保存的后续顾客入口。 */
+            (marker) =>
+              marker.role === SpawnRole.CustomerReplacement && marker.customerGroupId === group.id,
+          );
+
+          const exit = markers.find(
+            /** 每个分区使用自己保存的离场入口。 */
+            (marker) =>
+              marker.role === SpawnRole.CustomerExit && marker.customerGroupId === group.id,
+          );
+
+          return {
+            ...group,
+            ...(spawn ? { spawnPoint: point(spawn) } : {}),
+            ...(exit ? { exitPoint: point(exit) } : {}),
+          };
+        },
       );
 
     const cash = markers.filter(
@@ -541,6 +720,13 @@ export class LevelAuthoring extends Component {
     return buildDefaultLevel(this, JSON.parse(meshMapJson));
   }
 
+  /** 仅通过编辑器显式补齐交互作者节点，重复执行保留所有已保存的点位与范围。 */
+  async buildInteractionLayout(paletteJson = '{}') {
+    if (!EDITOR) throw new Error('只允许在 Creator 编辑器补齐交互点位');
+
+    return buildFacilityInteractions(this, JSON.parse(paletteJson));
+  }
+
   /** 显式同步修正后的原版规则和标记，保留已保存的地形、设施变换及游玩镜头。 */
   async syncDefaultRules(meshMapJson: string) {
     if (!EDITOR) throw new Error('只允许在 Creator 编辑器同步关卡规则');
@@ -564,7 +750,7 @@ export class LevelAuthoring extends Component {
 
       if (result.errors.length) throw new Error(`原版规则无效：${result.errors.join('\n')}`);
 
-      const prefixes = ['03 ', '04 ', '05 ', '06 '];
+      const prefixes = ['03 ', '04 ', '05 ', '06 ', '08 '];
 
       const replaced = this.node.children.filter(
         /** 仅替换规则分组，作者编辑的模型和镜头不参与同步。 */

@@ -87,6 +87,15 @@ export const SCENE_CATALOG: readonly ReconstructionScene[] = [
     qaSaveKey: 'mm-cocos-store13-cross-qa-v1',
     qaHistoryKey: 'mm-store13-cross-history',
   },
+  {
+    id: 'wenxiong1',
+    title: '文兄关1',
+    sceneName: 'Store01_Wenxiong',
+    datasetRoot: 'mm/wenxiong1',
+    saveKey: 'mm-cocos-wenxiong1-v1',
+    qaSaveKey: 'mm-cocos-wenxiong1-qa-v1',
+    qaHistoryKey: 'mm-wenxiong1-history',
+  },
 ];
 
 /** 只接受已登记的入口标识，避免把任意 URL 参数当成 Creator 场景名称加载。 */

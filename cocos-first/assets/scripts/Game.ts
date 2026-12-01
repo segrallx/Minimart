@@ -17,6 +17,7 @@ import { PlayerInteractionSystem } from './simulation/PlayerInteractionSystem.ts
 import { Navigation } from './simulation/Navigation.ts';
 import { UnlockSystem } from './progression/UnlockSystem.ts';
 import { PersistenceSystem } from './simulation/PersistenceSystem.ts';
+import { DeliveryTaskSystem } from './simulation/DeliveryTaskSystem.ts';
 import { CustomerAI } from './ai/CustomerAI.ts';
 import { WorkerAI } from './ai/WorkerAI.ts';
 import { normalizeOwnerUpgrades } from './UpgradeRules.ts';
@@ -54,6 +55,7 @@ export class Game implements SimulationContext {
   navigation: Navigation;
   unlockSystem: UnlockSystem;
   persistence: PersistenceSystem;
+  deliveryTaskSystem: DeliveryTaskSystem;
   customerAI: CustomerAI;
   workerAI: WorkerAI;
 
@@ -80,6 +82,7 @@ export class Game implements SimulationContext {
     this.navigation = new Navigation(this);
     this.unlockSystem = new UnlockSystem(this);
     this.persistence = new PersistenceSystem(this);
+    this.deliveryTaskSystem = new DeliveryTaskSystem(this);
     this.customerAI = new CustomerAI(this);
     this.workerAI = new WorkerAI(this);
     this.reset();
@@ -128,9 +131,10 @@ export class Game implements SimulationContext {
     this._navCache = new Map();
     this._sectionGateStates = new Map();
     this.interaction = null;
+    this.deliveryTaskSystem.resetInteraction();
   }
 
-  /** 按当前关卡定义建立新局、固定随机种子，并同步导航和升级地贴。 */
+  /** 按关卡本金建立新局并独立记账、固定随机种子，同步导航和升级地贴。 */
   reset(): SimulationState {
     this._seed = 413;
     this._nextId = 1;
@@ -157,7 +161,9 @@ export class Game implements SimulationContext {
       stage: definition.initialUnlockedStages.length,
       unlockedStages: [...definition.initialUnlockedStages],
       hired: [],
-      money: 0,
+      deliveryTaskProgress: {},
+      deliveryTaskRewards: [],
+      money: definition.startingMoney ?? 0,
       padCashInFlight: [],
       initialCash: copy(definition.initialCash),
       earned: 0,
@@ -180,6 +186,7 @@ export class Game implements SimulationContext {
       cashPickups: [],
       checkoutRevenue: 0,
       stats: {
+        startingMoney: definition.startingMoney ?? 0,
         initialCashCollected: 0,
         harvested: 0,
         stocked: 0,
@@ -271,6 +278,7 @@ export class Game implements SimulationContext {
     if (!controlsLocked) this.playerInteractions.interact(dt);
 
     this.unlockSystem.updateObjective();
+    this.deliveryTaskSystem.updateObjective();
   }
 
   // 为既有表现层、编辑工具与回归验证保留兼容入口，业务实现仍由各独立系统维护。
@@ -449,6 +457,11 @@ export class Game implements SimulationContext {
       ratio: total ? completedCount / total : 1,
       completed: completedCount === total,
     };
+  }
+
+  /** 为界面和世界标记提供当前关卡任务进度，不在视图里重复计算完成条件。 */
+  get deliveryTasks() {
+    return this.deliveryTaskSystem.tasks;
   }
 
   /** 保留主动解锁接口，由解锁系统校验条件并处理付款。 */

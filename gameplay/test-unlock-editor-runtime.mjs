@@ -29,7 +29,8 @@ test(
       assert.equal(regular.saveKey, scene.saveKey);
       assert.equal(regular.automaticRun, false);
       assert.equal(fullRun.saveKey, scene.qaSaveKey);
-      assert.equal(fullRun.automaticRun, true);
+      // 竖屏和十字原版布局没有通用自动通关驱动，QA 存档仍隔离但不启动错误店型的驱动。
+      assert.equal(fullRun.automaticRun, !scene.archiveLayout);
       keys.add(regular.saveKey);
       keys.add(fullRun.saveKey);
 

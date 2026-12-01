@@ -7,6 +7,7 @@ import { loadResource, flatMaterial, shadedGeometry, expandedGeometry } from './
 /** 共享不可变几何与材质；各渲染器独立管理实例节点和动态网格。 */
 export class RenderAssets {
   sceneData: any;
+  private geometryRoot: string;
   sceneMeshes: any[] = [];
   sceneMaterials: Material[] = [];
   productData: any;
@@ -108,7 +109,24 @@ export class RenderAssets {
 
   /** 载入 APK 商品、交互槽与静态场景，保留原始网格、纹理和基础面剔除方式。 */
   async loadWorld(): Promise<void> {
-    const productRoot = this.archiveLayout ? 'mm/reference-products' : this.datasetRoot;
+    const layout = (await loadResource<JsonAsset>(this.datasetRoot + '/scene', JsonAsset))
+      .json as any;
+
+    this.geometryRoot = layout.geometryRoot || this.datasetRoot;
+
+    this.sceneData = layout.geometryRoot
+      ? {
+          ...(await loadResource<JsonAsset>(this.geometryRoot + '/scene', JsonAsset)).json,
+          ...layout,
+        }
+      : layout;
+
+    if (layout.extraMeshes) {
+      this.sceneData.meshes = [...this.sceneData.meshes, ...layout.extraMeshes];
+      this.sceneData.materials = [...this.sceneData.materials, ...(layout.extraMaterials || [])];
+    }
+
+    const productRoot = this.archiveLayout ? 'mm/reference-products' : this.geometryRoot;
 
     const products = (await loadResource<JsonAsset>(productRoot + '/products', JsonAsset))
       .json as any;
@@ -135,14 +153,12 @@ export class RenderAssets {
       await loadResource<JsonAsset>(this.datasetRoot + '/interaction-slots', JsonAsset)
     ).json;
 
-    this.sceneData = (await loadResource<JsonAsset>(this.datasetRoot + '/scene', JsonAsset)).json;
-
     for (const source of this.sceneData.materials) {
       const texture =
         source.image === null
           ? undefined
           : await loadResource<Texture2D>(
-              this.datasetRoot + '/texture' + source.image + '/texture',
+              this.geometryRoot + '/texture' + source.image + '/texture',
               Texture2D,
             );
 
@@ -177,6 +193,9 @@ export class RenderAssets {
           }),
         ),
     );
+
+    // 自定义关卡的地形已作为原生作者模型保存，不再叠加原店的大型地面。
+    if (this.sceneData.omitGround) return;
 
     const groundRoot = this.archiveLayout ? 'mm' : this.datasetRoot;
 
@@ -303,14 +322,31 @@ export class RenderAssets {
 
   /** 载入设施的烘焙动画和对应原始纹理材质。 */
   async loadProps(): Promise<void> {
-    this.propsData = (await loadResource<JsonAsset>(this.datasetRoot + '/props', JsonAsset)).json;
+    this.propsData = (await loadResource<JsonAsset>(this.geometryRoot + '/props', JsonAsset)).json;
+
+    if (this.geometryRoot !== this.datasetRoot) {
+      const selected = new Set(
+        this.sceneData.nodes.map(
+          /** 独立布局只加载本关绑定设施的动画，避免原店其他设施残留在地图外。 */
+          (node: any) => node.extras?.facilityId,
+        ),
+      );
+
+      this.propsData = {
+        ...this.propsData,
+        items: this.propsData.items.filter(
+          /** 动画仍复用原世界姿态，由保存的源节点差量转换到本关位置。 */
+          (item: any) => selected.has(item.stationId),
+        ),
+      };
+    }
 
     for (const [key, source] of Object.entries<any>(this.propsData.materials)) {
       const name = source.textures._BaseMap.file.replace('.png', '');
 
       this.propMaterials[key] = this.material(
         '#ffffff',
-        await loadResource<Texture2D>(this.datasetRoot + '/' + name + '/texture', Texture2D),
+        await loadResource<Texture2D>(this.geometryRoot + '/' + name + '/texture', Texture2D),
       );
     }
   }

@@ -466,6 +466,53 @@ assert(
   'editable chains can expose matching build/hire IDs together without label collision',
 );
 
+m.simulation.deliveryTasks = [
+  {
+    id: 'milkOffering',
+    name: '牛奶提交区',
+    product: 'milk',
+    x: 8,
+    z: 3,
+    amount: 5,
+    delivered: 2,
+    available: true,
+    complete: false,
+  },
+  {
+    id: 'locked',
+    name: '黄油提交区',
+    product: 'milk',
+    x: 9,
+    z: 3,
+    amount: 5,
+    delivered: 0,
+    available: false,
+    complete: false,
+  },
+];
+
+m.lateUpdate();
+const taskEntry = m.labelNodes.get('delivery-task:milkOffering');
+
+assert(taskEntry);
+assert.equal(taskEntry.text.nodeValue, '牛奶提交区 2/5');
+assert.equal(taskEntry.icon.src, 'milk');
+assert(!m.labelNodes.has('delivery-task:locked'));
+const taskCreates = creates;
+
+styleWrites = 0;
+m.lateUpdate();
+assert.equal(creates, taskCreates);
+assert.equal(styleWrites, 0, 'task label must preserve unchanged-frame DOM caching');
+m.simulation.deliveryTasks[0].delivered = 5;
+m.simulation.deliveryTasks[0].complete = true;
+m.lateUpdate();
+assert.equal(m.labelNodes.get('delivery-task:milkOffering'), taskEntry);
+assert.equal(taskEntry.text.nodeValue, '牛奶提交区 5/5 · 完成');
+m.simulation.deliveryTasks = [];
+m.lateUpdate();
+assert(!m.labelNodes.has('delivery-task:milkOffering'));
+
 m.clearLabels();
 assert.equal(m.labelNodes.size, 0);
 assert.equal(m.labels.children.length, 0);

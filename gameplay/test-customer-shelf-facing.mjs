@@ -336,3 +336,33 @@ test(
     assert.deepEqual(snapshot, { x: 5, z: 3 });
   },
 );
+
+test(
+  'explicit authored display slots stop drift and replace stale saved approach targets',
+  /** 自定义固定展示面保留作者槽，重复购物不漂移，旧存档背面目标会在移动前重算。 */
+  () => {
+    const { game, station } = fixture();
+
+    game.config.customerSlotJitter = 0;
+    game._random = /** 选择极值扰动，确保固定模式没有悄悄使用随机偏移。 */ () => 0.95;
+    const buyer = customer(game, station);
+
+    for (let attempt = 0; attempt < 20; attempt++) {
+      game._selectShelf(buyer);
+      assert.deepEqual(station.customerSlotOffsets[buyer.shelfSlot], { x: 0, z: 0 });
+      assert.equal(buyer.shelfRequestedPoint.x, station.customerSlots[buyer.shelfSlot].x);
+      assert.equal(buyer.shelfRequestedPoint.z, station.customerSlots[buyer.shelfSlot].z);
+    }
+
+    const expected = station.customerSlots[buyer.shelfSlot];
+
+    buyer.shelfRequestedPoint = { x: expected.x, z: expected.z + 100 };
+    buyer.shelfApproachPoint = { ...buyer.shelfRequestedPoint };
+    buyer.path = [];
+    buyer.target = null;
+    game.customerAI.updateCustomers(0.05);
+    assert.equal(buyer.shelfRequestedPoint.x, expected.x);
+    assert.equal(buyer.shelfRequestedPoint.z, expected.z);
+    assert(Math.abs(buyer.shelfApproachPoint.z - expected.z) < 3);
+  },
+);

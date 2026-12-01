@@ -1,0 +1,26 @@
+{
+  "fixture": "独立Game显式给予320现金，用正常unlock/hire准备可选员工专项；不计入自然流程",
+  "hired": [
+    "cashier",
+    "shelver"
+  ],
+  "workers": [
+    {
+      "id": "worker-cashier",
+      "role": "cashier",
+      "jobId": "cashier"
+    },
+    {
+      "id": "worker-shelver",
+      "role": "shelf",
+      "jobId": "shelver"
+    }
+  ],
+  "served": 5,
+  "money": 0,
+  "time": 100.64999999999642,
+  "stockEvents": 21,
+  "saleCashiers": [
+    "CashierDesk2"
+  ]
+}

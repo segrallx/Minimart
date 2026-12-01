@@ -1,0 +1,44 @@
+{
+  "package_version": 2,
+  "name": "minimart-interaction-editor",
+  "version": "1.0.0",
+  "description": "选中设施时显示可拖动的交互点与触发区域，颜色区分用途。",
+  "editor": ">=3.8.6",
+  "main": "./main.cjs",
+  "contributions": {
+    "scene": {
+      "script": "./scene.cjs",
+      "methods": [
+        "syncSelection",
+        "inspect",
+        "hideAll",
+        "selectFacility",
+        "meshBounds"
+      ]
+    },
+    "messages": {
+      "refresh": {
+        "methods": [
+          "refresh"
+        ]
+      },
+      "inspect": {
+        "methods": [
+          "inspect"
+        ]
+      },
+      "select-facility": {
+        "methods": [
+          "selectFacility"
+        ]
+      }
+    },
+    "menu": [
+      {
+        "path": "i18n:menu.extension/MiniMart",
+        "label": "刷新当前设施交互点",
+        "message": "refresh"
+      }
+    ]
+  }
+}

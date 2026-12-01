@@ -44,6 +44,8 @@ import {
   resolveReconstructionScene,
 } from './level/SceneCatalog';
 import { createWorldLabel, syncWorldLabels, clearWorldLabels } from './runtime/WorldLabelOverlay';
+import { RegionLabelAuthoring } from './authoring/RegionLabelAuthoring';
+import { RegionLabelOverlay } from './runtime/RegionLabelOverlay';
 
 const { ccclass } = _decorator;
 
@@ -68,6 +70,7 @@ export class MiniMart extends Component {
   labelWorld = new Vec3();
   labelScreen = new Vec3();
   levelAuthoring: LevelAuthoring | null = null;
+  regionLabels: RegionLabelOverlay | null = null;
   cameraRig: CameraRig;
   unlockCamera: UnlockCameraDirector;
   storeCamera: StoreCameraController | null = null;
@@ -371,8 +374,9 @@ export class MiniMart extends Component {
         await new Promise<JsonAsset>(
           /* 异步读取原商品与表情图标，载入失败时让启动流程统一处理异常。 */ (resolve, reject) =>
             resources.load(
-              (this.sceneInfo.archiveLayout ? 'mm/reference-products' : this.datasetRoot) +
-                '/ui-icons',
+              (this.sceneInfo.archiveLayout
+                ? 'mm/reference-products'
+                : this.sceneView.assets.sceneData.geometryRoot || this.datasetRoot) + '/ui-icons',
               JsonAsset,
               /* 将资源加载的错误或图标资源交还等待中的启动流程。 */ (e, a) =>
                 e ? reject(e) : resolve(a),
@@ -405,6 +409,10 @@ export class MiniMart extends Component {
         'position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden';
 
       document.body.appendChild(this.labels);
+
+      const regionAuthors = this.levelAuthoring?.node.getComponentsInChildren(RegionLabelAuthoring);
+
+      if (regionAuthors?.length) this.regionLabels = new RegionLabelOverlay(regionAuthors);
 
       if (this.automaticRun) {
         this.qaDriver = this.datasetRoot === 'mm' ? new FullRunDriver() : new BigStoreRunDriver();
@@ -801,6 +809,13 @@ export class MiniMart extends Component {
 
     this.camera.camera.update();
     this.syncLabels();
+
+    this.regionLabels?.sync(
+      this.camera,
+      this.simulation.state.player,
+      this.hud.blocksInput,
+      this.simulation.state.unlockedStages,
+    );
   }
 
   /** 清理当前世界提示缓存，避免重开或销毁后留下旧角色的图标。 */
@@ -850,5 +865,6 @@ export class MiniMart extends Component {
     this.sceneView?.destroy();
     this.clearLabels();
     this.labels?.remove();
+    this.regionLabels?.destroy();
   }
 }

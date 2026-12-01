@@ -53,11 +53,14 @@ export class PersistenceSystem {
 
     const json = JSON.stringify({
       navigation: definition.navigation,
+      deliveryTasks: definition.deliveryTasks,
       agentRadius: this.game.config.radius,
       customerNavigationRadius: this.game.config.customerNavigationRadius,
       facilityTransforms: definition.facilityTransforms,
+      interactionAreas: definition.interactionAreas,
       customerExits: definition.customerExits,
       customerActivationSlots: definition.customerActivationSlots,
+      customerGroups: definition.customerGroups,
       stations: definition.stations.map(
         /** 提取设施位置与交互槽位，检测编辑器布局变化对旧路径的影响。 */ (station) => ({
           id: station.id,
@@ -70,6 +73,8 @@ export class PersistenceSystem {
           output: station.outputPoint,
           customer: station.customerSlots,
           queue: station.queueSlots,
+          queueEntryPoint: station.queueEntryPoint,
+          lookAtPoints: station.lookAtPoints,
           navigationObstacles: station.navigationObstacles,
         }),
       ),
@@ -113,12 +118,14 @@ export class PersistenceSystem {
       )
         return false;
 
+      const retiredStages = new Set(definition.retiredStageIds || []);
+
       if (
         !Number.isFinite(state.money) ||
         state.money < 0 ||
         !Number.isInteger(state.stage) ||
         state.stage < 0 ||
-        state.stage > definition.stages.length
+        state.stage > definition.stages.length + retiredStages.size
       )
         return false;
 
@@ -146,6 +153,14 @@ export class PersistenceSystem {
       )
         return false;
 
+      const taskProgress = state.deliveryTaskProgress || {};
+
+      for (const task of definition.deliveryTasks || []) {
+        const amount = taskProgress[task.id] ?? 0;
+
+        if (!Number.isInteger(amount) || amount < 0) return false;
+      }
+
       const products = new Set(Object.keys(game.products));
 
       if (
@@ -158,7 +173,8 @@ export class PersistenceSystem {
 
       if (
         state.unlockedStages.some(
-          /** 查找存档中已不属于当前关卡的解锁阶段。 */ (id: string) =>
+          /** 查找存档中既不属于当前关卡也不属于已声明退役别名的解锁阶段。 */ (id: string) =>
+            !retiredStages.has(id) &&
             !definition.stages.some(
               /** 按标识核对当前关卡仍存在该解锁阶段。 */ (stage) => stage.id === id,
             ),
@@ -256,10 +272,72 @@ export class PersistenceSystem {
       loaded.temporaryDemandIndex = loaded.temporaryDemandIndex || 0;
 
       loaded.unlockedStages = Array.from(
-        new Set([...loaded.unlockedStages, ...definition.initialUnlockedStages]),
+        new Set([
+          ...loaded.unlockedStages.filter(
+            /** 读档时移除已合并退役的旧阶段别名，避免污染当前建设进度与地贴。 */ (id: string) =>
+              !retiredStages.has(id),
+          ),
+          ...definition.initialUnlockedStages,
+        ]),
       );
 
+      if (loaded.expansionPaid) {
+        for (const id of retiredStages) delete loaded.expansionPaid[id];
+      }
+
+      if (Array.isArray(loaded.padCashInFlight)) {
+        loaded.padCashInFlight = loaded.padCashInFlight.filter(
+          /** 丢弃指向已退役阶段的遗留在途款记录。 */ (bill: { id: string; isJob?: boolean }) =>
+            bill.isJob || !retiredStages.has(bill.id),
+        );
+      }
+
       loaded.stage = loaded.unlockedStages.length;
+
+      // 仅对早于开局本金机制的历史旧档做一次幂等补足，防止新增首田/首架费用导致零元死锁。
+      if ((definition.startingMoney ?? 0) > 0 && loaded.stats.startingMoney === undefined) {
+        const unlockedSet = new Set<string>(loaded.unlockedStages);
+
+        const shelfStationIds = new Set(
+          definition.stations
+            .filter(
+              /** 收集所有销售货架以识别首个可产生客流营收的阶段。 */ (s) => s.kind === 'shelf',
+            )
+            .map(/** 仅保留设施标识供阶段匹配。 */ (s) => s.id),
+        );
+
+        const firstShelfStageIndex = definition.stages.findIndex(
+          /** 定位首座销售货架所属阶段，避免缺首架时无客流可赚取建设费。 */ (stage) =>
+            stage.stations.some(
+              /** 阶段内任一设施属于销售货架即计入首次营业门槛。 */ (id) => shelfStationIds.has(id),
+            ),
+        );
+
+        let neededCapital = 0;
+
+        for (let index = 0; index < definition.stages.length; index++) {
+          const stage = definition.stages[index];
+
+          if (unlockedSet.has(stage.id) || stage.cost <= 0) continue;
+
+          const beforeFirstShelf = firstShelfStageIndex >= 0 && index <= firstShelfStageIndex;
+
+          const blocksUnlockedLater = definition.stages.some(
+            /** 找出夹在已解锁后期阶段之前、本次新拆分出来的付费缺口。 */ (later) =>
+              unlockedSet.has(later.id) && later.requires.includes(stage.id),
+          );
+
+          if (beforeFirstShelf || blocksUnlockedLater) {
+            neededCapital += Math.max(0, stage.cost - (loaded.expansionPaid?.[stage.id] || 0));
+          }
+        }
+
+        const grant = Math.min(definition.startingMoney!, neededCapital);
+
+        loaded.money += grant;
+        loaded.stats.startingMoney = grant;
+      }
+
       const activated = new Set(loaded.unlockedStages);
 
       for (const station of definition.stations) {
@@ -461,6 +539,8 @@ export class PersistenceSystem {
         loaded.temporaryDemandIndex = loaded.currentDemandIndex;
       }
 
+      for (const customer of loaded.customers) game.customerAI.restoreCustomerGroup(customer);
+
       for (const cashier of loaded.stations.filter(
         /** 逐个恢复收银台的队列容量约束和现金堆布局。 */ (station) => station.kind === 'cashier',
       )) {
@@ -514,6 +594,7 @@ export class PersistenceSystem {
         }
       }
 
+      game.deliveryTaskSystem.restoreProgress();
       normalizeOwnerUpgrades(game);
       game._syncUpgradePads();
 

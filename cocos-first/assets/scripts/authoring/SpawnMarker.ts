@@ -26,6 +26,12 @@ export class SpawnMarker extends Component {
   @property({ displayName: '激活地贴 ID', tooltip: '首次顾客出生点对应的解锁地贴 ID。' })
   activationStage = '';
 
+  @property({
+    displayName: '顾客分区 ID',
+    tooltip: '分区关卡的首次顾客、补员入口及出口使用同一客群 ID；普通旧关留空。',
+  })
+  customerGroupId = '';
+
   @property({ min: 1, step: 1, displayName: '现金面值' })
   cashValue = 1;
 }

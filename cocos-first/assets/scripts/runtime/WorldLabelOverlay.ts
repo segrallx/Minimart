@@ -31,6 +31,7 @@ export interface WorldLabelHost {
     state: any;
     unlocks?: any[];
     jobs?: any[];
+    deliveryTasks?: any[];
   };
   sceneView: {
     actors: Map<string, any>;
@@ -248,6 +249,21 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     }
   }
 
+  for (const task of host.simulation.deliveryTasks || []) {
+    if (!task.available && !task.complete) continue;
+
+    labels.push({
+      x: task.x,
+      z: task.z,
+      y: (task.y || 0) + 4,
+      id: task.id,
+      kind: 'delivery-task',
+      product: task.product,
+      text: `${task.name} ${task.delivered}/${task.amount}${task.complete ? ' · 完成' : ''}`,
+      patience: task.delivered / task.amount,
+    });
+  }
+
   for (const customer of state.customers || []) {
     if (customer.phase === 'entering') continue;
 
@@ -388,6 +404,14 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         entry.icon.hidden = true;
         entry.bar.hidden = true;
         entry.tail.hidden = true;
+      } else if (label.kind === 'delivery-task') {
+        entry.el.dataset.kind = 'delivery-task';
+        entry.el.style.background = '#f7f3d8f2';
+        entry.el.style.color = '#263522';
+        entry.el.style.webkitTextStroke = '0';
+        entry.el.style.fontWeight = '800';
+        entry.tail.hidden = true;
+        entry.bar.style.width = '100%';
       } else if (label.kind === 'input') {
         entry.el.style.background = '#30342c90';
         entry.tail.hidden = true;

@@ -146,6 +146,76 @@ export const HUD_CSS = `
   padding: 0;
   background: transparent;
 }
+/* 独立关卡提交目标沿用原风格，锁定与完成均通过文字和数字明确表示。 */
+.mm-delivery-tasks {
+  position: absolute;
+  top: max(68px, calc(env(safe-area-inset-top) + 58px));
+  right: max(12px, env(safe-area-inset-right));
+  width: clamp(164px, 22vw, 220px);
+  max-height: calc(100% - 104px);
+  overflow-y: auto;
+  padding: 9px;
+  border-radius: 14px;
+  background: #fff8e9ed;
+  border: 2px solid #d9c8a5;
+  color: #303b2b;
+  pointer-events: auto;
+}
+.mm-delivery-tasks > strong {
+  display: block;
+  font-size: 14px;
+  margin: 0 0 7px;
+}
+.mm-delivery-task-list {
+  display: grid;
+  gap: 6px;
+}
+#mm-hud .mm-delivery-task {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  width: 100%;
+  padding: 6px;
+  text-align: left;
+  background: #d9efbb;
+  border-radius: 8px;
+  color: #293724;
+}
+#mm-hud .mm-delivery-task:disabled {
+  opacity: 1;
+  background: #e2dfd6;
+  color: #59594e;
+}
+#mm-hud .mm-delivery-task.is-complete {
+  background: #c9e9ca;
+  color: #284d2b;
+}
+.mm-delivery-task img {
+  width: 27px;
+  height: 30px;
+  object-fit: contain;
+  flex: none;
+}
+.mm-delivery-task span {
+  flex: 1;
+  min-width: 0;
+}
+.mm-delivery-task b,
+.mm-delivery-task small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.mm-delivery-task small {
+  margin-top: 2px;
+  font-size: 11px;
+}
+.mm-delivery-task strong {
+  font-size: 15px;
+  white-space: nowrap;
+}
 .mm-toast {
   position: absolute;
   left: 50%;

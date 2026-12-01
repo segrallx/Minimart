@@ -1,0 +1,1971 @@
+{
+  "source": "文兄关1自定义环境：同一单位盒网格的原生作者实例",
+  "glb": "cocos-first/assets/editor-models-wenxiong1/wenxiong-environment.glb",
+  "glbUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1",
+  "materials": {
+    "original-0": "df99bbaf-6f0c-4710-a072-19c737695836",
+    "original-1": "76298941-7b17-4ac4-9dfa-062512e2a6ee",
+    "original-2": "de16b454-c764-4bbc-828a-4c9f1082725c",
+    "original-3": "5feb4141-f482-4931-b0d3-fa632ef88fd1",
+    "original-4": "f07952da-b796-4e80-a5a4-4cb4cdefba14",
+    "original-5": "52602a52-26fd-4b67-aa94-b916b5182f46",
+    "original-6": "adf08ae3-14a5-40b1-8f1f-cb66184f4fd0",
+    "original-7": "f37177f8-a363-41b8-a153-53d63ec80f67",
+    "floor": "546bc06a-3a1c-470f-98cd-3ef49e1efabb",
+    "marker-white": "4f3aa233-27af-4201-a95a-69c00d0ad074",
+    "marker-outline": "5b9ff46b-aa51-4119-8cbf-cd28f06fa2e2",
+    "marker-blue": "c738c1dd-bc9c-4b68-bfa8-cb087b6e04ab"
+  },
+  "meshes": {
+    "0": {
+      "uuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@627b6",
+      "materialUuids": [
+        "df99bbaf-6f0c-4710-a072-19c737695836"
+      ]
+    },
+    "1": {
+      "uuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@d21f0",
+      "materialUuids": [
+        "76298941-7b17-4ac4-9dfa-062512e2a6ee"
+      ]
+    },
+    "2": {
+      "uuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@8755e",
+      "materialUuids": [
+        "de16b454-c764-4bbc-828a-4c9f1082725c"
+      ]
+    },
+    "3": {
+      "uuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@8ea19",
+      "materialUuids": [
+        "5feb4141-f482-4931-b0d3-fa632ef88fd1"
+      ]
+    },
+    "4": {
+      "uuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ]
+    },
+    "5": {
+      "uuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ]
+    },
+    "6": {
+      "uuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@007de",
+      "materialUuids": [
+        "adf08ae3-14a5-40b1-8f1f-cb66184f4fd0"
+      ]
+    },
+    "7": {
+      "uuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@9455f",
+      "materialUuids": [
+        "f37177f8-a363-41b8-a153-53d63ec80f67"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "sourceIndex": 0,
+      "sourcePath": "/WenxiongEnvironment/地形/奶油底板",
+      "meshIndex": 0,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@627b6",
+      "materialUuids": [
+        "df99bbaf-6f0c-4710-a072-19c737695836"
+      ],
+      "translation": [
+        7.125,
+        -0.52,
+        0.63
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        148.59,
+        0.8,
+        82.34
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 1,
+      "sourcePath": "/WenxiongEnvironment/地形/左区蓝色地坪",
+      "meshIndex": 1,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@d21f0",
+      "materialUuids": [
+        "76298941-7b17-4ac4-9dfa-062512e2a6ee"
+      ],
+      "translation": [
+        -38.655,
+        -0.06,
+        0.63
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        57.03,
+        0.2,
+        81.8
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 2,
+      "sourcePath": "/WenxiongEnvironment/地形/右区绿色地坪",
+      "meshIndex": 2,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@8755e",
+      "materialUuids": [
+        "de16b454-c764-4bbc-828a-4c9f1082725c"
+      ],
+      "translation": [
+        35.64,
+        -0.06,
+        0.63
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        90.0,
+        0.2,
+        81.8
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 3,
+      "sourcePath": "/WenxiongEnvironment/地形/中央连通带",
+      "meshIndex": 0,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@627b6",
+      "materialUuids": [
+        "df99bbaf-6f0c-4710-a072-19c737695836"
+      ],
+      "translation": [
+        -10.14,
+        0.08,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        10,
+        0.08,
+        18
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 4,
+      "sourcePath": "/WenxiongEnvironment/边界/西侧",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        -67.17,
+        0.7,
+        0.629999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.5,
+        1.4,
+        82.34
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 5,
+      "sourcePath": "/WenxiongEnvironment/边界/南侧",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        7.125,
+        0.7,
+        41.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        148.59,
+        1.4,
+        0.5
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 6,
+      "sourcePath": "/WenxiongEnvironment/边界/东侧",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        81.42,
+        0.7,
+        0.629999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.5,
+        1.4,
+        82.34
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 7,
+      "sourcePath": "/WenxiongEnvironment/边界/北侧左入口之后",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        -32.495000000000005,
+        0.7,
+        -40.54
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        44.71,
+        1.4,
+        0.5
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 8,
+      "sourcePath": "/WenxiongEnvironment/边界/北侧右入口之前",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        -7.102500000000001,
+        0.7,
+        -40.54
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        6.075,
+        1.4,
+        0.5
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 9,
+      "sourcePath": "/WenxiongEnvironment/边界/北侧右入口之后",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        44.6775,
+        0.7,
+        -40.54
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        73.485,
+        1.4,
+        0.5
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 10,
+      "sourcePath": "/WenxiongEnvironment/分区/中央上段",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        -10.14,
+        0.7,
+        -24.27
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.5,
+        1.4,
+        32.54
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 11,
+      "sourcePath": "/WenxiongEnvironment/分区/中央下段",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        -10.14,
+        0.7,
+        25.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.5,
+        1.4,
+        31.799999999999997
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 12,
+      "sourcePath": "/WenxiongEnvironment/入口/左入口/门柱-1",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        -66.455,
+        3,
+        -40.54
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.7,
+        6,
+        0.8
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 13,
+      "sourcePath": "/WenxiongEnvironment/入口/左入口/门柱1",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        -55.254999999999995,
+        3,
+        -40.54
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.7,
+        6,
+        0.8
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 14,
+      "sourcePath": "/WenxiongEnvironment/入口/左入口/门楣",
+      "meshIndex": 3,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@8ea19",
+      "materialUuids": [
+        "5feb4141-f482-4931-b0d3-fa632ef88fd1"
+      ],
+      "translation": [
+        -60.855,
+        6.1,
+        -40.54
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        12,
+        0.9,
+        1.1
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 15,
+      "sourcePath": "/WenxiongEnvironment/入口/左入口/门槛",
+      "meshIndex": 0,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@627b6",
+      "materialUuids": [
+        "df99bbaf-6f0c-4710-a072-19c737695836"
+      ],
+      "translation": [
+        -60.855,
+        0.035,
+        -40.54
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        10.4,
+        0.07,
+        3.0
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 16,
+      "sourcePath": "/WenxiongEnvironment/入口/右入口/门柱-1",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        -3.6649999999999996,
+        3,
+        -40.54
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.7,
+        6,
+        0.8
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 17,
+      "sourcePath": "/WenxiongEnvironment/入口/右入口/门柱1",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        7.535,
+        3,
+        -40.54
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.7,
+        6,
+        0.8
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 18,
+      "sourcePath": "/WenxiongEnvironment/入口/右入口/门楣",
+      "meshIndex": 3,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@8ea19",
+      "materialUuids": [
+        "5feb4141-f482-4931-b0d3-fa632ef88fd1"
+      ],
+      "translation": [
+        1.935,
+        6.1,
+        -40.54
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        12,
+        0.9,
+        1.1
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 19,
+      "sourcePath": "/WenxiongEnvironment/入口/右入口/门槛",
+      "meshIndex": 0,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@627b6",
+      "materialUuids": [
+        "df99bbaf-6f0c-4710-a072-19c737695836"
+      ],
+      "translation": [
+        1.935,
+        0.035,
+        -40.54
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        10.4,
+        0.07,
+        3.0
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 20,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔底座",
+      "meshIndex": 3,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@8ea19",
+      "materialUuids": [
+        "5feb4141-f482-4931-b0d3-fa632ef88fd1"
+      ],
+      "translation": [
+        -82.5,
+        -0.2,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        29,
+        0.4,
+        62
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 21,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第1级",
+      "meshIndex": 3,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@8ea19",
+      "materialUuids": [
+        "5feb4141-f482-4931-b0d3-fa632ef88fd1"
+      ],
+      "translation": [
+        -82.5,
+        1.2,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        27.0,
+        2.4,
+        57.0
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 22,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第1级横边-1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -82.5,
+        2.44,
+        -27.38
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        27.0,
+        0.08,
+        0.24
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 23,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第1级纵边-1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -95.88,
+        2.44,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.24,
+        0.08,
+        56.52
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 24,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第1级横边1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -82.5,
+        2.44,
+        29.38
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        27.0,
+        0.08,
+        0.24
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 25,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第1级纵边1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -69.12,
+        2.44,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.24,
+        0.08,
+        56.52
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 26,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第2级",
+      "meshIndex": 6,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@007de",
+      "materialUuids": [
+        "adf08ae3-14a5-40b1-8f1f-cb66184f4fd0"
+      ],
+      "translation": [
+        -82.5,
+        3.4000000000000004,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        23.2,
+        2.4,
+        49.2
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 27,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第2级横边-1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -82.5,
+        4.640000000000001,
+        -23.48
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        23.2,
+        0.08,
+        0.24
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 28,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第2级纵边-1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -93.98,
+        4.640000000000001,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.24,
+        0.08,
+        48.720000000000006
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 29,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第2级横边1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -82.5,
+        4.640000000000001,
+        25.48
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        23.2,
+        0.08,
+        0.24
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 30,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第2级纵边1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -71.02,
+        4.640000000000001,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.24,
+        0.08,
+        48.720000000000006
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 31,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第3级",
+      "meshIndex": 3,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@8ea19",
+      "materialUuids": [
+        "5feb4141-f482-4931-b0d3-fa632ef88fd1"
+      ],
+      "translation": [
+        -82.5,
+        5.6000000000000005,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        19.4,
+        2.4,
+        41.4
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 32,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第3级横边-1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -82.5,
+        6.840000000000001,
+        -19.58
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        19.4,
+        0.08,
+        0.24
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 33,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第3级纵边-1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -92.08,
+        6.840000000000001,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.24,
+        0.08,
+        40.92
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 34,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第3级横边1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -82.5,
+        6.840000000000001,
+        21.58
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        19.4,
+        0.08,
+        0.24
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 35,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第3级纵边1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -72.92,
+        6.840000000000001,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.24,
+        0.08,
+        40.92
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 36,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第4级",
+      "meshIndex": 6,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@007de",
+      "materialUuids": [
+        "adf08ae3-14a5-40b1-8f1f-cb66184f4fd0"
+      ],
+      "translation": [
+        -82.5,
+        7.800000000000001,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        15.600000000000001,
+        2.4,
+        33.6
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 37,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第4级横边-1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -82.5,
+        9.04,
+        -15.68
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        15.600000000000001,
+        0.08,
+        0.24
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 38,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第4级纵边-1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -90.18,
+        9.04,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.24,
+        0.08,
+        33.120000000000005
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 39,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第4级横边1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -82.5,
+        9.04,
+        17.68
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        15.600000000000001,
+        0.08,
+        0.24
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 40,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第4级纵边1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -74.82,
+        9.04,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.24,
+        0.08,
+        33.120000000000005
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 41,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第5级",
+      "meshIndex": 3,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@8ea19",
+      "materialUuids": [
+        "5feb4141-f482-4931-b0d3-fa632ef88fd1"
+      ],
+      "translation": [
+        -82.5,
+        10.0,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        11.8,
+        2.4,
+        25.8
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 42,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第5级横边-1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -82.5,
+        11.239999999999998,
+        -11.780000000000001
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        11.8,
+        0.08,
+        0.24
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 43,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第5级纵边-1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -88.28,
+        11.239999999999998,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.24,
+        0.08,
+        25.32
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 44,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第5级横边1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -82.5,
+        11.239999999999998,
+        13.780000000000001
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        11.8,
+        0.08,
+        0.24
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 45,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第5级纵边1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -76.72,
+        11.239999999999998,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.24,
+        0.08,
+        25.32
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 46,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第6级",
+      "meshIndex": 6,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@007de",
+      "materialUuids": [
+        "adf08ae3-14a5-40b1-8f1f-cb66184f4fd0"
+      ],
+      "translation": [
+        -82.5,
+        12.2,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        8.0,
+        2.4,
+        18.0
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 47,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第6级横边-1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -82.5,
+        13.439999999999998,
+        -7.880000000000001
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        8.0,
+        0.08,
+        0.24
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 48,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第6级纵边-1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -86.38,
+        13.439999999999998,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.24,
+        0.08,
+        17.52
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 49,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第6级横边1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -82.5,
+        13.439999999999998,
+        9.88
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        8.0,
+        0.08,
+        0.24
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 50,
+      "sourcePath": "/WenxiongEnvironment/景观/金字塔第6级纵边1",
+      "meshIndex": 4,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@ddec7",
+      "materialUuids": [
+        "f07952da-b796-4e80-a5a4-4cb4cdefba14"
+      ],
+      "translation": [
+        -78.62,
+        13.439999999999998,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.24,
+        0.08,
+        17.52
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 51,
+      "sourcePath": "/WenxiongEnvironment/区域/尸体区域地面",
+      "meshIndex": 0,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@627b6",
+      "materialUuids": [
+        "df99bbaf-6f0c-4710-a072-19c737695836"
+      ],
+      "translation": [
+        -59.925,
+        0.18,
+        -5.94
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        14.0,
+        0.04,
+        5.0
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 52,
+      "sourcePath": "/WenxiongEnvironment/区域/展示区域地面",
+      "meshIndex": 0,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@627b6",
+      "materialUuids": [
+        "df99bbaf-6f0c-4710-a072-19c737695836"
+      ],
+      "translation": [
+        -59.925,
+        0.18,
+        1.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        14.0,
+        0.04,
+        9.2
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 53,
+      "sourcePath": "/WenxiongEnvironment/区域/棉田一地面",
+      "meshIndex": 0,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@627b6",
+      "materialUuids": [
+        "df99bbaf-6f0c-4710-a072-19c737695836"
+      ],
+      "translation": [
+        -52.86,
+        0.18,
+        31.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        28.62,
+        0.04,
+        6.6
+      ],
+      "extras": {
+        "environment": true,
+        "activationStageIds": [
+          "firstHarvest"
+        ],
+        "initiallyActive": false
+      }
+    },
+    {
+      "sourceIndex": 54,
+      "sourcePath": "/WenxiongEnvironment/区域/棉田二地面",
+      "meshIndex": 0,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@627b6",
+      "materialUuids": [
+        "df99bbaf-6f0c-4710-a072-19c737695836"
+      ],
+      "translation": [
+        -52.86,
+        0.18,
+        38.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        28.62,
+        0.04,
+        6.6
+      ],
+      "extras": {
+        "environment": true,
+        "activationStageIds": [
+          "secondHarvest"
+        ],
+        "initiallyActive": false
+      }
+    },
+    {
+      "sourceIndex": 55,
+      "sourcePath": "/WenxiongEnvironment/任务/树脂祭祀区/提交平台",
+      "meshIndex": 6,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@007de",
+      "materialUuids": [
+        "adf08ae3-14a5-40b1-8f1f-cb66184f4fd0"
+      ],
+      "translation": [
+        75.195,
+        0.11,
+        -28.295986525505295
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        11.4,
+        0.22,
+        22.4539621430863
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 56,
+      "sourcePath": "/WenxiongEnvironment/任务/树脂祭祀区/后方矮台",
+      "meshIndex": 3,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@8ea19",
+      "materialUuids": [
+        "5feb4141-f482-4931-b0d3-fa632ef88fd1"
+      ],
+      "translation": [
+        79.1,
+        1.0,
+        -28.295986525505295
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        2.4,
+        2.0,
+        15.84985563041386
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 57,
+      "sourcePath": "/WenxiongEnvironment/任务/树脂祭祀区/侧边标记-1",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        75.195,
+        0.24,
+        -38.8625569457812
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        10.8,
+        0.25,
+        0.3
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 58,
+      "sourcePath": "/WenxiongEnvironment/任务/树脂祭祀区/侧边标记1",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        75.195,
+        0.24,
+        -17.72941610522939
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        10.8,
+        0.25,
+        0.3
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 59,
+      "sourcePath": "/WenxiongEnvironment/任务/香膏祭祀区/提交平台",
+      "meshIndex": 6,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@007de",
+      "materialUuids": [
+        "adf08ae3-14a5-40b1-8f1f-cb66184f4fd0"
+      ],
+      "translation": [
+        75.195,
+        0.11,
+        0.63
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        11.4,
+        0.22,
+        22.4539621430863
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 60,
+      "sourcePath": "/WenxiongEnvironment/任务/香膏祭祀区/后方矮台",
+      "meshIndex": 3,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@8ea19",
+      "materialUuids": [
+        "5feb4141-f482-4931-b0d3-fa632ef88fd1"
+      ],
+      "translation": [
+        79.1,
+        1.0,
+        0.63
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        2.4,
+        2.0,
+        15.84985563041386
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 61,
+      "sourcePath": "/WenxiongEnvironment/任务/香膏祭祀区/侧边标记-1",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        75.195,
+        0.24,
+        -9.936570420275906
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        10.8,
+        0.25,
+        0.3
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 62,
+      "sourcePath": "/WenxiongEnvironment/任务/香膏祭祀区/侧边标记1",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        75.195,
+        0.24,
+        11.196570420275908
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        10.8,
+        0.25,
+        0.3
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 63,
+      "sourcePath": "/WenxiongEnvironment/任务/蜡烛祭祀区/提交平台",
+      "meshIndex": 6,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@007de",
+      "materialUuids": [
+        "adf08ae3-14a5-40b1-8f1f-cb66184f4fd0"
+      ],
+      "translation": [
+        75.195,
+        0.11,
+        29.555986525505297
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        11.4,
+        0.22,
+        22.4539621430863
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 64,
+      "sourcePath": "/WenxiongEnvironment/任务/蜡烛祭祀区/后方矮台",
+      "meshIndex": 3,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@8ea19",
+      "materialUuids": [
+        "5feb4141-f482-4931-b0d3-fa632ef88fd1"
+      ],
+      "translation": [
+        79.1,
+        1.0,
+        29.555986525505297
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        2.4,
+        2.0,
+        15.84985563041386
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 65,
+      "sourcePath": "/WenxiongEnvironment/任务/蜡烛祭祀区/侧边标记-1",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        75.195,
+        0.24,
+        18.989416105229388
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        10.8,
+        0.25,
+        0.3
+      ],
+      "extras": {
+        "environment": true
+      }
+    },
+    {
+      "sourceIndex": 66,
+      "sourcePath": "/WenxiongEnvironment/任务/蜡烛祭祀区/侧边标记1",
+      "meshIndex": 5,
+      "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@cb39f",
+      "materialUuids": [
+        "52602a52-26fd-4b67-aa94-b916b5182f46"
+      ],
+      "translation": [
+        75.195,
+        0.24,
+        40.122556945781206
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        10.8,
+        0.25,
+        0.3
+      ],
+      "extras": {
+        "environment": true
+      }
+    }
+  ],
+  "ground": null,
+  "editorPad": {
+    "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@5c104",
+    "materialUuids": [
+      "5b9ff46b-aa51-4119-8cbf-cd28f06fa2e2",
+      "4f3aa233-27af-4201-a95a-69c00d0ad074"
+    ]
+  },
+  "editorSpawn": {
+    "meshUuid": "8c13f933-dd0c-42c5-b60d-e2e7c8a953e1@47c74",
+    "materialUuids": [
+      "c738c1dd-bc9c-4b68-bfa8-cb087b6e04ab"
+    ]
+  },
+  "sceneName": "WenxiongEnvironment",
+  "pendingImports": []
+}

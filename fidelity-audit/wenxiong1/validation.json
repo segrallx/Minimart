@@ -1,0 +1,83 @@
+{
+  "capturedAt": "2026-12-01T06:19:18.562Z",
+  "release": "20261201T061835Z-0e110ea2c9b0",
+  "archiveSha256": "0e110ea2c9b088f88b61bf1fb7b4bbac3446356a50069c4414b5959462c9c496",
+  "url": "http://10.10.128.109:8787/?scene=wenxiong1",
+  "build": {
+    "command": "zsh scripts/build_dp5.command",
+    "passed": true,
+    "files": 905
+  },
+  "staticChecks": {
+    "passed": true,
+    "checks": [
+      "format:check",
+      "check:comments",
+      "typecheck",
+      "format:python:check"
+    ],
+    "sourceFiles": 235,
+    "commentFunctions": 3710
+  },
+  "tests": {
+    "finalRegressionPassed": 452,
+    "finalRegressionFiles": 82,
+    "failures": 0,
+    "skipped": 0,
+    "fullCommandInitialExit": 1,
+    "initialFailureCause": "13项过期测试夹具，随后修复并重跑所有非耗时大店自然经营文件",
+    "bigNaturalPassedInInitialFullRun": true,
+    "bigNaturalSimSeconds": 32264,
+    "bigNaturalCustomers": 4812,
+    "note": "最终回归不重复25分钟的大店自然经营用例；不把原全量命令exit1标成exit0"
+  },
+  "dp5": {
+    "httpAllFiles": true,
+    "gzipFiles": 498,
+    "identityFallback": 8,
+    "naturalPassed": true,
+    "simulationSeconds": 1025.2999999996152,
+    "sales": 91,
+    "mixedOrders": 4,
+    "restored": true,
+    "tasks": [
+      {
+        "id": "milkOffering",
+        "delivered": 5
+      },
+      {
+        "id": "butterOffering",
+        "delivered": 5
+      },
+      {
+        "id": "mozzarellaOffering",
+        "delivered": 5
+      }
+    ],
+    "runtimeErrors": [],
+    "networkErrors": [],
+    "mobilePassed": true,
+    "separateFarmsPassed": true
+  },
+  "editor": {
+    "scene": "Store01_Wenxiong",
+    "savedEditableAuthoring": true,
+    "moveSavePreviewAndRestore": "editor-edit-preview.json",
+    "facilities": 13,
+    "sourceNodes": 108,
+    "padsIncludingHiddenBase": 14,
+    "labels": 23,
+    "spawnMarkers": 10
+  },
+  "evidence": [
+    "update-dp5-browser-flow.json",
+    "update-dp5-ui-validation.json",
+    "update-dp5-farm-visibility.json",
+    "dp5-http-validation.json",
+    "pad-clearance-audit.json",
+    "classic-camera-reference.json",
+    "natural-flow.json"
+  ],
+  "latestLocalRevision": "local-final-validation.json",
+  "latestLocalNote": "本地玩法已更新，原DP5 release字段与以下历史结果仍指前次已发布版本，不代表本轮发布"
+}

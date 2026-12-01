@@ -15,7 +15,10 @@ import { StaticSourceAuthoring } from './StaticSourceAuthoring';
 import { UnlockPadAuthoring, UnlockPadKind } from './UnlockPadAuthoring';
 import { SpawnMarker, SpawnRole } from './SpawnMarker';
 import { ObstacleAuthoring } from './ObstacleAuthoring';
+import { DeliveryTaskAuthoring } from './DeliveryTaskAuthoring';
 import type { LevelAuthoring } from './LevelAuthoring';
+
+export { buildFacilityInteractions } from './InteractionLayoutBuilder';
 
 const loadAsset =
   /** 按 Creator 资源 UUID 异步加载原生资源，供编辑场景持久引用。 */
@@ -192,6 +195,31 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
     await mesh(ground, map.ground);
   }
 
+  const tasks = new Map<string, Node>();
+
+  if (defaults.deliveryTasks?.length) {
+    const taskRoot = makeNode('08 商品提交任务（拖动同步触发与显示）', authoring.node);
+
+    for (const definition of defaults.deliveryTasks) {
+      const node = makeNode(`提交 · ${definition.id} · ${definition.name}`, taskRoot);
+
+      node.setPosition(definition.x, definition.y || 0, -definition.z);
+      const task = node.addComponent(DeliveryTaskAuthoring);
+
+      task.taskId = definition.id;
+      task.label = definition.name;
+      task.product = definition.product;
+      task.amount = definition.amount;
+      task.radius = definition.radius ?? 4;
+      task.requires = [...definition.requires];
+      task.unlocks = [...(definition.unlocks || [])];
+      task.reward = definition.reward || 0;
+      task.requiredForCompletion = !!definition.requiredForCompletion;
+      tasks.set(task.key, node);
+      await editorMarker(node, map.editorPad);
+    }
+  }
+
   const pads = new Map<string, UnlockPadAuthoring>();
 
   for (const [kind, definitions] of [
@@ -229,14 +257,14 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
 
     pads.get(key)!.prerequisites = definition.requires.map(
       /** 把前置 ID 还原成普通场景节点引用，支持 Inspector 拖放编辑。 */
-      (id) => pads.get(id)!.node,
+      (id) => tasks.get(id) || pads.get(id)!.node,
     );
 
     pads.get(key)!.prerequisitesAny = (
       (definition as { requiresAny?: string[] }).requiresAny || []
     ).map(
       /** Big 地贴入边为任一满足，不可合并进全部前置而变成错误的同时解锁。 */
-      (id) => pads.get(id)!.node,
+      (id) => tasks.get(id) || pads.get(id)!.node,
     );
   }
 
@@ -250,6 +278,7 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
       id = '',
       stage = '',
       value = 1,
+      customerGroupId = '',
     ) => {
       const node = makeNode(name, role === SpawnRole.InitialCash ? cashRoot : spawnRoot);
 
@@ -261,6 +290,7 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
       marker.markerId = id;
       marker.activationStage = stage;
       marker.cashValue = value;
+      marker.customerGroupId = customerGroupId;
       await editorMarker(node, map.editorSpawn);
 
       return node;
@@ -278,6 +308,8 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
       slot.initialPosition,
       slot.id,
       slot.stage,
+      1,
+      slot.customerGroupId || '',
     );
   }
 
@@ -287,10 +319,23 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
       SpawnRole.CustomerReplacement,
       i,
       defaults.customerSpawns[i],
+      '',
+      '',
+      1,
+      defaults.customerGroups?.[i]?.id || '',
     );
 
   for (let i = 0; i < defaults.customerExits.length; i++)
-    await addSpawn(`顾客离场点 ${i + 1}`, SpawnRole.CustomerExit, i, defaults.customerExits[i]);
+    await addSpawn(
+      `顾客离场点 ${i + 1}`,
+      SpawnRole.CustomerExit,
+      i,
+      defaults.customerExits[i],
+      '',
+      '',
+      1,
+      defaults.customerGroups?.[i]?.id || '',
+    );
 
   for (let i = 0; i < defaults.jobs.length; i++) {
     const job = defaults.jobs[i];

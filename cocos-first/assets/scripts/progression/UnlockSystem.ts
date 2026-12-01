@@ -33,9 +33,11 @@ export class UnlockSystem {
     const completed = /** 岗位和建设分别读取招聘与解锁记录，统一供与、或条件使用。 */ (
       id: string,
     ) =>
-      id.startsWith('job:')
-        ? game.state.hired.includes(id.slice(4))
-        : game.state.unlockedStages.includes(id);
+      id.startsWith('task:')
+        ? game.deliveryTaskSystem.complete(id.slice(5))
+        : id.startsWith('job:')
+          ? game.state.hired.includes(id.slice(4))
+          : game.state.unlockedStages.includes(id);
 
     return req.every(completed) && (!anyReq.length || anyReq.some(completed));
   }
@@ -124,7 +126,12 @@ export class UnlockSystem {
   private updateAllPadCompletion(): void {
     const game = this.game;
 
-    if (!game.levelDefinition.completionAllPads || game.state.completed) return;
+    if (
+      !game.levelDefinition.completionAllPads ||
+      game.state.completed ||
+      game.deliveryTaskSystem.hasCompletionTasks
+    )
+      return;
 
     if (
       game.levelDefinition.stages.every(
@@ -251,6 +258,7 @@ export class UnlockSystem {
       if (game.levelDefinition.stages[index].stations.includes(s.id)) s.active = s.unlocked = true;
 
     if (
+      !game.deliveryTaskSystem.hasCompletionTasks &&
       !game.levelDefinition.completionAllPads &&
       id === (game.levelDefinition.completionStageId || 'nextMart')
     ) {
@@ -640,6 +648,7 @@ export class UnlockSystem {
     this.updateAllPadCompletion();
 
     if (
+      !game.deliveryTaskSystem.hasCompletionTasks &&
       !game.levelDefinition.completionAllPads &&
       game.state.unlockedStages.includes(game.levelDefinition.completionStageId || 'nextMart') &&
       !game.state.completed

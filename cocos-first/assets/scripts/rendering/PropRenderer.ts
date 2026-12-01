@@ -82,7 +82,8 @@ export class PropRenderer {
             const inverseRotation = new Node('Original animation inverse rotation');
 
             inverseScale.addChild(inverseRotation);
-            const [x, y, z, w] = source.rotation || [0, 0, 0, 1];
+            // 自定义关可预先转动静态源节点，逆变换仍须使用动画烘焙时的原始旋转。
+            const [x, y, z, w] = source.extras?.originalRotation || source.rotation || [0, 0, 0, 1];
             const lengthSquared = x * x + y * y + z * z + w * w;
 
             inverseRotation.setRotation(
@@ -98,7 +99,7 @@ export class PropRenderer {
             inverseRotation.addChild(rendererParent);
 
             rendererParent.setPosition(
-              ...(source.translation || [0, 0, 0]).map(
+              ...(source.extras?.originalTranslation || source.translation || [0, 0, 0]).map(
                 /** 逐轴取原始平移的相反值，抵消世界顶点中的烘焙平移。 */
                 (value: number) => -value,
               ),

@@ -49,11 +49,19 @@ function fixture({ width = 375, height = 812, api = 'standard', reject = false }
   const calls = [];
   const messages = [];
 
+  const navigator = {
+    userAgent:
+      'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36',
+    platform: 'Linux armv8l',
+    maxTouchPoints: 5,
+    standalone: false,
+  };
+
   const window = {
     innerWidth: width,
     innerHeight: height,
-    /** 原移动路径会查询粗指针；真实功能不应依赖它来强制横屏。 */
-    matchMedia: () => ({ matches: true }),
+    /** 粗指针与独立窗口分别模拟，普通浏览器不能被误当成主屏幕安装窗口。 */
+    matchMedia: (query) => ({ matches: query === '(pointer: coarse)' }),
   };
 
   const orientation = {
@@ -122,12 +130,14 @@ function fixture({ width = 375, height = 812, api = 'standard', reject = false }
     exports: module.exports,
     document,
     window,
+    navigator,
     screen: { orientation },
   });
 
   const control = new module.exports.FullscreenControl(
     /** 提示按实际浏览器能力保存，不能夹带只能横屏的错误说法。 */ (message) =>
       messages.push(message),
+    /** 普通网页全屏路径不应保存后跳转到 iOS 安装入口。 */ () => calls.push('save'),
   );
 
   return { control, document, button, window, orientation, calls, messages };
@@ -150,6 +160,7 @@ for (const api of ['standard', 'webkit']) {
         const f = fixture({ api, width, height });
         const expectedType = f.orientation.type;
 
+        assert.equal(f.button.hidden, false, '普通浏览器应显示全屏按钮');
         f.button.emit('click');
         assert.equal(f.calls[0], 'request', '请求必须同步保留在用户手势调用链');
         await new Promise(/** 等待全屏成功后的方向处理。 */ (resolve) => setImmediate(resolve));

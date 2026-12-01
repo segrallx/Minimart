@@ -1,0 +1,49 @@
+{
+  "status": "local-verified",
+  "scope": "local-only",
+  "url": "http://127.0.0.1:8768/?scene=wenxiong1",
+  "editorSaved": true,
+  "creatorScene": "Store01_Wenxiong",
+  "facilities": 13,
+  "sourceNodes": 108,
+  "authorPadsIncludingCompletedAliases": 17,
+  "spawnMarkers": 11,
+  "regionLabels": 23,
+  "editorAndWebNaturalPassed": true,
+  "simulationSeconds": 1024.0165999996404,
+  "sales": 97,
+  "mixedOrders": 6,
+  "restored": true,
+  "tasks": [
+    {
+      "id": "milkOffering",
+      "delivered": 5
+    },
+    {
+      "id": "butterOffering",
+      "delivered": 5
+    },
+    {
+      "id": "mozzarellaOffering",
+      "delivered": 5
+    }
+  ],
+  "errors": [],
+  "networkErrors": [],
+  "mobilePassed": true,
+  "independentFarmVisibilityPassed": true,
+  "staticChecksPassed": true,
+  "generalRegressionTests": 456,
+  "generalRegressionNote": "本轮中间版已通过83文件456项；最终数据另跑布局/客群/员工专项及实际浏览器全流程。先前已通过的25分钟大店用例未重跑。",
+  "cashierBindings": {
+    "cashier": "CashierDesk2",
+    "cashierRight": "CashierDesk"
+  },
+  "skill": {
+    "source": "/Users/yikangzhuo/Source/codex-skills/skills/minimart-layout/SKILL.md",
+    "installedBySymlink": true,
+    "validated": true,
+    "remoteHead": "c1f1826fc346bb969f4b7081510a42c24f2506b0"
+  },
+  "deployment": "用户要求仅本地体验，本轮未发布DP5，远端发布标签与临时传输入口已关闭"
+}

@@ -1,0 +1,1864 @@
+{
+  "version": 1,
+  "title": "文兄关1",
+  "sourceDocument": "DZ4CdpyEko2Gu2xtDL0caEOWnMf",
+  "sourceWhiteboard": "Jn9zwqUWthBiQsbpgoccLni8nTf",
+  "geometryRoot": "mm/big-store1",
+  "boardTransform": {
+    "centerX": 1000,
+    "centerY": 700,
+    "unitsPerPixel": 0.12
+  },
+  "roomLayout": {
+    "roomBounds": {
+      "minX": -67.17,
+      "maxX": 81.42,
+      "minZ": -41.8,
+      "maxZ": 40.54
+    },
+    "innerWallThickness": 0.5,
+    "wallExtension": 10,
+    "taskCenterZ": {
+      "milkOffering": 28.295986525505295,
+      "butterOffering": -0.63,
+      "mozzarellaOffering": -29.555986525505297
+    },
+    "cottonCenterZ": {
+      "firstHarvest": -31,
+      "secondHarvest": -38.2
+    },
+    "doorZ": 40.54
+  },
+  "facilities": [
+    {
+      "stationId": "Plant_Tomato",
+      "sourceStationId": "Plant_Tomato",
+      "name": "番茄采集点一",
+      "stageId": "firstHarvest",
+      "sourceNodeId": "o1:5",
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato",
+      "source": {
+        "x": -29.506483554840088,
+        "y": 0.7999999970197678,
+        "z": -48.929998397827156
+      },
+      "target": {
+        "x": -33.93,
+        "z": -31,
+        "y": 0.7999999970197678
+      },
+      "delta": {
+        "x": -4.423516445159912,
+        "z": 17.929998397827156
+      },
+      "rotationDegreesY": 0
+    },
+    {
+      "stationId": "Plant_Tomato2",
+      "sourceStationId": "Plant_Tomato2",
+      "name": "番茄采集点二",
+      "stageId": "secondHarvest",
+      "sourceNodeId": "o2:10",
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/TomatoRows/TomatoRow01/Plant_Tomato2",
+      "source": {
+        "x": -29.499898433685303,
+        "y": 0.7999999970197678,
+        "z": -53.838397979736335
+      },
+      "target": {
+        "x": -33.93,
+        "z": -38.2,
+        "y": 0.7999999970197678
+      },
+      "delta": {
+        "x": -4.430101566314697,
+        "z": 15.638397979736332
+      },
+      "rotationDegreesY": 0
+    },
+    {
+      "stationId": "Shelf02_Tomato",
+      "sourceStationId": "Shelf02_Tomato",
+      "name": "绷带架",
+      "stageId": "tomatoShelf",
+      "sourceNodeId": "o1:3",
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato",
+      "source": {
+        "x": -25.426097869873047,
+        "y": 0.01599999889731407,
+        "z": -6.5800018310546875
+      },
+      "target": {
+        "x": -20.939999999999998,
+        "z": 7.62,
+        "y": 0.01599999889731407
+      },
+      "delta": {
+        "x": 4.486097869873049,
+        "z": 14.200001831054688
+      },
+      "rotationDegreesY": 0,
+      "entranceReferenceUsePoint": {
+        "x": -20.939989986419675,
+        "y": 0.01599999889731407,
+        "z": -0.49000537872314354
+      }
+    },
+    {
+      "stationId": "Machine_Blender",
+      "sourceStationId": "Machine_Blender",
+      "name": "枕头机",
+      "stageId": "sauceMachine",
+      "sourceNodeId": "o2:9",
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender",
+      "source": {
+        "x": 48.44999694824219,
+        "y": 2,
+        "z": 1.4799995422363281
+      },
+      "target": {
+        "x": -27.2475,
+        "z": 36.74,
+        "y": 2
+      },
+      "delta": {
+        "x": -75.69749694824219,
+        "z": 35.260000457763674
+      },
+      "rotationDegreesY": 0,
+      "northernModelEdge": 38.79
+    },
+    {
+      "stationId": "Shelf01_TomatoSauce",
+      "sourceStationId": "Shelf01_TomatoSauce",
+      "name": "枕头架",
+      "stageId": "sauce",
+      "sourceNodeId": "o2:11",
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce",
+      "source": {
+        "x": 2.4087142944335938,
+        "y": 0,
+        "z": -9.072904586791992
+      },
+      "target": {
+        "x": -47.22,
+        "z": 35.1378487711086,
+        "y": 0
+      },
+      "delta": {
+        "x": -49.62871429443359,
+        "z": 44.21075335790059
+      },
+      "rotationDegreesY": 0,
+      "entranceReferenceUsePoint": {
+        "x": -52.6699969643335,
+        "y": 0,
+        "z": 15.919995041789845
+      },
+      "northernModelEdge": 38.79
+    },
+    {
+      "stationId": "Animal_Cow",
+      "sourceStationId": "Animal_Cow",
+      "name": "树脂",
+      "stageId": "milkSource",
+      "sourceNodeId": "o1:7",
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/Cows/Animal_Cow",
+      "source": {
+        "x": 51.383880615234375,
+        "y": 0.60000004991889,
+        "z": -78.37999725341797
+      },
+      "target": {
+        "x": 40.2675,
+        "z": -41.57828978350382,
+        "y": 0.60000004991889
+      },
+      "delta": {
+        "x": -11.116380615234377,
+        "z": 36.80170746991415
+      },
+      "rotationDegreesY": 0,
+      "southernModelEdge": -40.05
+    },
+    {
+      "stationId": "Shelf05_Fridge",
+      "sourceStationId": "Shelf05_Fridge",
+      "name": "树脂架",
+      "stageId": "milk",
+      "sourceNodeId": "o1:4",
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge",
+      "source": {
+        "x": 4.472442626953125,
+        "y": 0.009999999776482582,
+        "z": 23.53369903564453
+      },
+      "target": {
+        "x": 53.4075,
+        "z": 8.219999999999999,
+        "y": 0.009999999776482582
+      },
+      "delta": {
+        "x": 48.935057373046874,
+        "z": -15.313699035644532
+      },
+      "rotationDegreesY": 0,
+      "entranceReferenceUsePoint": {
+        "x": 53.4075,
+        "y": 0.009999999776482582,
+        "z": 0.7199999999999989
+      }
+    },
+    {
+      "stationId": "Machine_ButterChurner",
+      "sourceStationId": "Machine_ButterChurner",
+      "name": "香膏机",
+      "stageId": "butterMachine",
+      "sourceNodeId": "o2:15",
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner",
+      "source": {
+        "x": 72.39999389648438,
+        "y": 2,
+        "z": -43.560001373291016
+      },
+      "target": {
+        "x": 4.665,
+        "z": -38,
+        "y": 2
+      },
+      "delta": {
+        "x": -67.73499389648437,
+        "z": 5.560001373291016
+      },
+      "rotationDegreesY": 180,
+      "southernModelEdge": -40.05
+    },
+    {
+      "stationId": "Fridge02_Butter",
+      "sourceStationId": "Fridge02_Butter",
+      "name": "香膏架",
+      "stageId": "butter",
+      "sourceNodeId": "o2:14",
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter",
+      "source": {
+        "x": 94.75,
+        "y": 0,
+        "z": 23.93000030517578
+      },
+      "target": {
+        "x": 4.665,
+        "z": 8.219999999999999,
+        "y": 0
+      },
+      "delta": {
+        "x": -90.085,
+        "z": -15.710000305175782
+      },
+      "rotationDegreesY": 0,
+      "entranceReferenceUsePoint": {
+        "x": 4.665000000000006,
+        "y": 0,
+        "z": 0.7199999999999989
+      }
+    },
+    {
+      "stationId": "Machine_Mozzarella",
+      "sourceStationId": "Machine_Mozzarella",
+      "name": "蜡烛机",
+      "stageId": "mozzarellaMachine",
+      "sourceNodeId": "o2:16",
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella",
+      "source": {
+        "x": 72.60000610351562,
+        "y": 2,
+        "z": -22.62000274658203
+      },
+      "target": {
+        "x": 46.2825,
+        "z": 36.739999999999995,
+        "y": 2
+      },
+      "delta": {
+        "x": -26.317506103515626,
+        "z": 59.360002746582026
+      },
+      "rotationDegreesY": 0,
+      "northernModelEdge": 38.79
+    },
+    {
+      "stationId": "Shelf03_Mozzarella",
+      "sourceStationId": "Shelf03_Mozzarella",
+      "name": "蜡烛架",
+      "stageId": "mozzarella",
+      "sourceNodeId": "o1:6",
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella",
+      "source": {
+        "x": 94.5,
+        "y": 0,
+        "z": -2.970001220703125
+      },
+      "target": {
+        "x": 18.134999999999998,
+        "z": 36.321059066421505,
+        "y": 0
+      },
+      "delta": {
+        "x": -76.36500000000001,
+        "z": 39.29106028712463
+      },
+      "rotationDegreesY": 0,
+      "entranceReferenceUsePoint": {
+        "x": 18.13499999999999,
+        "y": 0,
+        "z": 20.16
+      },
+      "northernModelEdge": 38.79
+    },
+    {
+      "stationId": "CashierDesk2",
+      "sourceStationId": "CashierDesk2",
+      "name": "左区收银台",
+      "stageId": "base",
+      "sourceNodeId": "o1:1",
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_4/stations/CashierDesk2",
+      "source": {
+        "x": -24.479999542236328,
+        "y": 0.01599999889731407,
+        "z": 6.694204330444336
+      },
+      "target": {
+        "x": -46.455,
+        "z": -1.56,
+        "y": 0.01599999889731407
+      },
+      "delta": {
+        "x": -21.97500045776367,
+        "z": -8.254204330444336
+      },
+      "rotationDegreesY": 180
+    },
+    {
+      "stationId": "CashierDesk",
+      "sourceStationId": "CashierDesk",
+      "name": "收银台",
+      "stageId": "area2",
+      "sourceNodeId": "o2:12",
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk",
+      "source": {
+        "x": -24.479999542236328,
+        "y": 0.01599999889731407,
+        "z": 20.10524559020996
+      },
+      "target": {
+        "x": 26.647499999999997,
+        "z": -1.56,
+        "y": 0.01599999889731407
+      },
+      "delta": {
+        "x": 51.12749954223632,
+        "z": -21.66524559020996
+      },
+      "rotationDegreesY": 180
+    }
+  ],
+  "visibleMatBindings": [
+    {
+      "stationId": "Shelf02_Tomato",
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato/shelf02/shelf02_Mat",
+      "meshIndex": 58,
+      "polygon": [
+        {
+          "x": -27.439999999999998,
+          "z": 1.076989000000001
+        },
+        {
+          "x": -26.944398999999997,
+          "z": 0.5813880000000013
+        },
+        {
+          "x": -14.935600999999998,
+          "z": 0.5813880000000013
+        },
+        {
+          "x": -14.439999999999998,
+          "z": 1.076989000000001
+        },
+        {
+          "x": -14.439999999999998,
+          "z": 10.074057
+        },
+        {
+          "x": -14.935600999999998,
+          "z": 10.582366
+        },
+        {
+          "x": -26.944398999999997,
+          "z": 10.582366
+        },
+        {
+          "x": -27.439999999999998,
+          "z": 10.074057
+        }
+      ],
+      "actionSource": "custom-visible-color-mat"
+    },
+    {
+      "stationId": "Machine_Blender",
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Machine_Blender/kitchenCounter/kitchenCounter_Mat",
+      "meshIndex": 116,
+      "polygon": [
+        {
+          "x": -34.2475,
+          "z": 30.203343000000004
+        },
+        {
+          "x": -33.741146,
+          "z": 29.696989000000002
+        },
+        {
+          "x": -20.753854000000004,
+          "z": 29.696989000000002
+        },
+        {
+          "x": -20.247500000000002,
+          "z": 30.203343000000004
+        },
+        {
+          "x": -20.247500000000002,
+          "z": 39.194545000000005
+        },
+        {
+          "x": -20.753854000000004,
+          "z": 39.700899
+        },
+        {
+          "x": -33.741146,
+          "z": 39.700899
+        },
+        {
+          "x": -34.2475,
+          "z": 39.194545000000005
+        }
+      ],
+      "actionSource": "custom-visible-color-mat"
+    },
+    {
+      "stationId": "Shelf01_TomatoSauce",
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/shelf01/shelf01_Mat",
+      "meshIndex": 233,
+      "polygon": [
+        {
+          "x": -53.72,
+          "z": 30.5948377711086
+        },
+        {
+          "x": -53.224399,
+          "z": 30.0992367711086
+        },
+        {
+          "x": -41.215601,
+          "z": 30.0992367711086
+        },
+        {
+          "x": -40.72,
+          "z": 30.5948377711086
+        },
+        {
+          "x": -40.72,
+          "z": 39.5919057711086
+        },
+        {
+          "x": -41.215601,
+          "z": 40.100214771108604
+        },
+        {
+          "x": -53.224399,
+          "z": 40.100214771108604
+        },
+        {
+          "x": -53.72,
+          "z": 39.5919057711086
+        }
+      ],
+      "actionSource": "custom-visible-color-mat"
+    },
+    {
+      "stationId": "Shelf05_Fridge",
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/fridge01/fridge01_Mat",
+      "meshIndex": 176,
+      "polygon": [
+        {
+          "x": 46.9075,
+          "z": 2.0069889237060536
+        },
+        {
+          "x": 47.403101,
+          "z": 1.511387923706054
+        },
+        {
+          "x": 59.411899,
+          "z": 1.511387923706054
+        },
+        {
+          "x": 59.9075,
+          "z": 2.0069889237060536
+        },
+        {
+          "x": 59.9075,
+          "z": 11.004056923706052
+        },
+        {
+          "x": 59.411899,
+          "z": 11.512365923706053
+        },
+        {
+          "x": 47.403101,
+          "z": 11.512365923706053
+        },
+        {
+          "x": 46.9075,
+          "z": 11.004056923706052
+        }
+      ],
+      "actionSource": "custom-visible-color-mat"
+    },
+    {
+      "stationId": "Machine_ButterChurner",
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_ButterChurner/kitchenCounter/kitchenCounter_Mat",
+      "meshIndex": 116,
+      "polygon": [
+        {
+          "x": -2.5349969482421937,
+          "z": -40.454545
+        },
+        {
+          "x": -2.0286429482421937,
+          "z": -40.960899
+        },
+        {
+          "x": 10.958649051757806,
+          "z": -40.960899
+        },
+        {
+          "x": 11.465003051757806,
+          "z": -40.454545
+        },
+        {
+          "x": 11.465003051757806,
+          "z": -31.463343000000002
+        },
+        {
+          "x": 10.958649051757806,
+          "z": -30.956989
+        },
+        {
+          "x": -2.0286429482421937,
+          "z": -30.956989
+        },
+        {
+          "x": -2.5349969482421937,
+          "z": -31.463343000000002
+        }
+      ],
+      "actionSource": "custom-visible-color-mat"
+    },
+    {
+      "stationId": "Fridge02_Butter",
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/fridge02_Butter/fridge02_Mat.014",
+      "meshIndex": 182,
+      "polygon": [
+        {
+          "x": -1.835000000000031,
+          "z": 1.2199990308838133
+        },
+        {
+          "x": -1.3350000000000284,
+          "z": 0.719999030883816
+        },
+        {
+          "x": 10.665000000000042,
+          "z": 0.719999030883816
+        },
+        {
+          "x": 11.165000000000044,
+          "z": 1.2199990308838133
+        },
+        {
+          "x": 11.165000000000044,
+          "z": 10.220000030883762
+        },
+        {
+          "x": 10.665000000000042,
+          "z": 10.72000003088376
+        },
+        {
+          "x": -1.3350000000000284,
+          "z": 10.72000003088376
+        },
+        {
+          "x": -1.835000000000031,
+          "z": 10.220000030883762
+        }
+      ],
+      "actionSource": "custom-visible-color-mat"
+    },
+    {
+      "stationId": "Machine_Mozzarella",
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Machine_Mozzarella/kitchenCounter/kitchenCounter_Mat",
+      "meshIndex": 116,
+      "polygon": [
+        {
+          "x": 39.482496948242186,
+          "z": 30.203342999999997
+        },
+        {
+          "x": 39.98885094824219,
+          "z": 29.696988999999995
+        },
+        {
+          "x": 52.976142948242185,
+          "z": 29.696988999999995
+        },
+        {
+          "x": 53.482496948242186,
+          "z": 30.203342999999997
+        },
+        {
+          "x": 53.482496948242186,
+          "z": 39.194545
+        },
+        {
+          "x": 52.976142948242185,
+          "z": 39.70089899999999
+        },
+        {
+          "x": 39.98885094824219,
+          "z": 39.70089899999999
+        },
+        {
+          "x": 39.482496948242186,
+          "z": 39.194545
+        }
+      ],
+      "actionSource": "custom-visible-color-mat"
+    },
+    {
+      "stationId": "Shelf03_Mozzarella",
+      "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/Mozzerella Shelf/shelf01_Mat",
+      "meshIndex": 117,
+      "polygon": [
+        {
+          "x": 11.634999999999991,
+          "z": 29.321058097305293
+        },
+        {
+          "x": 12.134999999999991,
+          "z": 28.821058097305293
+        },
+        {
+          "x": 24.13499999999999,
+          "z": 28.821058097305293
+        },
+        {
+          "x": 24.63499999999999,
+          "z": 29.321058097305293
+        },
+        {
+          "x": 24.63499999999999,
+          "z": 38.32106009730529
+        },
+        {
+          "x": 24.13499999999999,
+          "z": 38.82106009730529
+        },
+        {
+          "x": 12.134999999999991,
+          "z": 38.82106009730529
+        },
+        {
+          "x": 11.634999999999991,
+          "z": 38.32106009730529
+        }
+      ],
+      "actionSource": "custom-visible-color-mat"
+    },
+    {
+      "stationId": "CashierDesk2",
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_4/stations/CashierDesk2/cashierDesk (1)/cashierDesk_Mat",
+      "meshIndex": 175,
+      "polygon": [
+        {
+          "x": -51.45500082966513,
+          "z": -7.054623245020956
+        },
+        {
+          "x": -50.94962490597479,
+          "z": -7.559999321330608
+        },
+        {
+          "x": -41.94962490597484,
+          "z": -7.560000680292831
+        },
+        {
+          "x": -41.45500082966519,
+          "z": -7.054624754978981
+        },
+        {
+          "x": -41.45499992369037,
+          "z": -1.054624754979015
+        },
+        {
+          "x": -41.94962384900422,
+          "z": -0.5600006802928701
+        },
+        {
+          "x": -50.94962384900417,
+          "z": -0.5599993213306473
+        },
+        {
+          "x": -51.454999923690316,
+          "z": -1.0546232450209898
+        }
+      ],
+      "actionSource": "custom-visible-color-mat",
+      "servicePolygon": [
+        {
+          "x": -51.45500082966513,
+          "z": -7.054623245020956
+        },
+        {
+          "x": -50.94962490597479,
+          "z": -7.559999321330608
+        },
+        {
+          "x": -41.94962490597484,
+          "z": -7.560000680292831
+        },
+        {
+          "x": -41.45500082966519,
+          "z": -7.054624754978981
+        },
+        {
+          "x": -41.45499999999991,
+          "z": -1.5599999999999996
+        },
+        {
+          "x": -51.455000000000084,
+          "z": -1.5599999999999996
+        }
+      ]
+    },
+    {
+      "stationId": "CashierDesk",
+      "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/CashierDesk/cashierDesk (1)/cashierDesk_Mat",
+      "meshIndex": 175,
+      "polygon": [
+        {
+          "x": 21.647499170334868,
+          "z": -7.054623245020958
+        },
+        {
+          "x": 22.152875094025212,
+          "z": -7.55999932133061
+        },
+        {
+          "x": 31.15287509402516,
+          "z": -7.560000680292832
+        },
+        {
+          "x": 31.64749917033481,
+          "z": -7.054624754978983
+        },
+        {
+          "x": 31.647500076309626,
+          "z": -1.0546247549790169
+        },
+        {
+          "x": 31.152876150995777,
+          "z": -0.5600006802928719
+        },
+        {
+          "x": 22.15287615099583,
+          "z": -0.5599993213306491
+        },
+        {
+          "x": 21.647500076309683,
+          "z": -1.0546232450209916
+        }
+      ],
+      "actionSource": "custom-visible-color-mat",
+      "servicePolygon": [
+        {
+          "x": 21.647499170334868,
+          "z": -7.054623245020958
+        },
+        {
+          "x": 22.152875094025212,
+          "z": -7.55999932133061
+        },
+        {
+          "x": 31.15287509402516,
+          "z": -7.560000680292832
+        },
+        {
+          "x": 31.64749917033481,
+          "z": -7.054624754978983
+        },
+        {
+          "x": 31.647500000000086,
+          "z": -1.5600000000000014
+        },
+        {
+          "x": 21.647499999999916,
+          "z": -1.5600000000000014
+        }
+      ]
+    }
+  ],
+  "visibleWorkSelections": [
+    {
+      "stationId": "Shelf02_Tomato",
+      "side": "input",
+      "key": "usePoint",
+      "point": {
+        "x": -25.74,
+        "y": 0.01599999889731407,
+        "z": 0.9813880000000014
+      },
+      "selection": "inside-visible-mat-radius3-connected"
+    },
+    {
+      "stationId": "Machine_Blender",
+      "side": "input",
+      "key": "inputPoint",
+      "point": {
+        "x": -23.8174999332428,
+        "y": 2,
+        "z": 31.06000017166138
+      },
+      "selection": "inside-visible-mat-radius3-connected"
+    },
+    {
+      "stationId": "Machine_Blender",
+      "side": "output",
+      "key": "outputPoint",
+      "point": {
+        "x": -31.28749996185303,
+        "y": 2,
+        "z": 31.740000000000002
+      },
+      "selection": "inside-visible-mat-radius3-connected"
+    },
+    {
+      "stationId": "Shelf01_TomatoSauce",
+      "side": "input",
+      "key": "usePoint",
+      "point": {
+        "x": -52.019999999999996,
+        "y": 0,
+        "z": 30.137844360365005
+      },
+      "selection": "inside-visible-mat-radius3-connected"
+    },
+    {
+      "stationId": "Shelf05_Fridge",
+      "side": "input",
+      "key": "usePoint",
+      "point": {
+        "x": 48.6075,
+        "y": 0.009999999776482582,
+        "z": 1.9113879237060538
+      },
+      "selection": "inside-visible-mat-radius3-connected"
+    },
+    {
+      "stationId": "Machine_ButterChurner",
+      "side": "input",
+      "key": "inputPoint",
+      "point": {
+        "x": 8.414999999999994,
+        "y": 2,
+        "z": -33
+      },
+      "selection": "inside-visible-mat-radius3-connected"
+    },
+    {
+      "stationId": "Machine_ButterChurner",
+      "side": "output",
+      "key": "outputPoint",
+      "point": {
+        "x": 1.2049999618530212,
+        "y": 2,
+        "z": -33
+      },
+      "selection": "inside-visible-mat-radius3-connected"
+    },
+    {
+      "stationId": "Fridge02_Butter",
+      "side": "input",
+      "key": "usePoint",
+      "point": {
+        "x": -0.1350000000000311,
+        "y": 0,
+        "z": 1.119999030883816
+      },
+      "selection": "inside-visible-mat-radius3-connected"
+    },
+    {
+      "stationId": "Machine_Mozzarella",
+      "side": "input",
+      "key": "inputPoint",
+      "point": {
+        "x": 42.5325,
+        "y": 2,
+        "z": 31.739999999999995
+      },
+      "selection": "inside-visible-mat-radius3-connected"
+    },
+    {
+      "stationId": "Machine_Mozzarella",
+      "side": "output",
+      "key": "outputPoint",
+      "point": {
+        "x": 49.74250003814697,
+        "y": 2,
+        "z": 31.739999999999995
+      },
+      "selection": "inside-visible-mat-radius3-connected"
+    },
+    {
+      "stationId": "Shelf03_Mozzarella",
+      "side": "input",
+      "key": "usePoint",
+      "point": {
+        "x": 13.33499999999999,
+        "y": 0,
+        "z": 29.221058097305292
+      },
+      "selection": "inside-visible-mat-radius3-connected"
+    },
+    {
+      "stationId": "CashierDesk2",
+      "side": "service",
+      "key": "usePoint",
+      "point": {
+        "x": -46.455,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514404
+      },
+      "selection": "inside-visible-mat-radius3-connected"
+    },
+    {
+      "stationId": "CashierDesk",
+      "side": "service",
+      "key": "usePoint",
+      "point": {
+        "x": 26.6475,
+        "y": 0.01599999889731407,
+        "z": -5.920000133514406
+      },
+      "selection": "inside-visible-mat-radius3-connected"
+    }
+  ],
+  "customerDisplayRebindings": [
+    {
+      "stationId": "Shelf02_Tomato",
+      "replacedCount": 4,
+      "oldSlotIds": [
+        21697,
+        20499,
+        15927,
+        25535
+      ],
+      "displaySlots": [
+        {
+          "id": 21697,
+          "name": "展示面顾客站位1",
+          "x": -23.74,
+          "y": 3.765999998897314,
+          "z": 1.7813880000000013,
+          "position": [
+            -23.74,
+            3.765999998897314,
+            -1.7813880000000013
+          ],
+          "rotation": [
+            0,
+            0.024861110774471923,
+            0,
+            0.9996909148187051
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.9987638503421189,
+            0,
+            0.049706853147082,
+            -23.74,
+            0,
+            1,
+            0,
+            3.765999998897314,
+            -0.049706853147082,
+            0,
+            0.9987638503421189,
+            -1.7813880000000013,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato/SlotCustomer (4)",
+          "lookAt": {
+            "x": -23.939999647140333,
+            "y": 2.21600004658103,
+            "z": 5.799997205734275
+          },
+          "lookAtTransformId": 23803
+        },
+        {
+          "id": 20499,
+          "name": "展示面顾客站位2",
+          "x": -20.939999999999998,
+          "y": 3.765999998897314,
+          "z": 1.7813880000000013,
+          "position": [
+            -20.939999999999998,
+            3.765999998897314,
+            -1.7813880000000013
+          ],
+          "rotation": [
+            0,
+            1.0503979440027696e-8,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.9999999999999998,
+            0,
+            2.1007958880055392e-8,
+            -20.939999999999998,
+            0,
+            1,
+            0,
+            3.765999998897314,
+            -2.1007958880055392e-8,
+            0,
+            0.9999999999999998,
+            -1.7813880000000013,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato/SlotCustomer (3)",
+          "lookAt": {
+            "x": -20.940000111712948,
+            "y": 2.9659990929067135,
+            "z": 7.099036927223144
+          },
+          "lookAtTransformId": 17027
+        },
+        {
+          "id": 15927,
+          "name": "展示面顾客站位3",
+          "x": -18.139999999999997,
+          "y": 3.765999998897314,
+          "z": 1.7813880000000013,
+          "position": [
+            -18.139999999999997,
+            3.765999998897314,
+            -1.7813880000000013
+          ],
+          "rotation": [
+            0,
+            -0.015108081925502528,
+            0,
+            0.9998858664170288
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.9995434917210646,
+            0,
+            -0.030212715171961096,
+            -18.139999999999997,
+            0,
+            1,
+            0,
+            3.765999998897314,
+            0.030212715171961096,
+            0,
+            0.9995434917210646,
+            -1.7813880000000013,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_1/stations/Shelf02_Tomato/SlotCustomer (2)",
+          "lookAt": {
+            "x": -17.940000576285478,
+            "y": 3.715998139232397,
+            "z": 8.398076410293434
+          },
+          "lookAtTransformId": 22254
+        }
+      ],
+      "playerPoint": {
+        "x": -25.74,
+        "y": 0.01599999889731407,
+        "z": 0.9813880000000014
+      }
+    },
+    {
+      "stationId": "Shelf01_TomatoSauce",
+      "replacedCount": 3,
+      "oldSlotIds": [
+        21866,
+        15533,
+        24943
+      ],
+      "displaySlots": [
+        {
+          "id": 21866,
+          "name": "展示面顾客站位1",
+          "x": -50.019999999999996,
+          "y": 3.75,
+          "z": 31.2992367711086,
+          "position": [
+            -50.019999999999996,
+            3.75,
+            -31.2992367711086
+          ],
+          "rotation": [
+            0,
+            -0.009061715003628457,
+            0,
+            0.9999589418177094
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.999835770642386,
+            0,
+            -0.018122685892163943,
+            -50.019999999999996,
+            0,
+            1,
+            0,
+            3.75,
+            0.018122685892163943,
+            0,
+            0.999835770642386,
+            -31.2992367711086,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/SlotCustomer (1)",
+          "lookAt": {
+            "x": -49.910002461370965,
+            "y": 5.5,
+            "z": 37.36784461755794
+          },
+          "lookAtTransformId": 18199
+        },
+        {
+          "id": 15533,
+          "name": "展示面顾客站位2",
+          "x": -47.22,
+          "y": 3.75,
+          "z": 31.2992367711086,
+          "position": [
+            -47.22,
+            3.75,
+            -31.2992367711086
+          ],
+          "rotation": [
+            0,
+            -0.058199937561274194,
+            0,
+            0.9983049470316492
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.9932255345357276,
+            0,
+            -0.11620257116870623,
+            -47.22,
+            0,
+            1,
+            0,
+            3.75,
+            0.11620257116870623,
+            0,
+            0.9932255345357276,
+            -31.2992367711086,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/SlotCustomer (2)",
+          "lookAt": {
+            "x": -46.51000194877242,
+            "y": 5.5,
+            "z": 37.367847705078596
+          },
+          "lookAtTransformId": 25407
+        },
+        {
+          "id": 24943,
+          "name": "展示面顾客站位3",
+          "x": -44.42,
+          "y": 3.75,
+          "z": 31.2992367711086,
+          "position": [
+            -44.42,
+            3.75,
+            -31.2992367711086
+          ],
+          "rotation": [
+            0,
+            0.04776382025966434,
+            0,
+            0.9988586574056424
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.995437234948405,
+            0,
+            0.09541861075426548,
+            -44.42,
+            0,
+            1,
+            0,
+            3.75,
+            -0.09541861075426548,
+            0,
+            0.995437234948405,
+            -31.2992367711086,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_2/S2_Expansion_2/stations/Shelf01_TomatoSauce/SlotCustomer (3)",
+          "lookAt": {
+            "x": -44.810000828205986,
+            "y": 1.5,
+            "z": 35.36784920413544
+          },
+          "lookAtTransformId": 19117
+        }
+      ],
+      "playerPoint": {
+        "x": -52.019999999999996,
+        "y": 0,
+        "z": 30.137844360365005
+      }
+    },
+    {
+      "stationId": "Shelf05_Fridge",
+      "replacedCount": 4,
+      "oldSlotIds": [
+        23477,
+        19313,
+        16182,
+        15355
+      ],
+      "displaySlots": [
+        {
+          "id": 23477,
+          "name": "展示面顾客站位1",
+          "x": 50.6075,
+          "y": 3.7599999997764826,
+          "z": 2.711387923706054,
+          "position": [
+            50.6075,
+            3.7599999997764826,
+            -2.711387923706054
+          ],
+          "rotation": [
+            0,
+            -0.0018153316679590439,
+            0,
+            0.9999983522841102
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.9999934091418706,
+            0,
+            -0.0036306573536164185,
+            50.6075,
+            0,
+            1,
+            0,
+            3.7599999997764826,
+            0.0036306573536164185,
+            0,
+            0.9999934091418706,
+            -2.711387923706054,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/SlotCustomer",
+          "lookAt": {
+            "x": 50.62750002861023,
+            "y": 3.849999913945794,
+            "z": 8.220003814697264
+          },
+          "lookAtTransformId": 25390
+        },
+        {
+          "id": 19313,
+          "name": "展示面顾客站位2",
+          "x": 53.4075,
+          "y": 3.7599999997764826,
+          "z": 2.711387923706054,
+          "position": [
+            53.4075,
+            3.7599999997764826,
+            -2.711387923706054
+          ],
+          "rotation": [
+            0,
+            -0.09577904358000508,
+            0,
+            0.9954026194514959
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.9816527496217989,
+            0,
+            -0.19067742173619207,
+            53.4075,
+            0,
+            1,
+            0,
+            3.7599999997764826,
+            0.19067742173619207,
+            0,
+            0.9816527496217989,
+            -2.711387923706054,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/SlotCustomer (1)",
+          "lookAt": {
+            "x": 54.477500052452086,
+            "y": 3.849999913945794,
+            "z": 8.220002861022948
+          },
+          "lookAtTransformId": 15855
+        },
+        {
+          "id": 16182,
+          "name": "展示面顾客站位3",
+          "x": 56.207499999999996,
+          "y": 3.7599999997764826,
+          "z": 2.711387923706054,
+          "position": [
+            56.207499999999996,
+            3.7599999997764826,
+            -2.711387923706054
+          ],
+          "rotation": [
+            0,
+            0.0027227861411289874,
+            0,
+            0.9999962932109447
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.9999851728712593,
+            0,
+            0.005445552096670239,
+            56.207499999999996,
+            0,
+            1,
+            0,
+            3.7599999997764826,
+            -0.005445552096670239,
+            0,
+            0.9999851728712593,
+            -2.711387923706054,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_1/S1_Expansion_3/stations/Shelf05_Fridge/SlotCustomer (2)",
+          "lookAt": {
+            "x": 56.177502126693724,
+            "y": 5.850000152364373,
+            "z": 8.219998986721038
+          },
+          "lookAtTransformId": 21729
+        }
+      ],
+      "playerPoint": {
+        "x": 48.6075,
+        "y": 0.009999999776482582,
+        "z": 1.9113879237060538
+      }
+    },
+    {
+      "stationId": "Fridge02_Butter",
+      "replacedCount": 4,
+      "oldSlotIds": [
+        24836,
+        20261,
+        15553,
+        20603
+      ],
+      "displaySlots": [
+        {
+          "id": 24836,
+          "name": "展示面顾客站位1",
+          "x": 1.8650000000000064,
+          "y": 3.75,
+          "z": 1.919999030883816,
+          "position": [
+            1.8650000000000064,
+            3.75,
+            -1.919999030883816
+          ],
+          "rotation": [
+            0,
+            -0.021280251809033687,
+            0,
+            0.9997735498016259
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.9990943017658882,
+            0,
+            -0.04255086578358016,
+            1.8650000000000064,
+            0,
+            1,
+            0,
+            3.75,
+            0.04255086578358016,
+            0,
+            0.9990943017658882,
+            -1.919999030883816,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/SlotCustomer (1)",
+          "lookAt": {
+            "x": 2.115000047683722,
+            "y": 1.7000000476837158,
+            "z": 7.7899999928474415
+          },
+          "lookAtTransformId": 17575
+        },
+        {
+          "id": 20261,
+          "name": "展示面顾客站位2",
+          "x": 4.665000000000006,
+          "y": 3.75,
+          "z": 1.919999030883816,
+          "position": [
+            4.665000000000006,
+            3.75,
+            -1.919999030883816
+          ],
+          "rotation": [
+            0,
+            0.07184015897134254,
+            0,
+            0.9974161576588642
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.9896779831179444,
+            0,
+            0.1433090706535969,
+            4.665000000000006,
+            0,
+            1,
+            0,
+            3.75,
+            -0.1433090706535969,
+            0,
+            0.9896779831179444,
+            -1.919999030883816,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/SlotCustomer (2)",
+          "lookAt": {
+            "x": 3.8150015258789125,
+            "y": 1.7000000476837158,
+            "z": 7.790002734661101
+          },
+          "lookAtTransformId": 20397
+        },
+        {
+          "id": 15553,
+          "name": "展示面顾客站位3",
+          "x": 7.465000000000006,
+          "y": 3.75,
+          "z": 1.919999030883816,
+          "position": [
+            7.465000000000006,
+            3.75,
+            -1.919999030883816
+          ],
+          "rotation": [
+            0,
+            0.019309050589194902,
+            0,
+            0.9998135629032764
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.9992543211306878,
+            0,
+            0.03861090133172513,
+            7.465000000000006,
+            0,
+            1,
+            0,
+            3.75,
+            -0.03861090133172513,
+            0,
+            0.9992543211306878,
+            -1.919999030883816,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Fridge02_Butter/SlotCustomer (3)",
+          "lookAt": {
+            "x": 7.215000905990607,
+            "y": 3.700000047683716,
+            "z": 8.390002743601798
+          },
+          "lookAtTransformId": 18082
+        }
+      ],
+      "playerPoint": {
+        "x": -0.1350000000000311,
+        "y": 0,
+        "z": 1.119999030883816
+      }
+    },
+    {
+      "stationId": "Shelf03_Mozzarella",
+      "replacedCount": 4,
+      "oldSlotIds": [
+        16099,
+        21424,
+        19281,
+        23650
+      ],
+      "displaySlots": [
+        {
+          "id": 16099,
+          "name": "展示面顾客站位1",
+          "x": 15.33499999999999,
+          "y": 3.75,
+          "z": 30.021058097305293,
+          "position": [
+            15.33499999999999,
+            3.75,
+            -30.021058097305293
+          ],
+          "rotation": [
+            0,
+            0.06038840763823372,
+            0,
+            0.9981749547163155
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.992706480445837,
+            0,
+            0.1205563921193687,
+            15.33499999999999,
+            0,
+            1,
+            0,
+            3.75,
+            -0.1205563921193687,
+            0,
+            0.992706480445837,
+            -30.021058097305293,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/SlotCustomer (1)",
+          "lookAt": {
+            "x": 14.694999769134583,
+            "y": 1.8799999952316284,
+            "z": 35.29105967497235
+          },
+          "lookAtTransformId": 18292
+        },
+        {
+          "id": 21424,
+          "name": "展示面顾客站位2",
+          "x": 18.13499999999999,
+          "y": 3.75,
+          "z": 30.021058097305293,
+          "position": [
+            18.13499999999999,
+            3.75,
+            -30.021058097305293
+          ],
+          "rotation": [
+            0,
+            -0.07619961464670828,
+            0,
+            0.9970925828265363
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.9883872374553864,
+            0,
+            -0.15195614115694625,
+            18.13499999999999,
+            0,
+            1,
+            0,
+            3.75,
+            0.15195614115694625,
+            0,
+            0.9883872374553864,
+            -30.021058097305293,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/SlotCustomer (2)",
+          "lookAt": {
+            "x": 19.26500017224835,
+            "y": 1.8799999952316284,
+            "z": 37.371058828234034
+          },
+          "lookAtTransformId": 16708
+        },
+        {
+          "id": 19281,
+          "name": "展示面顾客站位3",
+          "x": 20.93499999999999,
+          "y": 3.75,
+          "z": 30.021058097305293,
+          "position": [
+            20.93499999999999,
+            3.75,
+            -30.021058097305293
+          ],
+          "rotation": [
+            0,
+            -0.059526983099593644,
+            0,
+            0.9982266968394808
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "matrix": [
+            0.9929130765661214,
+            0,
+            -0.11884284742465392,
+            20.93499999999999,
+            0,
+            1,
+            0,
+            3.75,
+            0.11884284742465392,
+            0,
+            0.9929130765661214,
+            -30.021058097305293,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sourcePath": "/BigMart01/Section_2/S2_Expansion_3/stations/Shelf03_Mozzarella/SlotCustomer (3)",
+          "lookAt": {
+            "x": 21.554999887476015,
+            "y": 1.8799999952316284,
+            "z": 35.20105848508429
+          },
+          "lookAtTransformId": 17383
+        }
+      ],
+      "playerPoint": {
+        "x": 13.33499999999999,
+        "y": 0,
+        "z": 29.221058097305292
+      }
+    }
+  ],
+  "deliveryTasks": [
+    {
+      "id": "milkOffering",
+      "name": "树脂祭祀区域",
+      "product": "milk",
+      "amount": 5,
+      "x": 75.195,
+      "z": 28.295986525505295,
+      "radius": 4,
+      "requires": [
+        "milk"
+      ],
+      "reward": 20,
+      "requiredForCompletion": true
+    },
+    {
+      "id": "butterOffering",
+      "name": "香膏祭祀区域",
+      "product": "butter",
+      "amount": 5,
+      "x": 75.195,
+      "z": -0.63,
+      "radius": 4,
+      "requires": [
+        "butter"
+      ],
+      "reward": 20,
+      "requiredForCompletion": true
+    },
+    {
+      "id": "mozzarellaOffering",
+      "name": "蜡烛祭祀区域",
+      "product": "mozzarella",
+      "amount": 5,
+      "x": 75.195,
+      "z": -29.555986525505297,
+      "radius": 4,
+      "requires": [
+        "mozzarella"
+      ],
+      "reward": 20,
+      "requiredForCompletion": true
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "pyramid",
+      "name": "金字塔",
+      "sourceNodeId": "o3:25",
+      "x": -82.05749999999999,
+      "z": -0.63
+    },
+    {
+      "id": "display",
+      "name": "展示",
+      "sourceNodeId": "o3:22",
+      "x": -59.925,
+      "z": -1.56
+    },
+    {
+      "id": "waiting",
+      "name": "尸体区域",
+      "sourceNodeId": "o3:23",
+      "x": -59.925,
+      "z": 5.9399999999999995
+    },
+    {
+      "id": "leftCheckout",
+      "name": "收银台",
+      "sourceLabel": "祭坛功能",
+      "sourceNodeId": "o1:1",
+      "x": -46.455,
+      "z": -1.56
+    },
+    {
+      "id": "leftDoor",
+      "name": "门",
+      "sourceNodeId": "o3:26",
+      "x": -60.855,
+      "z": 40.33
+    },
+    {
+      "id": "rightDoor",
+      "name": "门",
+      "sourceNodeId": "o3:24",
+      "x": 1.9349999999999998,
+      "z": 40.33
+    }
+  ],
+  "notes": [
+    "各位置来自用户白板中心坐标；Creator 保存后的作者节点优先。",
+    "只复用大店几何、纹理和动画，经营进度与存档完全独立。",
+    "奶牛在本自定义关自动产奶，不要求原图未提供的小麦。",
+    "祭祀区按批准方案映射为商品提交任务，不模拟死亡、祭祀或医疗行为。"
+  ]
+}

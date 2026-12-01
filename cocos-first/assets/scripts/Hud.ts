@@ -49,6 +49,7 @@ export class Hud {
   private lastUpgradeMarkup = '';
   private lastUpgradeRefresh = 0;
   private productIcons: Record<string, string> = {};
+  private lastDeliveryTaskMarkup = '';
   private toastTimer: any;
   private joystickPointer: number | null = null;
   private joystickCenter = { x: 0, y: 0 };
@@ -88,6 +89,8 @@ export class Hud {
       `draggable="false"/></button>`,
       this.scenePickerButton(),
       `</div>`,
+      `<section class="mm-delivery-tasks" hidden aria-label="关卡目标">`,
+      `<strong>关卡目标</strong><div class="mm-delivery-task-list"></div></section>`,
       `<button class="mm-camera-task" data-cmd="focus-task" hidden `,
       `aria-label="查看当前任务目标"></button>
    <div class="mm-toast" role="status" `,
@@ -321,6 +324,20 @@ export class Hud {
     if (!b || b.disabled) return;
 
     this.handlers.tap?.();
+
+    if (b.dataset.deliveryTask) {
+      const task = this.game?.deliveryTasks?.find(
+        /** 从当前关卡任务查回坐标，禁止把按钮中的任意数据当作交货授权。 */
+        (entry: any) => entry.id === b.dataset.deliveryTask,
+      );
+
+      if (task?.available && !task.complete) {
+        this.goTo(task);
+        this.toast(`前往${task.name}，靠近自动提交`);
+      }
+
+      return;
+    }
 
     if (b.dataset.focusOwner) {
       this.handlers.action('focus-upgrade', b.dataset.focusOwner);
@@ -1110,12 +1127,53 @@ export class Hud {
     this.lastUpgradeMarkup = '';
   }
 
+  /** 只显示已开放或已完成的提交任务，未解锁目标不占顶部 UI，统计仍保留完整任务集合。 */
+  private renderDeliveryTasks(): void {
+    const panel = this.q('.mm-delivery-tasks');
+
+    const tasks = (this.game?.deliveryTasks || []).filter(
+      /** 未开放任务不提前展示；已完成记录保留，方便玩家核对已交付的目标。 */
+      (task: any) => task.available || task.complete,
+    );
+
+    panel.hidden = tasks.length === 0;
+
+    const markup = tasks
+      .map(
+        /** 数字与文字共同表示状态，点击仅导航，真正扣货仍由模拟接触规则负责。 */
+        (task: any) => {
+          const product = productPresentation(this.game, task.product);
+          const icon = this.productIcons[task.product];
+          const state = task.complete ? '已完成' : '前往提交';
+
+          return [
+            `<button type="button" data-delivery-task="${this.esc(task.id)}"`,
+            ` class="mm-delivery-task${task.complete ? ' is-complete' : ''}"`,
+            task.available && !task.complete ? '' : ' disabled',
+            ` aria-label="${this.esc(task.name)}：${this.esc(product.name)}`,
+            `已提交${task.delivered}件，共${task.amount}件，${state}">`,
+            icon ? `<img src="${this.esc(icon)}" alt="" draggable="false"/>` : '',
+            `<span><b>${this.esc(task.name)}</b><small>${state}</small></span>`,
+            `<strong>${task.delivered}/${task.amount}</strong></button>`,
+          ].join('');
+        },
+      )
+      .join('');
+
+    if (markup === this.lastDeliveryTaskMarkup) return;
+
+    this.lastDeliveryTaskMarkup = markup;
+    this.q('.mm-delivery-task-list').innerHTML = markup;
+  }
+
   /** 把当前经营状态同步到钱数、菜单和弹层，重复帧只更新必要内容。 */
   update(state: any, game: any) {
     this.state = state;
     this.game = game;
 
     if (!state) return;
+
+    this.renderDeliveryTasks();
 
     const money = Math.floor(state.money || 0);
 
@@ -1256,8 +1314,10 @@ export class Hud {
 
       this.showDialog(
         [
-          `<span class="mm-kicker">第一关完成</span><div class="mm-win-medal" `,
-          [`aria-hidden="true">★</div><h2>第一家超市，圆满营业！</h2><p>已接待 <strong>`].join(''),
+          `<span class="mm-kicker">${game.deliveryTasks?.length ? '补给任务完成' : '第一关完成'}</span>`,
+          `<div class="mm-win-medal" aria-hidden="true">★</div>`,
+          `<h2>${game.deliveryTasks?.length ? '关卡目标全部达成！' : '第一家超市，圆满营业！'}</h2>`,
+          `<p>已接待 <strong>`,
           `${state.served || 0}`,
           `</strong> 位顾客，累计收入 <strong>`,
           `${Math.floor(state.earned || 0)}`,

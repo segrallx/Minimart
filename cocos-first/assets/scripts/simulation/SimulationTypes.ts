@@ -49,6 +49,10 @@ export interface Actor extends Point {
 
 export interface Customer extends Point {
   id: string;
+  /** 有分区客流时固定出生客群，后续跨区采购不改变收银归属。 */
+  customerGroupId?: string;
+  cashierStationId?: string;
+  mixedShopping?: boolean;
   yaw: number;
   phase: string;
   basket: string[];
@@ -101,6 +105,8 @@ export interface Station extends Point {
   /** 站位坐标指纹，用于编辑关卡后清除旧世界投影。 */
   customerApproachLayoutKey?: string;
   queueSlots?: Slot[];
+  /** 自定义收银队列可指定统一入队口，顾客先绕到队尾再向自己的排队槽移动。 */
+  queueEntryPoint?: Point;
   inputSlots?: Slot[];
   cashOutputSlots?: Slot[];
   recipe?: Record<string, number>;
@@ -143,6 +149,8 @@ export interface SimulationState {
   workers: Worker[];
   unlockedStages: string[];
   hired: string[];
+  deliveryTaskProgress?: Record<string, number>;
+  deliveryTaskRewards?: string[];
   /** 保存原激活事件完成时间，使延迟地贴在读档后继续等待剩余时长。 */
   progressionCompletedAt?: Record<string, number>;
   /** 已扣款但尚未落入地贴的纸币；保存后按模拟时间继续完成，防止重复扣款。 */

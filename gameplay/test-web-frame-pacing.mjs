@@ -5,6 +5,9 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const finishWebScript = fileURLToPath(new URL('../scripts/finish_web.py', import.meta.url));
 
 // 保留实际 Creator 3.8.6 的限帧入口及原后半段，夹具仅隔离浏览器和引擎其他生命周期。
 const original = [
@@ -31,10 +34,10 @@ function patchedEngine(source = original) {
       '<html><head></head><body><div id="GameDiv"></div></body></html>',
     );
 
-    execFileSync('python3', ['scripts/finish_web.py', '--web', root]);
+    execFileSync('python3', [finishWebScript, '--web', root]);
     const patched = readFileSync(path.join(root, 'cocos-js/cc.js'), 'utf8');
 
-    execFileSync('python3', ['scripts/finish_web.py', '--web', root]);
+    execFileSync('python3', [finishWebScript, '--web', root]);
     assert.equal(readFileSync(path.join(root, 'cocos-js/cc.js'), 'utf8'), patched);
 
     return patched;

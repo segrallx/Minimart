@@ -597,6 +597,10 @@ export class PlayerInteractionSystem {
 
     this.resetActor(p);
     this.finishPickupAnimations();
+
+    // 实物任务区域优先于同帧设施交互，避免交付腾出空位后又自动取回附近货物。
+    if (game.deliveryTaskSystem.interact(dt)) return;
+
     const actions = game._actions(p);
     const outputs = this.contactActions(actions, 'output');
     const inputs = this.contactActions(actions, 'input');

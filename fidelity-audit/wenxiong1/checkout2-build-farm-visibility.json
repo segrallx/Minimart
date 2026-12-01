@@ -1,0 +1,153 @@
+{
+  "fixture": "隔离浏览器，正常unlock API用于独立显隐专项；第二组显式给予10现金，不计入自然经营测试",
+  "url": "http://127.0.0.1:8768/?scene=wenxiong1",
+  "results": [
+    {
+      "camera": {
+        "height": 35,
+        "offset": {
+          "x": 77.379997,
+          "y": 253.929993,
+          "z": 310.619995
+        }
+      },
+      "stages": [
+        "base"
+      ],
+      "plants": [
+        {
+          "id": "Plant_Tomato",
+          "x": -33.93,
+          "z": -21,
+          "active": false
+        },
+        {
+          "id": "Plant_Tomato2",
+          "x": -33.93,
+          "z": -28.2,
+          "active": false
+        }
+      ],
+      "farms": [
+        {
+          "name": "/WenxiongEnvironment/区域/棉田一地面",
+          "active": false
+        },
+        {
+          "name": "/WenxiongEnvironment/区域/棉田二地面",
+          "active": false
+        }
+      ],
+      "labels": [
+        "金字塔",
+        "尸体区域",
+        "展示",
+        "收银台"
+      ],
+      "taskPanelHidden": true,
+      "phase": "locked"
+    },
+    {
+      "camera": {
+        "height": 35,
+        "offset": {
+          "x": 77.379997,
+          "y": 253.929993,
+          "z": 310.619995
+        }
+      },
+      "stages": [
+        "base",
+        "firstHarvest"
+      ],
+      "plants": [
+        {
+          "id": "Plant_Tomato",
+          "x": -33.93,
+          "z": -21,
+          "active": true
+        },
+        {
+          "id": "Plant_Tomato2",
+          "x": -33.93,
+          "z": -28.2,
+          "active": false
+        }
+      ],
+      "farms": [
+        {
+          "name": "/WenxiongEnvironment/区域/棉田一地面",
+          "active": true
+        },
+        {
+          "name": "/WenxiongEnvironment/区域/棉田二地面",
+          "active": false
+        }
+      ],
+      "labels": [
+        "金字塔",
+        "尸体区域",
+        "展示",
+        "收银台",
+        "棉田",
+        "绷带"
+      ],
+      "taskPanelHidden": true,
+      "phase": "first"
+    },
+    {
+      "camera": {
+        "height": 35,
+        "offset": {
+          "x": 77.379997,
+          "y": 253.929993,
+          "z": 310.619995
+        }
+      },
+      "stages": [
+        "base",
+        "firstHarvest",
+        "tomatoShelf",
+        "secondHarvest"
+      ],
+      "plants": [
+        {
+          "id": "Plant_Tomato",
+          "x": -33.93,
+          "z": -21,
+          "active": true
+        },
+        {
+          "id": "Plant_Tomato2",
+          "x": -33.93,
+          "z": -28.2,
+          "active": true
+        }
+      ],
+      "farms": [
+        {
+          "name": "/WenxiongEnvironment/区域/棉田一地面",
+          "active": true
+        },
+        {
+          "name": "/WenxiongEnvironment/区域/棉田二地面",
+          "active": true
+        }
+      ],
+      "labels": [
+        "金字塔",
+        "尸体区域",
+        "展示",
+        "收银台",
+        "棉田",
+        "棉田",
+        "绷带",
+        "绷带",
+        "绷带架"
+      ],
+      "taskPanelHidden": true,
+      "phase": "both"
+    }
+  ],
+  "errors": []
+}

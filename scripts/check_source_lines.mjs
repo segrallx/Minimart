@@ -8,6 +8,7 @@ const sourceRoots = [
   'cocos-first/assets/scripts',
   'cocos-first/extensions/minimart-editor-camera',
   'cocos-first/extensions/minimart-unlock-editor',
+  'cocos-first/extensions/minimart-interaction-editor',
   'gameplay',
   'scripts',
   'character-tools',
