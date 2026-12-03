@@ -7,6 +7,9 @@
 
 当前工程保留两套独立还原：`Store01_Classic` 为普通店，`Store01_Big` 为 APK 默认选关配置对应的大店。入口、资源根和存档分开，命名及新增场景方法见 [场景目录](SCENES.md)。本轮已完成两店镜头规则、原版音频与手机预览，并通过大店97建设、27岗位、17商品的零资金自然经营验收，见 [大店完整经营记录](fidelity-audit/big-store-acceptance/full-run.json) 与 [小店镜头验收](fidelity-audit/small-store-camera/acceptance.json)。旧的 [本轮交付核验](fidelity-audit/本轮交付核验.md) 仍只描述当时的普通店版本。
 
+埃及1201后续任务与升级开发以 [已确认设计方案](PLANNING_EGYPT1201_TASKS_UPGRADES.md) 为入口。
+该文档记录普通首关式经营顺序、真实解锁关系、任务判定和升级框架，目前仅完成设计确认。
+
 ## 试玩
 
 双击 `启动第一关.command`，Mac 打开小店第一关 `http://127.0.0.1:8768/?scene=store01-classic`，终端同时显示同一 Wi-Fi 手机可访问的局域网地址。也可运行 `scripts/preview.command`。手机横放或竖放均可打开 `http://192.168.0.36:8768/?scene=store01-classic`；更换网络后以启动脚本显示的新地址为准。
