@@ -4,6 +4,7 @@ import { createDefaultLevelDefinition, PRODUCTS } from '../level/LevelDefaults';
 import type { LevelDefinition, WorkerJobDefinition } from '../level/LevelDefinition';
 import { WalkableSurfaceAuthoring } from './WalkableSurfaceAuthoring';
 import { RitualAuthoring } from './RitualAuthoring';
+import { GameplayHazardsAuthoring } from './GameplayHazardsAuthoring';
 import { VideoCourtyardAuthoring } from './VideoCourtyardAuthoring';
 import { FacilityAuthoring } from './FacilityAuthoring';
 import { StaticSourceAuthoring } from './StaticSourceAuthoring';
@@ -105,6 +106,11 @@ export class LevelAuthoring extends Component {
 
   getCamera(): Camera | null {
     return this.camera;
+  }
+
+  /** 当前作者组件统一保存所有员工、背包掉落及小偷规则，旧关没有组件时沿用旧定义。 */
+  getGameplayHazardsAuthoring(): GameplayHazardsAuthoring | null {
+    return this.node.getComponentsInChildren(GameplayHazardsAuthoring)[0] || null;
   }
 
   /** 每次返回独立纯数据，编辑编译不能修改共享 JsonAsset 或另一个关卡的默认值。 */
@@ -858,6 +864,10 @@ export class LevelAuthoring extends Component {
             surface.compile(),
         );
     }
+
+    const hazards = this.getGameplayHazardsAuthoring();
+
+    if (hazards) Object.assign(result, hazards.getDefinitions(defaults));
 
     return result;
   }

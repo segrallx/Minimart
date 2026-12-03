@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "status": "passed",
+  "baseMain": "f010a09",
+  "branch": "codex/egypt-worker-fatigue",
+  "scene": "Store1201_Video",
+  "entry": "unity-egypt1201-video",
+  "localOnly": true,
+  "deployedToDP5": false,
+  "releaseOrigin": "http://127.0.0.1:8500/",
+  "browser": {
+    "passed": true,
+    "url": "http://127.0.0.1:8500/?scene=unity-egypt1201-video&qaSlot=unlock-editor&run=gameplay-hazards-1796306300857",
+    "saveKey": "mm-unity-egypt1201-video-v1:unlock-editor:draft:gameplay-hazards-1796306300857",
+    "coverage": {
+      "natural": "正常取布、割棉、首轮收入、招聘、工作五轮、靠近并逐币支付工资",
+      "decay": "真实取得开局布卷及首单金币后普通走离，停留触发真实年龄警告和丢失",
+      "thiefFixture": "恢复同一自然地币存档分别验逃走及抓回，仅提前出现时刻，不造币或传送小偷",
+      "photography": "必要时镜头看向当前员工、小偷或实际烟雾事件位置，不传送人物摆拍"
+    },
+    "workerFatigue": {
+      "workerId": "worker-worker-4",
+      "cyclesAtRest": 5,
+      "restTime": 47.69999999999943,
+      "speechTime": 51.19999999999923,
+      "paidAtLastFlight": 20,
+      "arrivedAtLastFlight": 16,
+      "wages": 20,
+      "resumeTime": 53.99999999999907,
+      "restingAfter": false
+    },
+    "carryDecay": {
+      "definition": {
+        "dropInterval": 1.5,
+        "dropLifetime": 1.2,
+        "holdSeconds": 30,
+        "warningSeconds": 3
+      },
+      "clothWarningTime": 30.350000000000296,
+      "clothDropTime": 33.25000000000025,
+      "clothVanishEffects": 0,
+      "clothBlinkStates": [
+        false,
+        true
+      ],
+      "cashWarningTime": 33.35000000000024,
+      "cashBeforeDrop": 20,
+      "cashAfterDrop": 19,
+      "lostMoney": 1
+    },
+    "thiefEscape": {
+      "spawnPosition": {
+        "x": 16,
+        "y": 0,
+        "z": -40
+      },
+      "stolen": 20,
+      "renderedBackpack": 20,
+      "fleeSeconds": 10.049999999999429,
+      "dropped": 12,
+      "groundMoney": 12,
+      "escapedLoss": 8,
+      "smokeBombs": 1,
+      "grayPuffsAfterLanding": 20,
+      "recovered": 1
+    },
+    "thiefCaught": {
+      "stolen": 20,
+      "dropped": 20,
+      "recovered": 20,
+      "wallet": 20,
+      "escapedLoss": 0,
+      "smokeBombs": 0
+    },
+    "errors": [],
+    "network": [],
+    "browserCleanup": "closed",
+    "screenshots": [
+      "worker-requests-wage.png",
+      "wage-coins-fly-to-worker.png",
+      "worker-resumed-after-twenty.png",
+      "old-cloth-blink-warning.png",
+      "old-cloth-falls-and-vanishes.png",
+      "old-wallet-coins-blink-warning.png",
+      "old-wallet-coin-drops.png",
+      "thief-enters-from-authored-gate.png",
+      "thief-carries-twenty-real-coins.png",
+      "thief-surprised-by-nearby-player.png",
+      "thief-drops-recoverable-coins.png",
+      "thief-throws-gray-smoke-bomb.png",
+      "thief-disappears-in-gray-smoke.png",
+      "player-recovers-dropped-thief-coin.png",
+      "thief-caught-and-loot-dropped.png",
+      "caught-loot-twenty-recovered.png"
+    ]
+  },
+  "nativeAuthoring": {
+    "node": "a2U5FOaE9MvL3nD/13zN3M",
+    "anchors": 4,
+    "stealReference": "d5TgdUOg1DraXkgRiAZSJ9",
+    "definitions": {
+      "carryDecay": {
+        "dropInterval": 1.5,
+        "dropLifetime": 1.2,
+        "holdSeconds": 30,
+        "warningSeconds": 3
+      },
+      "thief": {
+        "catchRadius": 1.8,
+        "dropInterval": 0.8,
+        "entryPoint": {
+          "x": 16,
+          "y": 0,
+          "z": 36
+        },
+        "firstSpawnSeconds": 55,
+        "fleeSeconds": 10,
+        "maxLoot": 20,
+        "noticeRadius": 6,
+        "patrolBounds": {
+          "maxX": 70,
+          "maxZ": 35,
+          "minX": 0,
+          "minZ": -2
+        },
+        "pickupInterval": 0.1,
+        "pickupRadius": 3,
+        "requiredJobId": "worker-4",
+        "requiredStageId": "build-142",
+        "respawnMaxSeconds": 65,
+        "respawnMinSeconds": 45,
+        "spawnPoint": {
+          "x": 16,
+          "y": 0,
+          "z": 40
+        },
+        "stealInterval": 0.12,
+        "stealPoint": {
+          "x": 60,
+          "y": 0,
+          "z": 13
+        },
+        "surpriseSeconds": 0.4,
+        "walkSpeed": 10,
+        "wanderSeconds": 12
+      },
+      "workerFatigue": {
+        "arrivalSeconds": 0.35,
+        "cyclesPerPayment": 5,
+        "payDwell": 0.45,
+        "payInterval": 0.1,
+        "payRadius": 3,
+        "speechCooldown": 4,
+        "speechDuration": 1.8,
+        "speechRadius": 6,
+        "wage": 20
+      }
+    },
+    "validation": {
+      "brokenCount": 0,
+      "brokenRefs": [],
+      "isValid": true,
+      "message": "Scene is valid — no broken asset references found.",
+      "totalAssetRefs": 0
+    }
+  },
+  "moneyConservation": {
+    "pureGameCombinedLedgerTests": 3,
+    "salaryFifoAndInFlightReload": true,
+    "thiefEventCallbackReloadAtomic": true,
+    "unpaidCapturedMoneyNeverManufactured": true,
+    "multipleCashierActualWalk": true,
+    "targetCashApproachHasPriority": true
+  },
+  "creatorCompatibility": {
+    "thiefMapIteratorUsesArrayFrom": true,
+    "carryMapLoopsUseArrayFrom": true,
+    "es5TestsAdded": true
+  },
+  "secondChapterHandoff": {
+    "threadId": "01a23be7-2353-7053-9cb9-125cea3a3e46",
+    "authorizedByUser": true,
+    "requirements": [
+      "顾客到入口统一付款点后突然加速逃单，该单不产币",
+      "番茄田开局未建，实际金币付款后开放"
+    ],
+    "status": "sent-to-active-chapter2-chat"
+  },
+  "checks": {
+    "fullVerify": {
+      "command": "npm run verify",
+      "passed": true,
+      "tests": 711,
+      "pass": 711,
+      "fail": 0,
+      "durationMs": 1482941.145166,
+      "includes": [
+        "Prettier/ESLint/物理行宽",
+        "Python格式",
+        "中文函数注释",
+        "TypeScript类型",
+        "全部经营与表现回归"
+      ]
+    },
+    "workerFatigueFocused": 20,
+    "carryAndCombinedAndCreatorFocused": 18,
+    "thiefAndCreatorFocused": 14,
+    "visualRelatedFocused": 48,
+    "nativeAuthoringFocused": 3,
+    "formerlyFailingFixtures": 33
+  },
+  "sourceHashes": {
+    "cocos-first/assets/scenes/Store1201_Video.scene": "6879373c66673e86ebeb33ed212aabddd73b755af1c445a33a10dbf5ce1f8775",
+    "cocos-first/assets/scripts/Game.ts": "80b7de15b9fb71648966b93e3a21fc8895dbdadc0930154f9affdfca609bd55a",
+    "cocos-first/assets/scripts/SceneView.ts": "e923e60e26520d3af40b733b3e9dc90fa4ae28467f7c4c6daad69a1ce184d754",
+    "cocos-first/assets/scripts/simulation/WorkerFatigueSystem.ts": "44296e54b3402968c574ce0e7dfe056c91c41a308218adcc778734ba2a87d5e1",
+    "cocos-first/assets/scripts/simulation/CarryDecaySystem.ts": "35c6331fa520fca0456265cbbdf814e2693b10ed0c441bcab72e5a4550728025",
+    "cocos-first/assets/scripts/simulation/ThiefSystem.ts": "ad25080dc105837ea2d35d8ead0f19a6ce81454419429910204b05f16b894d74",
+    "cocos-first/assets/scripts/authoring/GameplayHazardsAuthoring.ts": "a296625fa42ee78a655353b9986d64e4e295921fce6c7f6a61c151b036c4d610",
+    "cocos-first/assets/scripts/authoring/LevelAuthoring.ts": "7d6ddd8c76fcdb7e01d62cafd9383d6d217afa967550859aee4a8964a46595cf"
+  },
+  "evidence": [
+    {
+      "file": "worker-requests-wage.png",
+      "sha256": "4d5320d53e108d23c5984cdcfd2922c6d75f8e33bbb28b3fd885fbab4b40f41a"
+    },
+    {
+      "file": "wage-coins-fly-to-worker.png",
+      "sha256": "985646cd00fe4e4dd7b31cdeec7250fd101acc1e0bbd61339de1b03389f018e8"
+    },
+    {
+      "file": "old-cloth-falls-and-vanishes.png",
+      "sha256": "b97323fcab2e4fd4fcb9416b05ed1be6ba3d8f53774f13aa227733b2b5a46191"
+    },
+    {
+      "file": "old-wallet-coin-drops.png",
+      "sha256": "cf3052878f3767b24a19545cfb419b5b91fcdaf4d07db78dd451c33b0beb62e7"
+    },
+    {
+      "file": "thief-carries-twenty-real-coins.png",
+      "sha256": "ce4499776db97f965400b752f3591d5ee9e6baec26f09bf85b9d145da2769e6a"
+    },
+    {
+      "file": "thief-disappears-in-gray-smoke.png",
+      "sha256": "47f33067d30cdc836332e4a77743d3f02767cfa841bb901eb077ce7674b3e332"
+    },
+    {
+      "file": "caught-loot-twenty-recovered.png",
+      "sha256": "0a5fa18990c3672b96cc6557637e9b10fb8db2f9e2f6155f9f3636ded76594d4"
+    },
+    {
+      "file": "portrait-worker-requests-wage.png",
+      "sha256": "299f621d803e96d93633fc6696404917ce100a71752b2a5bda5c3d14adb07499"
+    },
+    {
+      "file": "portrait-thief-surprised-by-nearby-player.png",
+      "sha256": "36a3648915791e094e09cbcdce0c46afc4cfb4141b4f9c9206eac290b5d51226"
+    },
+    {
+      "file": "portrait-thief-disappears-in-gray-smoke.png",
+      "sha256": "70eaf7b58f5dc44385cd2aa29e932c9e4d66bc5c9466ddbaf6bca51b992706d2"
+    }
+  ],
+  "portrait": {
+    "passed": true,
+    "url": "http://127.0.0.1:8500/?scene=unity-egypt1201-video&qaSlot=unlock-editor&run=gameplay-hazards-1796306300859",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "canvasWidth": 780,
+      "canvasHeight": 1688,
+      "aspect": 0.46208530805687204
+    },
+    "canvas": {
+      "width": 780,
+      "height": 1688,
+      "aspect": 0.46208530805687204
+    },
+    "errors": [],
+    "network": [],
+    "coverage": {
+      "natural": "正常取布、割棉、首轮收入、招聘、工作五轮、靠近并逐币支付工资",
+      "decay": "真实取得开局布卷及首单金币后普通走离，停留触发真实年龄警告和丢失",
+      "thiefFixture": "恢复同一自然地币存档分别验逃走及抓回，仅提前出现时刻，不造币或传送小偷",
+      "photography": "必要时镜头看向当前员工、小偷或实际烟雾事件位置，不传送人物摆拍"
+    },
+    "screenshots": [
+      "portrait-worker-requests-wage.png",
+      "portrait-thief-surprised-by-nearby-player.png",
+      "portrait-thief-disappears-in-gray-smoke.png"
+    ],
+    "browserProfile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    "browserCleanup": "closed"
+  },
+  "build": {
+    "target": "web-desktop",
+    "creator": "3.8.6",
+    "passed": true,
+    "localOnly": true,
+    "completedAt": "2026-12-03 21:58:12 +08:00"
+  },
+  "naturalFlow": {
+    "success": true,
+    "naturalCompletedAt": 181.55000000000703,
+    "pacing": [
+      {
+        "milestone": "cottonField",
+        "target": 20,
+        "actual": 6.849999999999984,
+        "delta": -13.150000000000016
+      },
+      {
+        "milestone": "altarWorker",
+        "target": 40,
+        "actual": 22.450000000000184,
+        "delta": -17.549999999999816
+      },
+      {
+        "milestone": "cottonWorker",
+        "target": 50,
+        "actual": 48.1499999999994,
+        "delta": -1.8500000000005983
+      },
+      {
+        "milestone": "transporter",
+        "target": 58,
+        "actual": 80.54999999999757,
+        "delta": 22.549999999997567
+      },
+      {
+        "milestone": "expansion",
+        "target": 65,
+        "actual": 181.50000000000702,
+        "delta": 116.50000000000702
+      }
+    ],
+    "continuation": {
+      "seconds": 30,
+      "playerCommands": 0,
+      "before": {
+        "money": 13,
+        "served": 33,
+        "dispatched": 32,
+        "inventory": []
+      },
+      "after": {
+        "money": 11,
+        "served": 33,
+        "dispatched": 33,
+        "inventory": []
+      },
+      "serviceCount": 0,
+      "mowerCount": 20,
+      "transportCount": 3,
+      "cottonDeliveryCount": 24,
+      "requiresWorkerWages": true,
+      "restingWorkersMoved": false,
+      "restingWorkers": [
+        {
+          "id": "worker-worker-4",
+          "cycles": 5,
+          "paid": 0
+        },
+        {
+          "id": "worker-worker-3",
+          "cycles": 5,
+          "paid": 0
+        }
+      ]
+    },
+    "interpretation": "自动普通寻路基准，不等于真人耗时；新工资与损失规则下尚不符合原片一分钟节奏"
+  }
+}

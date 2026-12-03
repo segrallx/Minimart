@@ -17,6 +17,11 @@ const source = JSON.parse(
 function fixture(capacity = 300) {
   const definition = structuredClone(source);
 
+  // 本夹具隔离尸体或金币容量状态机；新增风险组合由正式三系统浏览器验收覆盖。
+  definition.workerFatigue = false;
+  definition.carryDecay = false;
+  definition.thief = false;
+
   if (capacity === undefined) delete definition.ritual.cashCapacity;
   else definition.ritual.cashCapacity = capacity;
 

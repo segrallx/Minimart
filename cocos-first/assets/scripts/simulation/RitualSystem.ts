@@ -310,6 +310,7 @@ export class RitualSystem {
       (worker) =>
         worker.role === 'cashier' &&
         (worker.cashierStationId || worker.jobId) === altar.id &&
+        !game.workerFatigueSystem?.isResting(worker) &&
         distance(worker, workPoint) <= 0.35,
     );
 
@@ -505,6 +506,14 @@ export class RitualSystem {
 
       altar.progress = 0;
 
+      const operator = this.game.state.workers.find(
+        /** 只给这具棺材保存的实际员工计完整一轮，玩家接替不增加员工疲劳。 */
+        (entry) => entry.id === state.operatorId,
+      );
+
+      if (operator)
+        this.game.workerFatigueSystem?.recordCycle(operator, `ritual:${state.serviceId}`);
+
       this.game._emit('ritual-dispatched', '金棺进入金字塔 · 祭台准备下一轮', {
         serviceId: state.serviceId,
         stationId: altar.id,
@@ -529,6 +538,7 @@ export class RitualSystem {
       return false;
     }
 
+    game.workerFatigueSystem?.beginCycle(worker);
     const batch = Math.min(worker.capacity || 30, game.config.cottonWorkerBatch ?? 12);
 
     const ready = fields.some(
@@ -587,6 +597,9 @@ export class RitualSystem {
     if (worker.mowDropClock + 1e-8 < game.config.workerDropOffInterval) return true;
 
     worker.mowDropClock = 0;
+
+    if (count === 1) game.workerFatigueSystem?.expectCycleCompletion(worker, 'cotton');
+
     game._act(worker, { s: machine, kind: 'input', product: 'cotton' });
 
     game._emit('worker-cotton-delivered', '棉田工背棉送达织布机', {
@@ -600,6 +613,7 @@ export class RitualSystem {
       worker.mowDeliveryStationId = null;
       worker.target = null;
       worker.path = [];
+      game.workerFatigueSystem?.recordCycle(worker);
     }
 
     return true;
@@ -610,6 +624,16 @@ export class RitualSystem {
     if (worker.role !== 'mower' || !this.definition) return;
 
     const game = this.game;
+
+    if (game.workerFatigueSystem?.isResting(worker)) {
+      worker.path = [];
+      worker.target = null;
+      worker.moving = false;
+      worker.working = false;
+
+      return;
+    }
+
     const mowing = game.playerInteractions.mowing;
     const assigned = worker.sourceStations ?? worker.stations ?? worker.targetStations;
 

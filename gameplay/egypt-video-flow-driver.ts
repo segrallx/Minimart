@@ -9,6 +9,8 @@ interface VideoMission {
   served?: number;
   harvested?: number;
   minimum?: number;
+  worker?: string;
+  coinId?: string;
 }
 
 /** 只发普通寻路和驻留命令，测量新视频关从有限启动库存到员工分工的真实事件节奏。 */
@@ -45,6 +47,12 @@ export class EgyptVideoFlowDriver extends YiquanFlowDriver {
 
       if (event.operatorId !== 'player') this.milestones.altarWorkerService ??= event.time;
     }
+
+    if (event.type === 'worker-fatigue-rest') this.milestones.firstWorkerRest ??= event.time;
+
+    if (event.type === 'worker-wage-payment') this.milestones.firstWagePayment ??= event.time;
+
+    if (event.type === 'worker-fatigue-resumed') this.milestones.firstWorkerResumed ??= event.time;
 
     if (event.type === 'worker-mow') this.milestones.cottonWorkerHarvest ??= event.time;
 
@@ -131,6 +139,26 @@ export class EgyptVideoFlowDriver extends YiquanFlowDriver {
     return pad ? { kind: next.startsWith('job:') ? 'hire' : 'pad', key: next, point: pad } : null;
   }
 
+  /** 员工休息时先支付实际欠薪，只有钱包足够付清才驻留，避免无人产币时空等。 */
+  private wageMission(game: any): VideoMission | null {
+    const worker = game.state.workers
+      .filter(
+        /** 所有当前与未来岗位都读取共享疲劳状态，不列举固定招聘ID。 */
+        (entry: any) =>
+          entry.fatigue?.resting &&
+          entry.fatigue.paid < entry.fatigue.wage &&
+          game.state.money >= entry.fatigue.wage - entry.fatigue.paid,
+      )
+      .sort(
+        /** 走到最近可付清的员工处，保持驱动只有普通移动和真实驻留。 */
+        (a: any, b: any) =>
+          Math.hypot(a.x - game.state.player.x, a.z - game.state.player.z) -
+          Math.hypot(b.x - game.state.player.x, b.z - game.state.player.z),
+      )[0];
+
+    return worker ? { kind: 'wage', worker: worker.id, point: { x: worker.x, z: worker.z } } : null;
+  }
+
   /** 读取最近可割的真实棉片工作点，成熟片耗尽后保持等待再生，不凭空补原料。 */
   private mow(game: any): VideoMission {
     const field = game.station('u142');
@@ -155,6 +183,10 @@ export class EgyptVideoFlowDriver extends YiquanFlowDriver {
     const bag = state.player.inventory;
     const investment = this.investment(game);
 
+    const wage = this.wageMission(game);
+
+    if (wage) return wage;
+
     if (investment) return investment;
 
     if (bag.includes('cotton'))
@@ -171,18 +203,33 @@ export class EgyptVideoFlowDriver extends YiquanFlowDriver {
         point: this.contactPoint(game, supply, 'input'),
       };
 
-    if (state.cashPickups.length)
+    if (
+      state.cashPickups.some(
+        /** 小偷沿途金币需要走到实际位置，不能在祭台Mat隔空收。 */
+        (coin: any) => coin.source !== 'thief-drop',
+      )
+    )
       return {
         kind: 'cash',
         station: altar.id,
         point: this.contactPoint(game, altar, 'cash'),
       };
 
+    const loot = state.cashPickups.find(
+      /** 零售收益领完后按真实地面掉币位置逐个走近拾回。 */
+      (coin: any) => coin.source === 'thief-drop',
+    );
+
+    if (loot) return { kind: 'loot', coinId: loot.id, point: { x: loot.x, z: loot.z } };
+
     if (field.active && !state.stats.harvested) return this.mow(game);
 
     const staffed = state.workers.some(
       /** 雇佣后岗位自己就位，验收角色不再替已存在的服务员工工作。 */
-      (worker: any) => worker.role === 'cashier' && worker.cashierStationId === altar.id,
+      (worker: any) =>
+        worker.role === 'cashier' &&
+        worker.cashierStationId === altar.id &&
+        !worker.fatigue?.resting,
     );
 
     if (supply.stock > 0 && state.ritual?.phase === 'idle' && !staffed)
@@ -200,8 +247,12 @@ export class EgyptVideoFlowDriver extends YiquanFlowDriver {
         minimum: this.initialStockTaken ? Math.min(3, loom.stock) : 2,
       };
 
-    if (field.active && !state.hired.includes('cotton-mower') && loom.inputs.cotton < 8)
-      return this.mow(game);
+    const mowerWorking = state.workers.some(
+      /** 已招聘但罢工的棉田工不算正在供料，玩家应能回到手动循环。 */
+      (worker: any) => worker.role === 'mower' && !worker.fatigue?.resting,
+    );
+
+    if (field.active && !mowerWorking && loom.inputs.cotton < 8) return this.mow(game);
 
     if (state.ritual?.phase !== 'idle')
       return {
@@ -210,7 +261,7 @@ export class EgyptVideoFlowDriver extends YiquanFlowDriver {
         point: this.contactPoint(game, altar, 'cash'),
       };
 
-    if (loom.processing || loom.inputs.cotton > 0 || state.hired.includes('cotton-mower'))
+    if (loom.processing || loom.inputs.cotton > 0 || mowerWorking)
       return {
         kind: 'fetch',
         station: loom.id,
@@ -249,7 +300,23 @@ export class EgyptVideoFlowDriver extends YiquanFlowDriver {
 
     if (mission.kind === 'feed-cotton') return !state.player.inventory.includes('cotton');
 
-    if (mission.kind === 'cash') return !state.cashPickups.length;
+    if (mission.kind === 'cash')
+      return !state.cashPickups.some(
+        /** 沿途掉币不延长祭台收款任务，下一步会走向那枚真实地币。 */
+        (coin: any) => coin.source !== 'thief-drop',
+      );
+
+    if (mission.kind === 'loot')
+      return !state.cashPickups.some(
+        /** 目标金币真正被收走才结束，不能只凭走到附近。 */
+        (coin: any) => coin.id === mission.coinId,
+      );
+
+    if (mission.kind === 'wage')
+      return !state.workers.find(
+        /** 最后一枚工资到身体后休息标志才取消，扣钱完成不等于已复工。 */
+        (worker: any) => worker.id === mission.worker && worker.fatigue?.resting,
+      );
 
     if (mission.kind === 'hire') return state.hired.includes(mission.key!.slice(4));
 
@@ -280,6 +347,26 @@ export class EgyptVideoFlowDriver extends YiquanFlowDriver {
 
       return;
     }
+
+    if (
+      this.mission &&
+      this.mission.kind !== 'wage' &&
+      ['fetch', 'wait-service', 'idle'].includes(this.mission.kind) &&
+      this.wageMission(game)
+    ) {
+      game.cancelMove();
+      this.mission = null;
+    }
+
+    if (
+      this.mission?.kind === 'wait-service' &&
+      game.state.workers.some(
+        /** 等收入时祭台工可能刚结束第五轮，必须重规划而不是永远站在收钱区。 */
+        (worker: any) => worker.role === 'cashier' && worker.fatigue?.resting,
+      ) &&
+      game.state.ritual?.phase === 'idle'
+    )
+      this.mission = null;
 
     if (this.mission) {
       if (!this.missionComplete(game, this.mission)) {

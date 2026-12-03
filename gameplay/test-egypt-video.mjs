@@ -317,6 +317,10 @@ function carryFixture() {
   );
 
   definition.initialUnlockedStages.push('build-142');
+  // 本夹具只验容量与原生投料边界，计时损失与员工、小偷另有正式开启的联合回归。
+  definition.workerFatigue = false;
+  definition.carryDecay = false;
+  definition.thief = false;
   const events = [];
 
   const game = new Game({

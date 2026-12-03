@@ -48,6 +48,9 @@ class RitualStub {}
 /** 旧关夹具没有分区院落，此类型避免加载无关的Creator资源创建逻辑。 */
 class VideoCourtyardStub {}
 
+/** 旧数据包没有经营风险组件，保留类型身份以验证默认配置不受影响。 */
+class GameplayHazardsStub {}
+
 /** 兼容作者组件中读取的节点坐标。 */
 class VecStub {
   /** 保存向量值，不模拟引擎矩阵计算。 */
@@ -157,6 +160,9 @@ function loadAuthoring() {
       return { WalkableSurfaceAuthoring: WalkableSurfaceStub };
 
     if (path === './RitualAuthoring') return { RitualAuthoring: RitualStub };
+
+    if (path === './GameplayHazardsAuthoring')
+      return { GameplayHazardsAuthoring: GameplayHazardsStub };
 
     if (path === './VideoCourtyardAuthoring')
       return { VideoCourtyardAuthoring: VideoCourtyardStub };

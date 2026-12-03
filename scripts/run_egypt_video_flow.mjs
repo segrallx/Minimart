@@ -39,7 +39,34 @@ try {
 
   game.cancelMove();
 
-  for (let frame = 0; frame < 600; frame++) game.update(0.05);
+  let restingWorkersMoved = false;
+
+  for (let frame = 0; frame < 600; frame++) {
+    const resting = game.state.workers
+      .filter(
+        /** 只观察已经停工的角色，不能把完成第五轮前的正常移动误报为罢工移动。 */
+        (worker) => worker.fatigue?.resting,
+      )
+      .map(
+        /** 保留本帧开始位置，后续相同对象变化不能改写观测基准。 */
+        (worker) => ({ id: worker.id, x: worker.x, z: worker.z }),
+      );
+
+    game.update(0.05);
+
+    for (const previous of resting) {
+      const worker = game.state.workers.find(
+        /** 逐名检查仍在休息的员工，不将已付清复工算作移动错误。 */
+        (entry) => entry.id === previous.id,
+      );
+
+      if (
+        worker?.fatigue?.resting &&
+        Math.hypot(worker.x - previous.x, worker.z - previous.z) > 1e-6
+      )
+        restingWorkersMoved = true;
+    }
+  }
 
   const continuingEvents = driver.events.slice(eventStart);
 
@@ -79,7 +106,22 @@ try {
     cottonDeliveryCount,
   };
 
-  if (
+  if (game.levelDefinition.workerFatigue) {
+    continuation.requiresWorkerWages = true;
+    continuation.restingWorkersMoved = restingWorkersMoved;
+
+    continuation.restingWorkers = game.state.workers
+      .filter(
+        /** 新规则要求未付薪员工停工，不能继续沿用无限自动经营的旧验收结论。 */
+        (worker) => worker.fatigue?.resting,
+      )
+      .map(
+        /** 输出每人实际轮数与欠薪，供浏览器进一步验证近身逐枚支付。 */
+        (worker) => ({ id: worker.id, cycles: worker.fatigue.cycles, paid: worker.fatigue.paid }),
+      );
+
+    if (restingWorkersMoved) throw new Error('未付工资的休息员工仍在移动');
+  } else if (
     !serviceCount ||
     !mowerCount ||
     !transportCount ||

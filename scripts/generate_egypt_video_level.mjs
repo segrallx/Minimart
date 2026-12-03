@@ -1,5 +1,8 @@
 // 从1201复用模型与商品资源，独立重排视频露天院落；地图通过Creator作者场景交付。
 import fs from 'node:fs/promises';
+import { WORKER_FATIGUE_DEFAULTS } from '../cocos-first/assets/scripts/simulation/WorkerFatigueSystem.ts';
+import { DEFAULT_CARRY_DECAY } from '../cocos-first/assets/scripts/simulation/CarryDecaySystem.ts';
+import { THIEF_DEFAULTS } from '../cocos-first/assets/scripts/simulation/ThiefSystem.ts';
 
 const assets = new URL('../cocos-first/assets/', import.meta.url);
 const source = new URL('resources/mm/unity-egypt1201/', assets);
@@ -456,6 +459,17 @@ const definition = {
     firstShelf: null,
     cameraEvents: {},
     upgradeCue: null,
+  },
+  workerFatigue: { ...WORKER_FATIGUE_DEFAULTS },
+  carryDecay: { ...DEFAULT_CARRY_DECAY },
+  thief: {
+    ...THIEF_DEFAULTS,
+    spawnPoint: { x: 16, y: 0, z: 40 },
+    entryPoint: { x: 16, y: 0, z: 36 },
+    stealPoint: { x: 60, y: 0, z: 13 },
+    patrolBounds: { minX: 0, maxX: 70, minZ: -2, maxZ: 35 },
+    requiredStageId: 'build-142',
+    requiredJobId: 'worker-4',
   },
   ritual: {
     altarStationId: 'u145',

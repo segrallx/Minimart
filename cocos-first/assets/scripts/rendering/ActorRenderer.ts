@@ -30,6 +30,8 @@ import type { RenderAssets } from './RenderAssets';
 import type { RenderSpace } from './RenderSpace';
 import type { RenderableFactory } from './RenderableFactory';
 import type { PuffRenderer } from './PuffRenderer';
+import { decayBlinkVisible, walletWarningIndices } from '../DynamicActorPresentation';
+import type { CarryWarning } from '../DynamicActorPresentation';
 
 /** 动态角色直接读取 Game 已应用场景编排的最终坐标，避免重复叠加设施位置差。 */
 export class ActorRenderer {
@@ -47,7 +49,7 @@ export class ActorRenderer {
   }
 
   /** 汇总玩家、顾客与员工并同步存活角色，清理已离场实体及其动画资源。 */
-  sync(state: any, dt: number): void {
+  sync(state: any, dt: number, warning?: CarryWarning): void {
     const entities = [
       { ...state.player, id: 'player', role: 'player', walletMoney: state.money },
       ...state.customers.map(
@@ -57,6 +59,10 @@ export class ActorRenderer {
       ...state.workers.map(
         /** 为员工快照补齐渲染身份，以便按岗位选择角色外观。 */
         (entity: any) => ({ ...entity, jobRole: entity.role, role: 'worker' }),
+      ),
+      ...(state.thieves || []).map(
+        /** 小偷复用已有角色引擎，独立身份和真实背币仍由模拟层保管。 */
+        (entity: any) => ({ ...entity, role: 'thief' }),
       ),
     ];
 
@@ -73,7 +79,7 @@ export class ActorRenderer {
         this.actors.delete(id);
       }
 
-    for (const entity of entities) this.syncActor(entity, state.time, dt);
+    for (const entity of entities) this.syncActor(entity, state.time, dt, warning);
   }
 
   /** 将角色局部持物点转换到当前世界位置，沿用角色平滑后的朝向。 */
@@ -133,12 +139,15 @@ export class ActorRenderer {
   }
 
   /** 创建或更新单个角色的姿态、朝向、脚步特效、配饰及持物，不改模拟库存。 */
-  syncActor(e: any, time: number, dt: number) {
+  syncActor(e: any, time: number, dt: number, warning?: CarryWarning) {
+    // 休息时停下工作与镰刀动作，复制表现快照以免改写模拟员工状态。
+    if (e.fatigue?.resting) e = { ...e, working: false, mowing: null };
+
     const id = String(e.id);
     let a = this.actors.get(id);
 
     if (!a) {
-      const role = characterRole(e);
+      const role = e.role === 'thief' ? 'player' : characterRole(e);
       const node = new Node('Original character ' + id);
 
       this.space.root.addChild(node);
@@ -164,7 +173,13 @@ export class ActorRenderer {
               node.addChild(child);
               const mr = child.addComponent(MeshRenderer);
 
-              mr.setMaterial(this.assets.characterMat, 0);
+              mr.setMaterial(
+                e.role === 'thief'
+                  ? (this.thiefMaterial ||= this.assets.material('#38354d'))
+                  : this.assets.characterMat,
+                0,
+              );
+
               const outline = new Node('Original character silhouette');
 
               node.addChild(outline);
@@ -201,6 +216,7 @@ export class ActorRenderer {
       a = {
         node,
         role,
+        entityRole: e.role,
         renderers,
         pose,
         carry,
@@ -224,6 +240,8 @@ export class ActorRenderer {
       );
 
       node.addChild(shadow);
+
+      if (e.role === 'thief') this.addThiefAppearance(node);
     }
 
     const moved = Math.hypot(e.x - a.lastX, e.z - a.lastZ) > 0.002;
@@ -411,8 +429,65 @@ export class ActorRenderer {
       a.signature = signature;
     }
 
-    if (videoCarry && e.role === 'player')
-      this.syncVideoWallet(a, e.walletMoney || 0, inventory.length > 0);
+    if ((videoCarry && e.role === 'player') || e.role === 'thief')
+      this.syncVideoWallet(
+        a,
+        e.role === 'thief' ? e.money || 0 : e.walletMoney || 0,
+        inventory.length > 0,
+      );
+
+    if (e.role === 'player') {
+      const expired = new Set(warning?.itemIndices || []);
+      const coins = walletWarningIndices(a.walletCoinValues || [], warning?.cash || 0);
+      const visible = decayBlinkVisible(time);
+
+      for (const [index, node] of a.carry.children.entries()) {
+        node.decayWarning = expired.has(index);
+        node.active = !node.decayWarning || visible;
+      }
+
+      for (const [index, node] of (a.walletCoins?.children || []).entries()) {
+        node.decayWarning = coins.has(index);
+        node.active = !node.decayWarning || visible;
+      }
+    }
+  }
+
+  private thiefMaterial: any;
+
+  /** 深色身体配白色眼罩与条纹，使用现有几何和动作让小偷明显区别员工。 */
+  private addThiefAppearance(node: Node): void {
+    const mask = createShape(
+      '小偷面罩',
+      this.assets.box,
+      this.thiefMaterial,
+      [0, 5.5, 0.6],
+      [1.65, 0.55, 0.28],
+    );
+
+    node.addChild(mask);
+
+    for (const side of [-1, 1])
+      node.addChild(
+        createShape(
+          '小偷白眼',
+          this.assets.box,
+          this.assets.white,
+          [side * 0.4, 5.55, 0.8],
+          [0.32, 0.16, 0.1],
+        ),
+      );
+
+    for (let index = 0; index < 3; index++)
+      node.addChild(
+        createShape(
+          '小偷衣服条纹',
+          this.assets.box,
+          this.assets.white,
+          [0, 3.2 + index * 0.4, 0.46],
+          [1.4, 0.17, 0.16],
+        ),
+      );
   }
 
   /** 钱包金币独立挂在后背，不进入物料背包；支付后按真实余额立刻缩短背柱。 */

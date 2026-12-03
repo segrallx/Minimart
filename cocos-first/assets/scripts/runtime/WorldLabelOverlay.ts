@@ -7,6 +7,7 @@ import {
 } from '../InteractionCuePresentation';
 import type { Camera } from 'cc';
 import { createCustomerBubble, syncCustomerBubble } from './CustomerBubblePresentation';
+import { dynamicActorHints } from '../DynamicActorPresentation';
 
 /** 缓存单个世界锚点的 DOM 与已显示值，避免每帧重建图标。 */
 export interface WorldLabelEntry {
@@ -270,6 +271,7 @@ export function syncWorldLabels(host: WorldLabelHost): void {
   }
 
   labels.push(...videoInteractionHints(state, host.simulation.levelDefinition?.datasetRoot));
+  labels.push(...dynamicActorHints(state, VIDEO_COIN_ICON));
 
   for (const task of host.simulation.deliveryTasks || []) {
     if (!task.available && !task.complete) continue;
@@ -461,6 +463,18 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         entry.el.style.fontWeight = '800';
         entry.tail.hidden = true;
         entry.bar.style.width = '100%';
+      } else if (label.kind === 'worker-wage' || label.kind === 'thief-alert') {
+        entry.el.dataset.kind = label.kind;
+        entry.el.style.background = '#fff9e7f5';
+        entry.el.style.color = label.kind === 'thief-alert' ? '#b92f20' : '#49351b';
+        entry.el.style.webkitTextStroke = '0';
+        entry.el.style.fontWeight = '900';
+        entry.el.style.fontSize = label.kind === 'thief-alert' ? '36px' : '19px';
+        entry.icon.hidden = label.kind === 'thief-alert';
+        entry.icon.style.width = '33px';
+        entry.icon.style.height = '33px';
+        entry.bar.hidden = true;
+        entry.tail.hidden = true;
       } else if (label.kind === 'interaction-cue') {
         entry.el.dataset.kind = 'interaction-cue';
         entry.el.style.background = '#fff5d7f2';

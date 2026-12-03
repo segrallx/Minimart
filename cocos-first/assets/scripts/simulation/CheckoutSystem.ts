@@ -24,7 +24,7 @@ export class CheckoutSystem {
   }
 
   /** 幂等启动一次打包付款流程；开始后无需玩家持续站在收银垫上。 */
-  pay(s: Station) {
+  pay(s: Station, operatorId?: string) {
     const game = this.game;
 
     // 开始服务是幂等的；原始 BoxController 启动后会独立完成，
@@ -36,6 +36,15 @@ export class CheckoutSystem {
     const c = game._cashierReady(s);
 
     if (!c || !c.basket.length) return false;
+
+    const operator =
+      operatorId &&
+      game.state.workers.find(
+        /** 启动时锁定实际操作员工，完成时不按附近角色猜归属。 */
+        (worker) => worker.id === operatorId,
+      );
+
+    if (operator && game.workerFatigueSystem?.isResting(operator)) return false;
 
     const items = [...c.basket],
       total = items.reduce(
@@ -60,6 +69,11 @@ export class CheckoutSystem {
       multiplier: 1,
       packingRate: 0.30000001192092896,
     };
+
+    if (operator && game.workerFatigueSystem?.definition) {
+      s.checkout.operatorId = operator.id;
+      s.checkout.fatigueCycleId = `checkout:${s.id}:${c.id}:${game.state.time}`;
+    }
 
     s.progress = 0;
     c.phase = 'checkout';
@@ -133,6 +147,15 @@ export class CheckoutSystem {
           s.checkout = null;
           s.progress = 0;
           c.checkoutPhase = 'complete';
+
+          const operator =
+            co.operatorId &&
+            game.state.workers.find(
+              /** 只给本单开始时保存的实际员工计一轮，玩家代办不占员工额度。 */
+              (worker) => worker.id === co.operatorId,
+            );
+
+          if (operator) game.workerFatigueSystem?.recordCycle(operator, co.fatigueCycleId);
 
           game._emit('checkout-complete', '打包付款完成', {
             customerId: c.id,

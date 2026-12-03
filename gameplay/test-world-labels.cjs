@@ -270,7 +270,11 @@ function loadWorldLabelOverlay() {
               ? loadVideoPresentation()
               : id === '../InteractionCuePresentation'
                 ? loadInteractionCuePresentation()
-                : {},
+                : id === '../DynamicActorPresentation'
+                  ? require('./helpers/rendering-harness.cjs').loadModule(
+                      'DynamicActorPresentation.ts',
+                    )
+                  : {},
   };
 
   vm.runInNewContext(compiled.outputText, moduleContext);
@@ -696,6 +700,40 @@ assert.equal(taskEntry.text.nodeValue, '牛奶提交区 5/5 · 完成');
 m.simulation.deliveryTasks = [];
 m.lateUpdate();
 assert(!m.labelNodes.has('delivery-task:milkOffering'));
+
+m.simulation.state.time = 10;
+
+m.simulation.state.workers = [
+  {
+    id: 'resting-worker',
+    x: 2,
+    z: 0,
+    inventory: [],
+    fatigue: { resting: true, wage: 20, paid: 3, speechUntil: 11 },
+  },
+];
+
+m.simulation.state.thieves = [{ id: 'thief', x: 4, z: 0, phase: 'surprised' }];
+m.lateUpdate();
+const wageHint = m.labelNodes.get('worker-wage:resting-worker');
+
+assert.equal(wageHint.text.nodeValue, '给我金币。。。');
+assert.equal(wageHint.icon.src, loadVideoPresentation().VIDEO_COIN_ICON);
+assert.equal(m.labelNodes.get('thief-alert:thief').text.nodeValue, '!');
+const dynamicCreates = creates;
+
+styleWrites = 0;
+m.lateUpdate();
+assert.equal(creates, dynamicCreates, 'dynamic actor hints reuse their persistent DOM');
+assert.equal(styleWrites, 0, 'unchanged fatigue/thief hints do not rewrite DOM styles');
+m.simulation.state.time = 12;
+m.simulation.state.thieves[0].phase = 'flee';
+m.lateUpdate();
+assert.equal(wageHint.text.nodeValue, '17');
+assert(!m.labelNodes.has('thief-alert:thief'));
+m.simulation.state.workers[0].fatigue.resting = false;
+m.lateUpdate();
+assert(!m.labelNodes.has('worker-wage:resting-worker'));
 
 m.clearLabels();
 assert.equal(m.labelNodes.size, 0);

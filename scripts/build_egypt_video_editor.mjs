@@ -270,6 +270,9 @@ postprocess.appendInteractionCues = await call('cocos_scene', {
   args: [courtyardConfig],
 });
 
+// 初建广告院落时同时保存统一员工规则与小偷真实门口锚点。
+await import('./build_gameplay_hazards_editor.mjs');
+
 await call('cocos_scene', { action: 'save' });
 
 const compiled = await call('cocos_scene', {

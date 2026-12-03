@@ -1,6 +1,15 @@
 import type { GroundSurface } from '../simulation/GroundSurfaceSystem.ts';
 import { validateRitualDefinition } from '../simulation/RitualSystem.ts';
 import type { RitualDefinition } from '../simulation/RitualSystem.ts';
+import {
+  WORKER_FATIGUE_DEFAULTS,
+  validateWorkerFatigueDefinition,
+} from '../simulation/WorkerFatigueSystem.ts';
+import type { WorkerFatigueDefinition } from '../simulation/WorkerFatigueSystem.ts';
+import { validateCarryDecayDefinition } from '../simulation/CarryDecaySystem.ts';
+import type { CarryDecayDefinition } from '../simulation/CarryDecaySystem.ts';
+import { validateThiefDefinition } from '../simulation/ThiefSystem.ts';
+import type { ThiefDefinition } from '../simulation/ThiefSystem.ts';
 import { copy } from '../simulation/SimulationMath.ts';
 import type { Point, ProductCatalog, Slot, Station } from '../simulation/SimulationTypes.ts';
 import { createDefaultLevelDefinition, PRODUCTS } from './LevelDefaults.ts';
@@ -186,6 +195,12 @@ export interface LevelDefinition {
   walkableSurfaces?: GroundSurface[];
   /** 仅视频关启用祭祀加工与金棺运输，旧关继续使用顾客经营。 */
   ritual?: RitualDefinition;
+  /** 员工统一按完整循环休息和收薪，视频派生章节默认继承，显式false关闭。 */
+  workerFatigue?: WorkerFatigueDefinition | false;
+  /** 玩家货物和金币使用各自获得时间，超时警告后真实掉落损失。 */
+  carryDecay?: CarryDecayDefinition | false;
+  /** 门口小偷的路线与行为配置，旧还原关未声明时不新增敌人。 */
+  thief?: ThiefDefinition | false;
   /** 单节点的出现和解锁镜头覆盖；缺省节点继续沿用该店原有规则。 */
   padFocus?: Record<string, { appear: boolean; unlock: boolean }>;
   /** Creator 数值作者组件的稀疏覆盖，与各关原始配置分开保存。 */
@@ -427,11 +442,22 @@ function transformStation(
   return result;
 }
 
+/** 新视频派生章节自动继承共享工资循环；已解析作者数据也须经过此默认继承。 */
+function inheritWorkerFatigue(level: LevelDefinition): void {
+  if (
+    level.workerFatigue === undefined &&
+    (level.datasetRoot === 'mm/unity-egypt1201-video' ||
+      !!level.datasetRoot?.startsWith('mm/unity-egypt1201-video-'))
+  )
+    level.workerFatigue = copy(WORKER_FATIGUE_DEFAULTS);
+}
+
 /** 合并关卡覆盖并只应用一次设施变换，最后校验可运行性；已解析数据仅复制。 */
 export function resolveLevelDefinition(input: LevelDefinitionInput | null = null): LevelDefinition {
   if (input?.transformsApplied) {
     const resolved = copy(input) as LevelDefinition;
 
+    inheritWorkerFatigue(resolved);
     validateLevelDefinition(resolved);
 
     return resolved;
@@ -496,6 +522,8 @@ export function resolveLevelDefinition(input: LevelDefinitionInput | null = null
     ? supplied.completionStageId
     : (supplied.completionStageId ?? defaults.completionStageId ?? 'nextMart');
 
+  inheritWorkerFatigue(result);
+
   result.transformsApplied = true;
   validateLevelDefinition(result);
 
@@ -505,6 +533,12 @@ export function resolveLevelDefinition(input: LevelDefinitionInput | null = null
 /** 拒绝重复标识、无效边界与费用、缺失依赖及循环解锁链，保证编辑关卡可运行。 */
 export function validateLevelDefinition(level: LevelDefinition): void {
   if (level.ritual) validateRitualDefinition(level.ritual);
+
+  if (level.workerFatigue) validateWorkerFatigueDefinition(level.workerFatigue);
+
+  if (level.carryDecay) validateCarryDecayDefinition(level.carryDecay);
+
+  if (level.thief) validateThiefDefinition(level.thief);
 
   const balanceErrors = validateBalanceDefinition(level.balance, level);
 

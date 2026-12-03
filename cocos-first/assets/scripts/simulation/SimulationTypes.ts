@@ -1,3 +1,7 @@
+import type { CarryDecayState } from './CarryDecaySystem.ts';
+import type { WorkerFatigueState } from './WorkerFatigueSystem.ts';
+import type { ThiefActor, ThiefState } from './ThiefSystem.ts';
+
 export type ProductId = string;
 
 /** 商品目录属于关卡数据；价格必须来自该关卡的已核验配置。 */
@@ -77,6 +81,8 @@ export interface WorkerTask {
 }
 
 export interface Worker extends Actor {
+  /** 所有岗位共用一份疲劳与工资状态，新增岗位不另建钱包或休息计数器。 */
+  fatigue?: WorkerFatigueState;
   role: string;
   jobId: string;
   task: WorkerTask | null;
@@ -157,6 +163,11 @@ export interface GameEvent {
 }
 
 export interface SimulationState {
+  /** 保存玩家各批货物与金币年龄，读档不会重置宽限时间。 */
+  carryDecay?: CarryDecayState;
+  /** 小偷与普通员工分离，背币和追逐状态随当前关卡独立存档。 */
+  thieves?: ThiefActor[];
+  thief?: ThiefState;
   player: Actor;
   stations: Station[];
   customers: Customer[];

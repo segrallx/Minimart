@@ -12,6 +12,9 @@ import type {
 import { clamp, copy } from './simulation/SimulationMath.ts';
 import { GroundSurfaceSystem } from './simulation/GroundSurfaceSystem.ts';
 import { RitualSystem } from './simulation/RitualSystem.ts';
+import { WorkerFatigueSystem } from './simulation/WorkerFatigueSystem.ts';
+import { CarryDecaySystem } from './simulation/CarryDecaySystem.ts';
+import { ThiefSystem } from './simulation/ThiefSystem.ts';
 import { CheckoutSystem } from './simulation/CheckoutSystem.ts';
 import { ProductionSystem } from './simulation/ProductionSystem.ts';
 import { CashSystem } from './simulation/CashSystem.ts';
@@ -52,6 +55,9 @@ export class Game implements SimulationContext {
   onEvent: (event: GameEvent) => void;
   groundSurfaces: GroundSurfaceSystem;
   ritualSystem: RitualSystem;
+  workerFatigueSystem: WorkerFatigueSystem;
+  carryDecaySystem: CarryDecaySystem;
+  thiefSystem: ThiefSystem;
   checkoutSystem: CheckoutSystem;
   productionSystem: ProductionSystem;
   cashSystem: CashSystem;
@@ -85,6 +91,9 @@ export class Game implements SimulationContext {
 
     this.groundSurfaces = new GroundSurfaceSystem(this);
     this.ritualSystem = new RitualSystem(this);
+    this.workerFatigueSystem = new WorkerFatigueSystem(this);
+    this.carryDecaySystem = new CarryDecaySystem(this);
+    this.thiefSystem = new ThiefSystem(this);
     this.checkoutSystem = new CheckoutSystem(this);
     this.productionSystem = new ProductionSystem(this);
     this.cashSystem = new CashSystem(this);
@@ -221,6 +230,9 @@ export class Game implements SimulationContext {
 
   /** 发送带当前模拟时刻的业务事件，让表现层按真实发生时间播放动作。 */
   _emit(type: string, text: string, extra: Record<string, any> = {}) {
+    // 所有收取和支出都先核对背负批次年龄，同帧先花再拿也不会把旧金币变新。
+    this.carryDecaySystem?.observeEvent();
+
     this.onEvent({
       type,
       text,
@@ -272,6 +284,7 @@ export class Game implements SimulationContext {
     else this.playerInteractions.movePlayer(dt, input);
 
     this.groundSurfaces.update();
+    this.workerFatigueSystem.update(dt, controlsLocked);
 
     // 初始纸钞是独立碰撞入口，原玩家 Update 的锁控早退不应阻断其收取。
     this._updateInitialCash(dt);
@@ -300,6 +313,10 @@ export class Game implements SimulationContext {
     this.deliveryTaskSystem.updateObjective();
 
     if (this.levelDefinition.ritual) this.updateRitualObjective();
+
+    // 先处理小偷和可追回金币，再按实际背负年龄扣掉过期货物，账本始终只有一套。
+    this.thiefSystem.update(dt, controlsLocked);
+    this.carryDecaySystem.update(dt);
   }
 
   /** 视频关按真实库存和已完成投资给出一个目标，不套用普通店的番茄教学。 */

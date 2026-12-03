@@ -31,7 +31,7 @@ interface Pose {
   scale: number[];
 }
 interface Destination {
-  kind: 'actor' | 'stock' | 'cash' | 'pad';
+  kind: 'actor' | 'stock' | 'cash' | 'pad' | 'body';
   id: string;
   index: number;
   stockKey?: string;
@@ -53,6 +53,7 @@ export interface InteractionTransfer {
   destination: Destination;
   node: Node | null;
   progress: number;
+  goldCurrency?: boolean;
 }
 
 const MAX_TRANSFERS = 96;
@@ -85,6 +86,7 @@ export class InteractionTransferRenderer {
   private lastTime = 0;
   private lastState: any;
   private ownedNodes = new Set<Node>();
+  private wagePayments = new Set<string>();
   totalStarted = 0;
   totalCompleted = 0;
 
@@ -117,12 +119,21 @@ export class InteractionTransferRenderer {
         'initial-cash-collected',
         'coin-collected',
         'expansion-payment',
+        'worker-wage-payment',
       ].includes(event.type)
     )
       return;
 
+    const wage = event.type === 'worker-wage-payment';
+
+    if (wage) {
+      if (!event.paymentId || this.wagePayments.has(event.paymentId)) return;
+
+      this.wagePayments.add(event.paymentId);
+    }
+
     const kind: InteractionTransferKind =
-      event.type === 'expansion-payment'
+      event.type === 'expansion-payment' || wage
         ? 'payment'
         : event.type.endsWith('cash-collected') || event.type === 'coin-collected'
           ? 'cash'
@@ -130,7 +141,13 @@ export class InteractionTransferRenderer {
             ? 'input'
             : event.type;
 
-    const startedAt = Number.isFinite(event.time) ? event.time : this.lastTime;
+    const startedAt =
+      wage && Number.isFinite(event.startedAt)
+        ? event.startedAt
+        : Number.isFinite(event.time)
+          ? event.time
+          : this.lastTime;
+
     const videoCurrency = usesVideoPresentation(this.assets.datasetRoot);
     let from: Pose;
     let destination: Destination;
@@ -177,10 +194,10 @@ export class InteractionTransferRenderer {
         scale: [1, 1, 1],
       };
 
-      if (videoCurrency) {
+      if (videoCurrency || wage) {
         const actor = this.actors.actors.get('player');
         const coins = liveChildren(actor?.walletCoins);
-        const coin = coins[coins.length - 1];
+        const coin = coins[Math.min(coins.length - 1, event.sourceIndex ?? coins.length - 1)];
 
         if (valid(coin)) from = this.nodePose(coin);
         else if (actor)
@@ -190,44 +207,63 @@ export class InteractionTransferRenderer {
           );
       }
 
-      const pad = this.space.bindings?.getMarkerNode?.(event.to.id, event.to.kind);
-      let target = [event.to.x, (event.to.y || 0) - 1, -event.to.z];
+      if (wage) {
+        const worker = this.actors.actors.get(String(event.to.id));
 
-      jumpVector = [0, 8, 0];
+        const body = worker
+          ? this.actors.actorPoint(worker, [0, 3.25, 0])
+          : [event.to.x, (event.to.y || 0) + 3.25, -event.to.z];
 
-      if (videoCurrency) {
-        // 视频地贴只提供世界落点，不把作者缩放与旧纸钞的局部高抛叠进轨迹。
-        const origin = valid(pad) ? pad.worldPosition : null;
-
-        target = origin
-          ? [origin.x, origin.y + 0.25, origin.z]
-          : [event.to.x, (event.to.y || 0) + 0.25, -event.to.z];
+        destination = {
+          kind: 'body',
+          id: String(event.to.id),
+          index: 0,
+          snapshot: event.to,
+          fallback: { position: body, rotation: from.rotation.clone(), scale: [1, 1, 1] },
+        };
 
         jumpVector = [0, VIDEO_COIN_JUMP_HEIGHT, 0];
-      } else if (valid(pad)) {
-        const matrix = pad.worldMatrix;
-        const origin = Vec3.transformMat4(new Vec3(), new Vec3(), matrix);
-        const apex = Vec3.transformMat4(new Vec3(), new Vec3(0, 8, 0), matrix);
+        moveDuration = rotateDuration = duration = event.arrivalSeconds || 0.35;
+      } else {
+        const pad = this.space.bindings?.getMarkerNode?.(event.to.id, event.to.kind);
+        let target = [event.to.x, (event.to.y || 0) - 1, -event.to.z];
 
-        target = vector(
-          Vec3.transformMat4(
-            new Vec3(),
-            new Vec3(PAD_CASH_TARGET[0], PAD_CASH_TARGET[1], PAD_CASH_TARGET[2]),
-            matrix,
-          ),
-        );
+        jumpVector = [0, 8, 0];
 
-        jumpVector = [apex.x - origin.x, apex.y - origin.y, apex.z - origin.z];
+        if (videoCurrency) {
+          // 视频地贴只提供世界落点，不把作者缩放与旧纸钞的局部高抛叠进轨迹。
+          const origin = valid(pad) ? pad.worldPosition : null;
+
+          target = origin
+            ? [origin.x, origin.y + 0.25, origin.z]
+            : [event.to.x, (event.to.y || 0) + 0.25, -event.to.z];
+
+          jumpVector = [0, VIDEO_COIN_JUMP_HEIGHT, 0];
+        } else if (valid(pad)) {
+          const matrix = pad.worldMatrix;
+          const origin = Vec3.transformMat4(new Vec3(), new Vec3(), matrix);
+          const apex = Vec3.transformMat4(new Vec3(), new Vec3(0, 8, 0), matrix);
+
+          target = vector(
+            Vec3.transformMat4(
+              new Vec3(),
+              new Vec3(PAD_CASH_TARGET[0], PAD_CASH_TARGET[1], PAD_CASH_TARGET[2]),
+              matrix,
+            ),
+          );
+
+          jumpVector = [apex.x - origin.x, apex.y - origin.y, apex.z - origin.z];
+        }
+
+        destination = {
+          kind: 'pad',
+          id: event.to.id,
+          index: 0,
+          fallback: { position: target, rotation: from.rotation.clone(), scale: [1, 1, 1] },
+        };
+
+        moveDuration = rotateDuration = duration = INTERACTION_TIMING.payment;
       }
-
-      destination = {
-        kind: 'pad',
-        id: event.to.id,
-        index: 0,
-        fallback: { position: target, rotation: from.rotation.clone(), scale: [1, 1, 1] },
-      };
-
-      moveDuration = rotateDuration = duration = INTERACTION_TIMING.payment;
     } else if (kind === 'cash') {
       if (!event.from || !event.to) return;
 
@@ -388,6 +424,7 @@ export class InteractionTransferRenderer {
       destination,
       node: null,
       progress: 0,
+      goldCurrency: wage,
     });
 
     this.totalStarted++;
@@ -409,6 +446,13 @@ export class InteractionTransferRenderer {
   sync(state: any): void {
     this.lastTime = state.time;
     this.lastState = state;
+
+    for (const worker of state.workers || [])
+      for (const payment of worker.fatigue?.payments || []) {
+        if (payment.arrivesAt <= state.time) continue;
+
+        this.feedback({ ...payment, type: 'worker-wage-payment', to: payment.to || worker });
+      }
 
     for (let index = this.transfers.length - 1; index >= 0; index--) {
       const transfer = this.transfers[index];
@@ -433,7 +477,7 @@ export class InteractionTransferRenderer {
       )
         continue;
 
-      if (!transfer.node) transfer.node = this.acquire(transfer.product);
+      if (!transfer.node) transfer.node = this.acquire(transfer.product, transfer.goldCurrency);
 
       const progress = transferProgress(transfer.kind, elapsed, transfer.moveDuration);
 
@@ -596,6 +640,16 @@ export class InteractionTransferRenderer {
 
     const actor = this.actors.actors.get(destination.id);
 
+    if (destination.kind === 'body')
+      return {
+        pose: {
+          ...destination.fallback,
+          position: actor
+            ? this.actors.actorPoint(actor, [0, 3.25, 0])
+            : destination.fallback.position,
+        },
+      };
+
     if (destination.kind === 'cash' && usesVideoPresentation(this.assets.datasetRoot) && actor) {
       const index = destination.index;
       const node = liveChildren(actor.walletCoins)[index];
@@ -672,8 +726,8 @@ export class InteractionTransferRenderer {
   }
 
   /** 按产品复用飞行节点；总节点达到上限时先释放闲置池资源再创建所需外观。 */
-  private acquire(product: string): Node {
-    const pool = this.pools.get(product);
+  private acquire(product: string, goldCurrency = false): Node {
+    const pool = this.pools.get(goldCurrency ? 'wage-coin' : product);
     let node = pool?.pop();
 
     if (!node && this.ownedNodes.size >= MAX_TRANSFERS) {
@@ -689,7 +743,12 @@ export class InteractionTransferRenderer {
     }
 
     if (!node) {
-      node = product === 'cash' ? this.factory.accessory('cash') : this.factory.product(product);
+      node = goldCurrency
+        ? this.factory.currencyCoin()
+        : product === 'cash'
+          ? this.factory.accessory('cash')
+          : this.factory.product(product);
+
       this.ownedNodes.add(node);
     }
 
@@ -704,9 +763,10 @@ export class InteractionTransferRenderer {
   private retire(transfer: InteractionTransfer): void {
     if (valid(transfer.node)) {
       transfer.node.active = false;
-      let pool = this.pools.get(transfer.product);
+      const poolKey = transfer.goldCurrency ? 'wage-coin' : transfer.product;
+      let pool = this.pools.get(poolKey);
 
-      if (!pool) this.pools.set(transfer.product, (pool = []));
+      if (!pool) this.pools.set(poolKey, (pool = []));
 
       if (pool.length < MAX_TRANSFERS) pool.push(transfer.node);
       else transfer.node.destroy();
@@ -725,6 +785,7 @@ export class InteractionTransferRenderer {
     for (const transfer of this.transfers) this.retire(transfer);
 
     this.transfers.length = 0;
+    this.wagePayments.clear();
   }
 
   /** 回收在途交接并销毁全部池节点，释放场景持有的飞行物资源与索引。 */

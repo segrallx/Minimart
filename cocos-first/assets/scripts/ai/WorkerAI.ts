@@ -35,6 +35,8 @@ export class WorkerAI {
     const game = this.game;
     const targetStations = worker.targetStations ?? worker.stations;
 
+    if (game.workerFatigueSystem?.isResting(worker)) return null;
+
     if (worker.role === 'cashier') return null;
 
     // 每次行程只搬一种商品，并以员工搬运容量为采集上限。
@@ -165,6 +167,14 @@ export class WorkerAI {
     const game = this.game;
 
     for (const worker of game.state.workers) {
+      if (game.workerFatigueSystem?.isResting(worker)) {
+        worker.path = [];
+        worker.target = null;
+        worker.moving = false;
+        worker.working = false;
+        continue;
+      }
+
       worker.clock = (worker.clock || 0) + dt;
       worker.moving = false;
       worker.working = false;
@@ -207,7 +217,10 @@ export class WorkerAI {
 
         worker.working = !!cashier.checkout || !!game._cashierReady(cashier);
 
-        if (worker.working && !cashier.checkout) game._pay(cashier);
+        if (worker.working && !cashier.checkout) {
+          if (game.workerFatigueSystem?.definition) game.checkoutSystem.pay(cashier, worker.id);
+          else game._pay(cashier);
+        }
 
         continue;
       }
@@ -281,6 +294,7 @@ export class WorkerAI {
     }
 
     if (source?.stock > 0) {
+      game.workerFatigueSystem?.beginCycle(worker);
       source.stock--;
       worker.inventory.push(task.product);
       worker.delivery = { id: destination.id, point: task.delivery };
@@ -357,12 +371,6 @@ export class WorkerAI {
 
       worker.services[service] = (worker.services[service] || 0) + 1;
       worker.inventory.shift();
-
-      game._emit('stock', `${worker.name}送达`, {
-        from: worker,
-        to: destination,
-        product,
-      });
     }
 
     // 员工行走期间玩家可能填满目的地；保留余货等待空位，禁止直接塞入加工产出。
@@ -372,6 +380,16 @@ export class WorkerAI {
       worker.target = null;
       worker.path = [];
       worker.pauseRemaining = game.config.workerJobPause;
+
+      if (delivered) game.workerFatigueSystem?.recordCycle(worker);
     }
+
+    // 完成最后一件时先计入整趟工作再通知表现，事件内存档不会遗失第五轮停工。
+    if (delivered)
+      game._emit('stock', `${worker.name}送达`, {
+        from: worker,
+        to: destination,
+        product,
+      });
   }
 }

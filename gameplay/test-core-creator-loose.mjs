@@ -249,3 +249,142 @@ test(
     }
   },
 );
+
+test(
+  'Creator loose ES5 thief finds actual cash through Map entries and steals after walking in',
+  /** Creator将迭代器展开假定为数组，真实转译后仍必须选中钱堆并从门口走去逐枚偷取。 */
+  () => {
+    const definition = JSON.parse(
+      readFileSync(
+        new URL(
+          '../cocos-first/assets/resources/mm/unity-egypt1201-video/level-definition.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    );
+
+    definition.workerFatigue = false;
+    definition.carryDecay = false;
+
+    definition.thief = {
+      spawnPoint: { x: 16, y: 0, z: 40 },
+      entryPoint: { x: 16, y: 0, z: 36 },
+      firstSpawnSeconds: 0,
+      wanderSeconds: 60,
+      patrolBounds: { minX: 0, maxX: 72, minZ: 0, maxZ: 40 },
+    };
+
+    const game = new Game({ levelDefinition: definition });
+
+    game.state.unlockedStages.push('build-142');
+    game.state.stage = game.state.unlockedStages.length;
+    game.state.hired.push('worker-4');
+    Object.assign(game.state.player, { x: -60, y: 0, z: -30 });
+    game._spawnCash(25, game.station('u145'));
+
+    for (const coin of game.state.cashPickups) coin.age = 1;
+
+    game.update(0.05);
+    assert.equal(game.state.thief.spawned, 1, 'MapIterator不能被编译成一个假数组元素');
+    assert.equal(game.state.thieves[0].phase, 'enter');
+    assert.equal(game.state.thieves[0].money, 0);
+
+    for (let frame = 0; frame < 600 && game.state.thieves[0]?.money < 20; frame++)
+      game.update(0.05);
+
+    assert.equal(game.state.thieves[0].money, 20);
+    assert.equal(game.state.thief.stolen, 20);
+    assert.equal(game.state.cashPickups.length, 5);
+    assert.equal(game.state.money, 0);
+  },
+);
+
+test(
+  'Creator loose ES5 thief walks to selected second cashier instead of fixed altar fallback',
+  /** 实际生产转译也要按更富柜台自己的现金站位走路，不能在旧祭台远程改另一现金数组。 */
+  () => {
+    const definition = JSON.parse(
+      readFileSync(
+        new URL(
+          '../cocos-first/assets/resources/mm/unity-egypt1201-video/level-definition.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    );
+
+    definition.workerFatigue = false;
+    definition.carryDecay = false;
+
+    definition.thief = {
+      spawnPoint: { x: 16, y: 0, z: 40 },
+      entryPoint: { x: 16, y: 0, z: 36 },
+      stealPoint: { x: 60, y: 0, z: 13 },
+      firstSpawnSeconds: 0,
+      wanderSeconds: 60,
+      patrolBounds: { minX: 0, maxX: 72, minZ: 0, maxZ: 40 },
+    };
+
+    const second = structuredClone(
+      definition.stations.find(
+        /** 添加另一个明确世界位置的真实柜台，不靠一个station重复改ID伪造多目标。 */
+        (station) => station.id === 'u145',
+      ),
+    );
+
+    Object.assign(second, {
+      id: 'second-cashier',
+      x: 5,
+      y: 0,
+      z: 12,
+      usePoint: { x: 5, y: 0, z: 4 },
+      cashPoint: { x: 5, y: 0, z: 3 },
+      cashApproachPoint: { x: 5, y: 0, z: 3 },
+      navigationObstacles: [],
+      platformHeight: 0,
+      cashOutputSlots: [{ id: 'second-cash', x: 5, y: 0.2, z: 3 }],
+    });
+
+    definition.stations.push(second);
+    const events = [];
+
+    const game = new Game({
+      levelDefinition: definition,
+      /** 保留完整转译后事件的实际角色位置，以区分真走路和远程偷币。 */
+      onEvent: (event) => events.push(event),
+    });
+
+    game.state.unlockedStages.push('build-142');
+    game.state.stage = game.state.unlockedStages.length;
+    game.state.hired.push('worker-4');
+    Object.assign(game.state.player, { x: -60, y: 0, z: -30 });
+    game._spawnCash(5, game.station('u145'));
+    game._spawnCash(25, game.station('second-cashier'));
+
+    for (const coin of game.state.cashPickups) coin.age = 1;
+
+    for (let frame = 0; frame < 600 && (game.state.thieves?.[0]?.money || 0) < 20; frame++)
+      game.update(0.05);
+
+    assert.equal(game.state.thieves[0].cashierId, 'second-cashier');
+    assert.equal(game.state.thieves[0].money, 20);
+
+    const steals = events.filter(
+      /** 正式盗取事件是转译后行为证据，不只检查目标配置字段。 */
+      (event) => event.type === 'thief-steal',
+    );
+
+    assert.equal(steals.length, 20);
+
+    for (const event of steals) assert(Math.hypot(event.to.x - 5, event.to.z - 3) <= 0.6);
+
+    assert.equal(
+      game.state.cashPickups.filter(
+        /** 旧祭台五枚真实现金必须保留。 */
+        (coin) => coin.cashierId === 'u145',
+      ).length,
+      5,
+    );
+  },
+);

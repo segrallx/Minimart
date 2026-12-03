@@ -26,7 +26,7 @@
         "__id__": 8
       },
       {
-        "__id__": 4210
+        "__id__": 4216
       }
     ],
     "_active": true,
@@ -61,7 +61,7 @@
     },
     "autoReleaseAssets": false,
     "_globals": {
-      "__id__": 4213
+      "__id__": 4219
     },
     "_id": "47fc49fd-c89c-4ddb-8d07-a415f1a7395e"
   },
@@ -289,7 +289,7 @@
     "_active": true,
     "_components": [
       {
-        "__id__": 4209
+        "__id__": 4215
       }
     ],
     "_prefab": null,
@@ -360,12 +360,15 @@
       },
       {
         "__id__": 4206
+      },
+      {
+        "__id__": 4208
       }
     ],
     "_active": true,
     "_components": [
       {
-        "__id__": 4208
+        "__id__": 4214
       }
     ],
     "_prefab": null,
@@ -146809,6 +146812,288 @@
     "_id": "45UPPu8ixLco/EEzQ8WsP+"
   },
   {
+    "__type__": "cc.Node",
+    "_name": "12 员工工资、背负衰减与门口小偷",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "_parent": {
+      "__id__": 9
+    },
+    "_children": [
+      {
+        "__id__": 4209
+      },
+      {
+        "__id__": 4210
+      },
+      {
+        "__id__": 4211
+      },
+      {
+        "__id__": 4212
+      }
+    ],
+    "_active": true,
+    "_components": [
+      {
+        "__id__": 4213
+      }
+    ],
+    "_prefab": null,
+    "_lpos": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_lrot": {
+      "__type__": "cc.Quat",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 1
+    },
+    "_lscale": {
+      "__type__": "cc.Vec3",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "_mobility": 0,
+    "_layer": 1073741824,
+    "_euler": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_id": "a2U5FOaE9MvL3nD/13zN3M"
+  },
+  {
+    "__type__": "cc.Node",
+    "_name": "01 小偷门口出生点 · 只从门内进入",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "_parent": {
+      "__id__": 4208
+    },
+    "_children": [],
+    "_active": true,
+    "_components": [],
+    "_prefab": null,
+    "_lpos": {
+      "__type__": "cc.Vec3",
+      "x": 16,
+      "y": 0,
+      "z": -40
+    },
+    "_lrot": {
+      "__type__": "cc.Quat",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 1
+    },
+    "_lscale": {
+      "__type__": "cc.Vec3",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "_mobility": 0,
+    "_layer": 1073741824,
+    "_euler": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_id": "e3SQBFXXBEu7b7xOCW+2Db"
+  },
+  {
+    "__type__": "cc.Node",
+    "_name": "02 小偷沿门进入院内点",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "_parent": {
+      "__id__": 4208
+    },
+    "_children": [],
+    "_active": true,
+    "_components": [],
+    "_prefab": null,
+    "_lpos": {
+      "__type__": "cc.Vec3",
+      "x": 16,
+      "y": 0,
+      "z": -36
+    },
+    "_lrot": {
+      "__type__": "cc.Quat",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 1
+    },
+    "_lscale": {
+      "__type__": "cc.Vec3",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "_mobility": 0,
+    "_layer": 1073741824,
+    "_euler": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_id": "969uhVcGpDc7hqVcJkN7Jx"
+  },
+  {
+    "__type__": "cc.Node",
+    "_name": "03 巡游与逃跑范围 · 最小角",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "_parent": {
+      "__id__": 4208
+    },
+    "_children": [],
+    "_active": true,
+    "_components": [],
+    "_prefab": null,
+    "_lpos": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 2
+    },
+    "_lrot": {
+      "__type__": "cc.Quat",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 1
+    },
+    "_lscale": {
+      "__type__": "cc.Vec3",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "_mobility": 0,
+    "_layer": 1073741824,
+    "_euler": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_id": "0cKqw6PUNBnoW8gYrjWHtb"
+  },
+  {
+    "__type__": "cc.Node",
+    "_name": "04 巡游与逃跑范围 · 最大角",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "_parent": {
+      "__id__": 4208
+    },
+    "_children": [],
+    "_active": true,
+    "_components": [],
+    "_prefab": null,
+    "_lpos": {
+      "__type__": "cc.Vec3",
+      "x": 70,
+      "y": 0,
+      "z": -35
+    },
+    "_lrot": {
+      "__type__": "cc.Quat",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 1
+    },
+    "_lscale": {
+      "__type__": "cc.Vec3",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "_mobility": 0,
+    "_layer": 1073741824,
+    "_euler": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_id": "31ATs2fc9KoZi02VPcfy/l"
+  },
+  {
+    "__type__": "d22917IbvtHmoijncBgUHlI",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 4208
+    },
+    "_enabled": true,
+    "__prefab": null,
+    "workerFatigueEnabled": true,
+    "workerCyclesPerPayment": 5,
+    "workerWage": 20,
+    "workerPayRadius": 3,
+    "workerSpeechRadius": 6,
+    "workerPayInterval": 0.1,
+    "workerPayDwell": 0.45,
+    "workerArrivalSeconds": 0.35,
+    "workerSpeechCooldown": 4,
+    "workerSpeechDuration": 1.8,
+    "carryDecayEnabled": true,
+    "carryHoldSeconds": 30,
+    "carryWarningSeconds": 3,
+    "carryDropInterval": 1.5,
+    "carryDropLifetime": 1.2,
+    "thiefEnabled": true,
+    "thiefSpawnPoint": {
+      "__id__": 4209
+    },
+    "thiefEntryPoint": {
+      "__id__": 4210
+    },
+    "thiefStealPoint": {
+      "__id__": 2038
+    },
+    "thiefPatrolMin": {
+      "__id__": 4211
+    },
+    "thiefPatrolMax": {
+      "__id__": 4212
+    },
+    "thiefFirstSpawnSeconds": 55,
+    "thiefRespawnMinSeconds": 45,
+    "thiefRespawnMaxSeconds": 65,
+    "thiefMaxLoot": 20,
+    "thiefStealInterval": 0.12,
+    "thiefWanderSeconds": 12,
+    "thiefSurpriseSeconds": 0.4,
+    "thiefFleeSeconds": 10,
+    "thiefNoticeRadius": 6,
+    "thiefCatchRadius": 1.8,
+    "thiefDropInterval": 0.8,
+    "thiefPickupRadius": 3,
+    "thiefPickupInterval": 0.1,
+    "thiefWalkSpeed": 10,
+    "thiefFleeSpeed": 0,
+    "thiefRequiredStageId": "build-142",
+    "thiefRequiredJobId": "worker-4",
+    "_id": "32lxsH3+FKq45nol/9sWx3"
+  },
+  {
     "__type__": "1b31fhGIglOz5jU2wFBbsK7",
     "_name": "",
     "_objFlags": 0,
@@ -147689,7 +147974,6 @@
     "__type__": "b9127RQSG5FY48TVVJoE+mH",
     "_name": "",
     "_objFlags": 0,
-    "__editorExtras__": {},
     "node": {
       "__id__": 8
     },
@@ -147709,7 +147993,7 @@
     "_active": true,
     "_components": [
       {
-        "__id__": 4211
+        "__id__": 4217
       }
     ],
     "_prefab": null,
@@ -147748,7 +148032,7 @@
     "_objFlags": 0,
     "__editorExtras__": {},
     "node": {
-      "__id__": 4210
+      "__id__": 4216
     },
     "_enabled": true,
     "__prefab": null,
@@ -147762,7 +148046,7 @@
     "_useColorTemperature": false,
     "_colorTemperature": 6550,
     "_staticSettings": {
-      "__id__": 4212
+      "__id__": 4218
     },
     "_visibility": -325058561,
     "_illuminanceHDR": 65000,
@@ -147796,28 +148080,28 @@
   {
     "__type__": "cc.SceneGlobals",
     "ambient": {
-      "__id__": 4214
-    },
-    "shadows": {
-      "__id__": 4215
-    },
-    "_skybox": {
-      "__id__": 4216
-    },
-    "fog": {
-      "__id__": 4217
-    },
-    "octree": {
-      "__id__": 4218
-    },
-    "skin": {
-      "__id__": 4219
-    },
-    "lightProbeInfo": {
       "__id__": 4220
     },
-    "postSettings": {
+    "shadows": {
       "__id__": 4221
+    },
+    "_skybox": {
+      "__id__": 4222
+    },
+    "fog": {
+      "__id__": 4223
+    },
+    "octree": {
+      "__id__": 4224
+    },
+    "skin": {
+      "__id__": 4225
+    },
+    "lightProbeInfo": {
+      "__id__": 4226
+    },
+    "postSettings": {
+      "__id__": 4227
     },
     "bakedWithStationaryMainLight": false,
     "bakedWithHighpLightmap": false

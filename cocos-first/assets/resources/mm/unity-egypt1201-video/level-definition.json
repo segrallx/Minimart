@@ -4474,5 +4474,61 @@
         "z": 39
       }
     ]
+  },
+  "carryDecay": {
+    "dropInterval": 1.5,
+    "dropLifetime": 1.2,
+    "holdSeconds": 30,
+    "warningSeconds": 3
+  },
+  "thief": {
+    "catchRadius": 1.8,
+    "dropInterval": 0.8,
+    "entryPoint": {
+      "x": 16,
+      "y": 0,
+      "z": 36
+    },
+    "firstSpawnSeconds": 55,
+    "fleeSeconds": 10,
+    "maxLoot": 20,
+    "noticeRadius": 6,
+    "patrolBounds": {
+      "maxX": 70,
+      "maxZ": 35,
+      "minX": 0,
+      "minZ": -2
+    },
+    "pickupInterval": 0.1,
+    "pickupRadius": 3,
+    "requiredJobId": "worker-4",
+    "requiredStageId": "build-142",
+    "respawnMaxSeconds": 65,
+    "respawnMinSeconds": 45,
+    "spawnPoint": {
+      "x": 16,
+      "y": 0,
+      "z": 40
+    },
+    "stealInterval": 0.12,
+    "stealPoint": {
+      "x": 60,
+      "y": 0,
+      "z": 13
+    },
+    "surpriseSeconds": 0.4,
+    "walkSpeed": 10,
+    "wanderSeconds": 12
+  },
+  "workerFatigue": {
+    "arrivalSeconds": 0.35,
+    "cyclesPerPayment": 5,
+    "payDwell": 0.45,
+    "payInterval": 0.1,
+    "payRadius": 3,
+    "speechCooldown": 4,
+    "speechDuration": 1.8,
+    "speechRadius": 6,
+    "wage": 20
   }
 }

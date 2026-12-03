@@ -1,5 +1,8 @@
 # 木乃伊广告独立关
 
+新增员工工资、背负超时掉落和门口小偷见[玩法风险机制](GAMEPLAY_HAZARDS.md)。
+下文复核时点与无限自动经营结论保留为f010a09之前的历史基线；新增疲劳后员工须定期付薪。
+
 本轮先按用户要求将复核检查点合入main，再拆出第二章工作区；第一段继续追加尸体配送。
 检查点边界见[复核检查点](CHECKPOINT_EGYPT_VIDEO_REVIEW.md)，本轮验收证据见
 [review/verification.json](fidelity-audit/egypt-video/review/verification.json)。文末上一版时点与截图保留为历史记录。

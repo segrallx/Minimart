@@ -1,5 +1,6 @@
 import type { VideoCourtyardAuthoring } from './authoring/VideoCourtyardAuthoring';
 import { RitualRenderer } from './rendering/RitualRenderer';
+import { CarryDecayRenderer } from './rendering/CarryDecayRenderer';
 import { Node, Mesh, Material, Mat4 } from 'cc';
 import { RenderAssets } from './rendering/RenderAssets';
 import { RenderSpace } from './rendering/RenderSpace';
@@ -36,6 +37,7 @@ export class SceneView {
   readonly cashierZones: CashierZoneRenderer;
   readonly crops: CropCutRenderer;
   readonly ritual: RitualRenderer;
+  readonly carryDecayRenderer: CarryDecayRenderer;
   readonly courtyard: VideoCourtyardAuthoring | null;
   readonly puffRenderer: PuffRenderer;
   readonly interactionRenderer: InteractionTransferRenderer;
@@ -91,6 +93,13 @@ export class SceneView {
       this.actorRenderer,
       this.stockRenderer,
     );
+
+    this.carryDecayRenderer = new CarryDecayRenderer(
+      this.assets,
+      this.space,
+      this.factory,
+      this.actorRenderer,
+    );
   }
 
   /** 先载入静态世界资源，再绑定编辑器场景节点。 */
@@ -128,7 +137,8 @@ export class SceneView {
     this.staticRenderer.sync(state, game, renderDt ?? dt);
     this.crops.sync(state);
     this.stockRenderer.sync(state);
-    this.actorRenderer.sync(state, dt);
+    this.actorRenderer.sync(state, dt, game.carryDecaySystem?.warning);
+    this.carryDecayRenderer.sync(state);
     this.interactionRenderer.sync(state);
     this.checkoutRenderer.sync(state);
     this.ritual.sync(state, game);
@@ -145,6 +155,8 @@ export class SceneView {
 
   /** 把模拟交互事件分发给烟雾与转移表现，提交任务只复用飞行动画而不创建库存。 */
   feedback(event: any): void {
+    this.carryDecayRenderer.feedback(event);
+
     if (event.type === 'delivery-task-progress') {
       const transfer = {
         ...event,
@@ -419,6 +431,7 @@ export class SceneView {
     this.interactionRenderer.destroy();
     this.checkoutRenderer.destroy();
     this.cashRenderer.destroy();
+    this.carryDecayRenderer.destroy();
     this.actorRenderer.destroy();
     this.propRenderer.destroy();
     this.stockRenderer.destroy();

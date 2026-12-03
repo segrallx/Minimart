@@ -16,9 +16,9 @@ export const VIDEO_COIN_ICON =
     ].join(''),
   );
 
-/** 仅稳定资源根完全匹配时使用视频关独立表现。 */
+/** 视频关及其后续派生章节共用金币和背负表现，旧1201与普通店保持原样。 */
 export function usesVideoPresentation(datasetRoot?: string): boolean {
-  return datasetRoot === VIDEO_DATASET_ROOT;
+  return datasetRoot === VIDEO_DATASET_ROOT || !!datasetRoot?.startsWith(VIDEO_DATASET_ROOT + '-');
 }
 
 /** 视频金币仅跳起短弧，世界Y不继承旧纸钞八单位高抛或地贴缩放。 */

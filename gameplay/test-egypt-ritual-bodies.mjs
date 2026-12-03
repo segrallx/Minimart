@@ -16,6 +16,11 @@ const source = JSON.parse(
 /** 夹具只明确初始布库存和操作员位置，尸体必须由正式配送系统到达，不在更新中补库存。 */
 function fixture({ initial = 2, stock = 0, preloaded = true, operator = false, cap = true } = {}) {
   const definition = structuredClone(source);
+
+  // 本夹具隔离尸体或金币容量状态机；新增风险组合由正式三系统浏览器验收覆盖。
+  definition.workerFatigue = false;
+  definition.carryDecay = false;
+  definition.thief = false;
   const events = [];
 
   definition.ritual.bodySupply = { capacity: 3, initial };

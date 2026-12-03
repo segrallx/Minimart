@@ -63,6 +63,8 @@ test('二十金币背柱随真实付款减少且不占棉花槽位', () => {
 /** 独立入口和图标不修改旧1201或普通店的货币表现。 */
 test('只有视频资源根启用金币与背负表现', () => {
   assert(usesVideoPresentation('mm/unity-egypt1201-video'));
+  assert(usesVideoPresentation('mm/unity-egypt1201-video-chapter2'));
+  assert(!usesVideoPresentation('mm/unity-egypt1201-videographer'));
   assert(!usesVideoPresentation('mm/unity-egypt1201'));
   assert(!usesVideoPresentation('mm'));
   assert(VIDEO_COIN_ICON.startsWith('data:image/svg+xml'));
