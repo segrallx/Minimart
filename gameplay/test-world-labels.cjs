@@ -85,6 +85,7 @@ class El {
 
   /** 统计图片地址写入，检测每帧重复设置相同图标的问题。 */
   set src(v) {
+    assert(v, '图片src不能写空字符串，否则浏览器可能请求当前HTML作为图片');
     srcWrites++;
     this._src = v;
   }
@@ -92,6 +93,11 @@ class El {
   /** 返回当前图片地址，供图标切换断言读取。 */
   get src() {
     return this._src;
+  }
+
+  /** 移除图片地址不触发src赋值，模拟浏览器不再请求当前文档的语义。 */
+  removeAttribute(name) {
+    if (name === 'src') delete this._src;
   }
 }
 
@@ -861,6 +867,34 @@ assert.equal(takeawayEntry.text.nodeValue, '逃单');
 assert.equal(takeawayEntry.el.style.color, '#a33325');
 assert.notEqual(takeawayEntry.icon.src, 'smile');
 assert.notEqual(takeawayEntry.icon.src, 'angry');
+
+const missingIconCustomer = {
+  id: 'missing-icon',
+  x: 1,
+  z: 1,
+  phase: 'shop',
+  currentProduct: 'tomato',
+};
+
+m.simulation.state.customers.push(missingIconCustomer);
+m.lateUpdate();
+const missingIconEntry = m.labelNodes.get('customer:missing-icon');
+
+assert.equal(missingIconEntry.icon.src, 'tomato');
+assert.equal(missingIconEntry.icon.hidden, false);
+const beforeMissingSource = srcWrites;
+
+missingIconCustomer.currentProduct = 'missing-product';
+m.lateUpdate();
+assert.equal(missingIconEntry.icon.src, undefined, '无图标时移除src，不能写空src请求当前页面');
+assert.equal(missingIconEntry.icon.hidden, true);
+assert.equal(srcWrites, beforeMissingSource, '移除属性不应产生任何图片地址赋值');
+m.lateUpdate();
+assert.equal(srcWrites, beforeMissingSource, '无图标连续帧不重复写图片地址');
+missingIconCustomer.currentProduct = 'milk';
+m.lateUpdate();
+assert.equal(missingIconEntry.icon.src, 'milk');
+assert.equal(missingIconEntry.icon.hidden, false, '资源恢复后同一图片节点重新显示');
 
 m.clearLabels();
 assert.equal(m.labelNodes.size, 0);

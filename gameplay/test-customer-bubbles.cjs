@@ -14,6 +14,7 @@ class Element {
     this.tag = tag;
     this.children = [];
     this.dataset = {};
+    this.hidden = false;
 
     this.style = new Proxy(
       { cssText: '' },
@@ -41,6 +42,22 @@ class Element {
     this.children.splice(this.children.indexOf(before), 0, child);
 
     return child;
+  }
+
+  /** 空src会触发错误图片请求，测试在赋值边界直接拒绝此回归。 */
+  set src(value) {
+    assert(value, '气泡图片不得写入空src');
+    this._src = value;
+  }
+
+  /** 返回图片当前地址，用于核对有图和缺图分支。 */
+  get src() {
+    return this._src;
+  }
+
+  /** 删除src属性保持图片未请求状态，不把空值当作新的URL。 */
+  removeAttribute(name) {
+    if (name === 'src') delete this._src;
   }
 }
 
@@ -96,6 +113,7 @@ const entry = { el, icon, text, tail, bar };
 
 exported.createCustomerBubble(entry, resources['customer-circle']);
 assert.equal(el.children[0].src, resources['customer-circle']);
+assert.equal(el.children[0].hidden, false);
 assert.equal(el.children[1], line);
 assert.equal(entry.icon, icon);
 assert.equal(entry.text, text);
@@ -125,4 +143,16 @@ for (let frame = 0; frame < 600; frame++) exported.syncCustomerBubble(entry, tru
 
 assert.equal(writes, 0);
 assert.equal(allocations, afterCreate);
+const missingEl = new Element('div');
+const missingLine = new Element('div');
+
+missingEl.appendChild(missingLine);
+
+exported.createCustomerBubble(
+  { el: missingEl, icon: new Element('img'), text: { nodeValue: '0/1' } },
+  '',
+);
+
+assert.equal(missingEl.children[0].src, undefined, '缺少背景资源时不生成当前HTML图片请求');
+assert.equal(missingEl.children[0].hidden, true);
 console.log('PASS original-circle Sprite, vertical content, two thought dots, 1200 stable frames');

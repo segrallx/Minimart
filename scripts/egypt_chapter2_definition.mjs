@@ -149,7 +149,7 @@ export function appendRestaurantDefinition(definition) {
     width: 8.4,
     depth: 3.5,
     capacity: 4,
-    recipe: { tomato: 1, egg: 1 },
+    recipe: { tomato: 4, egg: 4 },
     inputs: { tomato: 0, egg: 0 },
     inputCapacity: 24,
     duration: 12,

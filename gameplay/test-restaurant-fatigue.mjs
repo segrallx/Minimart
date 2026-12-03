@@ -220,6 +220,118 @@ function payWage(game, worker) {
   game.teleport(65, -55);
 }
 
+/** 四加四配方须同时满足，缺任何一件都不能开单或预扣另一侧原料。 */
+test('四番茄四鸡蛋必须齐备才开单且每份仅扣一次', () => {
+  const { game } = fixture();
+  const kitchen = game.station('fatigue-kitchen');
+
+  kitchen.recipe = { tomato: 4, egg: 4 };
+  kitchen.inputs = { tomato: 3, egg: 4 };
+  const worker = hire(game, 'chef');
+
+  for (let frame = 0; frame < 100; frame++) game.update(0.05);
+
+  assert.equal(kitchen.stock, 0);
+  assert.equal(kitchen.processing, false);
+  assert.deepEqual(kitchen.inputs, { tomato: 3, egg: 4 });
+  kitchen.inputs = { tomato: 4, egg: 3 };
+
+  for (let frame = 0; frame < 100; frame++) game.update(0.05);
+
+  assert.equal(kitchen.stock, 0);
+  assert.deepEqual(kitchen.inputs, { tomato: 4, egg: 3 });
+  kitchen.inputs = { tomato: 4, egg: 4 };
+  until(game, /** 真实开工的同一帧应同时扣掉两侧四件。 */ () => kitchen.processing);
+  assert.deepEqual(kitchen.inputs, { tomato: 0, egg: 0 });
+  until(game, /** 原料已扣后仍需完成工作时长，不能提前产菜。 */ () => kitchen.stock === 1);
+  assert.deepEqual(kitchen.inputs, { tomato: 0, egg: 0 });
+  assert.equal(worker.fatigue.totalCycles, 1);
+});
+
+/** 正式四件配方的原料工只带四颗番茄，并在最后一颗入厨后才完成整批疲劳循环。 */
+test('四件配方原料工真实挥割四颗一趟且不超采，最后一件交货才计轮次', () => {
+  const { game } = fixture();
+  const kitchen = game.station('fatigue-kitchen');
+  const field = game.station('fatigue-tomato');
+
+  kitchen.recipe = { tomato: 4, egg: 4 };
+  field.capacity = field.stock = 5;
+
+  field.cropPatches.push(
+    { id: 'tomato-d', x: 35, z: 21, readyAt: 0 },
+    { id: 'tomato-e', x: 35, z: 19, readyAt: 0 },
+  );
+
+  const worker = hire(game, 'porter');
+  const picked = [];
+  const inputs = [];
+
+  game.onEvent = /** 逐件记录真实挥割与投料，不修改员工位置、背包或轮次。 */ (event) => {
+    if (event.type === 'pickup' && event.to?.id === worker.id) picked.push(event.product);
+
+    if (event.type === 'input' && event.from?.id === worker.id)
+      inputs.push({ remaining: worker.inventory.length, cycles: worker.fatigue.totalCycles });
+  };
+
+  until(
+    game,
+    /** 第一趟四件必须全部真实送到厨房后才记一轮。 */ () => worker.fatigue?.totalCycles === 1,
+  );
+
+  assert.equal(worker.capacity, 4);
+  assert.deepEqual(picked, ['tomato', 'tomato', 'tomato', 'tomato']);
+  assert.equal(kitchen.inputs.tomato, 4);
+  assert.deepEqual(worker.inventory, []);
+
+  assert.deepEqual(
+    inputs.map(/** 按交货顺序检查整批边界。 */ (entry) => entry.remaining),
+    [3, 2, 1, 0],
+  );
+
+  assert(
+    inputs.every(
+      /** input回调发生时整批尚未收尾，不能提前计循环。 */ (entry) => entry.cycles === 0,
+    ),
+  );
+});
+
+/** 不足四片时可交半批，厨房剩三格时只割三颗，避免卡住或超出实际输入容量。 */
+test('四件配方半批和厨房余量不足时仍真实交货且保持数量守恒', () => {
+  for (const [initialTomato, available, expected] of [
+    [0, 2, 2],
+    [27, 5, 3],
+  ]) {
+    const { game } = fixture();
+    const kitchen = game.station('fatigue-kitchen');
+    const field = game.station('fatigue-tomato');
+
+    kitchen.recipe = { tomato: 4, egg: 4 };
+    kitchen.inputs = { tomato: initialTomato, egg: 30 };
+    field.capacity = field.stock = available;
+
+    field.cropPatches = Array.from(
+      { length: available },
+      /** 成熟片聚在同一挥割范围，仅改变有限起始产物，不绕过正式采收。 */ (_, index) => ({
+        id: `partial-tomato-${index}`,
+        x: 34 + index * 0.4,
+        z: 20,
+        readyAt: 0,
+      }),
+    );
+
+    const worker = hire(game, 'porter');
+
+    until(
+      game,
+      /** 两种有限库存边界都必须最终完整交完已有一批。 */ () => worker.fatigue?.totalCycles === 1,
+    );
+
+    assert.equal(kitchen.inputs.tomato, initialTomato + expected);
+    assert.deepEqual(worker.inventory, []);
+    assert.equal(game.state.stats.harvested, expected);
+  }
+});
+
 /** 厨师五份真实双料成品完成才休息，二十工资到账后再做第六份。 */
 test('chef五份真菜停工，20金币到账后继续制作', () => {
   const { game } = fixture();

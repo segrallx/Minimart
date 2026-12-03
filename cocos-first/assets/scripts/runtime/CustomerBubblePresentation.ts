@@ -38,7 +38,12 @@ export function createCustomerBubble(entry: CustomerBubbleEntry, circleSource: s
 
   background.alt = '';
   background.draggable = false;
-  background.src = circleSource || '';
+
+  // 缺少圆形资源时不赋空src，避免把当前文档当作背景图片请求。
+  if (circleSource) background.src = circleSource;
+  else background.removeAttribute('src');
+
+  background.hidden = !circleSource;
 
   background.style.cssText = [
     'position:absolute;inset:0;width:100%;height:100%;opacity:.702;',

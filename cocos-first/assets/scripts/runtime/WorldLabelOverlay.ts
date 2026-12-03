@@ -625,7 +625,11 @@ export function syncWorldLabels(host: WorldLabelHost): void {
               : host.uiIcons[label.product] || '');
 
     if (entry.src !== src && label.kind !== 'max') {
-      entry.icon.src = src || '';
+      // 空src可能被浏览器解析为当前HTML，缺少图标时移除属性并隐藏，避免错误图片请求。
+      if (src) entry.icon.src = src;
+      else entry.icon.removeAttribute('src');
+
+      entry.icon.hidden = !src || label.kind === 'thief-alert';
       entry.src = src;
     }
 

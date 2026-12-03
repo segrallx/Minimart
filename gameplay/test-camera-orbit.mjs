@@ -3,6 +3,7 @@ import test from 'node:test';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
+import { projectGroundRay } from '../cocos-first/assets/scripts/simulation/GroundSurfaceSystem.ts';
 
 const require = createRequire(import.meta.url);
 const ts = require('../node_modules/typescript');
@@ -105,6 +106,7 @@ class Vec3 {
 const { CameraRig, responsiveOrthoHeight } = load('CameraRig', {
   './CameraOrbit': orbitMath,
   './CameraOverview': overviewMath,
+  '../simulation/GroundSurfaceSystem': { projectGroundRay },
   cc: {
     Vec3,
     Camera: {
@@ -141,6 +143,47 @@ function fixture(base = downQuaternion(45), offset = { x: 0, y: 100, z: 100 }, c
 
   return { camera, rig: new CameraRig(null, { x: 0, z: 0 }, camera) };
 }
+
+/** 真实相机入口按画布物理像素生成射线，再将作者台面传给同一纯投影计算。 */
+test('groundPoint按画布缩放坐标求射线并使用高台交点，零尺寸画布不求射线', () => {
+  const { camera, rig } = fixture();
+  const calls = [];
+
+  camera.screenPointToRay = /** 记录引擎收到的物理坐标，返回经过高台脚点的世界射线。 */ (x, y) => {
+    calls.push([x, y]);
+
+    return { o: { x: 10, y: 10, z: 10 }, d: { x: -1, y: -1, z: -1 } };
+  };
+
+  const canvas = {
+    width: 1200,
+    height: 800,
+    getBoundingClientRect: /** 模拟画布二倍像素密度与页面偏移，不能直接拿CSS像素求射线。 */ () => ({
+      left: 100,
+      bottom: 450,
+      width: 600,
+      height: 400,
+    }),
+  };
+
+  const point = rig.groundPoint(400, 250, canvas, [
+    { id: 'platform', x1: 0, x2: 5, z1: -5, z2: 0, height: 2.5 },
+  ]);
+
+  near(point.x, 2.5);
+  near(point.z, -2.5);
+  assert.deepEqual(calls, [[600, 400]]);
+
+  canvas.getBoundingClientRect = /** 尚未布局的画布不生成无效输入目标。 */ () => ({
+    left: 0,
+    bottom: 0,
+    width: 0,
+    height: 0,
+  });
+
+  assert.equal(rig.groundPoint(0, 0, canvas), null);
+  assert.equal(calls.length, 1);
+});
 
 test(
   'zero orbit preserves every authored component including yaw, roll and unusual offsets',

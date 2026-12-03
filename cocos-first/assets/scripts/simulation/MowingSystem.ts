@@ -25,8 +25,8 @@ export class MowingSystem {
       );
   }
 
-  /** 每刀锁定附近最近三片成熟棉花；不足三片时保留可收割的余数。 */
-  patches(actor: any, station: any): any[] {
+  /** 默认每刀锁三片；餐馆搬运可按本趟剩余件数限额，不改变第一章挥割数量。 */
+  patches(actor: any, station: any, limit = 3): any[] {
     return (station.cropPatches || [])
       .filter(
         /** 已割掉的片在独立截止时间前不能再次入选。 */
@@ -39,7 +39,7 @@ export class MowingSystem {
         (a: any, b: any) =>
           Math.hypot(a.x - actor.x, a.z - actor.z) - Math.hypot(b.x - actor.x, b.z - actor.z),
       )
-      .slice(0, 3);
+      .slice(0, limit);
   }
 
   /** 交互可用性和面向仍取这一刀的最近一片。 */
@@ -47,8 +47,8 @@ export class MowingSystem {
     return this.patches(actor, station)[0] || null;
   }
 
-  /** 开始完整挥镰刀周期，库存等到刀刃命中时才扣除。 */
-  start(actor: any, station: any): void {
+  /** 开始完整挥割并固定本刀限额，库存等命中时才扣，普通调用仍为三片。 */
+  start(actor: any, station: any, limit = 3): void {
     const room = station.mowToInventory
       ? this.game._hasCapacity(actor)
       : this.targets(station).length > 0;
@@ -68,8 +68,8 @@ export class MowingSystem {
       endAt: now + 0.325,
       hit: false,
       patchId: patch?.id,
-      patchIds: this.patches(actor, station).map(
-        /** 开始挥刀时固定最多三片，不在命中时换割别处。 */ (p: any) => p.id,
+      patchIds: this.patches(actor, station, limit).map(
+        /** 开始挥刀时固定本趟允许的片数，不在命中时换割别处。 */ (p: any) => p.id,
       ),
       yaw: Math.atan2((patch?.x ?? station.x) - actor.x, (patch?.z ?? station.z) - actor.z),
     };

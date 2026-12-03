@@ -5,6 +5,8 @@ import { cameraOrbitPose, clampCameraPitch } from './CameraOrbit';
 import type { OrbitQuaternion } from './CameraOrbit';
 import { copyOverviewBounds, fitCameraOverview } from './CameraOverview';
 import type { CameraOverviewBounds } from './CameraOverview';
+import { projectGroundRay } from '../simulation/GroundSurfaceSystem';
+import type { GroundSurface } from '../simulation/GroundSurfaceSystem';
 
 export interface GroundPoint {
   x: number;
@@ -190,8 +192,13 @@ export class CameraRig {
     };
   }
 
-  /** 将画布点击射线与地面求交，拒绝零尺寸画布及平行射线，避免无效寻路目标。 */
-  groundPoint(clientX: number, clientY: number, canvas: HTMLCanvasElement): GroundPoint | null {
+  /** 按当前已开放作者台面求最近交点，旧关仍投影零高地面，拒绝无效画布和射线。 */
+  groundPoint(
+    clientX: number,
+    clientY: number,
+    canvas: HTMLCanvasElement,
+    surfaces: readonly GroundSurface[] = [],
+  ): GroundPoint | null {
     const rect = canvas.getBoundingClientRect();
 
     if (!rect.width || !rect.height) return null;
@@ -201,15 +208,6 @@ export class CameraRig {
       ((rect.bottom - clientY) / rect.height) * canvas.height,
     );
 
-    if (Math.abs(ray.d.y) < 1e-6) return null;
-
-    const distance = -ray.o.y / ray.d.y;
-
-    return distance > 0
-      ? {
-          x: ray.o.x + ray.d.x * distance,
-          z: -(ray.o.z + ray.d.z * distance),
-        }
-      : null;
+    return projectGroundRay(ray, surfaces);
   }
 }

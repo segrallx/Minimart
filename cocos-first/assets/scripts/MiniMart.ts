@@ -512,10 +512,15 @@ export class MiniMart extends Component {
           !this.hud.blocksInput &&
           !this.simulation.state.paused &&
           this.unlockCamera.blocksMovement,
-      moveTo: /* 把画布点击投影到地面，仅对有效交点发出普通寻路目标。 */ (x, y) => {
+      moveTo: /* 投影到当前开放台面，台阶与高台按视觉落点寻路，未命中仍沿用普通地面。 */ (x, y) => {
         if (this.unlockCamera.blocksMovement) return;
 
-        const point = this.cameraRig.groundPoint(x, y, canvas);
+        const point = this.cameraRig.groundPoint(
+          x,
+          y,
+          canvas,
+          this.simulation.groundSurfaces.activeSurfaces(),
+        );
 
         if (point) {
           this.unlockCamera.cancel();

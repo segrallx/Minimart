@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from './Game.ts';
-import { GroundSurfaceSystem } from '../cocos-first/assets/scripts/simulation/GroundSurfaceSystem.ts';
+import {
+  GroundSurfaceSystem,
+  projectGroundRay,
+} from '../cocos-first/assets/scripts/simulation/GroundSurfaceSystem.ts';
 
 const surfaces = [
   { id: 'step-1', x1: 0, x2: 4, z1: -4, z2: -3, height: 0.5 },
@@ -41,6 +44,63 @@ test(
     assert.equal(Object.hasOwn(game.state.workers[1], 'y'), false);
   },
 );
+
+/** 普通关未声明台面时保留原地面投影，平行或背向地面的射线不得发出寻路点。 */
+test('点击地面保留原投影并拒绝平行及背向射线', () => {
+  const ray = { o: { x: 1, y: 10, z: 12 }, d: { x: 0.5, y: -1, z: -1 } };
+
+  assert.deepEqual(projectGroundRay(ray), { x: 6, z: -2 });
+  assert.equal(projectGroundRay({ ...ray, d: { x: 1, y: 0, z: 1 } }), null);
+  assert.equal(projectGroundRay({ ...ray, d: { x: 1, y: 1, z: 1 } }), null);
+});
+
+/** 用独立给定的视觉脚点生成斜射线，每一阶及高台都须命中原点而非其零高投影。 */
+test('倾斜射线准确命中四级台阶与高台脚点', () => {
+  for (const [z, height] of [
+    [-3.5, 0.5],
+    [-2.5, 1],
+    [-1.5, 1.5],
+    [-0.5, 2],
+    [3, 2.5],
+  ]) {
+    const distance = 10 - height;
+
+    const point = projectGroundRay(
+      { o: { x: 2 + distance, y: 10, z: -z + distance }, d: { x: -1, y: -1, z: -1 } },
+      surfaces,
+    );
+
+    assert.deepEqual(point, { x: 2, z });
+  }
+});
+
+/** 重叠作者面按射线距离取可见前表面，不依赖数组排列或错误地取最低高度。 */
+test('重叠台面取最近有效交点，范围外及射线背后台面不抢地面', () => {
+  const ray = { o: { x: 0, y: 10, z: 10 }, d: { x: 1, y: -1, z: -1 } };
+  const low = { id: 'low', x1: 0, x2: 20, z1: -10, z2: 10, height: 2 };
+  const high = { ...low, id: 'high', height: 4 };
+
+  assert.deepEqual(projectGroundRay(ray, [low, high]), { x: 6, z: -4 });
+  assert.deepEqual(projectGroundRay(ray, [high, low]), { x: 6, z: -4 });
+  assert.deepEqual(projectGroundRay(ray, [{ ...high, x1: 100, x2: 120 }]), { x: 10, z: -0 });
+  assert.deepEqual(projectGroundRay(ray, [{ ...high, height: 12 }]), { x: 10, z: -0 });
+});
+
+/** 真实解锁规则过滤点击表面，扩张前后及回退均即时生效，不缓存旧可见性。 */
+test('点击只使用当前已激活表面，与角色贴地读取同一解锁规则', () => {
+  const { game, ground } = fixture([
+    { id: 'future', x1: 10, x2: 20, z1: 0, z2: 8, height: 4, requires: ['area2'] },
+  ]);
+
+  const ray = { o: { x: 21, y: 10, z: 3 }, d: { x: -1, y: -1, z: -1 } };
+
+  assert.deepEqual(projectGroundRay(ray, ground.activeSurfaces()), { x: 11, z: 7 });
+  game.state.unlockedStages.push('area2');
+  assert.deepEqual(projectGroundRay(ray, ground.activeSurfaces()), { x: 15, z: 3 });
+  assert.equal(ground.heightAt({ x: 15, z: 3 }), 4);
+  game.state.unlockedStages.pop();
+  assert.deepEqual(projectGroundRay(ray, ground.activeSurfaces()), { x: 11, z: 7 });
+});
 
 test(
   'four authored stair rectangles lead from ground to the elevated altar platform',

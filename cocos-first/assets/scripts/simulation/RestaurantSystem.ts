@@ -1239,7 +1239,35 @@ export class RestaurantSystem {
     if (idle) this.travel(worker, idle.spawnPoint || idle, dt);
   }
 
-  /** 原料工按配方缺口先补短板，番茄必须挥割，鸡蛋必须到窝前逐件收取。 */
+  /** 按本趟缺额挥割成熟片，走近后才命中；无成熟片时允许已有半批先交货。 */
+  private gatherCrops(worker: Worker, source: Station, dt: number, remaining: number): boolean {
+    const patch = (source.cropPatches || [])
+      .filter(
+        /** 未成熟片不能成为采集目标，避免持有半批时无期限等下一次再生。 */
+        (entry) => entry.readyAt <= this.game.state.time,
+      )
+      .sort(
+        /** 选择最近成熟片，继续采集时仍使用真实导航和触发区域。 */
+        (a, b) => distance(worker, a) - distance(worker, b),
+      )[0];
+
+    if (!patch || remaining <= 0) return false;
+
+    if (
+      distance(worker, patch) <= (source.mowReach || 6) &&
+      this.game.playerInteractions.nativeContact(worker, source, 'output') !== false
+    ) {
+      worker.path = [];
+      worker.target = null;
+      worker.restaurantGatherSource = source.id;
+      this.game.playerInteractions.mowing.start(worker, source, remaining);
+      worker.working = true;
+    } else this.travel(worker, this.game._nearestFree(patch), dt);
+
+    return true;
+  }
+
+  /** 原料工按配方缺口先补短板，番茄整趟取一份配方，鸡蛋到窝前逐件收取。 */
   private porter(worker: Worker, dt: number): void {
     const definition = this.definition!;
     const kitchen = this.game.station(definition.kitchenStationId);
@@ -1276,12 +1304,22 @@ export class RestaurantSystem {
 
       const batch = Math.min(
         worker.capacity || 3,
-        3,
+        Math.max(3, kitchen.recipe?.[carried] || 1),
         Math.max(0, kitchen.inputCapacity! - (kitchen.inputs?.[carried] || 0)),
       );
 
       if (
         gathering?.active &&
+        gathering.mowToInventory &&
+        gathering.product === carried &&
+        worker.inventory.length < batch &&
+        this.gatherCrops(worker, gathering, dt, batch - worker.inventory.length)
+      )
+        return;
+
+      if (
+        gathering?.active &&
+        !gathering.mowToInventory &&
         gathering.product === carried &&
         gathering.stock > 0 &&
         worker.inventory.length < batch &&
@@ -1364,27 +1402,13 @@ export class RestaurantSystem {
     if (!source) return;
 
     if (source.mowToInventory) {
-      const patch = (source.cropPatches || [])
-        .filter(
-          /** 导航先找全田已成熟片，不能只查挥割距离内的片导致远处员工原地等待。 */
-          (entry) => entry.readyAt <= this.game.state.time,
-        )
-        .sort(
-          /** 选最近成熟片作为真实行走目标，抵达后再由挥割系统锁定命中片。 */
-          (a, b) => distance(worker, a) - distance(worker, b),
-        )[0];
+      const batch = Math.min(
+        worker.capacity || 3,
+        Math.max(3, kitchen.recipe?.[source.product!] || 1),
+        Math.max(0, kitchen.inputCapacity! - (kitchen.inputs?.[source.product!] || 0)),
+      );
 
-      if (!patch) return;
-
-      if (
-        distance(worker, patch) <= (source.mowReach || 6) &&
-        this.game.playerInteractions.nativeContact(worker, source, 'output') !== false
-      ) {
-        worker.path = [];
-        worker.target = null;
-        mowing.start(worker, source);
-        worker.working = true;
-      } else this.travel(worker, this.game._nearestFree(patch), dt);
+      this.gatherCrops(worker, source, dt, batch);
 
       return;
     }
@@ -1419,7 +1443,13 @@ export class RestaurantSystem {
 
       if (kitchen?.active) this.travel(worker, kitchen.staffPoint || kitchen.usePoint, dt);
     } else if (worker.role === 'waiter') this.waiter(worker, dt);
-    else this.porter(worker, dt);
+    else {
+      const kitchen = this.game.station(this.definition.kitchenStationId);
+
+      // 正式配方四件的搬运工须能背满一份；读档保留旧容量时也同步补足，不改其它岗位。
+      worker.capacity = Math.max(worker.capacity || 3, ...Object.values(kitchen?.recipe || {}));
+      this.porter(worker, dt);
+    }
 
     return true;
   }
@@ -1458,12 +1488,12 @@ export class RestaurantSystem {
               ['dirty', 'cleaning'].includes(table.phase),
           )
         ? '清理餐桌，让等位顾客入座'
-        : !kitchen?.inputs?.tomato
+        : (kitchen?.inputs?.tomato || 0) < (kitchen?.recipe?.tomato || 1)
           ? '割番茄，背到加工桌的番茄槽'
-          : !kitchen.inputs?.egg
+          : (kitchen?.inputs?.egg || 0) < (kitchen?.recipe?.egg || 1)
             ? '到鸡窝收鸡蛋，背到加工桌的鸡蛋槽'
-            : !kitchen.stock
+            : !kitchen?.stock
               ? '站到加工位制作大餐，或招聘厨师'
-              : '把大餐送给顾客，清桌并领取桌旁金币';
+              : '把大餐送给顾客，清桌并领取入口现金台金币';
   }
 }
