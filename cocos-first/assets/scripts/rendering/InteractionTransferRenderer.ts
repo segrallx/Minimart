@@ -106,6 +106,7 @@ export class InteractionTransferRenderer {
         'customer-pickup',
         'stock',
         'input',
+        'mow-transfer',
         'initial-cash-collected',
         'coin-collected',
         'expansion-payment',
@@ -118,7 +119,9 @@ export class InteractionTransferRenderer {
         ? 'payment'
         : event.type.endsWith('cash-collected') || event.type === 'coin-collected'
           ? 'cash'
-          : event.type;
+          : event.type === 'mow-transfer'
+            ? 'input'
+            : event.type;
 
     const startedAt = Number.isFinite(event.time) ? event.time : this.lastTime;
     let from: Pose;
@@ -129,7 +132,26 @@ export class InteractionTransferRenderer {
     let rotateDuration: number = INTERACTION_TIMING.pickup;
     let duration: number = INTERACTION_TIMING.pickupVisual;
 
-    if (kind === 'payment') {
+    if (event.type === 'mow-transfer') {
+      if (!event.from?.id || !event.to?.id || !product) return;
+
+      from = this.stationPose(event.from, product, Math.max(0, event.from.stock || 0), false);
+
+      if (event.cropPoint) from.position = [event.cropPoint.x, 2.9, -event.cropPoint.z];
+
+      const index = Math.max(0, event.to.inputs[product] - 1);
+
+      destination = {
+        kind: 'stock',
+        id: String(event.to.id),
+        stockKey: String(event.to.id) + ':input:' + product,
+        index,
+        fallback: this.stationPose(event.to, product, index, true),
+      };
+
+      jumpVector = [0, 5, 0];
+      moveDuration = rotateDuration = duration = 0.55;
+    } else if (kind === 'payment') {
       if (!event.from || !event.to?.id) return;
 
       product = 'cash';

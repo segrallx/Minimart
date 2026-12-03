@@ -73,7 +73,9 @@ def read_json(path):
 
 def write_json(path, value):
     """保存可读资源映射，保留原文字和末尾换行。"""
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+    content = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+    if not path.exists() or path.read_text() != content:
+        path.write_text(content)
 
 
 def legacy_uuid(name):
@@ -293,6 +295,10 @@ def add_source_materials(builder, source, options):
         image_ids = range(4)
     else:
         image_ids = sorted({m["image"] for m in source["materials"] if m.get("image") is not None})
+    # 原生作者节点另绑材质时无需在 GLB 重复嵌入同一批贴图，默认保持旧导出。
+    embed_textures = source.get("embedEditorTextures", True)
+    if not embed_textures:
+        image_ids = []
     texture_map = {}
     for image_id in image_ids:
         path = options.resource_root / f"texture{image_id}.png"
@@ -316,7 +322,7 @@ def add_source_materials(builder, source, options):
             "metallicFactor": 0,
             "roughnessFactor": 1,
         }
-        if material.get("image") is not None:
+        if material.get("image") is not None and embed_textures:
             image_id = material["image"]
             pbr["baseColorTexture"] = {
                 "index": image_id if options.legacy_mode else texture_map[image_id]
@@ -506,7 +512,8 @@ def generate_assets(options):
     glb = builder.encode()
     asset = dest / f"{options.model_basename}.glb"
     if not asset.exists() or asset.read_bytes() != glb:
-        asset.write_bytes(glb)
+        if not asset.exists() or asset.read_bytes() != glb:
+            asset.write_bytes(glb)
     if options.legacy_mode and not options.creator_meta:
         initialize_legacy_meta(asset, "gltf", "2.3.13", legacy_uuid("level1-editable.glb"))
     pending = []

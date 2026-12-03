@@ -117,6 +117,11 @@ export interface Station extends Point {
   duration?: number;
   /** 单个采集设施的再生秒数；省略时沿用旧关卡的全局生长配置。 */
   regrowDuration?: number;
+  autoFeedTargets?: string[];
+  autoFeedCursor?: number;
+  cropPatches?: Array<Point & { id: string; readyAt: number }>;
+  mowRegrowSeconds?: number;
+  mowReach?: number;
   /** 所属分区用于限制配置了同区职责的员工，不改变未分区关卡。 */
   sectionId?: string;
   /** 原货架管理器的登记顺序，同类架库存相同时据此保持选择顺序。 */
@@ -132,6 +137,13 @@ export interface Station extends Point {
   deliveryLoadCapacity?: number;
   /** 设施原始导航盒集合；显式空数组表示无盒，省略时兼容旧中心包围矩形。 */
   navigationObstacles?: Array<{ id?: string; x1: number; z1: number; x2: number; z2: number }>;
+  /** 显式声明需要保留净空的机器工作点；未声明的旧关保持已有碰撞。 */
+  navigationAccessPoints?: Point[];
+  /** 保留迁移关货架真实实体碰撞，不为内部交互锚点缩小模型边界。 */
+  preserveNavigationObstacles?: boolean;
+  /** 员工按源工作点就位，玩家仍使用独立服务触发区。 */
+  staffPoint?: Point;
+  shelfServiceEdge?: Point[];
   [legacyField: string]: any;
 }
 

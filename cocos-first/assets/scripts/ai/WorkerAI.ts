@@ -21,6 +21,7 @@ export class WorkerAI {
     return this.game.state.stations.filter(
       /** 仅保留已开放且产出目标商品的采集点或加工设备。 */ (station: Station) =>
         station.active &&
+        !station.autoFeedTargets &&
         (worker?.sourceStations
           ? worker.sourceStations.includes(station.id)
           : !worker?.sectionId || station.sectionId === worker.sectionId) &&
@@ -81,11 +82,16 @@ export class WorkerAI {
       }
     }
 
-    if (worker.role === 'feed') {
+    const job = game.levelDefinition.jobs.find(
+      /** 只对关卡明确声明的综合搬运岗位增加投料职责，旧关岗位不改变。 */
+      (entry) => entry.id === worker.jobId,
+    );
+
+    if (worker.role === 'feed' || (worker.role === 'shelf' && job?.includeFactoryInputs)) {
       for (const id of targetStations || []) {
         const station = game.station(id);
 
-        if (!station?.active) continue;
+        if (!station?.active || !station.recipe) continue;
 
         for (const product of Object.keys(station.recipe) as ProductId[]) {
           if (station.inputs[product] >= station.inputCapacity) continue;
@@ -168,10 +174,12 @@ export class WorkerAI {
 
         if (!cashier) continue;
 
-        if (distance(worker, cashier.usePoint) > 0.3) {
+        const staffPoint = cashier.staffPoint || cashier.usePoint;
+
+        if (distance(worker, staffPoint) > 0.3) {
           // 自定义关卡可将固定收银员生在柜台外，使用原始收银员 NavMesh 速度就位，
           // 保持该岗位与搬运员容量、速度属性的区分。
-          const destination = cashier.usePoint;
+          const destination = staffPoint;
 
           if (
             !worker.target ||

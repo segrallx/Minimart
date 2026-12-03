@@ -229,7 +229,7 @@ export class CashSystem {
 
         if (now + 1e-7 < nextAt) continue;
 
-        cashier.cashPickupNextAt = now + Math.fround(0.1);
+        cashier.cashPickupNextAt = now + Math.fround(game.config.cashPickupSmallInterval ?? 0.1);
       }
 
       cashier.cashPickupFrameTime = now;

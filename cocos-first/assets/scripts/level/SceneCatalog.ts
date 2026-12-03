@@ -105,6 +105,15 @@ export const SCENE_CATALOG: readonly ReconstructionScene[] = [
     qaSaveKey: 'mm-cocos-yiquan1-qa-v1',
     qaHistoryKey: 'mm-yiquan1-history',
   },
+  {
+    id: 'unity-egypt1201',
+    title: '埃及 1201 · Unity 复刻',
+    sceneName: 'Store1201_Egypt',
+    datasetRoot: 'mm/unity-egypt1201',
+    saveKey: 'mm-unity-egypt1201-v1',
+    qaSaveKey: 'mm-unity-egypt1201-qa-v1',
+    qaHistoryKey: 'mm-unity-egypt1201-history',
+  },
 ];
 
 /** 只接受已登记的入口标识，避免把任意 URL 参数当成 Creator 场景名称加载。 */

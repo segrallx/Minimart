@@ -1,0 +1,216 @@
+{
+  "updatedAt": "2026-12-03T09:42:15.427666+00:00",
+  "scene": "Store1201_Egypt",
+  "entry": "unity-egypt1201",
+  "source": "DP5 MinimartEgypt1201 SVN read-only snapshot",
+  "sourcePackageSha256": "758309355febb62772989e2c94f873d7a463c3b78d3c012188233392f3f43bc8",
+  "native": {
+    "facilities": 16,
+    "sourceNodes": 219,
+    "pads": 20,
+    "interactionPoints": 128,
+    "areas": 24,
+    "savedBy": "Creator API",
+    "brokenReferences": 0
+  },
+  "intentionalAdaptations": [
+    "普通收银，用户明确省略尸体搬运",
+    "每刀0.325秒，最多三片棉花，6秒独立再生，直接轮询飞入已建织布机，不占背包",
+    "角色复用Cocos动画并按源实例身高校准",
+    "右收银队列转弯避架、现金槽对齐Collect",
+    "隐藏无贴图灰色代理并恢复源纹理桌体"
+  ],
+  "evidence": {
+    "targeted": "checkout-crop-three.log: 11/11 passed",
+    "naturalFullBrowserBeforeThreeBatch": "browser-last-full.json: 769 sales, five products, all stages/jobs, touch/save/responsive passed",
+    "geometry": "independent nonuniform-ancestor + rotated-child transform regression passed",
+    "collision": {
+      "fixture": "隔离浏览器全建设诊断；只为逐个货架布置起点，不代表自然经营",
+      "shelves": [
+        {
+          "id": "u11",
+          "r": {
+            "id": "visual-shelf-11",
+            "x1": -18.373661496991836,
+            "x2": -10.96633874142675,
+            "z1": 4.274813847746725,
+            "z2": 11.094463884136072
+          },
+          "from": {
+            "x": -24.195727120907783,
+            "z": 5.311639362306861
+          },
+          "direction": {
+            "x": 0.9703442706526582,
+            "z": 0.24172711145330986
+          },
+          "last": {
+            "x": 0.6083683827641811,
+            "z": 17.555513990351795
+          },
+          "entered": false
+        },
+        {
+          "id": "u31",
+          "r": {
+            "id": "visual-shelf-31",
+            "x1": 55.34586403885282,
+            "x2": 64.2541359611472,
+            "z1": 5.170443301724358,
+            "z2": 10.901619050154384
+          },
+          "from": {
+            "x": 49.52379841493687,
+            "z": 5.476077352335649
+          },
+          "direction": {
+            "x": 0.9703442706526582,
+            "z": 0.24172711145330986
+          },
+          "last": {
+            "x": 76.74835947893024,
+            "z": 17.915663918358206
+          },
+          "entered": false
+        },
+        {
+          "id": "u32",
+          "r": {
+            "id": "visual-shelf-32",
+            "x1": 0.2559723288739091,
+            "x2": 9.281066018808723,
+            "z1": 5.025389265693273,
+            "z2": 12.678233939409473
+          },
+          "from": {
+            "x": -5.566093295042039,
+            "z": 6.277306763756107
+          },
+          "direction": {
+            "x": 0.9703442706526582,
+            "z": 0.24172711145330986
+          },
+          "last": {
+            "x": 15.266713022381818,
+            "z": 18.15634266214741
+          },
+          "entered": false
+        },
+        {
+          "id": "u33",
+          "r": {
+            "id": "visual-shelf-33",
+            "x1": 14.93110819129944,
+            "x2": 22.004771292997347,
+            "z1": 23.5184994653925,
+            "z2": 30.745942917123912
+          },
+          "from": {
+            "x": 9.109042567383494,
+            "z": 24.800781465311427
+          },
+          "direction": {
+            "x": 0.9703442706526582,
+            "z": 0.24172711145330986
+          },
+          "last": {
+            "x": 13.275603831138945,
+            "z": 29.325347350141726
+          },
+          "entered": false
+        },
+        {
+          "id": "u118",
+          "r": {
+            "id": "visual-shelf-118",
+            "x1": -52.80416018224001,
+            "x2": -44.19583886408566,
+            "z1": 24.981978046519625,
+            "z2": 29.818023384227317
+          },
+          "from": {
+            "x": -58.62622580615596,
+            "z": 24.877407957996624
+          },
+          "direction": {
+            "x": 0.9703442706526582,
+            "z": 0.24172711145330986
+          },
+          "last": {
+            "x": -54.47101757036715,
+            "z": 29.39801435314587
+          },
+          "entered": false
+        }
+      ],
+      "cashiers": [
+        {
+          "id": "u2",
+          "picked": 4,
+          "slotsInside": true,
+          "queueWalkable": true
+        },
+        {
+          "id": "u145",
+          "picked": 4,
+          "slotsInside": true,
+          "queueWalkable": true
+        }
+      ],
+      "errors": [],
+      "initial": {
+        "zones": 4,
+        "shelfIds": [
+          "u11",
+          "u31",
+          "u32",
+          "u33",
+          "u118"
+        ]
+      },
+      "passed": true
+    },
+    "authoring": {
+      "savedRuntimePointPropagation": true,
+      "reimportKeepsEditedPosition": {
+        "passed": true,
+        "original": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "edited": {
+          "x": 0.25,
+          "y": 0,
+          "z": 0
+        },
+        "actual": {
+          "x": 0.25,
+          "y": 0,
+          "z": 0
+        },
+        "log": "同一源包已导入，保留已有节点与作者修改。\n导入入口执行完成，请在 Creator 查看已保存的原生场景。\n"
+      }
+    },
+    "macImportGuard": {
+      "passed": true,
+      "checks": [
+        "ordinary-path-pass",
+        "rejected-new",
+        "rejected-link",
+        "rejected-zip-traversal"
+      ]
+    },
+    "dp5Guard": "Reports/path_guard_tests.json: 10/10 passed, no Unity launched"
+  },
+  "pending": [
+    "用户授权先合并main；verify-delivery.log全量检查仍在运行",
+    "每刀三片最终浏览器采样与最终Web重建进行中"
+  ],
+  "boundaries": [
+    "尚未批量减面或宣称帧率收益",
+    "static模式不翻译任意Unity C#/Lua玩法",
+    "DP5新增导出入口仅复验CheckPathsOnly与PackageOnly，未重复完整Unity导出",
+    "本轮未发布DP5运行包"
+  ]
+}

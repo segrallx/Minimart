@@ -566,6 +566,8 @@ export class PersistenceSystem {
         for (const key of [
           'stock',
           'regrow',
+          'autoFeedCursor',
+          'cropPatches',
           'inputs',
           'processing',
           'processingProgress',
@@ -582,6 +584,20 @@ export class PersistenceSystem {
           'deliveryLoadCapacity',
         ]) {
           if (station[key] !== undefined) dynamic[key] = copy(station[key]);
+        }
+
+        if (source.cropPatches) {
+          dynamic.cropPatches = source.cropPatches.map(
+            /** 作者位置以当前场景为准，存档只保留每片再生截止时间。 */
+            (patch) => ({
+              ...copy(patch),
+              readyAt:
+                dynamic.cropPatches?.find(
+                  /** 稳定片编号允许移动场景后继续保留收割进度。 */
+                  (saved: any) => saved.id === patch.id,
+                )?.readyAt || 0,
+            }),
+          );
         }
 
         Object.assign(station, copy(source), dynamic);

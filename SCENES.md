@@ -158,3 +158,11 @@ Creator保存13设施、108源模型节点、13建设地贴（含隐藏base）�
 首树/首架/枕头机保留10/10/20；其他费用以作者地贴和当前基础定义为准。
 前区以约十秒推进一块地贴为目标；首次完整供货收银与跨区搬运保留实际时间，
 测量脚本为 `scripts/measure_wenxiong_pacing.mjs`，证据记录在 `fidelity-audit/wenxiong-pacing-20261201/`。
+
+
+## Store1201_Egypt（Unity 埃及1201）
+
+独立入口 `unity-egypt1201`，资源根 `mm/unity-egypt1201`，独立存档；旧默认关卡保持不变。
+来源 DP5 `MinimartEgypt1201`，完整原生作者场景含16设施、20建设/招聘地贴、219源模型节点、
+128互动点及24互动区域。用户确认仅复刻普通收银经营，省略搬尸体逻辑。
+提取/转换/差异与复跑命令见 [UNITY_IMPORT.md](UNITY_IMPORT.md)。
