@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
 import { Game } from '../cocos-first/assets/scripts/Game.ts';
-import { createDefaultLevelDefinition } from '../cocos-first/assets/scripts/level/LevelDefaults.ts';
+import * as levelDefaults from '../cocos-first/assets/scripts/level/LevelDefaults.ts';
+
 import {
   SCENE_CATALOG,
   reconstructionScene,
@@ -12,9 +13,10 @@ import {
   resolveReconstructionScene,
 } from '../cocos-first/assets/scripts/level/SceneCatalog.ts';
 
+const { createDefaultLevelDefinition } = levelDefaults;
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
-const { Node, Mat4, Quat, Vec3 } = require('./helpers/rendering-harness.cjs');
+const { Node: HarnessNode, Mat4, Quat, Vec3 } = require('./helpers/rendering-harness.cjs');
 const progression = require('./helpers/unlock-editor-metadata.cjs');
 const scripts = '../cocos-first/assets/scripts/';
 
@@ -75,6 +77,16 @@ function json(relative) {
   return JSON.parse(read(relative));
 }
 
+/** 在既有变换替身上补齐原生同节点组件查询，真实作者身份仍通过 instanceof 匹配。 */
+class Node extends HarnessNode {
+  /** 编辑器元数据读取组件索引，必须只返回当前节点的同类实例。 */
+  getComponents(Type) {
+    return this.components.filter(
+      /** 保持与 Creator 相同的组件类型筛选语义。 */ (component) => component instanceof Type,
+    );
+  }
+}
+
 /** 仅替代引擎组件基类，作者编译、设施差量和出生点逻辑均执行真实代码。 */
 class Component {}
 
@@ -107,14 +119,17 @@ function loadAuthoringModules() {
   const cache = new Map();
 
   /** 递归转译作者模块，复用组件类型以保留场景查询的身份判断。 */
-  function load(name) {
-    if (cache.has(name)) return cache.get(name);
+  function load(name, parent = new URL(`${scripts}authoring/`, import.meta.url)) {
+    const filename = new URL(name.endsWith('.ts') ? name : `${name}.ts`, parent);
+    const cacheKey = filename.href;
+
+    if (cache.has(cacheKey)) return cache.get(cacheKey);
 
     const exports = {};
 
-    cache.set(name, exports);
+    cache.set(cacheKey, exports);
 
-    const compiled = ts.transpileModule(read(`${scripts}authoring/${name}.ts`), {
+    const compiled = ts.transpileModule(readFileSync(filename, 'utf8'), {
       compilerOptions: {
         target: ts.ScriptTarget.ES2020,
         module: ts.ModuleKind.CommonJS,
@@ -150,14 +165,19 @@ function loadAuthoringModules() {
             },
           };
 
-        if (path.includes('LevelDefaults')) return { createDefaultLevelDefinition };
+        if (path.includes('LevelDefaults')) return levelDefaults;
 
-        if (path.includes('ProgressionPlan') || path === './UnlockEditorMetadata')
+        if (
+          path.includes('ProgressionPlan') ||
+          path.includes('BalanceRules') ||
+          path.includes('PadFocusRules') ||
+          path === './UnlockEditorMetadata'
+        )
           return progression;
 
         if (path === './LevelEditorBuilder') return {};
 
-        return load(path.replace('./', ''));
+        return load(path, filename);
       },
     });
 
@@ -168,6 +188,7 @@ function loadAuthoringModules() {
 
   for (const name of [
     'LevelAuthoring',
+    'BalanceAuthoring',
     'FacilityAuthoring',
     'StaticSourceAuthoring',
     'SpawnMarker',
@@ -607,3 +628,72 @@ test(
     assert.deepEqual(switched.loads, ['Store13_Cross']);
   },
 );
+
+for (const store of stores) {
+  test(
+    `${store.name} real balance component compiles build and delivery references into runtime gates`,
+    /** 参考店的真实作者数值和 Node 条件必须穿过正式编译与购买校验，不依赖缺组件回退。 */
+    () => {
+      const { author, types } = fixture(store);
+      const Balance = types.get(scriptType('BalanceAuthoring'));
+      const Pad = types.get(scriptType('UnlockPadAuthoring'));
+      const Task = types.get(scriptType('DeliveryTaskAuthoring'));
+      const balance = author.node.getComponent(Balance);
+
+      const pad = author.node.getComponentsInChildren(Pad).find(
+        /** 保持建设条件属于当前店，避免小店阶段标识混进参考店。 */
+        (candidate) => candidate.kind === 0,
+      );
+
+      assert(balance, `${store.name} 必须恢复已保存的经营作者组件`);
+      assert.equal(balance.compile(), null);
+      assert(author.getBalanceEditorData().balanceAuthoring.componentIndex >= 0);
+      const taskNode = new Node('数值升级测试提交点');
+
+      author.node.addChild(taskNode);
+      const task = taskNode.addComponent(Task);
+
+      task.taskId = 'balance-authoring-check';
+      task.label = '交货后开放升级';
+      task.product = 'tomato';
+      task.amount = 1;
+      balance.overridePlayerBaseSpeed = true;
+      balance.playerBaseSpeed = 27;
+      balance.capacityTrackMode = 1;
+
+      balance.capacityLevels = [
+        {
+          value: 7,
+          cost: 11,
+          prerequisites: [pad.node],
+          prerequisitesAny: [task.node],
+          minRank: 1,
+        },
+      ];
+
+      const compiled = JSON.parse(JSON.stringify(author.compile()));
+
+      assert.deepEqual(compiled.balance.player.capacity.levels[0], {
+        value: 7,
+        cost: 11,
+        requires: [pad.key],
+        requiresAny: [task.key],
+      });
+
+      const game = new Game({ levelDefinition: compiled });
+
+      game.state.money = 100;
+      assert.equal(progression.effectivePlayerSpeed(game), 27);
+      assert.equal(game.upgrade('capacity'), false);
+
+      if (!game.state.unlockedStages.includes(pad.unlockId))
+        game.state.unlockedStages.push(pad.unlockId);
+
+      assert.equal(game.upgrade('capacity'), false);
+      game.state.deliveryTaskProgress[task.taskId] = 1;
+      assert.equal(game.upgrade('capacity'), true);
+      assert.equal(game.state.player.capacity, 7);
+      assert.equal(game.state.money, 89);
+    },
+  );
+}

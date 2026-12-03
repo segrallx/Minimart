@@ -3,6 +3,8 @@ import type { Point, ProductCatalog, Slot, Station } from '../simulation/Simulat
 import { createDefaultLevelDefinition, PRODUCTS } from './LevelDefaults.ts';
 import type { AuthoredProgressionPlan } from '../runtime/ProgressionPlan.ts';
 import type { NativeInteractionStation } from '../simulation/InteractionTriggerData.ts';
+import { validateBalanceDefinition } from '../BalanceRules.ts';
+import type { BalanceDefinition } from '../BalanceRules.ts';
 
 /** 原版大店通过分区中已解锁地块的最大扩张序号控制地贴锁。 */
 export interface SectionGate {
@@ -160,6 +162,10 @@ export interface DeliveryTaskDefinition extends Point {
 }
 
 export interface LevelDefinition {
+  /** 单节点的出现和解锁镜头覆盖；缺省节点继续沿用该店原有规则。 */
+  padFocus?: Record<string, { appear: boolean; unlock: boolean }>;
+  /** Creator 数值作者组件的稀疏覆盖，与各关原始配置分开保存。 */
+  balance?: BalanceDefinition;
   deliveryTasks?: DeliveryTaskDefinition[];
   customerGroups?: CustomerGroupDefinition[];
   /** 自定义关卡直接发到钱包的开局本金；省略时旧关仍从零开始收取场景纸钞。 */
@@ -387,7 +393,13 @@ function transformStation(
 
 /** 合并关卡覆盖并只应用一次设施变换，最后校验可运行性；已解析数据仅复制。 */
 export function resolveLevelDefinition(input: LevelDefinitionInput | null = null): LevelDefinition {
-  if (input?.transformsApplied) return copy(input) as LevelDefinition;
+  if (input?.transformsApplied) {
+    const resolved = copy(input) as LevelDefinition;
+
+    validateLevelDefinition(resolved);
+
+    return resolved;
+  }
 
   const defaults = createDefaultLevelDefinition();
   const supplied = copy(input || {});
@@ -456,6 +468,33 @@ export function resolveLevelDefinition(input: LevelDefinitionInput | null = null
 
 /** 拒绝重复标识、无效边界与费用、缺失依赖及循环解锁链，保证编辑关卡可运行。 */
 export function validateLevelDefinition(level: LevelDefinition): void {
+  const balanceErrors = validateBalanceDefinition(level.balance, level);
+
+  if (balanceErrors.length) throw new Error(`经营数值配置错误：\n${balanceErrors.join('\n')}`);
+
+  if (level.padFocus !== undefined) {
+    if (!level.padFocus || typeof level.padFocus !== 'object' || Array.isArray(level.padFocus))
+      throw new Error('节点镜头配置必须是对象');
+
+    const focusKeys = new Set([
+      ...level.stages.map(/** 建设聚焦始终绑定当前场景的稳定节点。 */ (stage) => stage.id),
+      ...level.jobs.map(/** 招聘聚焦和同名建设保持独立身份。 */ (job) => `job:${job.id}`),
+    ]);
+
+    for (const [key, rule] of Object.entries(level.padFocus))
+      if (
+        !focusKeys.has(key) ||
+        !rule ||
+        typeof rule.appear !== 'boolean' ||
+        typeof rule.unlock !== 'boolean' ||
+        Object.keys(rule).some(
+          /** 只允许用户详情中明确配置的两个开关。 */ (field) =>
+            !['appear', 'unlock'].includes(field),
+        )
+      )
+        throw new Error(`节点镜头配置无效：${key}`);
+  }
+
   if (!Number.isFinite(level.startingMoney ?? 0) || (level.startingMoney ?? 0) < 0)
     throw new Error('Invalid starting money');
 

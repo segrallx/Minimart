@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
+import { Game } from './Game.ts';
+import { effectivePlayerSpeed } from '../cocos-first/assets/scripts/BalanceRules.ts';
 import {
   createDefaultLevelDefinition,
   PRODUCTS,
@@ -10,7 +12,8 @@ import {
 
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
-const { buildUnlockEditorMetadata } = require('./helpers/unlock-editor-metadata.cjs');
+const pureRules = require('./helpers/unlock-editor-metadata.cjs');
+const { buildUnlockEditorMetadata } = pureRules;
 
 /** 为无 Editor 环境提供组件身份，实际场景与 Inspector 保存另经 Creator 验证。 */
 class ComponentStub {}
@@ -68,88 +71,110 @@ const roles = {
 
 /** 加载真实作者组件，仅替换引擎和组件类型，不重写编译逻辑。 */
 function loadAuthoring() {
-  const code = ts.transpileModule(
-    readFileSync(
-      new URL('../cocos-first/assets/scripts/authoring/LevelAuthoring.ts', import.meta.url),
-      'utf8',
-    ),
-    {
-      compilerOptions: {
-        target: ts.ScriptTarget.ES2020,
-        module: ts.ModuleKind.CommonJS,
-        experimentalDecorators: true,
-      },
-    },
-  );
+  const modules = new Map();
 
-  const exports = {};
+  /** 转译真实作者组件，新依赖与入口共享同一套组件身份。 */
+  function loadModule(filename) {
+    if (modules.has(filename)) return modules.get(filename);
+
+    const exports = {};
+
+    modules.set(filename, exports);
+
+    const compiled = ts.transpileModule(
+      readFileSync(
+        new URL('../cocos-first/assets/scripts/authoring/' + filename + '.ts', import.meta.url),
+        'utf8',
+      ),
+      {
+        compilerOptions: {
+          target: ts.ScriptTarget.ES2020,
+          module: ts.ModuleKind.CommonJS,
+          experimentalDecorators: true,
+        },
+      },
+    );
+
+    vm.runInNewContext(compiled.outputText, { exports, require: dependency });
+
+    return exports;
+  }
 
   const decorator =
     /** 装饰器只保留类与方法身份，序列化属性由真实 Creator 联调检查。 */
     () => {};
 
-  vm.runInNewContext(code.outputText, {
-    exports,
-    /** 为作者组件提供所需依赖，避免引入 Editor 进程。 */
-    require(path) {
-      if (path === 'cc/env') return { EDITOR: true };
+  /** 为真实作者组件提供引擎边界，经营与镜头规则仍加载生产源码。 */
+  function dependency(path) {
+    if (path === 'cc/env') return { EDITOR: true };
 
-      if (path === 'cc')
-        return {
-          Component: ComponentStub,
-          Vec3: VecStub,
-          Mat4: MatStub,
-          Node: class {},
-          Camera: class {},
-          JsonAsset: class {},
-          CCString: String,
-          _decorator: {
-            ccclass: decorator,
-            menu: decorator,
-            property: decorator,
-            executeInEditMode: decorator,
-          },
-        };
+    if (path === 'cc')
+      return {
+        Component: ComponentStub,
+        Vec3: VecStub,
+        Mat4: MatStub,
+        Node: class {},
+        Camera: class {},
+        JsonAsset: class {},
+        CCString: String,
+        /** 保留作者组件的数字枚举，不替代配置值。 */
+        Enum(value) {
+          return value;
+        },
+        _decorator: {
+          ccclass: decorator,
+          menu: decorator,
+          property: decorator,
+          executeInEditMode: decorator,
+        },
+      };
 
-      if (path.includes('LevelDefaults')) return { createDefaultLevelDefinition, PRODUCTS };
+    if (path.includes('LevelDefaults')) return { createDefaultLevelDefinition, PRODUCTS };
 
-      if (path === './FacilityAuthoring') return { FacilityAuthoring: FacilityStub };
+    if (path === './BalanceAuthoring') return loadModule('BalanceAuthoring');
 
-      if (path === './UnlockPadAuthoring')
-        return { UnlockPadAuthoring: PadStub, UnlockPadKind: { Build: 0, Hire: 1 } };
+    if (path === '../BalanceRules' || path === '../runtime/PadFocusRules') return pureRules;
 
-      if (path === './SpawnMarker') return { SpawnMarker: SpawnStub, SpawnRole: roles };
+    if (path === './FacilityAuthoring') return { FacilityAuthoring: FacilityStub };
 
-      if (path === './ObstacleAuthoring') return { ObstacleAuthoring: ObstacleStub };
+    if (path === './UnlockPadAuthoring')
+      return { UnlockPadAuthoring: PadStub, UnlockPadKind: { Build: 0, Hire: 1 } };
 
-      if (path === './DeliveryTaskAuthoring') return { DeliveryTaskAuthoring: DeliveryTaskStub };
+    if (path === './SpawnMarker') return { SpawnMarker: SpawnStub, SpawnRole: roles };
 
-      if (path === './InteractionPointAuthoring')
-        return { InteractionPointAuthoring: InteractionPointStub };
+    if (path === './ObstacleAuthoring') return { ObstacleAuthoring: ObstacleStub };
 
-      if (path === './InteractionAreaAuthoring')
-        return { InteractionAreaAuthoring: InteractionAreaStub };
+    if (path === './DeliveryTaskAuthoring') return { DeliveryTaskAuthoring: DeliveryTaskStub };
 
-      if (path === './StaticSourceAuthoring') return { StaticSourceAuthoring: class {} };
+    if (path === './InteractionPointAuthoring')
+      return { InteractionPointAuthoring: InteractionPointStub };
 
-      if (path === './LevelEditorBuilder') return {};
+    if (path === './InteractionAreaAuthoring')
+      return { InteractionAreaAuthoring: InteractionAreaStub };
 
-      if (path === './UnlockEditorMetadata') return { buildUnlockEditorMetadata };
+    if (path === './StaticSourceAuthoring') return { StaticSourceAuthoring: class {} };
 
-      if (path === '../runtime/ProgressionPlan')
-        return require('./helpers/unlock-editor-metadata.cjs');
+    if (path === './LevelEditorBuilder') return {};
 
-      throw new Error(path);
-    },
-  });
+    if (path === './UnlockEditorMetadata') return { buildUnlockEditorMetadata };
 
-  return exports.LevelAuthoring;
+    if (path === '../runtime/ProgressionPlan')
+      return require('./helpers/unlock-editor-metadata.cjs');
+
+    throw new Error(path);
+  }
+
+  return { ...loadModule('LevelAuthoring'), ...loadModule('BalanceAuthoring') };
 }
 
 /** 建立最小真实用途节点；组件查找仍由被测代码按类型执行。 */
 function editorNode(position, components = new Map()) {
   return {
     worldPosition: position,
+    /** 单组件查询复用同一类型集合，未安装的新数值组件按真实旧场景返回空值。 */
+    getComponent(Type) {
+      return (components.get(Type) || [])[0] || null;
+    },
     /** 返回指定组件列表，调用者仍执行自身的筛选、排序和校验。 */
     getComponentsInChildren(Type) {
       return components.get(Type) || [];
@@ -161,7 +186,7 @@ test(
   '旧普通第一店留空数据包时保留默认定义，返回的克隆相互独立',
   /** 防止新 Big 场景的配置污染旧场景或共享静态默认数据。 */
   () => {
-    const Authoring = loadAuthoring();
+    const { LevelAuthoring: Authoring } = loadAuthoring();
     const author = new Authoring();
     const first = author.getDefaultDefinition();
     const second = author.getDefaultDefinition();
@@ -178,13 +203,21 @@ test(
   '解锁面板读取未保存的客流标记，元数据检查不依赖关卡编译或改写默认表',
   /** 场景前置暂时不合法时仍可打开面板修复；只读关联使用作者当前激活目标。 */
   () => {
-    const Authoring = loadAuthoring();
+    const { LevelAuthoring: Authoring } = loadAuthoring();
     const author = new Authoring();
 
     const components = new Map([
       [
         SpawnStub,
-        [{ role: roles.InitialCustomer, markerId: 'edited-slot', activationStage: 'chicken1' }],
+        [
+          {
+            role: roles.InitialCustomer,
+            markerId: 'edited-slot',
+            activationStage: 'chicken1',
+            customerGroupId: '',
+            node: { uuid: 'edited-node', name: '已编辑出生点' },
+          },
+        ],
       ],
     ]);
 
@@ -196,7 +229,16 @@ test(
 
     const metadata = JSON.parse(JSON.stringify(author.getUnlockEditorMetadata()));
 
-    assert.deepEqual(metadata.customerSlots, [{ id: 'edited-slot', stage: 'chicken1' }]);
+    assert.deepEqual(metadata.customerSlots, [
+      {
+        id: 'edited-slot',
+        stage: 'chicken1',
+        customerGroupId: '',
+        nodeUuid: 'edited-node',
+        label: '已编辑出生点',
+      },
+    ]);
+
     assert.equal(metadata.tutorials.length, 15);
     assert.equal(author.getDefaultDefinition().customerActivationSlots[0].stage, 'tomatoShelf');
   },
@@ -206,7 +248,7 @@ test(
   '作者入口编译自定义教程镜头且画布坐标独立，恢复空方案保留原版入口',
   /** 真正编译组件字段，确保方案不是仅保留在编辑面板内的假设置。 */
   () => {
-    const Authoring = loadAuthoring();
+    const { LevelAuthoring: Authoring } = loadAuthoring();
     const author = new Authoring();
 
     author.node = editorNode({ x: 0, y: 0, z: 0 });
@@ -237,7 +279,7 @@ test(
   '新场景编译保留独立基础资源和非零出生高度，再覆盖作者地贴与导航编辑',
   /** 用不同设施和岗位 ID 验证没有回退旧关默认值，并检查原 JsonAsset 不被改写。 */
   () => {
-    const Authoring = loadAuthoring();
+    const { LevelAuthoring: Authoring } = loadAuthoring();
     const author = new Authoring();
     const defaults = createDefaultLevelDefinition();
 
@@ -362,7 +404,7 @@ test(
   'Editor 任一前置保留 OR 语义，接受可绕开回边并拒绝真正死锁与失效引用',
   /** 新图的多入口不能误合并为 AND，也不能因一条可绕开的回边拒绝整关。 */
   () => {
-    const Authoring = loadAuthoring();
+    const { LevelAuthoring: Authoring } = loadAuthoring();
     const author = new Authoring();
 
     const pads = ['A', 'B', 'C'].map(
@@ -418,5 +460,78 @@ test(
         (error) => error.includes('其他关卡'),
       ),
     );
+  },
+);
+
+test(
+  '真实数值作者组件编译商品价格与节点前置并由经营层执行速度升级',
+  /** 覆盖作者组件到纯配置再到购买效果的完整链路，避免测试加载器伪造新业务模块。 */ () => {
+    const { LevelAuthoring, BalanceAuthoring, BalanceUpgradeStep, BalanceProductPrice } =
+      loadAuthoring();
+
+    const author = new LevelAuthoring();
+    const balance = new BalanceAuthoring();
+    const components = new Map();
+    const root = editorNode({ x: 0, y: 0, z: 0 }, components);
+
+    const padNode = {
+      isValid: true,
+      uuid: 'shelf-native-node',
+      parent: root,
+      worldPosition: { x: 2, y: 0.08, z: -4 },
+      /** 前置引用通过当前场景的同一个组件类型解析。 */
+      getComponent(Type) {
+        return Type === PadStub ? pad : null;
+      },
+    };
+
+    const pad = Object.assign(new PadStub(), {
+      unlockId: 'tomatoShelf',
+      key: 'tomatoShelf',
+      label: '货架',
+      cost: 3,
+      kind: 0,
+      prerequisites: [],
+      prerequisitesAny: [],
+      stationIds: [],
+      hasSectionGate: false,
+      originalNodeName: '',
+      node: padNode,
+      focusOverride: false,
+    });
+
+    const step = new BalanceUpgradeStep();
+
+    Object.assign(step, { value: 27, cost: 15, prerequisites: [padNode] });
+    components.set(PadStub, [pad]);
+    components.set(BalanceAuthoring, [balance]);
+    author.node = root;
+    balance.node = root;
+    balance.overridePlayerBaseSpeed = true;
+    balance.playerBaseSpeed = 24;
+    balance.speedTrackMode = 1;
+    balance.speedLevels = [step];
+
+    balance.productPrices = [
+      Object.assign(new BalanceProductPrice(), { productId: 'tomato', price: 5 }),
+    ];
+
+    const compiled = JSON.parse(JSON.stringify(author.compile()));
+    const game = new Game({ levelDefinition: compiled });
+
+    assert.equal(game.product('tomato').price, 5);
+    assert.equal(effectivePlayerSpeed(game), 24);
+
+    const speed = game.upgrades.find(
+      /** 当前未完成建设时必须锁住购买入口。 */ (option) => option.id === 'speed',
+    );
+
+    assert.equal(speed.available, false);
+    assert.deepEqual(compiled.balance.player.speed.levels[0].requires, ['tomatoShelf']);
+    game.state.unlockedStages.push('tomatoShelf');
+    game.state.money = 15;
+    assert.equal(game.upgrade('speed'), true);
+    assert.equal(effectivePlayerSpeed(game), 27);
+    assert.equal(game.state.money, 0);
   },
 );

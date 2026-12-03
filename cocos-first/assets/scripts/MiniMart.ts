@@ -342,7 +342,7 @@ export class MiniMart extends Component {
 
       if (this.sceneInfo.id === 'store01-classic')
         this.storeCamera = new ClassicCameraController(this.simulation, this.unlockCamera);
-      else if (this.sceneInfo.id === 'store01-big' || this.sceneInfo.archiveLayout)
+      else
         // 新店只注入各自原版目标表；升级沿用已核验的共用 SkillUpgrade 展示与锁控。
         this.storeCamera = new StoreCameraController(this.simulation, this.unlockCamera, {
           cameraHighlights: this.simulation.levelDefinition.cameraHighlights || {},

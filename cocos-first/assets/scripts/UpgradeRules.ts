@@ -1,3 +1,10 @@
+import {
+  clampPlayerUpgradeLevel,
+  effectivePlayerCapacity,
+  playerBaseValue,
+  resolvePlayerUpgradeTrack,
+} from './BalanceRules.ts';
+
 // APK 1.89.5 现金升级规则来自原生取值函数与第一关激活费用。
 // 证据见 fidelity-audit/full-run/upgrade-native.txt 与 upgrade-findings.md。
 export const WORKER_STACK_PRICE_FACTORS = [1.2, 1.5, 1.8];
@@ -76,44 +83,67 @@ export function buildUpgradeOptions(game: any) {
   const state = game.state,
     result: any[] = [];
 
-  const level = clampLevel(state.upgrades.capacity, 4),
-    prices = game.levelDefinition.upgradeRules?.playerPrices ?? [15, 50, 250, 999];
+  for (const type of ['capacity', 'speed'] as const) {
+    const track = resolvePlayerUpgradeTrack(game, type);
 
-  const player: any = {
-    id: 'capacity',
-    name: '扩容背包',
-    category: 'workers',
-    ownerId: 'player',
-    ownerName: OWNER_NAMES.player,
-    type: 'stack',
-    iconKey: 'player',
-    level,
-    max: 4,
-    cost: prices[Math.min(level, 3)],
-    available: true,
-    ownerUnlocked: true,
-    complete: level === 4,
-    nextForOwner: level < 4,
-    description: `容量 ${3 + level} → ${Math.min(7, 4 + level)}`,
-    rank: game.rank,
-    ...(!game.levelDefinition.upgradeRules
-      ? {
-          legacyRankRequired: [0, 2, 4, 6][Math.min(level, 3)],
-          rankGateImplemented: false,
-          starPathActive: false,
-          upgradeGateSource: 'APK default StarPath disabled',
-        }
-      : {}),
-  };
+    if (!track.enabled) continue;
 
-  const pad = state.upgradePads?.find(
-    /** 匹配当前背包等级对应的地贴，保留已投入金额。 */ (p: any) =>
-      p.upgradeId === 'capacity' && p.level === level,
-  );
+    const level = clampPlayerUpgradeLevel(state.upgrades[type], track.levels.length);
+    const complete = level === track.levels.length;
+    const step = track.levels[Math.min(level, track.levels.length - 1)];
 
-  player.paid = Math.min(player.cost, pad?.paid || 0);
-  player.remaining = player.complete ? 0 : player.cost - player.paid;
-  result.push(player);
+    const available =
+      !complete &&
+      game.unlockSystem.requirements(step.requires, step.requiresAny) &&
+      game.rank >= (step.minRank ?? 1);
+
+    const previous = level ? track.levels[level - 1].value : playerBaseValue(game, type);
+
+    const player: any = {
+      id: type,
+      name: type === 'capacity' ? '扩容背包' : '玩家移动速度',
+      category: 'workers',
+      ownerId: 'player',
+      ownerName: OWNER_NAMES.player,
+      type: type === 'capacity' ? 'stack' : 'speed',
+      iconKey: 'player',
+      level,
+      max: track.levels.length,
+      cost: step?.cost ?? 0,
+      available: complete ? true : available,
+      ownerUnlocked: true,
+      complete,
+      nextForOwner: !complete,
+      description: `${type === 'capacity' ? '容量' : '速度'} ${previous} → ${step?.value ?? previous}`,
+      rank: game.rank,
+      currentValue: previous,
+      nextValue: complete ? previous : step?.value,
+      ...(step
+        ? {
+            requires: step.requires,
+            requiresAny: step.requiresAny || [],
+            minRank: step.minRank ?? 1,
+          }
+        : {}),
+      ...(!game.levelDefinition.upgradeRules && !game.levelDefinition.balance?.player?.[type]
+        ? {
+            legacyRankRequired: [0, 2, 4, 6][Math.min(level, 3)],
+            rankGateImplemented: false,
+            starPathActive: false,
+            upgradeGateSource: 'APK default StarPath disabled',
+          }
+        : {}),
+    };
+
+    const pad = state.upgradePads?.find(
+      /** 按轨道身份匹配当前等级地贴，不把速度付款混入背包。 */ (p: any) =>
+        p.upgradeId === type && p.level === level,
+    );
+
+    player.paid = Math.min(player.cost, pad?.paid || 0);
+    player.remaining = complete ? 0 : player.cost - player.paid;
+    result.push(player);
+  }
 
   const jobs = game.jobs || [],
     stages = game.expansions || game.unlocks || [];
@@ -240,8 +270,13 @@ export function buildUpgradeOptions(game: any) {
 export function normalizeOwnerUpgrades(game: any) {
   const state = game.state;
 
-  state.upgrades.capacity = clampLevel(state.upgrades.capacity, 4);
-  state.player.capacity = 3 + state.upgrades.capacity;
+  for (const type of ['capacity', 'speed'] as const) {
+    const track = resolvePlayerUpgradeTrack(game, type);
+
+    state.upgrades[type] = clampPlayerUpgradeLevel(state.upgrades[type], track.levels.length);
+  }
+
+  state.player.capacity = effectivePlayerCapacity(game);
 
   for (const worker of state.workers) {
     if (!(game.levelDefinition.upgradeRules?.workers ?? WORKER_IDS).includes(worker.jobId))
@@ -284,7 +319,7 @@ export function applyUpgradeToOwner(game: any, option: any) {
 
   if (!current || !current.available || current.complete) return false;
 
-  if (current.ownerId === 'player') game.state.upgrades.capacity++;
+  if (current.ownerId === 'player') game.state.upgrades[current.id]++;
   else if (current.category === 'workers') {
     const worker = game.state.workers.find(
       /** 定位升级项所属员工，防止将等级写入其他岗位。 */ (w: any) => w.jobId === current.ownerId,

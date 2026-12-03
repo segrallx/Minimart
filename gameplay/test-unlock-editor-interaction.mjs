@@ -348,8 +348,8 @@ test(
 );
 
 test(
-  '自动排列保存全部图位置但不改业务，恢复原版清理布局与方案并保留费用名称',
-  /** 覆盖可持久化图编辑与完整恢复入口，而不是仅比对布局算法本身。 */
+  '自动排列保存全部图位置但不改业务，简化面板不保留恢复原版入口',
+  /** 覆盖可持久化图编辑，并保证删除的恢复入口不会被旧调用继续触发。 */
   () => {
     const { host, interaction } = hostFixture();
     const beforePads = model.cloneSnapshot(host.draft.pads);
@@ -357,16 +357,7 @@ test(
     interaction.autoArrange();
     assert.equal(Object.keys(host.draft.layout.positions).length, 3);
     assert.deepEqual(host.draft.pads, beforePads);
-    host.draft.pads[1].cost = 25;
-    host.draft.pads[1].label = '作者名称';
-    host.draft.pads[1].all = [];
-    host.draft.plan = { version: 1, id: 'test', tasks: [], cameraEvents: {} };
-    UnlockEditorPanel.prototype.restoreOriginal.call(host);
-    assert.deepEqual(host.draft.layout, { positions: {} });
-    assert.equal(host.draft.plan, null);
-    assert.deepEqual(host.draft.pads[1].all, ['a']);
-    assert.equal(host.draft.pads[1].cost, 25);
-    assert.equal(host.draft.pads[1].label, '作者名称');
+    assert.equal(UnlockEditorPanel.prototype.restoreOriginal, undefined);
   },
 );
 

@@ -25,6 +25,24 @@ export class UnlockPadAuthoring extends Component {
   cost = 0;
 
   @property({
+    displayName: '覆盖原版节点镜头',
+    tooltip: '在 Inspector 调整下面两项时启用；编排面板会自动维护此开关。',
+  })
+  focusOverride = false;
+
+  @property({
+    displayName: '地贴出现时镜头聚焦',
+    tooltip: '面板勾选后覆盖本节点原有自动镜头设置。',
+  })
+  focusOnAppear = false;
+
+  @property({
+    displayName: '对应物品解锁后镜头聚焦',
+    tooltip: '建设完成聚焦设施，招聘完成聚焦员工。',
+  })
+  focusOnUnlock = false;
+
+  @property({
     type: [Node],
     displayName: '前置地贴',
     tooltip: '把其他解锁地贴节点拖到此数组。所有前置均完成后开放；不允许循环。',

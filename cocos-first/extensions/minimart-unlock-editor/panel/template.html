@@ -2,22 +2,18 @@
   <header class="app-header">
     <div class="heading">
       <span class="eyebrow">MINIMART · CREATOR</span>
-      <h1>解锁编排</h1>
-      <p id="scene-label">读取当前场景中的地贴，调整出现条件并逐步推演。</p>
+      <h1>关卡编排</h1>
+      <p id="scene-label">读取当前场景，编辑解锁关系与经营数值。</p>
     </div>
     <div class="header-state">
       <span id="mode-badge" class="badge">尚未读取</span>
-      <span id="draft-state" class="muted">草稿只在此面板中编辑</span>
+      <span id="draft-state" class="muted">尚未修改</span>
     </div>
   </header>
-  <div class="toolbar" aria-label="场景与草稿操作">
+  <div class="toolbar" aria-label="场景操作">
     <button data-action="load" id="load-button">读取当前场景</button>
-    <button data-action="apply" id="apply-button" class="primary" disabled>应用草稿</button>
-    <button data-action="save" id="save-button" disabled>保存场景</button>
-    <button data-action="preview" id="preview-button" disabled>保存并新档试玩</button>
-    <button data-action="original" id="original-button" class="quiet" disabled>恢复原版方案</button>
-    <button data-action="discard" id="discard-button" class="quiet" disabled>放弃草稿</button>
-    <span class="toolbar-help">应用可在 Creator 中一次撤销；保存后写入场景文件。</span>
+    <button data-action="save" id="save-button" class="primary" disabled>保存</button>
+    <span class="toolbar-help">修改后点击保存，写入当前 Creator 场景。</span>
   </div>
   <div id="notice" class="notice" role="status" aria-live="polite" tabindex="-1">
     正在读取当前场景…
@@ -49,26 +45,29 @@
           role="tab"
           aria-selected="true"
         >
-          解锁关系图
+          解锁关系
         </button>
         <button
           data-action="show-view"
-          data-view="progression"
-          id="progression-view-tab"
+          data-view="economy"
+          id="economy-view-tab"
           role="tab"
           aria-selected="false"
         >
-          教程与镜头
+          经营数值
+        </button>
+        <button
+          data-action="show-view"
+          data-view="upgrades"
+          id="upgrades-view-tab"
+          role="tab"
+          aria-selected="false"
+        >
+          升级配置
         </button>
       </div>
       <div id="unlock-graph" class="graph-body">
         <div class="graph-toolbar">
-          <div class="view-switch" aria-label="工作模式">
-            <button data-action="edit-mode" id="edit-mode-button" aria-pressed="true">编排</button>
-            <button data-action="simulate-mode" id="simulate-mode-button" aria-pressed="false">
-              推演
-            </button>
-          </div>
           <div class="graph-view-actions">
             <button data-action="zoom-out" aria-label="缩小关系图">−</button>
             <span id="zoom-label" class="zoom-label">80%</span>
@@ -94,9 +93,6 @@
           <span><i class="line-sample any"></i>任一前置</span>
           <span id="crossing-count">交叉 0</span>
           <span id="simulation-summary" class="simulation-summary">连线表示完成后的出现条件</span>
-          <button data-action="reset-simulation" id="reset-simulation-button" class="quiet" hidden>
-            重置推演
-          </button>
         </div>
         <div id="graph-viewport" class="graph-viewport" tabindex="0" aria-label="可滚动解锁关系图">
           <div id="graph-space" class="graph-space">
@@ -119,19 +115,14 @@
           滚轮缩放；按住中键拖动画布；左键拖节点保存图位置；端口间连线，Delete 断开。
         </div>
       </div>
-      <div
-        id="progression-panel"
-        data-role="progression"
-        class="progression-container"
-        hidden
-      ></div>
+      <div id="balance-panel" data-role="balance" class="balance-container" hidden></div>
     </section>
     <aside id="inspector" class="inspector" aria-label="选中地贴属性"></aside>
   </main>
   <section class="review" aria-label="校验与改动对比">
     <div class="review-tabs" role="tablist" aria-label="检查内容">
       <button data-action="review-tab" data-tab="changes" role="tab" aria-selected="true">
-        改动 <span id="changes-count">0</span>
+        待保存 <span id="changes-count">0</span>
       </button>
       <button data-action="review-tab" data-tab="checks" role="tab" aria-selected="false">
         配置检查 <span id="checks-count">0</span>
@@ -139,7 +130,7 @@
       <button data-action="review-tab" data-tab="impacts" role="tab" aria-selected="false">
         联动复核 <span id="impacts-count">0</span>
       </button>
-      <span class="review-help">未应用的草稿不会改变游戏。</span>
+      <span class="review-help">修改后点击保存。</span>
     </div>
     <div id="review-content" class="review-content" role="tabpanel" tabindex="0"></div>
   </section>

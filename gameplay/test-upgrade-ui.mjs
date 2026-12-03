@@ -173,7 +173,10 @@ assert.equal(
   'only PLAYER can upgrade before hiring',
 );
 
-assert(panel.value.includes('PLAYER'));
+assert(panel.value.includes('玩家'));
+assert(panel.value.includes('移动速度'));
+assert(panel.value.includes('升级已关闭'));
+assert(panel.value.includes('3 → 4'));
 assert(panel.value.includes('???'));
 assert(panel.value.includes('disabled'));
 const before = writes;
@@ -193,7 +196,7 @@ assert.equal(original.cost, 15);
 game.state.money -= original.cost;
 assert(applyUpgradeToOwner(game, original));
 hud.renderUpgrades();
-assert(panel.value.includes('Stack – Lvl.2'));
+assert(panel.value.includes('手持物品 · 等级 2/5'));
 assert(panel.value.includes('<span>50</span>'));
 
 game.state.workers.push({
@@ -456,4 +459,106 @@ console.log(
     'states, affordability, immediate level/price refresh, one APK next ',
     'action per owner, stable unchanged card DOM.',
   ].join(''),
+);
+
+// 玩家两轨使用真实规则和购买入口，手持锁定不能阻挡已经开放的速度升级。
+const twoTrackGame = new Game({
+  levelDefinition: {
+    id: 'two-player-upgrade-tracks-ui',
+    balance: {
+      player: {
+        capacity: {
+          enabled: true,
+          levels: [
+            {
+              value: 6,
+              cost: 15,
+              requires: ['tomatoShelf'],
+              requiresAny: ['tomato1', 'tomato2'],
+              minRank: 2,
+            },
+          ],
+        },
+        speed: { enabled: true, levels: [{ value: 30, cost: 10, requires: [] }] },
+      },
+    },
+  },
+});
+
+twoTrackGame.state.money = 10;
+hud.game = twoTrackGame;
+hud.state = twoTrackGame.state;
+hud.upgradesOpen = true;
+hud.upgradeCategory = 'workers';
+hud.lastUpgradeMarkup = '';
+hud.renderUpgrades();
+
+/** 提取独立玩家轨道的内容，避免员工卡上的按钮影响状态断言。 */
+function playerTrack(id) {
+  const marker = `data-upgrade-track="${id}">`;
+  const html = panel.value.split(marker)[1];
+
+  assert.ok(html, `player track ${id}`);
+
+  return html.split('<div class="mm-player-upgrade-track"')[0].split('</article>')[0];
+}
+
+assert.match(playerTrack('capacity'), /手持物品 · 等级 1\/2/);
+assert.match(playerTrack('capacity'), /3 → 6/);
+assert.match(playerTrack('capacity'), /未解锁 · 需完成：/);
+assert.match(playerTrack('capacity'), /需任选完成：/);
+assert.match(playerTrack('capacity'), /需达到等级 2/);
+assert.match(playerTrack('capacity'), /data-option="capacity" disabled/);
+assert.match(playerTrack('speed'), /23 → 30/);
+assert.match(playerTrack('speed'), /data-option="speed" aria-describedby/);
+assert.doesNotMatch(playerTrack('speed'), / disabled/);
+assert.match(playerTrack('speed'), /可升级/);
+const purchases = [];
+
+hud.handlers = {
+  /** 使用真实游戏购买，验证两按钮分发稳定身份且立即刷新各自等级。 */
+  action: (kind, id) => {
+    purchases.push({ kind, id });
+    assert.equal(twoTrackGame.upgrade(id), true);
+  },
+};
+
+hud.onClick({
+  target: {
+    /** 模拟点击独立速度按钮，不通过直接修改等级绕过购买流程。 */
+    closest: () => ({ dataset: { kind: 'upgrade', option: 'speed' } }),
+  },
+});
+
+assert.deepEqual(purchases, [{ kind: 'upgrade', id: 'speed' }]);
+assert.equal(twoTrackGame.state.upgrades.capacity, 0);
+assert.equal(twoTrackGame.state.upgrades.speed, 1);
+assert.equal(twoTrackGame.state.money, 0);
+assert.match(playerTrack('speed'), /已满级/);
+assert.match(playerTrack('speed'), /data-option="speed" disabled/);
+twoTrackGame.state.unlockedStages.push('tomatoShelf', 'tomato2');
+twoTrackGame.state.playerLevelXP = 1;
+hud.renderUpgrades();
+assert.match(playerTrack('capacity'), /现金不足，还差 15/);
+assert.doesNotMatch(playerTrack('capacity'), /未解锁/);
+twoTrackGame.state.money = 15;
+hud.renderUpgrades();
+assert.match(playerTrack('capacity'), /可升级/);
+assert.doesNotMatch(playerTrack('capacity'), /data-option="capacity" disabled/);
+
+hud.onClick({
+  target: {
+    /** 余额补齐后独立购买手持轨道，不重复购买已满级速度。 */
+    closest: () => ({ dataset: { kind: 'upgrade', option: 'capacity' } }),
+  },
+});
+
+assert.equal(twoTrackGame.state.player.capacity, 6);
+assert.equal(twoTrackGame.state.upgrades.speed, 1);
+assert.match(playerTrack('capacity'), /已满级/);
+assert.match(playerTrack('capacity'), /data-option="capacity" disabled/);
+assert.equal(twoTrackGame.state.money, 0);
+
+console.log(
+  'PASS player upgrade tracks: independent buttons, exact gate reasons, cash shortage and max levels.',
 );

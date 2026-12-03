@@ -1,13 +1,13 @@
 {
   "package_version": 2,
   "name": "minimart-unlock-editor",
-  "version": "1.2.0",
-  "description": "MiniMart 小店、文兄关与一权关地贴编排，支持提交任务前置、拖动连线、保存和独立试玩。",
+  "version": "1.3.0",
+  "description": "MiniMart 关卡编排：解锁关系、经营数值、玩家升级与节点镜头聚焦，读取后修改并保存。",
   "editor": ">=3.8.6",
   "main": "./main.cjs",
   "panels": {
     "default": {
-      "title": "MiniMart · 解锁编排",
+      "title": "MiniMart · 关卡编排",
       "type": "dockable",
       "main": "./panel/index.cjs",
       "size": {

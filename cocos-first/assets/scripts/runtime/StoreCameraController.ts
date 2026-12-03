@@ -1,4 +1,5 @@
 import type { Game } from '../Game';
+import { PadFocusController } from './PadFocusRules';
 import type { AuthoredProgressionPlan } from './ProgressionPlan';
 import {
   UnlockCameraDirector,
@@ -35,6 +36,12 @@ export interface StoreCameraOptions {
 export class StoreCameraController {
   tutorial: StoreTutorialController | null;
   private upgradeMenuRemaining = 0;
+  private padFocus: PadFocusController | null;
+  private queuedShots: Array<{
+    targets: UnlockCameraTarget[];
+    request: CameraHighlightRequest;
+    hideUpgradeMenu: boolean;
+  }> = [];
 
   /** 按本店配置建立原版镜头策略；未启用的教程不创建状态，不影响其他店铺存档。 */
   constructor(
@@ -43,6 +50,11 @@ export class StoreCameraController {
     private readonly options: StoreCameraOptions = {},
   ) {
     this.tutorial = options.createTutorial?.(game) || null;
+
+    this.padFocus =
+      game.levelDefinition.padFocus && Object.keys(game.levelDefinition.padFocus).length
+        ? new PadFocusController(game)
+        : null;
   }
 
   /** 显式方案只属于小店，通用大店控制器即使被误传同名配置也不套用。 */
@@ -55,7 +67,13 @@ export class StoreCameraController {
 
   /** 原升级菜单隐去整个锁控窗口，之后恢复原分类、滚动和卡片状态。 */
   get hidesUpgradeMenu(): boolean {
-    return this.upgradeMenuRemaining > 0;
+    return (
+      this.upgradeMenuRemaining > 0 ||
+      this.queuedShots.some(
+        /** 排队中的升级展示也继续隐藏菜单，真正开播时再启动对应的展示计时。 */
+        (shot) => shot.hideUpgradeMenu,
+      )
+    );
   }
 
   /** 当前任务由原始任务序列决定，按钮只请求聚焦而不替玩家移动或完成任务。 */
@@ -81,6 +99,11 @@ export class StoreCameraController {
       )
     )
       return;
+
+    const authoredTargets = this.padFocus?.onEvent(event);
+
+    if (authoredTargets !== null && authoredTargets !== undefined)
+      this.show(authoredTargets, { delay: 0 }, true);
 
     if (this.authoredPlan) {
       const key =
@@ -138,31 +161,49 @@ export class StoreCameraController {
 
     const timing = authored?.upgradeCue || { delay: 0, blend: 0.5, ease: 'smooth' as const };
 
-    this.show([target], timing);
+    this.show([target], timing, true, true);
 
     this.upgradeMenuRemaining = authored
       ? authored.upgradeCue.delay + authored.upgradeCue.duration + 0.5
       : UNLOCK_CAMERA_TIMING.focus + 0.5;
   }
 
-  /** 原版保留已完成目标；自定义严格采用作者开关，缺省由原生解析器判断。 */
-  private show(targets: readonly UnlockCameraTarget[], request: CameraHighlightRequest = {}): void {
-    this.director.show(
-      targets.map(
-        /** 复制目标后只为原版补保留标志，自定义 false 和未设置都不能被覆盖。 */ (target) => ({
+  /** 显式节点使用自己的展示；其余自动镜头过滤受控目标，避免同一出现边沿重复拉镜。 */
+  private show(
+    targets: readonly UnlockCameraTarget[],
+    request: CameraHighlightRequest = {},
+    direct = false,
+    hideUpgradeMenu = false,
+  ): void {
+    const filtered = direct ? targets : this.padFocus?.filterLegacyTargets(targets) || targets;
+
+    if (!filtered.length) return;
+
+    const shot = {
+      targets: filtered.map(
+        /** 作者节点完成后仍有原位可供展示；继承方案继续保留原来的完成标志约束。 */
+        (target) => ({
           ...target,
-          includeCompleted: this.authoredPlan ? target.includeCompleted : true,
+          includeCompleted: !this.authoredPlan ? true : target.includeCompleted,
         }),
       ),
-      { ...request, protected: true },
-    );
+      request: { ...request, protected: true },
+      hideUpgradeMenu,
+    };
+
+    if (
+      this.padFocus &&
+      (this.director.active || this.director.blocksMovement || this.queuedShots.length)
+    )
+      this.queuedShots.push(shot);
+    else this.director.show(shot.targets, shot.request);
   }
 
   /** 原任务按钮只触发即时聚焦，不把任务说明误当自动镜头或自动寻路。 */
   focusTask(): void {
     const plan = this.tutorial?.focusTask();
 
-    if (plan) this.show(plan.targets, plan);
+    if (plan) this.show(plan.targets, plan, true);
   }
 
   /** 暂停时由调用方传零，升级菜单恢复和任务提示均使用正常渲染时间而非 QA 加速。 */
@@ -171,12 +212,34 @@ export class StoreCameraController {
     const plan = this.tutorial?.update(dt);
 
     if (plan) this.show(plan.targets, plan);
+
+    if (this.padFocus && !this.game.state.paused) {
+      for (const targets of this.padFocus.update()) this.show(targets, { delay: 0 }, true);
+
+      if (!this.director.active && !this.director.blocksMovement && this.queuedShots.length) {
+        const next = this.queuedShots.shift()!;
+
+        this.director.show(next.targets, next.request);
+
+        if (next.hideUpgradeMenu)
+          this.upgradeMenuRemaining =
+            (next.request.delay ?? UNLOCK_CAMERA_TIMING.delay) +
+            (next.request.duration ?? UNLOCK_CAMERA_TIMING.focus) +
+            0.5;
+      }
+    }
   }
 
   /** 重开丢弃旧镜头、菜单计时和任务状态，再从本店新建经营状态恢复原任务。 */
   reset(): void {
     this.director.clear();
     this.upgradeMenuRemaining = 0;
+    this.queuedShots = [];
+
+    this.padFocus =
+      this.game.levelDefinition.padFocus && Object.keys(this.game.levelDefinition.padFocus).length
+        ? new PadFocusController(this.game)
+        : null;
 
     this.tutorial = this.options.createTutorial?.(this.game) || null;
   }

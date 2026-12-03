@@ -69,9 +69,13 @@ export class Game implements SimulationContext {
     this.levelDefinition = resolveLevelDefinition(levelDefinition);
     this.products = copy(this.levelDefinition.productCatalog ?? PRODUCTS);
 
+    for (const [id, price] of Object.entries(this.levelDefinition.balance?.productPrices || {}))
+      this.products[id].price = price;
+
     this.config = {
       ...CONFIG,
       ...this.levelDefinition.simulation,
+      ...this.levelDefinition.balance?.simulation,
       ...config,
     };
 
@@ -142,6 +146,7 @@ export class Game implements SimulationContext {
     this._nextCoinId = 1;
     this._resetTransientState();
     const definition = this.levelDefinition;
+    const startingMoney = definition.balance?.startingMoney ?? definition.startingMoney ?? 0;
 
     this.state = {
       player: {
@@ -163,7 +168,7 @@ export class Game implements SimulationContext {
       hired: [],
       deliveryTaskProgress: {},
       deliveryTaskRewards: [],
-      money: definition.startingMoney ?? 0,
+      money: startingMoney,
       padCashInFlight: [],
       initialCash: copy(definition.initialCash),
       earned: 0,
@@ -176,6 +181,7 @@ export class Game implements SimulationContext {
       time: 0,
       paused: false,
       customerActivatedSlots: [],
+      customerArrivalState: null,
       upgrades: {
         capacity: 0,
         speed: 0,
@@ -186,7 +192,7 @@ export class Game implements SimulationContext {
       cashPickups: [],
       checkoutRevenue: 0,
       stats: {
-        startingMoney: definition.startingMoney ?? 0,
+        startingMoney,
         initialCashCollected: 0,
         harvested: 0,
         stocked: 0,
@@ -197,7 +203,7 @@ export class Game implements SimulationContext {
       objective: '采集番茄，送到货架，再到结算台收款',
     };
 
-    if (definition.upgradeRules) normalizeOwnerUpgrades(this);
+    if (definition.upgradeRules || definition.balance) normalizeOwnerUpgrades(this);
 
     this.obstacles = this.navigation.buildObstacles();
     this._syncUpgradePads();

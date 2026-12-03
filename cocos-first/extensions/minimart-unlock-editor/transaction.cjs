@@ -1,6 +1,7 @@
 'use strict';
 
 const model = require('./model.cjs');
+const { prepareBalanceChanges } = require('./balance-transaction.cjs');
 
 const FIELD_NAMES = Object.freeze({
   all: 'prerequisites',
@@ -21,8 +22,11 @@ function copy(value) {
 
 /** 已登记关卡使用各自数据根写入，其他场景即便伪造 editable 也不能越过身份限制。 */
 function assertEditable(snapshot) {
-  if (!snapshot?.editable || !model.supportsEditing(snapshot))
-    throw new Error('当前关卡只读；仅允许编辑普通小店、文兄关与一权关的地贴。');
+  if (
+    !(snapshot?.editable && model.supportsEditing(snapshot)) &&
+    !model.supportsBalanceEditing(snapshot)
+  )
+    throw new Error('当前关卡只读，或尚未准备数值作者组件。');
 }
 
 /** 将模型校验中的明确错误合并展示，警告仍留给作者判断经营和教程影响。 */
@@ -48,6 +52,19 @@ function effectiveValue(dump) {
     return dump.value.map(/** 逐项提取节点引用或标量值，不保留元素编辑器元数据。 */ effectiveValue);
 
   if (dump.type === 'cc.Node') return dump.value?.uuid;
+
+  if (dump.value && typeof dump.value === 'object')
+    return Object.fromEntries(
+      Object.entries(dump.value).map(
+        /** 结构化数值对象只比较各子属性的实际值，忽略 Inspector 提示和类型元数据。 */
+        ([key, entry]) => [
+          key,
+          entry && typeof entry === 'object' && Object.hasOwn(entry, 'value')
+            ? effectiveValue(entry)
+            : entry,
+        ],
+      ),
+    );
 
   return dump.value;
 }
@@ -117,6 +134,60 @@ async function prepareChanges(base, changes, request) {
   const prepared = [];
 
   for (const change of changes) {
+    if (change.key === '@level' && change.field === 'padFocus') {
+      const keys = new Set([
+        ...Object.keys(change.before || {}),
+        ...Object.keys(change.after || {}),
+      ]);
+
+      for (const key of keys) {
+        const pad = byKey.get(key);
+        const rule = change.after?.[key];
+
+        if (!pad || pad.kind === 'task') throw new Error(`节点镜头引用不存在的建设或招聘：${key}`);
+
+        if (!dumps.has(pad.nodeUuid))
+          dumps.set(pad.nodeUuid, await request('scene', 'query-node', pad.nodeUuid));
+
+        const values = {
+          focusOverride: !!rule,
+          ...(rule ? { focusOnAppear: rule.appear, focusOnUnlock: rule.unlock } : {}),
+        };
+
+        for (const [field, value] of Object.entries(values)) {
+          const identity = {
+            componentIndex: pad.componentIndex,
+            componentUuid: pad.componentUuid,
+            label: pad.label,
+            field,
+          };
+
+          const original = fieldFromNode(dumps.get(pad.nodeUuid), identity);
+          const after = { ...copy(original), value };
+
+          if (sameValue(original, after)) continue;
+
+          prepared.push({
+            ...identity,
+            uuid: pad.nodeUuid,
+            path: `__comps__.${pad.componentIndex}.${field}`,
+            before: copy(original),
+            after,
+          });
+        }
+      }
+
+      continue;
+    }
+
+    if (change.key === '@balance' && change.field === 'rules') {
+      prepared.push(
+        ...(await prepareBalanceChanges(base, change.after, request, fieldFromNode, sameValue)),
+      );
+
+      continue;
+    }
+
     const level = change.key === '@level';
 
     const pad = level
@@ -244,7 +315,7 @@ async function applyTransaction({ base, draft, readGraph, request }) {
 
   const undoId = await request('scene', 'begin-recording', uuids, {
     auto: false,
-    tag: '调整解锁编排',
+    tag: '调整关卡配置',
   });
 
   if (typeof undoId !== 'string' || !undoId)

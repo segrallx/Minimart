@@ -981,3 +981,123 @@ input[readonly] {
   cursor: grabbing !important;
   user-select: none;
 }
+
+.balance-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+}
+
+.balance-intro {
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+
+.balance-card {
+  padding: 16px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.balance-card > h2 {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.balance-card .inspector-help {
+  margin-bottom: 12px;
+}
+
+.balance-table {
+  margin-top: 12px;
+}
+
+.balance-row {
+  display: grid;
+  grid-template-columns:
+    minmax(140px, 1.5fr) minmax(70px, 0.7fr) minmax(100px, 1fr) minmax(70px, 0.7fr)
+    60px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+}
+
+.balance-table-head {
+  color: var(--muted);
+  border: 0;
+}
+
+.balance-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.balance-input input {
+  min-width: 70px;
+}
+
+.balance-input button {
+  flex: 1;
+}
+
+.balance-select,
+.balance-conditions {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.6fr) minmax(150px, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.balance-conditions {
+  align-items: start;
+}
+
+.balance-conditions select {
+  min-height: 92px;
+}
+
+.balance-conditions option {
+  padding: 4px;
+}
+
+.balance-level {
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--background);
+}
+
+.balance-level-heading,
+.balance-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.balance-level h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.focus-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin: 5px 0;
+}
+
+.focus-checkbox input {
+  flex: 0 0 auto;
+  width: 16px;
+  min-height: 16px;
+}

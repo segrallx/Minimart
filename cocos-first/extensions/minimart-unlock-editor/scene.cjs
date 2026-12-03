@@ -7,6 +7,16 @@ function plain(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
+/** 世界矩阵重算可产生末位浮点抖动；只规范只读坐标，费用和经营参数仍逐字比较。 */
+function positionOf(node) {
+  return Object.fromEntries(
+    ['x', 'y', 'z'].map(
+      /** 百万分之一单位远小于编辑精度，消除场景消息往返造成的伪冲突。 */
+      (axis) => [axis, Number(node.worldPosition[axis].toFixed(6))],
+    ),
+  );
+}
+
 /** 只读取真实作者组件；节点引用按当前关卡身份解析，不依靠名称猜测或重建场景。 */
 function readGraph() {
   const { director, js, Component } = require('cc');
@@ -51,6 +61,18 @@ function readGraph() {
 
   const defaults = authoring.getDefaultDefinition();
 
+  const balanceData =
+    typeof authoring.getBalanceEditorData === 'function' ? authoring.getBalanceEditorData() : null;
+
+  const balanceScenes = {
+    Store01_Classic: 'mm',
+    Store01_Big: 'mm/big-store1',
+    Store03_Portrait: 'mm/store03',
+    Store13_Cross: 'mm/store13',
+    Store01_Wenxiong: 'mm/wenxiong1',
+    Store01_Yiquan: 'mm/yiquan1',
+  };
+
   return plain({
     version: 1,
     scene: { uuid: scene.uuid, name: scene.name },
@@ -59,6 +81,17 @@ function readGraph() {
     authoringComponentIndex: authoring.node.getComponents(Component).indexOf(authoring),
     levelId: authoring.levelId,
     datasetRoot: authoring.datasetRoot,
+    ...(typeof authoring.getPadFocusEditorData === 'function'
+      ? authoring.getPadFocusEditorData()
+      : {}),
+    ...(balanceData
+      ? {
+          ...balanceData,
+          balanceEditable:
+            !!balanceData.balanceAuthoring && balanceScenes[scene.name] === authoring.datasetRoot,
+          balanceNativeCapacity: defaults.balance?.player?.capacity == null,
+        }
+      : {}),
     editable:
       (scene.name === 'Store01_Classic' && authoring.datasetRoot === 'mm') ||
       (scene.name === 'Store01_Wenxiong' && authoring.datasetRoot === 'mm/wenxiong1') ||
@@ -87,11 +120,7 @@ function readGraph() {
                 },
               }
             : {}),
-          position: {
-            x: pad.node.worldPosition.x,
-            y: pad.node.worldPosition.y,
-            z: pad.node.worldPosition.z,
-          },
+          position: positionOf(pad.node),
         }),
       ),
       ...tasks.map(
@@ -108,11 +137,7 @@ function readGraph() {
           any: [],
           stationIds: [],
           delivery: { product: task.product, amount: task.amount },
-          position: {
-            x: task.node.worldPosition.x,
-            y: task.node.worldPosition.y,
-            z: task.node.worldPosition.z,
-          },
+          position: positionOf(task.node),
         }),
       ),
     ],
@@ -151,7 +176,9 @@ function localRequest(channel, message, ...args) {
 }
 
 /** 同一次场景脚本执行中完成固定字段事务，复用快照防陈旧、冲突保护及恢复逻辑。 */
-async function applyGraph({ base, draft } = {}) {
+async function applyGraph(input = {}) {
+  const { base, draft } = typeof input === 'string' ? JSON.parse(input) : input;
+
   return applyTransaction({ base, draft, readGraph, request: localRequest });
 }
 

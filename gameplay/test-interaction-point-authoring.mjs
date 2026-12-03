@@ -4,13 +4,15 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
 import { Game } from '../cocos-first/assets/scripts/Game.ts';
-import { createDefaultLevelDefinition } from '../cocos-first/assets/scripts/level/LevelDefaults.ts';
+import * as levelDefaults from '../cocos-first/assets/scripts/level/LevelDefaults.ts';
+
+const { createDefaultLevelDefinition } = levelDefaults;
 
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
 const engine = require('./helpers/rendering-harness.cjs');
 const progression = require('./helpers/unlock-editor-metadata.cjs');
-const { Node, Mat4, Quat, Vec3 } = engine;
+const { Node: HarnessNode, Mat4, Quat, Vec3 } = engine;
 const scriptRoot = '../cocos-first/assets/scripts/authoring/';
 const dataRoot = '../cocos-first/assets/resources/mm/wenxiong1/';
 
@@ -50,6 +52,16 @@ function scriptType(name) {
   return result;
 }
 
+/** 在既有变换替身上补齐原生同节点组件查询，真实作者身份仍通过 instanceof 匹配。 */
+class Node extends HarnessNode {
+  /** 编辑器元数据读取组件索引，必须只返回当前节点的同类实例。 */
+  getComponents(Type) {
+    return this.components.filter(
+      /** 保持与 Creator 相同的组件类型筛选语义。 */ (component) => component instanceof Type,
+    );
+  }
+}
+
 /** 用最小组件基类隔离引擎生命周期，编译逻辑仍运行真实源码。 */
 class Component {}
 
@@ -67,14 +79,17 @@ function modules() {
   const cache = new Map();
 
   /** 只替代引擎与既有测试夹具，作者模块之间保持真实调用。 */
-  function load(name) {
-    if (cache.has(name)) return cache.get(name);
+  function load(name, parent = new URL(scriptRoot, import.meta.url)) {
+    const filename = new URL(name.endsWith('.ts') ? name : `${name}.ts`, parent);
+    const cacheKey = filename.href;
+
+    if (cache.has(cacheKey)) return cache.get(cacheKey);
 
     const exports = {};
 
-    cache.set(name, exports);
+    cache.set(cacheKey, exports);
 
-    const compiled = ts.transpileModule(read(scriptRoot + name + '.ts'), {
+    const compiled = ts.transpileModule(readFileSync(filename, 'utf8'), {
       compilerOptions: {
         target: ts.ScriptTarget.ES2020,
         module: ts.ModuleKind.CommonJS,
@@ -91,6 +106,7 @@ function modules() {
         if (path === 'cc')
           return {
             ...engine,
+            Node,
             Component,
             Camera,
             JsonAsset,
@@ -107,14 +123,19 @@ function modules() {
             },
           };
 
-        if (path.includes('LevelDefaults')) return { createDefaultLevelDefinition };
+        if (path.includes('LevelDefaults')) return levelDefaults;
 
-        if (path.includes('ProgressionPlan') || path === './UnlockEditorMetadata')
+        if (
+          path.includes('ProgressionPlan') ||
+          path.includes('BalanceRules') ||
+          path.includes('PadFocusRules') ||
+          path === './UnlockEditorMetadata'
+        )
           return progression;
 
         if (path === './LevelEditorBuilder') return {};
 
-        return load(path.replace('./', ''));
+        return load(path, filename);
       },
     });
 
@@ -134,6 +155,7 @@ function fixture() {
 
   for (const name of [
     'LevelAuthoring',
+    'BalanceAuthoring',
     'FacilityAuthoring',
     'StaticSourceAuthoring',
     'SpawnMarker',
@@ -540,5 +562,57 @@ test(
 
     for (const [index, vertex] of area.vertices.entries())
       closePoint(result.corners[index], { x: vertex.worldPosition.x, z: -vertex.worldPosition.z });
+  },
+);
+
+test(
+  'real balance authoring shares component identity and compiles native node conditions',
+  /** 真实新模块必须进入已有场景夹具；有效节点被编译，跨作者节点则由正式校验拒绝。 */
+  () => {
+    const { author, load } = fixture();
+    const Balance = load('BalanceAuthoring').BalanceAuthoring;
+    const { BalanceUpgradeStep } = load('./BalanceAuthoring');
+    const Pad = load('UnlockPadAuthoring').UnlockPadAuthoring;
+    const balance = author.node.getComponent(Balance);
+
+    const pad = author.node.getComponentsInChildren(Pad).find(
+      /** 选择当前关卡的真实建设节点，不伪造稳定前置身份。 */
+      (candidate) => candidate.kind === 0,
+    );
+
+    assert(balance, '已保存的经营作者组件必须实际反序列化');
+    assert.equal(load('./BalanceAuthoring').BalanceAuthoring, Balance);
+    assert.equal(balance.compile(), null);
+    assert(author.getBalanceEditorData().balanceAuthoring.componentIndex >= 0);
+    const step = new BalanceUpgradeStep();
+
+    step.value = 7;
+    step.cost = 19;
+    step.prerequisites = [pad.node];
+    balance.overridePlayerBaseSpeed = true;
+    balance.playerBaseSpeed = 29;
+    balance.capacityTrackMode = 1;
+    balance.capacityLevels = [step];
+    const compiled = JSON.parse(JSON.stringify(author.compile()));
+
+    assert.equal(compiled.balance.player.baseSpeed, 29);
+
+    assert.deepEqual(compiled.balance.player.capacity.levels[0], {
+      value: 7,
+      cost: 19,
+      requires: [pad.key],
+    });
+
+    assert.equal(progression.effectivePlayerSpeed(new Game({ levelDefinition: compiled })), 29);
+    const foreign = new Node('不属于当前作者的前置节点');
+
+    foreign.addComponent(Pad).unlockId = pad.unlockId;
+    step.prerequisites = [foreign];
+
+    assert.throws(
+      /** 同名的外部节点不能冒充当前场景内的原生引用。 */
+      () => author.compile(),
+      /__missing|不存在|引用/,
+    );
   },
 );

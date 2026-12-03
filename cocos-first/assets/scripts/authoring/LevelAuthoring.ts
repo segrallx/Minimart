@@ -10,6 +10,10 @@ import { ObstacleAuthoring } from './ObstacleAuthoring';
 import { DeliveryTaskAuthoring } from './DeliveryTaskAuthoring';
 import { InteractionPointAuthoring } from './InteractionPointAuthoring';
 import { InteractionAreaAuthoring } from './InteractionAreaAuthoring';
+import { BalanceAuthoring } from './BalanceAuthoring';
+import { buildBalanceDefaults, validateBalanceDefinition } from '../BalanceRules';
+import type { BalanceDefinition } from '../BalanceRules';
+import { buildPadFocusDefaults } from '../runtime/PadFocusRules';
 import { buildDefaultLevel, buildFacilityInteractions } from './LevelEditorBuilder';
 import { buildUnlockEditorMetadata } from './UnlockEditorMetadata';
 import { validateProgressionPlan } from '../runtime/ProgressionPlan';
@@ -105,6 +109,69 @@ export class LevelAuthoring extends Component {
     return this.baseDefinition
       ? JSON.parse(JSON.stringify(this.baseDefinition.json))
       : createDefaultLevelDefinition();
+  }
+
+  /** 稀疏作者覆盖叠加在本关基础定义上，恢复继承时不会改写共享来源或其它店铺。 */
+  private compileBalance(defaults: LevelDefinition): BalanceDefinition | undefined {
+    const authored = this.node.getComponent(BalanceAuthoring)?.compile();
+    const baseline = defaults.balance;
+
+    if (!authored) return baseline;
+
+    return {
+      ...baseline,
+      ...authored,
+      ...(baseline?.simulation || authored.simulation
+        ? { simulation: { ...baseline?.simulation, ...authored.simulation } }
+        : {}),
+      ...(baseline?.productPrices || authored.productPrices
+        ? { productPrices: { ...baseline?.productPrices, ...authored.productPrices } }
+        : {}),
+      ...(baseline?.player || authored.player
+        ? { player: { ...baseline?.player, ...authored.player } }
+        : {}),
+    };
+  }
+
+  /** 面板与 Inspector 读取同一份原生配置，基线和作者覆盖分开展示。 */
+  getBalanceEditorData() {
+    const defaults = this.getDefaultDefinition();
+    const component = this.node.getComponent(BalanceAuthoring);
+
+    return {
+      balance: component?.compile() || null,
+      balanceDefaults: buildBalanceDefaults(defaults),
+      balanceAuthoring: component
+        ? {
+            nodeUuid: component.node.uuid,
+            componentUuid: component.uuid,
+            componentIndex: component.node.getComponents(Component).indexOf(component),
+          }
+        : null,
+    };
+  }
+
+  /** 单节点镜头覆盖只保存在对应地贴组件，详情面板的两个勾选项使用同一数据。 */
+  getPadFocusEditorData() {
+    const overrides: NonNullable<LevelDefinition['padFocus']> = {};
+
+    for (const pad of this.node.getComponentsInChildren(UnlockPadAuthoring))
+      if (pad.focusOverride)
+        overrides[pad.key] = { appear: pad.focusOnAppear, unlock: pad.focusOnUnlock };
+
+    return {
+      padFocus: Object.keys(overrides).length ? overrides : null,
+      padFocusDefaults: buildPadFocusDefaults(this.getDefaultDefinition()),
+    };
+  }
+
+  /** 显式准备原生数值组件，不改现有默认值、模型、进度、教程或镜头。 */
+  prepareBalanceAuthoring() {
+    if (!EDITOR) throw new Error('只允许在 Creator 中准备数值作者组件');
+
+    if (!this.node.getComponent(BalanceAuthoring)) this.node.addComponent(BalanceAuthoring);
+
+    return this.getBalanceEditorData();
   }
 
   /** 将保存点位和真实互动几何写回基准定义，后续统一设施变换恰好作用一次。 */
@@ -203,7 +270,13 @@ export class LevelAuthoring extends Component {
       slots.length
         ? slots.map(
             /** 采用当前 Inspector 值，避免在作者调整客流入口后仍提示旧关联。 */
-            (marker) => ({ id: marker.markerId, stage: marker.activationStage }),
+            (marker) => ({
+              id: marker.markerId,
+              stage: marker.activationStage,
+              nodeUuid: marker.node.uuid,
+              label: marker.node.name,
+              customerGroupId: marker.customerGroupId,
+            }),
           )
         : undefined,
     );
@@ -343,6 +416,9 @@ export class LevelAuthoring extends Component {
 
     const tasks = this.node.getComponentsInChildren(DeliveryTaskAuthoring);
     const defaults = this.getDefaultDefinition();
+    const balance = this.node.getComponent(BalanceAuthoring);
+
+    if (balance) errors.push(...balance.validate());
 
     for (const task of tasks) {
       if (!task.taskId || byKey.has(task.key)) errors.push(`任务 ID 为空或重复：${task.key}`);
@@ -431,6 +507,43 @@ export class LevelAuthoring extends Component {
 
     for (const key of edges.keys())
       if (!reachable.has(key)) errors.push(`解锁链循环或无法从开局到达：${key}`);
+
+    const balanceDefinition = {
+      ...defaults,
+      initialUnlockedStages: [...this.initialUnlockedStages],
+      stages: pads
+        .filter(
+          /** 数值门槛读取当前作者建设身份，而不是生成脚本中的历史节点。 */
+          (pad) => pad.kind === UnlockPadKind.Build,
+        )
+        .map(
+          /** 升级条件验证只需要真实身份及当前前置图，其余字段在正式编译时生成。 */
+          (pad) => ({
+            id: pad.unlockId,
+            requires: edges.get(pad.key)?.all || [],
+            requiresAny: edges.get(pad.key)?.any || [],
+          }),
+        ),
+      jobs: pads
+        .filter(
+          /** 招聘条件保持独立的岗位命名空间。 */
+          (pad) => pad.kind === UnlockPadKind.Hire,
+        )
+        .map(
+          /** 直接读取当前招聘前置，防止旧基线把已重排条件误判为不可达。 */
+          (pad) => ({
+            id: pad.unlockId,
+            requires: edges.get(pad.key)?.all || [],
+            requiresAny: edges.get(pad.key)?.any || [],
+          }),
+        ),
+      deliveryTasks: tasks.map(
+        /** 原生任务增删改名后，升级条件立即使用当前保存身份。 */
+        (task) => task.compile(),
+      ),
+    } as LevelDefinition;
+
+    errors.push(...validateBalanceDefinition(this.compileBalance(defaults), balanceDefinition));
 
     const groups = this.getDefaultDefinition().customerGroups || [];
 
@@ -549,6 +662,10 @@ export class LevelAuthoring extends Component {
       ...(defaults.interactionAreas ? { interactionAreas: defaults.interactionAreas } : {}),
       id: this.levelId,
       datasetRoot: this.datasetRoot,
+      ...(this.compileBalance(defaults) ? { balance: this.compileBalance(defaults) } : {}),
+      ...(defaults.padFocus || this.getPadFocusEditorData().padFocus
+        ? { padFocus: { ...defaults.padFocus, ...this.getPadFocusEditorData().padFocus } }
+        : {}),
       ...(this.datasetRoot === 'mm' ? { progressionPlan: this.getProgressionPlan() } : {}),
       stages: pads
         .filter(

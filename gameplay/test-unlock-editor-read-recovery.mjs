@@ -58,7 +58,7 @@ test(
     const { host, state, pending } = fixture();
     const before = structuredClone(host.draft);
     const reading = host.request('read-graph', undefined, '正在读取');
-    const rejection = assert.rejects(reading, /超过 10 秒.*读取当前场景.*草稿已保留/);
+    const rejection = assert.rejects(reading, /超过 10 秒.*读取当前场景.*编辑已保留/);
 
     assert.equal(host.busy, true);
     assert.equal(await host.beforeClose(), false);

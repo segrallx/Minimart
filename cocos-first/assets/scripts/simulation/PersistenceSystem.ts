@@ -358,8 +358,7 @@ export class PersistenceSystem {
         ? Math.max(0, loaded.playerLevelXP)
         : 0;
 
-      loaded.upgrades.speed = 0;
-      loaded.upgrades.capacity = Math.min(loaded.upgrades.capacity, 4);
+      // 玩家轨道在挂载状态后按当前场景配置统一归一化，自定义速度等级不能被旧迁移清零。
       loaded.currentDemandIndex = loaded.currentDemandIndex || 0;
       loaded.temporaryDemandIndex = loaded.temporaryDemandIndex || 0;
 
@@ -822,6 +821,7 @@ export class PersistenceSystem {
       game.deliveryTaskSystem.restoreProgress();
       normalizeOwnerUpgrades(game);
       game._syncUpgradePads();
+      game.customerAI.restoreCustomerArrivalState();
 
       return true;
     } catch {

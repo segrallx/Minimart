@@ -2,6 +2,7 @@ import type { LevelDefinition } from '../level/LevelDefinition.ts';
 import { CLASSIC_TUTORIAL_TASKS } from '../runtime/ClassicTutorialCamera.ts';
 import { unlockCameraTargets } from '../runtime/UnlockCameraDirector.ts';
 import { createOriginalProgressionPlan } from '../runtime/ProgressionPlan.ts';
+import { PRODUCTS } from '../level/LevelDefaults.ts';
 
 /** 从运行时唯一任务表与镜头解析器提取只读关联，编辑器不再复制原版目标映射。 */
 export function buildUnlockEditorMetadata(
@@ -33,6 +34,10 @@ export function buildUnlockEditorMetadata(
   ];
 
   return {
+    products: Object.entries(definition.productCatalog || PRODUCTS).map(
+      /** 中文名称直接来自本关商品目录，不猜测策划资源替代名称。 */
+      ([id, product]) => ({ id, name: product.name }),
+    ),
     originalPlan: classic ? createOriginalProgressionPlan(definition) : null,
     landmarks: [...new Set(['nextMart', ...Object.keys(definition.cameraLandmarks || {})])],
     productIds: [

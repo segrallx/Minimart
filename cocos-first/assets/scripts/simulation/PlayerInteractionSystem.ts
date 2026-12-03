@@ -1,3 +1,4 @@
+import { effectivePlayerSpeed } from '../BalanceRules.ts';
 import type { Point, SimulationContext } from './SimulationTypes.ts';
 import { distance } from './SimulationMath.ts';
 import { transformLogicalPoint } from '../level/LevelDefinition.ts';
@@ -571,7 +572,7 @@ export class PlayerInteractionSystem {
     }
 
     if (p.moving) {
-      const speed = game.config.speed;
+      const speed = effectivePlayerSpeed(game);
 
       game._move(p, (input.x ?? 0) * scale * speed * dt, (input.z ?? 0) * scale * speed * dt);
       p.yaw = Math.atan2(input.x, input.z);
@@ -583,7 +584,7 @@ export class PlayerInteractionSystem {
       const x = p.x,
         z = p.z;
 
-      game._walk(p, dt, game.config.speed);
+      game._walk(p, dt, effectivePlayerSpeed(game));
       game._playerPath = p.path;
       p.moving = Math.hypot(p.x - x, p.z - z) > 0.001;
     }

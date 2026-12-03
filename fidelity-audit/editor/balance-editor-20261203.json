@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-03",
+  "task": "经营数值与玩家升级编辑、简化关卡编排与节点镜头聚焦",
+  "creator": {
+    "version": "3.8.6",
+    "verifiedProjectPath": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/balance-editor/cocos-first"
+  },
+  "nativeAuthoring": {
+    "scenes": [
+      "Store01_Classic",
+      "Store01_Big",
+      "Store03_Portrait",
+      "Store13_Cross",
+      "Store01_Wenxiong",
+      "Store01_Yiquan"
+    ],
+    "oneBalanceComponentPerScene": true,
+    "originalCompiledRulesPreservedOnInstallation": true,
+    "testOverridesRemoved": true,
+    "semanticComparisonAgainstBase": {
+      "allSixScenesPreserveExistingValuesAndReferences": true,
+      "padsWithDefaultFocusFields": 269,
+      "all807FocusValuesFalse": true,
+      "creatorMaterializedExistingEmptyCustomerGroupDefaults": 135
+    }
+  },
+  "panel": {
+    "toolbar": [
+      "读取当前场景",
+      "保存"
+    ],
+    "tabs": [
+      "解锁关系",
+      "经营数值",
+      "升级配置"
+    ],
+    "removed": [
+      "推演入口",
+      "独立应用按钮",
+      "新档试玩入口",
+      "教程与镜头独立页"
+    ],
+    "focusControls": [
+      "地贴出现时聚焦",
+      "对应物品解锁后聚焦"
+    ],
+    "validationHost": "与 Creator 使用同一套面板源码的本地验收外壳，读写连接真实 Creator 场景 API",
+    "keyboardPriceEditSavedAndReadBack": 8,
+    "focusCheckboxSavedAndReadBack": {
+      "appear": false,
+      "unlock": true
+    }
+  },
+  "sceneRoundTrip": {
+    "nativeStructuredUpgradeArrays": true,
+    "realNodePrerequisiteReferences": true,
+    "saveReopenCompile": true,
+    "floatingPointFalseConflictFixed": true,
+    "finalBalanceOverride": null,
+    "finalPadFocusOverride": null
+  },
+  "browserPreview": {
+    "source": "Creator 官方源码预览",
+    "scene": "wenxiong1",
+    "fixture": true,
+    "readBack": {
+      "startingMoney": 30,
+      "baseCapacity": 4,
+      "tomatoPrice": 8,
+      "arrival": {
+        "mode": "timed",
+        "interval": 2,
+        "replacementDelay": 3,
+        "firstDelay": 1
+      }
+    },
+    "upgradeGateBeforeBuild": "容量与速度均显示缺少建设前置",
+    "afterNormalUnlockApiCalls": "两项建设各扣10，速度升级开放，剩余10",
+    "actualSpeedButtonPurchase": {
+      "moneyAfter": 0,
+      "speedLevel": 1,
+      "effectiveSpeed": 27,
+      "capacity": 4
+    },
+    "consoleErrors": [],
+    "coverageBoundary": "建设前置通过运行时普通解锁 API 定向触发；升级由实际界面按钮购买，不宣称为自然经营通关"
+  },
+  "focusedFinalTests": {
+    "tests": 27,
+    "passed": 27,
+    "failed": 0
+  },
+  "fullVerification": {
+    "command": "npm run verify",
+    "initialTests": 578,
+    "initialPassed": 564,
+    "initialFailures": 14,
+    "initialFailureReason": "旧的无引擎测试加载器未注册新增数值作者组件，并错误拼接父目录模块路径；随后仅修复测试加载器并补真实作者编译回归。",
+    "fullLogSha256": "539329ac66377162392ff922edd9c6a928d6202d44335d3c91213a1b0ff51155",
+    "naturalBigPlaythroughPassed": true,
+    "naturalBigPlaythrough": {
+      "done": true,
+      "gameSeconds": 32263.999999670745,
+      "configuredFacilities": 88,
+      "activeFacilities": 86,
+      "inactiveStationIds": [
+        "Plant_Coffee10",
+        "Plant_Coffee9"
+      ],
+      "buildPads": 97,
+      "jobPads": 27,
+      "unlocked": 97,
+      "hired": 27,
+      "served": 4812,
+      "initialCollected": 20,
+      "earned": 44542,
+      "spent": 44518,
+      "money": 44,
+      "stocked": [
+        "bread",
+        "butter",
+        "carrot",
+        "coffee",
+        "coffeeBag",
+        "coffeeCup",
+        "cola",
+        "egg",
+        "flour",
+        "ketchup",
+        "milk",
+        "mozzarella",
+        "pizza",
+        "sauce",
+        "tomato",
+        "waterBottle",
+        "wheat"
+      ],
+      "produced": [
+        "bread",
+        "butter",
+        "coffeeBag",
+        "coffeeCup",
+        "cola",
+        "egg",
+        "flour",
+        "ketchup",
+        "milk",
+        "mozzarella",
+        "pizza",
+        "sauce"
+      ],
+      "pickedUp": [
+        "bread",
+        "butter",
+        "carrot",
+        "coffee",
+        "coffeeBag",
+        "coffeeCup",
+        "cola",
+        "egg",
+        "flour",
+        "ketchup",
+        "milk",
+        "mozzarella",
+        "pizza",
+        "sauce",
+        "tomato",
+        "waterBottle",
+        "wheat"
+      ],
+      "inputProducts": [
+        "coffee",
+        "coffeeBag",
+        "egg",
+        "flour",
+        "milk",
+        "sauce",
+        "tomato",
+        "wheat"
+      ],
+      "paymentCount": 2783,
+      "paidPads": 124,
+      "routeTimeouts": 10,
+      "lastMission": null,
+      "lastGoal": null
+    },
+    "repairedRegressionCommand": "node --test --test-concurrency=4 gameplay/test-*.mjs gameplay/test-*.cjs（仅排除已经通过的大店完整自然通关文件）",
+    "repairedRegressionTests": 581,
+    "repairedRegressionPassed": 581,
+    "repairedRegressionFailures": 0,
+    "repairedLogSha256": "0cc5f782a7c391ae55c42a85435e7ca6d70a7044eac066b8d0f79fbddff40123",
+    "aggregatePassedTests": 582,
+    "status": "passed-after-test-harness-repair",
+    "productionCodeUnchangedAfterNaturalPass": true
+  }
+}

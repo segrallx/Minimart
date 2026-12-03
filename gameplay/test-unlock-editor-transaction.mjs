@@ -437,7 +437,7 @@ test(
     );
 
     assert.equal(begins.length, 1);
-    assert.deepEqual(begins[0].args, [['node-b', 'node-c'], { auto: false, tag: '调整解锁编排' }]);
+    assert.deepEqual(begins[0].args, [['node-b', 'node-c'], { auto: false, tag: '调整关卡配置' }]);
     assert.equal(adapter.nativeCalls.at(-1).method, 'endRecording');
 
     for (const call of adapter.nativeCalls)
@@ -481,7 +481,7 @@ test(
     );
 
     assert.equal(begin.length, 1);
-    assert.deepEqual(begin[0].args, [['node-b', 'node-c'], { auto: false, tag: '调整解锁编排' }]);
+    assert.deepEqual(begin[0].args, [['node-b', 'node-c'], { auto: false, tag: '调整关卡配置' }]);
     assert.equal(editor.calls.at(-1).message, 'end-recording');
 
     const arrayWrite = editor.calls.find(

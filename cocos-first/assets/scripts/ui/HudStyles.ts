@@ -828,6 +828,53 @@ export const HUD_CSS = `
 .mm-upgrade-buy.can-afford {
   opacity: 1 !important;
 }
+/* 玩家保留原卡片色彩，每条升级有独立触控入口和可换行状态说明。 */
+.mm-upgrade-card.is-player {
+  grid-template-columns: minmax(74px, 26%) minmax(0, 1fr);
+  column-gap: 12px;
+}
+.mm-player-upgrade-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.mm-player-upgrade-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+  min-width: 0;
+}
+.mm-player-upgrade-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mm-player-upgrade-copy strong {
+  font-size: 14px;
+  line-height: 1.35;
+  -webkit-text-stroke-width: 1px;
+}
+.mm-player-upgrade-value {
+  font-size: 17px;
+  line-height: 1.3;
+  -webkit-text-stroke-width: 1px;
+}
+.mm-player-upgrade-copy small {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #173344;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+.mm-player-upgrade-track .mm-upgrade-buy {
+  min-width: 0;
+  max-width: 104px;
+  min-height: 44px !important;
+}
 .mm-upgrade-empty {
   font-size: 16px;
   text-align: center;

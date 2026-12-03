@@ -3,7 +3,7 @@
 const model = require('../model.cjs');
 const diagram = require('../diagram.cjs');
 const { GraphInteraction } = require('./graph-interaction.cjs');
-const { ProgressionPanel } = require('./progression.cjs');
+const { BalancePanel } = require('./balance.cjs');
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const NODE_WIDTH = 204;
 const NODE_HEIGHT = 104;
@@ -17,6 +17,8 @@ const FIELD_NAMES = {
   any: '任一前置',
   plan: '教程与镜头方案',
   layout: '图形位置',
+  rules: '经营与升级数值',
+  padFocus: '节点镜头聚焦',
 };
 
 /** 创建使用纯文本的元素，避免场景名称或作者输入进入 HTML 解析。 */
@@ -76,8 +78,8 @@ class UnlockEditorPanel {
     this.listeners = [];
     this.layout = { nodes: [], width: 500, height: 300 };
     this.graph = new GraphInteraction(this);
-    this.progression = new ProgressionPanel(this);
-    this.progression.mount(this.find('#progression-panel'));
+    this.balance = new BalancePanel(this);
+    this.balance.mount(this.find('#balance-panel'));
     this.bindEvents();
     this.render();
   }
@@ -100,7 +102,7 @@ class UnlockEditorPanel {
       'click',
       /** 按钮操作捕获异常后保留草稿，并给出面板内反馈。 */
       (event) => {
-        if (event.target.closest('[data-role="progression"]')) return;
+        if (event.target.closest('[data-role="progression"], [data-role="balance"]')) return;
 
         const target = event.target.closest('[data-action]');
 
@@ -120,7 +122,8 @@ class UnlockEditorPanel {
       'change',
       /** 文本与费用在失焦或确认时提交到草稿，不在输入每个字符时打断编辑。 */
       (event) => {
-        if (!event.target.closest('[data-role="progression"]')) this.handleChange(event.target);
+        if (!event.target.closest('[data-role="progression"], [data-role="balance"]'))
+          this.handleChange(event.target);
       },
     );
 
@@ -217,6 +220,16 @@ class UnlockEditorPanel {
     );
   }
 
+  /** 数值作者组件就绪后可编辑经营规则，保持与地贴编辑的权限独立。 */
+  canEditBalance() {
+    return Boolean(model.supportsBalanceEditing(this.draft) && !this.busy && this.mode === 'edit');
+  }
+
+  /** 工具栏可应用任一已授权分区的草稿，图形编辑仍单独遵守旧白名单。 */
+  canApply() {
+    return this.canEdit() || this.canEditBalance();
+  }
+
   /** 返回模型级差异，任何越界字段变化仍由主进程再次检查。 */
   changes() {
     return this.base && this.draft ? model.diffDraft(this.base, this.draft) : [];
@@ -273,7 +286,7 @@ class UnlockEditorPanel {
               () =>
                 reject(
                   new Error(
-                    '读取场景超过 10 秒，已停止等待。请确认解锁编排扩展已启用、脚本编译完成，再点击“读取当前场景”。现有草稿已保留。',
+                    '读取场景超过 10 秒，已停止等待。请确认解锁编排扩展已启用、脚本编译完成，再点击“读取当前场景”。现有编辑已保留。',
                   ),
                 ),
               READ_GRAPH_TIMEOUT_MS,
@@ -339,10 +352,7 @@ class UnlockEditorPanel {
   async load() {
     if (
       this.changes().length &&
-      !(await this.confirm(
-        '重新读取当前场景？',
-        '此面板尚未应用的草稿将被替换，场景中的改动会保留。',
-      ))
+      !(await this.confirm('重新读取当前场景？', '尚未保存的编辑将被替换。'))
     )
       return;
 
@@ -353,152 +363,52 @@ class UnlockEditorPanel {
     if (this.view === 'graph') this.focusSelected();
 
     this.setNotice(
-      snapshot.editable
-        ? '已读取场景。编辑先进入草稿，应用后才改变场景；切换场景或在 Inspector 修改后请重新读取。'
-        : '当前场景仅供查看与推演；已开放普通小店、文兄关与一权关的地贴编排。',
-      snapshot.editable ? 'success' : '',
+      snapshot.editable || model.supportsBalanceEditing(snapshot)
+        ? '已读取当前场景。修改后点击保存；切换场景或在 Inspector 修改后请重新读取。'
+        : '当前场景仅供查看；已开放普通小店、文兄关与一权关的地贴编排。',
+      snapshot.editable || model.supportsBalanceEditing(snapshot) ? 'success' : '',
     );
   }
 
-  /** 明确展示影响后应用草稿，保存与试玩仍是独立的后续操作。 */
-  async apply() {
-    if (!this.canEdit() || !this.changes().length) return;
+  /** 保存按钮先校验并应用当前编辑，再由 Creator 保存；失败时保留当前编辑供修正。 */
+  async save() {
+    if (!this.base || !this.canApply()) return;
 
     const check = this.checks();
 
     if (check.errors.length) {
       this.reviewTab = 'checks';
       this.renderReview();
-      this.setNotice('配置检查未通过，请先修复下方错误，再应用草稿。', 'error', true);
+      this.setNotice('配置检查未通过，请先修复错误后保存。', 'error', true);
 
       return;
     }
 
-    const impacts = model.analyzeImpacts(this.base, this.draft);
-    const text = `将应用 ${this.changes().length} 项字段改动，可在 Creator 中一次撤销。`;
-    const note = impacts.length ? `另有 ${impacts.length} 项教程、镜头或经营关联需要复核。` : '';
+    if (this.changes().length) {
+      const applied = await this.request(
+        'apply-draft',
+        { base: this.base, draft: this.draft },
+        '正在检查并写入本次修改…',
+      );
 
-    if (!(await this.confirm('应用解锁编排草稿？', text + note + '本操作尚不保存场景文件。')))
-      return;
-
-    const snapshot = await this.request(
-      'apply-draft',
-      { base: this.base, draft: this.draft },
-      '正在检查场景是否变化，并应用整批草稿…',
-    );
-
-    this.acceptSnapshot(snapshot);
-
-    this.setNotice(
-      '草稿已应用到场景，可在 Creator 中一次撤销。需要持久保存时点击“保存场景”。',
-      'success',
-    );
-  }
-
-  /** 保存前由主进程再验证快照，避免保存面板之外的新改动而未明确提示。 */
-  async save() {
-    if (!this.base || this.changes().length) return;
+      this.acceptSnapshot(applied);
+    }
 
     const snapshot = await this.request('save-scene', { base: this.base }, '正在保存当前场景…');
 
     this.acceptSnapshot(snapshot);
-    this.setNotice('场景已由 Creator 保存。', 'success');
+    this.setNotice('已保存当前场景。重新预览可查看修改效果。', 'success');
   }
 
-  /** 试玩显式保存已应用状态，并由运行时使用每次独立的新档。 */
-  async preview() {
-    if (!this.base || this.changes().length) return;
-
-    const result = await this.request(
-      'preview-plan',
-      { base: this.base },
-      '正在保存场景，并创建独立的新档试玩入口…',
-    );
-
-    this.setNotice(
-      `已打开独立试玩，方案 ${result.planId}。本次试玩进度不会写入正式存档。`,
-      'success',
-    );
-  }
-
-  /** 只放弃面板草稿，不执行场景撤销或覆盖 Inspector 的独立修改。 */
-  async discard() {
-    if (!this.base || !this.changes().length) return;
-
-    if (
-      !(await this.confirm(
-        '放弃尚未应用的草稿？',
-        '返回读取或上次应用后的状态，不改动当前 Creator 场景。',
-      ))
-    )
-      return;
-
-    this.draft = model.cloneSnapshot(this.base);
-    this.completed = [...(this.base.initialUnlockedStages || [])];
-    this.render();
-    this.setNotice('已放弃面板草稿，场景保持当前状态。');
-  }
-
-  /** 恢复原版前置和教程镜头并清理图位置，费用、名称与世界设施身份保持不变。 */
-  restoreOriginal() {
-    if (!this.canEdit()) return;
-
-    const originals = new Map(
-      (this.draft.metadata?.originalPads || []).map(
-        /** 以稳定 key 匹配原版建设与招聘关系，不依赖层级数组顺序。 */
-        (pad) => [pad.key, pad],
-      ),
-    );
-
-    const draft = model.cloneSnapshot(this.draft);
-    let matched = 0;
-
-    for (const pad of draft.pads) {
-      const original = originals.get(pad.key);
-
-      if (!original || pad.kind === 'task') continue;
-
-      pad.all = [...original.all];
-      pad.any = [...original.any];
-      matched += 1;
-    }
-
-    if (!matched) {
-      this.setNotice('当前场景没有匹配的原版前置模板，请先读取小店场景。', 'error');
-
-      return;
-    }
-
-    draft.plan = null;
-    draft.layout = { positions: {} };
-
-    this.replaceDraft(
-      draft,
-      `已恢复 ${matched} 个地贴的原版前置与教程镜头，清理图位置；名称和价格保留。`,
-    );
-  }
-
-  /** 教程与镜头复用同一草稿和应用入口，切页不自动保存或丢弃改动。 */
+  /** 三个工作页共用待保存编辑，切页不自动保存或丢弃改动。 */
   showView(view) {
-    this.view = view === 'progression' ? 'progression' : 'graph';
+    this.view = ['graph', 'economy', 'upgrades'].includes(view) ? view : 'graph';
 
-    if (this.view === 'progression') this.mode = 'edit';
+    if (this.view !== 'graph') this.mode = 'edit';
 
     this.render();
 
     if (this.view === 'graph') this.focusSelected();
-  }
-
-  /** 切换编排与推演视图，完成状态只保存在本面板，不支付金币或触发真实镜头。 */
-  setMode(mode) {
-    this.mode = mode;
-    this.render();
-
-    this.setNotice(
-      mode === 'simulate'
-        ? '结构推演：点击“可模拟完成”的地贴查看后续出现项；不模拟资金、生产、动画或教程时序。'
-        : '编排模式：前置连线控制出现条件；串行重排会重接实际依赖。',
-    );
   }
 
   /** 按声明式操作分发工具栏、关系图、属性和排序动作。 */
@@ -511,19 +421,7 @@ class UnlockEditorPanel {
 
     if (action === 'load') return this.load();
 
-    if (action === 'apply') return this.apply();
-
     if (action === 'save') return this.save();
-
-    if (action === 'preview') return this.preview();
-
-    if (action === 'discard') return this.discard();
-
-    if (action === 'original') return this.restoreOriginal();
-
-    if (action === 'edit-mode') return this.setMode('edit');
-
-    if (action === 'simulate-mode') return this.setMode('simulate');
 
     if (action === 'zoom-out') return this.setZoom(this.zoom - 0.15);
 
@@ -561,14 +459,6 @@ class UnlockEditorPanel {
       return;
     }
 
-    if (action === 'reset-simulation') {
-      this.completed = [...(this.draft?.initialUnlockedStages || [])];
-      this.render();
-      this.setNotice('结构推演已重置到开局状态。');
-
-      return;
-    }
-
     if (action === 'add-dependency') return this.addDependency(target.dataset.field);
 
     if (action === 'remove-dependency')
@@ -584,6 +474,31 @@ class UnlockEditorPanel {
       this.filter = target.value;
       this.renderList();
       this.renderGraph();
+
+      return;
+    }
+
+    if (target.dataset.padFocus) {
+      if (!this.canApply()) return;
+
+      const pad = this.draft.pads.find(
+        /** 旧选中控件不能把设置写入其它节点。 */ (item) =>
+          item.key === this.selectedKey && item.kind !== 'task',
+      );
+
+      if (!pad) return;
+
+      const defaults = this.draft.padFocusDefaults?.[pad.key] || { appear: false, unlock: false };
+
+      const value = {
+        ...(this.draft.padFocus?.[pad.key] || defaults),
+        [target.dataset.padFocus]: target.checked,
+      };
+
+      const draft = model.cloneSnapshot(this.draft);
+
+      draft.padFocus = { ...(draft.padFocus || {}), [pad.key]: value };
+      this.replaceDraft(draft, '节点镜头聚焦已修改。', true);
 
       return;
     }
@@ -646,7 +561,7 @@ class UnlockEditorPanel {
       if (title && pad) title.textContent = pad.label;
     } else this.render();
 
-    this.setNotice(message + ' 请检查下方改动，再应用到场景。');
+    this.setNotice(message.replaceAll('草稿', '编辑') + ' 点击保存写入当前场景。');
   }
 
   /** 选择地贴后同时更新列表、图和属性，不改变解锁状态。 */
@@ -861,69 +776,42 @@ class UnlockEditorPanel {
     this.renderReview();
   }
 
-  /** 清楚区分未读取、可编辑、只读与忙碌状态，并约束保存和试玩入口。 */
+  /** 工具栏只提供读取与保存，关系编辑与数值编辑继续使用独立权限。 */
   renderControls() {
     const loaded = Boolean(this.draft);
     const dirty = loaded && this.changes().length > 0;
 
-    const writable = Boolean(loaded && this.draft.editable && model.supportsEditing(this.draft));
+    const writable = Boolean(
+      loaded &&
+      ((this.draft.editable && model.supportsEditing(this.draft)) ||
+        model.supportsBalanceEditing(this.draft)),
+    );
 
     const checks = this.checks();
 
     this.find('#scene-label').textContent = loaded
       ? `${this.draft.scene.name} · ${this.draft.levelId} · ${this.draft.pads.length} 个地贴`
-      : '读取当前场景中的地贴，调整出现条件并逐步推演。';
+      : '读取当前场景，编辑解锁关系和经营数值。';
 
     this.find('#draft-state').textContent = this.busy
       ? '正在处理，请稍候…'
       : dirty
-        ? `${this.changes().length} 项改动尚未应用`
+        ? `${this.changes().length} 项修改待保存`
         : loaded
-          ? '与上次读取或应用的场景一致'
-          : '草稿只在此面板中编辑';
+          ? '与当前场景一致'
+          : '尚未读取';
 
     const badge = this.find('#mode-badge');
 
     badge.textContent = loaded ? (writable ? '本关可编辑' : '只读查看') : '尚未读取';
     badge.className = `badge ${loaded ? (writable ? 'editable' : 'readonly') : ''}`;
     this.find('#load-button').disabled = this.busy;
-    this.find('#apply-button').disabled = !this.canEdit() || !dirty || checks.errors.length > 0;
-
-    this.find('#save-button').disabled =
-      !writable || this.busy || dirty || checks.errors.length > 0;
-
-    this.find('#preview-button').disabled =
-      !writable || this.busy || dirty || checks.errors.length > 0;
-
-    this.find('#discard-button').disabled = this.busy || !dirty;
-
-    const originalKeys = new Set(
-      (this.draft?.metadata?.originalPads || []).map(
-        /** 只在当前地贴集合确实有原版模板时开放恢复入口。 */ (pad) => pad.key,
-      ),
-    );
-
-    this.find('#original-button').disabled =
-      !this.canEdit() ||
-      !this.draft.pads.some(
-        /** 检查模板与当前地贴是否有匹配项。 */ (pad) => originalKeys.has(pad.key),
-      );
-
-    this.find('#edit-mode-button').disabled = this.busy || !loaded;
-    this.find('#simulate-mode-button').disabled = this.busy || !loaded;
-    this.find('#edit-mode-button').setAttribute('aria-pressed', String(this.mode === 'edit'));
-
-    this.find('#simulate-mode-button').setAttribute(
-      'aria-pressed',
-      String(this.mode === 'simulate'),
-    );
-
-    this.find('#reset-simulation-button').hidden = this.mode !== 'simulate';
+    this.find('#save-button').disabled = !writable || this.busy || checks.errors.length > 0;
     this.find('#auto-layout-button').disabled = !this.canEdit();
 
     const edgeTarget = this.draft?.pads.find(
-      /** 任务输入边只读，工具栏不能暗示可以断开这些条件。 */
-      (pad) => pad.key === this.graph.selectedEdge?.to,
+      /** 提交任务的依赖继续由原生作者组件控制。 */ (pad) =>
+        pad.key === this.graph.selectedEdge?.to,
     );
 
     this.find('#disconnect-button').disabled =
@@ -937,16 +825,16 @@ class UnlockEditorPanel {
         ? `${this.labelFor(this.graph.selectedEdge.from)} → ${this.labelFor(this.graph.selectedEdge.to)}`
         : '从输出端口拖到目标输入端口';
 
-    this.find('#graph-view-tab').setAttribute('aria-selected', String(this.view === 'graph'));
-
-    this.find('#progression-view-tab').setAttribute(
-      'aria-selected',
-      String(this.view === 'progression'),
-    );
+    for (const view of ['graph', 'economy', 'upgrades'])
+      this.find(`#${view}-view-tab`)?.setAttribute('aria-selected', String(this.view === view));
 
     this.find('#unlock-graph').hidden = this.view !== 'graph';
-    this.find('#progression-panel').hidden = this.view !== 'progression';
-    this.find('.workspace').classList.toggle('progression-active', this.view === 'progression');
+    const balanceView = ['economy', 'upgrades'].includes(this.view);
+
+    if (this.find('#balance-panel')) this.find('#balance-panel').hidden = !balanceView;
+
+    this.find('.workspace').classList.toggle('progression-active', this.view !== 'graph');
+    this.balance?.render(this.draft, this.view === 'upgrades' ? 'upgrades' : 'economy');
   }
 
   /** 列表始终保留类型和 ID，避免同名建造地贴与招聘地贴混淆。 */
@@ -1371,8 +1259,6 @@ class UnlockEditorPanel {
 
     container.replaceChildren();
 
-    if (this.draft) this.progression.render(this.draft, { readOnly: !this.canEdit() });
-
     const pad = this.draft?.pads.find(
       /** 读取选中项，未知 key 不误选其他地贴。 */ (item) => item.key === this.selectedKey,
     );
@@ -1425,6 +1311,8 @@ class UnlockEditorPanel {
       return;
     }
 
+    this.renderPadFocus(container, pad);
+
     this.inspectorField(container, '显示名称', pad.label, 'label');
     this.inspectorField(container, '解锁价格 · 金币', pad.cost, 'cost', 'number');
     const stations = pad.stationIds.length ? pad.stationIds.join('、') : '此项没有直接解锁的设施';
@@ -1452,6 +1340,42 @@ class UnlockEditorPanel {
     );
 
     this.renderChain(container, pad);
+  }
+
+  /** 两个镜头时机直接对应当前节点，未修改时显示本关原版默认。 */
+  renderPadFocus(container, pad) {
+    const section = element(this.document, 'section', 'inspector-section');
+
+    const value = this.draft.padFocus?.[pad.key] ||
+      this.draft.padFocusDefaults?.[pad.key] || { appear: false, unlock: false };
+
+    section.append(element(this.document, 'h2', '', '镜头聚焦'));
+
+    for (const [field, text] of [
+      ['appear', '地贴出现时聚焦'],
+      ['unlock', '对应物品解锁后聚焦'],
+    ]) {
+      const label = element(this.document, 'label', 'focus-checkbox');
+      const input = element(this.document, 'input');
+
+      input.type = 'checkbox';
+      input.checked = value[field];
+      input.dataset.padFocus = field;
+      input.disabled = !this.canApply();
+      label.append(input, element(this.document, 'span', '', text));
+      section.append(label);
+    }
+
+    section.append(
+      element(
+        this.document,
+        'p',
+        'inspector-help',
+        '出现：地贴首次在场景中可见；区域仍锁定也可聚焦。解锁后聚焦设施或招聘员工。',
+      ),
+    );
+
+    container.append(section);
   }
 
   /** 为 AND 与 OR 分别提供添加、移除入口，不需要精确拖拽细线才能编辑。 */
@@ -1597,6 +1521,11 @@ class UnlockEditorPanel {
 
   /** 将前置 key 变化转为可阅读名称，费用和标签按字面比较。 */
   displayValue(value, field) {
+    if (field === 'padFocus')
+      return value ? `${Object.keys(value).length} 个节点自定义聚焦` : '继承本关默认';
+
+    if (field === 'rules') return value ? '自定义数值覆盖' : '继承本关默认';
+
     if (field === 'plan') {
       if (!value) return '原版方案';
 
@@ -1664,20 +1593,26 @@ class UnlockEditorPanel {
         );
 
         const select =
-          change.key === '@level'
-            ? actionButton(
-                this.document,
-                change.field === 'plan' ? '教程与镜头' : '画布位置',
-                'show-view',
-                { view: change.field === 'plan' ? 'progression' : 'graph' },
-              )
-            : actionButton(this.document, this.labelFor(change.key), 'select-pad', {
-                key: change.key,
-              });
+          change.key === '@balance'
+            ? actionButton(this.document, '经营与升级数值', 'show-view', { view: 'economy' })
+            : change.key === '@level'
+              ? actionButton(
+                  this.document,
+                  change.field === 'padFocus'
+                    ? '节点镜头聚焦'
+                    : change.field === 'plan'
+                      ? '教程与镜头'
+                      : '画布位置',
+                  'show-view',
+                  { view: 'graph' },
+                )
+              : actionButton(this.document, this.labelFor(change.key), 'select-pad', {
+                  key: change.key,
+                });
 
         row.append(select, detail);
 
-        if (change.key === '@level') {
+        if (['@level', '@balance'].includes(change.key)) {
           const expanded = element(this.document, 'details', 'review-json');
 
           expanded.append(
@@ -1697,14 +1632,7 @@ class UnlockEditorPanel {
       }
 
       if (!changes.length)
-        container.append(
-          element(
-            this.document,
-            'p',
-            '',
-            '当前没有尚未应用的改动。前置与排序操作会在这里逐项显示。',
-          ),
-        );
+        container.append(element(this.document, 'p', '', '当前没有待保存的修改。'));
     } else if (this.reviewTab === 'checks') {
       for (const entry of check.errors) container.append(this.reviewEntry(entry, 'error'));
 
@@ -1716,21 +1644,14 @@ class UnlockEditorPanel {
             this.document,
             'p',
             '',
-            '结构检查通过。结构可达不代表资金与生产链一定可玩，仍需新档试玩。',
+            '结构检查通过。结构可达不代表资金与生产链一定可玩，仍需预览验证。',
           ),
         );
     } else {
       for (const entry of impacts) container.append(this.reviewEntry(entry, 'warning'));
 
       if (!impacts.length)
-        container.append(
-          element(
-            this.document,
-            'p',
-            '',
-            '当前没有因草稿变化而新增的关联复核项；教程与镜头不会自动重排。',
-          ),
-        );
+        container.append(element(this.document, 'p', '', '当前没有需要复核的关联变化。'));
     }
   }
 
@@ -1755,10 +1676,7 @@ class UnlockEditorPanel {
   async beforeClose() {
     if (this.busy) return false;
 
-    return (
-      !this.changes().length ||
-      this.confirm('关闭解锁编排？', '此面板尚未应用的草稿将丢失，已应用的场景改动保留。')
-    );
+    return !this.changes().length || this.confirm('关闭解锁编排？', '尚未保存的编辑将丢失。');
   }
 
   /** 移除面板生命周期内的所有监听，不关闭 Creator、预览或其他开发服务。 */
@@ -1768,7 +1686,7 @@ class UnlockEditorPanel {
     for (const { target, type, handler, options } of this.listeners)
       target.removeEventListener(type, handler, options);
 
-    this.progression?.dispose?.();
+    this.balance?.dispose?.();
 
     this.listeners = [];
   }

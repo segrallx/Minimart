@@ -41,4 +41,6 @@ function load(filename) {
 module.exports = {
   ...load(path.join(scripts, 'authoring/UnlockEditorMetadata.ts')),
   ...load(path.join(scripts, 'runtime/ProgressionPlan.ts')),
+  ...load(path.join(scripts, 'BalanceRules.ts')),
+  ...load(path.join(scripts, 'runtime/PadFocusRules.ts')),
 };

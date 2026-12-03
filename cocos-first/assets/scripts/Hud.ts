@@ -588,7 +588,156 @@ export class Hud {
     this.q('.mm-upgrades').hidden = true;
   }
 
-  /** 由真实升级选项生成卡片，只提供 APK 指定的下一项购买入口，并复用未变化内容。 */
+  /** 把升级前置身份转成当前关卡作者名称，让锁定原因可以直接理解。 */
+  private upgradeRequirementName(key: string): string {
+    const level = this.game?.levelDefinition;
+
+    const entries = key.startsWith('task:')
+      ? level?.deliveryTasks
+      : key.startsWith('job:')
+        ? level?.jobs
+        : level?.stages;
+
+    const id = key.replace(/^(task|job):/, '');
+
+    return (
+      entries?.find(
+        /** 匹配稳定身份，名称变动不影响实际解锁条件。 */
+        (entry: any) => entry.id === id,
+      )?.name || key
+    );
+  }
+
+  /** 分别说明关闭、满级、前置和现金不足，按钮颜色不承担唯一状态说明。 */
+  private playerUpgradeStatus(option: any): string {
+    if (option.disabledTrack) return '升级已关闭';
+
+    if (option.complete) return '已满级';
+
+    if (option.ownerUnlocked === false) return '尚未解锁';
+
+    const requirements = this.game?.unlockSystem;
+    const reasons: string[] = [];
+
+    const missing = (option.requires || []).filter(
+      /** 逐个核对全部前置，界面只解释尚未完成的实际条件。 */
+      (key: string) => requirements && !requirements.requirements([key]),
+    );
+
+    if (missing.length)
+      reasons.push(
+        '需完成：' +
+          missing
+            .map(
+              /** 使用作者名称展示缺少的建设、招聘或任务。 */
+              (key: string) => this.upgradeRequirementName(key),
+            )
+            .join('、'),
+      );
+
+    if (
+      option.requiresAny?.length &&
+      requirements &&
+      !requirements.requirements([], option.requiresAny)
+    )
+      reasons.push(
+        '需任选完成：' +
+          option.requiresAny
+            .map(
+              /** 任一条件组独立解释，不误写成必须全部完成。 */
+              (key: string) => this.upgradeRequirementName(key),
+            )
+            .join('或'),
+      );
+
+    if ((this.game?.rank ?? 1) < (option.minRank ?? 1))
+      reasons.push(`需达到等级 ${option.minRank}`);
+
+    if (reasons.length) return '未解锁 · ' + reasons.join('；');
+
+    if (option.available === false) return '尚未解锁';
+
+    const cost = option.remaining ?? option.cost;
+
+    if (this.state.money < cost) return `现金不足，还差 ${cost - this.state.money}`;
+
+    return '可升级';
+  }
+
+  /** 玩家两条轨道各自显示效果、费用和购买入口，关闭的轨道保留明确状态。 */
+  private playerUpgradeTracks(entries: any[]): string {
+    return ['capacity', 'speed']
+      .map(
+        /** 手持与速度互不占用购买按钮，避免先完成背包才能购买速度。 */
+        (id) => {
+          const label = id === 'capacity' ? '手持物品' : '移动速度';
+          const authored = this.game?.levelDefinition?.balance?.player?.[id];
+          const savedLevel = Math.max(0, Math.trunc(this.state.upgrades?.[id] || 0));
+
+          const previous =
+            id === 'capacity'
+              ? this.state.player?.capacity
+              : (authored?.levels?.[Math.min(savedLevel, authored.levels.length) - 1]?.value ??
+                this.game?.levelDefinition?.balance?.player?.baseSpeed ??
+                this.game?.config?.speed);
+
+          const option = entries.find(
+            /** 稳定升级编号同时也是现有购买与镜头事件使用的编号。 */
+            (entry) => entry.id === id,
+          ) || {
+            id,
+            disabledTrack: true,
+            level: savedLevel,
+            max: authored?.levels?.length || 0,
+            currentValue: previous,
+          };
+
+          const status = this.playerUpgradeStatus(option);
+          const currentValue = option.currentValue ?? previous ?? '—';
+
+          const value =
+            option.nextValue !== undefined && !option.complete
+              ? `${currentValue} → ${option.nextValue}`
+              : String(currentValue);
+
+          const cost = option.remaining ?? option.cost;
+
+          const canBuy =
+            !option.disabledTrack &&
+            !option.complete &&
+            option.available !== false &&
+            option.ownerUnlocked !== false &&
+            Number.isFinite(cost) &&
+            this.state.money >= cost;
+
+          const statusId = `mm-player-upgrade-${id}-status`;
+
+          const button = option.disabledTrack
+            ? ''
+            : [
+                `<button class="mm-upgrade-buy ${canBuy ? 'can-afford' : ''}" `,
+                `data-kind="upgrade" data-option="${id}" `,
+                `${canBuy ? '' : 'disabled '}aria-describedby="${statusId}" `,
+                `aria-label="${this.esc(label + '升级，费用 ' + cost + '，' + status)}">`,
+                option.complete
+                  ? '已满级'
+                  : `<img src="${Hud.cashIcon}" alt=""/><span>${this.esc(cost)}</span>`,
+                `</button>`,
+              ].join('');
+
+          return [
+            `<div class="mm-player-upgrade-track" data-upgrade-track="${id}">`,
+            `<div class="mm-player-upgrade-copy"><strong>${label}`,
+            option.max ? ` · 等级 ${option.level + 1}/${option.max + 1}` : '',
+            `</strong><span class="mm-player-upgrade-value">${this.esc(value)}</span>`,
+            `<small id="${statusId}">${this.esc(status)}</small></div>${button}</div>`,
+          ].join('');
+        },
+      )
+      .join('');
+  }
+
+  /** 保留员工与工厂的原版交替升级，玩家使用两条独立的升级入口。 */
   private renderUpgrades() {
     if (!this.upgradesOpen || !this.state) return;
 
@@ -629,8 +778,10 @@ export class Hud {
       groups.get(option.ownerId)!.push(option);
     }
 
+    if (category === 'workers' && !groups.has('player')) groups.set('player', []);
+
     const names: any = {
-      player: 'PLAYER',
+      player: '玩家',
       shelfA: 'SHELVER',
       shelfB: 'SHELVER',
       chefA: 'CHEF',
@@ -661,7 +812,7 @@ export class Hud {
       Array.from(groups.entries())
         .map(
           /* 把同一主人下的等级状态和唯一下一项购买入口整理成一张卡片。 */ ([ownerId, entries]) => {
-            const first = entries[0],
+            const first = entries[0] || { ownerUnlocked: true },
               ownerActive =
                 first.ownerAvailable ??
                 first.ownerUnlocked ??
@@ -745,7 +896,7 @@ export class Hud {
 
             return [
               `<article class="mm-upgrade-card `,
-              `${ownerActive ? 'is-unlocked' : 'is-locked'}`,
+              `${ownerActive ? 'is-unlocked' : 'is-locked'}${ownerId === 'player' ? ' is-player' : ''}`,
               `" data-upgrade-owner="`,
               `${this.esc(ownerId)}`,
               `"><figure>`,
@@ -762,11 +913,12 @@ export class Hud {
               }`,
               `<figcaption>`,
               `${this.esc(name)}`,
-              `</figcaption></figure><div class="mm-upgrade-stats">`,
-              `${rows}`,
-              `</div><div class="mm-upgrade-purchase">`,
-              `${button}`,
-              `</div></article>`,
+              `</figcaption></figure>`,
+              ownerId === 'player'
+                ? `<div class="mm-player-upgrade-tracks">${this.playerUpgradeTracks(entries)}</div>`
+                : `<div class="mm-upgrade-stats">${rows}</div>` +
+                  `<div class="mm-upgrade-purchase">${button}</div>`,
+              `</article>`,
             ].join('');
           },
         )

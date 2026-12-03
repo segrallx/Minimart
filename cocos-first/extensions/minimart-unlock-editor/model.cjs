@@ -2,6 +2,7 @@
 
 const EDITABLE_FIELDS = ['all', 'any', 'cost', 'label'];
 const { validatePlan, validateLayout } = require('./progression-model.cjs');
+const { supportsBalanceEditing, validateBalance } = require('./balance-model.cjs');
 
 /** 只开放已验证的场景与数据根组合，不能通过伪造 editable 跨关卡写入。 */
 function supportsEditing(snapshot) {
@@ -40,7 +41,14 @@ function fingerprint(snapshot) {
 /** 应用前重新读取内存场景，任何 Inspector、撤销或场景切换都要求重新加载草稿。 */
 function assertUnchanged(base, current) {
   if (fingerprint(base) !== fingerprint(current)) {
-    throw new Error('场景已变化，草稿已过期；请重新读取场景后再应用。');
+    const fields = [...new Set([...Object.keys(base || {}), ...Object.keys(current || {})])].filter(
+      /** 显示冲突所在分组，不把整份作者数据或内部对象转储到错误提示。 */
+      (key) => fingerprint(base?.[key]) !== fingerprint(current?.[key]),
+    );
+
+    throw new Error(
+      `场景已变化，读取内容已过期，请重新读取后保存。（变化分组：${fields.join('、')}）`,
+    );
   }
 
   return true;
@@ -271,7 +279,34 @@ function validateGraph(snapshot) {
     }
   }
 
-  errors.push(...validatePlan(snapshot), ...validateLayout(snapshot));
+  if (snapshot.padFocus != null) {
+    if (typeof snapshot.padFocus !== 'object' || Array.isArray(snapshot.padFocus)) {
+      errors.push({ message: '节点镜头聚焦必须是配置对象。' });
+    } else {
+      for (const [key, value] of Object.entries(snapshot.padFocus)) {
+        const pad = snapshot.pads.find(
+          /** 聚焦只支持建设与招聘节点，不替代提交任务逻辑。 */ (entry) =>
+            entry.key === key && entry.kind !== 'task',
+        );
+
+        if (
+          !pad ||
+          !value ||
+          typeof value !== 'object' ||
+          Array.isArray(value) ||
+          typeof value.appear !== 'boolean' ||
+          typeof value.unlock !== 'boolean' ||
+          Object.keys(value).some(
+            /** 不保存无法被原生组件读取的聚焦字段。 */ (field) =>
+              !['appear', 'unlock'].includes(field),
+          )
+        )
+          errors.push({ key, message: '节点镜头聚焦引用或开关无效。' });
+      }
+    }
+  }
+
+  errors.push(...validatePlan(snapshot), ...validateLayout(snapshot), ...validateBalance(snapshot));
 
   if (!errors.length) {
     for (const key of reachability(snapshot).unreachable) {
@@ -522,6 +557,8 @@ function immutableSnapshot(snapshot) {
 
   delete result.plan;
   delete result.layout;
+  delete result.balance;
+  delete result.padFocus;
 
   return result;
 }
@@ -556,8 +593,8 @@ function diffDraft(base, draft) {
     },
   );
 
-  for (const field of ['plan', 'layout']) {
-    const fallback = field === 'plan' ? null : { positions: {} };
+  for (const field of ['plan', 'layout', 'padFocus']) {
+    const fallback = field === 'layout' ? { positions: {} } : null;
     const before = base[field] === undefined ? fallback : base[field];
     const after = draft[field] === undefined ? fallback : draft[field];
 
@@ -569,6 +606,33 @@ function diffDraft(base, draft) {
       before: cloneSnapshot(before),
       after: cloneSnapshot(after),
     });
+  }
+
+  const balanceBefore = base.balance ?? null;
+  const balanceAfter = draft.balance ?? null;
+
+  if (fingerprint(balanceBefore) !== fingerprint(balanceAfter)) {
+    if (!supportsBalanceEditing(base))
+      throw new Error('当前关卡尚未准备数值作者组件，不能编辑经营数值。');
+
+    changes.push({
+      key: '@balance',
+      field: 'rules',
+      before: cloneSnapshot(balanceBefore),
+      after: cloneSnapshot(balanceAfter),
+    });
+  }
+
+  if (
+    changes.some(
+      /** 节点聚焦与数值共用独立作者权限，地贴关系继续只读限制。 */
+      (change) =>
+        change.key !== '@balance' &&
+        !(change.key === '@level' && change.field === 'padFocus' && supportsBalanceEditing(base)),
+    ) &&
+    (base.editable === false || !supportsEditing(base))
+  ) {
+    throw new Error('当前关卡的地贴与教程配置只读。');
   }
 
   return changes;
@@ -592,7 +656,7 @@ function analyzeImpacts(base, draft) {
     changes
       .filter(
         /** 图卡坐标和整关方案不作为地贴依赖传播来源。 */
-        (change) => change.key !== '@level',
+        (change) => !['@level', '@balance'].includes(change.key),
       )
       .map(
         /** 费用和标签同样纳入关联复核，避免遗漏任务文案变化。 */
@@ -600,12 +664,21 @@ function analyzeImpacts(base, draft) {
       ),
   );
 
+  const focusChanged = changes.some(
+    /** 节点镜头修改需要实际验证出现与完成时机。 */ (change) =>
+      change.key === '@level' && change.field === 'padFocus',
+  );
+
   const planChanged = changes.some(
     /** 教程镜头整表变化需要单独说明，纯布局变化不产生经营提示。 */
     (change) => change.key === '@level' && change.field === 'plan',
   );
 
-  if (!changed.size && !planChanged) return [];
+  const balanceChanged = changes.some(
+    /** 数值变化独立于地贴传播。 */ (change) => change.key === '@balance',
+  );
+
+  if (!changed.size && !planChanged && !balanceChanged && !focusChanged) return [];
 
   const affected = new Set(changed);
   let advanced = true;
@@ -630,6 +703,19 @@ function analyzeImpacts(base, draft) {
   const metadata = base.metadata || {};
   const facilities = new Set();
   const notices = [];
+
+  if (focusChanged)
+    notices.push({
+      message: '节点镜头聚焦已修改；请在真实解锁过程中核对地贴出现与物品解锁两个时机。',
+    });
+
+  if (balanceChanged)
+    notices.push({
+      key: '@balance',
+      message:
+        '经营或升级数值已修改；请重新预览验证客流、售价、升级条件及教程。开局本金不追溯修改已有进度。',
+    });
+
   const plan = draft.plan || metadata.originalPlan;
   const tasks = plan?.tasks || metadata.tutorials || [];
 
@@ -643,7 +729,7 @@ function analyzeImpacts(base, draft) {
   if (planChanged) {
     notices.push({
       key: '@level',
-      message: '教程镜头方案已调整；任务顺序、动作、展示入口和检查点需用独立新档验证。',
+      message: '教程镜头方案已调整；任务顺序、动作、展示入口和检查点需预览验证。',
     });
   }
 
@@ -729,7 +815,7 @@ function analyzeImpacts(base, draft) {
   }
 
   notices.push({
-    message: '本推演仅验证前置与区域可达性；资金、生产链及教程行为仍须使用独立新档试玩。',
+    message: '本推演仅验证前置与区域可达性；资金、生产链及教程行为仍须预览验证。',
   });
 
   return notices;
@@ -737,6 +823,7 @@ function analyzeImpacts(base, draft) {
 
 module.exports = {
   supportsEditing,
+  supportsBalanceEditing,
   cloneSnapshot,
   fingerprint,
   assertUnchanged,

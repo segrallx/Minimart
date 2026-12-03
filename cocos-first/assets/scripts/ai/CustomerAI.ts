@@ -14,6 +14,14 @@ import type {
   Station,
 } from '../simulation/SimulationTypes.ts';
 
+/** 定时客流只保存模拟时刻与人口槽身份，读档后继续剩余等待并采用当前作者配置。 */
+export interface CustomerArrivalState {
+  version: 1;
+  startedAt: number | null;
+  lastArrivalAt: number | null;
+  slots: Record<string, { customerId: string | null; vacantSince: number | null }>;
+}
+
 /** 管理普通顾客的人口、需求、站位预约、购物与耐心状态。 */
 export class CustomerAI {
   private game: SimulationContext;
@@ -238,6 +246,164 @@ export class CustomerAI {
     );
   }
 
+  /** 按当前模拟时钟修复客流旧档；有效绝对时刻保留，缺失记录从载入时刻开始等待。 */
+  restoreCustomerArrivalState(): void {
+    const game = this.game;
+
+    if (game.levelDefinition.balance?.customerArrival?.mode !== 'timed') {
+      game.state.customerArrivalState = null;
+
+      return;
+    }
+
+    const now = game.state.time;
+    const saved = game.state.customerArrivalState;
+    const valid = saved?.version === 1 && saved.slots && typeof saved.slots === 'object';
+
+    const time = /** 只接纳已经发生的模拟时刻，拒绝损坏存档中的未来或非有限值。 */ (
+      value: unknown,
+    ): number | null =>
+      typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= now
+        ? value
+        : null;
+
+    const state: CustomerArrivalState = {
+      version: 1,
+      startedAt: valid ? time(saved.startedAt) : null,
+      lastArrivalAt: valid ? time(saved.lastArrivalAt) : null,
+      slots: {},
+    };
+
+    const live = game.state.customers.filter(
+      /** 离店角色仍留在画面中，但不能占用营业名额或重绑到空人口槽。 */
+      (customer) => customer.phase !== 'exit' && !customer.remove,
+    );
+
+    const available = this.activePopulationSlots();
+    const activated: string[] = (game.state.customerActivatedSlots ??= []);
+
+    for (const slot of game.levelDefinition.customerActivationSlots) {
+      let occupant = live.find(
+        /** 已有槽身份优先保留，避免同一顾客在读档时换入口与客群。 */
+        (customer) => customer.populationSlot === slot.id,
+      );
+
+      if (!occupant && available.includes(slot)) {
+        occupant = live.find(
+          /** 旧普通店随机补员没有槽身份；仅补上空槽归属，不改变实物订单与当前位置。 */
+          (customer) =>
+            !customer.populationSlot &&
+            (!slot.customerGroupId || customer.customerGroupId === slot.customerGroupId),
+        );
+
+        if (occupant) occupant.populationSlot = slot.id;
+      }
+
+      const previous = valid ? saved.slots[slot.id] : null;
+
+      state.slots[slot.id] = {
+        customerId: occupant?.id || null,
+        vacantSince: occupant
+          ? null
+          : (time(previous?.vacantSince) ?? (activated.includes(slot.id) ? now : null)),
+      };
+
+      if (occupant && !activated.includes(slot.id)) activated.push(slot.id);
+    }
+
+    // 配置由原版补位切换为定时模式时，先等待当前配置的首延迟，不在载入帧连生多人。
+    const cap = game.config.maxCustomers;
+    const enabled = !Number.isFinite(cap) || Number(cap) < 0 || Number(cap) >= 1;
+
+    if (state.startedAt === null && available.length && enabled) state.startedAt = now;
+
+    game.state.customerArrivalState = state;
+  }
+
+  /** 定时模式每帧最多成功出生一位；入口受阻不消费间隔，离店延迟按各槽独立计算。 */
+  private updateTimedCustomerPopulation(activeSlots: PopulationSlot[], limit: number): void {
+    const game = this.game;
+    const arrival = game.levelDefinition.balance!.customerArrival!;
+
+    if (!game.state.customerArrivalState) this.restoreCustomerArrivalState();
+
+    const state = game.state.customerArrivalState as CustomerArrivalState;
+    const now = game.state.time;
+    const candidates = activeSlots.slice(0, limit);
+    const activated: string[] = (game.state.customerActivatedSlots ??= []);
+
+    const live = game.state.customers.filter(
+      /** 成功结账或折返就释放营业人数，画面中的离店角色仍由出生间距另行避让。 */
+      (customer) => customer.phase !== 'exit' && !customer.remove,
+    );
+
+    for (const slot of game.levelDefinition.customerActivationSlots) {
+      const occupant = live.find(
+        /** 每槽以稳定身份跟踪最后的营业顾客，不能用顾客总人数猜补员时刻。 */
+        (customer) => customer.populationSlot === slot.id,
+      );
+
+      const record = (state.slots[slot.id] ??= { customerId: null, vacantSince: null });
+
+      if (occupant) {
+        record.customerId = occupant.id;
+        record.vacantSince = null;
+      } else if (record.customerId) {
+        record.customerId = null;
+        record.vacantSince = now;
+      } else if (activated.includes(slot.id) && record.vacantSince === null) {
+        record.vacantSince = now;
+      }
+    }
+
+    if (!candidates.length) return;
+
+    if (state.startedAt === null) state.startedAt = now;
+
+    const nextAt =
+      state.lastArrivalAt === null
+        ? state.startedAt + arrival.firstDelay
+        : state.lastArrivalAt + arrival.interval;
+
+    if (
+      live.length >= limit ||
+      now + 1e-9 < nextAt ||
+      (state.lastArrivalAt !== null && now <= state.lastArrivalAt)
+    )
+      return;
+
+    for (const slot of candidates) {
+      const record = state.slots[slot.id];
+
+      if (record.customerId) continue;
+
+      const replacement = activated.includes(slot.id);
+
+      if (
+        replacement &&
+        record.vacantSince !== null &&
+        now + 1e-9 < record.vacantSince + arrival.replacementDelay
+      )
+        continue;
+
+      const customer =
+        replacement && !game.levelDefinition.customerGroups?.length
+          ? this.spawnCustomer()
+          : this.spawnCustomer(slot, replacement);
+
+      if (!customer) continue;
+
+      customer.populationSlot = slot.id;
+      record.customerId = customer.id;
+      record.vacantSince = null;
+      state.lastArrivalAt = now;
+
+      if (!replacement) activated.push(slot.id);
+
+      return;
+    }
+  }
+
   /** 按已激活人口槽补齐在店人数；首次使用原始出生位，后续补员遵守可选人数上限。 */
   updateCustomerPopulation(): void {
     const game = this.game;
@@ -248,6 +414,14 @@ export class CustomerAI {
       Number.isFinite(override) && Number(override) >= 0
         ? Math.min(activeSlots.length, Math.floor(Number(override)))
         : activeSlots.length;
+
+    if (game.levelDefinition.balance?.customerArrival?.mode === 'timed') {
+      this.updateTimedCustomerPopulation(activeSlots, limit);
+
+      return;
+    }
+
+    game.state.customerArrivalState = null;
 
     const liveCount = game.state.customers.filter(
       /** 只统计仍在购物流程中的顾客，离店者不占补员名额。 */ (customer: Customer) =>

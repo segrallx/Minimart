@@ -52,7 +52,7 @@
     },
     "autoReleaseAssets": false,
     "_globals": {
-      "__id__": 1972
+      "__id__": 1973
     },
     "_id": "006829eb-fae5-47fd-a829-d213dc70c450"
   },
@@ -72,7 +72,7 @@
     "_active": true,
     "_components": [
       {
-        "__id__": 1971
+        "__id__": 1972
       }
     ],
     "_prefab": null,
@@ -146,6 +146,9 @@
     "_components": [
       {
         "__id__": 1970
+      },
+      {
+        "__id__": 1971
       }
     ],
     "_prefab": null,
@@ -60698,6 +60701,9 @@
     "kind": 0,
     "label": "开局营业区",
     "cost": 0,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [],
     "prerequisitesAny": [],
     "hasSectionGate": false,
@@ -60883,6 +60889,9 @@
     "kind": 0,
     "label": "棉田一",
     "cost": 10,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1752
@@ -61072,6 +61081,9 @@
     "kind": 0,
     "label": "绷带架",
     "cost": 10,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1757
@@ -61261,6 +61273,9 @@
     "kind": 0,
     "label": "棉田二",
     "cost": 10,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1762
@@ -61450,6 +61465,9 @@
     "kind": 0,
     "label": "枕头机",
     "cost": 20,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1777
@@ -61639,6 +61657,9 @@
     "kind": 1,
     "label": "左区收银员",
     "cost": 20,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1767
@@ -61828,6 +61849,9 @@
     "kind": 0,
     "label": "枕头架",
     "cost": 20,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1772
@@ -62017,6 +62041,9 @@
     "kind": 0,
     "label": "区域2",
     "cost": 20,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1792
@@ -62206,6 +62233,9 @@
     "kind": 1,
     "label": "左区补货员",
     "cost": 20,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1782
@@ -62396,6 +62426,9 @@
     "kind": 0,
     "label": "树脂架",
     "cost": 10,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1787
@@ -62585,6 +62618,9 @@
     "kind": 0,
     "label": "树脂",
     "cost": 20,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1797
@@ -62774,6 +62810,9 @@
     "kind": 0,
     "label": "香膏机",
     "cost": 20,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1812
@@ -62963,6 +63002,9 @@
     "kind": 1,
     "label": "右区收银员",
     "cost": 20,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1802
@@ -63155,6 +63197,9 @@
     "kind": 0,
     "label": "香膏架",
     "cost": 10,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1807
@@ -63344,6 +63389,9 @@
     "kind": 0,
     "label": "蜡烛机",
     "cost": 20,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1827
@@ -63533,6 +63581,9 @@
     "kind": 1,
     "label": "右区补货员",
     "cost": 20,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1817
@@ -63723,6 +63774,9 @@
     "kind": 0,
     "label": "蜡烛架",
     "cost": 20,
+    "focusOverride": false,
+    "focusOnAppear": false,
+    "focusOnUnlock": false,
     "prerequisites": [
       {
         "__id__": 1822
@@ -69360,6 +69414,35 @@
     "_id": "f8BScUSpNMDbNsEEPG3BeZ"
   },
   {
+    "__type__": "9ff9bSVri9PmK46J0U/cBGN",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 3
+    },
+    "_enabled": true,
+    "__prefab": null,
+    "simulationOverrides": [],
+    "productPrices": [],
+    "overrideStartingMoney": false,
+    "startingMoney": 0,
+    "overrideCustomerArrival": false,
+    "arrivalMode": 0,
+    "arrivalInterval": 2,
+    "replacementDelay": 0,
+    "firstArrivalDelay": 0,
+    "overridePlayerBaseSpeed": false,
+    "playerBaseSpeed": 23,
+    "overridePlayerBaseCapacity": false,
+    "playerBaseCapacity": 3,
+    "capacityTrackMode": 0,
+    "capacityLevels": [],
+    "speedTrackMode": 0,
+    "speedLevels": [],
+    "_id": "02GI0Nsg5CRYPoH9/Mc7Zb"
+  },
+  {
     "__type__": "b9127RQSG5FY48TVVJoE+mH",
     "_name": "",
     "_objFlags": 0,
@@ -69374,28 +69457,28 @@
   {
     "__type__": "cc.SceneGlobals",
     "ambient": {
-      "__id__": 1973
-    },
-    "shadows": {
       "__id__": 1974
     },
-    "_skybox": {
+    "shadows": {
       "__id__": 1975
     },
-    "fog": {
+    "_skybox": {
       "__id__": 1976
     },
-    "octree": {
+    "fog": {
       "__id__": 1977
     },
-    "skin": {
+    "octree": {
       "__id__": 1978
     },
-    "lightProbeInfo": {
+    "skin": {
       "__id__": 1979
     },
-    "postSettings": {
+    "lightProbeInfo": {
       "__id__": 1980
+    },
+    "postSettings": {
+      "__id__": 1981
     },
     "bakedWithStationaryMainLight": false,
     "bakedWithHighpLightmap": false
