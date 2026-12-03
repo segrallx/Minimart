@@ -327,6 +327,7 @@ function transformStation(
     'queueEntryPoint',
     'staffPoint',
     'cashPoint',
+    'cashApproachPoint',
   ]) {
     if (
       !result[key] ||

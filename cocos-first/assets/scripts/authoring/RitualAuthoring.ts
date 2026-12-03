@@ -5,6 +5,8 @@ import type { Point } from '../simulation/SimulationTypes';
 import { WalkableSurfaceAuthoring } from './WalkableSurfaceAuthoring';
 import { ObstacleAuthoring } from './ObstacleAuthoring';
 import { FacilityAuthoring } from './FacilityAuthoring';
+import { InteractionAreaAuthoring } from './InteractionAreaAuthoring';
+import { InteractionPointAuthoring } from './InteractionPointAuthoring';
 
 const { ccclass, property, menu } = _decorator;
 const builtin = '1263d74c-8167-4928-91a6-4e2672411f47';
@@ -172,6 +174,122 @@ export class RitualAuthoring extends Component {
       reparented,
       routeStartIsTable: this.route[0] === this.tablePoint,
       nestedFacilities: altar.getComponentsInChildren(FacilityAuthoring).length,
+    };
+  }
+
+  /** 在祭台原生设施下幂等补齐台前地面领币区；再次执行保留用户随后编辑的位置与范围。 */
+  async ensureGroundCashArea(configJson = '{}') {
+    if (!EDITOR) throw new Error('只能在 Creator 中保存台前领币区域');
+
+    const facility = this.node.scene.getComponentsInChildren(FacilityAuthoring).find(
+      /** 只修改本关祭台，不扩大其它设施或其它店的收款范围。 */
+      (candidate) => candidate.stationId === 'u145',
+    );
+
+    if (!facility) throw new Error('缺少祭台设施作者节点：u145');
+
+    const config = JSON.parse(configJson) as { tablePoint?: Point };
+
+    const tableZ =
+      config.tablePoint?.z ?? (this.tablePoint ? -this.tablePoint.worldPosition.z : 22);
+
+    const deltaZ = tableZ - 22;
+    const areas = facility.node.getComponentsInChildren(InteractionAreaAuthoring);
+
+    let area = areas.find(
+      /** 稳定接触标识避免重复执行时额外叠加一个吸金币区域。 */
+      (candidate) =>
+        JSON.parse(candidate.sourceJson || '{}').contactId === 'video:altar-cash-ground',
+    );
+
+    const created = !area;
+
+    if (!area) {
+      const node = new Node('台前地面领金币范围 · cash 1');
+
+      facility.node.addChild(node);
+      node.setWorldPosition(60, 0, -(8 + deltaZ));
+      area = node.addComponent(InteractionAreaAuthoring);
+      area.side = 'cash';
+      area.index = 1;
+      area.product = '';
+
+      area.vertices = [
+        [55.5, 5.5],
+        [65.5, 5.5],
+        [65.5, 10.5],
+        [55.5, 10.5],
+      ].map(
+        /** 每个可编辑顶点都以世界坐标保存，原生父链继续负责后续设施移动。 */
+        ([x, z], index) => {
+          const vertex = new Node(`台前领币边界 ${index + 1}`);
+
+          node.addChild(vertex);
+          vertex.setWorldPosition(x, 0, -(z + deltaZ));
+
+          return vertex;
+        },
+      );
+
+      area.sourceJson = JSON.stringify({
+        contactId: 'video:altar-cash-ground',
+        product: '',
+        contactHeight: 0,
+      });
+    }
+
+    area.useContactHeight = true;
+
+    if (!area.visual) {
+      const mesh = await persistentAsset<Mesh>(meshIds.box);
+      const material = await persistentAsset<Material>(materialIds.gold);
+      const visual = new Node('台前领币范围 · 原生可编辑金色边线');
+
+      area.node.addChild(visual);
+      area.visual = visual;
+
+      for (let index = 0; index < 4; index++) {
+        const edge = new Node(`台前领币边线 ${index + 1}`);
+
+        visual.addChild(edge);
+        const renderer = edge.addComponent(MeshRenderer);
+
+        renderer.mesh = mesh;
+        renderer.setMaterial(material, 0);
+      }
+    }
+
+    area.refreshVisual();
+
+    let point = facility.node.getComponentsInChildren(InteractionPointAuthoring).find(
+      /** 主领币提示独立引用地面入口，台上原cashPoint与cash index0保持不变。 */
+      (candidate) => candidate.kind === 'cashApproachPoint' && candidate.index === 0,
+    );
+
+    if (!point) {
+      const node = new Node('台前地面领金币点 · cashApproachPoint');
+
+      facility.node.addChild(node);
+      node.setWorldPosition(60, 0, -(8 + deltaZ));
+      point = node.addComponent(InteractionPointAuthoring);
+      point.kind = 'cashApproachPoint';
+      point.index = 0;
+      point.sourceJson = JSON.stringify({ x: 60, y: 0, z: 8 + deltaZ });
+    }
+
+    return {
+      created,
+      deltaZ,
+      stationId: facility.stationId,
+      side: area.side,
+      index: area.index,
+      contactId: JSON.parse(area.sourceJson).contactId,
+      contactHeight: area.node.worldPosition.y,
+      pointKind: point.kind,
+      corners: area.vertices.map(
+        /** 返回实际作者世界坐标供Editor保存前复核，不回报预设常量冒充当前布局。 */
+        (node) => ({ x: node.worldPosition.x, y: node.worldPosition.y, z: -node.worldPosition.z }),
+      ),
     };
   }
 
@@ -348,7 +466,16 @@ export class RitualAuthoring extends Component {
   async raiseServicePlatform(configJson = '{}') {
     if (!EDITOR) throw new Error('只能在 Creator 中建立祭祀高台');
 
-    const config = JSON.parse(configJson) as { materials?: Partial<typeof materialIds> };
+    const config = JSON.parse(configJson) as {
+      materials?: Partial<typeof materialIds>;
+      tablePoint?: Point;
+    };
+
+    // 以当前台面相对最初22的北退量生成，父设施已移动时不会被永久重建拉回旧位置。
+    const tableZ =
+      config.tablePoint?.z ?? (this.tablePoint ? -this.tablePoint.worldPosition.z : 22);
+
+    const deltaZ = tableZ - 22;
     const previous = this.materialPaletteJson ? JSON.parse(this.materialPaletteJson) : {};
     const palette = { ...materialIds, ...previous, ...config.materials };
     const box = await persistentAsset<Mesh>(meshIds.box);
@@ -362,7 +489,7 @@ export class RitualAuthoring extends Component {
       this.node.addChild(platform);
     }
 
-    platform.setWorldPosition(51, 0, -21);
+    platform.setWorldPosition(51, 0, -(21 + deltaZ));
     platform.setWorldRotationFromEuler(0, 0, 0);
     platform.setWorldScale(1, 1, 1);
     this.servicePlatform = platform;
@@ -391,7 +518,7 @@ export class RitualAuthoring extends Component {
       }
 
       node.name = name;
-      node.setWorldPosition(x, y, -z);
+      node.setWorldPosition(x, y, -(z + deltaZ));
       node.setWorldRotationFromEuler(0, 0, 0);
       node.setWorldScale(width, height, depth);
       const renderer = node.getComponent(MeshRenderer) || node.addComponent(MeshRenderer);
@@ -458,7 +585,7 @@ export class RitualAuthoring extends Component {
         platform!.addChild(node);
       }
 
-      node.setWorldPosition(x, 0, -z);
+      node.setWorldPosition(x, 0, -(z + deltaZ));
       node.setWorldRotationFromEuler(0, 0, 0);
       node.setWorldScale(1, 1, 1);
       const obstacle = node.getComponent(ObstacleAuthoring) || node.addComponent(ObstacleAuthoring);
@@ -477,8 +604,15 @@ export class RitualAuthoring extends Component {
     side('stair-east', 51.75, 7, 0.45, 8);
 
     return {
-      platform: { minX: 36, maxX: 66, minZ: 11, maxZ: 31, height: 2.5 },
-      stairs: { minX: 42.25, maxX: 51.75, minZ: 3, maxZ: 11, tops: [0.625, 1.25, 1.875, 2.5] },
+      deltaZ,
+      platform: { minX: 36, maxX: 66, minZ: 11 + deltaZ, maxZ: 31 + deltaZ, height: 2.5 },
+      stairs: {
+        minX: 42.25,
+        maxX: 51.75,
+        minZ: 3 + deltaZ,
+        maxZ: 11 + deltaZ,
+        tops: [0.625, 1.25, 1.875, 2.5],
+      },
       surfaces: this.platformSurfaces.length,
       sideObstacles: this.platformSideWalls.length,
     };

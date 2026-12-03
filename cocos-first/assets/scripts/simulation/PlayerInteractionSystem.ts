@@ -89,6 +89,16 @@ export class PlayerInteractionSystem {
     const areas = mats.map(
       /** 每个已核对Mat分别保留原组件标识和接受商品，编辑增量只应用一次。 */ (mat) => ({
         ...mat,
+        ...(Number.isFinite(mat.contactHeight)
+          ? {
+              contactHeight: matrix
+                ? transformLogicalPoint(matrix, {
+                    ...(mat.corners[0] || native.root),
+                    y: mat.contactHeight,
+                  }).y
+                : mat.contactHeight + (station.y || 0) - (native.root.y || 0),
+            }
+          : {}),
         capsule:
           'capsule' in mat && mat.capsule
             ? {
@@ -132,33 +142,49 @@ export class PlayerInteractionSystem {
     return this.interactionAreas(station, 'output')?.[0]?.corners || null;
   }
 
-  /** 高台高度与平面触发分开校验，避免从台下隔空操作。 */
-  private platformContact(actor: any, station: any): boolean {
-    if (!Number.isFinite(station.platformHeight)) return true;
+  /** 高度与每个真实Mat共同校验，仅视频祭台明确保存的台前领币区允许地面接触。 */
+  private platformContact(
+    actor: any,
+    station: any,
+    side?: InteractionSide,
+    mat?: NativeInteractionMat,
+  ): boolean {
+    const groundCash =
+      this.game.levelDefinition.datasetRoot === 'mm/unity-egypt1201-video' &&
+      station.id === this.game.levelDefinition.ritual?.altarStationId &&
+      side === 'cash' &&
+      mat?.contactId === 'video:altar-cash-ground' &&
+      Number.isFinite(mat.contactHeight);
+
+    const required = groundCash ? mat.contactHeight : station.platformHeight;
+
+    if (!Number.isFinite(required)) return true;
 
     const height = actor.y ?? this.game.groundSurfaces?.heightAt(actor) ?? 0;
 
-    return Math.abs(height - station.platformHeight) <= 0.4;
+    return Math.abs(height - required) <= 0.4;
   }
 
-  /** 只允许真实登台的角色操作高台设施；导航候选按其实际台面高度判定。 */
+  /** 高台操作要求真实登台，台前领币区单独按保存的地面高度判定。 */
   nativeContact(actor: any, station: any, side: InteractionSide): boolean | null {
     const areas = this.interactionAreas(station, side);
 
-    if (!this.platformContact(actor, station) || !this.shelfFrontContact(actor, station))
-      return false;
+    if (!this.shelfFrontContact(actor, station)) return false;
 
     return areas
       ? areas.some(
           /** 只检测本关已声明的独立 Mat，不回退到更大的工作点距离。 */
           (mat) =>
+            this.platformContact(actor, station, side, mat) &&
             this.withinMat(
               actor,
               mat,
               side === 'cash' ? this.game.config.cashInteractionRadius : undefined,
             ),
         )
-      : null;
+      : this.platformContact(actor, station)
+        ? null
+        : false;
   }
 
   /** 已声明正面边界的货架只允许前沿接触，拒绝背面和相邻侧隔物件投料。 */
@@ -240,15 +266,16 @@ export class PlayerInteractionSystem {
   private contactTriggers(actor: any, station: any, side: InteractionSide, point: any) {
     const areas = this.interactionAreas(station, side);
 
-    if (!this.platformContact(actor, station) || !this.shelfFrontContact(actor, station)) return [];
+    if (!this.shelfFrontContact(actor, station)) return [];
 
     if (areas)
       return areas.filter(
         /** 原工厂已核对盒之外不可退回中心圆，否则会从盒外向错误输入投料。 */ (area) =>
-          this.withinMat(actor, area),
+          this.platformContact(actor, station, side, area) && this.withinMat(actor, area),
       );
 
-    return distance(actor, point) <= this.game.config.interactRange
+    return this.platformContact(actor, station) &&
+      distance(actor, point) <= this.game.config.interactRange
       ? [{ contactId: `${station.id}:${side}`, product: undefined, corners: [] }]
       : [];
   }
@@ -269,14 +296,16 @@ export class PlayerInteractionSystem {
       point: Point,
     ) =>
       game.isWalkable(point.x, point.z) &&
-      this.platformContact(point, station) &&
       this.shelfFrontContact(point, station) &&
       (areas
         ? areas.some(
             /** 双输入分别检查绑定商品；空输入或满料不影响几何有效性。 */ (area) =>
-              (!product || area.product === product) && this.withinMat(point, area),
+              this.platformContact(point, station, side, area) &&
+              (!product || area.product === product) &&
+              this.withinMat(point, area),
           )
-        : distance(point, preferred) <= game.config.interactRange);
+        : this.platformContact(point, station) &&
+          distance(point, preferred) <= game.config.interactRange);
 
     const projected = game._nearestFree(preferred);
 

@@ -142,6 +142,7 @@ let worldLabelModule;
 let customerBubbleModule;
 let sceneCatalogModule;
 let videoPresentationModule;
+let interactionCuePresentationModule;
 
 /** 组件字段初始化读取真实场景目录，测试不伪造或重定义普通版存档身份。 */
 function loadSceneCatalog() {
@@ -212,6 +213,33 @@ function loadVideoPresentation() {
   return (videoPresentationModule = moduleContext.exports);
 }
 
+/** 加载真实操作提示规则，覆盖新视频关的业务点与持续标牌，不用空依赖跳过提示。 */
+function loadInteractionCuePresentation() {
+  if (interactionCuePresentationModule) return interactionCuePresentationModule;
+
+  const source = fs.readFileSync(
+    require('path').join(__dirname, '../cocos-first/assets/scripts/InteractionCuePresentation.ts'),
+    'utf8',
+  );
+
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS },
+    reportDiagnostics: true,
+  });
+
+  assert.equal(compiled.diagnostics.length, 0);
+
+  const moduleContext = {
+    exports: {},
+    /** 只替换模块加载通道，货币与场景隔离仍读取真实纯规则。 */
+    require: (id) => (id === './VideoPresentation.ts' ? loadVideoPresentation() : {}),
+  };
+
+  vm.runInNewContext(compiled.outputText, moduleContext);
+
+  return (interactionCuePresentationModule = moduleContext.exports);
+}
+
 /** 缓存并加载真实世界标签模块，使回归测试覆盖拆分后的实现。 */
 function loadWorldLabelOverlay() {
   if (worldLabelModule) return worldLabelModule;
@@ -240,7 +268,9 @@ function loadWorldLabelOverlay() {
             ? loadCustomerBubblePresentation()
             : id === '../VideoPresentation'
               ? loadVideoPresentation()
-              : {},
+              : id === '../InteractionCuePresentation'
+                ? loadInteractionCuePresentation()
+                : {},
   };
 
   vm.runInNewContext(compiled.outputText, moduleContext);
@@ -495,8 +525,93 @@ m.simulation.levelDefinition = { datasetRoot: 'mm/unity-egypt1201-video' };
 m.lateUpdate();
 assert.equal(m.labelNodes.get('build:cashierA').icon.src, loadVideoPresentation().VIDEO_COIN_ICON);
 assert.equal(m.cashIcon, 'cash', 'video override must not mutate the original shared cash icon');
+const previousStations = m.simulation.state.stations;
+const previousInventory = m.simulation.state.player.inventory;
+const previousPlayerX = m.simulation.state.player.x;
+
+m.simulation.state.player.x = 30;
+
+m.simulation.state.stations = [
+  {
+    id: 'u140',
+    active: true,
+    y: 0,
+    stock: 7,
+    inputPoint: { x: 5, z: 23 },
+    outputPoint: { x: 27, z: 15 },
+  },
+  { id: 'u11', active: true, stock: 0, inputPoint: { x: 40, z: 14.5 } },
+  { id: 'u145', active: true, staffPoint: { x: 47, z: 14 }, cashPoint: { x: 60, z: 14.5 } },
+];
+
+m.simulation.state.player.inventory = ['cotton', 'cloth'];
+m.lateUpdate();
+assert.equal(m.labelNodes.get('interaction-cue:loom-cloth-output').text.nodeValue, '取布 · 7卷');
+assert.equal(m.labelNodes.get('interaction-cue:loom-cotton-input').text.nodeValue, '投棉 · 背上1');
+assert.equal(m.labelNodes.get('interaction-cue:altar-cloth-input').text.nodeValue, '放布 · 带1卷');
+assert.equal(m.labelNodes.get('interaction-cue:altar-service').text.nodeValue, '祭祀处理');
+assert(m.labelNodes.has('interaction-cue:altar-coin-pickup'));
+const cueCreates = creates;
+
+m.lateUpdate();
+assert.equal(creates, cueCreates, 'unchanged work labels reuse existing DOM');
+
+const previousUnlocks = m.simulation.unlocks;
+const previousEarned = m.simulation.state.earned;
+const previousRitual = m.simulation.state.ritual;
+const previousUnlockedStages = m.simulation.state.unlockedStages;
+
+m.simulation.unlocks = [{ id: 'build-142', available: true, cost: 20, x: 31, z: -11 }];
+m.simulation.state.earned = 0;
+m.simulation.state.ritual = { sequence: 0, completed: 0 };
+m.simulation.state.unlockedStages = [];
+m.simulation.state.player.inventory = [];
+m.lateUpdate();
+assert(m.labelNodes.get('build:guide:video-opening-take-cloth').showArrow);
+assert(!m.labelNodes.get('build:build-142').showArrow, 'opening must not start at the field pad');
+m.simulation.state.player.inventory = ['cloth'];
+m.lateUpdate();
+assert(m.labelNodes.get('build:guide:video-opening-stock-cloth').showArrow);
+assert(!m.labelNodes.has('build:guide:video-opening-take-cloth'));
+m.simulation.state.player.inventory = [];
+m.simulation.state.stations[1].stock = 1;
+m.lateUpdate();
+assert(m.labelNodes.get('build:guide:video-opening-ritual').showArrow);
+m.simulation.state.stations[1].stock = 0;
+m.simulation.state.ritual = { sequence: 1, completed: 1 };
+m.lateUpdate();
+assert(m.labelNodes.get('build:guide:video-opening-collect-revenue').showArrow);
+assert(!m.labelNodes.get('build:build-142').showArrow, 'uncollected proceeds cannot open field');
+m.simulation.state.earned = 20;
+m.lateUpdate();
+assert(m.labelNodes.get('build:guide:video-opening-open-field').showArrow);
+m.simulation.state.unlockedStages = ['build-142'];
+m.simulation.unlocks[0].complete = true;
+m.lateUpdate();
+
+assert(
+  [...m.labelNodes.keys()].every(
+    /** 开田后移除四步临时箭头，把普通招聘指引重新交给原有选择逻辑。 */
+    (key) => !key.startsWith('build:guide:video-opening-'),
+  ),
+);
+
+assert(m.labelNodes.get('build:job:cashierA').showArrow);
+m.simulation.unlocks = previousUnlocks;
+m.simulation.state.earned = previousEarned;
+m.simulation.state.ritual = previousRitual;
+m.simulation.state.unlockedStages = previousUnlockedStages;
+m.simulation.state.stations = previousStations;
+m.simulation.state.player.inventory = previousInventory;
+m.simulation.state.player.x = previousPlayerX;
+
 m.simulation.levelDefinition = { datasetRoot: 'mm/unity-egypt1201' };
 m.lateUpdate();
+
+assert(
+  !m.labelNodes.has('interaction-cue:loom-cloth-output'),
+  'old1201 must not keep video work labels',
+);
 
 assert.equal(
   m.labelNodes.get('build:cashierA').icon.src,

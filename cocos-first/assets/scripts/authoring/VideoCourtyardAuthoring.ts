@@ -1,8 +1,22 @@
-import { _decorator, assetManager, Component, Material, Mesh, MeshRenderer, Node, Vec3 } from 'cc';
+import {
+  _decorator,
+  assetManager,
+  Component,
+  Material,
+  Mesh,
+  MeshRenderer,
+  Node,
+  Quat,
+  Vec3,
+} from 'cc';
 import { EDITOR } from 'cc/env';
 import type { Obstacle } from '../level/LevelDefinition';
 import type { Point } from '../simulation/SimulationTypes';
 import { ObstacleAuthoring } from './ObstacleAuthoring';
+import { FacilityAuthoring } from './FacilityAuthoring';
+import { InteractionAreaAuthoring } from './InteractionAreaAuthoring';
+import { InteractionPointAuthoring } from './InteractionPointAuthoring';
+import { InteractionCueAuthoring } from './InteractionCueAuthoring';
 
 const { ccclass, property, menu } = _decorator;
 const builtin = '1263d74c-8167-4928-91a6-4e2672411f47';
@@ -62,6 +76,8 @@ export class VideoCourtyardAuthoring extends Component {
   blockerNodes: Node[] = [];
   @property({ type: [Node], displayName: '南北高门楼（真实门洞保持开放）' })
   gatehouses: Node[] = [];
+  @property({ type: [Node], displayName: '真实操作区域标识' })
+  interactionCues: Node[] = [];
   @property({ type: [Node], displayName: '主要方塔金顶球' })
   towers: Node[] = [];
 
@@ -329,6 +345,215 @@ export class VideoCourtyardAuthoring extends Component {
       futureObstacles,
       temporaryWalls: 8,
     };
+  }
+
+  /** 在六处真实业务区域保存可见地面框与方向箭头，只显示原有范围而不扩大触发。 */
+  async appendInteractionCues(configJson: string) {
+    if (!EDITOR) throw new Error('只能在 Creator 中建立操作区域标识');
+
+    const config = JSON.parse(configJson) as CourtyardConfig;
+    const box = await loadPersistent<Mesh>(`${builtin}@a804a`);
+    const white = await loadPersistent<Material>(config.materials.white);
+    const blue = await loadPersistent<Material>(config.materials.blue);
+    const gold = await loadPersistent<Material>(config.materials.gold);
+    const facilities = this.node.scene.getComponentsInChildren(FacilityAuthoring);
+
+    const plans = [
+      {
+        station: 'u140',
+        side: 'input',
+        index: 0,
+        point: 'inputPoint',
+        caption: '投棉',
+        ground: 0,
+        direction: new Vec3(0, 0, -1),
+      },
+      {
+        station: 'u140',
+        side: 'output',
+        index: 0,
+        point: 'outputPoint',
+        caption: '取布',
+        ground: 0,
+        direction: new Vec3(0, 0, -1),
+      },
+      {
+        station: 'u11',
+        side: 'input',
+        index: 0,
+        point: 'inputPoint',
+        caption: '放布',
+        ground: 2.5,
+        direction: new Vec3(0, 0, -1),
+      },
+      {
+        station: 'u145',
+        side: 'service',
+        index: 0,
+        point: 'staffPoint',
+        caption: '祭祀处理',
+        ground: 2.5,
+        direction: new Vec3(0, 0, -1),
+      },
+      {
+        station: 'u145',
+        side: 'cash',
+        index: 0,
+        point: 'cashPoint',
+        caption: '领金币',
+        ground: 2.5,
+        direction: new Vec3(0, 0, -1),
+      },
+      {
+        station: 'u145',
+        side: 'cash',
+        index: 1,
+        point: 'cashApproachPoint',
+        caption: '领金币',
+        ground: 0,
+        direction: new Vec3(0, 0, -1),
+      },
+    ];
+
+    const report: Array<{
+      caption: string;
+      station: string;
+      vertices: number;
+      x: number;
+      z: number;
+    }> = [];
+
+    /** 每条边使用蓝色底线加白色细线，全部资源都保存为原生网格与材质引用。 */
+    const stroke = (name: string, parent: Node, material: Material, width: number) => {
+      let root = parent.getChildByName(name);
+
+      if (root) return root;
+
+      root = new Node(name);
+      parent.addChild(root);
+      const background = new Node('蓝色底线');
+
+      root.addChild(background);
+      background.setScale(width + 0.12, 0.035, 1);
+      const outer = background.addComponent(MeshRenderer);
+
+      outer.mesh = box;
+      outer.sharedMaterials = [blue];
+      const line = new Node('操作标识细线');
+
+      root.addChild(line);
+      line.setPosition(0, 0.02, 0);
+      line.setScale(width, 0.045, 1);
+      const inner = line.addComponent(MeshRenderer);
+
+      inner.mesh = box;
+      inner.sharedMaterials = [material];
+
+      return root;
+    };
+
+    this.interactionCues = [];
+
+    for (const plan of plans) {
+      const facility = facilities.find(
+        /** 操作标识绑定稳定设施ID，不能附到无业务的四木框装饰上。 */
+        (entry) => entry.stationId === plan.station,
+      );
+
+      const area = facility?.node.getComponentsInChildren(InteractionAreaAuthoring).find(
+        /** 显示与当前操作同一实际触发区域，禁止另造大范围来掩盖提示问题。 */
+        (entry) => entry.side === plan.side && entry.index === plan.index,
+      );
+
+      let point = facility?.node.getComponentsInChildren(InteractionPointAuthoring).find(
+        /** 提示箭头落在真实站位，与库存堆叠位置分开。 */
+        (entry) => entry.kind === plan.point && entry.index === 0,
+      );
+
+      if (
+        !point &&
+        area &&
+        facility &&
+        plan.side === 'cash' &&
+        plan.index === 0 &&
+        plan.point === 'cashPoint'
+      ) {
+        const owner = this.node.parent?.getComponent('LevelAuthoring') as Component & {
+          getDefaultDefinition(): { stations: Array<{ id: string; cashPoint?: Point }> };
+        };
+
+        const source = owner?.getDefaultDefinition().stations.find(
+          /** 补点读取当前关卡真正的现金工作点，不把钱堆中心或猜测坐标当成收取站位。 */
+          (station) => station.id === facility.stationId,
+        )?.cashPoint;
+
+        if (!source) throw new Error('缺少祭台真实cashPoint基线，不能补建领币提示');
+
+        const node = new Node('现金领取点 · 真实cashPoint作者引用');
+
+        facility.node.addChild(node);
+
+        const position = Vec3.transformMat4(
+          new Vec3(),
+          new Vec3(source.x, source.y || 0, -source.z),
+          facility.getDelta(),
+        );
+
+        node.setWorldPosition(position);
+        point = node.addComponent(InteractionPointAuthoring);
+        point.kind = 'cashPoint';
+        point.index = 0;
+        point.sourceJson = JSON.stringify(source);
+      }
+
+      if (!area || !point) throw new Error('缺少实际交互作者区域或站位：' + plan.caption);
+
+      const name = '操作标识 · ' + plan.caption;
+      let node = area.node.getChildByName(name);
+
+      if (!node) {
+        node = new Node(name);
+        area.node.addChild(node);
+      }
+
+      const cue =
+        node.getComponent(InteractionCueAuthoring) || node.addComponent(InteractionCueAuthoring);
+
+      cue.caption = plan.caption;
+      cue.sourceArea = area;
+      cue.standPoint = point.node;
+      cue.groundOffset = plan.ground + 0.14 - area.node.worldPosition.y;
+      cue.arrowApproachDistance = plan.station === 'u140' && plan.side === 'output' ? 2 : 0;
+
+      cue.arrowDirection = Vec3.transformQuat(
+        new Vec3(),
+        plan.direction,
+        Quat.invert(new Quat(), node.worldRotation),
+      );
+
+      cue.edges = area.vertices.map(
+        /** 每个真实顶点对应一条持久线段，运行仅更新Transform。 */
+        (_, index) => stroke('真实区域边线 ' + (index + 1), node!, white, 0.16),
+      );
+
+      cue.arrowParts = [0, 1, 2].map(
+        /** 三条金线构成方向箭头，和边框颜色明确区分。 */
+        (index) => stroke('方向箭头 ' + (index + 1), node!, gold, 0.22),
+      );
+
+      cue.refresh();
+      this.interactionCues.push(node);
+
+      report.push({
+        caption: plan.caption,
+        station: plan.station,
+        vertices: area.vertices.length,
+        x: point.node.worldPosition.x,
+        z: -point.node.worldPosition.z,
+      });
+    }
+
+    return { cues: report };
   }
 
   /** 原位补齐四面尖塔、西祭祀大台和醒目的收棺门，保留原路径与整院作者调整。 */

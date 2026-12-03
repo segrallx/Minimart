@@ -616,3 +616,21 @@ test(
     );
   },
 );
+
+/** 独立现金高度由可保存的原生区域根取得，移除设施增量后只会由运行层应用一次。 */
+test('native interaction contact height follows its authored root without changing old mats', () => {
+  const load = modules();
+  const Area = load('InteractionAreaAuthoring').InteractionAreaAuthoring;
+  const node = new Node('台前地面领金币范围');
+  const area = node.addComponent(Area);
+
+  node.setPosition(63, 1, -6);
+  area.sourceJson = JSON.stringify({ contactId: 'video:altar-cash-ground', product: 'cash' });
+  const delta = Mat4.fromRTS(new Mat4(), new Quat(), new Vec3(3, 1, 2), new Vec3(1, 1, 1));
+  const inverse = Mat4.invert(new Mat4(), delta);
+
+  assert.equal(area.compile(inverse).contactHeight, undefined, '旧Mat没有独立高度声明');
+  area.useContactHeight = true;
+  assert.equal(area.compile(inverse).contactHeight, 0, '独立高度在设施基准空间保存');
+  assert.equal(area.compile(new Mat4()).contactHeight, 1, '真实作者根高度改变会参与编译');
+});

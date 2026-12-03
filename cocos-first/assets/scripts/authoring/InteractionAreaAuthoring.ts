@@ -33,6 +33,12 @@ export class InteractionAreaAuthoring extends Component {
   @property({ displayName: '胶囊半径', min: 0.01 })
   capsuleRadius = 1;
 
+  @property({
+    displayName: '使用区域独立接触高度',
+    tooltip: '仅视频祭台台前领币区启用；高度取本区域根节点。',
+  })
+  useContactHeight = false;
+
   @property({ visible: false })
   sourceJson = '{}';
 
@@ -95,6 +101,9 @@ export class InteractionAreaAuthoring extends Component {
     };
 
     const result = { ...source, product: this.product, corners: this.vertices.map(point) };
+
+    if (this.useContactHeight || Number.isFinite(source.contactHeight))
+      result.contactHeight = point(this.node).y;
 
     if (this.capsuleStart && this.capsuleEnd) {
       const local = Mat4.multiply(new Mat4(), inverseDelta, this.node.worldMatrix);

@@ -136,7 +136,13 @@ const ritualConfig = JSON.stringify({
   fieldPoint: definition.stations.find(
     /** 草地区与首棉田使用同一作者中心。 */ (station) => station.id === 'u142',
   ),
-  supplyPoint: { x: 40, y: 6.5, z: 14.5 },
+  supplyPoint: {
+    ...definition.stations.find(
+      /** 缺布标记跟随供应台真实工作点，整组后退扩走廊时不留在旧位置。 */
+      (station) => station.id === 'u11',
+    ).inputPoint,
+    y: 6.5,
+  },
   materials: Object.fromEntries(
     ['gold', 'white', 'blue', 'green', 'red', 'stone'].map(
       /** 只传祭台需要的颜色，额外院落材质不混入其调色接口。 */ (key) => [key, palette[key]],
@@ -203,6 +209,24 @@ for (const [target, name, args] of [
     args,
   });
 
+// 首田的厚城墙和方塔补在迁移完成的原partition内，显式重建也保留这套作者结构。
+const fieldBoundaryNode = await call('cocos_node', {
+  action: 'create',
+  parent: author.uuid,
+  name: '11 首棉田城墙、方塔与垛口（作者节点）',
+  nodeType: '3D',
+  components: ['VideoFieldBoundaryAuthoring'],
+});
+
+const fieldBoundary = await component(fieldBoundaryNode.uuid);
+
+postprocess.fieldBoundary = await call('cocos_scene', {
+  action: 'execute_method',
+  uuid: fieldBoundary.properties.uuid.value,
+  name: 'buildLayout',
+  args: ['{}'],
+});
+
 const interactions = {};
 
 for (const color of ['00d8ff', 'ffd23f', 'd27aff', '42ef86', '4e9aff', '00e6b0', 'ff824a'])
@@ -218,6 +242,20 @@ await call('cocos_scene', {
   uuid: a.properties.uuid.value,
   name: 'buildInteractionLayout',
   args: [JSON.stringify(interactions)],
+});
+
+postprocess.ensureGroundCashArea = await call('cocos_scene', {
+  action: 'execute_method',
+  uuid: ritual.properties.uuid.value,
+  name: 'ensureGroundCashArea',
+  args: [],
+});
+
+postprocess.appendInteractionCues = await call('cocos_scene', {
+  action: 'execute_method',
+  uuid: courtyard.properties.uuid.value,
+  name: 'appendInteractionCues',
+  args: [courtyardConfig],
 });
 
 await call('cocos_scene', { action: 'save' });

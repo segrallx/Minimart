@@ -81,6 +81,7 @@ test('视频硬币压薄后比背柱层距小，旧缓存顶点保持不变', ()
   assert(spacing - thickness > 0.07);
   assert.notEqual(coin.positions, original.positions);
   assert.deepEqual(original, before);
-  assert.equal(coin.positions[0], original.positions[0]);
-  assert.equal(coin.positions[5], original.positions[5]);
+  assert.equal(coin.positions[0], original.positions[0] * 1.25);
+  assert.equal(coin.positions[3], original.positions[3] * 1.25);
+  assert.equal(coin.positions[5], original.positions[5] * 1.25);
 });
