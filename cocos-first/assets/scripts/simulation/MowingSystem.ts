@@ -116,7 +116,7 @@ export class MowingSystem {
         if (station.mowToInventory) {
           actor.inventory.push(station.product);
 
-          game._emit('pickup', '挥割棉花 · 背起原料', {
+          game._emit('pickup', `挥割${game.product(station.product).name} · 背起原料`, {
             product: station.product,
             from: station,
             to: actor,

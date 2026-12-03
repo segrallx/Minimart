@@ -1,3 +1,4 @@
+import { RESTAURANT_CLEAN_ICON } from '../RestaurantPresentation';
 import { Vec3 } from 'cc';
 import { usesVideoPresentation, VIDEO_COIN_ICON } from '../VideoPresentation';
 import { videoInteractionHints, videoOpeningGuide } from '../InteractionCuePresentation';
@@ -31,7 +32,7 @@ export interface WorldLabelHost {
   allMap: boolean;
   simulation: {
     state: any;
-    levelDefinition?: { datasetRoot?: string };
+    levelDefinition?: { datasetRoot?: string; restaurant?: any };
     unlocks?: any[];
     jobs?: any[];
     deliveryTasks?: any[];
@@ -174,13 +175,19 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       job: pad.role,
       jobIcon: pad.role ? host.uiIcons['job-' + pad.id] : null,
       jobTitle:
-        pad.role === 'cashier'
-          ? 'CASHIER'
-          : pad.role === 'shelf'
-            ? 'SHELVER'
-            : pad.id === 'chefA'
-              ? 'CHEF'
-              : 'FARMER',
+        pad.role === 'chef'
+          ? '厨师'
+          : pad.role === 'porter'
+            ? '原料搬运工'
+            : pad.role === 'waiter'
+              ? '服务员'
+              : pad.role === 'cashier'
+                ? 'CASHIER'
+                : pad.role === 'shelf'
+                  ? 'SHELVER'
+                  : pad.id === 'chefA'
+                    ? 'CHEF'
+                    : 'FARMER',
     }),
   );
 
@@ -283,7 +290,8 @@ export function syncWorldLabels(host: WorldLabelHost): void {
   for (const customer of state.customers || []) {
     if (customer.phase === 'entering') continue;
 
-    const exit = customer.phase === 'exit';
+    const restaurant = customer.phase?.startsWith('restaurant-');
+    const exit = customer.phase === 'exit' || customer.phase === 'restaurant-exit';
     const queue = customer.phase === 'queue' || customer.phase === 'checkout';
 
     labels.push({
@@ -291,29 +299,74 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       z: customer.z,
       y: 8,
       text:
-        queue || exit
-          ? ''
-          : [
-              `${customer.currentCollected ?? customer.basket?.length ?? 0}`,
-              `/`,
-              `${customer.currentRequired ?? customer.desired ?? 1}`,
-            ].join(''),
+        restaurant && !exit
+          ? customer.phase === 'restaurant-wait'
+            ? '等位'
+            : customer.phase === 'restaurant-eat'
+              ? '用餐'
+              : '等餐'
+          : queue || exit
+            ? ''
+            : [
+                `${customer.currentCollected ?? customer.basket?.length ?? 0}`,
+                `/`,
+                `${customer.currentRequired ?? customer.desired ?? 1}`,
+              ].join(''),
       build: false,
+      kind: restaurant ? 'restaurant-customer' : undefined,
       id: customer.id,
-      product: customer.currentProduct,
+      product: restaurant ? 'meal' : customer.currentProduct,
       queue,
       exit,
       angry: customer.angry,
       neutral: !!customer.demandChanged,
-      patience: customer.patienceVisible ? 1 - (customer.patienceProgress || 0) : null,
+      patience:
+        restaurant && customer.phase === 'restaurant-wait'
+          ? 1 -
+            (customer.wait || 0) / (host.simulation.levelDefinition.restaurant.waitSeconds || 20)
+          : customer.patienceVisible
+            ? 1 - (customer.patienceProgress || 0)
+            : null,
     });
+  }
+
+  const restaurant = host.simulation.levelDefinition?.restaurant;
+
+  if (restaurant && state.restaurant) {
+    for (const table of state.restaurant.tables || []) {
+      const definition = restaurant.tables.find(
+        /** 表现按稳定餐桌标识关联作者点，不靠数组顺序推测桌位。 */
+        (entry: any) => entry.id === table.id,
+      );
+
+      const station = state.stations.find(
+        /** 未解锁桌子不显示清理提示，也不泄露未来餐区布局。 */
+        (entry: any) => entry.id === definition?.stationId,
+      );
+
+      if (!station?.active || !['dirty', 'cleaning'].includes(table.phase)) continue;
+
+      labels.push({
+        ...definition.cleanPoint,
+        y: (definition.cleanPoint.y || 0) + 4,
+        id: `restaurant-dirty:${table.id}`,
+        kind: 'restaurant-table',
+        text: table.phase === 'cleaning' ? '清理' : '脏桌',
+        icon: RESTAURANT_CLEAN_ICON,
+        patience: table.phase === 'cleaning' ? table.timer / restaurant.cleanSeconds : null,
+      });
+    }
   }
 
   for (const station of state.stations || []) {
     if (!station.active || !station.recipe) continue;
 
     for (const product of Object.keys(station.recipe)) {
-      const anchor = host.worldUiAnchors.inputs?.[station.id]?.[product];
+      const anchor =
+        host.worldUiAnchors.inputs?.[station.id]?.[product] ||
+        (station.restaurantInputPoints?.[product]
+          ? { ...station.restaurantInputPoints[product], y: 5 }
+          : null);
 
       if (!anchor) continue;
 
@@ -322,7 +375,11 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         id: `${station.id}:${product}`,
         kind: 'input',
         product,
-        text: `${station.inputs[product] || 0}/${station.inputCapacity}`,
+        text: station.restaurantInputPoints
+          ? station.inputs[product] > 0
+            ? String(station.inputs[product])
+            : '缺料'
+          : `${station.inputs[product] || 0}/${station.inputCapacity}`,
         patience: null,
       });
     }
@@ -439,6 +496,19 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         entry.icon.style.height = label.product === 'cash' ? '33px' : '23px';
         entry.tail.hidden = true;
         entry.bar.hidden = true;
+      } else if (label.kind === 'restaurant-customer') {
+        entry.el.style.color = '#5b462d';
+        entry.el.style.webkitTextStroke = '0';
+        entry.el.style.fontWeight = '700';
+        entry.el.style.fontSize = '15px';
+        entry.icon.style.width = entry.icon.style.height = '24px';
+      } else if (label.kind === 'restaurant-table') {
+        entry.el.style.background = '#fff2d9ee';
+        entry.el.style.color = '#66482e';
+        entry.el.style.fontSize = '15px';
+        entry.icon.style.width = entry.icon.style.height = '23px';
+        entry.el.style.webkitTextStroke = '0';
+        entry.tail.hidden = true;
       } else if (label.kind === 'input') {
         entry.el.style.background = '#30342c90';
         entry.tail.hidden = true;
@@ -522,7 +592,9 @@ export function syncWorldLabels(host: WorldLabelHost): void {
 
         if (patience !== null) {
           entry.fill.style.transform = `scaleX(${patience})`;
-          entry.fill.style.background = patience < 0.3 ? '#ed6c50' : '#83cf4a';
+
+          entry.fill.style.background =
+            label.kind === 'restaurant-table' ? '#56aab4' : patience < 0.3 ? '#ed6c50' : '#83cf4a';
         }
 
         entry.patience = patience;

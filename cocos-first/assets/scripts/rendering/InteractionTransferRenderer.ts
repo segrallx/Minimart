@@ -1,3 +1,4 @@
+import { restaurantMealPlacement } from '../RestaurantPresentation';
 import { Mat4, Node, Quat, Vec3, isValid as isEngineValid } from 'cc';
 import { carriedPlacement, characterRole, characterRootPosition } from '../CharacterPresentation';
 import {
@@ -483,6 +484,7 @@ export class InteractionTransferRenderer {
       role: actor.id === 'player' ? 'player' : actor.jobId ? 'worker' : 'customer',
       jobId: actor.jobId,
       desired: actor.desired,
+      inventory: [...(actor.inventory || actor.basket || [])],
       x: actor.x,
       y: actor.y || 0,
       z: actor.z,
@@ -495,9 +497,16 @@ export class InteractionTransferRenderer {
     const actor = this.actors.actors.get(String(snapshot.id));
     const role = actor?.role || characterRole(snapshot);
 
+    const mealIndex = (snapshot.inventory || []).slice(0, index).filter(
+      /** 手前餐盘槽只累计先前的成品，背包中的番茄与鸡蛋不抬高端盘位置。 */
+      (item: string) => item === 'meal',
+    ).length;
+
     const placement =
       usesVideoPresentation(this.assets.datasetRoot) && role !== 'customer'
-        ? videoCarryPlacement(index)
+        ? product === 'meal'
+          ? restaurantMealPlacement(mealIndex)
+          : videoCarryPlacement(index)
         : carriedPlacement(
             this.assets.presentation,
             role,
@@ -543,18 +552,16 @@ export class InteractionTransferRenderer {
     let slots = authoredSlots || (station.kind === 'shelf' ? entry.inputSlots : entry.outputSlots);
 
     if (input) {
-      slots = productInputGroup(
-        entry,
-        station,
-        product,
-        this.assets.productData[product]?.objectType,
-      )?.slots;
+      slots =
+        station.restaurantInputSlots?.[product] ||
+        productInputGroup(entry, station, product, this.assets.productData[product]?.objectType)
+          ?.slots;
     }
 
     const slot = slots?.[Math.min(index, slots.length - 1)];
 
     if (slot) {
-      const authored = !!authoredSlots && !input;
+      const authored = input ? !!station.restaurantInputSlots?.[product] : !!authoredSlots;
       const scale = authored ? { x: 1, y: 1, z: 1 } : this.space.scale(station.id);
 
       const rotation = new Quat(
@@ -572,7 +579,9 @@ export class InteractionTransferRenderer {
       };
     }
 
-    const point = input ? station.inputPoint || station : station.outputPoint || station;
+    const point = input
+      ? station.restaurantInputPoints?.[product] || station.inputPoint || station
+      : station.outputPoint || station;
 
     return {
       position: [point.x, (point.y || 0) + 1.2, -point.z],

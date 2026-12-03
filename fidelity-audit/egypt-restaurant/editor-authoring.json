@@ -1,0 +1,92 @@
+{
+  "project": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-video-chapter2/cocos-first",
+  "scene": "Store1201_Video",
+  "audit": {
+    "coops": 3,
+    "exitPoint": {
+      "x": -83,
+      "y": 0,
+      "z": 0
+    },
+    "ingredientSlots": 24,
+    "kitchen": {
+      "x": -48,
+      "y": 0,
+      "z": 12
+    },
+    "missingMeshes": 0,
+    "outputSlots": 6,
+    "persistentRenderers": 352,
+    "references": 96,
+    "spawnPoint": {
+      "x": -83,
+      "y": 0,
+      "z": -4
+    },
+    "tables": 4,
+    "tomatoPatches": 25,
+    "validReferences": 96
+  },
+  "feedCovers": {
+    "addedCollision": false,
+    "covers": [
+      {
+        "center": {
+          "x": -47.22141091629842,
+          "y": 0.4915000000000001,
+          "z": -19.046372933499335
+        },
+        "localFeedRange": {
+          "maxX": 3.675285,
+          "maxZ": -1.2,
+          "minX": -3.622839,
+          "minZ": -7.061615
+        },
+        "sourcePath": "/PROGRESS MANAGER/Animal_Chicken/chicken_Nest",
+        "stationId": "video-coop-1"
+      },
+      {
+        "center": {
+          "x": -58.22141091629842,
+          "y": 0.4915000000000001,
+          "z": -19.046372933499335
+        },
+        "localFeedRange": {
+          "maxX": 3.675285,
+          "maxZ": -1.2,
+          "minX": -3.622839,
+          "minZ": -7.061615
+        },
+        "sourcePath": "/PROGRESS MANAGER/Animal_Chicken/chicken_Nest",
+        "stationId": "video-coop-2"
+      },
+      {
+        "center": {
+          "x": -36.22141091629842,
+          "y": 0.4915000000000001,
+          "z": -19.046372933499335
+        },
+        "localFeedRange": {
+          "maxX": 3.675285,
+          "maxZ": -1.2,
+          "minX": -3.622839,
+          "minZ": -7.061615
+        },
+        "sourcePath": "/PROGRESS MANAGER/Animal_Chicken/chicken_Nest",
+        "stationId": "video-coop-3"
+      }
+    ],
+    "inputEnabled": false,
+    "preserveOverlappingNest": true
+  },
+  "visualPolish": {
+    "fruits": 75,
+    "kitchenTop": 2.5,
+    "originalProduct": "mm/products.json:tomato",
+    "planeLayoutUnchanged": true,
+    "stockBase": 2.6
+  },
+  "dirty": {
+    "isDirty": false
+  }
+}

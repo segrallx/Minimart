@@ -105,7 +105,7 @@ export class StockRenderer {
           station.id + ':input:' + product,
           product,
           station.active === false ? 0 : amount,
-          group?.slots || [],
+          station.restaurantInputSlots?.[product] || group?.slots || [],
           station,
           true,
         );
@@ -137,7 +137,9 @@ export class StockRenderer {
 
       const authoredSlots = authoredVisualStockSlots(station);
 
-      (slots.length && slots !== authoredSlots
+      const authoredInput = Object.values(station.restaurantInputSlots || {}).includes(slots);
+
+      (slots.length && slots !== authoredSlots && !authoredInput
         ? this.space.facilityRoot(station.id)
         : this.space.root
       ).addChild(node);

@@ -1,0 +1,441 @@
+import { YiquanFlowDriver } from './yiquan-flow-driver.ts';
+import { EgyptVideoFlowDriver } from './egypt-video-flow-driver.ts';
+
+interface RestaurantMission {
+  kind: string;
+  point: { x: number; z: number };
+  station?: string;
+  product?: string;
+  key?: string;
+  tableId?: string;
+  minimum?: number;
+  started?: number;
+  served?: number;
+  cleaned?: number;
+}
+
+/** 从有限启动布开始自然走入餐馆，并以真实站位完成采集、备餐、送餐和清桌。 */
+export class EgyptRestaurantFlowDriver extends YiquanFlowDriver {
+  firstChapter = new EgyptVideoFlowDriver();
+  events: any[] = [];
+  milestones: Record<string, number> = {};
+  override mission: RestaurantMission | null = null;
+  firstManualCycle = false;
+  observedAngry = false;
+  dirtyAngryBaseline: number | null = null;
+
+  /** 保留原始餐馆事件及发生时刻，原料和收入均来自经营规则。 */
+  override observe(event: any) {
+    this.events.push({
+      time: event.time,
+      type: event.type,
+      stationId: event.stationId || event.to?.id,
+      product: event.product,
+      amount: event.amount,
+      tableId: event.tableId,
+      operatorId: event.operatorId,
+      workerId: event.workerId,
+      jobId: event.jobId,
+      from: event.from?.id,
+      to: event.to?.id,
+    });
+
+    if (event.type === 'pickup' && event.product === 'tomato' && event.to?.id === 'player')
+      this.milestones.manualTomato ??= event.time;
+
+    if (event.type === 'pickup' && event.product === 'egg' && event.to?.id === 'player')
+      this.milestones.manualEgg ??= event.time;
+
+    if (event.type === 'produced' && event.product === 'meal')
+      this.milestones.firstMeal ??= event.time;
+  }
+
+  /** 使用当前设施归属查到建设地贴，避免验证器复制作者阶段编号。 */
+  private stageFor(game: any, stationId: string): string | undefined {
+    return game.levelDefinition.stages.find(
+      /** 每个第二章设施的唯一建设阶段由作者保存的实际 stations 引用决定。 */
+      (stage: any) => stage.stations.includes(stationId),
+    )?.id;
+  }
+
+  /** 先建首条完整供应链，再开放独立岗位与扩容，所有购买仍需实际金币和地贴。 */
+  private restaurantInvestment(game: any): RestaurantMission | null {
+    const definition = game.levelDefinition.restaurant;
+
+    const stations = [
+      definition.tomatoFieldId,
+      definition.eggStationIds[0],
+      definition.kitchenStationId,
+      definition.tables[0].stationId,
+    ];
+
+    const keys = stations.map(
+      /** 只读取当前关卡实际解锁关系；未绑定设施属于配置错误。 */
+      (id: string) => this.stageFor(game, id),
+    );
+
+    if (keys.some(/** 缺失的建设引用必须暴露，不能自动免费启用。 */ (key) => !key))
+      throw new Error('餐馆自然流程发现首条供应链缺少建设阶段');
+
+    if (this.firstManualCycle) {
+      keys.push(
+        'job:restaurant-chef',
+        this.stageFor(game, definition.tables[1].stationId),
+        'job:restaurant-porter',
+        this.stageFor(game, definition.tables[2].stationId),
+        'job:restaurant-waiter',
+        this.stageFor(game, definition.tables[3].stationId),
+        ...definition.eggStationIds.slice(1).map(
+          /** 扩容沿真实地贴解锁，不把后续鸡窝提前塞进开局。 */
+          (id: string) => this.stageFor(game, id),
+        ),
+      );
+    }
+
+    const next = keys.find(
+      /** 岗位和建设各用自己保存的完成集合，互相不代替。 */
+      (key: string) =>
+        key.startsWith('job:')
+          ? !game.state.hired.includes(key.slice(4))
+          : !game.state.unlockedStages.includes(key),
+    );
+
+    if (!next) return null;
+
+    const job = next.startsWith('job:');
+
+    const pad = (job ? game.jobs : game.unlocks).find(
+      /** 钱包必须足够支付真实余款，且当前地贴已由前置开放。 */
+      (entry: any) =>
+        entry.id === (job ? next.slice(4) : next) &&
+        entry.available &&
+        entry.remaining <= game.state.money,
+    );
+
+    return pad ? { kind: job ? 'hire' : 'pad', key: next, point: pad } : null;
+  }
+
+  /** 现金站位优先采用作者保存的可走近点，祭台仍在台下拾币。 */
+  private cashMission(game: any): RestaurantMission | null {
+    const cash = game.state.cashPickups[0];
+
+    if (!cash) return null;
+
+    const station = game.station(cash.cashierId);
+    const point = station.cashApproachPoint || station.cashPoint;
+
+    return {
+      kind: 'cash',
+      station: station.id,
+      point:
+        point &&
+        game.playerInteractions.nativeContact(point, station, 'cash') !== false &&
+        this.reachable(game, point)
+          ? point
+          : this.contactPoint(game, station, 'cash'),
+    };
+  }
+
+  /** 入口等待区旁选择可走空地，避免观察期间玩家占住加工位、门洞或桌边。 */
+  private idlePoint(game: any): { x: number; z: number } {
+    const definition = game.levelDefinition.restaurant;
+
+    for (const point of definition.waitingPoints || []) {
+      const candidate = { x: point.x + 5, z: point.z - 5 };
+
+      if (this.reachable(game, candidate)) return candidate;
+    }
+
+    return game.state.player;
+  }
+
+  /** 第一轮故意正常等待脏桌阻塞和愤怒离场，再手动清理验证餐桌确实能恢复。 */
+  override plan(game: any): RestaurantMission {
+    const state = game.state;
+    const definition = game.levelDefinition.restaurant;
+    const restaurant = state.restaurant;
+    const kitchen = game.station(definition.kitchenStationId);
+    const bag = state.player.inventory;
+    const investment = this.restaurantInvestment(game);
+
+    if (investment) return investment;
+
+    const dirty = restaurant?.tables.find(
+      /** 仅选择实际需要清理的已建餐桌，不根据顾客离场数量猜脏桌。 */
+      (table: any) => table.phase === 'dirty' || table.phase === 'cleaning',
+    );
+
+    if (dirty && !this.firstManualCycle) {
+      this.milestones.firstDirty ??= state.time;
+      this.dirtyAngryBaseline ??= restaurant.angryLeft;
+
+      if (!this.observedAngry) return { kind: 'observe-dirty', point: this.idlePoint(game) };
+
+      const table = definition.tables.find(
+        /** 逻辑桌标识对应作者保存的清理站位。 */
+        (entry: any) => entry.id === dirty.id,
+      );
+
+      return { kind: 'clean', tableId: dirty.id, point: table.cleanPoint };
+    }
+
+    const cash = this.cashMission(game);
+
+    if (
+      cash &&
+      (!kitchen.active ||
+        !game.station(definition.tables[0].stationId).active ||
+        this.firstManualCycle ||
+        cash.station?.startsWith('video-table-'))
+    )
+      return cash;
+
+    if (!kitchen.active) return { kind: 'idle', point: this.idlePoint(game) };
+
+    const waiting = restaurant?.tables.find(
+      /** 餐桌真实进入等待餐点后才成为送餐目标。 */
+      (table: any) => table.phase === 'waiting',
+    );
+
+    if (waiting && bag.includes(definition.product)) {
+      const table = definition.tables.find(
+        /** 送餐点与清理点可分别在Creator修改，验证器不固定偏移。 */
+        (entry: any) => entry.id === waiting.id,
+      );
+
+      return { kind: 'serve', tableId: waiting.id, point: table.servicePoint };
+    }
+
+    if (waiting && kitchen.stock > 0 && !bag.includes(definition.product))
+      return {
+        kind: 'fetch',
+        station: kitchen.id,
+        product: definition.product,
+        minimum: 1,
+        point: this.contactPoint(game, kitchen, 'output'),
+      };
+
+    if (dirty && !state.hired.includes('restaurant-waiter')) {
+      const table = definition.tables.find(
+        /** 尚未聘请服务员时由玩家本人维持清桌闭环。 */
+        (entry: any) => entry.id === dirty.id,
+      );
+
+      return { kind: 'clean', tableId: dirty.id, point: table.cleanPoint };
+    }
+
+    if (
+      !waiting &&
+      bag.includes(definition.product) &&
+      restaurant?.tables.some(
+        /** 餐盘已经备好就等顾客真正到座，避免用无限备餐掩盖入座路径卡点。 */
+        (table: any) => table.phase === 'reserved',
+      )
+    )
+      return { kind: 'await-seat', point: this.idlePoint(game) };
+
+    for (const product of ['tomato', 'egg']) {
+      if (bag.includes(product) && kitchen.inputs[product] < kitchen.inputCapacity)
+        return {
+          kind: 'deliver',
+          product,
+          station: kitchen.id,
+          point: kitchen.restaurantInputPoints?.[product] || kitchen.inputPoint,
+        };
+    }
+
+    if (!state.hired.includes('restaurant-porter')) {
+      for (const product of ['tomato', 'egg']) {
+        if ((kitchen.inputs[product] || 0) >= 3) continue;
+
+        const source = state.stations.find(
+          /** 只找该餐馆显式绑定且已经开放的对应原料源。 */
+          (station: any) =>
+            station.active &&
+            station.product === product &&
+            (station.id === definition.tomatoFieldId ||
+              definition.eggStationIds.includes(station.id)),
+        );
+
+        if (!source) continue;
+
+        return {
+          kind: 'fetch',
+          station: source.id,
+          product,
+          minimum: product === 'tomato' ? 4 : 3,
+          point: this.contactPoint(game, source, 'output'),
+        };
+      }
+    }
+
+    if (
+      !state.hired.includes('restaurant-chef') &&
+      (kitchen.processing || (kitchen.inputs.tomato > 0 && kitchen.inputs.egg > 0)) &&
+      kitchen.stock < kitchen.capacity
+    )
+      return {
+        kind: 'cook',
+        station: kitchen.id,
+        minimum: kitchen.stock + 1,
+        point: kitchen.staffPoint || kitchen.usePoint,
+      };
+
+    return { kind: 'idle', point: this.idlePoint(game) };
+  }
+
+  /** 所有驻留结束以真实库存、桌状态和支付完成为准，不调用动作提交或解锁接口。 */
+  override missionComplete(game: any, mission: RestaurantMission): boolean {
+    const state = game.state;
+    const age = state.time - mission.started!;
+    const bag = state.player.inventory;
+    const definition = game.levelDefinition.restaurant;
+    const restaurant = state.restaurant;
+
+    if (mission.kind === 'hire') return state.hired.includes(mission.key!.slice(4));
+
+    if (mission.kind === 'pad') return state.unlockedStages.includes(mission.key);
+
+    if (mission.kind === 'cash')
+      return !state.cashPickups.some(
+        /** 分站收款，不要求这一趟收完仍在营业的其它区域现金。 */
+        (coin: any) => coin.cashierId === mission.station,
+      );
+
+    if (mission.kind === 'fetch')
+      return (
+        bag.filter(
+          /** 背包中其它原料不计入本次领取目标。 */
+          (product: string) => product === mission.product,
+        ).length >= mission.minimum! || bag.length >= state.player.capacity
+      );
+
+    if (mission.kind === 'deliver')
+      return (
+        !bag.includes(mission.product) ||
+        game.station(mission.station).inputs[mission.product!] >=
+          game.station(mission.station).inputCapacity
+      );
+
+    if (mission.kind === 'cook') return game.station(mission.station).stock >= mission.minimum!;
+
+    if (mission.kind === 'serve') return !bag.includes(definition.product);
+
+    if (mission.kind === 'observe-dirty') return this.observedAngry;
+
+    if (mission.kind === 'await-seat')
+      return restaurant.tables.some(
+        /** 预约必须变成真实入座等餐，才允许本趟继续送餐。 */
+        (table: any) => table.phase === 'waiting',
+      );
+
+    if (mission.kind === 'clean') {
+      const table = restaurant.tables.find(
+        /** 顾客可在清理完成同帧预约桌位，因此不能只接受clean这个瞬态。 */
+        (entry: any) => entry.id === mission.tableId,
+      );
+
+      const complete = table && table.phase !== 'dirty' && table.phase !== 'cleaning';
+
+      if (complete && !this.firstManualCycle) {
+        this.firstManualCycle = true;
+        this.milestones.manualCycle ??= state.time;
+      }
+
+      return complete;
+    }
+
+    return age >= 0.5;
+  }
+
+  /** 前章完全复用既有自然流程；第二章只发普通寻路并在长时间卡点时留下完整诊断。 */
+  override update(game: any, dt: number): void {
+    if (this.done) return;
+
+    if (!this.firstChapter.done) {
+      this.firstChapter.update(game, dt);
+
+      if (this.firstChapter.done) this.milestones.expansion ??= game.state.time;
+
+      return;
+    }
+
+    this.attach(game);
+    const state = game.state;
+    const definition = game.levelDefinition.restaurant;
+    const restaurant = state.restaurant;
+
+    if (!definition) throw new Error('当前关卡尚未编译第二章餐馆配置');
+
+    if (restaurant?.served > 0) this.milestones.firstRestaurantSale ??= state.time;
+
+    if (this.dirtyAngryBaseline !== null && restaurant?.angryLeft > this.dirtyAngryBaseline) {
+      this.observedAngry = true;
+      this.milestones.firstAngryExit ??= state.time;
+    }
+
+    const allBuilt = [
+      definition.tomatoFieldId,
+      definition.kitchenStationId,
+      ...definition.eggStationIds,
+      ...definition.tables.map(
+        /** 全部四桌均需真实建设，不将未来作者可见性算已开放。 */
+        (table: any) => table.stationId,
+      ),
+    ].every(
+      /** 必须运行站点状态已激活，不能只凭地贴剩余款为零判断。 */
+      (id: string) => game.station(id)?.active,
+    );
+
+    const allHired = ['restaurant-chef', 'restaurant-porter', 'restaurant-waiter'].every(
+      /** 三个员工必须各自支付和记录招聘。 */
+      (id) => state.hired.includes(id),
+    );
+
+    if (allBuilt && allHired && this.firstManualCycle && restaurant.served >= 3) {
+      this.done = true;
+      this.milestones.complete = state.time;
+      game.cancelMove();
+      this.log(game, 'complete', { milestones: this.milestones });
+
+      return;
+    }
+
+    if (this.mission && !this.missionComplete(game, this.mission)) {
+      if (state.time - this.mission.started! > 90)
+        throw new Error(
+          JSON.stringify({
+            message: '餐馆自然流程真实路线或驻留超过90秒',
+            mission: this.mission,
+            player: state.player,
+            interaction: game.interaction,
+            restaurant,
+            kitchen: game.station(definition.kitchenStationId),
+            hired: state.hired,
+            money: state.money,
+          }),
+        );
+
+      return;
+    }
+
+    if (this.mission) this.log(game, 'finished', { mission: this.mission });
+
+    const next = this.plan(game);
+
+    this.mission = { ...next, started: state.time, served: state.served };
+    const found = game.moveTo(next.point.x, next.point.z);
+
+    if (!found && Math.hypot(state.player.x - next.point.x, state.player.z - next.point.z) > 0.3)
+      throw new Error(
+        JSON.stringify({
+          message: '餐馆自然目标没有连续可行路径',
+          mission: this.mission,
+          player: state.player,
+          walkable: game.isWalkable(next.point.x, next.point.z),
+        }),
+      );
+
+    this.log(game, 'move', this.mission);
+  }
+}

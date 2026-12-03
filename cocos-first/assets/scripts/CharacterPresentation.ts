@@ -17,9 +17,11 @@ export function characterRole(e: any) {
     ? 'worker2'
     : e.jobRole === 'shelf' || (!e.jobRole && jobId.includes('shelf'))
       ? 'worker1'
-      : e.jobId === 'chefA'
+      : e.jobRole === 'chef' || e.jobId === 'chefA'
         ? 'worker3'
-        : 'worker4';
+        : e.jobRole === 'waiter'
+          ? 'worker1'
+          : 'worker4';
 }
 
 /** 按稳定颜色序号选取顾客原始 UV 变体，缺失变体时保留网格原贴图坐标。 */
@@ -51,7 +53,7 @@ export function characterAction(e: any, moving: boolean, hasTrolley = false) {
   const cashier =
     e.role === 'worker' &&
     (e.jobRole
-      ? e.jobRole === 'cashier'
+      ? ['cashier', 'chef', 'waiter'].includes(e.jobRole)
       : String(e.jobId || e.id)
           .toLowerCase()
           .includes('cashier'));

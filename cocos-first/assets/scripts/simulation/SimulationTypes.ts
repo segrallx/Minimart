@@ -157,6 +157,8 @@ export interface GameEvent {
 }
 
 export interface SimulationState {
+  /** 第二章桌况与客流随同一存档保存，避免重载后重复发钱或清空脏桌。 */
+  restaurant?: import('./RestaurantSystem.ts').RestaurantState;
   player: Actor;
   stations: Station[];
   customers: Customer[];

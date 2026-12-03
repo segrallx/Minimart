@@ -11,6 +11,7 @@ import type {
 } from './simulation/SimulationTypes.ts';
 import { clamp, copy } from './simulation/SimulationMath.ts';
 import { GroundSurfaceSystem } from './simulation/GroundSurfaceSystem.ts';
+import { RestaurantSystem } from './simulation/RestaurantSystem.ts';
 import { RitualSystem } from './simulation/RitualSystem.ts';
 import { CheckoutSystem } from './simulation/CheckoutSystem.ts';
 import { ProductionSystem } from './simulation/ProductionSystem.ts';
@@ -52,6 +53,7 @@ export class Game implements SimulationContext {
   onEvent: (event: GameEvent) => void;
   groundSurfaces: GroundSurfaceSystem;
   ritualSystem: RitualSystem;
+  restaurantSystem: RestaurantSystem;
   checkoutSystem: CheckoutSystem;
   productionSystem: ProductionSystem;
   cashSystem: CashSystem;
@@ -85,6 +87,7 @@ export class Game implements SimulationContext {
 
     this.groundSurfaces = new GroundSurfaceSystem(this);
     this.ritualSystem = new RitualSystem(this);
+    this.restaurantSystem = new RestaurantSystem(this);
     this.checkoutSystem = new CheckoutSystem(this);
     this.productionSystem = new ProductionSystem(this);
     this.cashSystem = new CashSystem(this);
@@ -211,6 +214,8 @@ export class Game implements SimulationContext {
 
     if (definition.upgradeRules || definition.balance) normalizeOwnerUpgrades(this);
 
+    if (definition.restaurant) this.restaurantSystem.state;
+
     this.obstacles = this.navigation.buildObstacles();
     this._syncUpgradePads();
     this.groundSurfaces.update();
@@ -281,18 +286,20 @@ export class Game implements SimulationContext {
     this._updateProduction(dt);
     this._updateCheckouts(dt);
 
-    if (!this.levelDefinition.ritual) this._updateCustomers(dt);
+    if (!this.levelDefinition.ritual && !this.levelDefinition.restaurant) this._updateCustomers(dt);
 
     this._updateWorkers(dt);
     this.groundSurfaces.update();
     this.ritualSystem.update(dt, controlsLocked);
+    this.restaurantSystem.update(dt, controlsLocked);
 
     if (!controlsLocked) {
       this._updateCashPickups(dt);
       this._updateUpgradePads(dt);
     }
 
-    if (!this.levelDefinition.ritual) this._updateCustomerPopulation();
+    if (!this.levelDefinition.ritual && !this.levelDefinition.restaurant)
+      this._updateCustomerPopulation();
 
     if (!controlsLocked) this.playerInteractions.interact(dt);
 
@@ -300,6 +307,8 @@ export class Game implements SimulationContext {
     this.deliveryTaskSystem.updateObjective();
 
     if (this.levelDefinition.ritual) this.updateRitualObjective();
+
+    this.restaurantSystem.updateObjective();
   }
 
   /** 视频关按真实库存和已完成投资给出一个目标，不套用普通店的番茄教学。 */

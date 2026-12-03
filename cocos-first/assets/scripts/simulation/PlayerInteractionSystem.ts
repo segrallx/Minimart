@@ -453,7 +453,7 @@ export class PlayerInteractionSystem {
       inventory = actor.inventory;
 
     for (const s of game.state.stations) {
-      if (!s.active) continue;
+      if (!s.active || game.restaurantSystem?.isTable(s.id)) continue;
 
       if (s.kind === 'shelf') {
         for (const trigger of this.contactTriggers(actor, s, 'input', s.usePoint)) {
@@ -697,6 +697,8 @@ export class PlayerInteractionSystem {
       /** 离开真实作物接触区就停止挥割，不隔远程地形收割。 */
       (station) => this.nativeContact(p, station, 'output') === true,
     );
+
+    if (game.restaurantSystem?.interact(dt)) return;
 
     // 实物任务区域优先于同帧设施交互，避免交付腾出空位后又自动取回附近货物。
     if (game.deliveryTaskSystem.interact(dt)) return;

@@ -1,3 +1,4 @@
+import { RestaurantRenderer } from './rendering/RestaurantRenderer';
 import type { VideoCourtyardAuthoring } from './authoring/VideoCourtyardAuthoring';
 import { RitualRenderer } from './rendering/RitualRenderer';
 import { Node, Mesh, Material, Mat4 } from 'cc';
@@ -36,6 +37,7 @@ export class SceneView {
   readonly cashierZones: CashierZoneRenderer;
   readonly crops: CropCutRenderer;
   readonly ritual: RitualRenderer;
+  readonly restaurant: RestaurantRenderer;
   readonly courtyard: VideoCourtyardAuthoring | null;
   readonly puffRenderer: PuffRenderer;
   readonly interactionRenderer: InteractionTransferRenderer;
@@ -81,6 +83,7 @@ export class SceneView {
     this.markerRenderer = new MarkerRenderer(this.assets, this.space);
     this.cashierZones = new CashierZoneRenderer(this.assets, this.space);
     this.ritual = new RitualRenderer(bindings?.getRitualAuthoring?.());
+    this.restaurant = new RestaurantRenderer(bindings?.getRestaurantAuthoring?.());
     this.courtyard = bindings?.getVideoCourtyard?.() || null;
     this.crops = new CropCutRenderer(this.assets, this.staticRenderer);
 
@@ -133,6 +136,7 @@ export class SceneView {
     this.checkoutRenderer.sync(state);
     this.ritual.sync(state, game);
     this.courtyard?.sync(state);
+    this.restaurant.sync(state, game);
 
     this.cashRenderer.sync(
       [...(state.initialCash || []), ...(state.cashPickups || [])],

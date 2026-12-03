@@ -1,3 +1,4 @@
+import { RESTAURANT_MEAL_ICON, RESTAURANT_CLEAN_ICON } from './RestaurantPresentation';
 // @ts-nocheck
 import {
   _decorator,
@@ -387,6 +388,19 @@ export class MiniMart extends Component {
         )
       ).json;
 
+      if (this.simulation.levelDefinition.restaurant) {
+        const minimartIcons = (await loadResource<JsonAsset>('mm/ui-icons', JsonAsset))
+          .json as Record<string, string>;
+
+        this.uiIcons = {
+          ...this.uiIcons,
+          tomato: minimartIcons.tomato,
+          egg: minimartIcons.egg,
+          meal: RESTAURANT_MEAL_ICON,
+          'restaurant-clean': RESTAURANT_CLEAN_ICON,
+        };
+      }
+
       this.hud.setProductIcons(this.uiIcons);
 
       const anchorsAsset = await new Promise<JsonAsset>(
@@ -614,7 +628,12 @@ export class MiniMart extends Component {
         item.id === id,
     );
 
-    if (!entry || (!target.includeCompleted && (isJob ? entry.hired : entry.unlocked))) return null;
+    if (
+      !entry ||
+      (!target.includeCompleted &&
+        ('hired' in entry ? entry.hired : 'unlocked' in entry && entry.unlocked))
+    )
+      return null;
 
     const node = this.levelAuthoring?.getMarkerNode(target.id);
 

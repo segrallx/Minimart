@@ -1,0 +1,940 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Game } from './Game.ts';
+import { validateRestaurantDefinition } from '../cocos-first/assets/scripts/simulation/RestaurantSystem.ts';
+
+/** 独立经营夹具明确提供有限原料；菜品、顾客、收入和垃圾均由正式系统推进产生。 */
+function fixture({ tableCount = 4, maxCustomers = 7, restaurant = true } = {}) {
+  const tables = Array.from(
+    { length: 4 },
+    /** 四个独立服务面和现金落点让跨桌串单、共用现金堆错误能够被发现。 */
+    (_, index) => ({
+      id: `table-${index + 1}`,
+      stationId: `fixture-table-${index + 1}`,
+      seatPoint: { x: index * 14, z: 28 },
+      servicePoint: { x: index * 14, z: 18 },
+      cleanPoint: { x: index * 14, z: 18 },
+      cashPoint: { x: index * 14 + 6, y: 0.5, z: 23 },
+    }),
+  );
+
+  const stations = [
+    station('fixture-kitchen', 'machine', 'meal', -35, 0, {
+      usePoint: { x: -35, z: -9 },
+      staffPoint: { x: -35, z: -9 },
+      inputPoint: { x: -44, z: 0 },
+      outputPoint: { x: -35, z: 9 },
+      recipe: { tomato: 1, egg: 1 },
+      inputs: { tomato: 0, egg: 0 },
+      inputCapacity: 12,
+      capacity: 6,
+      duration: 4,
+    }),
+    station('fixture-tomato', 'plant', 'tomato', -65, 10, {
+      stock: 3,
+      capacity: 3,
+      mowToInventory: true,
+      mowReach: 6,
+      mowRegrowSeconds: 8,
+      cropPatches: [
+        { id: 'tomato-a', x: -65, z: 10, readyAt: 0 },
+        { id: 'tomato-b', x: -64, z: 10, readyAt: 0 },
+        { id: 'tomato-c', x: -66, z: 10, readyAt: 0 },
+      ],
+    }),
+    station('fixture-coop', 'plant', 'egg', -65, -15, {
+      stock: 0,
+      capacity: 6,
+      regrowDuration: 1,
+    }),
+    ...tables.map(
+      /** 桌子通过所属建设阶段启用，不能把锁着的桌子当成免费席位。 */
+      (table) =>
+        station(table.stationId, 'shelf', null, table.seatPoint.x, 23, {
+          capacity: 0,
+          usePoint: table.servicePoint,
+          cashOutputSlots: [{ ...table.cashPoint, id: 'cash' }],
+          cashPickupArea: [
+            { x: table.cashPoint.x - 1, z: table.cashPoint.z - 1 },
+            { x: table.cashPoint.x + 1, z: table.cashPoint.z - 1 },
+            { x: table.cashPoint.x + 1, z: table.cashPoint.z + 1 },
+            { x: table.cashPoint.x - 1, z: table.cashPoint.z + 1 },
+          ],
+        }),
+    ),
+  ];
+
+  const stages = [
+    {
+      id: 'fixture-open',
+      name: '餐馆区域',
+      cost: 1,
+      x: 85,
+      z: 85,
+      requires: [],
+      stations: ['fixture-kitchen', 'fixture-tomato', 'fixture-coop'],
+    },
+    ...tables.map(
+      /** 每桌保留单独的付费建设阶段，方便核对未解锁桌不接客。 */
+      (table) => ({
+        id: `build-${table.id}`,
+        name: table.id,
+        cost: 1,
+        x: 85,
+        z: 80,
+        requires: ['fixture-open'],
+        stations: [table.stationId],
+      }),
+    ),
+  ];
+
+  const events = [];
+
+  const definition = {
+    id: 'restaurant-system-test',
+    continuousOperation: true,
+    startingMoney: 0,
+    datasetRoot: 'restaurant-unit',
+    interactionAreas: {
+      'fixture-tomato': {
+        dataset: 'restaurant-unit',
+        root: { x: -65, z: 10 },
+        input: [],
+        output: [
+          {
+            contactId: 'restaurant-unit:tomato-harvest',
+            product: 'tomato',
+            corners: [
+              { x: -69, z: 6 },
+              { x: -61, z: 6 },
+              { x: -61, z: 14 },
+              { x: -69, z: 14 },
+            ],
+          },
+        ],
+      },
+    },
+    playerSpawn: { x: 75, z: -60 },
+    initialCash: [],
+    initialUnlockedStages: [
+      'fixture-open',
+      ...tables.slice(0, tableCount).map(
+        /** 夹具只预开待测桌数，其余桌保留真实锁定状态。 */
+        (table) => `build-${table.id}`,
+      ),
+    ],
+    stages,
+    jobs: ['chef', 'porter', 'waiter'].map(
+      /** 三种岗位各自只依赖餐馆开放，招聘不能暗中捆绑另一岗位。 */
+      (role, index) => ({
+        id: `fixture-${role}`,
+        name: role,
+        role,
+        cost: 1,
+        x: 80,
+        z: 60 - index * 8,
+        spawnPoint: { x: -10, z: 0 },
+        requires: ['fixture-open'],
+        sourceStations: ['fixture-tomato', 'fixture-coop', 'fixture-kitchen'],
+        targetStations: [
+          'fixture-kitchen',
+          ...tables.map(
+            /** 服务员覆盖本餐馆四桌，不跨到旧章祭祀设施。 */
+            (table) => table.stationId,
+          ),
+        ],
+      }),
+    ),
+    stations,
+    customerSpawns: [{ x: 0, z: -30 }],
+    customerExits: [{ x: 65, z: -30 }],
+    customerActivationSlots: [],
+    facilityTransforms: {},
+    productCatalog: {
+      tomato: { name: '番茄', color: '#ef4739', price: 1 },
+      egg: { name: '鸡蛋', color: '#fff1d6', price: 2 },
+      meal: { name: '大餐', color: '#e7a13b', price: 20 },
+    },
+    simulation: { capacity: 60, maxCustomers: 0, radius: 0.5 },
+    navigation: {
+      bounds: { minX: -100, maxX: 100, minZ: -80, maxZ: 80 },
+      obstacles: [],
+    },
+    ...(restaurant
+      ? {
+          restaurant: {
+            requiresStage: 'fixture-open',
+            kitchenStationId: 'fixture-kitchen',
+            tomatoFieldId: 'fixture-tomato',
+            eggStationIds: ['fixture-coop'],
+            product: 'meal',
+            spawnPoint: { x: 0, z: -30 },
+            exitPoint: { x: 65, z: -30 },
+            waitingPoints: [
+              { x: 0, z: -15 },
+              { x: 7, z: -15 },
+              { x: 14, z: -15 },
+            ],
+            tables,
+            cookSeconds: 4,
+            eatSeconds: 8,
+            cleanSeconds: 2,
+            waitSeconds: 20,
+            spawnSeconds: 2,
+            maxCustomers,
+            mealPrice: 20,
+          },
+        }
+      : {}),
+  };
+
+  const game = new Game({
+    levelDefinition: definition,
+    /** 只记录系统真实发送的事件，不用事件回调修改经营状态。 */
+    onEvent: (event) => events.push(event),
+  });
+
+  return { game, events, tables, definition };
+}
+
+/** 补齐普通设施的确定性初始字段，避免夹具依赖另一关的同名设施默认配置。 */
+function station(id, kind, product, x, z, overrides = {}) {
+  return {
+    id,
+    name: id,
+    kind,
+    product,
+    x,
+    z,
+    width: 2,
+    depth: 2,
+    active: true,
+    unlocked: true,
+    stock: 0,
+    capacity: 6,
+    regrow: 0,
+    processing: false,
+    processingProgress: 0,
+    usePoint: { x, z },
+    navigationObstacles: [],
+    ...overrides,
+  };
+}
+
+/** 固定小步推进完整Game，让生产、客流、站位交互和存档所用时钟保持一致。 */
+function tick(game, seconds, input = {}) {
+  for (let elapsed = 0; elapsed < seconds - 1e-8; elapsed += 0.05) game.update(0.05, input);
+}
+
+/** 等待实际业务条件而非写入阶段，失败时输出当前餐馆快照帮助定位。 */
+function until(game, predicate, seconds = 40) {
+  for (let elapsed = 0; elapsed < seconds && !predicate(); elapsed += 0.05) game.update(0.05);
+
+  assert(
+    predicate(),
+    JSON.stringify({
+      restaurant: game.state.restaurant,
+      workers: game.state.workers,
+      kitchen: game.station('fixture-kitchen'),
+    }),
+  );
+}
+
+/** 夹具定位只用于单项站位验证；资金、成品、餐桌阶段与顾客进度不会被直接设置。 */
+function stand(game, point) {
+  game.teleport(point.x, point.z);
+}
+
+/** 使用有限双原料库存制作指定份数，每份必须经真实厨位加工完成。 */
+function cook(game, count) {
+  const kitchen = game.station('fixture-kitchen');
+
+  kitchen.inputs.tomato = count;
+  kitchen.inputs.egg = count;
+  stand(game, kitchen.staffPoint);
+
+  until(
+    game,
+    /** 只以实际完成份数结束等待，原料齐备或processing标志都不算完成。 */ () =>
+      kitchen.stock === count,
+    count * 5 + 2,
+  );
+
+  stand(game, { x: 75, z: -60 });
+}
+
+/** 从成品取餐位背起真实餐盘，不通过直接增加玩家背包代替取餐。 */
+function takeMeal(game) {
+  const before = game.state.player.inventory.length;
+
+  stand(game, game.station('fixture-kitchen').outputPoint);
+
+  until(
+    game,
+    /** 真实取餐必须增加背包内容，不能仅凭站到取餐区判定成功。 */ () =>
+      game.state.player.inventory.length > before,
+    2,
+  );
+
+  assert(game.state.player.inventory.includes('meal'));
+}
+
+/** 手动送到已有顾客的一桌，待真实吃完离席后再返回，保留脏桌与落地金币。 */
+function serve(game, table) {
+  until(
+    game,
+    /** 以对应餐桌的真实经营阶段作为等待条件。 */ () =>
+      game.state.restaurant.tables.some(
+        /** 只有真正入座等待餐盘的顾客才接受本次送达。 */
+        (state) => state.id === table.id && state.phase === 'waiting',
+      ),
+  );
+
+  takeMeal(game);
+  stand(game, table.servicePoint);
+
+  until(
+    game,
+    /** 以对应餐桌的真实经营阶段作为等待条件。 */ () =>
+      game.state.restaurant.tables.some(
+        /** 大餐从背包扣除后桌子才进入真实进餐阶段。 */
+        (state) => state.id === table.id && state.phase === 'eating',
+      ),
+    2,
+  );
+
+  stand(game, { x: 75, z: -60 });
+
+  until(
+    game,
+    /** 以对应餐桌的真实经营阶段作为等待条件。 */ () =>
+      game.state.restaurant.tables.some(
+        /** 顾客离桌是出钱和脏桌的权威业务时刻。 */
+        (state) => state.id === table.id && state.phase === 'dirty',
+      ),
+    12,
+  );
+}
+
+/** 双原料开工后离开厨位暂停，回来继续且加工中途读档不重复消费材料。 */
+test('餐馆只有双料齐全且人在厨位才加工，离开和锁控均暂停', () => {
+  const { game } = fixture({ maxCustomers: 0 });
+  const kitchen = game.station('fixture-kitchen');
+
+  kitchen.inputs.tomato = 2;
+  stand(game, kitchen.staffPoint);
+  tick(game, 5);
+  assert.equal(kitchen.stock, 0);
+  assert.equal(kitchen.inputs.tomato, 2);
+  kitchen.inputs.egg = 2;
+  stand(game, { x: 75, z: -60 });
+  tick(game, 5);
+  assert.equal(kitchen.stock, 0);
+  assert.equal(kitchen.inputs.egg, 2);
+  stand(game, kitchen.staffPoint);
+  tick(game, 1);
+  assert.equal(kitchen.inputs.tomato, 1);
+  assert.equal(kitchen.inputs.egg, 1);
+  assert(kitchen.processingProgress > 0 && kitchen.processingProgress < 1);
+  const progress = kitchen.processingProgress;
+
+  stand(game, { x: 75, z: -60 });
+  tick(game, 5);
+  assert.equal(kitchen.processingProgress, progress);
+  stand(game, kitchen.staffPoint);
+  tick(game, 5, { controlsLocked: true });
+  assert.equal(kitchen.processingProgress, progress);
+  const loaded = fixture({ maxCustomers: 0 }).game;
+
+  assert(loaded.load(game.serialize()));
+  stand(loaded, loaded.station('fixture-kitchen').staffPoint);
+
+  until(
+    loaded,
+    /** 读档后完成同一份餐，确认不会重复开启扣料。 */ () =>
+      loaded.station('fixture-kitchen').stock === 1,
+    5,
+  );
+
+  assert.equal(loaded.station('fixture-kitchen').inputs.tomato, 1);
+  assert.equal(loaded.station('fixture-kitchen').inputs.egg, 1);
+});
+
+/** 番茄沿用挥割命中和逐片再生，割下的实物背在玩家身上而不是自动飞入厨房。 */
+test('餐馆番茄田挥割背起番茄，成熟片耗尽后按本田时间再生', () => {
+  const { game } = fixture({ maxCustomers: 0 });
+  const field = game.station('fixture-tomato');
+
+  stand(game, field.usePoint);
+
+  until(
+    game,
+    /** 以背包中实际出现三颗番茄验证挥割命中，而非只观察镰刀动画。 */
+    () =>
+      game.state.player.inventory.filter(
+        /** 只统计番茄，不让附近其它商品混入采集结果。 */
+        (product) => product === 'tomato',
+      ).length === 3,
+    3,
+  );
+
+  assert.equal(field.stock, 0);
+  assert.equal(game.station('fixture-kitchen').inputs.tomato, 0);
+
+  assert(
+    field.cropPatches.every(
+      /** 每片的截止时间须晚于当前时刻，表明本刀真正消耗了成熟作物。 */
+      (patch) => patch.readyAt > game.state.time,
+    ),
+  );
+
+  stand(game, { x: 75, z: -60 });
+  tick(game, 9);
+  assert.equal(field.stock, 3);
+  assert.equal(game.state.player.inventory.length, 3);
+});
+
+/** 自然鸡窝没有配方也能生蛋，满库存后暂停，取走后重新产出。 */
+test('餐馆鸡窝不吃番茄自然生蛋，满仓停产且取走后恢复', () => {
+  const { game } = fixture({ maxCustomers: 0 });
+  const coop = game.station('fixture-coop');
+
+  assert.equal(coop.recipe, undefined);
+  tick(game, 8);
+  assert.equal(coop.stock, 6);
+  assert.equal(game.station('fixture-kitchen').inputs.tomato, 0);
+  stand(game, coop.usePoint);
+
+  until(
+    game,
+    /** 必须从鸡窝真实拾起鸡蛋，验证取货释放了库存槽。 */ () =>
+      game.state.player.inventory.includes('egg'),
+    2,
+  );
+
+  stand(game, { x: 75, z: -60 });
+  tick(game, 2);
+  assert.equal(coop.stock, 6);
+});
+
+/** 四桌收入逐桌落在走廊金币点，垃圾保留后等位客超时不会凭空进桌或支付。 */
+test('四桌吃饭后各自出币并被垃圾占住，等位客超时生气离开', () => {
+  const { game, tables } = fixture();
+
+  cook(game, 4);
+
+  for (const table of tables) serve(game, table);
+
+  assert.equal(game.state.restaurant.served, 4);
+  assert.equal(game.state.money, 0);
+
+  assert.equal(
+    game.state.cashPickups.reduce(
+      /** 收入按实际面额求和，不能用可见网格数量代替金额。 */
+      (sum, coin) => sum + coin.value,
+      0,
+    ),
+    80,
+  );
+
+  for (const table of tables) {
+    const coins = game.state.cashPickups.filter(
+      /** 每桌使用自己的设施标识绑定现金堆，不允许共用第一桌现金点。 */
+      (coin) => coin.cashierId === table.stationId,
+    );
+
+    assert.equal(coins.length, 20);
+
+    assert(
+      coins.every(
+        /** 叠层只改变高度，平面坐标始终对应当前桌的走廊落点。 */
+        (coin) => coin.x === table.cashPoint.x && coin.z === table.cashPoint.z,
+      ),
+    );
+  }
+
+  const before = game.state.restaurant.angryLeft;
+
+  tick(game, 30);
+  assert(game.state.restaurant.angryLeft > before);
+
+  assert(
+    game.state.restaurant.tables.every(
+      /** 等位超时不会自动抹掉脏桌，仍需玩家或员工来清理。 */
+      (table) => table.phase === 'dirty',
+    ),
+  );
+
+  assert.equal(game.state.restaurant.served, 4);
+});
+
+/** 清理必须持续在桌边完成；收金币不能清桌，半途离开也不能瞬间恢复座位。 */
+test('清桌恢复接客且与领取金币独立，离开清理位不远程清扫', () => {
+  const { game, tables } = fixture({ tableCount: 1, maxCustomers: 3 });
+
+  cook(game, 1);
+  serve(game, tables[0]);
+  stand(game, tables[0].cashPoint);
+  until(game, /** 全部落地币真正进入钱包后再验证脏桌仍存在。 */ () => game.state.money === 20, 4);
+  assert.equal(game.state.restaurant.tables[0].phase, 'dirty');
+  stand(game, tables[0].cleanPoint);
+  tick(game, 0.6);
+  stand(game, { x: 75, z: -60 });
+  tick(game, 3);
+  assert(['dirty', 'cleaning'].includes(game.state.restaurant.tables[0].phase));
+  assert.equal(game.state.restaurant.served, 1);
+  stand(game, tables[0].cleanPoint);
+
+  until(
+    game,
+    /** 只有清理动作完整完成才能记下首次清桌。 */ () => game.state.restaurant.firstCleaned,
+    4,
+  );
+
+  stand(game, { x: 75, z: -60 });
+
+  until(
+    game,
+    /** 清洁后的同桌必须让下一位顾客实际入座待餐。 */ () =>
+      game.state.restaurant.tables[0].phase === 'waiting',
+    15,
+  );
+
+  assert.equal(game.state.restaurant.served, 1);
+});
+
+/** 顾客吃饭中和出钱后的脏桌分别读档，真实订单不会再次扣餐或再次发钱。 */
+test('进餐和脏桌中途存档继续经营，不重复生成收益和餐盘', () => {
+  const original = fixture({ tableCount: 1, maxCustomers: 1 });
+  const { game, tables } = original;
+
+  cook(game, 1);
+
+  until(
+    game,
+    /** 清洁后的同桌必须让下一位顾客实际入座待餐。 */ () =>
+      game.state.restaurant.tables[0].phase === 'waiting',
+  );
+
+  takeMeal(game);
+  stand(game, tables[0].servicePoint);
+
+  until(
+    game,
+    /** 实物送达后才进入进餐阶段，不能在取餐时提前计算。 */ () =>
+      game.state.restaurant.tables[0].phase === 'eating',
+    2,
+  );
+
+  stand(game, { x: 75, z: -60 });
+  tick(game, 3);
+  const eating = fixture({ tableCount: 1, maxCustomers: 1 }).game;
+
+  assert(eating.load(game.serialize()));
+
+  until(
+    eating,
+    /** 继续完成读档前的那一位顾客，以真实离桌计数确认。 */ () =>
+      eating.state.restaurant.served === 1,
+    8,
+  );
+
+  assert.equal(eating.state.cashPickups.length, 20);
+  assert.equal(eating.state.player.inventory.length, 0);
+  const dirty = fixture({ tableCount: 1, maxCustomers: 1 }).game;
+
+  assert(dirty.load(eating.serialize()));
+  tick(dirty, 25);
+  assert.equal(dirty.state.restaurant.served, 1);
+  assert.equal(dirty.state.cashPickups.length, 20);
+  assert.equal(dirty.state.restaurant.tables[0].phase, 'dirty');
+});
+
+/** 未解锁餐桌不接客；无餐馆配置的旧关继续既有自动加工，不被站位规则污染。 */
+test('餐馆桌解锁和旧关自动生产彼此隔离', () => {
+  const locked = fixture({ tableCount: 0 }).game;
+
+  tick(locked, 10);
+  assert.equal(locked.state.customers.length, 0);
+  const old = fixture({ maxCustomers: 0, restaurant: false }).game;
+  const kitchen = old.station('fixture-kitchen');
+
+  kitchen.inputs.tomato = 1;
+  kitchen.inputs.egg = 1;
+  tick(old, 5);
+  assert.equal(kitchen.stock, 1);
+  assert.equal(old.state.restaurant, undefined);
+});
+
+/** 三岗独立付费招聘后，原料工真实割菜取蛋、厨师就位加工，服务员端餐清桌形成持续营业。 */
+test('厨师原料工服务员独立招聘并持续协作，未雇岗位不被自动赠送', () => {
+  const { definition } = fixture({ tableCount: 1, maxCustomers: 3 });
+
+  definition.startingMoney = 3;
+  const game = new Game({ levelDefinition: definition });
+
+  assert(game.hire('fixture-porter'));
+  assert.deepEqual(game.state.hired, ['fixture-porter']);
+  assert.equal(game.state.workers[0].role, 'porter');
+  assert(game.hire('fixture-chef'));
+  assert.equal(game.state.workers.length, 2);
+  assert(game.hire('fixture-waiter'));
+  assert.equal(game.state.money, 0);
+  stand(game, { x: 75, z: -60 });
+
+  until(
+    game,
+    /** 至少完成两位顾客，才能证明一次送餐后的脏桌真正被员工释放并再次利用。 */
+    () => (game.state.restaurant?.served || 0) >= 2,
+    160,
+  );
+
+  assert(game.state.restaurant.firstSupplied);
+  assert(game.state.restaurant.firstCooked);
+  assert(game.state.restaurant.firstCleaned);
+  assert.equal(game.state.money, 0, '服务员不替玩家收取桌旁金币');
+  assert(game.state.cashPickups.length >= 40);
+  assert(game.state.stats.harvested > 0, '番茄必须经挥割采集而不是直接生成机器原料');
+});
+
+/** 所有桌已占用且门外有人等位时，空手服务员即使有成品也先释放脏桌，再返回送餐。 */
+test('服务员有等位且无干净桌时优先清桌，完成后恢复送餐', () => {
+  const { definition, tables } = fixture();
+  const events = [];
+
+  definition.startingMoney = 1;
+
+  const game = new Game({
+    levelDefinition: definition,
+    /** 记录清理与送达的实际先后顺序，避免只检查服务员所选任务名称。 */
+    onEvent: (event) => events.push(event),
+  });
+
+  cook(game, 2);
+  serve(game, tables[0]);
+
+  until(
+    game,
+    /** 确认真有顾客等位，不能把单纯没有空桌误当紧急清理。 */
+    () =>
+      game.state.customers.some(
+        /** 等位是餐馆专有阶段，不混入已经入座等餐的人。 */
+        (customer) => customer.phase === 'restaurant-wait',
+      ),
+    12,
+  );
+
+  assert.equal(game.station('fixture-kitchen').stock, 1);
+  assert(game.hire('fixture-waiter'));
+  const before = events.length;
+
+  until(
+    game,
+    /** 两个真实动作都发生后再比较顺序，避免挑选任务后卡路也算通过。 */
+    () =>
+      events.slice(before).some(
+        /** 送餐事件只可能来自服务员，玩家一直待在区域外。 */
+        (event) => event.type === 'restaurant-served',
+      ),
+    40,
+  );
+
+  const actions = events.slice(before).filter(
+    /** 只保留与优先级相关的业务完成事件。 */
+    (event) => ['restaurant-cleaned', 'restaurant-served'].includes(event.type),
+  );
+
+  assert.equal(actions[0].type, 'restaurant-cleaned');
+  assert.equal(actions[1].type, 'restaurant-served');
+});
+
+/** 手持另一份餐盘仍能清桌，离开后服务员可接手剩余清理进度而不吞掉玩家食物。 */
+test('玩家携餐可清桌且中途离开允许服务员接手', () => {
+  const { definition, tables } = fixture({ tableCount: 1, maxCustomers: 3 });
+
+  definition.startingMoney = 1;
+  const game = new Game({ levelDefinition: definition });
+
+  cook(game, 2);
+  serve(game, tables[0]);
+  takeMeal(game);
+  stand(game, tables[0].cleanPoint);
+  tick(game, 0.6);
+  assert.equal(game.state.restaurant.tables[0].phase, 'cleaning');
+  assert(game.state.restaurant.tables[0].timer > 0);
+  assert(game.state.player.inventory.includes('meal'));
+  stand(game, { x: 75, z: -60 });
+  assert(game.hire('fixture-waiter'));
+
+  until(
+    game,
+    /** 玩家离开之后只由员工完成清理，不让旧cleanerId永久锁住桌子。 */
+    () => game.state.restaurant.firstCleaned,
+    20,
+  );
+
+  assert(game.state.player.inventory.includes('meal'));
+});
+
+/** 扩展同一关时只补餐馆新增设施，旧章钱包、原料、背包和祭祀中间状态必须原样保留。 */
+test('同关第一章旧存档升级补餐馆设施，不赠资不丢旧库存和祭祀状态', () => {
+  const current = fixture({ tableCount: 0, maxCustomers: 0 });
+  const oldDefinition = structuredClone(current.definition);
+
+  delete oldDefinition.restaurant;
+
+  oldDefinition.stations = oldDefinition.stations.filter(
+    /** 旧章只存在这一座旧田，其他餐馆设施在新定义中才出现。 */
+    (station) => station.id === 'fixture-tomato',
+  );
+
+  oldDefinition.stages = [
+    {
+      ...oldDefinition.stages[0],
+      stations: ['fixture-tomato'],
+    },
+  ];
+
+  oldDefinition.jobs = [];
+  oldDefinition.startingMoney = 17;
+  const old = new Game({ levelDefinition: oldDefinition });
+
+  old.state.player.inventory = ['tomato', 'egg'];
+  old.station('fixture-tomato').stock = 2;
+
+  old.state.ritual = {
+    phase: 'transport',
+    timer: 0.3,
+    completed: 4,
+    dispatched: 3,
+    sequence: 4,
+    serviceId: 'ritual-4',
+    operatorId: null,
+    materialConsumed: true,
+    rewardCreated: true,
+    coffinProgress: 0.2,
+    queuedBodies: 2,
+    startedAt: 12,
+  };
+
+  const progress = structuredClone(old.state.ritual);
+
+  assert(current.game.load(old.serialize()));
+  assert.equal(current.game.state.money, 17);
+  assert.deepEqual(current.game.state.player.inventory, ['tomato', 'egg']);
+  assert.deepEqual(current.game.state.ritual, progress);
+  assert.equal(current.game.station('fixture-tomato').stock, 2);
+  assert.equal(current.game.station('fixture-kitchen').inputs.tomato, 0);
+  assert.equal(current.game.station('fixture-kitchen').inputs.egg, 0);
+  assert.equal(current.game.state.cashPickups.length, 0);
+  assert.equal(current.game.station('fixture-table-1').active, false);
+  const saved = current.game.serialize();
+
+  assert(current.game.load(saved), '迁移后的档能再次正常载入');
+  assert.equal(current.game.state.money, 17);
+  const ordinary = fixture({ restaurant: false, tableCount: 0 }).game;
+
+  assert.equal(ordinary.load(old.serialize()), false, '普通关不接受缺失设施的残缺档');
+});
+
+/** 作者移动餐桌后旧档继续采用新业务点和现金槽，收入面额及已服务人数不随布局变化重算。 */
+test('餐桌作者位置变化后读档重排现金到新槽，金额和服务次数保持不变', () => {
+  const { game, tables, definition } = fixture({ tableCount: 1, maxCustomers: 1 });
+
+  cook(game, 1);
+  serve(game, tables[0]);
+  const saved = game.serialize();
+  const moved = structuredClone(definition);
+  const table = moved.restaurant.tables[0];
+
+  const station = moved.stations.find(
+    /** 现金槽与桌业务点必须属于同一个稳定设施，不能误改其他桌的落点。 */
+    (entry) => entry.id === table.stationId,
+  );
+
+  for (const key of ['cashPoint', 'seatPoint', 'servicePoint', 'cleanPoint']) {
+    table[key].x += 10;
+    table[key].z -= 5;
+  }
+
+  station.x += 10;
+  station.z -= 5;
+  station.usePoint = { ...table.servicePoint };
+  station.cashOutputSlots = [{ ...table.cashPoint, id: 'moved-cash' }];
+
+  for (const point of station.cashPickupArea) {
+    point.x += 10;
+    point.z -= 5;
+  }
+
+  const loaded = new Game({ levelDefinition: moved });
+
+  assert(loaded.load(saved));
+  assert.equal(loaded.state.restaurant.served, 1);
+  assert.equal(loaded.state.served, 1);
+  assert.equal(loaded.state.money, 0);
+  assert.equal(loaded.state.checkoutRevenue, 20);
+
+  assert.equal(
+    loaded.state.cashPickups.reduce(
+      /** 只按存档中真实面额核对守恒，布局迁移不得补发任何零钱。 */
+      (sum, coin) => sum + coin.value,
+      0,
+    ),
+    20,
+  );
+
+  assert(
+    loaded.state.cashPickups.every(
+      /** 重排必须使用当前作者槽的平面坐标和稳定槽编号。 */
+      (coin) =>
+        coin.x === table.cashPoint.x &&
+        coin.z === table.cashPoint.z &&
+        coin.slotId === 'moved-cash',
+    ),
+  );
+
+  assert.deepEqual(loaded.levelDefinition.restaurant.tables[0].seatPoint, table.seatPoint);
+  assert.deepEqual(loaded.levelDefinition.restaurant.tables[0].servicePoint, table.servicePoint);
+  assert.equal(loaded.state.restaurant.tables[0].phase, 'dirty');
+  assert(loaded.load(loaded.serialize()));
+  assert.equal(loaded.state.cashPickups.length, 20, '反复载入新布局不复制金币');
+});
+
+/** 非法时间与重复标识必须在开局时拒绝，不能用零秒循环吞料或让两桌共享存档状态。 */
+test('餐馆拒绝零值与非有限时长，以及重复桌号或桌设施号', () => {
+  const { definition } = fixture({ maxCustomers: 0 });
+
+  for (const key of ['cookSeconds', 'eatSeconds', 'cleanSeconds', 'waitSeconds', 'spawnSeconds']) {
+    for (const value of [0, -1, NaN, Infinity]) {
+      const invalid = structuredClone(definition.restaurant);
+
+      invalid[key] = value;
+
+      assert.throws(
+        /** 直接校验保留NaN原值，避免JSON序列化把非法数字悄悄转换为null。 */
+        () => validateRestaurantDefinition(invalid),
+        new RegExp(`${key}.*有限正数`),
+      );
+    }
+  }
+
+  for (const key of ['id', 'stationId']) {
+    const invalid = structuredClone(definition.restaurant);
+
+    invalid.tables[1][key] = invalid.tables[0][key];
+
+    assert.throws(
+      /** 桌业务身份和设施身份都不可重复，现金与顾客预约必须逐桌独立。 */
+      () => validateRestaurantDefinition(invalid),
+      /餐桌标识不可为空或重复/,
+    );
+  }
+});
+
+/** 等位容量受真实作者点限制，只有一桌时不能生成超出三个等位点的顾客堵住出生口。 */
+test('一桌三等位满员停生客，脏桌只保留三位等位且清桌后继续接客', () => {
+  const { definition, tables } = fixture({ tableCount: 1, maxCustomers: 7 });
+  const events = [];
+
+  definition.restaurant.waitSeconds = 9999;
+
+  const game = new Game({
+    levelDefinition: definition,
+    /** 通过真实入场事件验证清桌后重新放客，不直接增加顾客或重置生成时钟。 */
+    onEvent: (event) => events.push(event),
+  });
+
+  /** 每个模拟帧同时检查等位与总容量，避免只在末帧看到恰好没有超员。 */
+  function assertCapacity() {
+    const waiting = game.state.customers.filter(
+      /** 已预约桌位或离店者不占用入口等位点。 */
+      (customer) => customer.phase === 'restaurant-wait',
+    );
+
+    const staying = game.state.customers.filter(
+      /** 离店通道中的角色尚可见，但不作为餐馆营业接待名额。 */
+      (customer) => customer.phase !== 'restaurant-exit',
+    );
+
+    const atSpawn = game.state.customers.filter(
+      /** 出生点附近不能同时叠出两名顾客，额外等位者不能被塞回出生点。 */
+      (customer) => Math.hypot(customer.x, customer.z + 30) < 1,
+    );
+
+    assert(waiting.length <= 3, '作者只提供三个等位点');
+    assert(staying.length <= 4, '一张桌加三个等位点最多接待四位顾客');
+    assert(atSpawn.length <= 1, '出生点不可叠客');
+  }
+
+  for (let frame = 0; frame < 800; frame++) {
+    game.update(0.05);
+    assertCapacity();
+  }
+
+  assert.equal(game.state.customers.length, 4);
+
+  assert.equal(
+    game.state.customers.filter(
+      /** 满容量时应恰好有三位等位，另一位已经入桌。 */
+      (customer) => customer.phase === 'restaurant-wait',
+    ).length,
+    3,
+  );
+
+  assert(
+    game.state.customers.every(
+      /** 三个等位点都应能实际到达，满员后入口保持空闲而非停在回退出生点。 */
+      (customer) => Math.hypot(customer.x, customer.z + 30) > 1,
+    ),
+  );
+
+  cook(game, 1);
+  serve(game, tables[0]);
+
+  for (let frame = 0; frame < 600; frame++) {
+    game.update(0.05);
+    assertCapacity();
+  }
+
+  assert.equal(game.state.restaurant.tables[0].phase, 'dirty');
+  assert.equal(game.state.customers.length, 3, '脏桌期间只能留下三个真实等位名额');
+
+  assert(
+    game.state.customers.every(
+      /** 脏桌不允许新客预约，也不能把第四位顾客挤在出生点等待。 */
+      (customer) => customer.phase === 'restaurant-wait',
+    ),
+  );
+
+  const arrivals = events.filter(
+    /** 在清桌前记录入场次数，用于区分旧客入座和真正恢复补员。 */
+    (event) => event.type === 'restaurant-arrival',
+  ).length;
+
+  stand(game, tables[0].cleanPoint);
+
+  until(
+    game,
+    /** 释放桌位必须由玩家真实清理完成，不能直接改为clean绕过调度。 */
+    () => game.state.restaurant.firstCleaned,
+    4,
+  );
+
+  stand(game, { x: 75, z: -60 });
+
+  until(
+    game,
+    /** 有一位等位客真实入桌并补进新客，才说明容量门槛不会永久封死客流。 */
+    () =>
+      game.state.restaurant.tables[0].phase === 'waiting' &&
+      events.filter(
+        /** 统计系统正式生成的入场事件。 */
+        (event) => event.type === 'restaurant-arrival',
+      ).length > arrivals,
+    20,
+  );
+
+  assertCapacity();
+  assert.equal(game.state.restaurant.served, 1);
+});

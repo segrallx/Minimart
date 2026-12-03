@@ -169,6 +169,8 @@ export class WorkerAI {
       worker.moving = false;
       worker.working = false;
 
+      if (game.restaurantSystem?.updateWorker(worker, dt)) continue;
+
       if (worker.role === 'mower') {
         game.ritualSystem.updateMower(worker, dt);
         continue;

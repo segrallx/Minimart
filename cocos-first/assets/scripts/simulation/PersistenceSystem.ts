@@ -144,6 +144,7 @@ export class PersistenceSystem {
       customerExits: definition.customerExits,
       customerActivationSlots: definition.customerActivationSlots,
       customerGroups: definition.customerGroups,
+      restaurant: definition.restaurant,
       stations: definition.stations.map(
         /** 提取设施位置与交互槽位，检测编辑器布局变化对旧路径的影响。 */ (station) => ({
           id: station.id,
@@ -220,11 +221,7 @@ export class PersistenceSystem {
       )
         return false;
 
-      if (
-        state.stations.length !== definition.stations.length ||
-        !Array.isArray(state.player?.inventory)
-      )
-        return false;
+      if (!Array.isArray(state.player?.inventory)) return false;
 
       if (
         !['unlockedStages', 'hired', 'customers', 'workers', 'cashPickups', 'upgradePads'].every(
@@ -294,10 +291,49 @@ export class PersistenceSystem {
         state.stations.some(
           /** 逐项消耗合法设施标识，重复或未知标识都会使存档无效。 */ (station: { id: string }) =>
             !expected.delete(station.id),
-        ) ||
-        expected.size
+        )
       )
         return false;
+
+      if (expected.size) {
+        const restaurant = definition.restaurant;
+
+        const additions = new Set(
+          restaurant
+            ? [
+                restaurant.kitchenStationId,
+                restaurant.tomatoFieldId,
+                ...restaurant.eggStationIds,
+                ...restaurant.tables.map(
+                  /** 只有第二章显式声明的新设施可以补入旧第一章存档。 */ (table) =>
+                    table.stationId,
+                ),
+              ]
+            : [],
+        );
+
+        if (
+          !restaurant ||
+          save.levelId !== definition.id ||
+          state.restaurant ||
+          [...expected].some(
+            /** 普通关缺损或旧第一章既有设施缺失仍拒绝加载，不放宽完整性检查。 */ (id) =>
+              !additions.has(id),
+          )
+        )
+          return false;
+
+        state.stations = [
+          ...state.stations,
+          ...game
+            ._createStations()
+            .filter(
+              /** 新设施按当前锁定开局补齐，不注资、不改第一章库存或已扣款。 */ (station: {
+                id: string;
+              }) => expected.has(station.id),
+            ),
+        ];
+      }
 
       const layoutChanged =
         save.layoutHash !== undefined
@@ -760,6 +796,7 @@ export class PersistenceSystem {
       }
 
       if (
+        !definition.restaurant &&
         !loaded.stations.some(
           /** 确认至少有启用货架可供购物，否则清理失去经营场所的顾客。 */ (station) =>
             station.active && station.kind === 'shelf',
@@ -779,7 +816,8 @@ export class PersistenceSystem {
         loaded.temporaryDemandIndex = loaded.currentDemandIndex;
       }
 
-      for (const customer of loaded.customers) game.customerAI.restoreCustomerGroup(customer);
+      for (const customer of loaded.customers)
+        if (!customer.restaurant) game.customerAI.restoreCustomerGroup(customer);
 
       for (const cashier of loaded.stations.filter(
         /** 逐个恢复收银台的队列容量约束和现金堆布局。 */ (station) => station.kind === 'cashier',
@@ -801,7 +839,31 @@ export class PersistenceSystem {
         game._cashSlotLayout(cashier);
       }
 
+      for (const table of definition.restaurant?.tables || []) {
+        const station = game.station(table.stationId);
+
+        // 餐桌复用现金堆但不是收银台，只重排出钞槽，不套用结账队列恢复。
+        if (station) game._cashSlotLayout(station);
+      }
+
       for (const customer of loaded.customers) {
+        if (customer.restaurant && definition.restaurant) {
+          if (layoutChanged) {
+            customer.target = null;
+            customer.path = [];
+
+            const table = definition.restaurant.tables.find(
+              /** 已入座的顾客跟随当前作者座位，等位和离场者重新寻路。 */ (entry) =>
+                entry.id === customer.restaurantTableId,
+            );
+
+            if (table && ['restaurant-food', 'restaurant-eat'].includes(customer.phase))
+              Object.assign(customer, copy(table.seatPoint));
+          }
+
+          continue;
+        }
+
         if (customer.phase === 'browse' || (layoutChanged && customer.phase === 'waiting'))
           game._selectShelf(customer);
         else if (customer.phase === 'queue') {
@@ -837,7 +899,8 @@ export class PersistenceSystem {
       game.deliveryTaskSystem.restoreProgress();
       normalizeOwnerUpgrades(game);
       game._syncUpgradePads();
-      game.customerAI.restoreCustomerArrivalState();
+
+      if (!definition.restaurant) game.customerAI.restoreCustomerArrivalState();
 
       return true;
     } catch {
