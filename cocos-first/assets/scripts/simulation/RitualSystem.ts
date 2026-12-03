@@ -1,6 +1,20 @@
 import type { Actor, Point, SimulationContext, Station, Worker } from './SimulationTypes.ts';
 import { distance } from './SimulationMath.ts';
 
+/** 场内尸体仓库有界，北门外部供给持续补缺口，不设置耗尽后卡死的外部总量。 */
+export interface RitualBodySupplyDefinition {
+  capacity: number;
+  initial: number;
+}
+
+/** 单车在途进度随存档保存，到达才变成仓库库存，不在读档时重复配送。 */
+export interface RitualBodyDeliveryState {
+  active: boolean;
+  elapsed: number;
+  progress: number;
+  sequence: number;
+}
+
 /** 视频关的服务配置；位置由 Creator 作者节点编译，旧关未声明时不启用。 */
 export interface RitualDefinition {
   altarStationId: string;
@@ -11,11 +25,15 @@ export interface RitualDefinition {
   firstReward?: number;
   /** 仅显式配置的祭台限制未领取落地金币；钱包和其它设施收益不占此容量。 */
   cashCapacity?: number;
+  /** 只有显式配置才启用真实尸体库存和单车补给；旧关保留既有服务行为。 */
+  bodySupply?: RitualBodySupplyDefinition;
+  /** 北门至尸体库存堆的原生作者路线；运行只移动已保存车辆与货物。 */
+  bodyDeliveryRoute?: Point[];
   /** 开场对象已在台上时首单直接包裹，后续仍从待处理堆搬入。 */
   firstBodyLoaded?: boolean;
   loadSeconds?: number;
   wrapSeconds?: number;
-  /** 首单完整包裹可以比后续批次更长；省略时沿用常规加工时长。 */
+  /** 首单完整包裹时长独立于常规时长；省略时沿用常规加工时长。 */
   firstWrapSeconds?: number;
   outputSeconds?: number;
   transportSeconds?: number;
@@ -29,6 +47,34 @@ export type RitualPhase = 'idle' | 'load-body' | 'wrapping' | 'coffin-output' | 
 
 /** 校验加工时长及完整单次收益容量，避免非法配置造成瞬间跳阶段、吞料或永久停滞。 */
 export function validateRitualDefinition(definition: RitualDefinition): void {
+  if (definition.bodySupply) {
+    const { capacity, initial } = definition.bodySupply;
+
+    if (
+      !Number.isSafeInteger(capacity) ||
+      capacity <= 0 ||
+      !Number.isSafeInteger(initial) ||
+      initial < 0 ||
+      initial > capacity
+    )
+      throw new Error('祭祀台 bodySupply 容量与初始库存必须为合法整数');
+
+    const route = definition.bodyDeliveryRoute;
+
+    if (
+      !Array.isArray(route) ||
+      route.length < 2 ||
+      route.some(
+        /** 配送必须采用可保存的有限作者坐标，不允许缺路线时凭空往库存加尸体。 */
+        (point) =>
+          !Number.isFinite(point.x) ||
+          !Number.isFinite(point.z) ||
+          (point.y !== undefined && !Number.isFinite(point.y)),
+      )
+    )
+      throw new Error('祭祀台 bodyDeliveryRoute 至少需要两个有效作者点');
+  }
+
   if (
     definition.cashCapacity !== undefined &&
     (!Number.isSafeInteger(definition.cashCapacity) ||
@@ -68,6 +114,10 @@ export interface RitualState {
   startedAt: number;
   /** 供纯表现读取的配置镜像；真实容量仍由当前关卡定义决定，读旧档时重新同步。 */
   cashCapacity?: number;
+  bodyDelivery?: RitualBodyDeliveryState;
+  bodyDelivered?: number;
+  bodyConsumed?: number;
+  bodyPreloadedAvailable?: boolean;
 }
 
 /** 消耗真实布料完成祭祀处理，再沿保存的通道送走棺材并留下可领取收益。 */
@@ -102,16 +152,117 @@ export class RitualSystem {
         materialConsumed: false,
         rewardCreated: false,
         coffinProgress: 0,
-        queuedBodies: 3,
+        queuedBodies: this.definition.bodySupply?.initial ?? 3,
         startedAt: this.game.state.time,
       } satisfies RitualState;
     }
+
+    if (this.definition.bodySupply) this.initializeBodySupply(this.game.state.ritual);
 
     if (this.definition.cashCapacity !== undefined)
       this.game.state.ritual.cashCapacity = this.definition.cashCapacity;
     else delete this.game.state.ritual.cashCapacity;
 
     return this.game.state.ritual;
+  }
+
+  /** 旧档保留已有队列并推导历史守恒计数，新档从配置初始库存和独立台上预载体开始。 */
+  private initializeBodySupply(state: RitualState): void {
+    if (state.bodyDelivery) return;
+
+    const definition = this.definition!;
+    const supply = definition.bodySupply!;
+    const preloaded = definition.firstBodyLoaded !== false;
+
+    state.queuedBodies = Math.max(
+      0,
+      Math.min(supply.capacity, Math.floor(state.queuedBodies ?? supply.initial)),
+    );
+
+    state.bodyPreloadedAvailable = state.sequence === 0 && preloaded;
+    const initialTotal = supply.initial + (preloaded ? 1 : 0);
+    const preloadedAvailable = state.bodyPreloadedAvailable ? 1 : 0;
+
+    // 兼容此前没有配送计数的旧档：不补满仓库，也不重新发放台上已消费的首具对象。
+    state.bodyConsumed = Math.max(
+      state.sequence,
+      initialTotal - state.queuedBodies - preloadedAvailable,
+    );
+
+    state.bodyDelivered =
+      state.queuedBodies + preloadedAvailable + state.bodyConsumed - initialTotal;
+
+    state.bodyDelivery = { active: false, elapsed: 0, progress: 0, sequence: state.bodyDelivered };
+  }
+
+  /** 配送速率取常规完整服务周期，首单加速包裹不会导致北门车辆也突然加速。 */
+  get bodyDeliverySeconds(): number {
+    const definition = this.definition;
+
+    return definition
+      ? (definition.loadSeconds ?? 0.65) +
+          (definition.wrapSeconds ?? 1.5) +
+          (definition.outputSeconds ?? 0.45) +
+          (definition.transportSeconds ?? 1.6)
+      : 0;
+  }
+
+  /** 单车只在真实缺口时出发；在途到达才入库，满仓等待及MAX都不会复制或溢出库存。 */
+  private updateBodyDelivery(state: RitualState, dt: number): void {
+    const definition = this.definition!;
+    const supply = definition.bodySupply;
+    const delivery = state.bodyDelivery;
+
+    if (!supply || !delivery) return;
+
+    const duration = this.bodyDeliverySeconds;
+    const route = definition.bodyDeliveryRoute!;
+
+    if (delivery.active) {
+      delivery.elapsed = Math.min(duration, delivery.elapsed + Math.max(0, dt));
+
+      if (delivery.elapsed + 1e-8 >= duration) delivery.elapsed = duration;
+
+      delivery.progress = Math.min(1, delivery.elapsed / duration);
+
+      if (delivery.progress >= 1 && state.queuedBodies < supply.capacity) {
+        delivery.active = false;
+        state.queuedBodies++;
+        state.bodyDelivered++;
+
+        this.game._emit('ritual-body-arrived', '北门尸体送达 · 库存增加一具', {
+          stationId: definition.altarStationId,
+          deliveryId: `body-delivery-${delivery.sequence}`,
+          amount: 1,
+          queuedBodies: state.queuedBodies,
+          bodyDelivered: state.bodyDelivered,
+          bodyConsumed: state.bodyConsumed,
+          from: route[0],
+          to: route[route.length - 1],
+        });
+      }
+    }
+
+    if (delivery.active || state.queuedBodies >= supply.capacity || !this.hasCashSpace(state))
+      return;
+
+    delivery.active = true;
+    delivery.elapsed = 0;
+    delivery.progress = 0;
+    delivery.sequence++;
+
+    this.game._emit('ritual-body-depart', '北门运入一具尸体', {
+      stationId: definition.altarStationId,
+      deliveryId: `body-delivery-${delivery.sequence}`,
+      amount: 1,
+      queuedBodies: state.queuedBodies,
+      bodyDelivered: state.bodyDelivered,
+      bodyConsumed: state.bodyConsumed,
+      seconds: duration,
+      from: route[0],
+      to: route[route.length - 1],
+      route,
+    });
   }
 
   /** 仅累计当前祭台已落地且未领取的实际金额，不将玩家钱包或其它柜台算进MAX。 */
@@ -185,10 +336,28 @@ export class RitualSystem {
     const amount = definition.materialPerService ?? 1;
     const operator = this.operator(altar, playerControlsLocked);
 
-    if (!operator || !supply?.active || supply.stock < amount || !this.hasCashSpace(state)) return;
+    const firstBodyLoaded =
+      state.sequence === 0 &&
+      definition.firstBodyLoaded !== false &&
+      (!definition.bodySupply || state.bodyPreloadedAvailable);
+
+    if (
+      !operator ||
+      !supply?.active ||
+      supply.stock < amount ||
+      !this.hasCashSpace(state) ||
+      (definition.bodySupply && !firstBodyLoaded && state.queuedBodies <= 0)
+    )
+      return;
 
     supply.stock -= amount;
-    const firstBodyLoaded = state.sequence === 0 && definition.firstBodyLoaded !== false;
+
+    if (definition.bodySupply) {
+      if (firstBodyLoaded) state.bodyPreloadedAvailable = false;
+      else state.queuedBodies--;
+
+      state.bodyConsumed++;
+    } else state.queuedBodies = firstBodyLoaded ? 3 : 2;
 
     state.sequence++;
     state.serviceId = `ritual-${state.sequence}`;
@@ -198,7 +367,6 @@ export class RitualSystem {
     state.materialConsumed = true;
     state.rewardCreated = false;
     state.coffinProgress = 0;
-    state.queuedBodies = firstBodyLoaded ? 3 : 2;
     state.startedAt = this.game.state.time;
     operator.working = true;
     operator.yaw = Math.atan2(altar.x - operator.x, altar.z - operator.z);
@@ -211,6 +379,9 @@ export class RitualSystem {
       from: supply,
       to: altar,
       operatorId: operator.id,
+      queuedBodies: state.queuedBodies,
+      bodyConsumed: state.bodyConsumed,
+      preloadedBody: !!firstBodyLoaded,
     });
   }
 
@@ -252,6 +423,8 @@ export class RitualSystem {
     const altar = definition && this.game.station(definition.altarStationId);
 
     if (!definition || !state || !altar?.active || this.game.state.paused) return;
+
+    this.updateBodyDelivery(state, dt);
 
     const worker = this.game.state.workers.find(
       /** 服务员工的工作动画由祭台实际处理状态决定，缺料时保持待命。 */
@@ -327,7 +500,9 @@ export class RitualSystem {
       state.phase = 'idle';
       state.timer = 0;
       state.coffinProgress = 1;
-      state.queuedBodies = 3;
+
+      if (!definition.bodySupply) state.queuedBodies = 3;
+
       altar.progress = 0;
 
       this.game._emit('ritual-dispatched', '金棺进入金字塔 · 祭台准备下一轮', {

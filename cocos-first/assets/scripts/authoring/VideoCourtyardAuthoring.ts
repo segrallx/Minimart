@@ -522,7 +522,10 @@ export class VideoCourtyardAuthoring extends Component {
       cue.caption = plan.caption;
       cue.sourceArea = area;
       cue.standPoint = point.node;
-      cue.groundOffset = plan.ground + 0.14 - area.node.worldPosition.y;
+      // 放布站位允许作者移到台阶下，地面标识必须跟随实际输入点高度。
+      const ground = plan.station === 'u11' ? point.node.worldPosition.y : plan.ground;
+
+      cue.groundOffset = ground + 0.14 - area.node.worldPosition.y;
       cue.arrowApproachDistance = plan.station === 'u140' && plan.side === 'output' ? 2 : 0;
 
       cue.arrowDirection = Vec3.transformQuat(

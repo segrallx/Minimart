@@ -1,4 +1,14 @@
-import { _decorator, assetManager, Component, Material, Mesh, MeshRenderer, Node, Vec3 } from 'cc';
+import {
+  _decorator,
+  assetManager,
+  Component,
+  instantiate,
+  Material,
+  Mesh,
+  MeshRenderer,
+  Node,
+  Vec3,
+} from 'cc';
 import { EDITOR } from 'cc/env';
 import type { RitualDefinition } from '../simulation/RitualSystem';
 import type { Point } from '../simulation/SimulationTypes';
@@ -7,6 +17,7 @@ import { ObstacleAuthoring } from './ObstacleAuthoring';
 import { FacilityAuthoring } from './FacilityAuthoring';
 import { InteractionAreaAuthoring } from './InteractionAreaAuthoring';
 import { InteractionPointAuthoring } from './InteractionPointAuthoring';
+import { InteractionCueAuthoring } from './InteractionCueAuthoring';
 
 const { ccclass, property, menu } = _decorator;
 const builtin = '1263d74c-8167-4928-91a6-4e2672411f47';
@@ -81,6 +92,146 @@ export class RitualAuthoring extends Component {
   shortageMarker: Node | null = null;
   @property({ type: Node, displayName: '金字塔入口示意' })
   exitModel: Node | null = null;
+  @property({ type: [Node], displayName: '仓库尸体（按入库数量显示）' })
+  queuedBodyModels: Node[] = [];
+  @property({ type: [Node], displayName: '北门单具运尸路线（末点引用仓库）' })
+  bodyDeliveryRoute: Node[] = [];
+  @property({ type: Node, displayName: '单具运尸小车（持久原生模型）' })
+  bodyDeliveryCart: Node | null = null;
+  @property({ type: Node, displayName: '小车上配送中的尸体' })
+  bodyDeliveryCargo: Node | null = null;
+
+  /** 显式补齐保存的运尸车与路径；再次调用仅补缺失引用，保留作者手动编辑的路线和模型。 */
+  async ensureBodyDeliveryLayout(configJson = '{}') {
+    if (!EDITOR) throw new Error('只能在 Creator 中保存运尸车与配送路线');
+
+    if (!this.inboundPoint) throw new Error('缺少待处理仓库入口作者节点');
+
+    const config = JSON.parse(configJson) as {
+      bodyDeliveryRoute?: Point[];
+      materials?: Partial<typeof materialIds>;
+    };
+
+    const queue = this.inboundPoint.getChildByName('待处理入口队列 · 持续接入三位');
+
+    if (!this.queuedBodyModels.length && queue)
+      this.queuedBodyModels = queue.children.filter(
+        /** 只复用现有三具入库模型，不把装台动画中的尸体计入队列。 */
+        (candidate) => candidate.name.startsWith('等待处理 '),
+      );
+
+    if (this.queuedBodyModels.length !== 3) throw new Error('仓库需保存三具可独立显隐的尸体模型');
+
+    if (!this.bodyDeliveryRoute.length) {
+      const defaults = [
+        { x: 16, y: 0, z: 47 },
+        { x: 16, y: 0, z: 42 },
+        { x: 25, y: 0, z: 39 },
+      ];
+
+      const points = config.bodyDeliveryRoute?.length
+        ? config.bodyDeliveryRoute.slice(0, -1)
+        : defaults;
+
+      this.bodyDeliveryRoute = points.map(
+        /** 路点保存为原生空节点，路线调整不依赖生成器中的固定坐标。 */
+        (point, index) => {
+          const node = new Node(`07 北门运尸路点 ${String(index + 1).padStart(2, '0')}`);
+
+          this.node.addChild(node);
+          node.setWorldPosition(point.x, point.y || 0, -point.z);
+
+          return node;
+        },
+      );
+
+      this.bodyDeliveryRoute.push(this.inboundPoint);
+    }
+
+    let created = false;
+
+    if (!this.bodyDeliveryCart) {
+      const mesh = await persistentAsset<Mesh>(meshIds.box);
+      const sphere = await persistentAsset<Mesh>(meshIds.sphere);
+
+      const palette = {
+        ...materialIds,
+        ...(this.materialPaletteJson ? JSON.parse(this.materialPaletteJson) : {}),
+        ...config.materials,
+      };
+
+      const materials = new Map<string, Material>();
+
+      for (const color of ['stone', 'blue', 'gold', 'white'])
+        materials.set(color, await persistentAsset<Material>(palette[color]));
+
+      const cart = new Node('08 北门单具运尸小车 · 到仓库才入库');
+
+      this.node.addChild(cart);
+      this.bodyDeliveryCart = cart;
+      cart.setWorldPosition(this.bodyDeliveryRoute[0].worldPosition);
+
+      /** 车板、护栏和轮子只使用项目已持久化的几何及材质，Editor保存后可逐个调整。 */
+      const shape = (
+        name: string,
+        color: string,
+        size: number[],
+        position: number[],
+        round = false,
+      ) => {
+        const node = new Node(name);
+
+        cart.addChild(node);
+        node.setPosition(position[0], position[1], position[2]);
+        node.setScale(size[0], size[1], size[2]);
+        const renderer = node.addComponent(MeshRenderer);
+
+        renderer.mesh = round ? sphere : mesh;
+        renderer.sharedMaterials = [materials.get(color)!];
+
+        return node;
+      };
+
+      shape('担架车板', 'stone', [2.8, 0.35, 5.8], [0, 1.0, 0]);
+      shape('白色担架垫', 'white', [2.45, 0.12, 5.2], [0, 1.24, 0]);
+
+      for (const side of [-1, 1]) {
+        shape(`蓝金侧栏 ${side}`, 'blue', [0.16, 0.3, 6.8], [side * 1.45, 1.45, 0]);
+        shape(`金色扶手 ${side}`, 'gold', [0.17, 0.17, 1.3], [side * 1.45, 1.45, 3.3]);
+
+        for (const axle of [-1.9, 1.9])
+          shape(
+            `原生轮 ${side}/${axle}`,
+            'blue',
+            [0.38, 1.25, 1.25],
+            [side * 1.6, 0.65, axle],
+            true,
+          );
+      }
+
+      this.bodyDeliveryCargo = instantiate(this.queuedBodyModels[0]);
+      this.bodyDeliveryCargo.name = '配送中的单具尸体 · 到达后交给真实仓库';
+      cart.addChild(this.bodyDeliveryCargo);
+      this.bodyDeliveryCargo.setPosition(0, 1.7, 0);
+      this.bodyDeliveryCargo.setRotationFromEuler(0, 0, 0);
+      this.bodyDeliveryCargo.setScale(1, 1, 1);
+      this.bodyDeliveryCargo.active = true;
+      created = true;
+    }
+
+    return {
+      created,
+      queuedBodyModels: this.queuedBodyModels.length,
+      route: this.bodyDeliveryRoute.map(
+        /** 返回实际保存世界坐标供调用方复核，不用默认值冒充编辑结果。 */
+        (node) => ({ x: node.worldPosition.x, y: node.worldPosition.y, z: -node.worldPosition.z }),
+      ),
+      arrivalIsWarehouse:
+        this.bodyDeliveryRoute[this.bodyDeliveryRoute.length - 1] === this.inboundPoint,
+      cart: this.bodyDeliveryCart.uuid,
+      cargo: this.bodyDeliveryCargo?.uuid,
+    };
+  }
 
   /** 汇总分属设施作者节点的模型引用，材质与躺姿工具仍能覆盖完整祭祀表现。 */
   private getVisualRenderers(): MeshRenderer[] {
@@ -174,6 +325,121 @@ export class RitualAuthoring extends Component {
       reparented,
       routeStartIsTable: this.route[0] === this.tablePoint,
       nestedFacilities: altar.getComponentsInChildren(FacilityAuthoring).length,
+    };
+  }
+
+  /** 把唯一供布输入迁到楼梯左侧地面；再次执行保留作者调整，台上模型和库存槽不参与迁移。 */
+  ensureGroundSupplyArea(configJson = '{}') {
+    if (!EDITOR) throw new Error('只能在 Creator 中保存台阶下供布区域');
+
+    const facility = this.node.scene.getComponentsInChildren(FacilityAuthoring).find(
+      /** 仅迁移本关布料供应台，不给祭祀处理或其它旧店增加地面交互。 */
+      (candidate) => candidate.stationId === 'u11',
+    );
+
+    if (!facility) throw new Error('缺少布料供应设施作者节点：u11');
+
+    const inputs = facility.node.getComponentsInChildren(InteractionAreaAuthoring).filter(
+      /** 复用唯一index0输入框，禁止补出两个位置同时可以放布。 */
+      (candidate) => candidate.side === 'input',
+    );
+
+    const point = facility.node.getComponentsInChildren(InteractionPointAuthoring).find(
+      /** 员工与玩家都读取这个真实输入工作点，96个inputSlots库存槽保持原位。 */
+      (candidate) => candidate.kind === 'inputPoint' && candidate.index === 0,
+    );
+
+    const usePoint = facility.node.getComponentsInChildren(InteractionPointAuthoring).find(
+      /** 现有补货员工沿用usePoint派发目标，与玩家输入点保持同一地面位置。 */
+      (candidate) => candidate.kind === 'usePoint' && candidate.index === 0,
+    );
+
+    if (inputs.length !== 1 || inputs[0].index !== 0 || !point || !usePoint)
+      throw new Error(
+        '供布迁移要求已有唯一input index0与inputPoint/usePoint，先补齐原生交互作者节点',
+      );
+
+    const area = inputs[0];
+    const source = JSON.parse(area.sourceJson || '{}');
+    const migrated = source.contactId !== 'video:altar-cloth-ground';
+
+    if (migrated) {
+      const config = JSON.parse(configJson) as {
+        inputPoint?: Point;
+        width?: number;
+        depth?: number;
+      };
+
+      const target = config.inputPoint || { x: 39.094, y: 0, z: 11.977 };
+      const halfWidth = (config.width || 4) / 2;
+      const halfDepth = (config.depth || 4) / 2;
+
+      if (area.vertices.length !== 4) throw new Error('供布输入区域应有四个已保存边界顶点');
+
+      point.node.setWorldPosition(target.x, target.y || 0, -target.z);
+      area.node.setWorldPosition(target.x, target.y || 0, -target.z);
+
+      for (const [index, offset] of [
+        [-halfWidth, -halfDepth],
+        [halfWidth, -halfDepth],
+        [halfWidth, halfDepth],
+        [-halfWidth, halfDepth],
+      ].entries())
+        area.vertices[index].setWorldPosition(
+          target.x + offset[0],
+          target.y || 0,
+          -(target.z + offset[1]),
+        );
+
+      area.capsuleStart?.destroy();
+      area.capsuleEnd?.destroy();
+      area.capsuleStart = null;
+      area.capsuleEnd = null;
+      delete source.capsule;
+      source.contactId = 'video:altar-cloth-ground';
+      source.contactHeight = target.y || 0;
+      area.sourceJson = JSON.stringify(source);
+      area.node.name = '楼梯左侧地面放布范围 · input 0';
+      point.node.name = '楼梯左侧地面放布站位 · inputPoint';
+    }
+
+    const inputWorld = point.node.worldPosition.clone();
+
+    usePoint.node.setWorldPosition(inputWorld.clone());
+
+    if (this.shortageMarker)
+      this.shortageMarker.setWorldPosition(inputWorld.x, inputWorld.y + 4, inputWorld.z);
+
+    area.useContactHeight = true;
+    area.refreshVisual();
+    let refreshedCues = 0;
+
+    for (const cue of this.node.scene.getComponentsInChildren(InteractionCueAuthoring)) {
+      if (cue.sourceArea !== area) continue;
+
+      cue.standPoint = point.node;
+      cue.groundOffset = 0.14;
+      cue.refresh();
+      refreshedCues++;
+    }
+
+    return {
+      migrated,
+      stationId: facility.stationId,
+      side: area.side,
+      index: area.index,
+      contactId: JSON.parse(area.sourceJson).contactId,
+      contactHeight: area.node.worldPosition.y,
+      inputPoint: {
+        x: point.node.worldPosition.x,
+        y: point.node.worldPosition.y,
+        z: -point.node.worldPosition.z,
+      },
+      corners: area.vertices.map(
+        /** 回报实际迁移结果供Editor调用方核验，保留重跑后的作者手动调整。 */
+        (node) => ({ x: node.worldPosition.x, y: node.worldPosition.y, z: -node.worldPosition.z }),
+      ),
+      refreshedCues,
     };
   }
 
@@ -315,6 +581,13 @@ export class RitualAuthoring extends Component {
               (node) => point(node),
             )
           : base.route,
+      bodyDeliveryRoute:
+        this.bodyDeliveryRoute.length >= 2
+          ? this.bodyDeliveryRoute.map(
+              /** 单车配送和可见小车共用同一组已保存路点，末点直接随仓库移动。 */
+              (node) => point(node),
+            )
+          : base.bodyDeliveryRoute,
     };
   }
 
@@ -840,9 +1113,11 @@ export class RitualAuthoring extends Component {
     }
 
     const attachments = this.attachFacilityGroups();
+    const bodyDelivery = await this.ensureBodyDeliveryLayout(configJson);
 
     return {
       attachments,
+      bodyDelivery,
       routePoints: this.route.length,
       bodyQueue: 3,
       persistentMeshes: [...meshes.keys()],

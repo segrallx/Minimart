@@ -585,6 +585,37 @@ assert(!m.labelNodes.get('build:build-142').showArrow, 'uncollected proceeds can
 m.simulation.state.earned = 20;
 m.lateUpdate();
 assert(m.labelNodes.get('build:guide:video-opening-open-field').showArrow);
+
+const fieldOpeningArrow = m.labelNodes.get('build:guide:video-opening-open-field');
+
+m.simulation.unlocks[0].x = 1200;
+m.simulation.unlocks[0].z = -900;
+m.lateUpdate();
+assert.equal(m.labelNodes.get('build:guide:video-opening-open-field'), fieldOpeningArrow);
+assert.equal(fieldOpeningArrow.visible, true, 'far/offscreen field target retains a visible arrow');
+assert.equal(fieldOpeningArrow.el.dataset.offscreen, 'true');
+assert.equal(fieldOpeningArrow.edgeArrow, true);
+assert(fieldOpeningArrow.arrow.style.transform.startsWith('rotate('));
+
+assert.equal(
+  m.labelNodes.get('build:build-142').visible,
+  false,
+  'ordinary pads keep distance culling',
+);
+
+const edgeCreates = creates;
+
+styleWrites = 0;
+m.lateUpdate();
+assert.equal(creates, edgeCreates, 'edge guide must reuse its DOM node on every unchanged frame');
+assert.equal(styleWrites, 0, 'unchanged edge guide must not rewrite transforms or styles');
+m.simulation.unlocks[0].x = 31;
+m.simulation.unlocks[0].z = -11;
+m.lateUpdate();
+assert.equal(m.labelNodes.get('build:guide:video-opening-open-field'), fieldOpeningArrow);
+assert.equal(fieldOpeningArrow.el.dataset.offscreen, 'false');
+assert.equal(fieldOpeningArrow.arrow.style.transform, '');
+assert.equal(fieldOpeningArrow.edgeArrow, false);
 m.simulation.state.unlockedStages = ['build-142'];
 m.simulation.unlocks[0].complete = true;
 m.lateUpdate();

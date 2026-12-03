@@ -76,7 +76,36 @@ export class RitualRenderer {
 
     if (author.shortageMarker) author.shortageMarker.active = !supply?.stock && phase === 'idle';
 
-    if (author.body) author.body.active = phase === 'idle';
+    if (config.bodySupply) {
+      const queued = Math.max(
+        0,
+        Math.min(author.queuedBodyModels.length, ritual?.queuedBodies || 0),
+      );
+
+      for (let index = 0; index < author.queuedBodyModels.length; index++)
+        author.queuedBodyModels[index].active = index < queued;
+
+      if (author.bodyDeliveryCart) {
+        const delivery = ritual?.bodyDelivery;
+        const route = config.bodyDeliveryRoute;
+
+        author.bodyDeliveryCart.active = !!delivery?.active && route?.length >= 2;
+
+        if (author.bodyDeliveryCart.active) {
+          const pose = this.routePose(route, delivery.progress || 0);
+
+          this.place(author.bodyDeliveryCart, pose.point);
+          author.bodyDeliveryCart.setWorldRotationFromEuler(0, pose.yaw, 0);
+        }
+      }
+
+      if (author.bodyDeliveryCargo)
+        author.bodyDeliveryCargo.active = !!ritual?.bodyDelivery?.active;
+    }
+
+    if (author.body)
+      author.body.active =
+        phase === 'idle' && (!config.bodySupply || !!ritual?.bodyPreloadedAvailable);
 
     if (author.loadingBody) author.loadingBody.active = phase === 'load-body';
 

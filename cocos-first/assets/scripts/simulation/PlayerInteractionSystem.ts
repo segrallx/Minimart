@@ -142,7 +142,7 @@ export class PlayerInteractionSystem {
     return this.interactionAreas(station, 'output')?.[0]?.corners || null;
   }
 
-  /** 高度与每个真实Mat共同校验，仅视频祭台明确保存的台前领币区允许地面接触。 */
+  /** 高度与真实Mat共同校验，只有视频关明确保存的台前领币和地面供布区域可在台下操作。 */
   private platformContact(
     actor: any,
     station: any,
@@ -156,7 +156,14 @@ export class PlayerInteractionSystem {
       mat?.contactId === 'video:altar-cash-ground' &&
       Number.isFinite(mat.contactHeight);
 
-    const required = groundCash ? mat.contactHeight : station.platformHeight;
+    const groundCloth =
+      this.game.levelDefinition.datasetRoot === 'mm/unity-egypt1201-video' &&
+      station.id === this.game.levelDefinition.ritual?.supplyStationId &&
+      side === 'input' &&
+      mat?.contactId === 'video:altar-cloth-ground' &&
+      Number.isFinite(mat.contactHeight);
+
+    const required = groundCash || groundCloth ? mat.contactHeight : station.platformHeight;
 
     if (!Number.isFinite(required)) return true;
 
@@ -165,7 +172,7 @@ export class PlayerInteractionSystem {
     return Math.abs(height - required) <= 0.4;
   }
 
-  /** 高台操作要求真实登台，台前领币区单独按保存的地面高度判定。 */
+  /** 祭祀仍要求真实登台，明确的领币和供布Mat分别按保存的地面高度判定。 */
   nativeContact(actor: any, station: any, side: InteractionSide): boolean | null {
     const areas = this.interactionAreas(station, side);
 

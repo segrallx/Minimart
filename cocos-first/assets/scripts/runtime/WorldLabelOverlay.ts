@@ -1,6 +1,10 @@
 import { Vec3 } from 'cc';
 import { usesVideoPresentation, VIDEO_COIN_ICON } from '../VideoPresentation';
-import { videoInteractionHints, videoOpeningGuide } from '../InteractionCuePresentation';
+import {
+  videoInteractionHints,
+  videoOpeningArrowPlacement,
+  videoOpeningGuide,
+} from '../InteractionCuePresentation';
 import type { Camera } from 'cc';
 import { createCustomerBubble, syncCustomerBubble } from './CustomerBubblePresentation';
 
@@ -19,6 +23,8 @@ export interface WorldLabelEntry {
   visible: boolean;
   large?: boolean;
   showArrow?: boolean;
+  edgeArrow?: boolean;
+  arrowTransform?: string;
   patience?: number | null;
 }
 
@@ -365,7 +371,9 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     live.add(label.key);
 
     label.visible =
-      host.allMap || Math.hypot(label.x - state.player.x, label.z - state.player.z) <= 55;
+      label.screenEdgeGuide ||
+      host.allMap ||
+      Math.hypot(label.x - state.player.x, label.z - state.player.z) <= 55;
 
     if (!label.visible) continue;
 
@@ -385,6 +393,31 @@ export function syncWorldLabels(host: WorldLabelHost): void {
 
     label.screenX = rect.left + (projected.x / canvas.width) * rect.width;
     label.screenY = rect.bottom - (projected.y / canvas.height) * rect.height;
+
+    if (label.screenEdgeGuide && !host.allMap) {
+      const placement = videoOpeningArrowPlacement(
+        label.screenX,
+        label.screenY,
+        {
+          left: Math.max(0, rect.left),
+          top: Math.max(0, rect.bottom - rect.height),
+          right: Math.min(innerWidth, rect.left + rect.width),
+          bottom: Math.min(innerHeight, rect.bottom),
+        },
+        uiScale,
+      );
+
+      label.visible = !!placement;
+
+      if (placement) {
+        label.screenX = placement.x;
+        label.screenY = placement.y;
+        label.edgeArrow = placement.edge;
+        label.arrowRotation = placement.rotation;
+      }
+
+      continue;
+    }
 
     label.visible =
       Number.isFinite(label.screenX) &&
@@ -454,7 +487,8 @@ export function syncWorldLabels(host: WorldLabelHost): void {
 
     if (!label.visible) continue;
 
-    const translateY = (label.build && !label.job) || label.kind === 'max' ? '-100%' : '-50%';
+    const translateY =
+      !label.edgeArrow && ((label.build && !label.job) || label.kind === 'max') ? '-100%' : '-50%';
 
     const transform = [
       `translate3d(${label.screenX}px,${label.screenY}px,0)`,
@@ -506,6 +540,21 @@ export function syncWorldLabels(host: WorldLabelHost): void {
 
     if (label.build) {
       const arrow = !!next && label.id === padLabelId(next) && !host.allMap;
+
+      if (label.screenEdgeGuide) {
+        const edge = !!label.edgeArrow;
+        const arrowTransform = edge ? `rotate(${label.arrowRotation}deg)` : '';
+
+        if (entry.edgeArrow !== edge) {
+          entry.el.dataset.offscreen = String(edge);
+          entry.edgeArrow = edge;
+        }
+
+        if (entry.arrowTransform !== arrowTransform) {
+          entry.arrow.style.transform = arrowTransform;
+          entry.arrowTransform = arrowTransform;
+        }
+      }
 
       if (entry.showArrow !== arrow) {
         entry.arrow.style.display = arrow ? '' : 'none';
