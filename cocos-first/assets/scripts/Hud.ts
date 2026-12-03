@@ -79,6 +79,7 @@ export class Hud {
     document.head.appendChild(this.style);
     this.root = document.createElement('div');
     this.root.id = 'mm-hud';
+    this.root.className = this.videoEconomy ? 'mm-video-economy' : '';
 
     this.root.innerHTML = [
       `

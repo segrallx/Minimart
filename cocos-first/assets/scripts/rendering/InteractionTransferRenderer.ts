@@ -2,6 +2,7 @@ import { Mat4, Node, Quat, Vec3, isValid as isEngineValid } from 'cc';
 import { carriedPlacement, characterRole, characterRootPosition } from '../CharacterPresentation';
 import {
   usesVideoPresentation,
+  VIDEO_COIN_JUMP_HEIGHT,
   videoCarryPlacement,
   videoWalletPlacement,
   videoWalletValues,
@@ -130,6 +131,7 @@ export class InteractionTransferRenderer {
             : event.type;
 
     const startedAt = Number.isFinite(event.time) ? event.time : this.lastTime;
+    const videoCurrency = usesVideoPresentation(this.assets.datasetRoot);
     let from: Pose;
     let destination: Destination;
     let product = event.product;
@@ -175,7 +177,7 @@ export class InteractionTransferRenderer {
         scale: [1, 1, 1],
       };
 
-      if (usesVideoPresentation(this.assets.datasetRoot)) {
+      if (videoCurrency) {
         const actor = this.actors.actors.get('player');
         const coins = liveChildren(actor?.walletCoins);
         const coin = coins[coins.length - 1];
@@ -193,7 +195,16 @@ export class InteractionTransferRenderer {
 
       jumpVector = [0, 8, 0];
 
-      if (valid(pad)) {
+      if (videoCurrency) {
+        // 视频地贴只提供世界落点，不把作者缩放与旧纸钞的局部高抛叠进轨迹。
+        const origin = valid(pad) ? pad.worldPosition : null;
+
+        target = origin
+          ? [origin.x, origin.y + 0.25, origin.z]
+          : [event.to.x, (event.to.y || 0) + 0.25, -event.to.z];
+
+        jumpVector = [0, VIDEO_COIN_JUMP_HEIGHT, 0];
+      } else if (valid(pad)) {
         const matrix = pad.worldMatrix;
         const origin = Vec3.transformMat4(new Vec3(), new Vec3(), matrix);
         const apex = Vec3.transformMat4(new Vec3(), new Vec3(0, 8, 0), matrix);
@@ -244,7 +255,10 @@ export class InteractionTransferRenderer {
       destination = {
         kind: 'cash',
         id: 'player',
-        index: 0,
+        // 每笔领取保存自己的槽号，后续新币入包不会让已有飞币追逐不断升高的顶币。
+        index: videoCurrency
+          ? Math.max(0, videoWalletValues(this.lastState?.money || 0).length - 1)
+          : 0,
         fallback: { position: cashTarget, rotation: from.rotation.clone(), scale: [...from.scale] },
       };
 
@@ -255,7 +269,7 @@ export class InteractionTransferRenderer {
             ? INTERACTION_TIMING.initialCash
             : INTERACTION_TIMING.cash;
 
-      jumpVector = [0, 8, 0];
+      jumpVector = [0, videoCurrency ? VIDEO_COIN_JUMP_HEIGHT : 8, 0];
     } else if (kind === 'pickup' || kind === 'customer-pickup') {
       if (!event.from?.id || !event.to?.id || !product) return;
 
@@ -391,7 +405,7 @@ export class InteractionTransferRenderer {
     this.lastTime = time;
   }
 
-  /** 在角色与库存同步后采样接收槽位并更新飞行副本，现金沿创建时冻结的世界终点飞行。 */
+  /** 同步飞行副本；视频金币跟随自己的后背槽，旧店纸钞仍使用创建时冻结的世界终点。 */
   sync(state: any): void {
     this.lastTime = state.time;
     this.lastState = state;
@@ -567,7 +581,7 @@ export class InteractionTransferRenderer {
     };
   }
 
-  /** 重新采样货物接收节点以跟随移动角色，现金始终返回事件创建时冻结的终点。 */
+  /** 重新采样货物和视频后背币槽的世界位置，旧店现金保持冻结终点。 */
   private destinationPose(destination: Destination): {
     node?: Node;
     pose: Pose;
@@ -583,7 +597,7 @@ export class InteractionTransferRenderer {
     const actor = this.actors.actors.get(destination.id);
 
     if (destination.kind === 'cash' && usesVideoPresentation(this.assets.datasetRoot) && actor) {
-      const index = Math.max(0, videoWalletValues(this.lastState?.money || 0).length - 1);
+      const index = destination.index;
       const node = liveChildren(actor.walletCoins)[index];
       const local = videoWalletPlacement(index, !!this.lastState?.player?.inventory?.length);
 

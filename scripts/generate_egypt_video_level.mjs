@@ -16,12 +16,21 @@ const originalSlots = JSON.parse(
 );
 
 const datasetRoot = 'mm/unity-egypt1201-video';
+const serviceShiftZ = 5;
+const laterUnlockCosts = { cottonMower: 80, clothTransporter: 120, westExpansion: 200 };
+
+/** 在世界Y轴追加半周，统一主机、地毯和原料槽朝向，保留来源中的微小倾斜。 */
+function reverseLoomRotation(rotation = [0, 0, 0, 1]) {
+  const [x, y, z, w] = rotation;
+
+  return [z, w, -x, -y];
+}
 
 const placements = {
   u142: { x: 31, z: -25, scale: 1.8 },
   u140: { x: 10, z: 20, scale: 1 },
-  u11: { x: 40, z: 17, scale: 1 },
-  u145: { x: 51, z: 22, scale: 1.1 },
+  u11: { x: 40, z: 17 + serviceShiftZ, scale: 1 },
+  u145: { x: 51, z: 22 + serviceShiftZ, scale: 1.1 },
 };
 
 /** 源设施局部距离整体换算，库存槽、作物片、碰撞与模型使用相同标定。 */
@@ -98,6 +107,8 @@ for (const [id, placement] of Object.entries(placements)) {
   for (const node of sourceNodes) {
     const descriptor = originalScene.nodes[node.sourceIndex];
 
+    const rotation = id === 'u140' ? reverseLoomRotation(node.rotation) : node.rotation;
+
     const translation = [
       placement.x + (node.translation[0] - base.x) * placement.scale,
       node.translation[1],
@@ -105,8 +116,8 @@ for (const [id, placement] of Object.entries(placements)) {
     ];
 
     if (id === 'u140') {
-      translation[0] = 0 + (node.translation[0] - base.x) * 0.65;
-      translation[2] = -23 + (node.translation[2] + base.z) * 0.65;
+      translation[0] = -(node.translation[0] - base.x) * 0.65;
+      translation[2] = -23 - (node.translation[2] + base.z) * 0.65;
     }
 
     const scale = node.scale.map(
@@ -115,11 +126,11 @@ for (const [id, placement] of Object.entries(placements)) {
     );
 
     if (node.sourcePath.includes('items_mm_altarMural_egyptPro')) {
-      translation.splice(0, 3, 57, 2.5, -29);
+      translation.splice(0, 3, 57, 2.5, -29 - serviceShiftZ);
     }
 
     if (id === 'u11') {
-      translation.splice(0, 3, 40, 2.5, -20);
+      translation.splice(0, 3, 40, 2.5, -20 - serviceShiftZ);
       scale.splice(0, 3, 1, 1, 1);
     }
 
@@ -139,10 +150,11 @@ for (const [id, placement] of Object.entries(placements)) {
       extras,
       sourceIndex: nativeNodes.length,
       translation,
+      rotation,
       scale,
     });
 
-    sceneNodes.push({ ...descriptor, name: sourcePath, extras, translation, scale });
+    sceneNodes.push({ ...descriptor, name: sourcePath, extras, translation, rotation, scale });
   }
 
   slots[id] = relocate(originalSlots[id], base, placement);
@@ -166,16 +178,52 @@ loom.stock = 2;
 loom.inputs = { cotton: 0 };
 loom.usePoint = { x: 27, y: 3, z: 15 };
 loom.outputPoint = { ...loom.usePoint };
-loom.inputPoint = { x: -5, y: 3, z: 23 };
+// 用户指定左侧木箱投棉；站位留在箱前，避免角色走进机器或贴住左墙。
+loom.inputPoint = { x: -4.5, y: 3, z: 17 };
 loom.navigationAccessPoints = [loom.usePoint, loom.inputPoint];
 
 loom.navigationObstacles = [
-  { id: 'loom-spindle', x1: -8, x2: 5, z1: 19, z2: 27 },
+  { id: 'loom-spindle', x1: -5, x2: 8, z1: 19, z2: 27 },
   { id: 'loom-frames', x1: 9, x2: 25, z1: 12, z2: 29 },
 ];
 
 interactions.u140.output = [area('loom-output', 'cloth', 27, 15, 4, 7)];
-interactions.u140.input = [area('loom-input', 'cotton', -5, 23)];
+interactions.u140.input = [area('loom-input', 'cotton', -4.5, 17)];
+
+// 原料槽跟随主机绕自身原点反转和缩放，右侧四架布框及其成品槽保持原布局。
+const originalLoom = original.stations.find(
+  /** 原槽坐标使用来源设施原点，不能混入新关设施逻辑中心的十单位偏移。 */
+  (station) => station.id === 'u140',
+);
+
+slots.u140.inputGroups = originalSlots.u140.inputGroups.map(
+  /** 每组原料独立保留商品标识，只变换实际摆放姿态。 */
+  (group) => ({
+    ...group,
+    slots: group.slots.map(
+      /** 原料模型与主机统一0.65比例，并将世界坐标写回资源槽。 */
+      (slot) => {
+        // 原料落到左侧木箱，不再堆到右侧料斗；成品仍从四架木框旁领取。
+        const x = (slot.x - originalLoom.x) * 0.65;
+        const y = slot.y * 0.65;
+        const z = 23 - (slot.z - originalLoom.z) * 0.65;
+
+        return {
+          ...slot,
+          x,
+          y,
+          z,
+          position: [x, y, -z],
+          rotation: reverseLoomRotation(slot.rotation),
+          scale: (slot.scale || [1, 1, 1]).map(
+            /** 货物大小与缩小后的原机料斗一致，不改变库存实际数量。 */
+            (value) => value * 0.65,
+          ),
+        };
+      },
+    ),
+  }),
+);
 
 const supply = stations.find(
   /** 祭台左前方独立布卷输入，不使用顾客货架购物。 */ (item) => item.id === 'u11',
@@ -185,23 +233,26 @@ supply.name = '祭台布卷供应';
 supply.capacity = 9999;
 supply.stock = 0;
 supply.platformHeight = 2.5;
-supply.usePoint = { x: 40, y: 2.5, z: 14.5 };
+supply.usePoint = { x: 40, y: 2.5, z: 14.5 + serviceShiftZ };
 supply.inputPoint = { ...supply.usePoint };
-supply.navigationObstacles = [{ id: 'video-supply', x1: 37.9, x2: 42.1, z1: 16.4, z2: 23.6 }];
 
-supply.shelfServiceEdge = [
-  { x: 37.9, z: 16.4 },
-  { x: 42.1, z: 16.4 },
+supply.navigationObstacles = [
+  { id: 'video-supply', x1: 37.9, x2: 42.1, z1: 16.4 + serviceShiftZ, z2: 23.6 + serviceShiftZ },
 ];
 
-interactions.u11.input = [area('supply-input', 'cloth', 40, 14.5, 4, 3)];
+supply.shelfServiceEdge = [
+  { x: 37.9, z: 16.4 + serviceShiftZ },
+  { x: 42.1, z: 16.4 + serviceShiftZ },
+];
+
+interactions.u11.input = [area('supply-input', 'cloth', 40, 14.5 + serviceShiftZ, 4, 3)];
 
 // 纱布按低长桌上的两列三行逐层堆起，槽位随作者节点保存，不再使用高立式货架槽。
 slots.u11.inputSlots = Array.from(
   { length: 96 },
   /** 每层六卷，先铺台面再叠高；真实库存超出可见层仍完整记账。 */ (_, index) => {
     const x = 39.25 + (index % 2) * 1.5;
-    const z = 17.7 + Math.floor((index % 6) / 2) * 1.55;
+    const z = 17.7 + serviceShiftZ + Math.floor((index % 6) / 2) * 1.55;
     const y = 4.8 + Math.floor(index / 6) * 1.05;
 
     return { x, y, z, position: [x, y, -z], rotation: [0, 0, 0, 1], scale: [1, 1, 1] };
@@ -217,10 +268,17 @@ const altar = stations.find(
 
 altar.name = '木乃伊祭祀台';
 altar.platformHeight = 2.5;
-altar.usePoint = { x: 47, y: 2.5, z: 14 };
+altar.usePoint = { x: 47, y: 2.5, z: 14 + serviceShiftZ };
 altar.staffPoint = { ...altar.usePoint };
-altar.cashPoint = { x: 60, y: 2.5, z: 14.5 };
-altar.navigationObstacles = [{ id: 'video-altar-table', x1: 46, x2: 56, z1: 18, z2: 25 }];
+altar.cashPoint = { x: 60, y: 2.5, z: 14.5 + serviceShiftZ };
+altar.cashApproachPoint = { x: 60, y: 0, z: 8 + serviceShiftZ };
+// 叠放步长是方向向量，不继承旧设施位置的平移。
+altar.cashStackStep = { x: 0, y: 0.18, z: 0 };
+
+altar.navigationObstacles = [
+  { id: 'video-altar-table', x1: 46, x2: 56, z1: 18 + serviceShiftZ, z2: 25 + serviceShiftZ },
+];
+
 altar.queueSlots = [];
 
 altar.cashOutputSlots = Array.from(
@@ -229,12 +287,19 @@ altar.cashOutputSlots = Array.from(
     id: 'video-cash-' + index,
     x: 57 + (index % 4) * 1.1,
     y: 2.8,
-    z: 13.5 + Math.floor(index / 4),
+    z: 13.5 + serviceShiftZ + Math.floor(index / 4),
   }),
 );
 
-interactions.u145.service = [area('altar-service', 'cash', 47, 14, 4, 4)];
-interactions.u145.cash = [area('altar-cash', 'cash', 59, 14.5, 6, 4)];
+interactions.u145.service = [area('altar-service', 'cash', 47, 14 + serviceShiftZ, 4, 4)];
+
+interactions.u145.cash = [
+  area('altar-cash', 'cash', 59, 14.5 + serviceShiftZ, 6, 4),
+  {
+    ...area('altar-cash-ground', 'cash', 60.5, 8 + serviceShiftZ, 10, 5),
+    contactHeight: 0,
+  },
+];
 
 const stages = [
   {
@@ -242,7 +307,7 @@ const stages = [
     name: '祭祀台（已建）',
     cost: 0,
     x: 47,
-    z: 12,
+    z: 12 + serviceShiftZ,
     stations: ['u145'],
     requires: [],
   },
@@ -260,7 +325,7 @@ const stages = [
     name: '布卷供应（已建）',
     cost: 0,
     x: 40,
-    z: 9,
+    z: 9 + serviceShiftZ,
     stations: ['u11'],
     requires: [],
   },
@@ -268,9 +333,10 @@ const stages = [
   {
     id: 'video-expansion',
     name: '向西扩展院落',
-    cost: 50,
+    cost: laterUnlockCosts.westExpansion,
     x: -2,
-    z: -2,
+    y: 0.1,
+    z: 5,
     stations: [],
     requires: ['job:worker-3'],
   },
@@ -282,9 +348,9 @@ const jobs = [
     name: '祭祀台员工',
     role: 'cashier',
     cost: 20,
-    x: 44.5,
-    y: 2.5,
-    z: 26.5,
+    x: 69,
+    y: 0,
+    z: 6.5,
     spawnPoint: { x: 47, z: 7 },
     requires: ['build-142'],
     visualRole: 'worker2',
@@ -294,7 +360,7 @@ const jobs = [
     id: 'cotton-mower',
     name: '棉田工',
     role: 'mower',
-    cost: 20,
+    cost: laterUnlockCosts.cottonMower,
     x: 36,
     z: -7,
     spawnPoint: { x: 36, z: -10 },
@@ -308,7 +374,7 @@ const jobs = [
     id: 'worker-3',
     name: '布卷运输员',
     role: 'shelf',
-    cost: 20,
+    cost: laterUnlockCosts.clothTransporter,
     x: 17,
     z: 8,
     spawnPoint: { x: 18, z: 5 },
@@ -331,15 +397,22 @@ const definition = {
   jobs,
   stations,
   walkableSurfaces: [
-    { id: 'ritual-platform', x1: 36, x2: 66, z1: 11, z2: 31, height: 2.5 },
+    {
+      id: 'ritual-platform',
+      x1: 36,
+      x2: 66,
+      z1: 11 + serviceShiftZ,
+      z2: 31 + serviceShiftZ,
+      height: 2.5,
+    },
     ...Array.from(
       { length: 4 },
       /** 每阶的真实范围和台面高度与Creator初建保持一致，后续以作者组件覆盖。 */ (_, index) => ({
         id: 'ritual-step-' + index,
         x1: 42.25,
         x2: 51.75,
-        z1: 3 + index * 2,
-        z2: 5 + index * 2,
+        z1: 3 + serviceShiftZ + index * 2,
+        z2: 5 + serviceShiftZ + index * 2,
         height: (index + 1) * 0.625,
       }),
     ),
@@ -361,8 +434,8 @@ const definition = {
   },
   navigation: { bounds: { minX: -77, maxX: 77, minZ: -42, maxZ: 42 }, obstacles: [] },
   camera: {
-    offset: { x: 0, y: 80, z: 100 },
-    orthoHeight: 26,
+    offset: { x: 77.379997, y: 253.929993, z: 310.619995 },
+    orthoHeight: 35,
     overviewBounds: { minX: -117, maxX: 117, minZ: -58, maxZ: 60, minY: 0, maxY: 28 },
   },
   completionStageId: 'video-expansion',
@@ -383,18 +456,19 @@ const definition = {
     supplyStationId: 'u11',
     product: 'cloth',
     materialPerService: 1,
+    cashCapacity: 300,
     reward: 20,
     firstReward: 20,
-    firstWrapSeconds: 6,
+    firstWrapSeconds: 1.2,
     loadSeconds: 0.65,
     wrapSeconds: 2.5,
     outputSeconds: 0.45,
     transportSeconds: 1.6,
     serviceRadius: 4.5,
-    inboundPoint: { x: 52, y: 1, z: 34 },
-    tablePoint: { x: 51, y: 4.8, z: 22 },
+    inboundPoint: { x: 52, y: 1, z: 34 + serviceShiftZ },
+    tablePoint: { x: 51, y: 4.8, z: 22 + serviceShiftZ },
     route: [
-      { x: 51, y: 4.8, z: 22 },
+      { x: 51, y: 4.8, z: 22 + serviceShiftZ },
       { x: 61, y: 3, z: 22 },
       { x: 66, y: 3, z: 18 },
       { x: 76, y: 3, z: 14 },

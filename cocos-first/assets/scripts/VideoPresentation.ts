@@ -21,13 +21,16 @@ export function usesVideoPresentation(datasetRoot?: string): boolean {
   return datasetRoot === VIDEO_DATASET_ROOT;
 }
 
-/** 仅压薄本视频关的硬币副本，使后背0.23层距能读出独立币片而非实心黄柱。 */
+/** 视频金币仅跳起短弧，世界Y不继承旧纸钞八单位高抛或地贴缩放。 */
+export const VIDEO_COIN_JUMP_HEIGHT = 0.8;
+
+/** 放大本视频关币面并保留薄片厚度，后背0.23层距仍能读出独立金币。 */
 export function videoCoinGeometry<T extends { positions: number[] }>(source: T): T {
   return {
     ...source,
     positions: source.positions.map(
-      /** 只复制并压缩Y厚度，原1201缓存中的硬币顶点保持逐字节不变。 */
-      (value, index) => (index % 3 === 1 ? value * 0.52 : value),
+      /** 只复制后压薄Y并放大XZ币面，原1201缓存中的硬币顶点保持逐字节不变。 */
+      (value, index) => value * (index % 3 === 1 ? 0.52 : 1.25),
     ),
   };
 }

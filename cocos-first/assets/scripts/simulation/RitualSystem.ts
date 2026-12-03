@@ -9,6 +9,8 @@ export interface RitualDefinition {
   materialPerService?: number;
   reward: number;
   firstReward?: number;
+  /** 仅显式配置的祭台限制未领取落地金币；钱包和其它设施收益不占此容量。 */
+  cashCapacity?: number;
   /** 开场对象已在台上时首单直接包裹，后续仍从待处理堆搬入。 */
   firstBodyLoaded?: boolean;
   loadSeconds?: number;
@@ -25,8 +27,17 @@ export interface RitualDefinition {
 
 export type RitualPhase = 'idle' | 'load-body' | 'wrapping' | 'coffin-output' | 'transport';
 
-/** 拒绝无穷、零或负的独立加工时长，避免配置错误造成瞬间跳阶段或永久停滞。 */
+/** 校验加工时长及完整单次收益容量，避免非法配置造成瞬间跳阶段、吞料或永久停滞。 */
 export function validateRitualDefinition(definition: RitualDefinition): void {
+  if (
+    definition.cashCapacity !== undefined &&
+    (!Number.isSafeInteger(definition.cashCapacity) ||
+      definition.cashCapacity <= 0 ||
+      definition.cashCapacity <
+        Math.max(definition.reward, definition.firstReward ?? definition.reward))
+  )
+    throw new Error('祭祀台 cashCapacity 必须为能容纳单次收益的有限正整数');
+
   for (const key of [
     'loadSeconds',
     'wrapSeconds',
@@ -55,6 +66,8 @@ export interface RitualState {
   coffinProgress: number;
   queuedBodies: number;
   startedAt: number;
+  /** 供纯表现读取的配置镜像；真实容量仍由当前关卡定义决定，读旧档时重新同步。 */
+  cashCapacity?: number;
 }
 
 /** 消耗真实布料完成祭祀处理，再沿保存的通道送走棺材并留下可领取收益。 */
@@ -94,7 +107,46 @@ export class RitualSystem {
       } satisfies RitualState;
     }
 
+    if (this.definition.cashCapacity !== undefined)
+      this.game.state.ritual.cashCapacity = this.definition.cashCapacity;
+    else delete this.game.state.ritual.cashCapacity;
+
     return this.game.state.ritual;
+  }
+
+  /** 仅累计当前祭台已落地且未领取的实际金额，不将玩家钱包或其它柜台算进MAX。 */
+  get pendingCash(): number {
+    return this.game.state.cashPickups.reduce(
+      /** 旧档即使单枚有不同面额也按真实金额守恒，不能只数可见网格或数组长度。 */
+      (total, coin) =>
+        total + (coin.cashierId === this.definition?.altarStationId ? coin.value : 0),
+      0,
+    );
+  }
+
+  /** 本单使用首单或常规收益，容量预检和正式发币共用同一选择，避免边界扣料不出钱。 */
+  private rewardAmount(state: RitualState): number {
+    const definition = this.definition!;
+
+    return state.completed === 0
+      ? (definition.firstReward ?? definition.reward)
+      : definition.reward;
+  }
+
+  /** 开单和旧档恢复都要求完整一单空间，既不截短收益也不提前扣掉下一单布。 */
+  private hasCashSpace(state: RitualState): boolean {
+    const capacity = this.definition?.cashCapacity;
+
+    return (
+      capacity === undefined || this.pendingCash + Math.floor(this.rewardAmount(state)) <= capacity
+    );
+  }
+
+  /** 提供只读暂停状态，MAX表现与验收可观察真实经营门槛而无需复制扣料规则。 */
+  get cashBlocked(): boolean {
+    const state = this.state;
+
+    return !!state && !this.hasCashSpace(state);
   }
 
   /** 员工必须实际抵达祭台工作点；玩家锁控期间不能开启新的手动服务。 */
@@ -133,7 +185,7 @@ export class RitualSystem {
     const amount = definition.materialPerService ?? 1;
     const operator = this.operator(altar, playerControlsLocked);
 
-    if (!operator || !supply?.active || supply.stock < amount) return;
+    if (!operator || !supply?.active || supply.stock < amount || !this.hasCashSpace(state)) return;
 
     supply.stock -= amount;
     const firstBodyLoaded = state.sequence === 0 && definition.firstBodyLoaded !== false;
@@ -168,8 +220,7 @@ export class RitualSystem {
 
     const definition = this.definition!;
 
-    const amount =
-      state.completed === 0 ? (definition.firstReward ?? definition.reward) : definition.reward;
+    const amount = this.rewardAmount(state);
 
     state.rewardCreated = true;
     state.completed++;
@@ -216,8 +267,6 @@ export class RitualSystem {
       return;
     }
 
-    state.timer += Math.max(0, dt);
-
     const duration =
       state.phase === 'load-body'
         ? (definition.loadSeconds ?? 0.65)
@@ -229,6 +278,23 @@ export class RitualSystem {
             ? (definition.outputSeconds ?? 0.45)
             : (definition.transportSeconds ?? 1.6);
 
+    if (!state.rewardCreated && !this.hasCashSpace(state)) {
+      state.timer = Math.min(duration, state.timer + Math.max(0, dt));
+      altar.progress = Math.min(1, state.timer / Math.max(0.001, duration));
+
+      if (worker && state.timer >= duration) worker.working = false;
+
+      return;
+    }
+
+    // 旧档若已进入运输却没有收益标志，补发一次后仍保留一段完整可见运送。
+    if (state.phase === 'transport' && !state.rewardCreated) {
+      this.reward(state, altar);
+      state.timer = 0;
+      state.coffinProgress = 0;
+    }
+
+    state.timer += Math.max(0, dt);
     const progress = Math.min(1, state.timer / Math.max(0.001, duration));
 
     altar.progress = progress;

@@ -1098,6 +1098,16 @@ export const HUD_CSS = `
     font-size: 21px;
   }
 }
+#mm-hud.mm-video-economy .mm-bill {
+  width: 44px;
+  height: 42px;
+}
+@media (max-width: 500px) {
+  #mm-hud.mm-video-economy .mm-bill {
+    width: 36px;
+    height: 36px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   #mm-hud * {
     transition: none !important;

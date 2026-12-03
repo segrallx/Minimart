@@ -1,5 +1,6 @@
 import { Vec3 } from 'cc';
 import { usesVideoPresentation, VIDEO_COIN_ICON } from '../VideoPresentation';
+import { videoInteractionHints, videoOpeningGuide } from '../InteractionCuePresentation';
 import type { Camera } from 'cc';
 import { createCustomerBubble, syncCustomerBubble } from './CustomerBubblePresentation';
 
@@ -251,6 +252,19 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     }
   }
 
+  const openingGuide = videoOpeningGuide(
+    state,
+    host.simulation.levelDefinition?.datasetRoot,
+    host.simulation.unlocks,
+  );
+
+  if (openingGuide) {
+    labels.push(openingGuide);
+    next = openingGuide;
+  }
+
+  labels.push(...videoInteractionHints(state, host.simulation.levelDefinition?.datasetRoot));
+
   for (const task of host.simulation.deliveryTasks || []) {
     if (!task.available && !task.complete) continue;
 
@@ -414,6 +428,17 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         entry.el.style.fontWeight = '800';
         entry.tail.hidden = true;
         entry.bar.style.width = '100%';
+      } else if (label.kind === 'interaction-cue') {
+        entry.el.dataset.kind = 'interaction-cue';
+        entry.el.style.background = '#fff5d7f2';
+        entry.el.style.color = '#3b2e18';
+        entry.el.style.border = '1.5px solid #ac8541';
+        entry.el.style.webkitTextStroke = '0';
+        entry.el.style.fontWeight = '800';
+        entry.icon.style.width = label.product === 'cash' ? '33px' : '23px';
+        entry.icon.style.height = label.product === 'cash' ? '33px' : '23px';
+        entry.tail.hidden = true;
+        entry.bar.hidden = true;
       } else if (label.kind === 'input') {
         entry.el.style.background = '#30342c90';
         entry.tail.hidden = true;
@@ -451,19 +476,21 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       }
     }
 
-    const src = label.build
-      ? usesVideoPresentation(host.simulation.levelDefinition?.datasetRoot)
-        ? VIDEO_COIN_ICON
-        : host.cashIcon
-      : label.queue
-        ? host.uiIcons.checkout
-        : label.angry
-          ? host.uiIcons.angry
-          : label.exit
-            ? label.neutral
-              ? host.uiIcons.neutral
-              : host.uiIcons.smile || host.uiIcons.happy
-            : host.uiIcons[label.product] || '';
+    const src =
+      label.icon ||
+      (label.build
+        ? usesVideoPresentation(host.simulation.levelDefinition?.datasetRoot)
+          ? VIDEO_COIN_ICON
+          : host.cashIcon
+        : label.queue
+          ? host.uiIcons.checkout
+          : label.angry
+            ? host.uiIcons.angry
+            : label.exit
+              ? label.neutral
+                ? host.uiIcons.neutral
+                : host.uiIcons.smile || host.uiIcons.happy
+              : host.uiIcons[label.product] || '');
 
     if (entry.src !== src && label.kind !== 'max') {
       entry.icon.src = src || '';
