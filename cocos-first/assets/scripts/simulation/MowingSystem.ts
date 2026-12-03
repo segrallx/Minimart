@@ -1,11 +1,11 @@
 import type { SimulationContext } from './SimulationTypes.ts';
 
-/** 仅对声明自动送料的作物启用挥割，命中后原子转移，不占角色背包。 */
+/** 显式作物挥割共享命中规则，各关可选自动送料或真实入包后搬运投料。 */
 export class MowingSystem {
   /** 与原经营状态共享库存及事件，动画不另行提交物品。 */
   readonly game: SimulationContext;
 
-  /** 只连接当前关卡模拟实例，旧关卡未声明自动送料时不改变行为。 */
+  /** 只连接当前关卡实例，未声明挥割模式的旧作物仍沿用原采集。 */
   constructor(game: SimulationContext) {
     this.game = game;
   }
@@ -49,7 +49,11 @@ export class MowingSystem {
 
   /** 开始完整挥镰刀周期，库存等到刀刃命中时才扣除。 */
   start(actor: any, station: any): void {
-    if (actor.mowing || !station.stock || !this.targets(station).length) return;
+    const room = station.mowToInventory
+      ? this.game._hasCapacity(actor)
+      : this.targets(station).length > 0;
+
+    if (actor.mowing || !station.stock || !room) return;
 
     const patch = this.patch(actor, station);
 
@@ -71,7 +75,7 @@ export class MowingSystem {
     };
   }
 
-  /** 离田取消未命中的挥割；命中时选下一台可用机器并只发一次飞料。 */
+  /** 离田取消未命中的挥割；命中按本关选择进入背包或均分机器，不重复记账。 */
   update(actor: any, contact: (station: any) => boolean): void {
     const swing = actor.mowing;
 
@@ -98,17 +102,37 @@ export class MowingSystem {
       for (const patch of patches) {
         const targets = this.targets(station);
 
-        if (station.stock <= 0 || !targets.length) break;
+        if (
+          station.stock <= 0 ||
+          (station.mowToInventory ? !game._hasCapacity(actor) : !targets.length)
+        )
+          break;
 
         if (patch) patch.readyAt = now + (station.mowRegrowSeconds || 6);
+
+        station.stock--;
+        game.state.stats.harvested++;
+
+        if (station.mowToInventory) {
+          actor.inventory.push(station.product);
+
+          game._emit('pickup', '挥割棉花 · 背起原料', {
+            product: station.product,
+            from: station,
+            to: actor,
+            patchId: patch?.id,
+            cropPoint: patch ? { x: patch.x, z: patch.z } : null,
+            mowing: true,
+          });
+
+          continue;
+        }
 
         const cursor = station.autoFeedCursor || 0,
           target = targets[cursor % targets.length];
 
         station.autoFeedCursor = cursor + 1;
-        station.stock--;
         target.inputs[station.product] = (target.inputs[station.product] || 0) + 1;
-        game.state.stats.harvested++;
 
         game._emit('mow-transfer', '割下棉花 · 自动送料', {
           product: station.product,

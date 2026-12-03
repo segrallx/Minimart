@@ -1,0 +1,445 @@
+// 从1201复用模型与商品资源，独立重排视频露天院落；地图通过Creator作者场景交付。
+import fs from 'node:fs/promises';
+
+const assets = new URL('../cocos-first/assets/', import.meta.url);
+const source = new URL('resources/mm/unity-egypt1201/', assets);
+const target = new URL('resources/mm/unity-egypt1201-video/', assets);
+const original = JSON.parse(await fs.readFile(new URL('level-definition.json', source), 'utf8'));
+const originalScene = JSON.parse(await fs.readFile(new URL('scene.json', source), 'utf8'));
+
+const originalMap = JSON.parse(
+  await fs.readFile(new URL('editor-models-unity1201/mesh-map.json', assets), 'utf8'),
+);
+
+const originalSlots = JSON.parse(
+  await fs.readFile(new URL('interaction-slots.json', source), 'utf8'),
+);
+
+const datasetRoot = 'mm/unity-egypt1201-video';
+
+const placements = {
+  u142: { x: 31, z: -25, scale: 1.8 },
+  u140: { x: 10, z: 20, scale: 1 },
+  u11: { x: 40, z: 17, scale: 1 },
+  u145: { x: 51, z: 22, scale: 1.1 },
+};
+
+/** 源设施局部距离整体换算，库存槽、作物片、碰撞与模型使用相同标定。 */
+function relocate(value, from, to) {
+  if (Array.isArray(value))
+    return value.map(
+      /** 数组中的点位独立换算；旋转等纯数字数组原样保留。 */ (item) => relocate(item, from, to),
+    );
+
+  if (!value || typeof value !== 'object') return value;
+
+  const result = Object.fromEntries(
+    Object.entries(value).map(
+      /** 递归保留未知来源字段，坐标型字段在下面统一覆盖。 */ ([key, item]) => [
+        key,
+        relocate(item, from, to),
+      ],
+    ),
+  );
+
+  const scale = to.scale || 1;
+
+  if (Number.isFinite(value.x) && Number.isFinite(value.z)) {
+    result.x = to.x + (value.x - from.x) * scale;
+    result.z = to.z + (value.z - from.z) * scale;
+
+    if (value.position) result.position = [result.x, value.y || 0, -result.z];
+  }
+
+  if (Number.isFinite(value.x1)) {
+    result.x1 = to.x + (value.x1 - from.x) * scale;
+    result.x2 = to.x + (value.x2 - from.x) * scale;
+    result.z1 = to.z + (value.z1 - from.z) * scale;
+    result.z2 = to.z + (value.z2 - from.z) * scale;
+  }
+
+  return result;
+}
+
+/** 新服务点用清晰的矩形原生触发范围，之后可在Creator逐顶点修改。 */
+function area(id, product, x, z, width = 4, depth = 4) {
+  return {
+    contactId: 'video:' + id,
+    product,
+    corners: [
+      { x: x - width / 2, y: 0, z: z - depth / 2 },
+      { x: x + width / 2, y: 0, z: z - depth / 2 },
+      { x: x + width / 2, y: 0, z: z + depth / 2 },
+      { x: x - width / 2, y: 0, z: z + depth / 2 },
+    ],
+  };
+}
+
+const stations = [],
+  slots = {},
+  interactions = {},
+  nativeNodes = [],
+  sceneNodes = [];
+
+for (const [id, placement] of Object.entries(placements)) {
+  const base = original.stations.find(
+    /** 稳定设施ID保证仍共享原1201生产引擎及模型索引。 */ (item) => item.id === id,
+  );
+
+  const station = relocate(base, base, placement);
+
+  const sourceNodes = originalMap.nodes.filter(
+    /** 场景仅保留视频需要的原设施，原双柜台/其它产品链不混入新地图。 */ (node) =>
+      id === 'u11'
+        ? node.sourcePath.includes('items_mm_altar01_desk01_egyptPro')
+        : node.facilityId === id && !node.sourcePath.includes('items_mm_altar01_desk01_egyptPro'),
+  );
+
+  for (const node of sourceNodes) {
+    const descriptor = originalScene.nodes[node.sourceIndex];
+
+    const translation = [
+      placement.x + (node.translation[0] - base.x) * placement.scale,
+      node.translation[1],
+      -placement.z + (node.translation[2] + base.z) * placement.scale,
+    ];
+
+    if (id === 'u140') {
+      translation[0] = 0 + (node.translation[0] - base.x) * 0.65;
+      translation[2] = -23 + (node.translation[2] + base.z) * 0.65;
+    }
+
+    const scale = node.scale.map(
+      /** 水平尺寸按设施占位标定，保持原资源垂直身高。 */ (value, index) =>
+        value * (id === 'u140' ? 0.65 : index === 1 ? 1 : placement.scale),
+    );
+
+    if (node.sourcePath.includes('items_mm_altarMural_egyptPro')) {
+      translation.splice(0, 3, 57, 2.5, -29);
+    }
+
+    if (id === 'u11') {
+      translation.splice(0, 3, 40, 2.5, -20);
+      scale.splice(0, 3, 1, 1, 1);
+    }
+
+    const sourcePath = id === 'u11' ? 'Video1201/u11/纱布低长桌' : node.sourcePath;
+
+    const extras = {
+      ...node.extras,
+      facilityId: id,
+      sourceRoot: id === 'u11' ? 'Video1201/u11' : node.sourceRoot,
+    };
+
+    nativeNodes.push({
+      ...node,
+      sourcePath,
+      sourceRoot: extras.sourceRoot,
+      facilityId: id,
+      extras,
+      sourceIndex: nativeNodes.length,
+      translation,
+      scale,
+    });
+
+    sceneNodes.push({ ...descriptor, name: sourcePath, extras, translation, scale });
+  }
+
+  slots[id] = relocate(originalSlots[id], base, placement);
+  interactions[id] = relocate(original.interactionAreas[id], base, placement);
+  interactions[id].dataset = datasetRoot;
+  station.navigationAccessPoints = [];
+  stations.push(station);
+}
+
+const field = stations.find(
+  /** 仅首棉田参与首分钟，另两块田是未来布局占位。 */ (item) => item.id === 'u142',
+);
+
+// 用户最新要求覆盖旧自动飞棉方案：挥割进入大背包，必须搬到入口逐件投料。
+field.mowToInventory = true;
+delete field.autoFeedTargets;
+field.mowReach = 7;
+const loom = stations.find(/** 开局有限布卷只有此机提供。 */ (item) => item.id === 'u140');
+
+loom.stock = 2;
+loom.inputs = { cotton: 0 };
+loom.usePoint = { x: 27, y: 3, z: 15 };
+loom.outputPoint = { ...loom.usePoint };
+loom.inputPoint = { x: -5, y: 3, z: 23 };
+loom.navigationAccessPoints = [loom.usePoint, loom.inputPoint];
+
+loom.navigationObstacles = [
+  { id: 'loom-spindle', x1: -8, x2: 5, z1: 19, z2: 27 },
+  { id: 'loom-frames', x1: 9, x2: 25, z1: 12, z2: 29 },
+];
+
+interactions.u140.output = [area('loom-output', 'cloth', 27, 15, 4, 7)];
+interactions.u140.input = [area('loom-input', 'cotton', -5, 23)];
+
+const supply = stations.find(
+  /** 祭台左前方独立布卷输入，不使用顾客货架购物。 */ (item) => item.id === 'u11',
+);
+
+supply.name = '祭台布卷供应';
+supply.capacity = 9999;
+supply.stock = 0;
+supply.platformHeight = 2.5;
+supply.usePoint = { x: 40, y: 2.5, z: 14.5 };
+supply.inputPoint = { ...supply.usePoint };
+supply.navigationObstacles = [{ id: 'video-supply', x1: 37.9, x2: 42.1, z1: 16.4, z2: 23.6 }];
+
+supply.shelfServiceEdge = [
+  { x: 37.9, z: 16.4 },
+  { x: 42.1, z: 16.4 },
+];
+
+interactions.u11.input = [area('supply-input', 'cloth', 40, 14.5, 4, 3)];
+
+// 纱布按低长桌上的两列三行逐层堆起，槽位随作者节点保存，不再使用高立式货架槽。
+slots.u11.inputSlots = Array.from(
+  { length: 96 },
+  /** 每层六卷，先铺台面再叠高；真实库存超出可见层仍完整记账。 */ (_, index) => {
+    const x = 39.25 + (index % 2) * 1.5;
+    const z = 17.7 + Math.floor((index % 6) / 2) * 1.55;
+    const y = 4.8 + Math.floor(index / 6) * 1.05;
+
+    return { x, y, z, position: [x, y, -z], rotation: [0, 0, 0, 1], scale: [1, 1, 1] };
+  },
+);
+
+supply.inputSlots = slots.u11.inputSlots;
+loom.outputSlots = slots.u140.outputSlots;
+
+const altar = stations.find(
+  /** 服务工作位、金币领取与东侧出棺分开，避免互相遮挡。 */ (item) => item.id === 'u145',
+);
+
+altar.name = '木乃伊祭祀台';
+altar.platformHeight = 2.5;
+altar.usePoint = { x: 47, y: 2.5, z: 14 };
+altar.staffPoint = { ...altar.usePoint };
+altar.cashPoint = { x: 60, y: 2.5, z: 14.5 };
+altar.navigationObstacles = [{ id: 'video-altar-table', x1: 46, x2: 56, z1: 18, z2: 25 }];
+altar.queueSlots = [];
+
+altar.cashOutputSlots = Array.from(
+  { length: 12 },
+  /** 金币按4列3行堆在平台右前，不混入布卷供应。 */ (_, index) => ({
+    id: 'video-cash-' + index,
+    x: 57 + (index % 4) * 1.1,
+    y: 2.8,
+    z: 13.5 + Math.floor(index / 4),
+  }),
+);
+
+interactions.u145.service = [area('altar-service', 'cash', 47, 14, 4, 4)];
+interactions.u145.cash = [area('altar-cash', 'cash', 59, 14.5, 6, 4)];
+
+const stages = [
+  {
+    id: 'build-145',
+    name: '祭祀台（已建）',
+    cost: 0,
+    x: 47,
+    z: 12,
+    stations: ['u145'],
+    requires: [],
+  },
+  {
+    id: 'build-140',
+    name: '织布区（已建）',
+    cost: 0,
+    x: 10,
+    z: 10,
+    stations: ['u140'],
+    requires: [],
+  },
+  {
+    id: 'build-11',
+    name: '布卷供应（已建）',
+    cost: 0,
+    x: 40,
+    z: 9,
+    stations: ['u11'],
+    requires: [],
+  },
+  { id: 'build-142', name: '开垦棉田', cost: 20, x: 31, z: -8, stations: ['u142'], requires: [] },
+  {
+    id: 'video-expansion',
+    name: '向西扩展院落',
+    cost: 50,
+    x: -2,
+    z: -2,
+    stations: [],
+    requires: ['job:worker-3'],
+  },
+];
+
+const jobs = [
+  {
+    id: 'worker-4',
+    name: '祭祀台员工',
+    role: 'cashier',
+    cost: 20,
+    x: 44.5,
+    y: 2.5,
+    z: 26.5,
+    spawnPoint: { x: 47, z: 7 },
+    requires: ['build-142'],
+    visualRole: 'worker2',
+    cashierStationId: 'u145',
+  },
+  {
+    id: 'cotton-mower',
+    name: '棉田工',
+    role: 'mower',
+    cost: 20,
+    x: 36,
+    z: -7,
+    spawnPoint: { x: 36, z: -10 },
+    requires: ['job:worker-4'],
+    visualRole: 'worker1',
+    sourceStations: ['u142'],
+    targetStations: ['u140'],
+    products: ['cotton'],
+  },
+  {
+    id: 'worker-3',
+    name: '布卷运输员',
+    role: 'shelf',
+    cost: 20,
+    x: 17,
+    z: 8,
+    spawnPoint: { x: 18, z: 5 },
+    requires: ['job:cotton-mower'],
+    visualRole: 'worker1',
+    sourceStations: ['u140'],
+    targetStations: ['u11'],
+    products: ['cloth'],
+  },
+];
+
+const definition = {
+  ...original,
+  id: 'unity-minimart-egypt-1201-video',
+  datasetRoot,
+  playerSpawn: { x: 27, z: 2 },
+  initialCash: [],
+  startingMoney: 0,
+  stages,
+  jobs,
+  stations,
+  walkableSurfaces: [
+    { id: 'ritual-platform', x1: 36, x2: 66, z1: 11, z2: 31, height: 2.5 },
+    ...Array.from(
+      { length: 4 },
+      /** 每阶的真实范围和台面高度与Creator初建保持一致，后续以作者组件覆盖。 */ (_, index) => ({
+        id: 'ritual-step-' + index,
+        x1: 42.25,
+        x2: 51.75,
+        z1: 3 + index * 2,
+        z2: 5 + index * 2,
+        height: (index + 1) * 0.625,
+      }),
+    ),
+  ],
+  interactionAreas: interactions,
+  initialUnlockedStages: ['build-145', 'build-140', 'build-11'],
+  customerActivationSlots: [],
+  customerGroups: [],
+  customerSpawns: [{ x: 16, z: 39 }],
+  customerExits: [{ x: 16, z: 39 }],
+  // 原片25.50至26.50秒移动段约每秒一台宽；采用原1201的23.4而非旧10.2慢速。
+  simulation: {
+    ...original.simulation,
+    speed: original.simulation.speed,
+    capacity: 60,
+    cottonCarryCapacity: 30,
+    cottonWorkerBatch: 12,
+    maxCustomers: 0,
+  },
+  navigation: { bounds: { minX: -77, maxX: 77, minZ: -42, maxZ: 42 }, obstacles: [] },
+  camera: {
+    offset: { x: 0, y: 80, z: 100 },
+    orthoHeight: 26,
+    overviewBounds: { minX: -117, maxX: 117, minZ: -58, maxZ: 60, minY: 0, maxY: 28 },
+  },
+  completionStageId: 'video-expansion',
+  continuousOperation: true,
+  completionAllPads: false,
+  upgradeRules: null,
+  progressionPlan: {
+    version: 1,
+    id: 'egypt-video-v1',
+    name: '木乃伊广告独立服务',
+    tasks: [],
+    firstShelf: null,
+    cameraEvents: {},
+    upgradeCue: null,
+  },
+  ritual: {
+    altarStationId: 'u145',
+    supplyStationId: 'u11',
+    product: 'cloth',
+    materialPerService: 1,
+    reward: 20,
+    firstReward: 20,
+    firstWrapSeconds: 6,
+    loadSeconds: 0.65,
+    wrapSeconds: 2.5,
+    outputSeconds: 0.45,
+    transportSeconds: 1.6,
+    serviceRadius: 4.5,
+    inboundPoint: { x: 52, y: 1, z: 34 },
+    tablePoint: { x: 51, y: 4.8, z: 22 },
+    route: [
+      { x: 51, y: 4.8, z: 22 },
+      { x: 61, y: 3, z: 22 },
+      { x: 66, y: 3, z: 18 },
+      { x: 76, y: 3, z: 14 },
+    ],
+  },
+};
+
+await fs.mkdir(target, { recursive: true });
+
+/** 资源基线不写meta；所有UUID由随后Creator导入产生。 */
+async function write(name, value) {
+  await fs.writeFile(new URL(name + '.json', target), JSON.stringify(value, null, 2) + '\n');
+}
+
+await write('level-definition', definition);
+
+await write('scene', {
+  geometryRoot: 'mm/unity-egypt1201',
+  omitGround: true,
+  showCashierZones: false,
+  nodes: sceneNodes,
+});
+
+await write('interaction-slots', slots);
+await write('checkout-anchors', {});
+await write('world-ui-anchors', { inputs: {}, jobs: {}, maxSlots: {} });
+const padDescriptors = {};
+
+for (const item of [...stages, ...jobs]) {
+  const isJob = jobs.includes(item);
+
+  padDescriptors[isJob ? 'job:' + item.id : item.id] = {
+    icon: isJob ? (item.role === 'cashier' ? 'Cashier' : 'Shelver') : 'storeExpansionIcon',
+    title: item.name,
+    shelf: false,
+    hasVisualBlockedGround: false,
+  };
+}
+
+await write('pad-visuals', { visualRoot: 'mm/big-store1', padDescriptors });
+await fs.mkdir(new URL('../temp/egypt-video/', import.meta.url), { recursive: true });
+
+await fs.writeFile(
+  new URL('../temp/egypt-video/native-map.json', import.meta.url),
+  JSON.stringify({ ...originalMap, nodes: nativeNodes, ground: null }),
+);
+
+console.log('已按广告重排独立视频关：北织布、东北祭台、南棉田、向西扩展。');

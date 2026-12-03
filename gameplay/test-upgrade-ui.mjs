@@ -67,8 +67,13 @@ const assets = loadUiModule(new URL('ui/HudAssets.ts', uiRoot)),
 
 assert.equal(
   modules.size,
-  4,
-  'HUD logic, presentation styles, product presentation and generated assets load separately',
+  5,
+  'HUD logic, styles, product presentation, generated assets and video currency rules load separately',
+);
+
+assert(
+  modules.has(new URL('VideoPresentation.ts', uiRoot).href),
+  'HUD currency imports the real scene-isolated presentation rules',
 );
 
 assert(
@@ -111,6 +116,10 @@ assert.equal(assets.HUD_FONT_URL, 'data:font/ttf;base64,' + font.toString('base6
 
 const hud = Object.create(Hud.prototype),
   game = new Game();
+
+// 此夹具跳过DOM构造，补齐构造函数原本设置的旧店独立货币字段。
+hud.cashIcon = assets.HUD_CASH_ICON;
+hud.videoEconomy = false;
 
 Object.defineProperty(game, 'upgrades', {
   get: /** 实时从游戏状态生成升级选项，让界面断言覆盖购买后的等级与价格变化。 */ () =>

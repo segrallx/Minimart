@@ -1,0 +1,40 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: video-vs:vert
+      frag: video-fs:frag
+      rasterizerState: { cullMode: none }
+      depthStencilState: { depthTest: true, depthWrite: true }
+      properties:
+        mainColor: { value: [1, 1, 1, 1], linear: true, editor: { type: color } }
+}%
+
+CCProgram video-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #include <builtin/uniforms/cc-local>
+  in vec3 a_position;
+  in vec3 a_normal;
+  out vec3 v_normal;
+
+  // 将原生盒体与球体法线转换到世界空间，让占位建筑保留可辨认的立面。
+  vec4 vert () {
+    v_normal = normalize(mat3(cc_matWorldIT) * a_normal);
+    return cc_matViewProj * cc_matWorld * vec4(a_position, 1.0);
+  }
+}%
+
+CCProgram video-fs %{
+  precision highp float;
+  #include <legacy/output-standard>
+  in vec3 v_normal;
+  uniform Constants { vec4 mainColor; };
+
+  // 固定阳光方向只提供造型明暗，不依赖场景灯光或改变1201原贴图材质。
+  vec4 frag () {
+    vec3 normal = normalize(v_normal);
+    float light = max(dot(normal, normalize(vec3(-0.38, 0.82, 0.48))), 0.0);
+    vec4 color = vec4(mainColor.rgb * (0.58 + 0.42 * light), mainColor.a);
+    return CCFragOutput(color);
+  }
+}%

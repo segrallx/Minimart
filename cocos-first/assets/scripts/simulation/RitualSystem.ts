@@ -1,0 +1,466 @@
+import type { Actor, Point, SimulationContext, Station, Worker } from './SimulationTypes.ts';
+import { distance } from './SimulationMath.ts';
+
+/** 视频关的服务配置；位置由 Creator 作者节点编译，旧关未声明时不启用。 */
+export interface RitualDefinition {
+  altarStationId: string;
+  supplyStationId: string;
+  product: string;
+  materialPerService?: number;
+  reward: number;
+  firstReward?: number;
+  /** 开场对象已在台上时首单直接包裹，后续仍从待处理堆搬入。 */
+  firstBodyLoaded?: boolean;
+  loadSeconds?: number;
+  wrapSeconds?: number;
+  /** 首单完整包裹可以比后续批次更长；省略时沿用常规加工时长。 */
+  firstWrapSeconds?: number;
+  outputSeconds?: number;
+  transportSeconds?: number;
+  serviceRadius?: number;
+  inboundPoint: Point;
+  tablePoint: Point;
+  route: Point[];
+}
+
+export type RitualPhase = 'idle' | 'load-body' | 'wrapping' | 'coffin-output' | 'transport';
+
+/** 拒绝无穷、零或负的独立加工时长，避免配置错误造成瞬间跳阶段或永久停滞。 */
+export function validateRitualDefinition(definition: RitualDefinition): void {
+  for (const key of [
+    'loadSeconds',
+    'wrapSeconds',
+    'firstWrapSeconds',
+    'outputSeconds',
+    'transportSeconds',
+  ] as const) {
+    const value = definition[key];
+
+    if (value !== undefined && (!Number.isFinite(value) || value <= 0))
+      throw new Error(`祭祀台 ${key} 必须为有限正数`);
+  }
+}
+
+/** 每次服务的扣料、出棺与收益标志随存档保留，恢复中间阶段不会重复提交。 */
+export interface RitualState {
+  phase: RitualPhase;
+  timer: number;
+  completed: number;
+  dispatched: number;
+  sequence: number;
+  serviceId: string | null;
+  operatorId: string | null;
+  materialConsumed: boolean;
+  rewardCreated: boolean;
+  coffinProgress: number;
+  queuedBodies: number;
+  startedAt: number;
+}
+
+/** 消耗真实布料完成祭祀处理，再沿保存的通道送走棺材并留下可领取收益。 */
+export class RitualSystem {
+  readonly game: SimulationContext;
+
+  /** 接入已有经营状态与现金系统，避免另建库存、钱包或时间源。 */
+  constructor(game: SimulationContext) {
+    this.game = game;
+
+    if (this.definition) validateRitualDefinition(this.definition);
+  }
+
+  /** 仅当前关卡显式声明时读取祭祀配置，普通1201继续沿用收银服务。 */
+  get definition(): RitualDefinition | undefined {
+    return (this.game.levelDefinition as { ritual?: RitualDefinition }).ritual;
+  }
+
+  /** 首次进入新局时初始化；读档已有进度时直接续用原状态。 */
+  get state(): RitualState | undefined {
+    if (!this.definition) return undefined;
+
+    if (!this.game.state.ritual) {
+      this.game.state.ritual = {
+        phase: 'idle',
+        timer: 0,
+        completed: 0,
+        dispatched: 0,
+        sequence: 0,
+        serviceId: null,
+        operatorId: null,
+        materialConsumed: false,
+        rewardCreated: false,
+        coffinProgress: 0,
+        queuedBodies: 3,
+        startedAt: this.game.state.time,
+      } satisfies RitualState;
+    }
+
+    return this.game.state.ritual;
+  }
+
+  /** 员工必须实际抵达祭台工作点；玩家锁控期间不能开启新的手动服务。 */
+  private operator(altar: Station, playerControlsLocked: boolean): Actor | undefined {
+    const game = this.game;
+    const workPoint = altar.staffPoint || altar.usePoint;
+
+    const staff = game.state.workers.find(
+      /** 收银岗位在本关承担祭台处理，只接受明确绑定此祭台且已就位的员工。 */
+      (worker) =>
+        worker.role === 'cashier' &&
+        (worker.cashierStationId || worker.jobId) === altar.id &&
+        distance(worker, workPoint) <= 0.35,
+    );
+
+    if (staff) return staff;
+
+    if (playerControlsLocked) return undefined;
+
+    const player = game.state.player;
+    const native = game.playerInteractions.nativeContact(player, altar, 'service');
+
+    if (
+      native === true ||
+      (native === null && distance(player, workPoint) <= (this.definition?.serviceRadius ?? 3))
+    )
+      return player;
+
+    return undefined;
+  }
+
+  /** 开始服务时一次性扣除真实库存，处理期间不要求角色一直驻留。 */
+  private start(state: RitualState, altar: Station, playerControlsLocked: boolean): void {
+    const definition = this.definition!;
+    const supply = this.game.station(definition.supplyStationId);
+    const amount = definition.materialPerService ?? 1;
+    const operator = this.operator(altar, playerControlsLocked);
+
+    if (!operator || !supply?.active || supply.stock < amount) return;
+
+    supply.stock -= amount;
+    const firstBodyLoaded = state.sequence === 0 && definition.firstBodyLoaded !== false;
+
+    state.sequence++;
+    state.serviceId = `ritual-${state.sequence}`;
+    state.phase = firstBodyLoaded ? 'wrapping' : 'load-body';
+    state.timer = 0;
+    state.operatorId = operator.id;
+    state.materialConsumed = true;
+    state.rewardCreated = false;
+    state.coffinProgress = 0;
+    state.queuedBodies = firstBodyLoaded ? 3 : 2;
+    state.startedAt = this.game.state.time;
+    operator.working = true;
+    operator.yaw = Math.atan2(altar.x - operator.x, altar.z - operator.z);
+
+    this.game._emit('ritual-start', '布料送入祭台 · 开始处理', {
+      serviceId: state.serviceId,
+      stationId: altar.id,
+      product: definition.product,
+      amount,
+      from: supply,
+      to: altar,
+      operatorId: operator.id,
+    });
+  }
+
+  /** 出棺时先保存收益已生成标志，再复用落地现金；不将未领取金额提前写入钱包。 */
+  private reward(state: RitualState, altar: Station): void {
+    if (state.rewardCreated) return;
+
+    const definition = this.definition!;
+
+    const amount =
+      state.completed === 0 ? (definition.firstReward ?? definition.reward) : definition.reward;
+
+    state.rewardCreated = true;
+    state.completed++;
+    this.game.state.served++;
+    this.game.state.checkoutRevenue += amount;
+    this.game._spawnCash(amount, altar);
+
+    this.game._emit('ritual-coffin', '包裹完成 · 金棺送往金字塔', {
+      serviceId: state.serviceId,
+      stationId: altar.id,
+      amount,
+      from: definition.tablePoint,
+      to: definition.route[0] || definition.tablePoint,
+    });
+
+    this.game._emit('sale', `祭祀服务 ${amount}`, {
+      serviceId: state.serviceId,
+      stationId: altar.id,
+      amount,
+      from: altar,
+      to: altar,
+    });
+  }
+
+  /** 按真实操作启动，按加工阶段推进；运送结束才释放祭台接收下一对象。 */
+  update(dt: number, playerControlsLocked = false): void {
+    const definition = this.definition;
+    const state = this.state;
+    const altar = definition && this.game.station(definition.altarStationId);
+
+    if (!definition || !state || !altar?.active || this.game.state.paused) return;
+
+    const worker = this.game.state.workers.find(
+      /** 服务员工的工作动画由祭台实际处理状态决定，缺料时保持待命。 */
+      (entry) => entry.id === state.operatorId,
+    );
+
+    if (worker) worker.working = state.phase !== 'idle' && state.phase !== 'transport';
+
+    if (state.phase === 'idle') {
+      altar.progress = 0;
+      this.start(state, altar, playerControlsLocked);
+
+      return;
+    }
+
+    state.timer += Math.max(0, dt);
+
+    const duration =
+      state.phase === 'load-body'
+        ? (definition.loadSeconds ?? 0.65)
+        : state.phase === 'wrapping'
+          ? state.sequence === 1
+            ? (definition.firstWrapSeconds ?? definition.wrapSeconds ?? 1.5)
+            : (definition.wrapSeconds ?? 1.5)
+          : state.phase === 'coffin-output'
+            ? (definition.outputSeconds ?? 0.45)
+            : (definition.transportSeconds ?? 1.6);
+
+    const progress = Math.min(1, state.timer / Math.max(0.001, duration));
+
+    altar.progress = progress;
+
+    if (state.phase === 'transport') state.coffinProgress = progress;
+
+    if (state.timer + 1e-8 < duration) return;
+
+    state.timer = Math.max(0, state.timer - duration);
+
+    if (state.phase === 'load-body') {
+      state.phase = 'wrapping';
+
+      this.game._emit('ritual-wrap', '祭台使用布料完成包裹', {
+        serviceId: state.serviceId,
+        stationId: altar.id,
+      });
+    } else if (state.phase === 'wrapping') {
+      state.phase = 'coffin-output';
+
+      this.game._emit('ritual-output', '祭台产出金棺', {
+        serviceId: state.serviceId,
+        stationId: altar.id,
+      });
+    } else if (state.phase === 'coffin-output') {
+      state.phase = 'transport';
+      this.reward(state, altar);
+    } else {
+      state.dispatched++;
+      state.phase = 'idle';
+      state.timer = 0;
+      state.coffinProgress = 1;
+      state.queuedBodies = 3;
+      altar.progress = 0;
+
+      this.game._emit('ritual-dispatched', '金棺进入金字塔 · 祭台准备下一轮', {
+        serviceId: state.serviceId,
+        stationId: altar.id,
+        from: definition.route[definition.route.length - 1] || definition.tablePoint,
+        dispatched: state.dispatched,
+      });
+    }
+  }
+
+  /** 只在背包达到本关批量或附近成熟片耗尽时启程，逐件投料必须实际到达原生输入区。 */
+  private deliverMowerCotton(worker: Worker, dt: number, fields: Station[]): boolean {
+    const game = this.game;
+
+    const count = worker.inventory.filter(
+      /** 割棉岗位只搬当前棉花，不消费或丢弃意外保留的其他商品。 */
+      (product) => product === 'cotton',
+    ).length;
+
+    if (!count) {
+      worker.mowDeliveryStationId = null;
+
+      return false;
+    }
+
+    const batch = Math.min(worker.capacity || 30, game.config.cottonWorkerBatch ?? 12);
+
+    const ready = fields.some(
+      /** 独立再生片耗尽时先送已有棉花，避免员工背着原料长期空等。 */
+      (field) =>
+        field.cropPatches?.some(
+          /** 使用当前模拟时间判断真实成熟，不能预支尚未再生的棉花。 */
+          (patch) => patch.readyAt <= game.state.time,
+        ),
+    );
+
+    if (!worker.mowDeliveryStationId && count < batch && ready) return false;
+
+    const machines = game.state.stations.filter(
+      /** 按岗位作者目标绑定选择已建织布机，满入口不会接收背包棉花。 */
+      (station) =>
+        station.active &&
+        station.recipe?.cotton &&
+        (!worker.targetStations || worker.targetStations.includes(station.id)) &&
+        (station.inputs?.cotton || 0) < station.inputCapacity,
+    );
+
+    machines.sort(
+      /** 当前行程固定优先已选机器，其余按输入口距离选近处，避免途中来回改目标。 */
+      (a, b) =>
+        Number(b.id === worker.mowDeliveryStationId) -
+          Number(a.id === worker.mowDeliveryStationId) ||
+        distance(worker, a.inputPoint!) - distance(worker, b.inputPoint!),
+    );
+
+    const machine = machines[0];
+
+    if (!machine?.inputPoint) return true;
+
+    worker.mowDeliveryStationId = machine.id;
+    const point = machine.inputPoint;
+
+    if (distance(worker, point) > 0.3) {
+      if (!worker.target || distance(worker.target, point) > 0.01 || !worker.path?.length)
+        game._go(worker, point);
+
+      const before = { x: worker.x, z: worker.z };
+
+      game._walk(worker, dt, worker.speed || 9);
+      worker.moving = distance(before, worker) > 0.001;
+
+      return true;
+    }
+
+    if (game.playerInteractions.nativeContact(worker, machine, 'input') === false) return true;
+
+    worker.working = true;
+    worker.yaw = Math.atan2(machine.x - worker.x, machine.z - worker.z);
+    worker.mowDropClock = (worker.mowDropClock || 0) + dt;
+
+    if (worker.mowDropClock + 1e-8 < game.config.workerDropOffInterval) return true;
+
+    worker.mowDropClock = 0;
+    game._act(worker, { s: machine, kind: 'input', product: 'cotton' });
+
+    game._emit('worker-cotton-delivered', '棉田工背棉送达织布机', {
+      product: 'cotton',
+      amount: 1,
+      from: worker,
+      to: machine,
+    });
+
+    if (!worker.inventory.includes('cotton')) {
+      worker.mowDeliveryStationId = null;
+      worker.target = null;
+      worker.path = [];
+    }
+
+    return true;
+  }
+
+  /** 割棉岗位复用玩家挥割，当前关按配置选择背棉送机，旧自动飞料岗位保留原行为。 */
+  updateMower(worker: Worker, dt: number): void {
+    if (worker.role !== 'mower' || !this.definition) return;
+
+    const game = this.game;
+    const mowing = game.playerInteractions.mowing;
+    const assigned = worker.sourceStations ?? worker.stations ?? worker.targetStations;
+
+    const fields = game.state.stations.filter(
+      /** 只选择本岗配置的已开放挥割田块，不替其他关卡新增采集职责。 */
+      (station) =>
+        station.active &&
+        (!!station.autoFeedTargets?.length || station.mowToInventory) &&
+        (!assigned || assigned.includes(station.id)) &&
+        (station.mowToInventory || mowing.targets(station).length),
+    );
+
+    const carrying = fields.some(
+      /** 仅新视频背棉田覆盖本岗容量，原自动送料关不被新数值影响。 */
+      (field) => field.mowToInventory,
+    );
+
+    if (carrying)
+      worker.capacity = Math.max(worker.capacity || 0, game.config.cottonCarryCapacity ?? 30);
+
+    worker.moving = false;
+    worker.working = false;
+    const harvestedBefore = game.state.stats.harvested;
+
+    mowing.update(
+      worker,
+      /** 每刀命中仍须在该田真实触发区内，离开后取消，不能隔墙远程割棉。 */
+      (station: Station) =>
+        game.playerInteractions.nativeContact(worker, station, 'output') !== false,
+    );
+
+    if (game.state.stats.harvested > harvestedBefore)
+      game._emit('worker-mow', carrying ? '棉田工挥割背起棉花' : '棉田工挥割并自动送料', {
+        workerId: worker.id,
+        amount: game.state.stats.harvested - harvestedBefore,
+        from: worker,
+      });
+
+    if (worker.mowing) {
+      worker.working = true;
+
+      return;
+    }
+
+    if (carrying && this.deliverMowerCotton(worker, dt, fields)) return;
+
+    const candidates = fields.flatMap(
+      /** 各片独立等待再生，未成熟片不作为员工目标。 */ (station) =>
+        (station.cropPatches || [])
+          .filter(
+            /** 仅选择当前模拟时间已成熟的棉片。 */
+            (patch) => patch.readyAt <= game.state.time,
+          )
+          .map(/** 保留田块引用供命中时原子扣料并分配织布机。 */ (patch) => ({ station, patch })),
+    );
+
+    candidates.sort(
+      /** 优先选择最近的成熟棉片，持续收割时自然移动到尚未割过的区域。 */
+      (a, b) => distance(worker, a.patch) - distance(worker, b.patch),
+    );
+
+    const candidate = candidates[0];
+
+    if (!candidate) {
+      worker.path = [];
+      worker.target = null;
+
+      return;
+    }
+
+    const { station, patch } = candidate;
+    const contact = game.playerInteractions.nativeContact(worker, station, 'output');
+
+    if (distance(worker, patch) <= (station.mowReach || 6) && contact !== false) {
+      worker.path = [];
+      worker.target = null;
+      mowing.start(worker, station);
+      worker.working = !!worker.mowing;
+
+      if (worker.mowing) worker.yaw = worker.mowing.yaw;
+
+      return;
+    }
+
+    const destination = game._nearestFree(patch);
+
+    if (!worker.target || distance(worker.target, destination) > 0.01 || !worker.path?.length)
+      game._go(worker, destination);
+
+    const previous = { x: worker.x, z: worker.z };
+
+    game._walk(worker, dt, worker.speed ?? game.config.workerSpeed ?? 12);
+    worker.moving = distance(previous, worker) > 0.001;
+  }
+}

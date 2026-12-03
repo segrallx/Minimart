@@ -1,3 +1,5 @@
+import type { GroundSurface } from '../simulation/GroundSurfaceSystem.ts';
+import type { RitualDefinition } from '../simulation/RitualSystem.ts';
 import { copy } from '../simulation/SimulationMath.ts';
 import type { Point, ProductCatalog, Slot, Station } from '../simulation/SimulationTypes.ts';
 import { createDefaultLevelDefinition, PRODUCTS } from './LevelDefaults.ts';
@@ -35,7 +37,7 @@ export interface UnlockDefinition extends Point {
 export interface WorkerJobDefinition extends Point {
   id: string;
   name: string;
-  role: 'cashier' | 'shelf' | 'feed';
+  role: 'cashier' | 'shelf' | 'feed' | 'mower';
   /** 综合搬运岗位同时服务显式目标中的工厂输入；缺省时保持旧岗位职责。 */
   includeFactoryInputs?: boolean;
   cost: number;
@@ -77,6 +79,10 @@ export interface CashNote extends Point {
 }
 
 export interface Obstacle {
+  /** 未开放区域不参与寻路，解锁时与原生地面和建筑同时启用。 */
+  enabledAfterStage?: string;
+  /** 对应扩张完成后移除分隔墙碰撞，与原生作者墙的显隐一致。 */
+  disabledAfterStage?: string;
   id: string;
   x1: number;
   z1: number;
@@ -95,6 +101,15 @@ export interface NavigationDefinition {
 }
 
 export interface CameraDefinition {
+  /** 全院取景包含可编辑标志建筑，不把可走范围当作画面边界。 */
+  overviewBounds?: {
+    minX: number;
+    maxX: number;
+    minZ: number;
+    maxZ: number;
+    minY?: number;
+    maxY?: number;
+  };
   offset: {
     x: number;
     y: number;
@@ -164,6 +179,12 @@ export interface DeliveryTaskDefinition extends Point {
 }
 
 export interface LevelDefinition {
+  /** 广告经营循环在扩张后继续，不弹出普通超市通关面板。 */
+  continuousOperation?: boolean;
+  /** 原生石台和阶梯顶面，未声明的旧关不改变角色高度。 */
+  walkableSurfaces?: GroundSurface[];
+  /** 仅视频关启用祭祀加工与金棺运输，旧关继续使用顾客经营。 */
+  ritual?: RitualDefinition;
   /** 单节点的出现和解锁镜头覆盖；缺省节点继续沿用该店原有规则。 */
   padFocus?: Record<string, { appear: boolean; unlock: boolean }>;
   /** Creator 数值作者组件的稀疏覆盖，与各关原始配置分开保存。 */

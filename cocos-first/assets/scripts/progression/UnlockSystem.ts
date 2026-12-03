@@ -127,6 +127,7 @@ export class UnlockSystem {
     const game = this.game;
 
     if (
+      game.levelDefinition.continuousOperation ||
       !game.levelDefinition.completionAllPads ||
       game.state.completed ||
       game.deliveryTaskSystem.hasCompletionTasks
@@ -258,6 +259,7 @@ export class UnlockSystem {
       if (game.levelDefinition.stages[index].stations.includes(s.id)) s.active = s.unlocked = true;
 
     if (
+      !game.levelDefinition.continuousOperation &&
       !game.deliveryTaskSystem.hasCompletionTasks &&
       !game.levelDefinition.completionAllPads &&
       id === (game.levelDefinition.completionStageId || 'nextMart')
@@ -650,6 +652,7 @@ export class UnlockSystem {
     this.updateAllPadCompletion();
 
     if (
+      !game.levelDefinition.continuousOperation &&
       !game.deliveryTaskSystem.hasCompletionTasks &&
       !game.levelDefinition.completionAllPads &&
       game.state.unlockedStages.includes(game.levelDefinition.completionStageId || 'nextMart') &&

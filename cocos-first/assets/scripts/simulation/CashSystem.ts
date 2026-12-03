@@ -270,6 +270,7 @@ export class CashSystem {
     if (!collected) return;
 
     if (
+      !game.levelDefinition.continuousOperation &&
       game.state.unlockedStages.includes(game.levelDefinition.completionStageId || 'nextMart') &&
       !game.state.completed
     ) {

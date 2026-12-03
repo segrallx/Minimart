@@ -14,6 +14,7 @@ import {
   groundPadDescriptor,
 } from '../cocos-first/assets/scripts/rendering/PadPresentation.ts';
 import * as presentation from '../cocos-first/assets/scripts/rendering/PadPresentation.ts';
+import * as videoPresentation from '../cocos-first/assets/scripts/VideoPresentation.ts';
 
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
@@ -341,7 +342,11 @@ test(
       exports,
       /** 只加载真实纯表现规则，构造函数与设备资源不在此分支测试中执行。 */
       require(path) {
-        return path === './PadPresentation' ? presentation : {};
+        return path === './PadPresentation'
+          ? presentation
+          : path === '../VideoPresentation'
+            ? videoPresentation
+            : {};
       },
     });
 

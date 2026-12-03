@@ -272,6 +272,86 @@ test(
 );
 
 test(
+  'legacy logical or empty slots keep asset TRS while authored visual slots use world TRS once',
+  /** 覆盖旧逻辑槽、空数组与新作者视觉槽三种输入，货物显示及飞行端点必须采用同一坐标规则。 */
+  () => {
+    const { StockRenderer, authoredVisualStockSlots } = loadModule('rendering/StockRenderer.ts');
+    const { InteractionTransferRenderer } = loadModule('rendering/InteractionTransferRenderer.ts');
+    const base = game.station('tomatoShelf');
+    const assetSlot = view.slots.tomatoShelf.inputSlots[0];
+
+    for (const inputSlots of [[], [{ x: 123, y: 9, z: 81 }]]) {
+      const station = { ...base, inputSlots, stock: 1 };
+      const renderer = new StockRenderer(view.assets, view.space, view.factory);
+
+      assert.equal(authoredVisualStockSlots(station), undefined);
+      renderer.sync({ stations: [station] });
+
+      near(
+        vector(renderer.stock.get(station.id)[0].worldPosition),
+        transformRenderPoint(matrix, assetSlot.position),
+        'legacy slots retain original asset transform',
+      );
+
+      const transfer = new InteractionTransferRenderer(
+        view.assets,
+        view.space,
+        view.factory,
+        view.actorRenderer,
+        renderer,
+      );
+
+      near(
+        transfer.stationPose(station, 'tomato', 0, false).position,
+        transformRenderPoint(matrix, assetSlot.position),
+        'legacy flight endpoint matches stock mesh',
+      );
+
+      renderer.destroy();
+    }
+
+    const rotation = Quat.fromEuler(new Quat(), 0, 23, 0);
+
+    const authoredSlot = {
+      position: [123, 9, -81],
+      rotation: [rotation.x, rotation.y, rotation.z, rotation.w],
+      scale: [0.5, 0.7, 0.9],
+    };
+
+    const station = { ...base, inputSlots: [authoredSlot], stock: 1 };
+    const renderer = new StockRenderer(view.assets, view.space, view.factory);
+
+    renderer.sync({ stations: [station] });
+    const mesh = renderer.stock.get(station.id)[0];
+
+    assert.strictEqual(mesh.parent, view.space.root);
+    near(vector(mesh.worldPosition), authoredSlot.position, 'authored world slot is not doubled');
+    near(vector(mesh.scale), authoredSlot.scale, 'authored scale is not multiplied by facility');
+
+    const transfer = new InteractionTransferRenderer(
+      view.assets,
+      view.space,
+      view.factory,
+      view.actorRenderer,
+      renderer,
+    );
+
+    const pose = transfer.stationPose(station, 'tomato', 0, false);
+
+    near(pose.position, authoredSlot.position, 'authored flight endpoint matches displayed stock');
+    near(pose.scale, authoredSlot.scale, 'authored flight scale matches displayed stock');
+
+    near(
+      [pose.rotation.x, pose.rotation.y, pose.rotation.z, pose.rotation.w],
+      authoredSlot.rotation,
+      'authored flight rotation is already in world space',
+    );
+
+    renderer.destroy();
+  },
+);
+
+test(
   [
     'destroying runtime rendering releases only runtime objects and restores ',
     'the persistent Editor material',

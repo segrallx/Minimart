@@ -5,6 +5,7 @@ import { AnimatedPart } from './AnimatedMesh';
 import { animationBounds } from '../AnimationPlayback';
 import { sampleCheckoutPackage } from '../CheckoutPresentation';
 import type { RenderAssets } from './RenderAssets';
+import { usesVideoPresentation } from '../VideoPresentation';
 
 /** 复用 APK 共享资源创建实例，模拟规则和布局由上层维护。 */
 export class RenderableFactory {
@@ -70,6 +71,9 @@ export class RenderableFactory {
 
   /** 实例化原版附件，并恢复烘焙推车的原始缩放轴心以保持收车动作位置。 */
   accessory(key: string): Node {
+    if (key === 'cash' && usesVideoPresentation(this.assets.datasetRoot))
+      return this.currencyCoin();
+
     const node = new Node('Original accessory ' + key);
     let geometryParent = node;
 
@@ -109,6 +113,27 @@ export class RenderableFactory {
         createShape('outline', part.outline, this.assets.outlineMat, [0, 0, 0]),
       );
     }
+
+    return node;
+  }
+
+  /** 视频关金币直接复用1201原硬币几何和本实例金材质，不改变共享纸钞资源。 */
+  currencyCoin(): Node {
+    const node = new Node('金币');
+
+    node.addChild(
+      createShape(
+        '金币币身',
+        this.assets.videoCoinMesh || this.assets.coinMesh,
+        this.assets.gold,
+        [0, 0, 0],
+      ),
+    );
+
+    if (this.assets.videoCoinOutline)
+      node.addChild(
+        createShape('金币细轮廓', this.assets.videoCoinOutline, this.assets.outlineMat, [0, 0, 0]),
+      );
 
     return node;
   }

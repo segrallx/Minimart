@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "status": "verified",
+  "scene": {
+    "id": "unity-egypt1201-video",
+    "sceneName": "Store1201_Video",
+    "levelId": "unity-minimart-egypt-1201-video",
+    "baseScene": "Store1201_Egypt",
+    "saveKey": "mm-unity-egypt1201-video-v1",
+    "oldSaveKey": "mm-unity-egypt1201-v1"
+  },
+  "reference": {
+    "file": "木乃伊广告视频.mp4",
+    "sha256": "8777db8b9403a9bb2240e8b50e9b92f46956943db0853cce5ba3fa64fa6a3836",
+    "durationSeconds": 60.933333,
+    "reusedBreakdownSegments": 22,
+    "supplement": "仅补13秒附近出棺沿东侧通道进入金字塔的局部定位证据"
+  },
+  "release": {
+    "browserPassed": true,
+    "origin": "http://127.0.0.1:8497/",
+    "entry": "?scene=unity-egypt1201-video",
+    "localOnly": true,
+    "deployedToDP5": false,
+    "smokePassed": true,
+    "smoke": {
+      "authoringPresent": true,
+      "playerRendered": true,
+      "futureRegionInitiallyVisible": false,
+      "coffinAuthorReference": true,
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "aspect": 1.6
+      }
+    },
+    "pageErrors": [],
+    "missingResources": [],
+    "buildLog": "temp/egypt-video/build-final.log",
+    "browserLog": "temp/egypt-video/browser-final.log",
+    "smokeEvidence": "最新完整浏览器验收的冷启动、可见角色、作者引用、隐藏区域与画布检查"
+  },
+  "method": {
+    "coldBrowserContext": true,
+    "realCDPTouch": {
+      "x": 40.663259999442104,
+      "z": 2
+    },
+    "naturalFlow": "仅普通moveTo和驻留，以0.05秒推进模拟并同步真实浏览器网格；没有注资、造货、传送或直接解锁",
+    "timeUnit": "模拟经营秒；正常moveTo/驻留与0.05秒模拟推进，非连续真人手控墙钟录像",
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 800,
+        "dpr": 2,
+        "canvasWidth": 2560,
+        "canvasHeight": 1600,
+        "aspect": 1.6
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "dpr": 2,
+        "canvasWidth": 1688,
+        "canvasHeight": 780,
+        "aspect": 2.164102564102564
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dpr": 2,
+        "canvasWidth": 780,
+        "canvasHeight": 1688,
+        "aspect": 0.46208530805687204
+      }
+    ],
+    "creatorPreviewArchive": "temp/egypt-video/creator-preview-final/",
+    "separateLargeBackpackRun": true,
+    "largeBackpackResetBeforeNaturalPacing": true
+  },
+  "economy": {
+    "startingMoney": 0,
+    "finiteStartingCloth": 2,
+    "fieldCost": 20,
+    "altarWorkerCost": 20,
+    "mowerCost": 20,
+    "transporterCost": 20,
+    "expansionCost": 50,
+    "rewardPerService": 20,
+    "playerSpeed": 23.4,
+    "firstWrapSeconds": 6,
+    "wrapSeconds": 2.5,
+    "playerCapacity": 60,
+    "cottonWorkerCapacity": 30,
+    "cottonWorkerBatch": 12,
+    "mowToInventory": true,
+    "autoFeedTargetsRemoved": true,
+    "speedEvidence": "原片25.50–26.50秒连续移动约0.9–1.1台宽/秒；原1201的23.4作为接近原片且略稳基线，不按秒补经济"
+  },
+  "naturalFlow": {
+    "passed": true,
+    "completedAtSeconds": 68,
+    "firstClothSupplySeconds": 1.7,
+    "milestonesSeconds": {
+      "firstPickup": 0.25,
+      "firstServiceStart": 1.8,
+      "firstCoffin": 8.25,
+      "firstCash": 8.25,
+      "firstIncomeCollected": 9.2,
+      "firstDispatch": 9.85,
+      "cottonField": 12.35,
+      "firstHarvest": 12.55,
+      "firstCottonDelivered": 15.85,
+      "firstOwnCloth": 17.55,
+      "ownClothSupplied": 21.4,
+      "altarWorker": 28,
+      "altarWorkerService": 29.65,
+      "cottonWorker": 32.45,
+      "cottonWorkerHarvest": 32.6,
+      "transporter": 39.65,
+      "expansion": 53.95,
+      "cottonWorkerDelivery": 58.35,
+      "transporterFirstDelivery": 67.95
+    },
+    "pacing": [
+      {
+        "milestone": "cottonField",
+        "targetSeconds": 20,
+        "actualSeconds": 12.35,
+        "deltaSeconds": -7.65
+      },
+      {
+        "milestone": "altarWorker",
+        "targetSeconds": 40,
+        "actualSeconds": 28,
+        "deltaSeconds": -12
+      },
+      {
+        "milestone": "cottonWorker",
+        "targetSeconds": 50,
+        "actualSeconds": 32.45,
+        "deltaSeconds": -17.55
+      },
+      {
+        "milestone": "transporter",
+        "targetSeconds": 58,
+        "actualSeconds": 39.65,
+        "deltaSeconds": -18.35
+      },
+      {
+        "milestone": "expansion",
+        "targetSeconds": 65,
+        "actualSeconds": 53.95,
+        "deltaSeconds": -11.05
+      }
+    ],
+    "earnedAtCompletion": 194,
+    "coffinsDispatchedAtCompletion": 10,
+    "jobs": [
+      "worker-4",
+      "cotton-mower",
+      "worker-3"
+    ],
+    "normalCustomersUsed": false,
+    "completionMeaning": "53.95秒已支付扩张，但还须观察棉田工本人送棉与运输员首交布，因此验收终点为68秒"
+  },
+  "autonomousContinuation": {
+    "seconds": 30,
+    "playerCommands": 0,
+    "before": {
+      "time": 67.99999999999828,
+      "money": 64,
+      "dispatched": 10
+    },
+    "after": {
+      "time": 97.99999999999658,
+      "money": 190,
+      "dispatched": 16
+    },
+    "serviceCount": 6,
+    "mowerCount": 16,
+    "cottonDeliveryCount": 24,
+    "transportCount": 10
+  },
+  "nativeRegions": {
+    "initialRegionActive": true,
+    "futureRegionInitiallyActive": false,
+    "futureMeshCount": 287,
+    "everyFutureMeshInitiallyInactive": true,
+    "expandedRegionActive": true,
+    "initialPartitionActive": true,
+    "expandedPartitionActive": false,
+    "expansionPayment": {
+      "cost": 50,
+      "paid": 50,
+      "unlocked": true
+    },
+    "nativeNodeCount": 1381,
+    "countMethod": "cc.Node，不含单独cc.Scene对象",
+    "nativeNodeAndSceneCount": 1382
+  },
+  "elevatedPlatform": {
+    "surfaceCount": 5,
+    "platformHeight": 2.5,
+    "stairHeights": [
+      0.625,
+      1.25,
+      1.875,
+      2.5
+    ],
+    "groundSamples": 1600,
+    "actualPlayerHeights": [
+      0.625,
+      1.25,
+      1.875,
+      2.5
+    ],
+    "workerReachedPlatform": true,
+    "allSimulationAndRendererYMatchSurface": true,
+    "underPlatformNativeContact": [
+      {
+        "name": "service",
+        "contact": false
+      },
+      {
+        "name": "supply",
+        "contact": false
+      },
+      {
+        "name": "cash",
+        "contact": false
+      }
+    ]
+  },
+  "supplyTable": {
+    "model": "1201原生desk01低木长桌",
+    "authoredSlots": 96,
+    "allSlotCoordinatesFinite": true,
+    "realRenderedStockCaptured": true
+  },
+  "coffinTransport": {
+    "worldPositionSamples": 320,
+    "sameServiceMovedBetweenDistinctPositions": true,
+    "renderingUsesSavedAuthorRoute": true
+  },
+  "persistence": {
+    "reloadMatched": true,
+    "dispatchedAfterReload": 16,
+    "expandedAfterReload": true,
+    "old1201SentinelUnchanged": true,
+    "saveSlotIsolated": true
+  },
+  "authoringMovement": {
+    "tableSlotsCollisionRoute": {
+      "passed": true,
+      "restored": true,
+      "tableDeltaX": 1,
+      "slotDeltaX": 1,
+      "collisionDeltaX": 1,
+      "modelDeltaX": 1,
+      "routeDeltaX": 1.75,
+      "realPreviewApplied": true
+    },
+    "fullAltarNativeGroupFollow": {
+      "status": "passed",
+      "restored": true,
+      "altarPlatformDeckTableBodyInboundServiceRouteStartDeltaX": 1,
+      "obstacleDeltaX": 1,
+      "surfaceDeltaX": 1,
+      "secondRoutePointDeltaX": 0,
+      "externalWeedsAndShortageDeltaX": 0,
+      "routeStartIsTableReference": true,
+      "restoreEqualsBefore": true,
+      "evidence": "temp/egypt-video/ritual-facility-binding.json"
+    }
+  },
+  "checks": {
+    "fullNpmVerify": {
+      "status": "passed",
+      "command": "npm run verify",
+      "tests": 611,
+      "passed": 611,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 831690.012333,
+      "log": "temp/egypt-video/verify-complete.log"
+    },
+    "releaseBrowserHarness": "passed",
+    "releaseSmoke": "covered-by-latest-release-browser-cold-start",
+    "finalVisualAuthoring": {
+      "status": "passed-latest-release-browser",
+      "scope": "持久尖塔、西祭台高台、祭台整组跟随、原生800×800沙漠、60棉花背负、薄硬币与单枚轮廓；本轮完整构建截图已更新"
+    },
+    "carryCottonAndCoins": {
+      "status": "passed-latest-release-browser",
+      "playerCapacity": 60,
+      "workerCapacity": 30,
+      "speed": 23.4,
+      "mowToInventory": true,
+      "autoFeedTargetsRemoved": true
+    },
+    "compatibilityTargetedTests": {
+      "status": "passed",
+      "tests": 22,
+      "scope": "真实视觉槽兼容旧逻辑槽/空数组；Editor新增依赖边界；非单位设施TRS只应用一次"
+    },
+    "cottonTargetedTests": {
+      "status": "passed",
+      "tests": 17,
+      "scope": "视频60棉花真实入包与交付、员工背运；原1201自动送料保留"
+    },
+    "visualTargetedChecks": {
+      "status": "passed",
+      "executions": 62,
+      "groups": [
+        {
+          "log": "temp/egypt-video/coin-outline-rendering-retest.log",
+          "passed": 30,
+          "failed": 0
+        },
+        {
+          "log": "temp/egypt-video/coin-outline-renderer-lifecycle.log",
+          "passed": 32,
+          "failed": 0
+        }
+      ],
+      "note": "两轮定向检查共62次通过，包含硬币轮廓、渲染与生命周期，不作为互不重叠的全仓测试数。"
+    },
+    "videoPresentationAndCoinGeometry": {
+      "status": "passed",
+      "tests": 6,
+      "failed": 0,
+      "log": "temp/egypt-video/video-presentation-six.log",
+      "scope": "60后背槽、外观容量、钱包金额守恒、付款减少、场景隔离、硬币压薄且不污染旧缓存"
+    },
+    "finalStaticChecks": {
+      "status": "passed",
+      "format": true,
+      "chineseComments": true,
+      "typecheck": true,
+      "log": "temp/egypt-video/check-delivery.log"
+    }
+  },
+  "screenshots": [
+    {
+      "file": "initial-overview-hidden.png",
+      "purpose": "初始上院与未来区域隐藏，原生800×800沙漠完整覆盖背景",
+      "bytes": 73667,
+      "sha256": "086c5433636182fa2b68e71d5cf09cd9942f7884ffe4a2da5adb2034a1efb9fd"
+    },
+    {
+      "file": "altar-platform-desktop.png",
+      "purpose": "玩家与操作员登上高台，原生纱布低长桌",
+      "bytes": 767070,
+      "sha256": "dc7059601204e0bda00a65e48130b200f440ccebcd1a693c8b880dff081d2b5b"
+    },
+    {
+      "file": "expanded-overview-desktop.png",
+      "purpose": "持久尖塔、西高台与完整扩张院落，画面无绿色背景条",
+      "bytes": 534491,
+      "sha256": "aa1e3609039a6e08a90483928919339b6471c7cc28fd0ec26cf5520d3c775dae"
+    },
+    {
+      "file": "cotton-backpack-sixty.png",
+      "purpose": "真实挥割采满60棉花，后背三列20层实际可见",
+      "bytes": 535105,
+      "sha256": "039a4ab1073b3b038ba6dc05752ba83306324bef062b7a7f5b082acb0b77f431"
+    },
+    {
+      "file": "gold-coins-twenty-on-back.png",
+      "purpose": "20金币实际背负，薄硬币与单枚细轮廓可辨",
+      "bytes": 299343,
+      "sha256": "b8982aa27c41ad546c7dd33951d00da9920ee0d9a0491a1939e6f4189dff2d5d"
+    },
+    {
+      "file": "cotton-input-delivery.png",
+      "purpose": "正常背棉走到织布机输入口逐件投出",
+      "bytes": 214707,
+      "sha256": "5087fd10586d04e5cb43417332f67ff1d56f900780764f4381a4a4adeb7f7ed0"
+    }
+  ],
+  "limitations": [
+    "整体布局由原片透视估读，视频未提供可验证Unity尺寸；尖塔、餐厅、人形与金棺占位不等同逐像素美术还原。",
+    "首条采棉/背运/织布/祭祀服务链可持续运行；餐厅、西南第二祭台及未来田块暂为原生地编占位。",
+    "最新23.4移动遵循局部速度证据；驱动立即决策下开田12.35、招聘28/32.45/39.65及扩张53.95秒，比20/40/50/58/65目标早，不宣称逐秒吻合。",
+    "大背包60件是独立正常开局验证，结束后正式reset再测主流程，不把测试物料带入节拍。",
+    "浏览器检查不是帧率或长时压力基准，未部署DP5。",
+    "全仓npm verify仍待主Agent最终结果。"
+  ],
+  "largeCottonBackpack": {
+    "passed": true,
+    "capacity": 60,
+    "inventoryCount": 60,
+    "visibleCotton": 60,
+    "harvestPickupEvents": 60,
+    "autoFeedEvents": 0,
+    "machineInputBeforeHarvest": 0,
+    "machineInputAfterHarvest": 0,
+    "productionDuringHarvest": 0,
+    "delivery": {
+      "remainingCotton": 0,
+      "inputs": 60,
+      "machineInput": 58,
+      "produced": 1
+    },
+    "workerMaxCarried": 12,
+    "workerMaxVisible": 12,
+    "visualSettlement": "正常等待拾取飞背收尾后，60件常驻棉花模型完整可见。",
+    "deliveryScreenshot": "cotton-input-delivery.png"
+  },
+  "goldWallet": {
+    "passed": true,
+    "moneyBeforePayment": 20,
+    "representedBeforePayment": 20,
+    "visibleCoinNodesAtCollectionFrame": 19,
+    "coinCollectionFrameNote": "领取瞬间的常驻模型与拾取飞行物分开记数，钱包及代表金额合计20。",
+    "usesNativeCoinGeometry": true,
+    "hudUsesGoldCoinSvg": true,
+    "afterFieldPayment": {
+      "money": 0,
+      "representedMoney": 0
+    },
+    "geometry": {
+      "thinCoinThicknessApprox": 0.15,
+      "gapGreaterThan": 0.07,
+      "singleCoinOutline": true,
+      "oldCachedPositionsUnchanged": true
+    },
+    "screenshot": "gold-coins-twenty-on-back.png"
+  },
+  "desert": {
+    "nativeSaved": true,
+    "width": 800,
+    "depth": 800,
+    "center": [
+      0,
+      -0.35,
+      0
+    ],
+    "greenBackgroundStripsRemovedInLatestScreenshots": true,
+    "evidence": "temp/egypt-video/desert-native-expansion.json"
+  }
+}

@@ -2,6 +2,9 @@ import { _decorator, Camera, CCString, Component, JsonAsset, Mat4, Node, Vec3 } 
 import { EDITOR } from 'cc/env';
 import { createDefaultLevelDefinition, PRODUCTS } from '../level/LevelDefaults';
 import type { LevelDefinition, WorkerJobDefinition } from '../level/LevelDefinition';
+import { WalkableSurfaceAuthoring } from './WalkableSurfaceAuthoring';
+import { RitualAuthoring } from './RitualAuthoring';
+import { VideoCourtyardAuthoring } from './VideoCourtyardAuthoring';
 import { FacilityAuthoring } from './FacilityAuthoring';
 import { StaticSourceAuthoring } from './StaticSourceAuthoring';
 import { UnlockPadAuthoring, UnlockPadKind } from './UnlockPadAuthoring';
@@ -313,6 +316,16 @@ export class LevelAuthoring extends Component {
     return this.node.getComponentsInChildren(StaticSourceAuthoring);
   }
 
+  /** 取得独立视频关的原生院落，负责扩张分隔墙显隐。 */
+  getVideoCourtyard(): VideoCourtyardAuthoring | null {
+    return this.node.getComponentInChildren(VideoCourtyardAuthoring);
+  }
+
+  /** 取得当前关保存的祭台、身体和运输节点，旧关没有该组件时返回空。 */
+  getRitualAuthoring(): RitualAuthoring | null {
+    return this.node.getComponentInChildren(RitualAuthoring);
+  }
+
   /** 按 APK 资源路径定位原生模型节点。 */
 
   getSourceNode(path: string): Node | null {
@@ -403,9 +416,14 @@ export class LevelAuthoring extends Component {
 
       if (
         pad.kind === UnlockPadKind.Hire &&
-        !['cashier', 'shelf', 'feed'].includes(pad.workerRole)
+        ![
+          'cashier',
+          'shelf',
+          'feed',
+          ...(this.getDefaultDefinition().ritual ? ['mower'] : []),
+        ].includes(pad.workerRole)
       ) {
-        errors.push(`员工职责无效：${pad.key}（只允许 cashier / shelf / feed）`);
+        errors.push(`员工职责无效：${pad.key}（须为本关支持的岗位）`);
       }
 
       byKey.set(pad.key, pad);
@@ -824,6 +842,21 @@ export class LevelAuthoring extends Component {
         },
         orthoHeight: this.camera.orthoHeight,
       };
+    }
+
+    if (defaults.ritual) {
+      const ritual = this.getRitualAuthoring();
+
+      if (!ritual) throw new Error('视频关缺少已保存的祭台作者节点');
+
+      result.ritual = ritual.getDefinition(defaults.ritual);
+
+      result.walkableSurfaces = this.node
+        .getComponentsInChildren(WalkableSurfaceAuthoring)
+        .map(
+          /** 游戏只读取已保存的台面和阶梯，不能在运行时补造高台。 */ (surface) =>
+            surface.compile(),
+        );
     }
 
     return result;

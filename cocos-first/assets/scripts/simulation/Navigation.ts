@@ -685,7 +685,14 @@ export class Navigation {
       z2,
     });
 
-    const a = copy(game.levelDefinition.navigation.obstacles);
+    const a = copy(game.levelDefinition.navigation.obstacles).filter(
+      /** 新院落的初始分隔墙随对应真实扩张拆除，旧关未配置时保留碰撞。 */
+      (obstacle) =>
+        (!obstacle.disabledAfterStage ||
+          !game.state.unlockedStages.includes(obstacle.disabledAfterStage)) &&
+        (!obstacle.enabledAfterStage ||
+          game.state.unlockedStages.includes(obstacle.enabledAfterStage)),
+    );
 
     for (const s of stations) {
       if (!s.active) continue;

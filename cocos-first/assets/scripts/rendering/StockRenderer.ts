@@ -34,6 +34,20 @@ export function productInputGroup(
   return groups[0];
 }
 
+/** 只有显式渲染position数组才是作者视觉槽；旧逻辑{x,y,z}和自动空数组继续读取原资产槽。 */
+export function authoredVisualStockSlots(station: any): any[] | undefined {
+  const slots = station.kind === 'shelf' ? station.inputSlots : station.outputSlots;
+
+  return Array.isArray(slots) &&
+    slots.length > 0 &&
+    slots.every(
+      /** 不把普通店模拟槽的平面点误当世界渲染姿态，避免覆盖原始模型货槽。 */
+      (slot: any) => Array.isArray(slot?.position) && slot.position.length >= 3,
+    )
+    ? slots
+    : undefined;
+}
+
 /** 商品使用 APK 原始槽位，通过编辑后的设施父节点统一转换。 */
 export class StockRenderer {
   readonly stock = new Map<string, Node[]>();
@@ -50,12 +64,17 @@ export class StockRenderer {
   sync(state: any): void {
     for (const station of state.stations) {
       const entry = this.assets.slots[station.id] || {};
-      const slots = station.kind === 'shelf' ? entry.inputSlots : entry.outputSlots;
+
+      const slots =
+        authoredVisualStockSlots(station) ||
+        (station.kind === 'shelf' ? entry.inputSlots : entry.outputSlots);
 
       this.syncSlots(
         station.id,
         station.product,
-        station.active === false || station.autoFeedTargets ? 0 : station.stock || 0,
+        station.active === false || station.autoFeedTargets || station.mowToInventory
+          ? 0
+          : station.stock || 0,
         slots || [],
         station,
       );
@@ -116,7 +135,13 @@ export class StockRenderer {
     while (items.length < amount) {
       const node = this.factory.product(product);
 
-      (slots.length ? this.space.facilityRoot(station.id) : this.space.root).addChild(node);
+      const authoredSlots = authoredVisualStockSlots(station);
+
+      (slots.length && slots !== authoredSlots
+        ? this.space.facilityRoot(station.id)
+        : this.space.root
+      ).addChild(node);
+
       items.push(node);
     }
 
@@ -128,13 +153,13 @@ export class StockRenderer {
         if (!node.active) return;
 
         const slot = slots[index];
-        const x = slot?.position[0] ?? station.outputPoint?.x ?? station.x;
+        const x = slot?.position?.[0] ?? station.outputPoint?.x ?? station.x;
 
         const y =
-          slot?.position[1] ??
+          slot?.position?.[1] ??
           (station.outputPoint?.y ?? station.y ?? 0) + 1.2 + Math.floor(index / 3) * 1.05;
 
-        const z = slot?.position[2] ?? -(station.outputPoint?.z ?? station.z);
+        const z = slot?.position?.[2] ?? -(station.outputPoint?.z ?? station.z);
         const position = node.position;
 
         // Creator 的相同值赋值也会递归标脏，避免静态商品连同轮廓每帧重算世界矩阵和 UBO。

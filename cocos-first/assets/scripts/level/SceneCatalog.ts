@@ -106,6 +106,15 @@ export const SCENE_CATALOG: readonly ReconstructionScene[] = [
     qaHistoryKey: 'mm-yiquan1-history',
   },
   {
+    id: 'unity-egypt1201-video',
+    title: '木乃伊广告 · 节奏还原',
+    sceneName: 'Store1201_Video',
+    datasetRoot: 'mm/unity-egypt1201-video',
+    saveKey: 'mm-unity-egypt1201-video-v1',
+    qaSaveKey: 'mm-unity-egypt1201-video-qa-v1',
+    qaHistoryKey: 'mm-unity-egypt1201-video-history',
+  },
+  {
     id: 'unity-egypt1201',
     title: '埃及 1201 · Unity 复刻',
     sceneName: 'Store1201_Egypt',

@@ -36,7 +36,7 @@ export class CashRenderer {
       }
     }
 
-    const source = this.assets.accessories.assets.cash;
+    const source = this.assets.videoCoinSource || this.assets.accessories.assets.cash;
 
     for (const [id, worldBills] of groups) {
       const facility = id === 'initial' ? null : id.replace(/^flight:/, '');
@@ -59,7 +59,13 @@ export class CashRenderer {
             node.addChild(body);
             const mr = body.addComponent(MeshRenderer);
 
-            mr.setMaterial(this.assets.accessoryMaterials[part.material || source.material], 0);
+            mr.setMaterial(
+              this.assets.videoCoinSource
+                ? this.assets.gold
+                : this.assets.accessoryMaterials[part.material || source.material],
+              0,
+            );
+
             const outline = new Node('Original bill silhouettes');
 
             node.addChild(outline);

@@ -10,6 +10,8 @@ import type {
   ProductDefinition,
 } from './simulation/SimulationTypes.ts';
 import { clamp, copy } from './simulation/SimulationMath.ts';
+import { GroundSurfaceSystem } from './simulation/GroundSurfaceSystem.ts';
+import { RitualSystem } from './simulation/RitualSystem.ts';
 import { CheckoutSystem } from './simulation/CheckoutSystem.ts';
 import { ProductionSystem } from './simulation/ProductionSystem.ts';
 import { CashSystem } from './simulation/CashSystem.ts';
@@ -48,6 +50,8 @@ export class Game implements SimulationContext {
   levelDefinition: LevelDefinition;
   products: ProductCatalog;
   onEvent: (event: GameEvent) => void;
+  groundSurfaces: GroundSurfaceSystem;
+  ritualSystem: RitualSystem;
   checkoutSystem: CheckoutSystem;
   productionSystem: ProductionSystem;
   cashSystem: CashSystem;
@@ -79,6 +83,8 @@ export class Game implements SimulationContext {
       ...config,
     };
 
+    this.groundSurfaces = new GroundSurfaceSystem(this);
+    this.ritualSystem = new RitualSystem(this);
     this.checkoutSystem = new CheckoutSystem(this);
     this.productionSystem = new ProductionSystem(this);
     this.cashSystem = new CashSystem(this);
@@ -207,6 +213,7 @@ export class Game implements SimulationContext {
 
     this.obstacles = this.navigation.buildObstacles();
     this._syncUpgradePads();
+    this.groundSurfaces.update();
     this._emit('reset', '新的一天，开始营业');
 
     return this.state;
@@ -264,6 +271,8 @@ export class Game implements SimulationContext {
     if (controlsLocked) this.cancelMove();
     else this.playerInteractions.movePlayer(dt, input);
 
+    this.groundSurfaces.update();
+
     // 初始纸钞是独立碰撞入口，原玩家 Update 的锁控早退不应阻断其收取。
     this._updateInitialCash(dt);
 
@@ -271,20 +280,68 @@ export class Game implements SimulationContext {
 
     this._updateProduction(dt);
     this._updateCheckouts(dt);
-    this._updateCustomers(dt);
+
+    if (!this.levelDefinition.ritual) this._updateCustomers(dt);
+
     this._updateWorkers(dt);
+    this.groundSurfaces.update();
+    this.ritualSystem.update(dt, controlsLocked);
 
     if (!controlsLocked) {
       this._updateCashPickups(dt);
       this._updateUpgradePads(dt);
     }
 
-    this._updateCustomerPopulation();
+    if (!this.levelDefinition.ritual) this._updateCustomerPopulation();
 
     if (!controlsLocked) this.playerInteractions.interact(dt);
 
     this.unlockSystem.updateObjective();
     this.deliveryTaskSystem.updateObjective();
+
+    if (this.levelDefinition.ritual) this.updateRitualObjective();
+  }
+
+  /** 视频关按真实库存和已完成投资给出一个目标，不套用普通店的番茄教学。 */
+  private updateRitualObjective(): void {
+    const state = this.state;
+    const ritual = this.levelDefinition.ritual!;
+    const supply = this.station(ritual.supplyStationId);
+
+    if (!state.served) {
+      state.objective =
+        !supply?.stock && !state.ritual?.materialConsumed
+          ? state.player.inventory.includes(ritual.product)
+            ? '把布卷送到祭台供应处'
+            : '取走织布机旁的启动布卷'
+          : '走到祭台工作位处理，金棺会沿通道送走';
+
+      return;
+    }
+
+    if (!state.unlockedStages.includes('build-142')) {
+      state.objective =
+        state.money < 20 ? '领取祭台旁的金币，开垦棉田' : '走到20金币地贴，开垦棉田';
+
+      return;
+    }
+
+    const job = ['worker-4', 'cotton-mower', 'worker-3'].find(
+      /** 服务、原料与运输依次减负，岗位真实完成后才转向下一项。 */
+      (id) => !state.hired.includes(id),
+    );
+
+    const option =
+      job &&
+      this.jobs.find(
+        /** 文案读取当前真实费用，允许作者在Creator中继续配平。 */ (item) => item.id === job,
+      );
+
+    state.objective = option
+      ? `持续供布并收钱，招聘${option.name} · ${option.remaining}金币`
+      : state.unlockedStages.includes('video-expansion')
+        ? '祭台、棉田与运输已分工，继续经营和扩张'
+        : '第一条生产链已运转，前往50金币扩张地贴';
   }
 
   // 为既有表现层、编辑工具与回归验证保留兼容入口，业务实现仍由各独立系统维护。
@@ -527,7 +584,11 @@ export class Game implements SimulationContext {
 
   /** 保留存档载入接口，由持久化系统校验并按当前关卡配置恢复运行数据。 */
   load(data: unknown) {
-    return this.persistence.load(data);
+    const loaded = this.persistence.load(data);
+
+    if (loaded) this.groundSurfaces.update();
+
+    return loaded;
   }
 
   /** 保留从指定存储恢复的入口，读取与兼容处理统一交给持久化系统。 */

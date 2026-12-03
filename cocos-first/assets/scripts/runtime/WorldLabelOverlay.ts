@@ -1,4 +1,5 @@
 import { Vec3 } from 'cc';
+import { usesVideoPresentation, VIDEO_COIN_ICON } from '../VideoPresentation';
 import type { Camera } from 'cc';
 import { createCustomerBubble, syncCustomerBubble } from './CustomerBubblePresentation';
 
@@ -29,6 +30,7 @@ export interface WorldLabelHost {
   allMap: boolean;
   simulation: {
     state: any;
+    levelDefinition?: { datasetRoot?: string };
     unlocks?: any[];
     jobs?: any[];
     deliveryTasks?: any[];
@@ -450,7 +452,9 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     }
 
     const src = label.build
-      ? host.cashIcon
+      ? usesVideoPresentation(host.simulation.levelDefinition?.datasetRoot)
+        ? VIDEO_COIN_ICON
+        : host.cashIcon
       : label.queue
         ? host.uiIcons.checkout
         : label.angry

@@ -1,5 +1,11 @@
 import { Mat4, Node, Quat, Vec3, isValid as isEngineValid } from 'cc';
 import { carriedPlacement, characterRole, characterRootPosition } from '../CharacterPresentation';
+import {
+  usesVideoPresentation,
+  videoCarryPlacement,
+  videoWalletPlacement,
+  videoWalletValues,
+} from '../VideoPresentation';
 import { transformPoint } from '../CheckoutPresentation';
 import {
   INTERACTION_TIMING,
@@ -15,7 +21,7 @@ import type { ActorRenderer } from './ActorRenderer';
 import type { RenderAssets } from './RenderAssets';
 import type { RenderSpace } from './RenderSpace';
 import type { RenderableFactory } from './RenderableFactory';
-import { productInputGroup } from './StockRenderer';
+import { authoredVisualStockSlots, productInputGroup } from './StockRenderer';
 import type { StockRenderer } from './StockRenderer';
 
 interface Pose {
@@ -169,6 +175,19 @@ export class InteractionTransferRenderer {
         scale: [1, 1, 1],
       };
 
+      if (usesVideoPresentation(this.assets.datasetRoot)) {
+        const actor = this.actors.actors.get('player');
+        const coins = liveChildren(actor?.walletCoins);
+        const coin = coins[coins.length - 1];
+
+        if (valid(coin)) from = this.nodePose(coin);
+        else if (actor)
+          from.position = this.actors.actorPoint(
+            actor,
+            videoWalletPlacement(0, !!source.inventory?.length).position,
+          );
+      }
+
       const pad = this.space.bindings?.getMarkerNode?.(event.to.id, event.to.kind);
       let target = [event.to.x, (event.to.y || 0) - 1, -event.to.z];
 
@@ -248,6 +267,8 @@ export class InteractionTransferRenderer {
 
       if (valid(original)) from = this.nodePose(original);
 
+      if (event.cropPoint) from.position = [event.cropPoint.x, 2.9, -event.cropPoint.z];
+
       const inventory = event.to.inventory || event.to.basket || [];
       const index = Math.max(0, inventory.length - 1);
       const snapshot = this.actorSnapshot(event.to);
@@ -258,7 +279,7 @@ export class InteractionTransferRenderer {
         index,
         snapshot,
         product,
-        fallback: this.actorPose(snapshot, index),
+        fallback: this.actorPose(snapshot, index, product),
       };
 
       this.consumeIncoming(sourceKey, sourceIndex, product, startedAt, from);
@@ -277,7 +298,7 @@ export class InteractionTransferRenderer {
       const snapshot = this.actorSnapshot(event.from);
       const sourceIndex = event.from.inventory?.length || 0;
 
-      from = valid(source) ? this.nodePose(source) : this.actorPose(snapshot, sourceIndex);
+      from = valid(source) ? this.nodePose(source) : this.actorPose(snapshot, sourceIndex, product);
       const oldIndex = source ? children.indexOf(source) : sourceIndex;
 
       const removedEarlier = source
@@ -456,16 +477,19 @@ export class InteractionTransferRenderer {
   }
 
   /** 优先使用当前角色节点计算持物槽位，缺少节点时按事件快照还原位置和朝向。 */
-  private actorPose(snapshot: any, index: number): Pose {
+  private actorPose(snapshot: any, index: number, product?: string): Pose {
     const actor = this.actors.actors.get(String(snapshot.id));
     const role = actor?.role || characterRole(snapshot);
 
-    const placement = carriedPlacement(
-      this.assets.presentation,
-      role,
-      index,
-      !!actor?.trolley || snapshot.desired > 3,
-    );
+    const placement =
+      usesVideoPresentation(this.assets.datasetRoot) && role !== 'customer'
+        ? videoCarryPlacement(index)
+        : carriedPlacement(
+            this.assets.presentation,
+            role,
+            index,
+            !!actor?.trolley || snapshot.desired > 3,
+          );
 
     const position = actor
       ? this.actors.actorPoint(actor, placement.position)
@@ -482,7 +506,9 @@ export class InteractionTransferRenderer {
       0,
     );
 
-    return { position, rotation, scale: [1, 1, 1] };
+    const size = usesVideoPresentation(this.assets.datasetRoot) && product === 'cotton' ? 0.72 : 1;
+
+    return { position, rotation, scale: [size, size, size] };
   }
 
   /** 从节点世界矩阵复制位置、旋转与缩放，使飞行副本继承源物件实际姿态。 */
@@ -499,7 +525,8 @@ export class InteractionTransferRenderer {
   /** 选择设施原输入或输出槽并应用编辑器变换，缺失槽位时使用交互点作为后备。 */
   private stationPose(station: any, product: string, index: number, input: boolean): Pose {
     const entry = this.assets.slots[station.id] || {};
-    let slots = station.kind === 'shelf' ? entry.inputSlots : entry.outputSlots;
+    const authoredSlots = authoredVisualStockSlots(station);
+    let slots = authoredSlots || (station.kind === 'shelf' ? entry.inputSlots : entry.outputSlots);
 
     if (input) {
       slots = productInputGroup(
@@ -513,14 +540,16 @@ export class InteractionTransferRenderer {
     const slot = slots?.[Math.min(index, slots.length - 1)];
 
     if (slot) {
-      const scale = this.space.scale(station.id);
+      const authored = !!authoredSlots && !input;
+      const scale = authored ? { x: 1, y: 1, z: 1 } : this.space.scale(station.id);
+
+      const rotation = new Quat(
+        ...((slot.rotation || [0, 0, 0, 1]) as [number, number, number, number]),
+      );
 
       return {
-        position: this.space.point(station.id, slot.position),
-        rotation: this.space.rotation(
-          station.id,
-          new Quat(...((slot.rotation || [0, 0, 0, 1]) as [number, number, number, number])),
-        ),
+        position: authored ? slot.position : this.space.point(station.id, slot.position),
+        rotation: authored ? rotation : this.space.rotation(station.id, rotation),
         scale: [
           scale.x * (slot.scale?.[0] ?? 1),
           scale.y * (slot.scale?.[1] ?? 1),
@@ -553,6 +582,22 @@ export class InteractionTransferRenderer {
 
     const actor = this.actors.actors.get(destination.id);
 
+    if (destination.kind === 'cash' && usesVideoPresentation(this.assets.datasetRoot) && actor) {
+      const index = Math.max(0, videoWalletValues(this.lastState?.money || 0).length - 1);
+      const node = liveChildren(actor.walletCoins)[index];
+      const local = videoWalletPlacement(index, !!this.lastState?.player?.inventory?.length);
+
+      return valid(node)
+        ? { node, pose: this.nodePose(node) }
+        : {
+            pose: {
+              ...destination.fallback,
+              position: this.actors.actorPoint(actor, local.position),
+              scale: [1, 1, 1],
+            },
+          };
+    }
+
     if (destination.kind === 'cash' || destination.kind === 'pad') {
       return { pose: destination.fallback };
     }
@@ -561,7 +606,7 @@ export class InteractionTransferRenderer {
 
     return valid(node) && node.name === destination.product
       ? { node, pose: this.nodePose(node) }
-      : { pose: this.actorPose(destination.snapshot, destination.index) };
+      : { pose: this.actorPose(destination.snapshot, destination.index, destination.product) };
   }
 
   /** 连续交接若取走尚在飞来的货物，就从其当前轨迹位置续接并回收旧飞行。 */

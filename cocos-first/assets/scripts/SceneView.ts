@@ -1,3 +1,5 @@
+import type { VideoCourtyardAuthoring } from './authoring/VideoCourtyardAuthoring';
+import { RitualRenderer } from './rendering/RitualRenderer';
 import { Node, Mesh, Material, Mat4 } from 'cc';
 import { RenderAssets } from './rendering/RenderAssets';
 import { RenderSpace } from './rendering/RenderSpace';
@@ -33,6 +35,8 @@ export class SceneView {
   readonly markerRenderer: MarkerRenderer;
   readonly cashierZones: CashierZoneRenderer;
   readonly crops: CropCutRenderer;
+  readonly ritual: RitualRenderer;
+  readonly courtyard: VideoCourtyardAuthoring | null;
   readonly puffRenderer: PuffRenderer;
   readonly interactionRenderer: InteractionTransferRenderer;
   private lastTime: number | null = null;
@@ -76,6 +80,8 @@ export class SceneView {
     this.cashRenderer = new CashRenderer(this.assets, this.space);
     this.markerRenderer = new MarkerRenderer(this.assets, this.space);
     this.cashierZones = new CashierZoneRenderer(this.assets, this.space);
+    this.ritual = new RitualRenderer(bindings?.getRitualAuthoring?.());
+    this.courtyard = bindings?.getVideoCourtyard?.() || null;
     this.crops = new CropCutRenderer(this.assets, this.staticRenderer);
 
     this.interactionRenderer = new InteractionTransferRenderer(
@@ -125,6 +131,8 @@ export class SceneView {
     this.actorRenderer.sync(state, dt);
     this.interactionRenderer.sync(state);
     this.checkoutRenderer.sync(state);
+    this.ritual.sync(state, game);
+    this.courtyard?.sync(state);
 
     this.cashRenderer.sync(
       [...(state.initialCash || []), ...(state.cashPickups || [])],

@@ -17,6 +17,8 @@ Creator 场景统一保存在 `cocos-first/assets/scenes/`，采用 `Store{两�
 | `Store03_Portrait.scene` | 竖屏，原常规超市 03（`Store_3 / level3`） | `/?scene=store03-portrait` | `mm/store03` |
 | `Store13_Cross.scene` | 十字超市，原常规超市 13（`Store_13 / level18`） | `/?scene=store13-cross` | `mm/store13` |
 | `Store01_Wenxiong.scene` | 文兄关1，按飞书白板制作的独立自定义关 | `/?scene=wenxiong1` | `mm/wenxiong1` |
+| `Store1201_Egypt.scene` | Unity埃及1201原导入经营关 | `/?scene=unity-egypt1201` | `mm/unity-egypt1201` |
+| `Store1201_Video.scene` | 木乃伊广告独立关，整体院落、高台与分区显露 | `/?scene=unity-egypt1201-video` | `mm/unity-egypt1201-video` |
 | `Store01_Yiquan.scene` | 一权关1，上下分区、双右门与祭台收银的独立策划关 | `/?scene=yiquan1` | `mm/yiquan1` |
 
 原普通店场景的 UUID 和正式存档键保持不变；重命名不清空现有进度。
@@ -166,3 +168,10 @@ Creator保存13设施、108源模型节点、13建设地贴（含隐藏base）�
 来源 DP5 `MinimartEgypt1201`，完整原生作者场景含16设施、20建设/招聘地贴、219源模型节点、
 128互动点及24互动区域。用户确认仅复刻普通收银经营，省略搬尸体逻辑。
 提取/转换/差异与复跑命令见 [UNITY_IMPORT.md](UNITY_IMPORT.md)。
+
+## 木乃伊广告关
+
+`Store1201_Video` 重新排布原1201资源，还原露天院落、东西金字塔、织布/祭台/南田与西侧扩张。
+未来区域Editor完整可见，玩家开局完全隐藏，支付真实扩张费用后连同地面和碰撞一起开放。
+纱布低长桌位于实体高台左侧，四级台阶可实际登台；配置、资源边界和验收见
+[木乃伊广告独立关](EGYPT_VIDEO_LEVEL.md)。正式存档键为 `mm-unity-egypt1201-video-v1`，旧1201不共用。

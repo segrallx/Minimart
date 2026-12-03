@@ -18,6 +18,12 @@ import {
   transformPoint,
 } from '../CheckoutPresentation';
 import { MowingRenderer } from './MowingRenderer';
+import {
+  usesVideoPresentation,
+  videoCarryPlacement,
+  videoWalletPlacement,
+  videoWalletValues,
+} from '../VideoPresentation';
 import { AnimatedPart } from './AnimatedMesh';
 import { createShape } from './RenderPrimitives';
 import type { RenderAssets } from './RenderAssets';
@@ -43,7 +49,7 @@ export class ActorRenderer {
   /** 汇总玩家、顾客与员工并同步存活角色，清理已离场实体及其动画资源。 */
   sync(state: any, dt: number): void {
     const entities = [
-      { ...state.player, id: 'player', role: 'player' },
+      { ...state.player, id: 'player', role: 'player', walletMoney: state.money },
       ...state.customers.map(
         /** 为顾客快照补齐渲染身份，不修改模拟中的顾客对象。 */
         (entity: any) => ({ ...entity, role: 'customer' }),
@@ -260,6 +266,7 @@ export class ActorRenderer {
       a.renderedYaw = a.yaw;
     }
 
+    const videoCarry = usesVideoPresentation(this.assets.datasetRoot) && e.role !== 'customer';
     const inventory = e.role === 'customer' ? visibleCustomerItems(e) : e.inventory || [];
 
     e.checkoutCarryWhileFlying =
@@ -379,18 +386,23 @@ export class ActorRenderer {
     if (a.signature !== signature) {
       a.carry.destroyAllChildren();
 
-      inventory.forEach(
+      (videoCarry ? inventory.slice(0, 60) : inventory).forEach(
         /** 按库存顺序重建可见货物，并放到对应手部或购物车堆叠槽位。 */
         (p: any, i: number) => {
           const n = this.factory.product(typeof p === 'string' ? p : p.product);
 
           a.carry.addChild(n);
-          const placement = carriedPlacement(this.assets.presentation, a.role, i, usingTrolley);
+
+          const placement = videoCarry
+            ? videoCarryPlacement(i)
+            : carriedPlacement(this.assets.presentation, a.role, i, usingTrolley);
 
           // 商品已按统一世界单位导入，只补偿人物缩放，避免手中货物跟着人物变大。
           const scale = a.node.scale;
 
-          n.setScale(1 / scale.x, 1 / scale.y, 1 / scale.z);
+          const size = videoCarry && p === 'cotton' ? 0.72 : 1;
+
+          n.setScale(size / scale.x, size / scale.y, size / scale.z);
           n.setPosition(...placement.position);
           n.setRotationFromEuler(0, placement.yaw, 0);
         },
@@ -398,6 +410,39 @@ export class ActorRenderer {
 
       a.signature = signature;
     }
+
+    if (videoCarry && e.role === 'player')
+      this.syncVideoWallet(a, e.walletMoney || 0, inventory.length > 0);
+  }
+
+  /** 钱包金币独立挂在后背，不进入物料背包；支付后按真实余额立刻缩短背柱。 */
+  private syncVideoWallet(actor: any, money: number, carriesProducts: boolean): void {
+    const values = videoWalletValues(money);
+
+    if (!actor.walletCoins) {
+      actor.walletCoins = new Node('后背金币 · 与物料容量独立');
+      actor.node.addChild(actor.walletCoins);
+    }
+
+    const signature = JSON.stringify([values, carriesProducts]);
+
+    if (actor.walletSignature === signature) return;
+
+    actor.walletCoins.destroyAllChildren();
+    actor.walletCoinValues = values;
+
+    for (const [index, value] of values.entries()) {
+      const coin = this.factory.currencyCoin();
+      const placement = videoWalletPlacement(index, carriesProducts);
+
+      coin.name = `后背金币 ${index + 1} · ${value}`;
+      actor.walletCoins.addChild(coin);
+      coin.setPosition(...placement.position);
+      coin.setScale(1 / actor.node.scale.x, 1 / actor.node.scale.y, 1 / actor.node.scale.z);
+      coin.representedValue = value;
+    }
+
+    actor.walletSignature = signature;
   }
 
   /** 清理全部角色与索引，供场景卸载或重新载入时释放渲染资源。 */

@@ -1,7 +1,13 @@
+import type { VideoCourtyardAuthoring } from '../authoring/VideoCourtyardAuthoring';
+import type { RitualAuthoring } from '../authoring/RitualAuthoring';
 import type { Mat4, Node } from 'cc';
 
 /** 由 LevelAuthoring 实现的结构接口，使渲染模块无需依赖编辑器组件。 */
 export interface RenderSceneBindings {
+  /** 视频全院使用持久原生节点，扩张只改变已保存分隔墙显隐。 */
+  getVideoCourtyard?(): VideoCourtyardAuthoring | null;
+  /** 祭台动态表现只读取本场景已保存的作者模型。 */
+  getRitualAuthoring?(): RitualAuthoring | null;
   /** 按 APK 源路径取得编辑器中的持久网格节点，以其变换为准。 */
   getSourceNode(sourcePath: string): Node | null;
   /** 枚举编辑器持久源节点与 APK 索引的对应关系。 */

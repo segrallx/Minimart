@@ -4,6 +4,7 @@ import { animationBounds } from '../AnimationPlayback';
 import { checkoutPackageData } from '../CheckoutPresentation';
 import { loadResource, flatMaterial, shadedGeometry, expandedGeometry } from './RenderPrimitives';
 import { propsForScene } from './PropSceneAliases';
+import { usesVideoPresentation, videoCoinGeometry } from '../VideoPresentation';
 
 /** 共享不可变几何与材质；各渲染器独立管理实例节点和动态网格。 */
 export class RenderAssets {
@@ -33,6 +34,9 @@ export class RenderAssets {
   box: Mesh;
   sphere: Mesh;
   coinMesh: Mesh;
+  videoCoinMesh: Mesh;
+  videoCoinOutline: Mesh;
+  videoCoinSource: any;
   outlineMat: Material;
   shadowMat: Material;
   gold: Material;
@@ -131,6 +135,20 @@ export class RenderAssets {
     if (layout.extraMeshes) {
       this.sceneData.meshes = [...this.sceneData.meshes, ...layout.extraMeshes];
       this.sceneData.materials = [...this.sceneData.materials, ...(layout.extraMaterials || [])];
+    }
+
+    if (usesVideoPresentation(this.datasetRoot)) {
+      const originalCoin = this.sceneData.meshes[8]?.[0];
+
+      if (!originalCoin?.positions || !originalCoin?.indices)
+        throw new Error('视频关缺少1201原金币网格');
+
+      // 只建立本实例的包装对象，绝不修改缓存的JsonAsset或旧店纸钞附件。
+      const coin = videoCoinGeometry(originalCoin);
+
+      this.videoCoinSource = { ...coin, submeshes: [{ indices: coin.indices }] };
+      this.videoCoinMesh = this.mesh(shadedGeometry(coin));
+      this.videoCoinOutline = this.mesh(expandedGeometry(coin, 0.025));
     }
 
     const productRoot = this.archiveLayout ? 'mm/reference-products' : this.geometryRoot;

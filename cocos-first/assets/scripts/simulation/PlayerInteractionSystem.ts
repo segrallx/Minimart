@@ -132,11 +132,21 @@ export class PlayerInteractionSystem {
     return this.interactionAreas(station, 'output')?.[0]?.corners || null;
   }
 
-  /** 供拾钞等独立状态机共享原 Mat 判定；返回空值时明确保留旧关已有路径。 */
+  /** 高台高度与平面触发分开校验，避免从台下隔空操作。 */
+  private platformContact(actor: any, station: any): boolean {
+    if (!Number.isFinite(station.platformHeight)) return true;
+
+    const height = actor.y ?? this.game.groundSurfaces?.heightAt(actor) ?? 0;
+
+    return Math.abs(height - station.platformHeight) <= 0.4;
+  }
+
+  /** 只允许真实登台的角色操作高台设施；导航候选按其实际台面高度判定。 */
   nativeContact(actor: any, station: any, side: InteractionSide): boolean | null {
     const areas = this.interactionAreas(station, side);
 
-    if (!this.shelfFrontContact(actor, station)) return false;
+    if (!this.platformContact(actor, station) || !this.shelfFrontContact(actor, station))
+      return false;
 
     return areas
       ? areas.some(
@@ -230,7 +240,7 @@ export class PlayerInteractionSystem {
   private contactTriggers(actor: any, station: any, side: InteractionSide, point: any) {
     const areas = this.interactionAreas(station, side);
 
-    if (!this.shelfFrontContact(actor, station)) return [];
+    if (!this.platformContact(actor, station) || !this.shelfFrontContact(actor, station)) return [];
 
     if (areas)
       return areas.filter(
@@ -259,6 +269,7 @@ export class PlayerInteractionSystem {
       point: Point,
     ) =>
       game.isWalkable(point.x, point.z) &&
+      this.platformContact(point, station) &&
       this.shelfFrontContact(point, station) &&
       (areas
         ? areas.some(
@@ -481,11 +492,11 @@ export class PlayerInteractionSystem {
                 : '先到另一侧投料',
           });
       } else if (s.kind === 'plant' || s.kind === 'delivery') {
-        const mowing = !!s.autoFeedTargets;
+        const mowing = !!s.autoFeedTargets || !!s.mowToInventory;
 
         const room = mowing
           ? !actor.mowing &&
-            this.mowing.targets(s).length > 0 &&
+            (s.mowToInventory ? game._hasCapacity(actor) : this.mowing.targets(s).length > 0) &&
             (!s.cropPatches || !!this.mowing.patch(actor, s))
           : game._hasCapacity(actor);
 
@@ -502,9 +513,13 @@ export class PlayerInteractionSystem {
           can: s.stock > 0 && room,
           name: `${mowing ? '割棉花' : s.kind === 'delivery' ? '取货' : '采集'} · ${game.product(s.product).name}`,
           description: mowing
-            ? this.mowing.targets(s).length
-              ? '挥镰刀后均分飞往织布机'
-              : '先建设织布机'
+            ? s.mowToInventory
+              ? game._hasCapacity(actor)
+                ? '挥镰割棉背起原料，送到织布机入口'
+                : '棉花已背满，先送到织布机投料'
+              : this.mowing.targets(s).length
+                ? '挥镰刀后均分飞往织布机'
+                : '先建设织布机'
             : !game._hasCapacity(actor)
               ? '背包已满，先去补货'
               : s.stock
@@ -564,7 +579,7 @@ export class PlayerInteractionSystem {
         to: s,
       });
     } else if (kind === 'output' || kind === 'harvest') {
-      if (s.autoFeedTargets) {
+      if (s.autoFeedTargets || s.mowToInventory) {
         this.mowing.start(actor, s);
 
         return;
