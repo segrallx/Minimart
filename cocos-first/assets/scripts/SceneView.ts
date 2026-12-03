@@ -9,6 +9,8 @@ import { StockRenderer } from './rendering/StockRenderer';
 import { ActorRenderer } from './rendering/ActorRenderer';
 import { CheckoutRenderer } from './rendering/CheckoutRenderer';
 import { CashRenderer } from './rendering/CashRenderer';
+import { CropCutRenderer } from './rendering/CropCutRenderer';
+import { CashierZoneRenderer } from './rendering/CashierZoneRenderer';
 import { MarkerRenderer } from './rendering/MarkerRenderer';
 import { PuffRenderer } from './rendering/PuffRenderer';
 import { InteractionTransferRenderer } from './rendering/InteractionTransferRenderer';
@@ -29,6 +31,8 @@ export class SceneView {
   readonly checkoutRenderer: CheckoutRenderer;
   readonly cashRenderer: CashRenderer;
   readonly markerRenderer: MarkerRenderer;
+  readonly cashierZones: CashierZoneRenderer;
+  readonly crops: CropCutRenderer;
   readonly puffRenderer: PuffRenderer;
   readonly interactionRenderer: InteractionTransferRenderer;
   private lastTime: number | null = null;
@@ -71,6 +75,8 @@ export class SceneView {
 
     this.cashRenderer = new CashRenderer(this.assets, this.space);
     this.markerRenderer = new MarkerRenderer(this.assets, this.space);
+    this.cashierZones = new CashierZoneRenderer(this.assets, this.space);
+    this.crops = new CropCutRenderer(this.assets, this.staticRenderer);
 
     this.interactionRenderer = new InteractionTransferRenderer(
       this.assets,
@@ -114,6 +120,7 @@ export class SceneView {
     this.puffRenderer.update(dt);
     this.propRenderer.sync(state, game, dt);
     this.staticRenderer.sync(state, game, renderDt ?? dt);
+    this.crops.sync(state);
     this.stockRenderer.sync(state);
     this.actorRenderer.sync(state, dt);
     this.interactionRenderer.sync(state);
@@ -125,6 +132,7 @@ export class SceneView {
     );
 
     this.markerRenderer.sync(state, game);
+    this.cashierZones.sync(state, game);
   }
 
   /** 把模拟交互事件分发给烟雾与转移表现，提交任务只复用飞行动画而不创建库存。 */
@@ -407,7 +415,9 @@ export class SceneView {
     this.propRenderer.destroy();
     this.stockRenderer.destroy();
     this.markerRenderer.destroy();
+    this.cashierZones.destroy();
     this.puffRenderer.destroy();
+    this.crops.destroy();
     this.staticRenderer.destroy();
     this.space.root.destroy();
     this.assets.destroy();

@@ -99,3 +99,11 @@ node_modules
 
 # 本机关卡方案原图、临时构建映射与浏览器验收脚本。
 /temp/
+
+# 隔离导入验收探针不参与产品场景或构建。
+/cocos-first/assets/editor-models-import-probe-wall/
+/cocos-first/assets/editor-models-import-probe-wall.meta
+/cocos-first/assets/resources/mm/import-probe-wall/
+/cocos-first/assets/resources/mm/import-probe-wall.meta
+/cocos-first/assets/scenes/ImportProbe_UnityWall.scene
+/cocos-first/assets/scenes/ImportProbe_UnityWall.scene.meta

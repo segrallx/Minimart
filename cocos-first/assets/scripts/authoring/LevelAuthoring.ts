@@ -202,7 +202,7 @@ export class LevelAuthoring extends Component {
         );
 
         station[kind] =
-          kind.endsWith('Slots') || kind === 'lookAtPoints'
+          Array.isArray(station[kind]) || kind.endsWith('Slots') || kind === 'lookAtPoints'
             ? entries.map(
                 /** 每个站位保留原始 ID，仅更新作者保存的坐标。 */
                 (point) => point.compilePoint(inverse),

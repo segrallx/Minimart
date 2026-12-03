@@ -85,8 +85,14 @@ export class RenderAssets {
   }
 
   /** 按指定纹理与剔除方式创建材质，交由资源仓库统一释放。 */
-  material(hex: string, texture?: Texture2D, outline = false, cullBack = false): Material {
-    const material = flatMaterial(hex, texture, outline, false, cullBack);
+  material(
+    hex: string,
+    texture?: Texture2D,
+    outline = false,
+    cullBack = false,
+    transparent = false,
+  ): Material {
+    const material = flatMaterial(hex, texture, outline, transparent, cullBack);
 
     this.ownedMaterials.add(material);
 

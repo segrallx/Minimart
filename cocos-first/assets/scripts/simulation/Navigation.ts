@@ -756,6 +756,8 @@ export class Navigation {
 
   /** 原设施盒保留真实中心与偏移，只对货架和柜台按当前圆形角色半径预留交易点净空。 */
   private fitAuthoredObstacle(station: any, rectangle: any) {
+    if (station.preserveNavigationObstacles) return rectangle;
+
     const customerAnchors =
       station.kind === 'shelf'
         ? station.customerSlots || []
@@ -772,6 +774,9 @@ export class Navigation {
 
     if (station.kind === 'shelf' || station.kind === 'cashier')
       anchors.push({ point: station.usePoint, radius: this.game.config.radius });
+
+    for (const point of station.navigationAccessPoints || [])
+      anchors.push({ point, radius: this.game.config.radius });
 
     const x = (rectangle.x1 + rectangle.x2) / 2;
     const z = (rectangle.z1 + rectangle.z2) / 2;

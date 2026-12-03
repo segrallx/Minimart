@@ -55,7 +55,7 @@ export class StockRenderer {
       this.syncSlots(
         station.id,
         station.product,
-        station.active === false ? 0 : station.stock || 0,
+        station.active === false || station.autoFeedTargets ? 0 : station.stock || 0,
         slots || [],
         station,
       );

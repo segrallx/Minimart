@@ -17,6 +17,7 @@ import {
   holdsCheckoutPackage,
   transformPoint,
 } from '../CheckoutPresentation';
+import { MowingRenderer } from './MowingRenderer';
 import { AnimatedPart } from './AnimatedMesh';
 import { createShape } from './RenderPrimitives';
 import type { RenderAssets } from './RenderAssets';
@@ -27,6 +28,7 @@ import type { PuffRenderer } from './PuffRenderer';
 /** 动态角色直接读取 Game 已应用场景编排的最终坐标，避免重复叠加设施位置差。 */
 export class ActorRenderer {
   readonly actors = new Map<string, any>();
+  readonly mowing: MowingRenderer;
 
   /** 连接角色素材、场景空间、物件工厂与脚步特效，供后续按模拟状态同步外观。 */
   constructor(
@@ -34,7 +36,9 @@ export class ActorRenderer {
     readonly space: RenderSpace,
     readonly factory: RenderableFactory,
     readonly puffs: PuffRenderer,
-  ) {}
+  ) {
+    this.mowing = new MowingRenderer(assets);
+  }
 
   /** 汇总玩家、顾客与员工并同步存活角色，清理已离场实体及其动画资源。 */
   sync(state: any, dt: number): void {
@@ -70,7 +74,10 @@ export class ActorRenderer {
   actorPoint(actor: any, local: number[]) {
     const p = actor.node.worldPosition;
 
-    return transformPoint(local, [p.x, p.y, p.z], 180 - (actor.yaw * 180) / Math.PI);
+    const scale = actor.node.worldScale || { x: 1, y: 1, z: 1 };
+    const scaled = [local[0] * scale.x, local[1] * scale.y, local[2] * scale.z];
+
+    return transformPoint(scaled, [p.x, p.y, p.z], 180 - (actor.yaw * 180) / Math.PI);
   }
 
   /** 让普通封箱对准顾客躯干中线；保留原槽位高度、前伸距离和箱盖朝向。 */
@@ -129,6 +136,12 @@ export class ActorRenderer {
       const node = new Node('Original character ' + id);
 
       this.space.root.addChild(node);
+
+      // Unity 迁移关通过自身数据指定视觉比例，原 APK 关卡保持默认尺寸。
+      const characterScale =
+        this.assets.sceneData.characterScales?.[role] ?? this.assets.sceneData.characterScale ?? 1;
+
+      node.setScale(characterScale, characterScale, characterScale);
 
       const renderers = [],
         data = this.assets.characterData[role],
@@ -240,6 +253,8 @@ export class ActorRenderer {
     if (current.x !== position[0] || current.y !== position[1] || current.z !== position[2])
       a.node.setPosition(...position);
 
+    if (e.mowing) a.yaw = smoothYaw(a.yaw, e.mowing.yaw, dt);
+
     if (a.renderedYaw !== a.yaw) {
       a.node.setRotationFromEuler(0, 180 - (a.yaw * 180) / Math.PI, 0);
       a.renderedYaw = a.yaw;
@@ -253,7 +268,7 @@ export class ActorRenderer {
       time - e.checkoutLastPackedAt < 0.5;
 
     const usingTrolley = usesTrolley(e, !!a.trolley),
-      action = characterAction(e, moving, !!a.trolley);
+      action = e.mowing ? 'Idle_Happy_Carry' : characterAction(e, moving, !!a.trolley);
 
     if (a.action !== action) {
       if (a.action && (!a.action.startsWith('Run') || !action.startsWith('Run'))) a.clipTime = 0;
@@ -265,9 +280,11 @@ export class ActorRenderer {
     a.pose.transition = characterTransitionDuration(action);
     a.pose.update(action, a.clipTime, dt);
 
+    const renderedPositions = this.mowing.sync(a, e, time);
+
     a.renderers.forEach(
       /** 将本帧身体姿态写入各自网格，确保不同子网格读取正确的顶点数组。 */
-      (pair) => pair.part.update(a.pose.positions[pair.r]),
+      (pair) => pair.part.update(renderedPositions[pair.r]),
     );
 
     if (e.role === 'customer') {
@@ -370,6 +387,10 @@ export class ActorRenderer {
           a.carry.addChild(n);
           const placement = carriedPlacement(this.assets.presentation, a.role, i, usingTrolley);
 
+          // 商品已按统一世界单位导入，只补偿人物缩放，避免手中货物跟着人物变大。
+          const scale = a.node.scale;
+
+          n.setScale(1 / scale.x, 1 / scale.y, 1 / scale.z);
           n.setPosition(...placement.position);
           n.setRotationFromEuler(0, placement.yaw, 0);
         },

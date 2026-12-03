@@ -36,6 +36,8 @@ export interface WorkerJobDefinition extends Point {
   id: string;
   name: string;
   role: 'cashier' | 'shelf' | 'feed';
+  /** 综合搬运岗位同时服务显式目标中的工厂输入；缺省时保持旧岗位职责。 */
+  includeFactoryInputs?: boolean;
   cost: number;
   requires: string[];
   /** 任一来源完成即可显露岗位地贴，额外依赖仍由 requires 限制。 */
@@ -296,7 +298,15 @@ function transformStation(
   result.y = center.y;
   result.z = center.z;
 
-  for (const key of ['usePoint', 'customerPoint', 'inputPoint', 'outputPoint', 'queueEntryPoint']) {
+  for (const key of [
+    'usePoint',
+    'customerPoint',
+    'inputPoint',
+    'outputPoint',
+    'queueEntryPoint',
+    'staffPoint',
+    'cashPoint',
+  ]) {
     if (
       !result[key] ||
       (!explicitMatrix &&
@@ -316,6 +326,9 @@ function transformStation(
     'cashOutputSlots',
     'lookAtPoints',
     'cashPickupArea',
+    'shelfServiceEdge',
+    'cropPatches',
+    'navigationAccessPoints',
   ]) {
     if (
       !Array.isArray(result[key]) ||

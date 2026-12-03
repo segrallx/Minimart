@@ -1,4 +1,5 @@
 import { effectivePlayerSpeed } from '../BalanceRules.ts';
+import { MowingSystem } from './MowingSystem.ts';
 import type { Point, SimulationContext } from './SimulationTypes.ts';
 import { distance } from './SimulationMath.ts';
 import { transformLogicalPoint } from '../level/LevelDefinition.ts';
@@ -13,6 +14,7 @@ import { INTERACTION_TIMING } from '../InteractionPresentation.ts';
 /** 独立于渲染器和引擎的玩家移动与站点交互规则。 */
 export class PlayerInteractionSystem {
   game: SimulationContext;
+  readonly mowing: MowingSystem;
   private pickupActor: any = null;
   private pickupClock = 0;
   private outputContacts: string[] = [];
@@ -27,6 +29,7 @@ export class PlayerInteractionSystem {
   /** 接入共享模拟状态，集中处理玩家移动与站点交互规则。 */
   constructor(game: SimulationContext) {
     this.game = game;
+    this.mowing = new MowingSystem(game);
   }
 
   /** 按角色专属容量优先、全局容量兜底，判断背包是否还有空位。 */
@@ -133,16 +136,44 @@ export class PlayerInteractionSystem {
   nativeContact(actor: any, station: any, side: InteractionSide): boolean | null {
     const areas = this.interactionAreas(station, side);
 
+    if (!this.shelfFrontContact(actor, station)) return false;
+
     return areas
       ? areas.some(
           /** 只检测本关已声明的独立 Mat，不回退到更大的工作点距离。 */
-          (mat) => this.withinMat(actor, mat),
+          (mat) =>
+            this.withinMat(
+              actor,
+              mat,
+              side === 'cash' ? this.game.config.cashInteractionRadius : undefined,
+            ),
         )
       : null;
   }
 
+  /** 已声明正面边界的货架只允许前沿接触，拒绝背面和相邻侧隔物件投料。 */
+  private shelfFrontContact(actor: any, station: any): boolean {
+    const edge = station.shelfServiceEdge;
+
+    if (!edge || edge.length !== 2) return true;
+
+    const [a, b] = edge,
+      dx = b.x - a.x,
+      dz = b.z - a.z;
+
+    const length = dx * dx + dz * dz;
+    const along = (actor.x - a.x) * dx + (actor.z - a.z) * dz;
+    const side = dx * (actor.z - a.z) - dz * (actor.x - a.x);
+
+    return length > 1e-8 && along >= -1e-7 && along <= length + 1e-7 && side <= 1e-7;
+  }
+
   /** 用射线奇偶规则兼容作者凹多边形，并保留玩家半径一胶囊的边界接触与退化范围行为。 */
-  private withinArea(actor: any, area: NativeInteractionMat['corners']) {
+  private withinArea(
+    actor: any,
+    area: NativeInteractionMat['corners'],
+    radius = this.game.config.nativeInteractionRadius ?? HARVEST_PLAYER_RADIUS,
+  ) {
     let inside = false;
     let distanceSquared = Infinity;
     let twiceArea = 0;
@@ -170,14 +201,12 @@ export class PlayerInteractionSystem {
       );
     }
 
-    return (
-      (inside && Math.abs(twiceArea) > 1e-8) || distanceSquared <= HARVEST_PLAYER_RADIUS ** 2 + 1e-8
-    );
+    return (inside && Math.abs(twiceArea) > 1e-8) || distanceSquared <= radius ** 2 + 1e-8;
   }
 
   /** 牛舍输入原为竖直胶囊，投影后按轴段与玩家胶囊接触，不能把空角点当作无效盒。 */
-  private withinMat(actor: any, mat: NativeInteractionMat) {
-    if (!mat.capsule) return this.withinArea(actor, mat.corners);
+  private withinMat(actor: any, mat: NativeInteractionMat, contactRadius?: number) {
+    if (!mat.capsule) return this.withinArea(actor, mat.corners, contactRadius);
 
     const { start, end, radius } = mat.capsule;
     const dx = end.x - start.x;
@@ -200,6 +229,8 @@ export class PlayerInteractionSystem {
   /** 返回当前真实接触的独立 Mat；尚无原盒证据的货架、配送和自建设施沿用既有交互点。 */
   private contactTriggers(actor: any, station: any, side: InteractionSide, point: any) {
     const areas = this.interactionAreas(station, side);
+
+    if (!this.shelfFrontContact(actor, station)) return [];
 
     if (areas)
       return areas.filter(
@@ -228,6 +259,7 @@ export class PlayerInteractionSystem {
       point: Point,
     ) =>
       game.isWalkable(point.x, point.z) &&
+      this.shelfFrontContact(point, station) &&
       (areas
         ? areas.some(
             /** 双输入分别检查绑定商品；空输入或满料不影响几何有效性。 */ (area) =>
@@ -449,6 +481,14 @@ export class PlayerInteractionSystem {
                 : '先到另一侧投料',
           });
       } else if (s.kind === 'plant' || s.kind === 'delivery') {
+        const mowing = !!s.autoFeedTargets;
+
+        const room = mowing
+          ? !actor.mowing &&
+            this.mowing.targets(s).length > 0 &&
+            (!s.cropPatches || !!this.mowing.patch(actor, s))
+          : game._hasCapacity(actor);
+
         const trigger = this.contactTriggers(actor, s, 'output', s.usePoint)[0];
 
         if (!trigger) continue;
@@ -457,17 +497,21 @@ export class PlayerInteractionSystem {
           s,
           contactId: trigger.contactId,
           point: s.usePoint,
-          priority: s.stock && game._hasCapacity(actor) ? 60 : 2,
+          priority: s.stock && room ? 60 : 2,
           kind: s.kind === 'delivery' ? 'output' : 'harvest',
-          can: s.stock > 0 && game._hasCapacity(actor),
-          name: `${s.kind === 'delivery' ? '取货' : '采集'} · ${game.product(s.product).name}`,
-          description: !game._hasCapacity(actor)
-            ? '背包已满，先去补货'
-            : s.stock
-              ? '靠近自动采集'
-              : s.kind === 'delivery'
-                ? '等待配送'
-                : '等待生长',
+          can: s.stock > 0 && room,
+          name: `${mowing ? '割棉花' : s.kind === 'delivery' ? '取货' : '采集'} · ${game.product(s.product).name}`,
+          description: mowing
+            ? this.mowing.targets(s).length
+              ? '挥镰刀后均分飞往织布机'
+              : '先建设织布机'
+            : !game._hasCapacity(actor)
+              ? '背包已满，先去补货'
+              : s.stock
+                ? '靠近自动采集'
+                : s.kind === 'delivery'
+                  ? '等待配送'
+                  : '等待生长',
         });
       } else if (
         s.kind === 'cashier' &&
@@ -520,6 +564,12 @@ export class PlayerInteractionSystem {
         to: s,
       });
     } else if (kind === 'output' || kind === 'harvest') {
+      if (s.autoFeedTargets) {
+        this.mowing.start(actor, s);
+
+        return;
+      }
+
       s.stock--;
       actor.inventory.push(s.product);
 
@@ -597,6 +647,12 @@ export class PlayerInteractionSystem {
 
     this.resetActor(p);
     this.finishPickupAnimations();
+
+    this.mowing.update(
+      p,
+      /** 离开真实作物接触区就停止挥割，不隔远程地形收割。 */
+      (station) => this.nativeContact(p, station, 'output') === true,
+    );
 
     // 实物任务区域优先于同帧设施交互，避免交付腾出空位后又自动取回附近货物。
     if (game.deliveryTaskSystem.interact(dt)) return;

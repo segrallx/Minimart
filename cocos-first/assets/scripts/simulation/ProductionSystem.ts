@@ -81,6 +81,21 @@ export class ProductionSystem {
       if (s.kind === 'delivery') {
         this.updateDelivery(s, dt);
       } else if (s.kind === 'plant') {
+        if (s.cropPatches) {
+          for (const patch of s.cropPatches) {
+            if (patch.readyAt > 0 && patch.readyAt <= game.state.time) {
+              patch.readyAt = 0;
+            }
+          }
+
+          s.stock = s.cropPatches.filter(
+            /** 就绪片数是库存权威来源，兼容分片功能加入前的旧存档。 */
+            (patch) => patch.readyAt <= game.state.time,
+          ).length;
+
+          continue;
+        }
+
         if (s.stock < s.capacity) {
           s.regrow += dt;
 
