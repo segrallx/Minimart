@@ -11,6 +11,8 @@ const meshes = {
 };
 
 const pointKinds = {
+  inputSlots: { label: '物料摆放槽', color: '#4e9aff' },
+  outputSlots: { label: '成品摆放槽', color: '#00e6b0' },
   customerSlots: { label: '顾客取货点', color: '#00d8ff' },
   queueSlots: { label: '收银排队点', color: '#ffd23f' },
   lookAtPoints: { label: '注视目标', color: '#d27aff' },

@@ -330,7 +330,10 @@ export class MiniMart extends Component {
       );
 
       if (this.sceneInfo.id !== 'store01-classic')
-        this.cameraRig.setOverviewBounds(this.simulation.levelDefinition.navigation.bounds);
+        this.cameraRig.setOverviewBounds(
+          this.simulation.levelDefinition.camera?.overviewBounds ||
+            this.simulation.levelDefinition.navigation.bounds,
+        );
 
       this.unlockCamera = new UnlockCameraDirector(
         /* 每次展示都读取当前 Editor 编排与员工位置，不保存过期的原版世界坐标。 */ (target) =>

@@ -8,6 +8,12 @@ export class ObstacleAuthoring extends Component {
   @property({ displayName: '碰撞 ID' })
   obstacleId = '';
 
+  @property({ displayName: '此阶段开放后移除碰撞' })
+  disabledAfterStage = '';
+
+  @property({ displayName: '此阶段开放后启用碰撞' })
+  enabledAfterStage = '';
+
   @property({
     displayName: '范围尺寸',
     tooltip: 'X/Z 是地面宽深；可移动或旋转节点。运行使用旋转后的包围框。',
@@ -33,6 +39,8 @@ export class ObstacleAuthoring extends Component {
 
     return {
       id: this.obstacleId,
+      ...(this.disabledAfterStage ? { disabledAfterStage: this.disabledAfterStage } : {}),
+      ...(this.enabledAfterStage ? { enabledAfterStage: this.enabledAfterStage } : {}),
       x1: Math.min(
         ...corners.map(
           /** 提取世界 X 坐标以求最小边界。 */

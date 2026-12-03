@@ -118,6 +118,8 @@ export interface Station extends Point {
   /** 单个采集设施的再生秒数；省略时沿用旧关卡的全局生长配置。 */
   regrowDuration?: number;
   autoFeedTargets?: string[];
+  /** 本关显式启用背棉时，挥割产物进入角色背包，随后必须真实投到机器入口。 */
+  mowToInventory?: boolean;
   autoFeedCursor?: number;
   cropPatches?: Array<Point & { id: string; readyAt: number }>;
   mowRegrowSeconds?: number;

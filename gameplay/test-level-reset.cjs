@@ -25,7 +25,9 @@ function load(file, dependencies = {}, globals = {}) {
   vm.runInNewContext(compiled.outputText, {
     exports,
     /** 仅提供当前被测方法需要的依赖，避免启动真实场景。 */
-    require: (name) => dependencies[name] || {},
+    require: (name) =>
+      dependencies[name] ||
+      (name.endsWith('VideoPresentation') ? load('VideoPresentation.ts') : {}),
     ...globals,
   });
 

@@ -365,6 +365,8 @@ export async function buildDefaultLevel(authoring: LevelAuthoring, map: any) {
     const author = node.addComponent(ObstacleAuthoring);
 
     author.obstacleId = obstacle.id;
+    author.disabledAfterStage = obstacle.disabledAfterStage || '';
+    author.enabledAfterStage = obstacle.enabledAfterStage || '';
     author.size.set(obstacle.x2 - obstacle.x1, 2, obstacle.z2 - obstacle.z1);
     const collider = node.addComponent(BoxCollider);
 

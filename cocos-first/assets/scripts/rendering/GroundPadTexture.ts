@@ -1,5 +1,6 @@
 import { JsonAsset, Material, Texture2D, Vec3 } from 'cc';
 import { flatMaterial, loadResource } from './RenderPrimitives';
+import { usesVideoPresentation, VIDEO_COIN_ICON } from '../VideoPresentation';
 import { groundPadDescriptor, groundPadLockText } from './PadPresentation';
 import type { PadVisualDescriptor, PadVisualState } from './PadPresentation';
 
@@ -78,6 +79,17 @@ export class GroundPadTextureSource {
         padNodeDescriptors: { ...original.padNodeDescriptors, ...authored.padNodeDescriptors },
       };
     } else this.data = authored;
+
+    if (usesVideoPresentation(datasetRoot)) {
+      // 只克隆当前地贴数据壳，不原地改写共享JsonAsset与旧关图集。
+      this.data = {
+        ...this.data,
+        sprites: {
+          ...this.data.sprites,
+          cashIcon: { ...this.data.sprites.cashIcon, dataUri: VIDEO_COIN_ICON },
+        },
+      };
+    }
 
     await Promise.all(
       Object.entries(this.data.sprites).map(

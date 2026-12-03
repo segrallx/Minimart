@@ -141,6 +141,7 @@ const products = { PRODUCTS: { tomato: { price: 2 }, milk: { price: 4 } } };
 let worldLabelModule;
 let customerBubbleModule;
 let sceneCatalogModule;
+let videoPresentationModule;
 
 /** 组件字段初始化读取真实场景目录，测试不伪造或重定义普通版存档身份。 */
 function loadSceneCatalog() {
@@ -189,6 +190,28 @@ function loadCustomerBubblePresentation() {
   return (customerBubbleModule = moduleContext.exports);
 }
 
+/** 加载真实视频货币纯规则，标签切换测试不能用空依赖绕过新关金币分支。 */
+function loadVideoPresentation() {
+  if (videoPresentationModule) return videoPresentationModule;
+
+  const source = fs.readFileSync(
+    require('path').join(__dirname, '../cocos-first/assets/scripts/VideoPresentation.ts'),
+    'utf8',
+  );
+
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS },
+    reportDiagnostics: true,
+  });
+
+  assert.equal(compiled.diagnostics.length, 0);
+  const moduleContext = { exports: {} };
+
+  vm.runInNewContext(compiled.outputText, moduleContext);
+
+  return (videoPresentationModule = moduleContext.exports);
+}
+
 /** 缓存并加载真实世界标签模块，使回归测试覆盖拆分后的实现。 */
 function loadWorldLabelOverlay() {
   if (worldLabelModule) return worldLabelModule;
@@ -215,7 +238,9 @@ function loadWorldLabelOverlay() {
           ? products
           : id === './CustomerBubblePresentation'
             ? loadCustomerBubblePresentation()
-            : {},
+            : id === '../VideoPresentation'
+              ? loadVideoPresentation()
+              : {},
   };
 
   vm.runInNewContext(compiled.outputText, moduleContext);
@@ -464,6 +489,19 @@ assert(m.labelNodes.has('build:cashierA'));
 assert(
   m.labelNodes.has('build:job:cashierA'),
   'editable chains can expose matching build/hire IDs together without label collision',
+);
+
+m.simulation.levelDefinition = { datasetRoot: 'mm/unity-egypt1201-video' };
+m.lateUpdate();
+assert.equal(m.labelNodes.get('build:cashierA').icon.src, loadVideoPresentation().VIDEO_COIN_ICON);
+assert.equal(m.cashIcon, 'cash', 'video override must not mutate the original shared cash icon');
+m.simulation.levelDefinition = { datasetRoot: 'mm/unity-egypt1201' };
+m.lateUpdate();
+
+assert.equal(
+  m.labelNodes.get('build:cashierA').icon.src,
+  'cash',
+  'returning to original1201 restores dollar artwork',
 );
 
 m.simulation.deliveryTasks = [

@@ -39,6 +39,15 @@ class InteractionPointStub {}
 /** 用类型身份区分新区域作者列表，旧数据包夹具继续读取原始交互范围。 */
 class InteractionAreaStub {}
 
+/** 旧关夹具没有高台组件，保留新增作者类型身份而不替代实际编译方法。 */
+class WalkableSurfaceStub {}
+
+/** 旧关夹具没有祭祀流程，此类型只用于作者入口依赖边界。 */
+class RitualStub {}
+
+/** 旧关夹具没有分区院落，此类型避免加载无关的Creator资源创建逻辑。 */
+class VideoCourtyardStub {}
+
 /** 兼容作者组件中读取的节点坐标。 */
 class VecStub {
   /** 保存向量值，不模拟引擎矩阵计算。 */
@@ -143,6 +152,14 @@ function loadAuthoring() {
     if (path === './SpawnMarker') return { SpawnMarker: SpawnStub, SpawnRole: roles };
 
     if (path === './ObstacleAuthoring') return { ObstacleAuthoring: ObstacleStub };
+
+    if (path === './WalkableSurfaceAuthoring')
+      return { WalkableSurfaceAuthoring: WalkableSurfaceStub };
+
+    if (path === './RitualAuthoring') return { RitualAuthoring: RitualStub };
+
+    if (path === './VideoCourtyardAuthoring')
+      return { VideoCourtyardAuthoring: VideoCourtyardStub };
 
     if (path === './DeliveryTaskAuthoring') return { DeliveryTaskAuthoring: DeliveryTaskStub };
 

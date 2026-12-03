@@ -1,0 +1,718 @@
+import { _decorator, assetManager, Component, Material, Mesh, MeshRenderer, Node, Vec3 } from 'cc';
+import { EDITOR } from 'cc/env';
+import type { RitualDefinition } from '../simulation/RitualSystem';
+import type { Point } from '../simulation/SimulationTypes';
+import { WalkableSurfaceAuthoring } from './WalkableSurfaceAuthoring';
+import { ObstacleAuthoring } from './ObstacleAuthoring';
+import { FacilityAuthoring } from './FacilityAuthoring';
+
+const { ccclass, property, menu } = _decorator;
+const builtin = '1263d74c-8167-4928-91a6-4e2672411f47';
+
+const meshIds = {
+  box: `${builtin}@a804a`,
+  sphere: `${builtin}@17020`,
+  capsule: `${builtin}@801ec`,
+};
+
+const materialIds = {
+  stone: 'cad382d8-f556-47d1-b560-0b00b992a02a',
+  gold: 'af2ef423-74e6-4ecf-9d43-fe9362cc870d',
+  white: 'a24b6c6e-c8aa-4ae2-8e5e-abc4f8965048',
+  blue: 'd259cbba-9073-481d-806e-99b609738f92',
+  green: '9840b05e-89dc-40ce-8c6b-4bc9562b6dda',
+  red: '072af759-887c-413b-a960-06b41cd8c9d0',
+};
+
+/** 通过 Creator 持久资源加载网格和材质，避免保存后丢失运行时临时几何。 */
+async function persistentAsset<T>(uuid: string): Promise<T> {
+  return new Promise(
+    /** 资源缺失立即中止作者生成，保留原场景供排查。 */
+    (resolve, reject) =>
+      assetManager.loadAny(
+        uuid,
+        /** 保留原始导入错误，不保存缺失的模型引用。 */
+        (error, asset) => (error ? reject(error) : resolve(asset as T)),
+      ),
+  );
+}
+
+/** 把编辑器保存的物料、身体与棺材去向节点编译成经营规则，并保留可编辑示意模型。 */
+@ccclass('RitualAuthoring')
+@menu('MiniMart/木乃伊祭台与运棺路径')
+export class RitualAuthoring extends Component {
+  @property({ type: Node, displayName: '完整可站立祭祀高台' })
+  servicePlatform: Node | null = null;
+  @property({ type: [Node], displayName: '祭祀平台及四阶可站表面' })
+  platformSurfaces: Node[] = [];
+  @property({ type: [Node], displayName: '祭祀平台侧边与楼梯侧边碰撞' })
+  platformSideWalls: Node[] = [];
+  @property({ type: Node, displayName: '待处理人形入口' })
+  inboundPoint: Node | null = null;
+  @property({ type: Node, displayName: '祭台加工台面' })
+  tablePoint: Node | null = null;
+  @property({ type: [Node], displayName: '棺材运送路径（按顺序）' })
+  route: Node[] = [];
+  @property({ type: [Node], displayName: '运棺可见轨道段' })
+  routeSegments: Node[] = [];
+  @property({ min: 0.2, displayName: '轨道宽度' })
+  trackWidth = 3.4;
+  @property({ min: 0.02, displayName: '轨道厚度' })
+  trackThickness = 0.15;
+  @property({ displayName: '轨道地面高度' })
+  trackHeight = 0.18;
+  @property({ visible: false })
+  materialPaletteJson = '';
+  private routeVisualSignature = '';
+
+  @property({ type: Node, displayName: '台上待处理人形' })
+  body: Node | null = null;
+  @property({ type: Node, displayName: '装台移动人形' })
+  loadingBody: Node | null = null;
+  @property({ type: Node, displayName: '白色裹布加工结果' })
+  wrappedBody: Node | null = null;
+  @property({ type: Node, displayName: '金棺及装饰' })
+  coffin: Node | null = null;
+  @property({ type: [Node], displayName: '开田前杂草' })
+  uncultivatedWeeds: Node[] = [];
+  @property({ type: Node, displayName: '缺布红叉' })
+  shortageMarker: Node | null = null;
+  @property({ type: Node, displayName: '金字塔入口示意' })
+  exitModel: Node | null = null;
+
+  /** 汇总分属设施作者节点的模型引用，材质与躺姿工具仍能覆盖完整祭祀表现。 */
+  private getVisualRenderers(): MeshRenderer[] {
+    const result = new Set<MeshRenderer>();
+
+    const roots = [
+      this.node,
+      this.servicePlatform,
+      this.tablePoint,
+      this.inboundPoint,
+      this.shortageMarker,
+      ...this.uncultivatedWeeds,
+    ];
+
+    for (const root of roots) {
+      if (!root?.isValid) continue;
+
+      for (const renderer of root.getComponentsInChildren(MeshRenderer)) result.add(renderer);
+    }
+
+    return [...result];
+  }
+
+  /** 将祭祀、杂草和缺料标记挂到对应设施子组，保留世界布局并让设施移动真正带动整组作者内容。 */
+  attachFacilityGroups() {
+    if (!EDITOR) throw new Error('只能在 Creator 中整理祭台设施作者结构');
+
+    const facilities = this.node.scene.getComponentsInChildren(FacilityAuthoring);
+
+    /** 每个作者子组只接受本关实际设施，不额外挂载嵌套 FacilityAuthoring。 */
+    const group = (stationId: string, name: string): Node => {
+      const facility = facilities.find(
+        /** 稳定设施ID保证祭祀模型不会挂到同名环境占位上。 */
+        (candidate) => candidate.stationId === stationId,
+      );
+
+      if (!facility) throw new Error('缺少设施作者节点：' + stationId);
+
+      let node = facility.node.getChildByName(name);
+
+      if (!node) {
+        node = new Node(name);
+        facility.node.addChild(node);
+      }
+
+      if (node.getComponent(FacilityAuthoring)) throw new Error('祭祀子组不能嵌套设施作者组件');
+
+      return node;
+    };
+
+    const altar = group('u145', '祭祀处理作者组 · 平台与装台锚点');
+    const field = group('u142', '未开垦杂草作者组 · 随棉田移动');
+    const supply = group('u11', '供布状态作者组 · 缺料标记');
+    let reparented = 0;
+
+    /** 重挂接保留完整世界 Transform，整理作者结构不会造成当前地图位置跳变。 */
+    const attach = (node: Node | null, parent: Node) => {
+      if (!node || node.parent === parent) return;
+
+      node.setParent(parent, true);
+      reparented++;
+    };
+
+    attach(this.servicePlatform, altar);
+    attach(this.tablePoint, altar);
+    attach(this.inboundPoint, altar);
+
+    for (const weeds of this.uncultivatedWeeds) attach(weeds, field);
+
+    attach(this.shortageMarker, supply);
+
+    const previousStart = this.route[0];
+
+    if (!this.tablePoint) throw new Error('祭台加工台面作者引用缺失');
+
+    this.route[0] = this.tablePoint;
+
+    if (
+      previousStart &&
+      previousStart !== this.tablePoint &&
+      previousStart.name === '03 运棺路径 01' &&
+      !previousStart.children.length &&
+      !previousStart.getComponents(Component).length
+    )
+      previousStart.destroy();
+
+    this.routeVisualSignature = '';
+    this.syncRouteVisuals();
+
+    return {
+      reparented,
+      routeStartIsTable: this.route[0] === this.tablePoint,
+      nestedFacilities: altar.getComponentsInChildren(FacilityAuthoring).length,
+    };
+  }
+
+  /** 读取保存后的世界 Transform，编辑节点便会同时改变加工位置和运棺去向。 */
+  getDefinition(base: RitualDefinition): RitualDefinition {
+    this.syncRouteVisuals();
+
+    /** 统一反转 Creator 的 Z 轴，避免路径与逻辑层镜像。 */
+    const point = (node: Node): Point => ({
+      x: node.worldPosition.x,
+      y: node.worldPosition.y,
+      z: -node.worldPosition.z,
+    });
+
+    return {
+      ...base,
+      inboundPoint: this.inboundPoint ? point(this.inboundPoint) : base.inboundPoint,
+      tablePoint: this.tablePoint ? point(this.tablePoint) : base.tablePoint,
+      route:
+        this.route.length >= 2
+          ? this.route.map(
+              /** 作者数组顺序决定棺材实际经过的转折点。 */
+              (node) => point(node),
+            )
+          : base.route,
+    };
+  }
+
+  /** 用已保存轨道引用跟随路径锚点，保证可见通道与实际运棺路线一致。 */
+  syncRouteVisuals(): void {
+    const signature =
+      this.route
+        .map(
+          /** 世界坐标变动时才更新轨道，避免每帧反复写入相同 Transform。 */
+          (point) => `${point.worldPosition.x},${point.worldPosition.y},${point.worldPosition.z}`,
+        )
+        .join('|') + `:${this.trackWidth}:${this.trackThickness}:${this.trackHeight}`;
+
+    if (signature === this.routeVisualSignature) return;
+
+    this.routeVisualSignature = signature;
+
+    for (let index = 0; index < this.routeSegments.length; index++) {
+      const segment = this.routeSegments[index];
+      const previous = this.route[index]?.worldPosition;
+      const current = this.route[index + 1]?.worldPosition;
+
+      segment.active = !!previous && !!current;
+
+      if (!previous || !current) continue;
+
+      segment.setWorldPosition(
+        (current.x + previous.x) / 2,
+        this.trackHeight,
+        (current.z + previous.z) / 2,
+      );
+
+      segment.setWorldRotationFromEuler(
+        0,
+        (Math.atan2(current.x - previous.x, current.z - previous.z) * 180) / Math.PI,
+        0,
+      );
+
+      segment.setWorldScale(
+        this.trackWidth,
+        this.trackThickness,
+        Math.hypot(current.x - previous.x, current.z - previous.z),
+      );
+    }
+
+    const destination = this.route[this.route.length - 1];
+
+    if (this.exitModel && destination) this.exitModel.setWorldPosition(destination.worldPosition);
+  }
+
+  /** 仅通过 Creator 修复已保存人形躺姿与轨道引用，不删除或重建原生节点。 */
+  repairVisualLayout() {
+    if (!EDITOR) throw new Error('只能在 Creator 中修复祭台作者模型');
+
+    this.routeSegments = this.node.children
+      .filter(
+        /** 老场景已有轨道按创建顺序补回持久引用，不生成第二套通道。 */
+        (child) => child.name.startsWith('送往金字塔的金色通道 '),
+      )
+      .sort(
+        /** 轨道编号与作者路径数组一一对应。 */
+        (a, b) => Number(a.name.split(' ').slice(-1)[0]) - Number(b.name.split(' ').slice(-1)[0]),
+      );
+
+    const bounds: Array<{ minimum: Vec3; maximum: Vec3; axis: string }> = [];
+    let torsos = 0;
+
+    for (const renderer of this.getVisualRenderers()) {
+      if (renderer.node.name !== '躯干' || !renderer.mesh) continue;
+
+      const geometry = renderer.mesh.struct;
+
+      const minimum = new Vec3(
+        geometry.minPosition.x,
+        geometry.minPosition.y,
+        geometry.minPosition.z,
+      );
+
+      const maximum = new Vec3(
+        geometry.maxPosition.x,
+        geometry.maxPosition.y,
+        geometry.maxPosition.z,
+      );
+
+      const sizes = [maximum.x - minimum.x, maximum.y - minimum.y, maximum.z - minimum.z];
+      const axis = sizes.indexOf(Math.max(...sizes));
+
+      if (axis === 1) {
+        renderer.node.setRotationFromEuler(90, 0, 0);
+        renderer.node.setScale(1.25, 2.6, 1.05);
+      } else if (axis === 2) {
+        renderer.node.setRotationFromEuler(0, 0, 0);
+        renderer.node.setScale(1.25, 1.05, 2.6);
+      } else {
+        renderer.node.setRotationFromEuler(0, 90, 0);
+        renderer.node.setScale(2.6, 1.05, 1.25);
+      }
+
+      if (!bounds.length) bounds.push({ minimum, maximum, axis: ['X', 'Y', 'Z'][axis] });
+
+      torsos++;
+    }
+
+    this.routeVisualSignature = '';
+    this.syncRouteVisuals();
+
+    return { torsos, capsuleBounds: bounds, routeSegments: this.routeSegments.length };
+  }
+
+  /** 在 Creator 将指定不透明材质应用到已保存示意模型，避免顶点色或禁用深度导致遮挡。 */
+  async applyMaterials(configJson: string) {
+    if (!EDITOR) throw new Error('只能在 Creator 中替换祭台作者材质');
+
+    const palette = JSON.parse(configJson) as Record<keyof typeof materialIds, string>;
+    const previous = this.materialPaletteJson ? JSON.parse(this.materialPaletteJson) : {};
+    const materials = new Map<string, Material>();
+    const colorByUuid = new Map<string, string>();
+
+    for (const [color, uuid] of Object.entries(materialIds)) colorByUuid.set(uuid, color);
+
+    for (const [color, uuid] of Object.entries(previous)) colorByUuid.set(String(uuid), color);
+
+    for (const [color, uuid] of Object.entries(palette)) {
+      materials.set(color, await persistentAsset<Material>(uuid));
+      colorByUuid.set(uuid, color);
+    }
+
+    let updated = 0;
+    const counts: Record<string, number> = {};
+
+    for (const renderer of this.getVisualRenderers()) {
+      const old = renderer.sharedMaterials[0];
+      const color = old ? colorByUuid.get(old.uuid) : undefined;
+
+      if (!color || !materials.has(color)) continue;
+
+      renderer.sharedMaterials = [materials.get(color)!];
+      counts[color] = (counts[color] || 0) + 1;
+      updated++;
+    }
+
+    this.materialPaletteJson = JSON.stringify(palette);
+    const layout = this.repairVisualLayout();
+
+    return { updated, counts, ...layout };
+  }
+
+  /** 在 Creator 把薄台改为顶高2.5的完整实体高台，并保存四阶表面与只能走楼梯的侧边碰撞。 */
+  async raiseServicePlatform(configJson = '{}') {
+    if (!EDITOR) throw new Error('只能在 Creator 中建立祭祀高台');
+
+    const config = JSON.parse(configJson) as { materials?: Partial<typeof materialIds> };
+    const previous = this.materialPaletteJson ? JSON.parse(this.materialPaletteJson) : {};
+    const palette = { ...materialIds, ...previous, ...config.materials };
+    const box = await persistentAsset<Mesh>(meshIds.box);
+    const stone = await persistentAsset<Material>(palette.stone);
+    const blue = await persistentAsset<Material>(palette.blue);
+    const gold = await persistentAsset<Material>(palette.gold);
+    let platform = this.servicePlatform || this.node.getChildByName('祭台完整石台与前方台阶');
+
+    if (!platform) {
+      platform = new Node('祭台完整石台与前方台阶');
+      this.node.addChild(platform);
+    }
+
+    platform.setWorldPosition(51, 0, -21);
+    platform.setWorldRotationFromEuler(0, 0, 0);
+    platform.setWorldScale(1, 1, 1);
+    this.servicePlatform = platform;
+    this.platformSurfaces = [];
+    this.platformSideWalls = [];
+
+    /** 更新或新增同名持久盒体，现有薄台节点可原位升高，不重建祭祀和物料模型。 */
+    const solid = (
+      name: string,
+      material: Material,
+      x: number,
+      y: number,
+      z: number,
+      width: number,
+      height: number,
+      depth: number,
+      legacyName?: string,
+    ) => {
+      let node =
+        platform!.getChildByName(name) ||
+        (legacyName ? platform!.getChildByName(legacyName) : null);
+
+      if (!node) {
+        node = new Node(name);
+        platform!.addChild(node);
+      }
+
+      node.name = name;
+      node.setWorldPosition(x, y, -z);
+      node.setWorldRotationFromEuler(0, 0, 0);
+      node.setWorldScale(width, height, depth);
+      const renderer = node.getComponent(MeshRenderer) || node.addComponent(MeshRenderer);
+
+      renderer.mesh = box;
+      renderer.sharedMaterials = [material];
+
+      return node;
+    };
+
+    /** 可站表面直接附在实际实体盒上，作者改变盒体尺寸后顶面与占位同步编译。 */
+    const surface = (node: Node, id: string) => {
+      const component =
+        node.getComponent(WalkableSurfaceAuthoring) || node.addComponent(WalkableSurfaceAuthoring);
+
+      component.surfaceId = id;
+      component.requires = [];
+      this.platformSurfaces.push(node);
+    };
+
+    const deck = solid(
+      '完整可站立石台 · 顶高2.5',
+      stone,
+      51,
+      1.25,
+      21,
+      30,
+      2.5,
+      20,
+      '左右工作平台',
+    );
+
+    surface(deck, 'video-ritual-platform');
+
+    for (let step = 0; step < 4; step++) {
+      const height = (step + 1) * 0.625;
+      const centerZ = 4 + step * 2;
+      const node = solid(`祭台前阶 ${step + 1}`, stone, 47, height / 2, centerZ, 9.5, height, 2);
+
+      surface(node, 'video-ritual-stair-' + (step + 1));
+      solid(`前阶蓝色立面 ${step + 1}`, blue, 47, height - 0.12, centerZ - 0.98, 9.5, 0.16, 0.04);
+      solid(`前阶金色台沿 ${step + 1}`, gold, 47, height + 0.015, centerZ - 0.92, 9.5, 0.035, 0.13);
+    }
+
+    /** 实体台侧的细色边突出高度，前沿在楼梯入口处断开，角色可从四阶真正上台。 */
+    const rim = (name: string, x: number, z: number, width: number, depth: number) => {
+      solid(name + ' · 蓝色侧沿', blue, x, 2.17, z, width, 0.22, depth);
+      solid(name + ' · 金色顶沿', gold, x, 2.49, z, width, 0.065, depth);
+    };
+
+    rim('平台西侧', 36.03, 21, 0.14, 20);
+    rim('平台东侧', 65.97, 21, 0.14, 20);
+    rim('平台后侧', 51, 30.97, 30, 0.14);
+    rim('平台前沿西段', 39.125, 11.03, 6.25, 0.14);
+    rim('平台前沿东段', 58.875, 11.03, 14.25, 0.14);
+
+    /** 薄碰撞围合平台及楼梯侧面，保留前方宽9.5的入口，禁止从侧边直接跳上高台。 */
+    const side = (id: string, x: number, z: number, width: number, depth: number) => {
+      const name = '高台侧边碰撞 · ' + id;
+      let node = platform!.getChildByName(name);
+
+      if (!node) {
+        node = new Node(name);
+        platform!.addChild(node);
+      }
+
+      node.setWorldPosition(x, 0, -z);
+      node.setWorldRotationFromEuler(0, 0, 0);
+      node.setWorldScale(1, 1, 1);
+      const obstacle = node.getComponent(ObstacleAuthoring) || node.addComponent(ObstacleAuthoring);
+
+      obstacle.obstacleId = 'video-ritual-platform-' + id;
+      obstacle.size = new Vec3(width, 1, depth);
+      this.platformSideWalls.push(node);
+    };
+
+    side('west', 36, 21, 0.45, 20);
+    side('east', 66, 21, 0.45, 20);
+    side('back', 51, 31, 30, 0.45);
+    side('front-west', 39.125, 11, 6.25, 0.45);
+    side('front-east', 58.875, 11, 14.25, 0.45);
+    side('stair-west', 42.25, 7, 0.45, 8);
+    side('stair-east', 51.75, 7, 0.45, 8);
+
+    return {
+      platform: { minX: 36, maxX: 66, minZ: 11, maxZ: 31, height: 2.5 },
+      stairs: { minX: 42.25, maxX: 51.75, minZ: 3, maxZ: 11, tops: [0.625, 1.25, 1.875, 2.5] },
+      surfaces: this.platformSurfaces.length,
+      sideObstacles: this.platformSideWalls.length,
+    };
+  }
+
+  /** 仅在 Creator 显式执行时初建原生模型；再次执行拒绝覆盖作者手工调整。 */
+  async buildLayout(configJson: string) {
+    if (!EDITOR) throw new Error('只能在 Creator 中建立祭台作者模型');
+
+    if (this.tablePoint || this.node.children.length)
+      throw new Error('祭台作者模型已存在，不覆盖已保存布局');
+
+    const config = JSON.parse(configJson) as RitualDefinition & {
+      materials?: Partial<typeof materialIds>;
+      fieldPoint?: Point;
+      supplyPoint?: Point;
+    };
+
+    const meshes = new Map<string, Mesh>();
+    const materials = new Map<string, Material>();
+
+    for (const [name, uuid] of Object.entries(meshIds))
+      meshes.set(name, await persistentAsset<Mesh>(uuid));
+
+    // 红叉与金棺使用既有持久材质，可由调用方覆写成关卡专用颜色。
+    const palette = { ...materialIds, ...config.materials };
+
+    for (const [name, uuid] of Object.entries(palette))
+      materials.set(name, await persistentAsset<Material>(uuid));
+
+    /** 创建原生节点并保持完整可读层级，模型与业务锚点分别保存。 */
+    const node = (name: string, parent = this.node) => {
+      const result = new Node(name);
+
+      parent.addChild(result);
+
+      return result;
+    };
+
+    /** 持久网格只通过尺寸和材质复用，不新增外部模型包。 */
+    const shape = (
+      name: string,
+      parent: Node,
+      mesh: string,
+      color: string,
+      size: number[],
+      position = [0, 0, 0],
+    ) => {
+      const result = node(name, parent);
+
+      result.setPosition(position[0], position[1], position[2]);
+      result.setScale(size[0], size[1], size[2]);
+      const renderer = result.addComponent(MeshRenderer);
+
+      renderer.mesh = meshes.get(mesh)!;
+      renderer.sharedMaterials = [materials.get(color)!];
+
+      return result;
+    };
+
+    /** 初始定位使用逻辑坐标，保存后完全由 Creator Transform 决定。 */
+    const anchor = (name: string, point: Point) => {
+      const result = node(name);
+
+      result.setWorldPosition(new Vec3(point.x, point.y || 0, -point.z));
+
+      return result;
+    };
+
+    /** 用头部、躯干与交叠双臂构成人形，躺姿与生产流程一致。 */
+    const human = (name: string, parent: Node, wrapped = false) => {
+      const result = node(name, parent);
+      const color = wrapped ? 'white' : 'blue';
+      const torso = shape('躯干', result, 'capsule', color, [1.25, 2.6, 1.05]);
+
+      torso.setRotationFromEuler(90, 0, 0);
+      shape('头部', result, 'sphere', wrapped ? 'white' : 'gold', [1.25, 1.25, 1.25], [0, 0, -1.9]);
+
+      shape(
+        '交叠双臂',
+        result,
+        'box',
+        wrapped ? 'gold' : 'white',
+        [1.5, 0.32, 0.45],
+        [0, 0.62, -0.6],
+      );
+
+      if (wrapped)
+        for (let index = 0; index < 7; index++)
+          shape(
+            `裹布环带 ${index + 1}`,
+            result,
+            'box',
+            'white',
+            [1.5, 1.0, 0.16],
+            [0, 0, -1.35 + index * 0.48],
+          );
+
+      return result;
+    };
+
+    this.inboundPoint = anchor('01 待处理人形入口（拖动改变装台起点）', config.inboundPoint);
+    this.tablePoint = anchor('02 祭台台面（拖动改变加工位置）', config.tablePoint);
+
+    await this.raiseServicePlatform(configJson);
+
+    const queue = node('待处理入口队列 · 持续接入三位', this.inboundPoint);
+
+    for (let index = 0; index < 3; index++) {
+      const waiting = human(`等待处理 ${index + 1}`, queue);
+
+      waiting.setPosition(-index * 1.6, index * 0.55, index * 1.15);
+      waiting.setRotationFromEuler(0, 12 * index, 0);
+    }
+
+    shape(
+      '示意祭台面 · 与原祭台共用位置',
+      this.tablePoint,
+      'box',
+      'gold',
+      [5.8, 0.28, 3.2],
+      [0, -0.65, 0],
+    );
+
+    shape('蓝色祭台垫', this.tablePoint, 'box', 'blue', [5.4, 0.12, 2.8], [0, -0.45, 0]);
+    this.body = human('台上人形 · 等待布料', this.tablePoint);
+    this.body.setRotationFromEuler(0, 90, 0);
+    this.loadingBody = human('装台中的人形', this.inboundPoint);
+    this.loadingBody.setRotationFromEuler(0, 90, 0);
+    this.loadingBody.active = false;
+    this.wrappedBody = human('白色裹布 · 加工表现', this.tablePoint, true);
+    this.wrappedBody.setRotationFromEuler(0, 90, 0);
+    this.wrappedBody.active = false;
+    this.coffin = node('金棺 · 实际沿路径送走', this.tablePoint);
+    this.coffin.setRotationFromEuler(0, 90, 0);
+    shape('金棺底', this.coffin, 'box', 'gold', [2.7, 0.8, 5.6]);
+    shape('金棺上盖', this.coffin, 'box', 'gold', [2.45, 0.5, 5.4], [0, 0.6, 0]);
+    shape('金棺面部', this.coffin, 'sphere', 'gold', [1.25, 0.5, 1.25], [0, 1.0, -1.65]);
+
+    for (let index = 0; index < 5; index++)
+      shape(
+        `金蓝纹饰 ${index + 1}`,
+        this.coffin,
+        'box',
+        'blue',
+        [2.5, 0.08, 0.2],
+        [0, 0.9, -0.75 + index * 0.7],
+      );
+
+    this.coffin.active = false;
+
+    this.route = config.route.map(
+      /** 每个运棺转折点都作为独立原生作者节点保存。 */
+      (point, index) => anchor(`03 运棺路径 ${String(index + 1).padStart(2, '0')}`, point),
+    );
+
+    for (let index = 1; index < this.route.length; index++) {
+      const previous = this.route[index - 1].worldPosition;
+      const current = this.route[index].worldPosition;
+      const length = Math.hypot(current.x - previous.x, current.z - previous.z);
+
+      const segment = shape(`送往金字塔的金色通道 ${index}`, this.node, 'box', 'gold', [
+        3.4,
+        0.15,
+        length,
+      ]);
+
+      this.routeSegments.push(segment);
+      segment.setWorldPosition((current.x + previous.x) / 2, 0.18, (current.z + previous.z) / 2);
+
+      segment.setRotationFromEuler(
+        0,
+        (Math.atan2(current.x - previous.x, current.z - previous.z) * 180) / Math.PI,
+        0,
+      );
+    }
+
+    const last = config.route[config.route.length - 1];
+
+    this.exitModel = anchor('04 金字塔收棺入口 · 送达后离场', last);
+
+    for (let index = 0; index < 4; index++)
+      shape(
+        `金字塔台阶 ${index + 1}`,
+        this.exitModel,
+        'box',
+        'gold',
+        [9 - index * 1.8, 1.8, 8 - index * 1.6],
+        [0, index * 1.6, -2.4],
+      );
+
+    shape('深蓝入口', this.exitModel, 'box', 'blue', [3.2, 3.8, 0.3], [0, 1.0, 1.8]);
+    const field = config.fieldPoint || { x: -55.8, y: 0, z: -35.4 };
+    const weeds = anchor('05 未开垦杂草地 · 开田后显露原田垄', field);
+
+    weeds.setScale(1.8, 1, 1.8);
+    this.uncultivatedWeeds = [weeds];
+
+    for (let row = -2; row <= 2; row++)
+      for (let column = -2; column <= 2; column++) {
+        const tuft = shape(
+          `杂草 ${row + 3}-${column + 3}`,
+          weeds,
+          'box',
+          'green',
+          [0.25, 1.7, 1.1],
+          [row * 2.5, 0.8, column * 2.5],
+        );
+
+        tuft.setRotationFromEuler(0, (row + column) * 21, 18);
+      }
+
+    const shortagePoint = config.supplyPoint || {
+      x: config.tablePoint.x + 4,
+      y: 5.5,
+      z: config.tablePoint.z - 2,
+    };
+
+    this.shortageMarker = anchor('06 缺布红叉 · 补料后隐藏', shortagePoint);
+
+    for (const angle of [-45, 45]) {
+      const bar = shape(`缺料斜线 ${angle}`, this.shortageMarker, 'box', 'red', [0.32, 2.4, 0.32]);
+
+      bar.setRotationFromEuler(0, 0, angle);
+    }
+
+    const attachments = this.attachFacilityGroups();
+
+    return {
+      attachments,
+      routePoints: this.route.length,
+      bodyQueue: 3,
+      persistentMeshes: [...meshes.keys()],
+      persistentMaterials: palette,
+    };
+  }
+}

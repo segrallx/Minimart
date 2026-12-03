@@ -1,5 +1,6 @@
 import { HUD_CASH_ICON, HUD_SIDE_ICONS, HUD_UPGRADE_ICONS } from './ui/HudAssets';
 import { HUD_CSS } from './ui/HudStyles';
+import { VIDEO_COIN_ICON } from './VideoPresentation';
 import type { AudioSettings } from './runtime/GameAudio';
 import {
   productPresentation,
@@ -56,13 +57,21 @@ export class Hud {
   private joystickMove: (e: PointerEvent) => void;
   private joystickEnd: (e: PointerEvent) => void;
   private escape: (e: KeyboardEvent) => void;
-  private static cashIcon = HUD_CASH_ICON;
+  private cashIcon = HUD_CASH_ICON;
+  private videoEconomy = false;
   private static upgradeIcons = HUD_UPGRADE_ICONS;
   private static sideIcons = HUD_SIDE_ICONS;
 
   /** 建立原风格 HUD、现金补款入口及辅助菜单，并管理点击、焦点和画布输入隔离。 */
   constructor(handlers: HudHandlers) {
     this.handlers = handlers;
+
+    this.videoEconomy = !!handlers.sceneOptions?.some(
+      /** 只按当前独立入口选择货币，不污染切回旧店时的HUD资源。 */ (scene) =>
+        scene.current && scene.id === 'unity-egypt1201-video',
+    );
+
+    this.cashIcon = this.videoEconomy ? VIDEO_COIN_ICON : HUD_CASH_ICON;
     this.sound = handlers.audioSettings?.sound ?? true;
     this.music = handlers.audioSettings?.music ?? true;
     this.style = document.createElement('style');
@@ -74,9 +83,9 @@ export class Hud {
     this.root.innerHTML = [
       `
    <button class="mm-cash" type="button" data-cmd="unlock-cash" `,
-      `aria-label="增加当前解锁所需现金" title="增加当前可解锁地贴的剩余现金总额">`,
+      `aria-label="增加当前解锁所需${this.currencyName}" title="增加当前可解锁地贴的剩余${this.currencyName}总额">`,
       `<img class="mm-bill" aria-hidden="true" src="`,
-      `${Hud.cashIcon}`,
+      `${this.cashIcon}`,
       `" draggable="false" /><strong data-v="money">10</strong></button>`,
       `
    <div class="mm-side-tools"><button class="mm-worker" `,
@@ -114,7 +123,7 @@ export class Hud {
       `<div class="mm-menu-footer"><button data-cmd="guide">前往下一目标</button>`,
       `<button data-cmd="discard">清空背包</button></div><p class="mm-menu-tip">`,
       [
-        `靠近设施自动操作；站在白色建造框中投入现金。</p></section>
+        `靠近设施自动操作；站在白色建造框中投入${this.currencyName}。</p></section>
    <div class="mm-upgrades" hidden>`,
       ].join(''),
       `<section class="mm-upgrade-panel" role="dialog" aria-modal="true" `,
@@ -659,7 +668,7 @@ export class Hud {
 
     const cost = option.remaining ?? option.cost;
 
-    if (this.state.money < cost) return `现金不足，还差 ${cost - this.state.money}`;
+    if (this.state.money < cost) return `${this.currencyName}不足，还差 ${cost - this.state.money}`;
 
     return '可升级';
   }
@@ -721,7 +730,7 @@ export class Hud {
                 `aria-label="${this.esc(label + '升级，费用 ' + cost + '，' + status)}">`,
                 option.complete
                   ? '已满级'
-                  : `<img src="${Hud.cashIcon}" alt=""/><span>${this.esc(cost)}</span>`,
+                  : `<img src="${this.cashIcon}" alt=""/><span>${this.esc(cost)}</span>`,
                 `</button>`,
               ].join('');
 
@@ -880,14 +889,14 @@ export class Hud {
                       ' ' +
                       (next?.type === 'speed' ? '速度' : '容量') +
                       '升级' +
-                      (next ? ' ' + cost + '现金' : ''),
+                      (next ? ' ' + cost + this.currencyName : ''),
                   )}`,
                   `">`,
                   `${
                     maxed
                       ? 'MAX'
                       : next
-                        ? `<img src="${Hud.cashIcon}" alt=""/><span>${this.esc(cost)}</span>`
+                        ? `<img src="${this.cashIcon}" alt=""/><span>${this.esc(cost)}</span>`
                         : '—'
                   }`,
                   `</button>`,
@@ -1120,7 +1129,7 @@ export class Hud {
 
     if (target) {
       this.goTo(target);
-      this.toast(target.name ? `前往${target.name}` : '前往拾取现金');
+      this.toast(target.name ? `前往${target.name}` : `前往拾取${this.currencyName}`);
     } else this.toast('等待作物成熟，或在设施菜单查看可用操作');
   }
 
@@ -1251,7 +1260,7 @@ export class Hud {
                   ` class="`,
                   `${afford ? 'mm-primary' : ''}`,
                   `">`,
-                  `${complete ? '已完成' : !available ? '待解锁' : `${cost} 现金`}`,
+                  `${complete ? '已完成' : !available ? '待解锁' : `${cost} ${this.currencyName}`}`,
                   `</button></div>`,
                 ].join('');
               },
@@ -1318,6 +1327,47 @@ export class Hud {
     this.q('.mm-delivery-task-list').innerHTML = markup;
   }
 
+  /** 玩家看到的金额单位随场景选择，旧店仍使用原有现金文案。 */
+  private get currencyName(): string {
+    return this.videoEconomy ? '金币' : '现金';
+  }
+
+  /** 高背堆只限制外观数量，背篓标签继续显示实际棉花与成品件数。 */
+  private updateVideoBag(): void {
+    if (!this.videoEconomy) return;
+
+    let label = this.root.querySelector<HTMLDivElement>('.mm-video-bag');
+
+    if (!label) {
+      label = document.createElement('div');
+      label.className = 'mm-video-bag';
+      label.setAttribute('aria-label', '背篓物料');
+
+      label.style.cssText = [
+        'position:absolute;left:max(12px,env(safe-area-inset-left));bottom:26px;',
+        'padding:7px 11px;border-radius:12px;background:#594526cc;color:#fff8dc;',
+        'font:600 14px sans-serif;pointer-events:none;max-width:65vw;',
+      ].join('');
+
+      this.root.appendChild(label);
+    }
+
+    const counts: Record<string, number> = {};
+
+    for (const item of this.state.player?.inventory || []) counts[item] = (counts[item] || 0) + 1;
+
+    label.hidden = !Object.keys(counts).length;
+
+    label.textContent =
+      '背篓 ' +
+      Object.entries(counts)
+        .map(
+          /** 商品数读取完整库存，不按可见后背层数推算容量。 */
+          ([id, count]) => `${this.game.product(id)?.name || id} ${count}`,
+        )
+        .join(' · ');
+  }
+
   /** 把当前经营状态同步到钱数、菜单和弹层，重复帧只更新必要内容。 */
   update(state: any, game: any) {
     this.state = state;
@@ -1326,6 +1376,7 @@ export class Hud {
     if (!state) return;
 
     this.renderDeliveryTasks();
+    this.updateVideoBag();
 
     const money = Math.floor(state.money || 0);
 
@@ -1474,7 +1525,7 @@ export class Hud {
           `</strong> 位顾客，累计收入 <strong>`,
           `${Math.floor(state.earned || 0)}`,
           [
-            `</strong> 现金。你可以继续经营，也可以重新挑战。</p><div class="mm-dialog-actions">`,
+            `</strong> ${this.currencyName}。你可以继续经营，也可以重新挑战。</p><div class="mm-dialog-actions">`,
           ].join(''),
           `<button data-cmd="dismiss" class="mm-primary">继续经营</button>`,
           `<button data-cmd="ask-reset">重新挑战</button></div>`,
@@ -1632,7 +1683,7 @@ export class Hud {
           `把原料送往对应货架，或站到机器投料点；到出料点领取成品。</span></p><p><b>03 · 收银</b><span>`,
         ].join(''),
         [
-          `顾客会自己选购商品。站到收银台后方结算，再走近落地现金收钱。</span></p><p><b>04 · 扩建</b><span>`,
+          `顾客会自己选购商品。站到收银台后方结算，再走近落地${this.currencyName}收钱。</span></p><p><b>04 · 扩建</b><span>`,
         ].join(''),
         [
           `用收入解锁新生产线、升级容量和速度、招聘员工。</span></p></div><p class="mm-help-controls">`,
@@ -1652,7 +1703,7 @@ export class Hud {
 
     const t = this.q('.mm-toast');
 
-    t.textContent = text;
+    t.textContent = this.videoEconomy ? text.replace(/现金|纸钞|钞票/g, '金币') : text;
     t.classList.add('is-visible');
     clearTimeout(this.toastTimer);
 
