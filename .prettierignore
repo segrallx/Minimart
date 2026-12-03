@@ -52,3 +52,6 @@ cocos-first/settings/v2/packages/information.json
 cocos-first/assets/editor-models-wenxiong1/
 cocos-first/assets/editor-models-yiquan1/
 temp/
+
+# 第三方 Three.js 预览运行库由 esbuild 生成，手写源码保留在 scripts。
+asset-library/**/viewer.vendor.js

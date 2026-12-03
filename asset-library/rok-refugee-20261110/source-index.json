@@ -1,0 +1,4093 @@
+{
+  "sourceTitle": "ROK_PA_Applovin_救助难民迭代_20261110.html",
+  "sourceEngineVersion": "3.8.7",
+  "summary": {
+    "animations": 25,
+    "skeletalAnimations": 22,
+    "textures": 71,
+    "materialParameterRecords": 95,
+    "compiledEffectRecords": 15,
+    "animationGroups": {
+      "UI与引导": 3,
+      "主角": 6,
+      "难民-npc": 12,
+      "小弟": 4
+    }
+  },
+  "animations": [
+    {
+      "source": "assets/main/import/00/0019521a-e5ab-43f8-a6b2-56fe3297a288.bin",
+      "file": "animations/UI与引导/jianTou-0019521a.cconb",
+      "bytes": 2362,
+      "sha256": "b9879723d992c453fa718a62d6eacaea110888df2a9098372e106291fe22bd17",
+      "uuid": "0019521a-e5ab-43f8-a6b2-56fe3297a288",
+      "name": "jianTou",
+      "group": "UI与引导",
+      "kind": "ui-or-node",
+      "durationSeconds": 1.2666666666666666,
+      "sampleRate": 60,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "jiantou"
+        },
+        {
+          "prefab": "箭头",
+          "node": "jiantou"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/1d/1d5e28a4-ab38-4165-b110-9b352ff29e42@73b7f.bin",
+      "file": "animations/主角/idle-1d5e28a4-73b7f.cconb",
+      "bytes": 73940,
+      "sha256": "3571ecfbd3bb7c6daeb6d6c41d98c509699cfb9ea37ad99704f619201aee2fc7",
+      "uuid": "1d5e28a4-ab38-4165-b110-9b352ff29e42@73b7f",
+      "name": "idle",
+      "group": "主角",
+      "kind": "skeletal",
+      "durationSeconds": 2,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "player"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/1d/1d5e28a4-ab38-4165-b110-9b352ff29e42@cf5ee.bin",
+      "file": "animations/主角/run-1d5e28a4-cf5ee.cconb",
+      "bytes": 61040,
+      "sha256": "1135508bd724be05bdfc69a60665b1d2f4b64e2839f1b70f71bf29e094c40f68",
+      "uuid": "1d5e28a4-ab38-4165-b110-9b352ff29e42@cf5ee",
+      "name": "run",
+      "group": "主角",
+      "kind": "skeletal",
+      "durationSeconds": 0.6666666666666665,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "player"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/1d/1d5e28a4-ab38-4165-b110-9b352ff29e42@4ab4e.bin",
+      "file": "animations/主角/idle_pick-1d5e28a4-4ab4e.cconb",
+      "bytes": 73356,
+      "sha256": "910d4989098704d354c6c2ff19373a6eaa624195906fd866fd7d6f0e44ccefbb",
+      "uuid": "1d5e28a4-ab38-4165-b110-9b352ff29e42@4ab4e",
+      "name": "idle_pick",
+      "group": "主角",
+      "kind": "skeletal",
+      "durationSeconds": 1.9999999999999996,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "player"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/1d/1d5e28a4-ab38-4165-b110-9b352ff29e42@feb2f.bin",
+      "file": "animations/主角/run_pick-1d5e28a4-feb2f.cconb",
+      "bytes": 56892,
+      "sha256": "34126e2736abcc98a4b422a8a7eb2c47d1c4af451227fc8e795eff82ebe1aada",
+      "uuid": "1d5e28a4-ab38-4165-b110-9b352ff29e42@feb2f",
+      "name": "run_pick",
+      "group": "主角",
+      "kind": "skeletal",
+      "durationSeconds": 0.666666666666667,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "player"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/1d/1d5e28a4-ab38-4165-b110-9b352ff29e42@7f3dc.bin",
+      "file": "animations/主角/walk-1d5e28a4-7f3dc.cconb",
+      "bytes": 62480,
+      "sha256": "9984c85189a953b0220339fe83d6b789817b86e18e5c30d411ad8f8a597efca9",
+      "uuid": "1d5e28a4-ab38-4165-b110-9b352ff29e42@7f3dc",
+      "name": "walk",
+      "group": "主角",
+      "kind": "skeletal",
+      "durationSeconds": 0.7999999999999998,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "player"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/1d/1d5e28a4-ab38-4165-b110-9b352ff29e42@cae62.bin",
+      "file": "animations/主角/walk_pick-1d5e28a4-cae62.cconb",
+      "bytes": 56816,
+      "sha256": "58ce36027873e465038533e4da3cf384c8c27ce06b01b9d6bbb7bb93da773acb",
+      "uuid": "1d5e28a4-ab38-4165-b110-9b352ff29e42@cae62",
+      "name": "walk_pick",
+      "group": "主角",
+      "kind": "skeletal",
+      "durationSeconds": 0.8000000317891436,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "player"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2b/2b72842c-d493-4852-8639-14d0ed890ad8@40731.bin",
+      "file": "animations/难民-npc/run_ditou-2b72842c-40731.cconb",
+      "bytes": 66752,
+      "sha256": "9698df9ecf847bde99fef1fd6cfccb929efbf4fc21797036cf573b63aab2641e",
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@40731",
+      "name": "run_ditou",
+      "group": "难民-npc",
+      "kind": "skeletal",
+      "durationSeconds": 1.3000000000000003,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "npc"
+        },
+        {
+          "prefab": "npc",
+          "node": "npc"
+        },
+        {
+          "prefab": "难民",
+          "node": "难民"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2b/2b72842c-d493-4852-8639-14d0ed890ad8@73b7f.bin",
+      "file": "animations/难民-npc/idle-2b72842c-73b7f.cconb",
+      "bytes": 63044,
+      "sha256": "0434d8cbe95f5fd4633901e02faabef51908d08a3a5e8c0aecf763f0203e97da",
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@73b7f",
+      "name": "idle",
+      "group": "难民-npc",
+      "kind": "skeletal",
+      "durationSeconds": 1.8,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "npc"
+        },
+        {
+          "prefab": "npc",
+          "node": "npc"
+        },
+        {
+          "prefab": "难民",
+          "node": "难民"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2b/2b72842c-d493-4852-8639-14d0ed890ad8@cf5ee.bin",
+      "file": "animations/难民-npc/run-2b72842c-cf5ee.cconb",
+      "bytes": 62340,
+      "sha256": "ee4414a5789dcaf02b9dce6686c584f9f63d163a60eb078f1b8776298775c7aa",
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@cf5ee",
+      "name": "run",
+      "group": "难民-npc",
+      "kind": "skeletal",
+      "durationSeconds": 1.0333333333333332,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "npc"
+        },
+        {
+          "prefab": "npc",
+          "node": "npc"
+        },
+        {
+          "prefab": "难民",
+          "node": "难民"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2b/2b72842c-d493-4852-8639-14d0ed890ad8@043bc.bin",
+      "file": "animations/难民-npc/paozao-2b72842c-043bc.cconb",
+      "bytes": 66516,
+      "sha256": "0e6eafc3840e453db0a3fe56340479377540b2ec95dd591fde294219a38b5a3c",
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@043bc",
+      "name": "paozao",
+      "group": "难民-npc",
+      "kind": "skeletal",
+      "durationSeconds": 1.9666666666666668,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "npc"
+        },
+        {
+          "prefab": "npc",
+          "node": "npc"
+        },
+        {
+          "prefab": "难民",
+          "node": "难民"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2b/2b72842c-d493-4852-8639-14d0ed890ad8@7dccf.bin",
+      "file": "animations/难民-npc/climb-2b72842c-7dccf.cconb",
+      "bytes": 68988,
+      "sha256": "f2fa0664be13bf694b2f9ed36da361eb7a092ec3fdcdea6b14b76aaf24359826",
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@7dccf",
+      "name": "climb",
+      "group": "难民-npc",
+      "kind": "skeletal",
+      "durationSeconds": 1.3000000000000007,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 1,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "npc"
+        },
+        {
+          "prefab": "npc",
+          "node": "npc"
+        },
+        {
+          "prefab": "难民",
+          "node": "难民"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2b/2b72842c-d493-4852-8639-14d0ed890ad8@678ea.bin",
+      "file": "animations/难民-npc/sleep-2b72842c-678ea.cconb",
+      "bytes": 64732,
+      "sha256": "fe716e76a50d8d87c69e881f9f70c966a1eeba5b89e5d561c5b676ba72e12ade",
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@678ea",
+      "name": "sleep",
+      "group": "难民-npc",
+      "kind": "skeletal",
+      "durationSeconds": 2,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "npc"
+        },
+        {
+          "prefab": "npc",
+          "node": "npc"
+        },
+        {
+          "prefab": "难民",
+          "node": "难民"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2b/2b72842c-d493-4852-8639-14d0ed890ad8@1e57b.bin",
+      "file": "animations/难民-npc/sit-2b72842c-1e57b.cconb",
+      "bytes": 52212,
+      "sha256": "94c5407964c0145ce9700ca183fd5f372fad8f91bfa69cfd99e5276db298b3e2",
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@1e57b",
+      "name": "sit",
+      "group": "难民-npc",
+      "kind": "skeletal",
+      "durationSeconds": 0.6666666666666679,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 1,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "npc"
+        },
+        {
+          "prefab": "npc",
+          "node": "npc"
+        },
+        {
+          "prefab": "难民",
+          "node": "难民"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2b/2b72842c-d493-4852-8639-14d0ed890ad8@5fc59.bin",
+      "file": "animations/难民-npc/eat-2b72842c-5fc59.cconb",
+      "bytes": 70180,
+      "sha256": "5f0d711826b7721656dea6e9ea53e7691c61cc10a8faa737146c000f1a8db8e0",
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@5fc59",
+      "name": "eat",
+      "group": "难民-npc",
+      "kind": "skeletal",
+      "durationSeconds": 2,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "npc"
+        },
+        {
+          "prefab": "npc",
+          "node": "npc"
+        },
+        {
+          "prefab": "难民",
+          "node": "难民"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2b/2b72842c-d493-4852-8639-14d0ed890ad8@0969b.bin",
+      "file": "animations/难民-npc/stand-2b72842c-0969b.cconb",
+      "bytes": 52672,
+      "sha256": "5d0799e5fa2e5b9963446542e95e239fd49404e59ff66eaa4ff4d79a63a50cc2",
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@0969b",
+      "name": "stand",
+      "group": "难民-npc",
+      "kind": "skeletal",
+      "durationSeconds": 0.8000000000000007,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 1,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "npc"
+        },
+        {
+          "prefab": "npc",
+          "node": "npc"
+        },
+        {
+          "prefab": "难民",
+          "node": "难民"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2b/2b72842c-d493-4852-8639-14d0ed890ad8@0dbb1.bin",
+      "file": "animations/难民-npc/push-2b72842c-0dbb1.cconb",
+      "bytes": 64512,
+      "sha256": "56c79ffd4a2a228869bb063b8bd61bf6b17ab93ed4724f5f74ad1215de0b1263",
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@0dbb1",
+      "name": "push",
+      "group": "难民-npc",
+      "kind": "skeletal",
+      "durationSeconds": 1,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "npc"
+        },
+        {
+          "prefab": "npc",
+          "node": "npc"
+        },
+        {
+          "prefab": "难民",
+          "node": "难民"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2b/2b72842c-d493-4852-8639-14d0ed890ad8@01bf6.bin",
+      "file": "animations/难民-npc/idle_push-2b72842c-01bf6.cconb",
+      "bytes": 69372,
+      "sha256": "4fc1a41371498cc2aacacd24d657e41d4b13d400c4c7da243dddda463b7eb8b2",
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@01bf6",
+      "name": "idle_push",
+      "group": "难民-npc",
+      "kind": "skeletal",
+      "durationSeconds": 1.999999618530273,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "npc"
+        },
+        {
+          "prefab": "npc",
+          "node": "npc"
+        },
+        {
+          "prefab": "难民",
+          "node": "难民"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2b/2b72842c-d493-4852-8639-14d0ed890ad8@b4251.bin",
+      "file": "animations/难民-npc/die-2b72842c-b4251.cconb",
+      "bytes": 42436,
+      "sha256": "b3034d90168f96b303e4bf22638d7c3a06a3b143815766cf393b1cf649ee0880",
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@b4251",
+      "name": "die",
+      "group": "难民-npc",
+      "kind": "skeletal",
+      "durationSeconds": 0.03333333333333333,
+      "sampleRate": 30,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "npc"
+        },
+        {
+          "prefab": "npc",
+          "node": "npc"
+        },
+        {
+          "prefab": "难民",
+          "node": "难民"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2e/2eb7d119-bd4e-4ec3-a992-84bfb96ca835@1f586.bin",
+      "file": "animations/小弟/idle-2eb7d119-1f586.cconb",
+      "bytes": 53684,
+      "sha256": "ec85cd9ba81d9bfcf86dd32900df5835a4ef59e717f3ff9f23a62ba2506e4a54",
+      "uuid": "2eb7d119-bd4e-4ec3-a992-84bfb96ca835@1f586",
+      "name": "idle",
+      "group": "小弟",
+      "kind": "skeletal",
+      "durationSeconds": 1.666666666666667,
+      "sampleRate": 30,
+      "speed": 2,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "小弟"
+        },
+        {
+          "prefab": "小弟",
+          "node": "小弟"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2e/2eb7d119-bd4e-4ec3-a992-84bfb96ca835@cf5ee.bin",
+      "file": "animations/小弟/run-2eb7d119-cf5ee.cconb",
+      "bytes": 53868,
+      "sha256": "e80925033c4cb5ed2a1f55d0d55d8f80a65ac3380282ccc2209777bc06d22453",
+      "uuid": "2eb7d119-bd4e-4ec3-a992-84bfb96ca835@cf5ee",
+      "name": "run",
+      "group": "小弟",
+      "kind": "skeletal",
+      "durationSeconds": 1,
+      "sampleRate": 30,
+      "speed": 2,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "小弟"
+        },
+        {
+          "prefab": "小弟",
+          "node": "小弟"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2e/2eb7d119-bd4e-4ec3-a992-84bfb96ca835@35f6e.bin",
+      "file": "animations/小弟/idle_bag-2eb7d119-35f6e.cconb",
+      "bytes": 52928,
+      "sha256": "4bd6c8d91fb4090194b51dad392a6919c0fdb696fe391ca68f066a166c47758d",
+      "uuid": "2eb7d119-bd4e-4ec3-a992-84bfb96ca835@35f6e",
+      "name": "idle_bag",
+      "group": "小弟",
+      "kind": "skeletal",
+      "durationSeconds": 1.666666666666666,
+      "sampleRate": 30,
+      "speed": 2,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "小弟"
+        },
+        {
+          "prefab": "小弟",
+          "node": "小弟"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/2e/2eb7d119-bd4e-4ec3-a992-84bfb96ca835@779a9.bin",
+      "file": "animations/小弟/run_bag-2eb7d119-779a9.cconb",
+      "bytes": 49732,
+      "sha256": "35af42d3474639bd34853112ffc8c6f9a9595f0b4500a99c6ba3509a598c3270",
+      "uuid": "2eb7d119-bd4e-4ec3-a992-84bfb96ca835@779a9",
+      "name": "run_bag",
+      "group": "小弟",
+      "kind": "skeletal",
+      "durationSeconds": 1,
+      "sampleRate": 30,
+      "speed": 2,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "小弟"
+        },
+        {
+          "prefab": "小弟",
+          "node": "小弟"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/5f/5fe9948c-eb7e-49ca-943c-e36ac27e420e.bin",
+      "file": "animations/UI与引导/Timeline_End_Layout-5fe9948c.cconb",
+      "bytes": 4493,
+      "sha256": "6683c07589bf712fcb600c48e8eb3a897701cfdf0717bb4a83380480b4e1be92",
+      "uuid": "5fe9948c-eb7e-49ca-943c-e36ac27e420e",
+      "name": "Timeline_End_Layout",
+      "group": "UI与引导",
+      "kind": "ui-or-node",
+      "durationSeconds": 1.6666666666666667,
+      "sampleRate": 60,
+      "speed": 1,
+      "wrapMode": 1,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Gameover_KEEP_DISABLED"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    },
+    {
+      "source": "assets/main/import/96/96f9ef9f-7952-41db-a77e-80012fe7639a.bin",
+      "file": "animations/UI与引导/Timeline_InputGuide-96f9ef9f.cconb",
+      "bytes": 8839,
+      "sha256": "ca52f698017088925494f7274b9eb30baf76ba3e1c3efc88d7060c27fd84fb13",
+      "uuid": "96f9ef9f-7952-41db-a77e-80012fe7639a",
+      "name": "Timeline_InputGuide",
+      "group": "UI与引导",
+      "kind": "ui-or-node",
+      "durationSeconds": 4.016666666666667,
+      "sampleRate": 60,
+      "speed": 1,
+      "wrapMode": 2,
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "InputGuide"
+        }
+      ],
+      "compatibility": "原始 CCON 构建资源，不能将扩展名改成 .anim 直接作为 Creator 作者资源；骨骼动画优先使用同组 GLB 中转换后的动画。"
+    }
+  ],
+  "textures": [
+    {
+      "source": "assets/main/native/00/008158c8-5a9c-43ab-9b2f-6696d5a3d283.webp",
+      "file": "textures/过路-008158c8.webp",
+      "bytes": 21342,
+      "sha256": "2c873fc14f2ca9428e7b1019e5c6acf446950423445b5b11a549e52f6858b0c4",
+      "uuid": "008158c8-5a9c-43ab-9b2f-6696d5a3d283",
+      "name": "过路",
+      "aliases": ["过路"],
+      "width": 145,
+      "height": 512,
+      "materialUuids": ["a6ce0e26-e114-455f-b968-9a075f6f03a8"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "卧室出口路径"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "遇难者路径"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "餐厅出口路径"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/0c/0cf073f7-d4b2-4b8d-bf18-c7a33ab029e0.webp",
+      "file": "textures/ROKshuihua001-0cf073f7.webp",
+      "bytes": 5730,
+      "sha256": "273842e9991ee82bf8d975d9cff8681b6c5bd7625aa7feca415cf1912b541cad",
+      "uuid": "0cf073f7-d4b2-4b8d-bf18-c7a33ab029e0",
+      "name": "ROKshuihua001",
+      "aliases": ["ROKshuihua001"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["25b47567-8cfd-4528-8797-f397441ea00d"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/0e/0e5f03b4-7b03-4c13-9780-0c16584be63c.webp",
+      "file": "textures/地毯-0e5f03b4.webp",
+      "bytes": 7386,
+      "sha256": "2f5a4a028df199c5580514e8e737b3d60ab04985bc7e510e5b5a76874fb8e6ba",
+      "uuid": "0e5f03b4-7b03-4c13-9780-0c16584be63c",
+      "name": "地毯",
+      "aliases": ["地毯"],
+      "width": 250,
+      "height": 660,
+      "materialUuids": ["9d002f4d-9cd9-48c2-ab9a-ddde6a1675b9"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Quad-003"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Quad-004"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Quad-005"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Quad-006"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Quad-007"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/0f/0f54d841-e781-49e6-8c68-e9b4a8b9f822.webp",
+      "file": "textures/灶台-0f54d841.webp",
+      "bytes": 9250,
+      "sha256": "5ad4fe7161e6316fc36f7960cb72ce354e93188194d8a23b464c204955598df4",
+      "uuid": "0f54d841-e781-49e6-8c68-e9b4a8b9f822",
+      "name": "灶台",
+      "aliases": ["灶台"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["52e86408-21b0-435d-b260-f83218246535"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Plane001"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/0f/0fc0b372-54db-483d-8ab4-82cb2d457070.webp",
+      "file": "textures/MagicDust-0fc0b372.webp",
+      "bytes": 392,
+      "sha256": "faa859fb128eec9e089bb1550f9bf21973d6709220564190d83bd1324187c3aa",
+      "uuid": "0fc0b372-54db-483d-8ab4-82cb2d457070",
+      "name": "MagicDust",
+      "aliases": ["MagicDust"],
+      "width": 32,
+      "height": 32,
+      "materialUuids": ["d79edf1e-0533-4fe5-b9bf-10a329dbee30"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/13/130641fc-ddc3-4741-8045-2a087f42ac75.webp",
+      "file": "textures/renshu-130641fc.webp",
+      "bytes": 220,
+      "sha256": "f004b83da6df2ba05179f6f94ac0522a18b3c98fc577355490d4753ab94c1856",
+      "uuid": "130641fc-ddc3-4741-8045-2a087f42ac75",
+      "name": "renshu",
+      "aliases": ["renshu"],
+      "width": 196,
+      "height": 61,
+      "materialUuids": ["d14890f7-c88c-413a-9855-719d77b37558"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "水池地贴"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/18/187eebea-cc7f-4d2d-a63d-a5853826af1d.webp",
+      "file": "textures/图集或UI贴图-187eebea.webp",
+      "bytes": 44,
+      "sha256": "cbcdbc66334eac64ededfc857bfb51042c112dea2c2ed6d653021681ddf1e6ca",
+      "uuid": "187eebea-cc7f-4d2d-a63d-a5853826af1d",
+      "name": "图集或UI贴图",
+      "aliases": [],
+      "width": null,
+      "height": null,
+      "materialUuids": [],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/18/18ded38c-a8a3-4fe9-9733-c3dba24c2a9f.webp",
+      "file": "textures/椰子树-18ded38c.webp",
+      "bytes": 7130,
+      "sha256": "34695647012b83e6429f184c6e79d5cc5de6063681779baa6320e0de06762439",
+      "uuid": "18ded38c-a8a3-4fe9-9733-c3dba24c2a9f",
+      "name": "椰子树",
+      "aliases": ["椰子树"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["2298c3f0-c2b9-4ebf-890e-663f2f9eb10c"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "对象001"
+        },
+        {
+          "prefab": "椰子树",
+          "node": "对象001"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/1c/1cf9fbcf8.webp",
+      "file": "textures/图集或UI贴图-1cf9fbcf.webp",
+      "bytes": 36742,
+      "sha256": "2f969cf2dca21a551b6526b0332953cc28f3f7a41e2a4d615d8afad4bcf5c61f",
+      "uuid": "1cf9fbcf8",
+      "name": "图集或UI贴图",
+      "aliases": [],
+      "width": 512,
+      "height": 659,
+      "materialUuids": [],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/24/2498e764-ab81-4038-885d-7e9c2745061d.webp",
+      "file": "textures/升级后水池-2498e764.webp",
+      "bytes": 13760,
+      "sha256": "ecd98c5e521b045a74521b8ac58ef44e42c75e99c404c94133e243f74257e38e",
+      "uuid": "2498e764-ab81-4038-885d-7e9c2745061d",
+      "name": "升级后水池",
+      "aliases": ["升级后水池"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["d7e5d705-7889-4f8d-b093-8a99e3e221be"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "low_1"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/27/27ab9f3e-7ff6-4428-850d-59eb1a52d1be.jpg",
+      "file": "textures/npc-003-27ab9f3e.jpg",
+      "bytes": 31195,
+      "sha256": "65ab471751532ceb65f11fc505cbfdfcc2da368893aad64ba9b39697cbbdf9d2",
+      "uuid": "27ab9f3e-7ff6-4428-850d-59eb1a52d1be",
+      "name": "npc-003",
+      "aliases": ["npc-003"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["b3e5b130-86ef-437c-a5ac-265a3606dad0"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "tripo_node_c865ce5a1"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/2a/2a8b86c8-ce34-4478-a7ad-938c6bd7e6b0.webp",
+      "file": "textures/桶２-2a8b86c8.webp",
+      "bytes": 33728,
+      "sha256": "1bfd00dcaddd2e91fabf4ccd8531064fba1e2613f21f6aa44dd5540846b14d17",
+      "uuid": "2a8b86c8-ce34-4478-a7ad-938c6bd7e6b0",
+      "name": "桶２",
+      "aliases": ["桶２"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["3b19bfa5-bbcf-4bb3-a40f-a38c39e6d5cc"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Box_LP_Wooden_Box_LP_0"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Box_LP_Wooden_Box_LP_1"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Box_LP_Wooden_Box_LP_2"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Box_LP_Wooden_Box_LP_3"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Box_LP_Wooden_Box_LP_4"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Box_LP_Wooden_Box_LP_5"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/2f/2f71a0ec-c7b9-41f1-a8df-ced09202de74.webp",
+      "file": "textures/海浪浪花_004-2f71a0ec.webp",
+      "bytes": 3618,
+      "sha256": "8bfba0022bff17325e85157e5371e854c4e336f2c969c5c7b580987c0ff4618d",
+      "uuid": "2f71a0ec-c7b9-41f1-a8df-ced09202de74",
+      "name": "海浪浪花_004",
+      "aliases": ["海浪浪花_004"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["82bb0487-cc29-4bcc-9ddd-71c6660de29d"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/30/30099fe3-9371-4920-bae4-0c9f01b2bc56.webp",
+      "file": "textures/0-3-30099fe3.webp",
+      "bytes": 908,
+      "sha256": "e4f5c89f586caa9cfe9a95754586fd63e0c283fd668e9d0119eb3de6871140f5",
+      "uuid": "30099fe3-9371-4920-bae4-0c9f01b2bc56",
+      "name": "0.3",
+      "aliases": ["0.3"],
+      "width": 96,
+      "height": 51,
+      "materialUuids": ["006ffa91-f6db-40db-952d-4fd68e6f8b3a"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "解锁地贴-045"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/34/34b9409b-52e6-422b-868e-61475da834a5.webp",
+      "file": "textures/海浪浪花_003-34b9409b.webp",
+      "bytes": 1814,
+      "sha256": "1c88d8879579ac433d7fd6db8404c081626963b59815ffe82fbb462e16d5c7bd",
+      "uuid": "34b9409b-52e6-422b-868e-61475da834a5",
+      "name": "海浪浪花_003",
+      "aliases": ["海浪浪花_003", "海浪浪花_004", "海浪浪花_007"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": [
+        "0f388424-acae-4e5a-b7a9-b0d295c6464f",
+        "7eade61f-db93-4529-a06c-14dc1fb6258e",
+        "82bb0487-cc29-4bcc-9ddd-71c6660de29d"
+      ],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/35/35470d2c-864a-470c-b7b6-6594792cacf1.webp",
+      "file": "textures/石头-35470d2c.webp",
+      "bytes": 4386,
+      "sha256": "2c2646665ae4090ec27b6f158ae12337a17ab46c7810f4743bdb0815fe1c7560",
+      "uuid": "35470d2c-864a-470c-b7b6-6594792cacf1",
+      "name": "石头",
+      "aliases": ["石头"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["dad10011-b368-47d5-aeec-081ef4dc6ec2"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-002"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-003"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-004"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-005"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-006"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-007"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-008"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-009"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-010"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-011"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-012"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-013"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-014"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-015"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-016"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-017"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-018"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-019"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-020"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-021"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-022"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-023"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-024"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-025"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-026"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-027"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/36/368fd040-dd54-4d22-902f-35e3f9536f65.webp",
+      "file": "textures/解锁桌子-368fd040.webp",
+      "bytes": 292,
+      "sha256": "730ebd8aa3306068b3463cdaf86df5b7501f06ac4e4c04d508162ceddd7bd26f",
+      "uuid": "368fd040-dd54-4d22-902f-35e3f9536f65",
+      "name": "解锁桌子",
+      "aliases": ["解锁桌子", "解锁餐厅"],
+      "width": 94,
+      "height": 46,
+      "materialUuids": [
+        "167acc29-1ca3-4961-b8ab-57ee8b764d4e",
+        "26d7abe5-33e3-4704-a2c0-8414935d1da2"
+      ],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/36/36c935fc-5e0e-4395-8463-472b65cd29eb.webp",
+      "file": "textures/草-36c935fc.webp",
+      "bytes": 42338,
+      "sha256": "726de2f41a12363d4515a8d27cfc72746cf68bbcaaa83da72b5dae1eaaa9dd35",
+      "uuid": "36c935fc-5e0e-4395-8463-472b65cd29eb",
+      "name": "草",
+      "aliases": ["草"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["e886c8ef-8b4c-4bc9-9d4f-0baeb0466d6a"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Dry_grass_var2_LOD0_Desert_foliage_0"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Dry_grass_var2_LOD0_Desert_foliage_1"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Dry_grass_var2_LOD0_Desert_foliage_2"
+        },
+        {
+          "prefab": "草",
+          "node": "Dry_grass_var2_LOD0_Desert_foliage_0"
+        },
+        {
+          "prefab": "草",
+          "node": "Dry_grass_var2_LOD0_Desert_foliage_1"
+        },
+        {
+          "prefab": "草",
+          "node": "Dry_grass_var2_LOD0_Desert_foliage_2"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/3d/3da70567-fa63-4a6e-ae62-a91035cb861f.webp",
+      "file": "textures/地贴bg-3da70567.webp",
+      "bytes": 2276,
+      "sha256": "ccfff2ad94d02112bcc0c92fabb0bc8b4b9cbacbc9117dff54b0cbb0e735a0e5",
+      "uuid": "3da70567-fa63-4a6e-ae62-a91035cb861f",
+      "name": "地贴bg",
+      "aliases": ["地贴bg", "解锁地贴"],
+      "width": 155,
+      "height": 154,
+      "materialUuids": [
+        "0abf222e-b70a-45bc-8e12-15fe77a4c1a6",
+        "9093e0f9-9c88-4bbb-91b8-e89f38f67cf4"
+      ],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "外框"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/3d/3df6ef7d-8fe2-44d1-aced-a32bf20c55ed.webp",
+      "file": "textures/闪光-3df6ef7d.webp",
+      "bytes": 9314,
+      "sha256": "5ff534a70b61b31da253cad797e40124e291e8f5be1044afedbb58ad87502c1d",
+      "uuid": "3df6ef7d-8fe2-44d1-aced-a32bf20c55ed",
+      "name": "闪光",
+      "aliases": ["闪光"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["dd2c80ad-7ddf-4dd9-9d31-a1cad1d7be7f"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/3e/3e1185f9-081e-48fa-8811-5aac45e7ce97.webp",
+      "file": "textures/ROKshuihua002-3e1185f9.webp",
+      "bytes": 4930,
+      "sha256": "c7216968a217f52ae6e291939269bb408cbb9e05bc5d655cb5a4c4833419869b",
+      "uuid": "3e1185f9-081e-48fa-8811-5aac45e7ce97",
+      "name": "ROKshuihua002",
+      "aliases": ["ROKshuihua002"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["add65562-a9ed-485c-9fc5-9495b4bdda4c"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/3e/3ee03921-a7b2-4dc1-ad8a-9f375247ecfa.webp",
+      "file": "textures/床-3ee03921.webp",
+      "bytes": 552,
+      "sha256": "85c5f7fb56186688b7849225064d69f2919e8754bcb7ce840af41277d2fef847",
+      "uuid": "3ee03921-a7b2-4dc1-ad8a-9f375247ecfa",
+      "name": "床",
+      "aliases": ["床"],
+      "width": 99,
+      "height": 55,
+      "materialUuids": ["06397424-3dc0-4714-8a93-224af154283d"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/3e/3eee55f1-e057-4b30-bed8-b3358ff544b6.webp",
+      "file": "textures/金币-001-3eee55f1.webp",
+      "bytes": 1976,
+      "sha256": "65ba36adec3f2546c38755a098996a9b70d842019ea8d2f27f27f41e8822d2f4",
+      "uuid": "3eee55f1-e057-4b30-bed8-b3358ff544b6",
+      "name": "金币-001",
+      "aliases": ["金币-001"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["9ff5c930-c73a-4096-a684-7e0a53ad7587"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Coin01"
+        },
+        {
+          "prefab": "金币",
+          "node": "Coin01"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/3f/3f7c1a2b-8d4e-4c6f-9a1b-2c3d4e5f6a7b.webp",
+      "file": "textures/图集或UI贴图-3f7c1a2b.webp",
+      "bytes": 1028,
+      "sha256": "ad2754ede695e16e45246abb7affa69c5eb90cf17a631c116e0675c885eff6a2",
+      "uuid": "3f7c1a2b-8d4e-4c6f-9a1b-2c3d4e5f6a7b",
+      "name": "图集或UI贴图",
+      "aliases": [],
+      "width": null,
+      "height": null,
+      "materialUuids": [],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/48/483ae06d-db7e-464b-bbf0-84c6fa1384bf.webp",
+      "file": "textures/图集或UI贴图-483ae06d.webp",
+      "bytes": 15804,
+      "sha256": "8767d96f8c514a78347a0e5b2d32fd17d6c3ca2018a16a5c6998a92c2b665887",
+      "uuid": "483ae06d-db7e-464b-bbf0-84c6fa1384bf",
+      "name": "图集或UI贴图",
+      "aliases": [],
+      "width": 256,
+      "height": 256,
+      "materialUuids": [],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/4a/4a6c7a67-2b5f-4217-8ba3-b20df1f5641c.webp",
+      "file": "textures/ZZZ-4a6c7a67.webp",
+      "bytes": 12562,
+      "sha256": "fc6e78a25ed5086b511f07c79d0dfceca3aba69fc7a76fae0f052bc08d98a20c",
+      "uuid": "4a6c7a67-2b5f-4217-8ba3-b20df1f5641c",
+      "name": "ZZZ",
+      "aliases": ["ZZZ"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["b37321fa-dd18-464d-946a-d650672da8e7"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/4b/4ba02e41-52bb-40bf-8075-4ac1764fa796.webp",
+      "file": "textures/海浪浪花_003-4ba02e41.webp",
+      "bytes": 348,
+      "sha256": "18976007b82e388c7b528054defb1ada173d1b2e0e2ebb5121d274cdd16890a1",
+      "uuid": "4ba02e41-52bb-40bf-8075-4ac1764fa796",
+      "name": "海浪浪花_003",
+      "aliases": ["海浪浪花_003", "海浪浪花_004", "海浪浪花_007"],
+      "width": 128,
+      "height": 128,
+      "materialUuids": [
+        "0f388424-acae-4e5a-b7a9-b0d295c6464f",
+        "7eade61f-db93-4529-a06c-14dc1fb6258e",
+        "82bb0487-cc29-4bcc-9ddd-71c6660de29d"
+      ],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/50/50d4254d-a25f-4b48-a2e6-50fdca8d9872.webp",
+      "file": "textures/海浪浪花_007-50d4254d.webp",
+      "bytes": 25424,
+      "sha256": "62a009a437fafed6ea8c04b7ed7ebbd60993c3a20e50d144d60615689bd84cf5",
+      "uuid": "50d4254d-a25f-4b48-a2e6-50fdca8d9872",
+      "name": "海浪浪花_007",
+      "aliases": ["海浪浪花_007"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["0f388424-acae-4e5a-b7a9-b0d295c6464f"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/5a/5a4cf3d6-a144-40d5-9ac2-2d9917ccc101.webp",
+      "file": "textures/renn-5a4cf3d6.webp",
+      "bytes": 598,
+      "sha256": "130166891ce8c3aeece385dc5defc9bbab68a0575303f308c4113832cc92fa07",
+      "uuid": "5a4cf3d6-a144-40d5-9ac2-2d9917ccc101",
+      "name": "renn",
+      "aliases": ["renn", "升级小弟"],
+      "width": 57,
+      "height": 79,
+      "materialUuids": [
+        "82ff0f11-864f-4d9c-890c-57988e3b194a",
+        "ad0791d7-60b1-4ff8-95e6-9e076e1b7e57"
+      ],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "解锁地贴-046"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/5a/5ae3a827-2aba-4ef4-a0cb-7cefab13c9dd.webp",
+      "file": "textures/石碑-5ae3a827.webp",
+      "bytes": 3180,
+      "sha256": "62c4392fe0820965bb62fdb818ca97efc856a9f318edd7520e52464151d9cd67",
+      "uuid": "5ae3a827-2aba-4ef4-a0cb-7cefab13c9dd",
+      "name": "石碑",
+      "aliases": ["石碑", "罐子"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": [
+        "f04fb144-c337-4802-8651-a2fa38e457e8",
+        "f2577517-8554-4fdf-9ddb-2b5101de2344"
+      ],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_guanzi"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_zhuzi"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象002"
+        },
+        {
+          "prefab": "sm_guanzi",
+          "node": "sm_guanzi"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/67/678776da-9053-435f-9715-a99d71640903.webp",
+      "file": "textures/guo-678776da.webp",
+      "bytes": 3522,
+      "sha256": "0e087b6651ff191709e22873da326ff0c868277f99139f06dc3e1ff4777c649d",
+      "uuid": "678776da-9053-435f-9715-a99d71640903",
+      "name": "guo",
+      "aliases": ["guo"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["e1d1db45-f553-4453-a8b1-8f9a61dd5546"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Pot1.001_0"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/6d/6d7ef3d3-bf09-4b04-8c34-8a27d92ead7c.webp",
+      "file": "textures/guo-001-6d7ef3d3.webp",
+      "bytes": 8160,
+      "sha256": "8f05988e66cbc9982b8c4b5a226b300d7a235383670a78710e55ad44b78c036e",
+      "uuid": "6d7ef3d3-bf09-4b04-8c34-8a27d92ead7c",
+      "name": "guo-001",
+      "aliases": ["guo-001"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["95939805-75fd-4eb5-8ef8-10585ac2ffbe"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Copper_Spoon.001_0"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/73/73fe335b-81a4-4b8f-87a7-be6c51e08de4.webp",
+      "file": "textures/升级浴池-73fe335b.webp",
+      "bytes": 642,
+      "sha256": "63b12f69ccb544333aa5003215684e47d8592c5648396f7b8b4c4312927d3daf",
+      "uuid": "73fe335b-81a4-4b8f-87a7-be6c51e08de4",
+      "name": "升级浴池",
+      "aliases": ["升级浴池"],
+      "width": 101,
+      "height": 77,
+      "materialUuids": ["b6ef4318-74c4-4148-8e48-e97209c09ac5"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/75/759f8f28-3c1f-43ea-8161-89720e518940.webp",
+      "file": "textures/luodiyanwu_001-759f8f28.webp",
+      "bytes": 60888,
+      "sha256": "ba0eec9fc9402d061fd4ac7603ba8d1aa52961c43b373ec931b6edeb501746ec",
+      "uuid": "759f8f28-3c1f-43ea-8161-89720e518940",
+      "name": "luodiyanwu_001",
+      "aliases": ["luodiyanwu_001"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["92c73060-97bb-464f-8d04-34dba25e89cc"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/77/7777e98f-8921-4fdf-bcb6-5da90c81a6cb.webp",
+      "file": "textures/lineTou-7777e98f.webp",
+      "bytes": 452,
+      "sha256": "31ed77bf0e6f60988ef18d98ac96796e822f3b09b4c9dc7f70ac179606244c42",
+      "uuid": "7777e98f-8921-4fdf-bcb6-5da90c81a6cb",
+      "name": "lineTou",
+      "aliases": ["lineTou"],
+      "width": 31,
+      "height": 20,
+      "materialUuids": ["eda0c113-0fc0-485e-b893-cb8251d3a8ee"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Plane"
+        },
+        {
+          "prefab": "蚂蚁线",
+          "node": "Plane"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/78/78033e70-99ed-4283-925f-decbda27628c.webp",
+      "file": "textures/地面-78033e70.webp",
+      "bytes": 8394,
+      "sha256": "fa0a410342adc0c2d6eaba9bf3a3a7925a2968581c61f47bce37c840b2aa3c30",
+      "uuid": "78033e70-99ed-4283-925f-decbda27628c",
+      "name": "地面",
+      "aliases": ["地面"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["fec4b09c-9758-4c84-8f3c-49b84d95e292"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "黄土地"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/79/799fb5f8-1708-41ef-b3af-b3ceb89fa0c2.webp",
+      "file": "textures/图集或UI贴图-799fb5f8.webp",
+      "bytes": 248,
+      "sha256": "e7599770b46c51490a2d531b0dfc308d602a45027be254478ff8cde10d9eebe9",
+      "uuid": "799fb5f8-1708-41ef-b3af-b3ceb89fa0c2",
+      "name": "图集或UI贴图",
+      "aliases": [],
+      "width": 94,
+      "height": 94,
+      "materialUuids": [],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/7c/7c0f3417-72d6-48d3-a95e-fdaeed7620a1.webp",
+      "file": "textures/推车-7c0f3417.webp",
+      "bytes": 3482,
+      "sha256": "c8a8a970e471968a4a325dca0504ed43e1a97b28e99a64d9881ad59ede3c95da",
+      "uuid": "7c0f3417-72d6-48d3-a95e-fdaeed7620a1",
+      "name": "推车",
+      "aliases": ["推车"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["c02d90ed-4370-4e49-bce7-16a12042d436"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "defaultMaterial"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "f_推车_01"
+        },
+        {
+          "prefab": "Table",
+          "node": "defaultMaterial"
+        },
+        {
+          "prefab": "f_推车_01",
+          "node": "f_推车_01"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/7c/7cb0a0c1-3b70-4ba6-ad10-3d4cfa76dda0.webp",
+      "file": "textures/方水井-7cb0a0c1.webp",
+      "bytes": 9170,
+      "sha256": "97c2752ae201cc720d2f15900223592cefc162e46c45fc8b2d0575835de94074",
+      "uuid": "7cb0a0c1-3b70-4ba6-ad10-3d4cfa76dda0",
+      "name": "方水井",
+      "aliases": ["方水井"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["2e6dd751-5dea-4d4b-ab0e-6c13696354b6"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_jing"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/7e/7e618694-bfbc-4ca3-a45f-16122529bb90.webp",
+      "file": "textures/海浪浪花_003-7e618694.webp",
+      "bytes": 14834,
+      "sha256": "0a74a8503c7e61f9ed8f3daffd3cc3112212252ab50b8504d54dab1e6e3b0c0e",
+      "uuid": "7e618694-bfbc-4ca3-a45f-16122529bb90",
+      "name": "海浪浪花_003",
+      "aliases": ["海浪浪花_003"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["7eade61f-db93-4529-a06c-14dc1fb6258e"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/7f/7f05e244-95c1-4229-aa28-9ba4f8c12b79.jpg",
+      "file": "textures/npc-002-7f05e244.jpg",
+      "bytes": 31636,
+      "sha256": "fd5e3f8d090dea311c9ab13411d1dd210aafeadbbf09c965ff0bedc22cefe3f8",
+      "uuid": "7f05e244-95c1-4229-aa28-9ba4f8c12b79",
+      "name": "npc-002",
+      "aliases": ["npc-002"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["30c7d60f-6573-4c04-a66d-5c0710e1e269"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "tripo_node_c865ce5a1"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/8b/8b1c05f2-75cf-4557-80b0-d51169ce82d0.webp",
+      "file": "textures/小弟-8b1c05f2.webp",
+      "bytes": 9304,
+      "sha256": "8630f4054b92223af187213d8087ddcea76c469138c0fef42574bcc48a93d7a8",
+      "uuid": "8b1c05f2-75cf-4557-80b0-d51169ce82d0",
+      "name": "小弟",
+      "aliases": ["小弟"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["5be7edad-940b-452e-8939-91f18731e666"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_nongmin"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/95/95fc8773-abc8-4d05-9db6-2bd6e7992cb2.webp",
+      "file": "textures/桶１-001-95fc8773.webp",
+      "bytes": 4350,
+      "sha256": "9fd45bda7eb07ad40b2b47ce5ceea7e3e1e463693493ce8e87bf3e4091789218",
+      "uuid": "95fc8773-abc8-4d05-9db6-2bd6e7992cb2",
+      "name": "桶１-001",
+      "aliases": ["桶１-001"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["2e397e82-a045-4f47-9087-511eff27eb63"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "1"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "2"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "3"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/9a/9af9f957-29f7-40e4-9a47-9a65e6ce4ad3.webp",
+      "file": "textures/桶１-9af9f957.webp",
+      "bytes": 28918,
+      "sha256": "5fe84a4a99fb3eb7d98b7a605d66840feb6328a53783f0845f44db02b2608d1c",
+      "uuid": "9af9f957-29f7-40e4-9a47-9a65e6ce4ad3",
+      "name": "桶１",
+      "aliases": ["桶１"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["26ec3236-de38-41e0-bf40-70721cb554b9"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Barrel_LP.001_Wooden_Barrel_LP_0"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Barrel_LP.001_Wooden_Barrel_LP_2"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Barrel_LP.001_Wooden_Barrel_LP_3"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Barrel_LP.001_Wooden_Barrel_LP_4"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Barrel_LP.001_Wooden_Barrel_LP_5"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/9f/9f7b2609-2b65-438f-8436-f7a07ebf2cb3.webp",
+      "file": "textures/CFXM3_Hit_Light_C_Ground-Green-9f7b2609.webp",
+      "bytes": 582,
+      "sha256": "51d7cb509bb11ad81c8ca2c663ef205c172db2f7a052eca6a8fe22e4044d13cc",
+      "uuid": "9f7b2609-2b65-438f-8436-f7a07ebf2cb3",
+      "name": "CFXM3_Hit_Light_C_Ground (Green)",
+      "aliases": ["CFXM3_Hit_Light_C_Ground (Green)"],
+      "width": 128,
+      "height": 128,
+      "materialUuids": ["09e7481e-eecd-48c5-9ba4-bd41dd41a6c0"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/a4/a41d4d92-6176-4cc3-af79-88c4057fe0d0.webp",
+      "file": "textures/图集或UI贴图-a41d4d92.webp",
+      "bytes": 436,
+      "sha256": "2b3f1fd4933889207095ee23779d68c4aed79e9e103ad1cb3c3e90823b97edcf",
+      "uuid": "a41d4d92-6176-4cc3-af79-88c4057fe0d0",
+      "name": "图集或UI贴图",
+      "aliases": [],
+      "width": 100,
+      "height": 31,
+      "materialUuids": [],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/a7/a7e1ba14-20fe-4efe-a4d5-63c21ee21acb.webp",
+      "file": "textures/投递狂-a7e1ba14.webp",
+      "bytes": 300,
+      "sha256": "bf07e3ddb8e27b375006594801ed88a30edfed1d2f7c31af183d876f0391945a",
+      "uuid": "a7e1ba14-20fe-4efe-a4d5-63c21ee21acb",
+      "name": "投递狂",
+      "aliases": ["投递狂"],
+      "width": 116,
+      "height": 146,
+      "materialUuids": ["480bf57c-8578-46ae-8fc3-5a4084651388"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "投递地贴"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/aa/aafb24bd-a5d9-4367-83c2-b0d94586b44b.webp",
+      "file": "textures/CenterGlow-aafb24bd.webp",
+      "bytes": 364,
+      "sha256": "4bffa3a25aab509be60ac9a9feeffdc0ef785e8f9a5a9fcedab920465a1afb7d",
+      "uuid": "aafb24bd-a5d9-4367-83c2-b0d94586b44b",
+      "name": "CenterGlow",
+      "aliases": ["CenterGlow"],
+      "width": 32,
+      "height": 32,
+      "materialUuids": ["1b55a1d0-e5f1-4d8a-aadc-1b397686158c"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/b0/b01ce681-35e4-46c9-bf90-489b884ecb5e.webp",
+      "file": "textures/石门-b01ce681.webp",
+      "bytes": 15188,
+      "sha256": "57ef9cac6f10d5bdd4eab8c9793a27f75d2baeb8eabf46eeb82ebb694f50b6b9",
+      "uuid": "b01ce681-35e4-46c9-bf90-489b884ecb5e",
+      "name": "石门",
+      "aliases": ["石门"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["d46efff7-51e9-4efa-9d6b-b88becdcfea3"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "对象004"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象005"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/b0/b0d4d34e-f716-4712-92c7-7322045ae8a6.webp",
+      "file": "textures/luodiyanwu_003-b0d4d34e.webp",
+      "bytes": 12910,
+      "sha256": "42ecb722aba192123838290266beef4b985ccbf77c4e1de7f307e5a2ad0e3c7f",
+      "uuid": "b0d4d34e-f716-4712-92c7-7322045ae8a6",
+      "name": "luodiyanwu_003",
+      "aliases": ["luodiyanwu_003"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["f19ee1fe-2784-4ce1-8877-5ca98e5a9aaf"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/b1/b10a7958-6094-437b-a6b1-a538aaa2b5ad.webp",
+      "file": "textures/套装-b10a7958.webp",
+      "bytes": 1750,
+      "sha256": "08bdec1758de4779d25300443991584ff4dbacf0b15997aac387ede136ea6025",
+      "uuid": "b10a7958-6094-437b-a6b1-a538aaa2b5ad",
+      "name": "套装",
+      "aliases": ["套装"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["c44611b0-cf89-4d02-ab92-5730e7c286d4"],
+      "uses": [
+        {
+          "prefab": "套装",
+          "node": "可乐"
+        },
+        {
+          "prefab": "套装",
+          "node": "托盘"
+        },
+        {
+          "prefab": "套装",
+          "node": "汉堡"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/b3/b35e0881-a2e6-4d06-af6e-227a7c19b78b.jpg",
+      "file": "textures/npc-001-b35e0881.jpg",
+      "bytes": 30239,
+      "sha256": "94b7de2708c8e3df1e6cad107e9711a1beda0ca892075152dfe03cf065345151",
+      "uuid": "b35e0881-a2e6-4d06-af6e-227a7c19b78b",
+      "name": "npc-001",
+      "aliases": ["npc-001"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["efae6773-09b7-4e43-87f4-de1a9b6f4214"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "tripo_node_c865ce5a1"
+        },
+        {
+          "prefab": "npc",
+          "node": "tripo_node_c865ce5a1"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/b5/b5b27ab1-e740-4398-b407-848fc2b2c897.png",
+      "file": "textures/particle-add-b5b27ab1.png",
+      "bytes": 4669,
+      "sha256": "5c6f4c69adb23d026631797232579938b39f3eff1f249883c05b214fe9d77ab3",
+      "uuid": "b5b27ab1-e740-4398-b407-848fc2b2c897",
+      "name": "particle-add",
+      "aliases": ["particle-add"],
+      "width": 64,
+      "height": 64,
+      "materialUuids": ["ea7478b0-408d-4052-b703-f0d2355e095f"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/bb/bb9da8a8-6e8e-4881-b891-25212020cf40.webp",
+      "file": "textures/墙面-bb9da8a8.webp",
+      "bytes": 9610,
+      "sha256": "7e34358231f39cac95d183bf4b63f478bd25747370ac8e6ada6cacdaa4566d1f",
+      "uuid": "bb9da8a8-6e8e-4881-b891-25212020cf40",
+      "name": "墙面",
+      "aliases": ["墙面", "大门", "大门-001"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": [
+        "1fec6f41-d79c-43c2-bed8-55c4836971ce",
+        "88b3eebd-557d-4e92-958d-01927e122943",
+        "ea1fd72d-df27-457d-9945-6e3b37684cac"
+      ],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_damen"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_damen-001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-002"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-003"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-004"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-005"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-007"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-008"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-009"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-010"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_zhuzi"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_zhuzi-001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_zhuzi-002"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象002"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象003"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象004"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象005"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象006"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/ca/ca9765b9-aabb-41b5-bd49-65319ae32a9d.webp",
+      "file": "textures/地砖-001-ca9765b9.webp",
+      "bytes": 3876,
+      "sha256": "52ced3587b52424712ecd1d4e36a6b12c3001df2d67c7039f2bf44a86beeb33c",
+      "uuid": "ca9765b9-aabb-41b5-bd49-65319ae32a9d",
+      "name": "地砖-001",
+      "aliases": ["地砖-001", "地砖-002"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": [
+        "8d5bcb79-bc7a-47f2-ae84-0f4b09fc26d5",
+        "af406894-fb09-4b25-8934-75230efb6891"
+      ],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "公共区域砖地"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "扩建处砖地"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "浴室砖地"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "餐厅砖地"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/d0/d0e4cd19-e89d-4dcc-9251-7e9b93e57529.webp",
+      "file": "textures/金币-001-d0e4cd19.webp",
+      "bytes": 4554,
+      "sha256": "f759bfb563ece4a4cc1c4f6bc1bdf9c9a7ab2a3ae1dfcb576fc44261bada3f88",
+      "uuid": "d0e4cd19-e89d-4dcc-9251-7e9b93e57529",
+      "name": "金币-001",
+      "aliases": ["金币-001"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["9ff5c930-c73a-4096-a684-7e0a53ad7587"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Coin01"
+        },
+        {
+          "prefab": "金币",
+          "node": "Coin01"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/d2/d275a917-172f-4294-81c0-50847af5baa5.webp",
+      "file": "textures/未解锁-d275a917.webp",
+      "bytes": 586,
+      "sha256": "63a07a04b3c09fa104b9b34f41fcba8ed01f7f005d1404fec5b5a3a4a19aeaff",
+      "uuid": "d275a917-172f-4294-81c0-50847af5baa5",
+      "name": "未解锁",
+      "aliases": ["未解锁"],
+      "width": 63,
+      "height": 76,
+      "materialUuids": ["6f4400e6-bf42-44b1-a6ab-c38a68607d80"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/d6/d6af95fd-9812-46b3-b70a-8b23735942ea.webp",
+      "file": "textures/床-d6af95fd.webp",
+      "bytes": 16946,
+      "sha256": "596081b7c3f15f4c59d4b0be3eeed085f31c6c82cacac726bc28d6b47d7ad576",
+      "uuid": "d6af95fd-9812-46b3-b70a-8b23735942ea",
+      "name": "床",
+      "aliases": ["床"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["a8985f54-220a-45cd-8644-917b35e884d4"],
+      "uses": [
+        {
+          "prefab": "Bed",
+          "node": "对象003"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象003"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/dc/dc924b44-675e-4138-ae15-05fb43583562.webp",
+      "file": "textures/扩张-dc924b44.webp",
+      "bytes": 1262,
+      "sha256": "13e2eac9db4ee7cb6105d66757f5a52a2257dea4b9f7a74a1cd70e90124ba872",
+      "uuid": "dc924b44-675e-4138-ae15-05fb43583562",
+      "name": "扩张",
+      "aliases": ["扩张"],
+      "width": 56,
+      "height": 55,
+      "materialUuids": ["49c64333-ed3b-4d2d-9032-826e7e5eef58"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/de/deda8193-469b-4e97-80d1-632273b6af65.webp",
+      "file": "textures/置物板-deda8193.webp",
+      "bytes": 640,
+      "sha256": "a88174a58a9434d21afa866417c534beb756af97e8f5d0425b06c845f374ccdf",
+      "uuid": "deda8193-469b-4e97-80d1-632273b6af65",
+      "name": "置物板",
+      "aliases": ["置物板"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["c968de76-2481-430a-9903-7fff88919fda"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "pallet_pre-top_0"
+        },
+        {
+          "prefab": "置物板",
+          "node": "pallet_pre-top_0"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/e3/e3276593-e7e7-4693-a289-48b522395547.webp",
+      "file": "textures/luodiyanwu_002-e3276593.webp",
+      "bytes": 17852,
+      "sha256": "a716df9267b0e07a0acbae732c5ec445f46f66375195e83913ee29864479cc8b",
+      "uuid": "e3276593-e7e7-4693-a289-48b522395547",
+      "name": "luodiyanwu_002",
+      "aliases": ["luodiyanwu_002"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["d008487d-a167-4c23-8756-50c350f2e940"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/e4/e4c8fbd5-df99-46c5-ab80-9e6d3a491356.webp",
+      "file": "textures/yingzi-e4c8fbd5.webp",
+      "bytes": 1232,
+      "sha256": "667ebe000f8d5810e3a3fa84f6a77b656145439f082a77d580bc5208678f297b",
+      "uuid": "e4c8fbd5-df99-46c5-ab80-9e6d3a491356",
+      "name": "yingzi",
+      "aliases": ["yingzi"],
+      "width": 75,
+      "height": 73,
+      "materialUuids": ["ced4cff1-f086-4929-8559-76acc0c3ddef"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Quad"
+        },
+        {
+          "prefab": "草",
+          "node": "Quad"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/e7/e781c393-ca28-4e20-ab63-43f77bdbc016.webp",
+      "file": "textures/力气变大-e781c393.webp",
+      "bytes": 940,
+      "sha256": "ad59009e075a960dbd4bfa8dbb1509b961819375804edc9c282573a7886434e5",
+      "uuid": "e781c393-ca28-4e20-ab63-43f77bdbc016",
+      "name": "力气变大",
+      "aliases": ["力气变大"],
+      "width": 95,
+      "height": 77,
+      "materialUuids": ["8b1544f9-02ce-4a44-bc18-cc1166a6e950"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/ed/ed16ce86-59fd-4de8-b3af-e57974e43003.webp",
+      "file": "textures/MagicBuffYellow-ed16ce86.webp",
+      "bytes": 1286,
+      "sha256": "6d29a26b518847c3f958959e60145fec426ebd509a20d19062112f8326d5834e",
+      "uuid": "ed16ce86-59fd-4de8-b3af-e57974e43003",
+      "name": "MagicBuffYellow",
+      "aliases": ["MagicBuffYellow"],
+      "width": 128,
+      "height": 64,
+      "materialUuids": ["61a5ac44-9de9-4a27-9769-24e6f5e54a8f"],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/f0/f09a8e2b-7895-44b6-b829-daeb9e1a6369.webp",
+      "file": "textures/金币-f09a8e2b.webp",
+      "bytes": 952,
+      "sha256": "c9a00aae6e7d90d02cabf9286613198ca185bf2786514460e6843301142447e5",
+      "uuid": "f09a8e2b-7895-44b6-b829-daeb9e1a6369",
+      "name": "金币",
+      "aliases": ["金币"],
+      "width": 35,
+      "height": 43,
+      "materialUuids": ["7b0852ef-9d04-410e-b7fd-a1099db70bb5"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "金币"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/f5/f568051e-7cff-4a8a-8bb1-7e24af97c2a4.webp",
+      "file": "textures/仙人掌-f568051e.webp",
+      "bytes": 1894,
+      "sha256": "dde8e390506009aedace3961612662a5876ad7d5e5da073f539b9c698f817eaf",
+      "uuid": "f568051e-7cff-4a8a-8bb1-7e24af97c2a4",
+      "name": "仙人掌",
+      "aliases": ["仙人掌"],
+      "width": 256,
+      "height": 256,
+      "materialUuids": ["238ac000-2636-4f29-9eae-a43d849443db"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "对象001"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/f7/f7ae07fa-7ec1-420e-acb5-f26b487dff71.webp",
+      "file": "textures/柜台-f7ae07fa.webp",
+      "bytes": 8026,
+      "sha256": "2bb3abdc533169609f2c0f096115a82a0cef51a828691f9e368f40ad6332b01d",
+      "uuid": "f7ae07fa-7ec1-420e-acb5-f26b487dff71",
+      "name": "柜台",
+      "aliases": ["柜台"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["f049e3cb-cc88-4c43-9004-2593b7128bc8"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "对象002"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/f7/f7c89d18-3f0c-4aca-8dfc-692223fd222e.webp",
+      "file": "textures/water-f7c89d18.webp",
+      "bytes": 6088,
+      "sha256": "71030bf1cbe735c117b7cfc30538c0de89ca69ab48cc473cca6ce6605c9f6a37",
+      "uuid": "f7c89d18-3f0c-4aca-8dfc-692223fd222e",
+      "name": "water",
+      "aliases": ["water"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["8523481d-7615-4257-9aca-8e38caea638f"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Quad"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/f7/f7e42b00-6a18-4916-acb3-240f884f56f7.webp",
+      "file": "textures/开门-f7e42b00.webp",
+      "bytes": 642,
+      "sha256": "5d8b256871ee88f08574ceef189c175b1eec69517b21045e23726b51ad901878",
+      "uuid": "f7e42b00-6a18-4916-acb3-240f884f56f7",
+      "name": "开门",
+      "aliases": ["开门"],
+      "width": 65,
+      "height": 77,
+      "materialUuids": ["2e44eba9-e3aa-43e5-b31f-05380faa1682"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/main/native/f9/f99130af-05cf-496b-a67a-a215fea6cfb6.webp",
+      "file": "textures/新主角-001-f99130af.webp",
+      "bytes": 13286,
+      "sha256": "39a12afb015e9ac9797d737a67c5e23c359b843a91b0926ed2b34a3b3721ba32",
+      "uuid": "f99130af-05cf-496b-a67a-a215fea6cfb6",
+      "name": "新主角-001",
+      "aliases": ["新主角-001"],
+      "width": 512,
+      "height": 512,
+      "materialUuids": ["8331fdc2-0556-4a0b-8243-c647a1c06dbf"],
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_guowang"
+        }
+      ],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    },
+    {
+      "source": "assets/resources/native/15/1595ef493.webp",
+      "file": "textures/图集或UI贴图-1595ef49.webp",
+      "bytes": 46900,
+      "sha256": "ee0fc95a25f37d4b0f773c5c825401248a517fe706ccd7d1d85d063628ad9e48",
+      "uuid": "1595ef493",
+      "name": "图集或UI贴图",
+      "aliases": [],
+      "width": 262,
+      "height": 1024,
+      "materialUuids": [],
+      "uses": [],
+      "compatibility": "保留构建包图片的原始格式与像素；共享图集不可按单个节点名整张替换。"
+    }
+  ],
+  "materials": [
+    {
+      "uuid": "efe8e2a3-eace-427b-b4f1-cb8a937ec77d",
+      "name": "ui-sprite-gray-material",
+      "file": "materials/ui-sprite-gray-material-efe8e2a3.json",
+      "effectUuid": "60f7195c-ec2a-45eb-ba94-8955f60e81d0",
+      "effectName": "for2d/builtin-sprite",
+      "uses": []
+    },
+    {
+      "uuid": "e9aa9a3e-5b2b-4ac7-a2c7-073de2b2b24f",
+      "name": "ui-base-material",
+      "file": "materials/ui-base-material-e9aa9a3e.json",
+      "effectUuid": "60f7195c-ec2a-45eb-ba94-8955f60e81d0",
+      "effectName": "for2d/builtin-sprite",
+      "uses": []
+    },
+    {
+      "uuid": "8bbdbcdd-5cd4-4100-b6d5-b7c9625b6107",
+      "name": "default-clear-stencil",
+      "file": "materials/default-clear-stencil-8bbdbcdd.json",
+      "effectUuid": "810e96e4-e456-4468-9b59-f4e8f39732c0",
+      "effectName": "internal/builtin-clear-stencil",
+      "uses": []
+    },
+    {
+      "uuid": "50f4348b-c883-4e2f-8f11-ce233b859fa1",
+      "name": "ui-alpha-test-material",
+      "file": "materials/ui-alpha-test-material-50f4348b.json",
+      "effectUuid": "60f7195c-ec2a-45eb-ba94-8955f60e81d0",
+      "effectName": "for2d/builtin-sprite",
+      "uses": []
+    },
+    {
+      "uuid": "fda095cb-831d-4601-ad94-846013963de8",
+      "name": "ui-sprite-material",
+      "file": "materials/ui-sprite-material-fda095cb.json",
+      "effectUuid": "60f7195c-ec2a-45eb-ba94-8955f60e81d0",
+      "effectName": "for2d/builtin-sprite",
+      "uses": []
+    },
+    {
+      "uuid": "f92806d7-1768-443f-afe8-12bcde84d0f0",
+      "name": "ui-sprite-alpha-sep-material",
+      "file": "materials/ui-sprite-alpha-sep-material-f92806d7.json",
+      "effectUuid": "60f7195c-ec2a-45eb-ba94-8955f60e81d0",
+      "effectName": "for2d/builtin-sprite",
+      "uses": []
+    },
+    {
+      "uuid": "dd3a144d-ab7f-41f0-82b8-2e43a090d496",
+      "name": "ui-sprite-gray-alpha-sep-material",
+      "file": "materials/ui-sprite-gray-alpha-sep-material-dd3a144d.json",
+      "effectUuid": "60f7195c-ec2a-45eb-ba94-8955f60e81d0",
+      "effectName": "for2d/builtin-sprite",
+      "uses": []
+    },
+    {
+      "uuid": "f0416e68-0200-4b77-a926-4f9d16e494da",
+      "name": "ui-graphics-material",
+      "file": "materials/ui-graphics-material-f0416e68.json",
+      "effectUuid": "1c02ae6f-4492-4915-b8f8-7492a3b1e4cd",
+      "effectName": "internal/builtin-graphics",
+      "uses": []
+    },
+    {
+      "uuid": "bcd64cc6-2dd9-43f6-abbe-66318d332032",
+      "name": "missing-effect-material",
+      "file": "materials/missing-effect-material-bcd64cc6.json",
+      "effectUuid": "a3cd009f-0ab0-420d-9278-b9fdab939bbc",
+      "effectName": "builtin-unlit",
+      "uses": []
+    },
+    {
+      "uuid": "d930590d-bb92-4cc8-8bd1-23cd027f9edf",
+      "name": "missing-material",
+      "file": "materials/missing-material-d930590d.json",
+      "effectUuid": "a3cd009f-0ab0-420d-9278-b9fdab939bbc",
+      "effectName": "builtin-unlit",
+      "uses": []
+    },
+    {
+      "uuid": "c0143906-9aed-447e-9436-2ae8512d1b6e",
+      "name": "default-particle-material",
+      "file": "materials/default-particle-material-c0143906.json",
+      "effectUuid": "d1346436-ac96-4271-b863-1f4fdead95b0",
+      "effectName": "particles/builtin-particle",
+      "uses": []
+    },
+    {
+      "uuid": "14da1725-c4c2-42b4-ab08-ee0aeb6898b3",
+      "name": "default-particle-gpu-material",
+      "file": "materials/default-particle-gpu-material-14da1725.json",
+      "effectUuid": "971bdb23-3ff6-43eb-b422-1c30165a3663",
+      "effectName": "particles/builtin-particle-gpu",
+      "uses": []
+    },
+    {
+      "uuid": "081cab31-dccd-428e-8652-f2404cc81c47",
+      "name": "default-trail-material",
+      "file": "materials/default-trail-material-081cab31.json",
+      "effectUuid": "17debcc3-0a6b-4b8a-b00b-dc58b885581e",
+      "effectName": "particles/builtin-particle-trail",
+      "uses": []
+    },
+    {
+      "uuid": "78e0584a-4343-4727-8f37-e14e65c2a2db",
+      "name": "default-billboard-material",
+      "file": "materials/default-billboard-material-78e0584a.json",
+      "effectUuid": "711ebe11-f673-4cd9-9a83-63c60ba54c5b",
+      "effectName": "particles/builtin-billboard",
+      "uses": []
+    },
+    {
+      "uuid": "b5d6115f-0370-4d7c-aad3-c194cc71cf98",
+      "name": "default-spine-material",
+      "file": "materials/default-spine-material-b5d6115f.json",
+      "effectUuid": "c27215d8-6835-4b68-bfbb-bdeac6100c04",
+      "effectName": "for2d/builtin-spine",
+      "uses": []
+    },
+    {
+      "uuid": "6eb240bf-4a7c-47ec-868f-657a6018bf2b@89ce6",
+      "name": "",
+      "file": "materials/unnamed-6eb240bf-89ce6.json",
+      "effectUuid": "9b20a514-6cc3-49de-b216-b6b863046249",
+      "effectName": "builtin-toon",
+      "uses": [
+        {
+          "prefab": "箭头",
+          "node": "jiantou"
+        }
+      ]
+    },
+    {
+      "uuid": "ae6114f8-3000-4283-aed1-52c74b91583e",
+      "name": "jiantou1",
+      "file": "materials/jiantou1-ae6114f8.json",
+      "effectUuid": "9b20a514-6cc3-49de-b216-b6b863046249",
+      "effectName": "builtin-toon",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "jiantou"
+        }
+      ]
+    },
+    {
+      "uuid": "620b6bf3-0369-4560-837f-2a2c00b73c26",
+      "name": "standard-material",
+      "file": "materials/standard-material-620b6bf3.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "ItemBag"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "leveUp"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "max"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "卧室外门"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "卧室门"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "围墙"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "围墙-001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "水池"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "浴室门"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "瓶瓶罐罐"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "瓶瓶罐罐-001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "餐厅外门"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "餐厅门"
+        }
+      ]
+    },
+    {
+      "uuid": "65abf829-6fe9-4140-8f71-2ba62a27da55",
+      "name": "wz-for2d",
+      "file": "materials/wz-for2d-65abf829.json",
+      "effectUuid": "60f7195c-ec2a-45eb-ba94-8955f60e81d0",
+      "effectName": "for2d/builtin-sprite",
+      "uses": []
+    },
+    {
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@1fbcb",
+      "name": "Material #28",
+      "file": "materials/Material-28-2b72842c-1fbcb.json",
+      "effectUuid": "2ec11458-f855-4978-b14d-f3ed5cf697fa",
+      "effectName": "util/dcc/imported-metallic-roughness",
+      "uses": [
+        {
+          "prefab": "难民",
+          "node": "tripo_node_c865ce5a1"
+        }
+      ]
+    },
+    {
+      "uuid": "77947157-df38-4b39-b51b-d8709f53c29f@1ff0b",
+      "name": "tripo_mat_622d994d",
+      "file": "materials/tripo_mat_622d994d-77947157-1ff0b.json",
+      "effectUuid": "2ec11458-f855-4978-b14d-f3ed5cf697fa",
+      "effectName": "util/dcc/imported-metallic-roughness",
+      "uses": [
+        {
+          "prefab": "SM_棕榈树_01",
+          "node": "对象001"
+        }
+      ]
+    },
+    {
+      "uuid": "ae57c3fb-26ea-4eab-a269-cd97cb6a685a@78e21",
+      "name": "13 - Default",
+      "file": "materials/13---Default-ae57c3fb-78e21.json",
+      "effectUuid": "f648964e-8d32-41fc-9ac9-7a1e714dd17b",
+      "effectName": "util/dcc/imported-specular-glossiness",
+      "uses": [
+        {
+          "prefab": "sm_zhuzi",
+          "node": "sm_zhuzi"
+        },
+        {
+          "prefab": "sm_zhuzi",
+          "node": "对象001"
+        }
+      ]
+    },
+    {
+      "uuid": "e016b286-59da-4daa-8f43-1ad862f8b9b7@9d093",
+      "name": "Material #25",
+      "file": "materials/Material-25-e016b286-9d093.json",
+      "effectUuid": "2ec11458-f855-4978-b14d-f3ed5cf697fa",
+      "effectName": "util/dcc/imported-metallic-roughness",
+      "uses": [
+        {
+          "prefab": "收银台１",
+          "node": "对象002"
+        }
+      ]
+    },
+    {
+      "uuid": "b05c85dd-a16e-45e6-8529-0c5352d9e996",
+      "name": "spriteThree",
+      "file": "materials/spriteThree-b05c85dd.json",
+      "effectUuid": "60f7195c-ec2a-45eb-ba94-8955f60e81d0",
+      "effectName": "for2d/builtin-sprite",
+      "uses": []
+    },
+    {
+      "uuid": "0abf222e-b70a-45bc-8e12-15fe77a4c1a6",
+      "name": "解锁地贴",
+      "file": "materials/解锁地贴-0abf222e.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "外框"
+        }
+      ]
+    },
+    {
+      "uuid": "9093e0f9-9c88-4bbb-91b8-e89f38f67cf4",
+      "name": "地贴bg",
+      "file": "materials/地贴bg-9093e0f9.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "外框"
+        }
+      ]
+    },
+    {
+      "uuid": "2e44eba9-e3aa-43e5-b31f-05380faa1682",
+      "name": "开门",
+      "file": "materials/开门-2e44eba9.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ]
+    },
+    {
+      "uuid": "7b0852ef-9d04-410e-b7fd-a1099db70bb5",
+      "name": "金币",
+      "file": "materials/金币-7b0852ef.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "金币"
+        }
+      ]
+    },
+    {
+      "uuid": "b6ef4318-74c4-4148-8e48-e97209c09ac5",
+      "name": "升级浴池",
+      "file": "materials/升级浴池-b6ef4318.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ]
+    },
+    {
+      "uuid": "8b1544f9-02ce-4a44-bc18-cc1166a6e950",
+      "name": "力气变大",
+      "file": "materials/力气变大-8b1544f9.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ]
+    },
+    {
+      "uuid": "167acc29-1ca3-4961-b8ab-57ee8b764d4e",
+      "name": "解锁餐厅",
+      "file": "materials/解锁餐厅-167acc29.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ]
+    },
+    {
+      "uuid": "26d7abe5-33e3-4704-a2c0-8414935d1da2",
+      "name": "解锁桌子",
+      "file": "materials/解锁桌子-26d7abe5.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ]
+    },
+    {
+      "uuid": "06397424-3dc0-4714-8a93-224af154283d",
+      "name": "床",
+      "file": "materials/床-06397424.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ]
+    },
+    {
+      "uuid": "49c64333-ed3b-4d2d-9032-826e7e5eef58",
+      "name": "扩张",
+      "file": "materials/扩张-49c64333.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ]
+    },
+    {
+      "uuid": "6f4400e6-bf42-44b1-a6ab-c38a68607d80",
+      "name": "未解锁",
+      "file": "materials/未解锁-6f4400e6.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ]
+    },
+    {
+      "uuid": "ad0791d7-60b1-4ff8-95e6-9e076e1b7e57",
+      "name": "升级小弟",
+      "file": "materials/升级小弟-ad0791d7.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图标"
+        }
+      ]
+    },
+    {
+      "uuid": "82ff0f11-864f-4d9c-890c-57988e3b194a",
+      "name": "renn",
+      "file": "materials/renn-82ff0f11.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "解锁地贴-046"
+        }
+      ]
+    },
+    {
+      "uuid": "8331fdc2-0556-4a0b-8243-c647a1c06dbf",
+      "name": "新主角-001",
+      "file": "materials/新主角-001-8331fdc2.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_guowang"
+        }
+      ]
+    },
+    {
+      "uuid": "d79edf1e-0533-4fe5-b9bf-10a329dbee30",
+      "name": "MagicDust",
+      "file": "materials/MagicDust-d79edf1e.json",
+      "effectUuid": "d1346436-ac96-4271-b863-1f4fdead95b0",
+      "effectName": "particles/builtin-particle",
+      "uses": []
+    },
+    {
+      "uuid": "1b55a1d0-e5f1-4d8a-aadc-1b397686158c",
+      "name": "CenterGlow",
+      "file": "materials/CenterGlow-1b55a1d0.json",
+      "effectUuid": "d1346436-ac96-4271-b863-1f4fdead95b0",
+      "effectName": "particles/builtin-particle",
+      "uses": []
+    },
+    {
+      "uuid": "09e7481e-eecd-48c5-9ba4-bd41dd41a6c0",
+      "name": "CFXM3_Hit_Light_C_Ground (Green)",
+      "file": "materials/CFXM3_Hit_Light_C_Ground-Green-09e7481e.json",
+      "effectUuid": "d1346436-ac96-4271-b863-1f4fdead95b0",
+      "effectName": "particles/builtin-particle",
+      "uses": []
+    },
+    {
+      "uuid": "61a5ac44-9de9-4a27-9769-24e6f5e54a8f",
+      "name": "MagicBuffYellow",
+      "file": "materials/MagicBuffYellow-61a5ac44.json",
+      "effectUuid": "d1346436-ac96-4271-b863-1f4fdead95b0",
+      "effectName": "particles/builtin-particle",
+      "uses": []
+    },
+    {
+      "uuid": "d14890f7-c88c-413a-9855-719d77b37558",
+      "name": "renshu",
+      "file": "materials/renshu-d14890f7.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "水池地贴"
+        }
+      ]
+    },
+    {
+      "uuid": "9ff5c930-c73a-4096-a684-7e0a53ad7587",
+      "name": "金币-001",
+      "file": "materials/金币-001-9ff5c930.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Coin01"
+        },
+        {
+          "prefab": "金币",
+          "node": "Coin01"
+        }
+      ]
+    },
+    {
+      "uuid": "efae6773-09b7-4e43-87f4-de1a9b6f4214",
+      "name": "npc-001",
+      "file": "materials/npc-001-efae6773.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "tripo_node_c865ce5a1"
+        },
+        {
+          "prefab": "npc",
+          "node": "tripo_node_c865ce5a1"
+        }
+      ]
+    },
+    {
+      "uuid": "30c7d60f-6573-4c04-a66d-5c0710e1e269",
+      "name": "npc-002",
+      "file": "materials/npc-002-30c7d60f.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "tripo_node_c865ce5a1"
+        }
+      ]
+    },
+    {
+      "uuid": "b3e5b130-86ef-437c-a5ac-265a3606dad0",
+      "name": "npc-003",
+      "file": "materials/npc-003-b3e5b130.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "tripo_node_c865ce5a1"
+        }
+      ]
+    },
+    {
+      "uuid": "eda0c113-0fc0-485e-b893-cb8251d3a8ee",
+      "name": "lineTou",
+      "file": "materials/lineTou-eda0c113.json",
+      "effectUuid": "a3cd009f-0ab0-420d-9278-b9fdab939bbc",
+      "effectName": "builtin-unlit",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Plane"
+        },
+        {
+          "prefab": "蚂蚁线",
+          "node": "Plane"
+        }
+      ]
+    },
+    {
+      "uuid": "480bf57c-8578-46ae-8fc3-5a4084651388",
+      "name": "投递狂",
+      "file": "materials/投递狂-480bf57c.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "投递地贴"
+        }
+      ]
+    },
+    {
+      "uuid": "f049e3cb-cc88-4c43-9004-2593b7128bc8",
+      "name": "柜台",
+      "file": "materials/柜台-f049e3cb.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "对象002"
+        }
+      ]
+    },
+    {
+      "uuid": "2eb7d119-bd4e-4ec3-a992-84bfb96ca835@db4d2",
+      "name": "02 - Default",
+      "file": "materials/02---Default-2eb7d119-db4d2.json",
+      "effectUuid": "2ec11458-f855-4978-b14d-f3ed5cf697fa",
+      "effectName": "util/dcc/imported-metallic-roughness",
+      "uses": [
+        {
+          "prefab": "小弟",
+          "node": "sm_nongmin"
+        }
+      ]
+    },
+    {
+      "uuid": "5be7edad-940b-452e-8939-91f18731e666",
+      "name": "小弟",
+      "file": "materials/小弟-5be7edad.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_nongmin"
+        }
+      ]
+    },
+    {
+      "uuid": "ced4cff1-f086-4929-8559-76acc0c3ddef",
+      "name": "yingzi",
+      "file": "materials/yingzi-ced4cff1.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Quad"
+        },
+        {
+          "prefab": "草",
+          "node": "Quad"
+        }
+      ]
+    },
+    {
+      "uuid": "e886c8ef-8b4c-4bc9-9d4f-0baeb0466d6a",
+      "name": "草",
+      "file": "materials/草-e886c8ef.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Dry_grass_var2_LOD0_Desert_foliage_0"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Dry_grass_var2_LOD0_Desert_foliage_1"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Dry_grass_var2_LOD0_Desert_foliage_2"
+        },
+        {
+          "prefab": "草",
+          "node": "Dry_grass_var2_LOD0_Desert_foliage_0"
+        },
+        {
+          "prefab": "草",
+          "node": "Dry_grass_var2_LOD0_Desert_foliage_1"
+        },
+        {
+          "prefab": "草",
+          "node": "Dry_grass_var2_LOD0_Desert_foliage_2"
+        }
+      ]
+    },
+    {
+      "uuid": "2e397e82-a045-4f47-9087-511eff27eb63",
+      "name": "桶１-001",
+      "file": "materials/桶１-001-2e397e82.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "1"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "2"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "3"
+        }
+      ]
+    },
+    {
+      "uuid": "26ec3236-de38-41e0-bf40-70721cb554b9",
+      "name": "桶１",
+      "file": "materials/桶１-26ec3236.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Barrel_LP.001_Wooden_Barrel_LP_0"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Barrel_LP.001_Wooden_Barrel_LP_2"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Barrel_LP.001_Wooden_Barrel_LP_3"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Barrel_LP.001_Wooden_Barrel_LP_4"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Barrel_LP.001_Wooden_Barrel_LP_5"
+        }
+      ]
+    },
+    {
+      "uuid": "1ca4e0c8-cbc5-40bd-b7d9-943421f7a2ef@d90a4",
+      "name": "01 - Default",
+      "file": "materials/01---Default-1ca4e0c8-d90a4.json",
+      "effectUuid": "2ec11458-f855-4978-b14d-f3ed5cf697fa",
+      "effectName": "util/dcc/imported-metallic-roughness",
+      "uses": [
+        {
+          "prefab": "仙人掌",
+          "node": "对象001"
+        }
+      ]
+    },
+    {
+      "uuid": "3b19bfa5-bbcf-4bb3-a40f-a38c39e6d5cc",
+      "name": "桶２",
+      "file": "materials/桶２-3b19bfa5.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Box_LP_Wooden_Box_LP_0"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Box_LP_Wooden_Box_LP_1"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Box_LP_Wooden_Box_LP_2"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Box_LP_Wooden_Box_LP_3"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Box_LP_Wooden_Box_LP_4"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Wooden_Box_LP_Wooden_Box_LP_5"
+        }
+      ]
+    },
+    {
+      "uuid": "238ac000-2636-4f29-9eae-a43d849443db",
+      "name": "仙人掌",
+      "file": "materials/仙人掌-238ac000.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "对象001"
+        }
+      ]
+    },
+    {
+      "uuid": "f2577517-8554-4fdf-9ddb-2b5101de2344",
+      "name": "石碑",
+      "file": "materials/石碑-f2577517.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_zhuzi"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象002"
+        }
+      ]
+    },
+    {
+      "uuid": "f04fb144-c337-4802-8651-a2fa38e457e8",
+      "name": "罐子",
+      "file": "materials/罐子-f04fb144.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_guanzi"
+        },
+        {
+          "prefab": "sm_guanzi",
+          "node": "sm_guanzi"
+        }
+      ]
+    },
+    {
+      "uuid": "dad10011-b368-47d5-aeec-081ef4dc6ec2",
+      "name": "石头",
+      "file": "materials/石头-dad10011.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-002"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-003"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-004"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-005"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-006"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-007"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-008"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-009"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-010"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-011"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-012"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-013"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-014"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-015"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-016"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-017"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-018"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-019"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-020"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-021"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-022"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-023"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-024"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-025"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-026"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_shitou-027"
+        }
+      ]
+    },
+    {
+      "uuid": "2298c3f0-c2b9-4ebf-890e-663f2f9eb10c",
+      "name": "椰子树",
+      "file": "materials/椰子树-2298c3f0.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "对象001"
+        },
+        {
+          "prefab": "椰子树",
+          "node": "对象001"
+        }
+      ]
+    },
+    {
+      "uuid": "95939805-75fd-4eb5-8ef8-10585ac2ffbe",
+      "name": "guo-001",
+      "file": "materials/guo-001-95939805.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Copper_Spoon.001_0"
+        }
+      ]
+    },
+    {
+      "uuid": "e1d1db45-f553-4453-a8b1-8f9a61dd5546",
+      "name": "guo",
+      "file": "materials/guo-e1d1db45.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Pot1.001_0"
+        }
+      ]
+    },
+    {
+      "uuid": "52e86408-21b0-435d-b260-f83218246535",
+      "name": "灶台",
+      "file": "materials/灶台-52e86408.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Plane001"
+        }
+      ]
+    },
+    {
+      "uuid": "9d002f4d-9cd9-48c2-ab9a-ddde6a1675b9",
+      "name": "地毯",
+      "file": "materials/地毯-9d002f4d.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Quad-003"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Quad-004"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Quad-005"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Quad-006"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "Quad-007"
+        }
+      ]
+    },
+    {
+      "uuid": "a8985f54-220a-45cd-8644-917b35e884d4",
+      "name": "床",
+      "file": "materials/床-a8985f54.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "Bed",
+          "node": "对象003"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象003"
+        }
+      ]
+    },
+    {
+      "uuid": "c02d90ed-4370-4e49-bce7-16a12042d436",
+      "name": "推车",
+      "file": "materials/推车-c02d90ed.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "defaultMaterial"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "f_推车_01"
+        },
+        {
+          "prefab": "Table",
+          "node": "defaultMaterial"
+        },
+        {
+          "prefab": "f_推车_01",
+          "node": "f_推车_01"
+        }
+      ]
+    },
+    {
+      "uuid": "c968de76-2481-430a-9903-7fff88919fda",
+      "name": "置物板",
+      "file": "materials/置物板-c968de76.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "pallet_pre-top_0"
+        },
+        {
+          "prefab": "置物板",
+          "node": "pallet_pre-top_0"
+        }
+      ]
+    },
+    {
+      "uuid": "d46efff7-51e9-4efa-9d6b-b88becdcfea3",
+      "name": "石门",
+      "file": "materials/石门-d46efff7.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "对象004"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象005"
+        }
+      ]
+    },
+    {
+      "uuid": "dd2c80ad-7ddf-4dd9-9d31-a1cad1d7be7f",
+      "name": "闪光",
+      "file": "materials/闪光-dd2c80ad.json",
+      "effectUuid": "d1346436-ac96-4271-b863-1f4fdead95b0",
+      "effectName": "particles/builtin-particle",
+      "uses": []
+    },
+    {
+      "uuid": "ea1fd72d-df27-457d-9945-6e3b37684cac",
+      "name": "墙面",
+      "file": "materials/墙面-ea1fd72d.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-002"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-003"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-004"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-005"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-007"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-008"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-009"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_qiangmian-010"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_zhuzi"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_zhuzi-001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_zhuzi-002"
+        }
+      ]
+    },
+    {
+      "uuid": "1fec6f41-d79c-43c2-bed8-55c4836971ce",
+      "name": "大门",
+      "file": "materials/大门-1fec6f41.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_damen"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "sm_damen-001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象001"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象002"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象003"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象004"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象005"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象006"
+        }
+      ]
+    },
+    {
+      "uuid": "88b3eebd-557d-4e92-958d-01927e122943",
+      "name": "大门-001",
+      "file": "materials/大门-001-88b3eebd.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "对象002"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "对象003"
+        }
+      ]
+    },
+    {
+      "uuid": "a6ce0e26-e114-455f-b968-9a075f6f03a8",
+      "name": "过路",
+      "file": "materials/过路-a6ce0e26.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "卧室出口路径"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "遇难者路径"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "餐厅出口路径"
+        }
+      ]
+    },
+    {
+      "uuid": "8d5bcb79-bc7a-47f2-ae84-0f4b09fc26d5",
+      "name": "地砖-002",
+      "file": "materials/地砖-002-8d5bcb79.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "公共区域砖地"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "浴室砖地"
+        },
+        {
+          "prefab": "PlaySence",
+          "node": "餐厅砖地"
+        }
+      ]
+    },
+    {
+      "uuid": "af406894-fb09-4b25-8934-75230efb6891",
+      "name": "地砖-001",
+      "file": "materials/地砖-001-af406894.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "扩建处砖地"
+        }
+      ]
+    },
+    {
+      "uuid": "fec4b09c-9758-4c84-8f3c-49b84d95e292",
+      "name": "地面",
+      "file": "materials/地面-fec4b09c.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "黄土地"
+        }
+      ]
+    },
+    {
+      "uuid": "006ffa91-f6db-40db-952d-4fd68e6f8b3a",
+      "name": "0.3",
+      "file": "materials/0-3-006ffa91.json",
+      "effectUuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "effectName": "builtin-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "解锁地贴-045"
+        }
+      ]
+    },
+    {
+      "uuid": "d7e5d705-7889-4f8d-b093-8a99e3e221be",
+      "name": "升级后水池",
+      "file": "materials/升级后水池-d7e5d705.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "low_1"
+        }
+      ]
+    },
+    {
+      "uuid": "ea7478b0-408d-4052-b703-f0d2355e095f",
+      "name": "particle-add",
+      "file": "materials/particle-add-ea7478b0.json",
+      "effectUuid": "d1346436-ac96-4271-b863-1f4fdead95b0",
+      "effectName": "particles/builtin-particle",
+      "uses": []
+    },
+    {
+      "uuid": "0f388424-acae-4e5a-b7a9-b0d295c6464f",
+      "name": "海浪浪花_007",
+      "file": "materials/海浪浪花_007-0f388424.json",
+      "effectUuid": "26de2aea-2b92-49fb-b894-133aa2eb6f89",
+      "effectName": "../shaders/Particle/particle.effect",
+      "uses": []
+    },
+    {
+      "uuid": "82bb0487-cc29-4bcc-9ddd-71c6660de29d",
+      "name": "海浪浪花_004",
+      "file": "materials/海浪浪花_004-82bb0487.json",
+      "effectUuid": "26de2aea-2b92-49fb-b894-133aa2eb6f89",
+      "effectName": "../shaders/Particle/particle.effect",
+      "uses": []
+    },
+    {
+      "uuid": "7eade61f-db93-4529-a06c-14dc1fb6258e",
+      "name": "海浪浪花_003",
+      "file": "materials/海浪浪花_003-7eade61f.json",
+      "effectUuid": "26de2aea-2b92-49fb-b894-133aa2eb6f89",
+      "effectName": "../shaders/Particle/particle.effect",
+      "uses": []
+    },
+    {
+      "uuid": "92c73060-97bb-464f-8d04-34dba25e89cc",
+      "name": "luodiyanwu_001",
+      "file": "materials/luodiyanwu_001-92c73060.json",
+      "effectUuid": "26de2aea-2b92-49fb-b894-133aa2eb6f89",
+      "effectName": "../shaders/Particle/particle.effect",
+      "uses": []
+    },
+    {
+      "uuid": "d008487d-a167-4c23-8756-50c350f2e940",
+      "name": "luodiyanwu_002",
+      "file": "materials/luodiyanwu_002-d008487d.json",
+      "effectUuid": "26de2aea-2b92-49fb-b894-133aa2eb6f89",
+      "effectName": "../shaders/Particle/particle.effect",
+      "uses": []
+    },
+    {
+      "uuid": "f19ee1fe-2784-4ce1-8877-5ca98e5a9aaf",
+      "name": "luodiyanwu_003",
+      "file": "materials/luodiyanwu_003-f19ee1fe.json",
+      "effectUuid": "26de2aea-2b92-49fb-b894-133aa2eb6f89",
+      "effectName": "../shaders/Particle/particle.effect",
+      "uses": []
+    },
+    {
+      "uuid": "433fe404-957a-4e8f-ba78-faf01d28f149@c28f0",
+      "name": "",
+      "file": "materials/unnamed-433fe404-c28f0.json",
+      "effectUuid": "2ec11458-f855-4978-b14d-f3ed5cf697fa",
+      "effectName": "util/dcc/imported-metallic-roughness",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "图形001"
+        },
+        {
+          "prefab": "水浪",
+          "node": "图形001"
+        }
+      ]
+    },
+    {
+      "uuid": "b37321fa-dd18-464d-946a-d650672da8e7",
+      "name": "ZZZ",
+      "file": "materials/ZZZ-b37321fa.json",
+      "effectUuid": "26de2aea-2b92-49fb-b894-133aa2eb6f89",
+      "effectName": "../shaders/Particle/particle.effect",
+      "uses": []
+    },
+    {
+      "uuid": "add65562-a9ed-485c-9fc5-9495b4bdda4c",
+      "name": "ROKshuihua002",
+      "file": "materials/ROKshuihua002-add65562.json",
+      "effectUuid": "26de2aea-2b92-49fb-b894-133aa2eb6f89",
+      "effectName": "../shaders/Particle/particle.effect",
+      "uses": []
+    },
+    {
+      "uuid": "25b47567-8cfd-4528-8797-f397441ea00d",
+      "name": "ROKshuihua001",
+      "file": "materials/ROKshuihua001-25b47567.json",
+      "effectUuid": "26de2aea-2b92-49fb-b894-133aa2eb6f89",
+      "effectName": "../shaders/Particle/particle.effect",
+      "uses": []
+    },
+    {
+      "uuid": "8523481d-7615-4257-9aca-8e38caea638f",
+      "name": "water",
+      "file": "materials/water-8523481d.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "Quad"
+        }
+      ]
+    },
+    {
+      "uuid": "2e6dd751-5dea-4d4b-ab0e-6c13696354b6",
+      "name": "方水井",
+      "file": "materials/方水井-2e6dd751.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "PlaySence",
+          "node": "sm_jing"
+        }
+      ]
+    },
+    {
+      "uuid": "c44611b0-cf89-4d02-ab92-5730e7c286d4",
+      "name": "套装",
+      "file": "materials/套装-c44611b0.json",
+      "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "effectName": "../shaders/3D/hsv-standard",
+      "uses": [
+        {
+          "prefab": "套装",
+          "node": "可乐"
+        },
+        {
+          "prefab": "套装",
+          "node": "托盘"
+        },
+        {
+          "prefab": "套装",
+          "node": "汉堡"
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "uuid": "60f7195c-ec2a-45eb-ba94-8955f60e81d0",
+      "name": "for2d/builtin-sprite",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 9,
+      "file": "materials/effects/for2d-builtin-sprite-60f7195c.compiled.json",
+      "source": "assets/internal/import/05/05691e756.json"
+    },
+    {
+      "uuid": "810e96e4-e456-4468-9b59-f4e8f39732c0",
+      "name": "internal/builtin-clear-stencil",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 13,
+      "file": "materials/effects/internal-builtin-clear-stencil-810e96e4.compiled.json",
+      "source": "assets/internal/import/05/05691e756.json"
+    },
+    {
+      "uuid": "1c02ae6f-4492-4915-b8f8-7492a3b1e4cd",
+      "name": "internal/builtin-graphics",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 3,
+      "file": "materials/effects/internal-builtin-graphics-1c02ae6f.compiled.json",
+      "source": "assets/internal/import/05/05691e756.json"
+    },
+    {
+      "uuid": "a3cd009f-0ab0-420d-9278-b9fdab939bbc",
+      "name": "builtin-unlit",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 18,
+      "file": "materials/effects/builtin-unlit-a3cd009f.compiled.json",
+      "source": "assets/internal/import/05/05691e756.json"
+    },
+    {
+      "uuid": "d1346436-ac96-4271-b863-1f4fdead95b0",
+      "name": "particles/builtin-particle",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 24,
+      "file": "materials/effects/particles-builtin-particle-d1346436.compiled.json",
+      "source": "assets/internal/import/05/05691e756.json"
+    },
+    {
+      "uuid": "971bdb23-3ff6-43eb-b422-1c30165a3663",
+      "name": "particles/builtin-particle-gpu",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 17,
+      "file": "materials/effects/particles-builtin-particle-gpu-971bdb23.compiled.json",
+      "source": "assets/internal/import/05/05691e756.json"
+    },
+    {
+      "uuid": "17debcc3-0a6b-4b8a-b00b-dc58b885581e",
+      "name": "particles/builtin-particle-trail",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 2,
+      "file": "materials/effects/particles-builtin-particle-trail-17debcc3.compiled.json",
+      "source": "assets/internal/import/05/05691e756.json"
+    },
+    {
+      "uuid": "711ebe11-f673-4cd9-9a83-63c60ba54c5b",
+      "name": "particles/builtin-billboard",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 11,
+      "file": "materials/effects/particles-builtin-billboard-711ebe11.compiled.json",
+      "source": "assets/internal/import/05/05691e756.json"
+    },
+    {
+      "uuid": "c27215d8-6835-4b68-bfbb-bdeac6100c04",
+      "name": "for2d/builtin-spine",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 23,
+      "file": "materials/effects/for2d-builtin-spine-c27215d8.compiled.json",
+      "source": "assets/internal/import/05/05691e756.json"
+    },
+    {
+      "uuid": "9b20a514-6cc3-49de-b216-b6b863046249",
+      "name": "builtin-toon",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 3,
+      "file": "materials/effects/builtin-toon-9b20a514.compiled.json",
+      "source": "assets/main/import/0f/0f5b98fb2.json"
+    },
+    {
+      "uuid": "c8f66d17-351a-48da-a12c-0212d28575c4",
+      "name": "builtin-standard",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 1,
+      "file": "materials/effects/builtin-standard-c8f66d17.compiled.json",
+      "source": "assets/main/import/02/02e25e93a.json"
+    },
+    {
+      "uuid": "2ec11458-f855-4978-b14d-f3ed5cf697fa",
+      "name": "util/dcc/imported-metallic-roughness",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 2,
+      "file": "materials/effects/util-dcc-imported-metallic-roughness-2ec11458.compiled.json",
+      "source": "assets/main/import/09/09b3af6eb.json"
+    },
+    {
+      "uuid": "f648964e-8d32-41fc-9ac9-7a1e714dd17b",
+      "name": "util/dcc/imported-specular-glossiness",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 92,
+      "file": "materials/effects/util-dcc-imported-specular-glossiness-f648964e.compiled.json",
+      "source": "assets/main/import/04/04ab0bc74.json"
+    },
+    {
+      "uuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+      "name": "../shaders/3D/hsv-standard",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 6,
+      "file": "materials/effects/shaders-3D-hsv-standard-f3d4a869.compiled.json",
+      "source": "assets/main/import/09/09b3af6eb.json"
+    },
+    {
+      "uuid": "26de2aea-2b92-49fb-b894-133aa2eb6f89",
+      "name": "../shaders/Particle/particle.effect",
+      "compatibility": "保留编译后 Cocos 效果数据作为复原证据，不是原始 .effect 源码。",
+      "packIndex": 1,
+      "file": "materials/effects/shaders-Particle-particle-effect-26de2aea.compiled.json",
+      "source": "assets/main/import/0b/0bb4bddbe.json"
+    }
+  ],
+  "prefabs": [
+    {
+      "uuid": "64618647-1d01-4b9b-9afe-c5187cb072b8",
+      "name": "箭头",
+      "nodeCount": 2,
+      "componentTypes": ["cc.Animation", "cc.MeshRenderer"]
+    },
+    {
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@385ce",
+      "name": "难民",
+      "nodeCount": 42,
+      "componentTypes": ["cc.SkeletalAnimation", "cc.SkinnedMeshRenderer"]
+    },
+    {
+      "uuid": "4453bdf3-199d-413f-a7e3-8613a0b9fe03",
+      "name": "upgradeEffect",
+      "nodeCount": 4,
+      "componentTypes": ["cc.ParticleSystem"]
+    },
+    {
+      "uuid": "1c2392bb-1d69-4e59-8c30-bcbab8b5c603",
+      "name": "金币",
+      "nodeCount": 2,
+      "componentTypes": ["cc.MeshRenderer"]
+    },
+    {
+      "uuid": "02b05580-dcd6-4508-be3a-0985d5d7c6e0",
+      "name": "npc",
+      "nodeCount": 47,
+      "componentTypes": [
+        "Customer",
+        "ItemBase",
+        "UILookAt",
+        "cc.RenderRoot2D",
+        "cc.SkeletalAnimation",
+        "cc.SkinnedMeshRenderer",
+        "cc.Sprite",
+        "cc.UITransform"
+      ]
+    },
+    {
+      "uuid": "e016b286-59da-4daa-8f43-1ad862f8b9b7@0f9f3",
+      "name": "收银台１",
+      "nodeCount": 2,
+      "componentTypes": ["cc.MeshRenderer"]
+    },
+    {
+      "uuid": "a2cd0eb2-9786-4002-a357-9f49407c5f29",
+      "name": "蚂蚁线",
+      "nodeCount": 2,
+      "componentTypes": ["cc.MeshRenderer"]
+    },
+    {
+      "uuid": "2eb7d119-bd4e-4ec3-a992-84bfb96ca835@c8969",
+      "name": "小弟",
+      "nodeCount": 35,
+      "componentTypes": ["cc.SkeletalAnimation", "cc.SkinnedMeshRenderer"]
+    },
+    {
+      "uuid": "7a652da1-f458-45d3-94db-783c367e3f5d",
+      "name": "草",
+      "nodeCount": 5,
+      "componentTypes": ["cc.MeshRenderer"]
+    },
+    {
+      "uuid": "1ca4e0c8-cbc5-40bd-b7d9-943421f7a2ef@84dac",
+      "name": "仙人掌",
+      "nodeCount": 2,
+      "componentTypes": ["cc.MeshRenderer"]
+    },
+    {
+      "uuid": "ae57c3fb-26ea-4eab-a269-cd97cb6a685a@1785d",
+      "name": "sm_zhuzi",
+      "nodeCount": 3,
+      "componentTypes": ["cc.MeshRenderer"]
+    },
+    {
+      "uuid": "77947157-df38-4b39-b51b-d8709f53c29f@3c7c2",
+      "name": "SM_棕榈树_01",
+      "nodeCount": 2,
+      "componentTypes": ["cc.MeshRenderer"]
+    },
+    {
+      "uuid": "4e2ea886-7156-4eb6-a8be-aa30f11a7f6c",
+      "name": "sm_guanzi",
+      "nodeCount": 2,
+      "componentTypes": ["cc.MeshRenderer"]
+    },
+    {
+      "uuid": "028e013f-5c5e-435d-bd08-e6cb1af87c5e",
+      "name": "椰子树",
+      "nodeCount": 3,
+      "componentTypes": ["cc.MeshRenderer"]
+    },
+    {
+      "uuid": "043a2fe0-f66c-4b0f-9f9f-2384ba7b109c",
+      "name": "Table",
+      "nodeCount": 8,
+      "componentTypes": [
+        "DiningTable",
+        "cc.BoxCollider",
+        "cc.MeshRenderer",
+        "cc.ParticleSystem",
+        "cc.RigidBody"
+      ]
+    },
+    {
+      "uuid": "0c2e92b6-4662-4573-8c8d-d34d2720ce52",
+      "name": "f_推车_01",
+      "nodeCount": 2,
+      "componentTypes": ["cc.MeshRenderer"]
+    },
+    {
+      "uuid": "b4e2ae50-0192-456c-8d35-0343aad067ce",
+      "name": "置物板",
+      "nodeCount": 2,
+      "componentTypes": ["cc.MeshRenderer"]
+    },
+    {
+      "uuid": "ad3e9afc-e735-435b-8230-ba9b1651b67d",
+      "name": "落地烟雾",
+      "nodeCount": 4,
+      "componentTypes": ["cc.ParticleSystem"]
+    },
+    {
+      "uuid": "433fe404-957a-4e8f-ba78-faf01d28f149@e6c29",
+      "name": "水浪",
+      "nodeCount": 2,
+      "componentTypes": ["cc.MeshRenderer"]
+    },
+    {
+      "uuid": "4cb89935-359c-4526-9410-8ba7455bcf2b",
+      "name": "ROK_ZZZ睡觉",
+      "nodeCount": 2,
+      "componentTypes": ["cc.ParticleSystem"]
+    },
+    {
+      "uuid": "4ce5ebf3-0df6-4e72-b4e9-306cd714610c",
+      "name": "Bed",
+      "nodeCount": 9,
+      "componentTypes": [
+        "Bed",
+        "cc.BoxCollider",
+        "cc.MeshRenderer",
+        "cc.ParticleSystem",
+        "cc.RigidBody"
+      ]
+    },
+    {
+      "uuid": "bb91ca9e-c5ca-4611-a1a6-109f226ce88b",
+      "name": "ROK_水花",
+      "nodeCount": 6,
+      "componentTypes": ["cc.ParticleSystem"]
+    },
+    {
+      "uuid": "0cb5b7be-ac6c-465d-80c2-06f4a83a124a",
+      "name": "套装",
+      "nodeCount": 4,
+      "componentTypes": ["cc.MeshRenderer"]
+    },
+    {
+      "uuid": "runtime-scene",
+      "name": "PlaySence",
+      "nodeCount": 3082,
+      "componentTypes": [
+        "AniEvent",
+        "Backpack",
+        "Bed",
+        "BuildBathPool",
+        "BuildCheckout",
+        "CameraFollower",
+        "Customer",
+        "CustomerManager",
+        "DiningTable",
+        "GameMgr",
+        "GuideLine",
+        "GuideMgr",
+        "HelperWorker",
+        "ItemBase",
+        "JoystickController",
+        "NodePoolManager",
+        "PlayerController",
+        "Plot",
+        "Repo",
+        "SpriteI18n",
+        "UILookAt",
+        "cc.Animation",
+        "cc.AudioSource",
+        "cc.BlockInputEvents",
+        "cc.BoxCollider",
+        "cc.Button",
+        "cc.Camera",
+        "cc.Canvas",
+        "cc.DirectionalLight",
+        "cc.Label",
+        "cc.MeshRenderer",
+        "cc.ParticleSystem",
+        "cc.RenderRoot2D",
+        "cc.RigidBody",
+        "cc.SkeletalAnimation",
+        "cc.SkinnedMeshRenderer",
+        "cc.Sprite",
+        "cc.UIOpacity",
+        "cc.UITransform",
+        "cc.Widget"
+      ]
+    }
+  ]
+}

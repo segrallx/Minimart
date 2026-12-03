@@ -1,0 +1,357 @@
+{
+  "uuid": "dad10011-b368-47d5-aeec-081ef4dc6ec2",
+  "type": "cc.Material",
+  "name": "石头",
+  "props": [
+    {
+      "saturation": 0.9,
+      "roughness": 1,
+      "specularIntensity": 0.07,
+      "sRGBIntensity": 3,
+      "mainColor": {
+        "C": [185, 165, 140, 255]
+      },
+      "mainTexture": {
+        "__uuid__": "35470d2c-864a-470c-b7b6-6594792cacf1@6c48a"
+      }
+    },
+    {
+      "lineWidth": 5
+    },
+    {
+      "saturation": 0.9,
+      "roughness": 1,
+      "specularIntensity": 0.07,
+      "sRGBIntensity": 3,
+      "mainColor": {
+        "C": [185, 165, 140, 255]
+      },
+      "mainTexture": {
+        "__uuid__": "35470d2c-864a-470c-b7b6-6594792cacf1@6c48a"
+      }
+    },
+    {
+      "saturation": 0.9,
+      "roughness": 1,
+      "specularIntensity": 0.07,
+      "sRGBIntensity": 3,
+      "mainColor": {
+        "C": [185, 165, 140, 255]
+      },
+      "mainTexture": {
+        "__uuid__": "35470d2c-864a-470c-b7b6-6594792cacf1@6c48a"
+      }
+    },
+    {
+      "saturation": 0.9,
+      "roughness": 1,
+      "specularIntensity": 0.07,
+      "sRGBIntensity": 3,
+      "mainColor": {
+        "C": [185, 165, 140, 255]
+      },
+      "mainTexture": {
+        "__uuid__": "35470d2c-864a-470c-b7b6-6594792cacf1@6c48a"
+      }
+    },
+    {
+      "saturation": 0.9,
+      "roughness": 1,
+      "specularIntensity": 0.07,
+      "sRGBIntensity": 3,
+      "mainColor": {
+        "C": [185, 165, 140, 255]
+      },
+      "mainTexture": {
+        "__uuid__": "35470d2c-864a-470c-b7b6-6594792cacf1@6c48a"
+      }
+    }
+  ],
+  "defines": [
+    {
+      "USE_INSTANCING": true,
+      "USE_LINEAR_SRGB_TEXTURE": true,
+      "USE_ALBEDO_MAP": true,
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 1,
+      "CC_DIR_SHADOW_PCF_TYPE": 2,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 2,
+      "CC_CASCADED_LAYERS_TRANSITION": false,
+      "CC_USE_IBL": 0,
+      "CC_USE_DIFFUSEMAP": 0,
+      "CC_IBL_CONVOLUTED": false,
+      "CC_USE_FOG": 4,
+      "CC_USE_ACCURATE_FOG": 0,
+      "CC_TONE_MAPPING_TYPE": 0
+    },
+    {
+      "USE_OUTLINE_PASS": true,
+      "USE_INSTANCING": true,
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 1,
+      "CC_DIR_SHADOW_PCF_TYPE": 2,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 2,
+      "CC_CASCADED_LAYERS_TRANSITION": false,
+      "CC_IS_TRANSPARENCY_PASS": 1,
+      "CC_USE_IBL": 0,
+      "CC_USE_DIFFUSEMAP": 0,
+      "CC_IBL_CONVOLUTED": false,
+      "CC_USE_FOG": 4,
+      "CC_USE_ACCURATE_FOG": 0,
+      "CC_TONE_MAPPING_TYPE": 0
+    },
+    {
+      "USE_INSTANCING": true,
+      "USE_LINEAR_SRGB_TEXTURE": true,
+      "USE_ALBEDO_MAP": true,
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 1,
+      "CC_DIR_SHADOW_PCF_TYPE": 2,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 2,
+      "CC_CASCADED_LAYERS_TRANSITION": false,
+      "CC_FORWARD_ADD": true,
+      "CC_IS_TRANSPARENCY_PASS": 1,
+      "CC_USE_IBL": 0,
+      "CC_USE_DIFFUSEMAP": 0,
+      "CC_IBL_CONVOLUTED": false,
+      "CC_USE_FOG": 4,
+      "CC_USE_ACCURATE_FOG": 0,
+      "CC_TONE_MAPPING_TYPE": 0
+    },
+    {
+      "USE_INSTANCING": true,
+      "USE_LINEAR_SRGB_TEXTURE": true,
+      "USE_ALBEDO_MAP": true,
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 1,
+      "CC_DIR_SHADOW_PCF_TYPE": 2,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 2,
+      "CC_CASCADED_LAYERS_TRANSITION": false,
+      "CC_USE_IBL": 0,
+      "CC_USE_DIFFUSEMAP": 0,
+      "CC_IBL_CONVOLUTED": false,
+      "CC_USE_FOG": 4,
+      "CC_USE_ACCURATE_FOG": 0,
+      "CC_TONE_MAPPING_TYPE": 0
+    },
+    {
+      "USE_INSTANCING": true,
+      "USE_LINEAR_SRGB_TEXTURE": true,
+      "USE_ALBEDO_MAP": true,
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 1,
+      "CC_DIR_SHADOW_PCF_TYPE": 2,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 2,
+      "CC_CASCADED_LAYERS_TRANSITION": false,
+      "CC_IS_TRANSPARENCY_PASS": 1,
+      "CC_USE_IBL": 0,
+      "CC_USE_DIFFUSEMAP": 0,
+      "CC_IBL_CONVOLUTED": false,
+      "CC_USE_FOG": 4,
+      "CC_USE_ACCURATE_FOG": 0,
+      "CC_TONE_MAPPING_TYPE": 0
+    },
+    {
+      "USE_INSTANCING": true,
+      "USE_LINEAR_SRGB_TEXTURE": true,
+      "USE_ALBEDO_MAP": true,
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 1,
+      "CC_DIR_SHADOW_PCF_TYPE": 2,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 2,
+      "CC_CASCADED_LAYERS_TRANSITION": false,
+      "CC_PIPELINE_TYPE": 1,
+      "CC_USE_IBL": 0,
+      "CC_USE_DIFFUSEMAP": 0,
+      "CC_IBL_CONVOLUTED": false,
+      "CC_USE_FOG": 4,
+      "CC_USE_ACCURATE_FOG": 0,
+      "CC_TONE_MAPPING_TYPE": 0
+    }
+  ],
+  "states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [{}]
+      }
+    },
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [{}]
+      }
+    },
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [{}]
+      }
+    },
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [{}]
+      }
+    },
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [{}]
+      }
+    },
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [{}]
+      }
+    }
+  ],
+  "effectUuid": "f3d4a869-f1ad-41ba-ac62-bfd97eb145b5",
+  "effectName": "../shaders/3D/hsv-standard",
+  "uses": [
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-001"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-002"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-003"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-004"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-005"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-006"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-007"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-008"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-009"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-010"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-011"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-012"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-013"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-014"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-015"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-016"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-017"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-018"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-019"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-020"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-021"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-022"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-023"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-024"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-025"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-026"
+    },
+    {
+      "prefab": "PlaySence",
+      "node": "sm_shitou-027"
+    }
+  ],
+  "compatibility": "这是来源材质参数记录，不是可直接导入的 .mtl；自定义 HSV、描边、粒子与 UI 效果需要在目标 Creator 工程重建。GLB 的标准材质只保留可映射项。"
+}

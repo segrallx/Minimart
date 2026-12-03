@@ -1,0 +1,61 @@
+{
+  "uuid": "09e7481e-eecd-48c5-9ba4-bd41dd41a6c0",
+  "type": "cc.Material",
+  "name": "CFXM3_Hit_Light_C_Ground (Green)",
+  "props": [
+    {
+      "mainTexture": {
+        "__uuid__": "9f7b2609-2b65-438f-8436-f7a07ebf2cb3@6c48a"
+      }
+    },
+    {
+      "mainTexture": {
+        "__uuid__": "9f7b2609-2b65-438f-8436-f7a07ebf2cb3@6c48a"
+      }
+    }
+  ],
+  "defines": [
+    {
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 0,
+      "CC_DIR_SHADOW_PCF_TYPE": 0,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 0,
+      "CC_CASCADED_LAYERS_TRANSITION": false
+    },
+    {
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 0,
+      "CC_DIR_SHADOW_PCF_TYPE": 0,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 0,
+      "CC_CASCADED_LAYERS_TRANSITION": false
+    }
+  ],
+  "states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [{}]
+      }
+    },
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [{}]
+      }
+    }
+  ],
+  "effectUuid": "d1346436-ac96-4271-b863-1f4fdead95b0",
+  "effectName": "particles/builtin-particle",
+  "uses": [],
+  "compatibility": "这是来源材质参数记录，不是可直接导入的 .mtl；自定义 HSV、描边、粒子与 UI 效果需要在目标 Creator 工程重建。GLB 的标准材质只保留可映射项。"
+}

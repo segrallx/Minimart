@@ -1,0 +1,915 @@
+{
+  "models": [
+    {
+      "file": "models/props/椰子树__028e013f-5c5e-.glb",
+      "bytes": 281876,
+      "nodes": 3,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "028e013f-5c5e-435d-bd08-e6cb1af87c5e",
+        "nodeIndex": null
+      },
+      "name": "椰子树",
+      "uuid": "028e013f-5c5e-435d-bd08-e6cb1af87c5e"
+    },
+    {
+      "file": "models/characters/npc__02b05580-dcd6-.glb",
+      "bytes": 943888,
+      "nodes": 48,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 1,
+      "animations": [
+        {
+          "name": "idle_push",
+          "duration": 1.999999618530273,
+          "channels": 123
+        },
+        {
+          "name": "paozao",
+          "duration": 1.9666666666666668,
+          "channels": 123
+        },
+        {
+          "name": "stand",
+          "duration": 0.8000000000000007,
+          "channels": 123
+        },
+        {
+          "name": "push",
+          "duration": 1,
+          "channels": 123
+        },
+        {
+          "name": "sit",
+          "duration": 0.6666666666666679,
+          "channels": 123
+        },
+        {
+          "name": "run_ditou",
+          "duration": 1.3000000000000003,
+          "channels": 123
+        },
+        {
+          "name": "eat",
+          "duration": 2,
+          "channels": 123
+        },
+        {
+          "name": "sleep",
+          "duration": 2,
+          "channels": 123
+        },
+        {
+          "name": "idle",
+          "duration": 1.8,
+          "channels": 123
+        },
+        {
+          "name": "climb",
+          "duration": 1.3000000000000007,
+          "channels": 123
+        },
+        {
+          "name": "die",
+          "duration": 0.03333333333333333,
+          "channels": 123
+        },
+        {
+          "name": "run",
+          "duration": 1.0333333333333332,
+          "channels": 123
+        }
+      ],
+      "warnings": [],
+      "category": "characters",
+      "source": {
+        "kind": "prefab",
+        "uuid": "02b05580-dcd6-4508-be3a-0985d5d7c6e0",
+        "nodeIndex": null
+      },
+      "name": "npc",
+      "uuid": "02b05580-dcd6-4508-be3a-0985d5d7c6e0"
+    },
+    {
+      "file": "models/props/Table__043a2fe0-f66c-.glb",
+      "bytes": 130176,
+      "nodes": 8,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "043a2fe0-f66c-4b0f-9f9f-2384ba7b109c",
+        "nodeIndex": null
+      },
+      "name": "Table",
+      "uuid": "043a2fe0-f66c-4b0f-9f9f-2384ba7b109c"
+    },
+    {
+      "file": "models/props/f_推车_01__0c2e92b6-4662-.glb",
+      "bytes": 114196,
+      "nodes": 2,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "0c2e92b6-4662-4573-8c8d-d34d2720ce52",
+        "nodeIndex": null
+      },
+      "name": "f_推车_01",
+      "uuid": "0c2e92b6-4662-4573-8c8d-d34d2720ce52"
+    },
+    {
+      "file": "models/props/套装__0cb5b7be-ac6c-.glb",
+      "bytes": 139672,
+      "nodes": 4,
+      "meshes": 3,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "0cb5b7be-ac6c-465d-80c2-06f4a83a124a",
+        "nodeIndex": null
+      },
+      "name": "套装",
+      "uuid": "0cb5b7be-ac6c-465d-80c2-06f4a83a124a"
+    },
+    {
+      "file": "models/props/金币__1c2392bb-1d69-.glb",
+      "bytes": 82072,
+      "nodes": 2,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "1c2392bb-1d69-4e59-8c30-bcbab8b5c603",
+        "nodeIndex": null
+      },
+      "name": "金币",
+      "uuid": "1c2392bb-1d69-4e59-8c30-bcbab8b5c603"
+    },
+    {
+      "file": "models/props/仙人掌__1ca4e0c8-cbc5-.glb",
+      "bytes": 69116,
+      "nodes": 2,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "1ca4e0c8-cbc5-40bd-b7d9-943421f7a2ef@84dac",
+        "nodeIndex": null
+      },
+      "name": "仙人掌",
+      "uuid": "1ca4e0c8-cbc5-40bd-b7d9-943421f7a2ef@84dac"
+    },
+    {
+      "file": "models/characters/难民__2b72842c-d493-.glb",
+      "bytes": 912160,
+      "nodes": 43,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 1,
+      "animations": [
+        {
+          "name": "idle_push",
+          "duration": 1.999999618530273,
+          "channels": 123
+        },
+        {
+          "name": "paozao",
+          "duration": 1.9666666666666668,
+          "channels": 123
+        },
+        {
+          "name": "stand",
+          "duration": 0.8000000000000007,
+          "channels": 123
+        },
+        {
+          "name": "push",
+          "duration": 1,
+          "channels": 123
+        },
+        {
+          "name": "sit",
+          "duration": 0.6666666666666679,
+          "channels": 123
+        },
+        {
+          "name": "run_ditou",
+          "duration": 1.3000000000000003,
+          "channels": 123
+        },
+        {
+          "name": "eat",
+          "duration": 2,
+          "channels": 123
+        },
+        {
+          "name": "sleep",
+          "duration": 2,
+          "channels": 123
+        },
+        {
+          "name": "idle",
+          "duration": 1.8,
+          "channels": 123
+        },
+        {
+          "name": "climb",
+          "duration": 1.3000000000000007,
+          "channels": 123
+        },
+        {
+          "name": "die",
+          "duration": 0.03333333333333333,
+          "channels": 123
+        },
+        {
+          "name": "run",
+          "duration": 1.0333333333333332,
+          "channels": 123
+        }
+      ],
+      "warnings": [],
+      "category": "characters",
+      "source": {
+        "kind": "prefab",
+        "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@385ce",
+        "nodeIndex": null
+      },
+      "name": "难民",
+      "uuid": "2b72842c-d493-4852-8639-14d0ed890ad8@385ce"
+    },
+    {
+      "file": "models/characters/小弟__2eb7d119-bd4e-.glb",
+      "bytes": 342140,
+      "nodes": 36,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 1,
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 1.666666666666667,
+          "channels": 102
+        },
+        {
+          "name": "idle_bag",
+          "duration": 1.666666666666666,
+          "channels": 102
+        },
+        {
+          "name": "run_bag",
+          "duration": 1,
+          "channels": 102
+        },
+        {
+          "name": "run",
+          "duration": 1,
+          "channels": 102
+        }
+      ],
+      "warnings": [],
+      "category": "characters",
+      "source": {
+        "kind": "prefab",
+        "uuid": "2eb7d119-bd4e-4ec3-a992-84bfb96ca835@c8969",
+        "nodeIndex": null
+      },
+      "name": "小弟",
+      "uuid": "2eb7d119-bd4e-4ec3-a992-84bfb96ca835@c8969"
+    },
+    {
+      "file": "models/props/水浪__433fe404-957a-.glb",
+      "bytes": 4700,
+      "nodes": 2,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "433fe404-957a-4e8f-ba78-faf01d28f149@e6c29",
+        "nodeIndex": null
+      },
+      "name": "水浪",
+      "uuid": "433fe404-957a-4e8f-ba78-faf01d28f149@e6c29"
+    },
+    {
+      "file": "models/props/Bed__4ce5ebf3-0df6-.glb",
+      "bytes": 279156,
+      "nodes": 9,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "4ce5ebf3-0df6-4e72-b4e9-306cd714610c",
+        "nodeIndex": null
+      },
+      "name": "Bed",
+      "uuid": "4ce5ebf3-0df6-4e72-b4e9-306cd714610c"
+    },
+    {
+      "file": "models/props/sm_guanzi__4e2ea886-7156-.glb",
+      "bytes": 81864,
+      "nodes": 2,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "4e2ea886-7156-4eb6-a8be-aa30f11a7f6c",
+        "nodeIndex": null
+      },
+      "name": "sm_guanzi",
+      "uuid": "4e2ea886-7156-4eb6-a8be-aa30f11a7f6c"
+    },
+    {
+      "file": "models/props/箭头__64618647-1d01-.glb",
+      "bytes": 23324,
+      "nodes": 2,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "64618647-1d01-4b9b-9afe-c5187cb072b8",
+        "nodeIndex": null
+      },
+      "name": "箭头",
+      "uuid": "64618647-1d01-4b9b-9afe-c5187cb072b8"
+    },
+    {
+      "file": "models/props/SM_棕榈树_01__77947157-df38-.glb",
+      "bytes": 61976,
+      "nodes": 2,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "77947157-df38-4b39-b51b-d8709f53c29f@3c7c2",
+        "nodeIndex": null
+      },
+      "name": "SM_棕榈树_01",
+      "uuid": "77947157-df38-4b39-b51b-d8709f53c29f@3c7c2"
+    },
+    {
+      "file": "models/props/草__7a652da1-f458-.glb",
+      "bytes": 308612,
+      "nodes": 5,
+      "meshes": 4,
+      "materials": 2,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "7a652da1-f458-45d3-94db-783c367e3f5d",
+        "nodeIndex": null
+      },
+      "name": "草",
+      "uuid": "7a652da1-f458-45d3-94db-783c367e3f5d"
+    },
+    {
+      "file": "models/props/蚂蚁线__a2cd0eb2-9786-.glb",
+      "bytes": 11620,
+      "nodes": 2,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "a2cd0eb2-9786-4002-a357-9f49407c5f29",
+        "nodeIndex": null
+      },
+      "name": "蚂蚁线",
+      "uuid": "a2cd0eb2-9786-4002-a357-9f49407c5f29"
+    },
+    {
+      "file": "models/props/sm_zhuzi__ae57c3fb-26ea-.glb",
+      "bytes": 9340,
+      "nodes": 3,
+      "meshes": 2,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "ae57c3fb-26ea-4eab-a269-cd97cb6a685a@1785d",
+        "nodeIndex": null
+      },
+      "name": "sm_zhuzi",
+      "uuid": "ae57c3fb-26ea-4eab-a269-cd97cb6a685a@1785d"
+    },
+    {
+      "file": "models/props/置物板__b4e2ae50-0192-.glb",
+      "bytes": 33532,
+      "nodes": 2,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "b4e2ae50-0192-456c-8d35-0343aad067ce",
+        "nodeIndex": null
+      },
+      "name": "置物板",
+      "uuid": "b4e2ae50-0192-456c-8d35-0343aad067ce"
+    },
+    {
+      "file": "models/props/收银台１__e016b286-59da-.glb",
+      "bytes": 16640,
+      "nodes": 2,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "props",
+      "source": {
+        "kind": "prefab",
+        "uuid": "e016b286-59da-4daa-8f43-1ad862f8b9b7@0f9f3",
+        "nodeIndex": null
+      },
+      "name": "收银台１",
+      "uuid": "e016b286-59da-4daa-8f43-1ad862f8b9b7@0f9f3"
+    },
+    {
+      "file": "models/characters/player__runtime-scene.glb",
+      "bytes": 813268,
+      "nodes": 53,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 1,
+      "animations": [
+        {
+          "name": "idle_pick",
+          "duration": 1.9999999999999996,
+          "channels": 135
+        },
+        {
+          "name": "idle",
+          "duration": 2,
+          "channels": 135
+        },
+        {
+          "name": "walk",
+          "duration": 0.7999999999999998,
+          "channels": 135
+        },
+        {
+          "name": "walk_pick",
+          "duration": 0.8000000317891436,
+          "channels": 135
+        },
+        {
+          "name": "run",
+          "duration": 0.6666666666666665,
+          "channels": 135
+        },
+        {
+          "name": "run_pick",
+          "duration": 0.666666666666667,
+          "channels": 135
+        }
+      ],
+      "warnings": [
+        "原场景缺少动画目标节点 Dummy001/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11/Bip001 L Finger1Nub",
+        "按源可见性隐藏辅助或未启用几何 PlaySence/GameRoot/player/player/Bip001 L Finger1Nub Socket/ItemBag；保留节点占位与源可见性参数"
+      ],
+      "category": "characters",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 1025
+      },
+      "name": "player",
+      "uuid": "runtime-scene__node_1025"
+    },
+    {
+      "file": "models/scene-props/sm_jing__runtime-scene.glb",
+      "bytes": 178272,
+      "nodes": 6,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 1330
+      },
+      "name": "sm_jing",
+      "uuid": "runtime-scene__node_1330"
+    },
+    {
+      "file": "models/scene-props/low_1__runtime-scene.glb",
+      "bytes": 231280,
+      "nodes": 6,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 1354
+      },
+      "name": "low_1",
+      "uuid": "runtime-scene__node_1354"
+    },
+    {
+      "file": "models/scene-props/sm_qiangmian-001__runtime-scene.glb",
+      "bytes": 215732,
+      "nodes": 6,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 1405
+      },
+      "name": "sm_qiangmian-001",
+      "uuid": "runtime-scene__node_1405"
+    },
+    {
+      "file": "models/scene-props/对象001__runtime-scene.glb",
+      "bytes": 212048,
+      "nodes": 6,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 1406
+      },
+      "name": "对象001",
+      "uuid": "runtime-scene__node_1406"
+    },
+    {
+      "file": "models/scene-props/sm_zhuzi__runtime-scene.glb",
+      "bytes": 213996,
+      "nodes": 6,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 1412
+      },
+      "name": "sm_zhuzi",
+      "uuid": "runtime-scene__node_1412"
+    },
+    {
+      "file": "models/scene-props/sm_damen-001__runtime-scene.glb",
+      "bytes": 214424,
+      "nodes": 6,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 1441
+      },
+      "name": "sm_damen-001",
+      "uuid": "runtime-scene__node_1441"
+    },
+    {
+      "file": "models/scene-props/对象004__runtime-scene.glb",
+      "bytes": 238708,
+      "nodes": 5,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 1532
+      },
+      "name": "对象004",
+      "uuid": "runtime-scene__node_1532"
+    },
+    {
+      "file": "models/scene-props/对象005__runtime-scene.glb",
+      "bytes": 238768,
+      "nodes": 5,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 1533
+      },
+      "name": "对象005",
+      "uuid": "runtime-scene__node_1533"
+    },
+    {
+      "file": "models/scene-props/Plane001__runtime-scene.glb",
+      "bytes": 85640,
+      "nodes": 4,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 2787
+      },
+      "name": "Plane001",
+      "uuid": "runtime-scene__node_2787"
+    },
+    {
+      "file": "models/scene-props/Pot1.001_0__runtime-scene.glb",
+      "bytes": 91928,
+      "nodes": 5,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 2789
+      },
+      "name": "Pot1.001_0",
+      "uuid": "runtime-scene__node_2789"
+    },
+    {
+      "file": "models/scene-props/Copper_Spoon.001_0__runtime-scene.glb",
+      "bytes": 133400,
+      "nodes": 5,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 2790
+      },
+      "name": "Copper_Spoon.001_0",
+      "uuid": "runtime-scene__node_2790"
+    },
+    {
+      "file": "models/scene-props/sm_shitou__runtime-scene.glb",
+      "bytes": 121888,
+      "nodes": 5,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 2878
+      },
+      "name": "sm_shitou",
+      "uuid": "runtime-scene__node_2878"
+    },
+    {
+      "file": "models/scene-props/Wooden_Box_LP_Wooden_Box_LP_0__runtime-scene.glb",
+      "bytes": 387404,
+      "nodes": 5,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 2929
+      },
+      "name": "Wooden_Box_LP_Wooden_Box_LP_0",
+      "uuid": "runtime-scene__node_2929"
+    },
+    {
+      "file": "models/scene-props/Wooden_Barrel_LP.001_Wooden_Barrel_LP_0__runtime-scene.glb",
+      "bytes": 320952,
+      "nodes": 5,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 2930
+      },
+      "name": "Wooden_Barrel_LP.001_Wooden_Barrel_LP_0",
+      "uuid": "runtime-scene__node_2930"
+    },
+    {
+      "file": "models/scene-props/1__runtime-scene.glb",
+      "bytes": 108276,
+      "nodes": 6,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": [],
+      "category": "scene-props",
+      "source": {
+        "kind": "scene-node",
+        "uuid": "runtime-scene",
+        "nodeIndex": 2933
+      },
+      "name": "1",
+      "uuid": "runtime-scene__node_2933"
+    },
+    {
+      "file": "models/unreferenced-meshes/unreferenced_1263d74c-8167-4928-91a6-4e2672411f47_a804a.glb",
+      "bytes": 3024,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 0,
+      "animations": [],
+      "warnings": ["源场景未启用该网格，独立保留几何与原材质"],
+      "name": "餐厅外门",
+      "uuid": "1263d74c-8167-4928-91a6-4e2672411f47@a804a",
+      "category": "unreferenced-meshes",
+      "source": {
+        "kind": "unreferenced-mesh",
+        "uuid": "1263d74c-8167-4928-91a6-4e2672411f47@a804a"
+      }
+    },
+    {
+      "file": "models/unreferenced-meshes/unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b_b7e96.glb",
+      "bytes": 12728,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 0,
+      "skins": 0,
+      "animations": [],
+      "warnings": ["源包未发现该网格的场景节点或预制体引用，保留几何并使用 glTF 默认材质"],
+      "name": "unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b@b7e96",
+      "uuid": "413a0e69-f83e-471e-9801-0ff2fa14e81b@b7e96",
+      "category": "unreferenced-meshes",
+      "source": {
+        "kind": "unreferenced-mesh",
+        "uuid": "413a0e69-f83e-471e-9801-0ff2fa14e81b@b7e96"
+      }
+    },
+    {
+      "file": "models/unreferenced-meshes/unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b_b8a2d.glb",
+      "bytes": 2668,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 0,
+      "skins": 0,
+      "animations": [],
+      "warnings": ["源包未发现该网格的场景节点或预制体引用，保留几何并使用 glTF 默认材质"],
+      "name": "unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b@b8a2d",
+      "uuid": "413a0e69-f83e-471e-9801-0ff2fa14e81b@b8a2d",
+      "category": "unreferenced-meshes",
+      "source": {
+        "kind": "unreferenced-mesh",
+        "uuid": "413a0e69-f83e-471e-9801-0ff2fa14e81b@b8a2d"
+      }
+    },
+    {
+      "file": "models/unreferenced-meshes/unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b_d2f63.glb",
+      "bytes": 2648,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 0,
+      "skins": 0,
+      "animations": [],
+      "warnings": ["源包未发现该网格的场景节点或预制体引用，保留几何并使用 glTF 默认材质"],
+      "name": "unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b@d2f63",
+      "uuid": "413a0e69-f83e-471e-9801-0ff2fa14e81b@d2f63",
+      "category": "unreferenced-meshes",
+      "source": {
+        "kind": "unreferenced-mesh",
+        "uuid": "413a0e69-f83e-471e-9801-0ff2fa14e81b@d2f63"
+      }
+    },
+    {
+      "file": "models/unreferenced-meshes/unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b_dbf1a.glb",
+      "bytes": 15532,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 0,
+      "skins": 0,
+      "animations": [],
+      "warnings": ["源包未发现该网格的场景节点或预制体引用，保留几何并使用 glTF 默认材质"],
+      "name": "unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b@dbf1a",
+      "uuid": "413a0e69-f83e-471e-9801-0ff2fa14e81b@dbf1a",
+      "category": "unreferenced-meshes",
+      "source": {
+        "kind": "unreferenced-mesh",
+        "uuid": "413a0e69-f83e-471e-9801-0ff2fa14e81b@dbf1a"
+      }
+    },
+    {
+      "file": "models/unreferenced-meshes/unreferenced_c32b3a94-5013-476e-bd92-6839405d6190_2f6d1.glb",
+      "bytes": 2024,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 0,
+      "skins": 0,
+      "animations": [],
+      "warnings": ["源包未发现该网格的场景节点或预制体引用，保留几何并使用 glTF 默认材质"],
+      "name": "unreferenced_c32b3a94-5013-476e-bd92-6839405d6190@2f6d1",
+      "uuid": "c32b3a94-5013-476e-bd92-6839405d6190@2f6d1",
+      "category": "unreferenced-meshes",
+      "source": {
+        "kind": "unreferenced-mesh",
+        "uuid": "c32b3a94-5013-476e-bd92-6839405d6190@2f6d1"
+      }
+    }
+  ],
+  "failures": [],
+  "sourceAnimations": 25
+}

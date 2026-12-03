@@ -1,0 +1,127 @@
+{
+  "uuid": "77947157-df38-4b39-b51b-d8709f53c29f@1ff0b",
+  "type": "cc.Material",
+  "name": "tripo_mat_622d994d",
+  "props": [
+    {
+      "albedoScale": 1,
+      "metallic": 0,
+      "roughness": 0.9999999403953552,
+      "emissiveScale": 1,
+      "alphaSource": 1,
+      "mainColor": {
+        "C": [231, 231, 231, 255]
+      },
+      "emissive": {
+        "C": [0, 0, 0, 255]
+      }
+    },
+    {
+      "albedoScale": 1,
+      "metallic": 0,
+      "roughness": 0.9999999403953552,
+      "emissiveScale": 1,
+      "alphaSource": 1,
+      "mainColor": {
+        "C": [231, 231, 231, 255]
+      },
+      "emissive": {
+        "C": [0, 0, 0, 255]
+      }
+    },
+    {
+      "albedoScale": 1,
+      "metallic": 0,
+      "roughness": 0.9999999403953552,
+      "emissiveScale": 1,
+      "alphaSource": 1,
+      "mainColor": {
+        "C": [231, 231, 231, 255]
+      },
+      "emissive": {
+        "C": [0, 0, 0, 255]
+      }
+    },
+    {
+      "albedoScale": 1,
+      "metallic": 0,
+      "roughness": 0.9999999403953552,
+      "emissiveScale": 1,
+      "alphaSource": 1,
+      "mainColor": {
+        "C": [231, 231, 231, 255]
+      },
+      "emissive": {
+        "C": [0, 0, 0, 255]
+      }
+    }
+  ],
+  "defines": [
+    {
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 0,
+      "CC_DIR_SHADOW_PCF_TYPE": 0,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 0,
+      "CC_CASCADED_LAYERS_TRANSITION": false
+    },
+    {
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 0,
+      "CC_DIR_SHADOW_PCF_TYPE": 0,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 0,
+      "CC_CASCADED_LAYERS_TRANSITION": false,
+      "CC_FORWARD_ADD": true
+    },
+    {
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 0,
+      "CC_DIR_SHADOW_PCF_TYPE": 0,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 0,
+      "CC_CASCADED_LAYERS_TRANSITION": false
+    },
+    {
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 0,
+      "CC_DIR_SHADOW_PCF_TYPE": 0,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 0,
+      "CC_CASCADED_LAYERS_TRANSITION": false
+    }
+  ],
+  "states": [
+    {
+      "rasterizerState": {},
+      "blendState": {
+        "targets": [{}]
+      },
+      "depthStencilState": {}
+    },
+    {},
+    {},
+    {}
+  ],
+  "effectUuid": "2ec11458-f855-4978-b14d-f3ed5cf697fa",
+  "effectName": "util/dcc/imported-metallic-roughness",
+  "uses": [
+    {
+      "prefab": "SM_棕榈树_01",
+      "node": "对象001"
+    }
+  ],
+  "compatibility": "这是来源材质参数记录，不是可直接导入的 .mtl；自定义 HSV、描边、粒子与 UI 效果需要在目标 Creator 工程重建。GLB 的标准材质只保留可映射项。"
+}

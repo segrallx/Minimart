@@ -1,0 +1,143 @@
+{
+  "uuid": "ae57c3fb-26ea-4eab-a269-cd97cb6a685a@78e21",
+  "type": "cc.Material",
+  "name": "13 - Default",
+  "props": [
+    {
+      "albedoScale": 1,
+      "specularFactor": 0,
+      "shininessExponent": 1.9999998807907104,
+      "emissiveScale": 0,
+      "mainColor": {
+        "C": [202, 202, 202, 255]
+      },
+      "specularColor": {
+        "C": [243, 243, 243, 255]
+      },
+      "emissive": {
+        "C": [0, 0, 0, 255]
+      }
+    },
+    {
+      "albedoScale": 1,
+      "specularFactor": 0,
+      "shininessExponent": 1.9999998807907104,
+      "emissiveScale": 0,
+      "mainColor": {
+        "C": [202, 202, 202, 255]
+      },
+      "specularColor": {
+        "C": [243, 243, 243, 255]
+      },
+      "emissive": {
+        "C": [0, 0, 0, 255]
+      }
+    },
+    {
+      "albedoScale": 1,
+      "specularFactor": 0,
+      "shininessExponent": 1.9999998807907104,
+      "emissiveScale": 0,
+      "mainColor": {
+        "C": [202, 202, 202, 255]
+      },
+      "specularColor": {
+        "C": [243, 243, 243, 255]
+      },
+      "emissive": {
+        "C": [0, 0, 0, 255]
+      }
+    },
+    {
+      "albedoScale": 1,
+      "specularFactor": 0,
+      "shininessExponent": 1.9999998807907104,
+      "emissiveScale": 0,
+      "mainColor": {
+        "C": [202, 202, 202, 255]
+      },
+      "specularColor": {
+        "C": [243, 243, 243, 255]
+      },
+      "emissive": {
+        "C": [0, 0, 0, 255]
+      }
+    }
+  ],
+  "defines": [
+    {
+      "DCC_APP_NAME": 1,
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 0,
+      "CC_DIR_SHADOW_PCF_TYPE": 0,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 0,
+      "CC_CASCADED_LAYERS_TRANSITION": false
+    },
+    {
+      "DCC_APP_NAME": 1,
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 0,
+      "CC_DIR_SHADOW_PCF_TYPE": 0,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 0,
+      "CC_CASCADED_LAYERS_TRANSITION": false,
+      "CC_FORWARD_ADD": true
+    },
+    {
+      "DCC_APP_NAME": 1,
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 0,
+      "CC_DIR_SHADOW_PCF_TYPE": 0,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 0,
+      "CC_CASCADED_LAYERS_TRANSITION": false
+    },
+    {
+      "DCC_APP_NAME": 1,
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 0,
+      "CC_DIR_SHADOW_PCF_TYPE": 0,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 0,
+      "CC_CASCADED_LAYERS_TRANSITION": false
+    }
+  ],
+  "states": [
+    {
+      "rasterizerState": {},
+      "blendState": {
+        "targets": [{}]
+      },
+      "depthStencilState": {}
+    },
+    {},
+    {},
+    {}
+  ],
+  "effectUuid": "f648964e-8d32-41fc-9ac9-7a1e714dd17b",
+  "effectName": "util/dcc/imported-specular-glossiness",
+  "uses": [
+    {
+      "prefab": "sm_zhuzi",
+      "node": "sm_zhuzi"
+    },
+    {
+      "prefab": "sm_zhuzi",
+      "node": "对象001"
+    }
+  ],
+  "compatibility": "这是来源材质参数记录，不是可直接导入的 .mtl；自定义 HSV、描边、粒子与 UI 效果需要在目标 Creator 工程重建。GLB 的标准材质只保留可映射项。"
+}

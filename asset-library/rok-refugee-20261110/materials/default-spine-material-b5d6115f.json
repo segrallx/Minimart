@@ -1,0 +1,35 @@
+{
+  "uuid": "b5d6115f-0370-4d7c-aad3-c194cc71cf98",
+  "type": "cc.Material",
+  "name": "default-spine-material",
+  "props": [{}],
+  "defines": [
+    {
+      "USE_TEXTURE": true,
+      "CC_USE_EMBEDDED_ALPHA": false,
+      "IS_GRAY": false,
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 0,
+      "CC_DIR_SHADOW_PCF_TYPE": 0,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 0,
+      "CC_CASCADED_LAYERS_TRANSITION": false
+    }
+  ],
+  "states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [{}]
+      }
+    }
+  ],
+  "effectUuid": "c27215d8-6835-4b68-bfbb-bdeac6100c04",
+  "effectName": "for2d/builtin-spine",
+  "uses": [],
+  "compatibility": "这是来源材质参数记录，不是可直接导入的 .mtl；自定义 HSV、描边、粒子与 UI 效果需要在目标 Creator 工程重建。GLB 的标准材质只保留可映射项。"
+}

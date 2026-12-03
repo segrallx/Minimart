@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "3.8.7",
+  "modelFiles": 41,
+  "sourceMeshes": 43,
+  "exportedUniqueMeshes": 43,
+  "missingSourceMeshes": [],
+  "validator": {
+    "name": "Khronos glTF Validator",
+    "errors": 0,
+    "warnings": 0,
+    "files": [
+      {
+        "file": "models/props/椰子树__028e013f-5c5e-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/characters/npc__02b05580-dcd6-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/props/Table__043a2fe0-f66c-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/props/f_推车_01__0c2e92b6-4662-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/props/套装__0cb5b7be-ac6c-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/1/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/2/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/props/金币__1c2392bb-1d69-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/props/仙人掌__1ca4e0c8-cbc5-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "models/characters/难民__2b72842c-d493-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "models/characters/小弟__2eb7d119-bd4e-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "models/props/水浪__433fe404-957a-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      },
+      {
+        "file": "models/props/Bed__4ce5ebf3-0df6-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/props/sm_guanzi__4e2ea886-7156-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/props/箭头__64618647-1d01-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "models/props/SM_棕榈树_01__77947157-df38-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "models/props/草__7a652da1-f458-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/1/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/2/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_1"
+          },
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/3/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 75x73.",
+            "severity": 2,
+            "pointer": "/images/1"
+          }
+        ]
+      },
+      {
+        "file": "models/props/蚂蚁线__a2cd0eb2-9786-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 31x20.",
+            "severity": 2,
+            "pointer": "/images/0"
+          }
+        ]
+      },
+      {
+        "file": "models/props/sm_zhuzi__ae57c3fb-26ea-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/1/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/1/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "models/props/置物板__b4e2ae50-0192-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/props/收银台１__e016b286-59da-.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "models/characters/player__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/sm_jing__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/low_1__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/sm_qiangmian-001__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/对象001__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/sm_zhuzi__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/sm_damen-001__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/对象004__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/对象005__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/Plane001__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/Pot1.001_0__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/Copper_Spoon.001_0__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/sm_shitou__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/Wooden_Box_LP_Wooden_Box_LP_0__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/Wooden_Barrel_LP.001_Wooden_Barrel_LP_0__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/scene-props/1__runtime-scene.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          }
+        ]
+      },
+      {
+        "file": "models/unreferenced-meshes/unreferenced_1263d74c-8167-4928-91a6-4e2672411f47_a804a.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1"
+          }
+        ]
+      },
+      {
+        "file": "models/unreferenced-meshes/unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b_b7e96.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "models/unreferenced-meshes/unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b_b8a2d.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "models/unreferenced-meshes/unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b_d2f63.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "models/unreferenced-meshes/unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b_dbf1a.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "models/unreferenced-meshes/unreferenced_c32b3a94-5013-476e-bd92-6839405d6190_2f6d1.glb",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
+      }
+    ]
+  },
+  "numericComparison": {
+    "comparedScalars": {
+      "POSITION": 47037,
+      "NORMAL": 47037,
+      "TEXCOORD_0": 31140,
+      "TANGENT": 62280,
+      "JOINTS_0": 19500,
+      "WEIGHTS_0": 19500,
+      "COLOR_0": 19696,
+      "TEXCOORD_1": 298
+    },
+    "maximumAbsoluteDifference": {
+      "POSITION": 0,
+      "NORMAL": 0,
+      "TEXCOORD_0": 0,
+      "TANGENT": 1,
+      "JOINTS_0": 0,
+      "WEIGHTS_0": 0,
+      "COLOR_0": 0,
+      "TEXCOORD_1": 0
+    },
+    "inverseBindMatrixMaximumAbsoluteDifference": 0
+  },
+  "conversions": [
+    "源片段负时间关键帧按原插值规则在0与duration边界取样，裁切片段范围外关键帧，保持片段内部时间不平移。",
+    "旋转边界采用最短路径球面插值；浮点末帧精度相同的重复边界合并。",
+    "源切线统一单位化，w归一为±1；原箭头切线含w=0，未提供法线贴图，原数据仍在归档中。",
+    "WebP按解码后的原像素无损转PNG并内嵌GLB，不降低贴图分辨率。",
+    "Cocos蒙皮模型使用skinningRoot作为model.transform；GLB保留原节点作变换占位，蒙皮几何放在identity场景根节点，继续使用原骨骼全局矩阵与逆绑定矩阵。",
+    "尊重源renderer.enabled和模型内部节点active层级，隐藏的辅助携带方块不加入角色可见几何；节点、Socket与可见性记录保留在GLB extras。单独复用角色时仅激活角色根，保留其源active:false证据。"
+  ],
+  "knownLimits": [
+    "player源场景缺少一个未参与蒙皮的Bip001 L Finger1Nub末端节点；只跳过该不存在节点的曲线，六个有效片段全部保留。",
+    "5个无场景/预制体引用的源网格无法自动确定材质，使用glTF默认材质；1个源场景禁用的ItemBag辅助携带方块独立保存并保留原材质。",
+    "GLB以PBR近似源Cocos自定义shader；源shader代码和材质参数另行归档，不能宣称渲染光照与原PA逐像素一致。",
+    "箭头及界面动画等非骨骼时间线没有转入角色GLB，应使用另存的原始动画数据。"
+  ],
+  "regressionTests": {
+    "command": "python3 -m unittest discover -s scripts -p test_export_rok_pa_models.py",
+    "passed": 8
+  },
+  "files": [
+    {
+      "file": "models/props/椰子树__028e013f-5c5e-.glb",
+      "sha256": "eceb4607abc1df920d2cfe4069f07fdab81036ed1279b5166e00ae488a900526",
+      "bytes": 281876
+    },
+    {
+      "file": "models/characters/npc__02b05580-dcd6-.glb",
+      "sha256": "38de4c106805e48ad868959630f69dc17d2ea8ff9dd3dc9856b3c2d789dcf3ad",
+      "bytes": 943888
+    },
+    {
+      "file": "models/props/Table__043a2fe0-f66c-.glb",
+      "sha256": "c62fb9c6bc7d1efb5d2e6d05e0112df428023523d9eaee94c0db396cbcad26ea",
+      "bytes": 130176
+    },
+    {
+      "file": "models/props/f_推车_01__0c2e92b6-4662-.glb",
+      "sha256": "56d3137fec695bd197e7d8baa2197fc0b2b43b001ee32a1f3104b39784bf14fc",
+      "bytes": 114196
+    },
+    {
+      "file": "models/props/套装__0cb5b7be-ac6c-.glb",
+      "sha256": "4e103f2f2c1d0c39aeefb4a93c9e62e4ad6718c8928863a649e0e58b0de25caf",
+      "bytes": 139672
+    },
+    {
+      "file": "models/props/金币__1c2392bb-1d69-.glb",
+      "sha256": "edb30c5f0b61dbec0ca0f75eda23a1cb1ae1c39186bb95061d9cc93e87158e42",
+      "bytes": 82072
+    },
+    {
+      "file": "models/props/仙人掌__1ca4e0c8-cbc5-.glb",
+      "sha256": "345467a4af5b97a4be2cd37f991a8d56f38e965ed985384231dfb0bd439f9893",
+      "bytes": 69116
+    },
+    {
+      "file": "models/characters/难民__2b72842c-d493-.glb",
+      "sha256": "5501262aaa9993eb81c891befcbebef4a9f29ff24172c5c76f7f864becb4139e",
+      "bytes": 912160
+    },
+    {
+      "file": "models/characters/小弟__2eb7d119-bd4e-.glb",
+      "sha256": "9e22146fe7fa27b0df4a583e8cece66ec492220c44f2b18f6bacab4851528aac",
+      "bytes": 342140
+    },
+    {
+      "file": "models/props/水浪__433fe404-957a-.glb",
+      "sha256": "65037476a1f28aa027a50589528b323eb863a0f0cc7902926c22bc8cf9a674ee",
+      "bytes": 4700
+    },
+    {
+      "file": "models/props/Bed__4ce5ebf3-0df6-.glb",
+      "sha256": "1d61785b84d48ea371ebcde252cd0124d69aa0711ed13ae42bf1686b30c9d305",
+      "bytes": 279156
+    },
+    {
+      "file": "models/props/sm_guanzi__4e2ea886-7156-.glb",
+      "sha256": "9d84a04de7423dc3f7b93cbdb2b1fcc5cd39a966b8e8d693d55b59c6b93366e4",
+      "bytes": 81864
+    },
+    {
+      "file": "models/props/箭头__64618647-1d01-.glb",
+      "sha256": "47c9798bdfcf7ce097ca99d5b92154de9e4c2038e5f668f317336a050ef6346d",
+      "bytes": 23324
+    },
+    {
+      "file": "models/props/SM_棕榈树_01__77947157-df38-.glb",
+      "sha256": "1f62f24faaed8069e6bd48f5cdfd81dd9da62e69710be0858dfb8ed6b26b6496",
+      "bytes": 61976
+    },
+    {
+      "file": "models/props/草__7a652da1-f458-.glb",
+      "sha256": "0a7d8dc496c4540bd8ba506a8217a6f052752a4cecd59c501524c5ddaa18c344",
+      "bytes": 308612
+    },
+    {
+      "file": "models/props/蚂蚁线__a2cd0eb2-9786-.glb",
+      "sha256": "7bea325f43e1db67b0c4c173703beb378bdb69311e3ab055f9c836e98e637997",
+      "bytes": 11620
+    },
+    {
+      "file": "models/props/sm_zhuzi__ae57c3fb-26ea-.glb",
+      "sha256": "2272cd6bf216b80d2b4dbcf039ee69650eedbee04714dff6ab6a4727df2d697d",
+      "bytes": 9340
+    },
+    {
+      "file": "models/props/置物板__b4e2ae50-0192-.glb",
+      "sha256": "74042f65e43c9f3e1882382e65c1cc6adeeb29b1371bf8df989c1e709a9b7f29",
+      "bytes": 33532
+    },
+    {
+      "file": "models/props/收银台１__e016b286-59da-.glb",
+      "sha256": "92009a008803a304aa83f79b40c75ff7e05d0c0439dad3f60140ad2dc3f6a328",
+      "bytes": 16640
+    },
+    {
+      "file": "models/characters/player__runtime-scene.glb",
+      "sha256": "2af25e9683ce7a0c8f79fd335e5c7ab83adf51dae20350a15fcb9fbf1100252e",
+      "bytes": 813268
+    },
+    {
+      "file": "models/scene-props/sm_jing__runtime-scene.glb",
+      "sha256": "efb3dc823763f8cd1571106710d3178766dc9ba372d1a923282150b1dc15ee1a",
+      "bytes": 178272
+    },
+    {
+      "file": "models/scene-props/low_1__runtime-scene.glb",
+      "sha256": "709662cae23c1c819b0615e7a540ae5f7a21bf7f423fd834f068e439ddb34ca5",
+      "bytes": 231280
+    },
+    {
+      "file": "models/scene-props/sm_qiangmian-001__runtime-scene.glb",
+      "sha256": "cee1a1ca239332598aabdfac3cb47df1882d8403a9aa550982ebe9a7561deed6",
+      "bytes": 215732
+    },
+    {
+      "file": "models/scene-props/对象001__runtime-scene.glb",
+      "sha256": "eafda6790f3495c16aad1a7c788f7b62a3caf6544250f1baac96f56e6288ead9",
+      "bytes": 212048
+    },
+    {
+      "file": "models/scene-props/sm_zhuzi__runtime-scene.glb",
+      "sha256": "943f7714300d4fc2bffde1f0cb4f813f58aae456b02d1ac68dc32a656a3c0ef5",
+      "bytes": 213996
+    },
+    {
+      "file": "models/scene-props/sm_damen-001__runtime-scene.glb",
+      "sha256": "b85c5915a95a87e63dbe94a65dda37e515f6d166c0f16986854ffbe515f7d899",
+      "bytes": 214424
+    },
+    {
+      "file": "models/scene-props/对象004__runtime-scene.glb",
+      "sha256": "10dc6e748b35bd4353466fc677863679d3b97d45d8e39df36a81ec163e05ae16",
+      "bytes": 238708
+    },
+    {
+      "file": "models/scene-props/对象005__runtime-scene.glb",
+      "sha256": "ef26c4daf05cebf00c68ddc8a9c178e6c5ea4aef32364357248d7b4f11fa483d",
+      "bytes": 238768
+    },
+    {
+      "file": "models/scene-props/Plane001__runtime-scene.glb",
+      "sha256": "b342b010a3b904ad8cd595f57cc7877eaf598e3d33f97395d2366877aee473b0",
+      "bytes": 85640
+    },
+    {
+      "file": "models/scene-props/Pot1.001_0__runtime-scene.glb",
+      "sha256": "4672a3d398c10712059c3e4cc1c594a7d1cfb701a66d49f9ee06d51272dc1a9c",
+      "bytes": 91928
+    },
+    {
+      "file": "models/scene-props/Copper_Spoon.001_0__runtime-scene.glb",
+      "sha256": "b4fb6ec386ae5947722b3492fdbf77c8d113f9ed4ea64f5c54431652c1d42eba",
+      "bytes": 133400
+    },
+    {
+      "file": "models/scene-props/sm_shitou__runtime-scene.glb",
+      "sha256": "386171779f2278ac756999e27581890a0c31d4b18212ef9d2720f707549ad90a",
+      "bytes": 121888
+    },
+    {
+      "file": "models/scene-props/Wooden_Box_LP_Wooden_Box_LP_0__runtime-scene.glb",
+      "sha256": "ab945d4e0ab1758cb7ec8fc77337a5b080ccc50494a0666c351ba85e921c4997",
+      "bytes": 387404
+    },
+    {
+      "file": "models/scene-props/Wooden_Barrel_LP.001_Wooden_Barrel_LP_0__runtime-scene.glb",
+      "sha256": "bcf80af13b742ea849e4ee146fc6c3b1faf45fcfb1785abc7f1776f8b732ad2d",
+      "bytes": 320952
+    },
+    {
+      "file": "models/scene-props/1__runtime-scene.glb",
+      "sha256": "9e7fdf3c32895713bb27ae8729f6dc6c5837d35c67bda4514d8211fe4a4f01f5",
+      "bytes": 108276
+    },
+    {
+      "file": "models/unreferenced-meshes/unreferenced_1263d74c-8167-4928-91a6-4e2672411f47_a804a.glb",
+      "sha256": "ddd7a8719c6339cfd77a3c2655cac1b43519a27126042d2a93f0e0a3ba898c16",
+      "bytes": 3024
+    },
+    {
+      "file": "models/unreferenced-meshes/unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b_b7e96.glb",
+      "sha256": "972d9ce1d6e66a2cf0a9181d76cd09c0a6a1538ff4d64cec8fa5e2c7b38bec46",
+      "bytes": 12728
+    },
+    {
+      "file": "models/unreferenced-meshes/unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b_b8a2d.glb",
+      "sha256": "1b613a5bc88951e1d0649f6b431d0abb1b7ac3c772533030b1111769c8c8f647",
+      "bytes": 2668
+    },
+    {
+      "file": "models/unreferenced-meshes/unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b_d2f63.glb",
+      "sha256": "9dae268df780e009cc7741081b3e63f5ec2305c90e9b5704e33a07b08ce943dd",
+      "bytes": 2648
+    },
+    {
+      "file": "models/unreferenced-meshes/unreferenced_413a0e69-f83e-471e-9801-0ff2fa14e81b_dbf1a.glb",
+      "sha256": "5cb90867cd4ac66bed742ed633c9876c451087e7dc5ff45d5ace9a663e9d074c",
+      "bytes": 15532
+    },
+    {
+      "file": "models/unreferenced-meshes/unreferenced_c32b3a94-5013-476e-bd92-6839405d6190_2f6d1.glb",
+      "sha256": "04e162f7496267a42f295ec466f417f69e0ea9df34208345f68b6e3dee24437c",
+      "bytes": 2024
+    }
+  ]
+}

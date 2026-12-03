@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ROK 救助难民 · 素材库</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="preview.css" />
+    <script defer src="viewer.vendor.js"></script>
+    <script defer src="viewer.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand-mark" aria-hidden="true">R</div>
+      <div class="brand">
+        <span>LOCAL ASSET COLLECTION / 2026.11.10</span>
+        <h1>救助难民 · 三维素材库</h1>
+      </div>
+      <p id="summary">正在读取素材目录…</p>
+      <a class="quiet-link" href="source-index.json">来源索引 ↗</a>
+    </header>
+    <main class="workspace">
+      <aside class="library" aria-label="素材目录">
+        <div class="library-heading">
+          <h2>素材目录</h2>
+          <span id="count">—</span>
+        </div>
+        <label for="search">搜索名称或动作</label>
+        <input id="search" type="search" placeholder="例如：推车、run、床" autocomplete="off" />
+        <label for="category">分类</label>
+        <select id="category">
+          <option value="">全部素材</option>
+          <option value="characters">角色与动画</option>
+          <option value="props">预制体道具</option>
+          <option value="scene-props">场景道具</option>
+          <option value="unreferenced-meshes">补存网格</option>
+        </select>
+        <nav id="model-list" aria-label="选择模型"></nav>
+        <div class="library-footer">原始比例保存在 GLB 中<br />预览自动居中，不修改源文件</div>
+      </aside>
+      <section class="viewer" aria-label="模型预览">
+        <div class="viewer-heading">
+          <div>
+            <p id="subtitle" class="eyebrow">选择素材开始预览</p>
+            <h2 id="title">三维预览</h2>
+          </div>
+          <a id="download" class="download" href="#" download>下载 GLB ↗</a>
+        </div>
+        <div id="stage">
+          <p id="status" role="status">正在准备三维预览…</p>
+          <div class="stage-tools">
+            <button id="reset" type="button">重置视角</button
+            ><button id="rotate" type="button" aria-pressed="false">自动旋转</button>
+          </div>
+          <div class="stage-hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
+        </div>
+        <section class="playback" aria-label="动画播放控制">
+          <div class="playback-heading">
+            <div>
+              <label for="animation">动画片段</label
+              ><select id="animation" disabled>
+                <option>载入后显示动作</option>
+              </select>
+            </div>
+            <button id="play" class="primary" type="button" disabled aria-pressed="false">
+              播放
+            </button>
+          </div>
+          <div class="timeline">
+            <label for="timeline" class="sr-only">动画时间</label
+            ><input
+              id="timeline"
+              type="range"
+              min="0"
+              max="1"
+              step="0.001"
+              value="0"
+              disabled
+            /><output id="time">0.00 / 0.00 s</output>
+          </div>
+        </section>
+        <footer class="model-info">
+          <div id="metrics">—</div>
+          <details>
+            <summary>来源与复用说明</summary>
+            <div id="details"></div>
+          </details>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>

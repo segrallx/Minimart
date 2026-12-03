@@ -1,0 +1,32 @@
+{
+  "uuid": "f0416e68-0200-4b77-a926-4f9d16e494da",
+  "type": "cc.Material",
+  "name": "ui-graphics-material",
+  "props": [{}],
+  "defines": [
+    {
+      "CC_USE_HDR": true,
+      "CC_USE_FLOAT_OUTPUT": false,
+      "CC_SHADOWMAP_FORMAT": 1,
+      "CC_SHADOWMAP_USE_LINEAR_DEPTH": 1,
+      "CC_SUPPORT_CASCADED_SHADOW_MAP": true,
+      "CC_SHADOW_TYPE": 0,
+      "CC_DIR_SHADOW_PCF_TYPE": 0,
+      "CC_DIR_LIGHT_SHADOW_TYPE": 0,
+      "CC_CASCADED_LAYERS_TRANSITION": false
+    }
+  ],
+  "states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [{}]
+      }
+    }
+  ],
+  "effectUuid": "1c02ae6f-4492-4915-b8f8-7492a3b1e4cd",
+  "effectName": "internal/builtin-graphics",
+  "uses": [],
+  "compatibility": "这是来源材质参数记录，不是可直接导入的 .mtl；自定义 HSV、描边、粒子与 UI 效果需要在目标 Creator 工程重建。GLB 的标准材质只保留可映射项。"
+}
