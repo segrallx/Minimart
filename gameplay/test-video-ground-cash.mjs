@@ -21,8 +21,8 @@ function fixture(transform) {
   return new Game({ levelDefinition: definition });
 }
 
-/** 用户明确开放台前领币，不代表台下可以操作祭台或隔空投布。 */
-test('视频地面现金独立Mat可领取，上台服务和补布条件保持', () => {
+/** 用户明确开放台前领币和指定地面供布，不代表台下其它位置可以操作祭台。 */
+test('视频地面现金与明确供布Mat可交互，祭祀仍要求登台', () => {
   const game = fixture();
   const altar = game.station('u145');
   const supply = game.station('u11');
@@ -35,8 +35,13 @@ test('视频地面现金独立Mat可领取，上台服务和补布条件保持',
   assert.equal(interactions.nativeContact({ ...altar.cashPoint, y: 2.5 }, altar, 'cash'), true);
   assert.equal(interactions.nativeContact({ ...altar.usePoint, y: 0 }, altar, 'service'), false);
   assert.equal(interactions.nativeContact({ ...altar.usePoint, y: 2.5 }, altar, 'service'), true);
-  assert.equal(interactions.nativeContact({ ...supply.inputPoint, y: 0 }, supply, 'input'), false);
-  assert.equal(interactions.nativeContact({ ...supply.inputPoint, y: 2.5 }, supply, 'input'), true);
+  assert.equal(interactions.nativeContact({ ...supply.inputPoint, y: 0 }, supply, 'input'), true);
+
+  assert.equal(
+    interactions.nativeContact({ ...supply.inputPoint, y: 2.5 }, supply, 'input'),
+    false,
+  );
+
   assert.equal(interactions.nativeContact({ x: 47, z: 8, y: 0 }, altar, 'cash'), false);
   const reachable = interactions.navigationPoint(altar, 'cash', altar.cashApproachPoint);
 
@@ -97,16 +102,24 @@ test('台前领币范围高度和提示点随设施作者变换一次', () => {
 });
 
 /** 即使误带同名自定义字段，旧店也不能继承本关台下收币许可。 */
-test('独立地面领币许可不会覆盖旧1201的高台高度规则', () => {
+test('独立地面领币与供布许可不会覆盖旧1201的高台高度规则', () => {
   const definition = structuredClone(source);
 
   definition.datasetRoot = 'mm/unity-egypt1201';
   definition.interactionAreas.u145.dataset = definition.datasetRoot;
+  definition.interactionAreas.u11.dataset = definition.datasetRoot;
   const game = new Game({ levelDefinition: definition });
   const altar = game.station('u145');
 
   assert.equal(
     game.playerInteractions.nativeContact({ ...altar.cashApproachPoint, y: 0 }, altar, 'cash'),
+    false,
+  );
+
+  const supply = game.station('u11');
+
+  assert.equal(
+    game.playerInteractions.nativeContact({ ...supply.inputPoint, y: 0 }, supply, 'input'),
     false,
   );
 });

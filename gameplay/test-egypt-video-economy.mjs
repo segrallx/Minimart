@@ -193,6 +193,8 @@ test(
     const service = driver.contactPoint(game, altar, 'service');
 
     game.teleport(service.x, service.z);
+    // 此夹具直接调用祭祀系统，先执行正式贴地阶段，不能继承台下放布的旧高度。
+    game.groundSurfaces.update();
     game.ritualSystem.update(0.05);
     assert.equal(game.ritualSystem.state.phase, 'wrapping');
     assert.equal(supply.stock, supplied - 1);

@@ -54,6 +54,17 @@ function scriptType(name) {
 
 /** 在既有变换替身上补齐原生同节点组件查询，真实作者身份仍通过 instanceof 匹配。 */
 class Node extends HarnessNode {
+  /** 将世界位置逆变换到当前父节点局部空间，覆盖作者方法真实迁移独立工作点的调用。 */
+  setWorldPosition(...coordinates) {
+    const world = new Vec3().set(...coordinates);
+
+    this.setPosition(
+      this.parent
+        ? Vec3.transformMat4(new Vec3(), world, Mat4.invert(new Mat4(), this.parent.worldMatrix))
+        : world,
+    );
+  }
+
   /** 编辑器元数据读取组件索引，必须只返回当前节点的同类实例。 */
   getComponents(Type) {
     return this.components.filter(
@@ -633,4 +644,123 @@ test('native interaction contact height follows its authored root without changi
   area.useContactHeight = true;
   assert.equal(area.compile(inverse).contactHeight, 0, '独立高度在设施基准空间保存');
   assert.equal(area.compile(new Mat4()).contactHeight, 1, '真实作者根高度改变会参与编译');
+});
+
+/** 地面迁移只重用原输入框和工作点，台上桌体、库存槽与后续作者调整必须保留。 */
+test('地面供布迁移复用输入与员工站位，并保留台上库存槽', () => {
+  const load = modules();
+  const Ritual = load('RitualAuthoring').RitualAuthoring;
+  const Facility = load('FacilityAuthoring').FacilityAuthoring;
+  const Area = load('InteractionAreaAuthoring').InteractionAreaAuthoring;
+  const Point = load('InteractionPointAuthoring').InteractionPointAuthoring;
+  const scene = new Node('视频场景');
+  const ritualNode = new Node('祭祀作者');
+  const facilityNode = new Node('纱布桌原生设施');
+
+  scene.addChild(ritualNode);
+  scene.addChild(facilityNode);
+  const ritual = ritualNode.addComponent(Ritual);
+  const facility = facilityNode.addComponent(Facility);
+
+  facility.stationId = 'u11';
+  const table = new Node('台上纱布桌模型');
+
+  facilityNode.addChild(table);
+  table.setWorldPosition(40, 2.5, -25);
+  const stock = [];
+
+  for (let index = 0; index < 96; index++) {
+    const node = new Node(`库存槽 ${index}`);
+
+    facilityNode.addChild(node);
+    node.setWorldPosition(39.25 + (index % 2) * 1.5, 4.8 + Math.floor(index / 6) * 1.05, -22.7);
+    const slot = node.addComponent(Point);
+
+    slot.kind = 'inputSlots';
+    slot.index = index;
+    stock.push(node);
+  }
+
+  for (const kind of ['inputPoint', 'usePoint']) {
+    const node = new Node(kind);
+
+    facilityNode.addChild(node);
+    node.setWorldPosition(40, 2.5, -19.5);
+    const point = node.addComponent(Point);
+
+    point.kind = kind;
+  }
+
+  const areaNode = new Node('原台上输入区域');
+
+  facilityNode.addChild(areaNode);
+  areaNode.setWorldPosition(40, 2.5, -19.5);
+  const area = areaNode.addComponent(Area);
+
+  area.sourceJson = JSON.stringify({ contactId: 'u11:input:0', product: 'cloth' });
+  area.product = 'cloth';
+
+  area.vertices = [0, 1, 2, 3].map(
+    /** 初始四角故意位于台上，必须由实际迁移方法替换其世界坐标。 */
+    (index) => {
+      const node = new Node(`输入角点 ${index}`);
+
+      areaNode.addChild(node);
+      node.setPosition(index % 2, 0, Math.floor(index / 2));
+
+      return node;
+    },
+  );
+
+  ritual.shortageMarker = new Node('缺布红叉');
+  ritualNode.addChild(ritual.shortageMarker);
+  const tableBefore = table.worldPosition;
+
+  const stockBefore = stock.map(
+    /** 保存全部库存槽，不能只检验第一个槽。 */ (node) => node.worldPosition,
+  );
+
+  const result = ritual.ensureGroundSupplyArea();
+
+  assert.equal(result.migrated, true);
+  assert.deepEqual({ ...result.inputPoint }, { x: 39.094, y: 0, z: 11.977 });
+  assert.equal(result.contactHeight, 0);
+  assert.equal(result.contactId, 'video:altar-cloth-ground');
+  assert.equal(facilityNode.getComponentsInChildren(Area).length, 1);
+  const compiled = area.compile(new Mat4());
+
+  assert.equal(compiled.contactHeight, 0);
+
+  assert.deepEqual(
+    Array.from(
+      compiled.corners,
+      /** 验证真实触发框已移到台阶左下方而非只扩大旧框。 */ (point) => [point.x, point.y, point.z],
+    ),
+    [
+      [37.094, 0, 9.977],
+      [41.094, 0, 9.977],
+      [41.094, 0, 13.977],
+      [37.094, 0, 13.977],
+    ],
+  );
+
+  assert.deepEqual(table.worldPosition, tableBefore);
+
+  assert.deepEqual(
+    stock.map(/** 所有96个库存槽仍位于原台上位置。 */ (node) => node.worldPosition),
+    stockBefore,
+  );
+
+  const usePoint = facilityNode.getComponentsInChildren(Point).find(
+    /** 员工既有usePoint入口也须移至同一输入位置，不能继续跑台上。 */
+    (point) => point.kind === 'usePoint',
+  );
+
+  assert.deepEqual(usePoint.node.worldPosition, new Vec3(39.094, 0, -11.977));
+  assert.deepEqual(ritual.shortageMarker.worldPosition, new Vec3(39.094, 4, -11.977));
+  area.vertices[0].setWorldPosition(37, 0, -8.5);
+  assert.equal(ritual.ensureGroundSupplyArea().migrated, false);
+  assert.equal(area.vertices[0].worldPosition.x, 37, '幂等重跑不得覆盖作者手动调整的角点');
+  assert.deepEqual(ritual.ensureGroundSupplyArea().inputPoint, result.inputPoint);
+  assert.deepEqual(ritual.ensureGroundSupplyArea().inputPoint, result.inputPoint);
 });

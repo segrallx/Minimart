@@ -141,7 +141,11 @@ const ritualConfig = JSON.stringify({
       /** 缺布标记跟随供应台真实工作点，整组后退扩走廊时不留在旧位置。 */
       (station) => station.id === 'u11',
     ).inputPoint,
-    y: 6.5,
+    y:
+      (definition.stations.find(
+        /** 缺料标记相对新地面工作点抬高，台阶下放布时不沿用平台高度。 */
+        (station) => station.id === 'u11',
+      ).inputPoint.y || 0) + 4,
   },
   materials: Object.fromEntries(
     ['gold', 'white', 'blue', 'green', 'red', 'stone'].map(
@@ -197,6 +201,7 @@ const postprocess = {};
 for (const [target, name, args] of [
   [ritual, 'raiseServicePlatform', [ritualConfig]],
   [ritual, 'attachFacilityGroups', []],
+  [ritual, 'ensureBodyDeliveryLayout', []],
   [courtyard, 'appendWeavingFrames', [courtyardConfig]],
   [courtyard, 'migrateRegionVisibility', []],
   [courtyard, 'appendGatehouses', [courtyardConfig]],
@@ -248,6 +253,13 @@ postprocess.ensureGroundCashArea = await call('cocos_scene', {
   action: 'execute_method',
   uuid: ritual.properties.uuid.value,
   name: 'ensureGroundCashArea',
+  args: [],
+});
+
+postprocess.ensureGroundSupplyArea = await call('cocos_scene', {
+  action: 'execute_method',
+  uuid: ritual.properties.uuid.value,
+  name: 'ensureGroundSupplyArea',
   args: [],
 });
 

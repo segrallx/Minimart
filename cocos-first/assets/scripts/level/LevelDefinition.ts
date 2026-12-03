@@ -1,4 +1,5 @@
 import type { GroundSurface } from '../simulation/GroundSurfaceSystem.ts';
+import { validateRitualDefinition } from '../simulation/RitualSystem.ts';
 import type { RitualDefinition } from '../simulation/RitualSystem.ts';
 import { copy } from '../simulation/SimulationMath.ts';
 import type { Point, ProductCatalog, Slot, Station } from '../simulation/SimulationTypes.ts';
@@ -503,6 +504,8 @@ export function resolveLevelDefinition(input: LevelDefinitionInput | null = null
 
 /** 拒绝重复标识、无效边界与费用、缺失依赖及循环解锁链，保证编辑关卡可运行。 */
 export function validateLevelDefinition(level: LevelDefinition): void {
+  if (level.ritual) validateRitualDefinition(level.ritual);
+
   const balanceErrors = validateBalanceDefinition(level.balance, level);
 
   if (balanceErrors.length) throw new Error(`经营数值配置错误：\n${balanceErrors.join('\n')}`);
