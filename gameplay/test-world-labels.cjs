@@ -143,6 +143,7 @@ let customerBubbleModule;
 let sceneCatalogModule;
 let videoPresentationModule;
 let interactionCuePresentationModule;
+let restaurantPresentationModule;
 
 /** 组件字段初始化读取真实场景目录，测试不伪造或重定义普通版存档身份。 */
 function loadSceneCatalog() {
@@ -240,6 +241,33 @@ function loadInteractionCuePresentation() {
   return (interactionCuePresentationModule = moduleContext.exports);
 }
 
+/** 加载真实餐馆操作牌规则，验证原生交货点与入口领币不会被空替身绕过。 */
+function loadRestaurantPresentation() {
+  if (restaurantPresentationModule) return restaurantPresentationModule;
+
+  const source = fs.readFileSync(
+    require('path').join(__dirname, '../cocos-first/assets/scripts/RestaurantPresentation.ts'),
+    'utf8',
+  );
+
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS },
+    reportDiagnostics: true,
+  });
+
+  assert.equal(compiled.diagnostics.length, 0);
+
+  const moduleContext = {
+    exports: {},
+    /** 餐馆现金图标继续读取真实视频金币模块，规则本身不作替换。 */
+    require: (id) => (id === './VideoPresentation.ts' ? loadVideoPresentation() : {}),
+  };
+
+  vm.runInNewContext(compiled.outputText, moduleContext);
+
+  return (restaurantPresentationModule = moduleContext.exports);
+}
+
 /** 缓存并加载真实世界标签模块，使回归测试覆盖拆分后的实现。 */
 function loadWorldLabelOverlay() {
   if (worldLabelModule) return worldLabelModule;
@@ -270,7 +298,9 @@ function loadWorldLabelOverlay() {
               ? loadVideoPresentation()
               : id === '../InteractionCuePresentation'
                 ? loadInteractionCuePresentation()
-                : {},
+                : id === '../RestaurantPresentation'
+                  ? loadRestaurantPresentation()
+                  : {},
   };
 
   vm.runInNewContext(compiled.outputText, moduleContext);
@@ -696,6 +726,103 @@ assert.equal(taskEntry.text.nodeValue, '牛奶提交区 5/5 · 完成');
 m.simulation.deliveryTasks = [];
 m.lateUpdate();
 assert(!m.labelNodes.has('delivery-task:milkOffering'));
+
+m.simulation.levelDefinition = {
+  datasetRoot: 'mm/unity-egypt1201-video',
+  restaurant: {
+    requiresStage: 'video-expansion',
+    kitchenStationId: 'video-kitchen',
+    cashStationId: 'video-restaurant-cash',
+  },
+};
+
+m.simulation.state.unlockedStages = ['video-expansion'];
+
+const restaurantKitchen = {
+  id: 'video-kitchen',
+  active: true,
+  recipe: { tomato: 1, egg: 1 },
+  inputs: { tomato: 5, egg: 2 },
+  restaurantInputPoints: { tomato: { x: -5, z: 0 }, egg: { x: 5, z: 0 } },
+  outputPoint: { x: 0, z: -5 },
+  staffPoint: { x: 0, z: 5 },
+};
+
+m.simulation.state.stations = [
+  restaurantKitchen,
+  { id: 'video-restaurant-cash', active: true, cashApproachPoint: { x: -10, z: 2 } },
+];
+
+m.worldUiAnchors.inputs['video-kitchen'] = { tomato: { x: 500, y: 500, z: 500 } };
+m.lateUpdate();
+const restaurantInput = m.labelNodes.get('interaction-cue:restaurant-tomato-input');
+
+assert.equal(restaurantInput.text.nodeValue, '交番茄');
+assert.equal(m.labelNodes.get('interaction-cue:restaurant-egg-input').text.nodeValue, '交鸡蛋');
+assert.equal(m.labelNodes.get('interaction-cue:restaurant-meal-output').text.nodeValue, '领取大餐');
+assert.equal(m.labelNodes.get('interaction-cue:restaurant-cook').text.nodeValue, '加工大餐');
+assert.equal(m.labelNodes.get('interaction-cue:restaurant-cash').text.nodeValue, '入口领金币');
+assert(!m.labelNodes.has('input:video-kitchen:tomato'));
+const restaurantCreates = creates;
+const restaurantInputTransform = restaurantInput.el.style.transform;
+
+styleWrites = 0;
+m.lateUpdate();
+assert.equal(creates, restaurantCreates);
+assert.equal(styleWrites, 0, 'restaurant labels must keep unchanged-frame DOM caching');
+restaurantKitchen.restaurantInputPoints.tomato.x = -7;
+m.lateUpdate();
+assert.equal(m.labelNodes.get('interaction-cue:restaurant-tomato-input'), restaurantInput);
+assert.notEqual(restaurantInput.el.style.transform, restaurantInputTransform);
+m.simulation.state.unlockedStages = [];
+m.lateUpdate();
+assert(!m.labelNodes.has('interaction-cue:restaurant-tomato-input'));
+assert(!m.labelNodes.has('interaction-cue:restaurant-cash'));
+
+m.simulation.state.unlockedStages = ['video-expansion'];
+
+const takeawayCustomer = {
+  id: 'takeaway-ui',
+  x: 1,
+  z: 1,
+  phase: 'restaurant-wait',
+  basket: [],
+  wait: 0,
+};
+
+m.simulation.state.customers = [takeawayCustomer];
+
+m.simulation.restaurantSystem = {
+  /** 唯一可交付候选来自模拟层公开结果，DOM测试不复制半径或遮挡规则。 */
+  getTakeawayOffer() {
+    return { customerId: 'takeaway-ui', amount: 6 };
+  },
+};
+
+m.lateUpdate();
+const takeawayEntry = m.labelNodes.get('restaurant-customer:takeaway-ui');
+
+assert.equal(takeawayEntry.text.nodeValue, '可外带 · 6币');
+styleWrites = 0;
+m.lateUpdate();
+assert.equal(styleWrites, 0, 'takeaway offer must preserve unchanged-frame DOM caching');
+takeawayCustomer.phase = 'restaurant-pay';
+takeawayCustomer.restaurantTakeaway = true;
+takeawayCustomer.pendingRestaurantPayment = 6;
+takeawayCustomer.basket = ['meal'];
+m.lateUpdate();
+assert.equal(takeawayEntry.text.nodeValue, '外带 · 6币');
+takeawayCustomer.phase = 'restaurant-exit';
+m.lateUpdate();
+assert.equal(takeawayEntry.text.nodeValue, '外带');
+assert.notEqual(takeawayEntry.icon.src, 'smile');
+takeawayCustomer.restaurantEscaped = true;
+takeawayCustomer.angry = true;
+m.lateUpdate();
+assert.equal(takeawayEntry.text.nodeValue, '逃单');
+assert.equal(takeawayEntry.el.style.color, '#a33325');
+assert.notEqual(takeawayEntry.icon.src, 'smile');
+assert.notEqual(takeawayEntry.icon.src, 'angry');
 
 m.clearLabels();
 assert.equal(m.labelNodes.size, 0);

@@ -1,3 +1,4 @@
+import { restaurantMealPlacement } from '../RestaurantPresentation';
 import { Mat4, Node, Quat, Vec3, isValid as isEngineValid } from 'cc';
 import { carriedPlacement, characterRole, characterRootPosition } from '../CharacterPresentation';
 import {
@@ -31,7 +32,7 @@ interface Pose {
   scale: number[];
 }
 interface Destination {
-  kind: 'actor' | 'stock' | 'cash' | 'pad';
+  kind: 'actor' | 'stock' | 'cash' | 'pad' | 'discard';
   id: string;
   index: number;
   stockKey?: string;
@@ -117,18 +118,24 @@ export class InteractionTransferRenderer {
         'initial-cash-collected',
         'coin-collected',
         'expansion-payment',
+        'restaurant-discard',
+        'restaurant-takeaway',
       ].includes(event.type)
     )
       return;
 
     const kind: InteractionTransferKind =
-      event.type === 'expansion-payment'
-        ? 'payment'
-        : event.type.endsWith('cash-collected') || event.type === 'coin-collected'
-          ? 'cash'
-          : event.type === 'mow-transfer'
-            ? 'input'
-            : event.type;
+      event.type === 'restaurant-discard'
+        ? 'discard'
+        : event.type === 'restaurant-takeaway'
+          ? 'pickup'
+          : event.type === 'expansion-payment'
+            ? 'payment'
+            : event.type.endsWith('cash-collected') || event.type === 'coin-collected'
+              ? 'cash'
+              : event.type === 'mow-transfer'
+                ? 'input'
+                : event.type;
 
     const startedAt = Number.isFinite(event.time) ? event.time : this.lastTime;
     const videoCurrency = usesVideoPresentation(this.assets.datasetRoot);
@@ -140,7 +147,80 @@ export class InteractionTransferRenderer {
     let rotateDuration: number = INTERACTION_TIMING.pickup;
     let duration: number = INTERACTION_TIMING.pickupVisual;
 
-    if (event.type === 'mow-transfer') {
+    if (event.type === 'restaurant-discard' || event.type === 'restaurant-takeaway') {
+      if (!event.from?.id || !event.to || !product || ['cash', 'coin', 'gold'].includes(product))
+        return;
+
+      const actor = this.actors.actors.get(String(event.from.id));
+      const children = liveChildren(actor?.carry);
+
+      const candidates = children.filter(
+        /** 同帧逐件交付或丢弃时，各次事件必须使用尚未消费的真实持物外观。 */
+        (node) => node.name === product && !this.usedSources.has(node),
+      );
+
+      const source = candidates[candidates.length - 1];
+      const sourceIndex = event.from.inventory?.length || 0;
+      const snapshot = this.actorSnapshot(event.from);
+
+      from = valid(source) ? this.nodePose(source) : this.actorPose(snapshot, sourceIndex, product);
+
+      if (valid(source)) this.usedSources.add(source);
+
+      if (kind === 'discard') {
+        if (!Number.isFinite(event.to.x) || !Number.isFinite(event.to.z)) return;
+
+        destination = {
+          kind: 'discard',
+          id: 'restaurant-trash-bin',
+          index: 0,
+          fallback: {
+            position: [event.to.x, event.to.y || 0, -event.to.z],
+            rotation: from.rotation.clone(),
+            scale: [0.08, 0.08, 0.08],
+          },
+        };
+
+        moveDuration = rotateDuration = duration = INTERACTION_TIMING.discard;
+        jumpVector = [0, 0.65, 0];
+      } else {
+        if (!event.to.id) return;
+
+        const target = this.actorSnapshot(event.to);
+        const index = Math.max(0, (event.to.basket || event.to.inventory || []).length - 1);
+
+        destination = {
+          kind: 'actor',
+          id: String(event.to.id),
+          index,
+          product,
+          snapshot: target,
+          fallback: this.actorPose(target, index, product),
+        };
+
+        jumpVector = [0, 0.45, 0];
+      }
+
+      const consumed = this.consumeIncoming(
+        String(event.from.id),
+        null,
+        product,
+        startedAt,
+        from,
+        true,
+      );
+
+      const removedIndex = consumed ?? (source ? children.indexOf(source) : sourceIndex);
+
+      for (const transfer of this.transfers) {
+        if (
+          transfer.destination.kind === 'actor' &&
+          transfer.destination.id === String(event.from.id) &&
+          transfer.destination.index > removedIndex
+        )
+          transfer.destination.index--;
+      }
+    } else if (event.type === 'mow-transfer') {
       if (!event.from?.id || !event.to?.id || !product) return;
 
       from = this.stationPose(event.from, product, Math.max(0, event.from.stock || 0), false);
@@ -483,6 +563,7 @@ export class InteractionTransferRenderer {
       role: actor.id === 'player' ? 'player' : actor.jobId ? 'worker' : 'customer',
       jobId: actor.jobId,
       desired: actor.desired,
+      inventory: [...(actor.inventory || actor.basket || [])],
       x: actor.x,
       y: actor.y || 0,
       z: actor.z,
@@ -495,9 +576,16 @@ export class InteractionTransferRenderer {
     const actor = this.actors.actors.get(String(snapshot.id));
     const role = actor?.role || characterRole(snapshot);
 
+    const mealIndex = (snapshot.inventory || []).slice(0, index).filter(
+      /** 手前餐盘槽只累计先前的成品，背包中的番茄与鸡蛋不抬高端盘位置。 */
+      (item: string) => item === 'meal',
+    ).length;
+
     const placement =
       usesVideoPresentation(this.assets.datasetRoot) && role !== 'customer'
-        ? videoCarryPlacement(index)
+        ? product === 'meal'
+          ? restaurantMealPlacement(mealIndex)
+          : videoCarryPlacement(index)
         : carriedPlacement(
             this.assets.presentation,
             role,
@@ -543,18 +631,16 @@ export class InteractionTransferRenderer {
     let slots = authoredSlots || (station.kind === 'shelf' ? entry.inputSlots : entry.outputSlots);
 
     if (input) {
-      slots = productInputGroup(
-        entry,
-        station,
-        product,
-        this.assets.productData[product]?.objectType,
-      )?.slots;
+      slots =
+        station.restaurantInputSlots?.[product] ||
+        productInputGroup(entry, station, product, this.assets.productData[product]?.objectType)
+          ?.slots;
     }
 
     const slot = slots?.[Math.min(index, slots.length - 1)];
 
     if (slot) {
-      const authored = !!authoredSlots && !input;
+      const authored = input ? !!station.restaurantInputSlots?.[product] : !!authoredSlots;
       const scale = authored ? { x: 1, y: 1, z: 1 } : this.space.scale(station.id);
 
       const rotation = new Quat(
@@ -572,7 +658,9 @@ export class InteractionTransferRenderer {
       };
     }
 
-    const point = input ? station.inputPoint || station : station.outputPoint || station;
+    const point = input
+      ? station.restaurantInputPoints?.[product] || station.inputPoint || station
+      : station.outputPoint || station;
 
     return {
       position: [point.x, (point.y || 0) + 1.2, -point.z],
@@ -612,7 +700,11 @@ export class InteractionTransferRenderer {
           };
     }
 
-    if (destination.kind === 'cash' || destination.kind === 'pad') {
+    if (
+      destination.kind === 'cash' ||
+      destination.kind === 'pad' ||
+      destination.kind === 'discard'
+    ) {
       return { pose: destination.fallback };
     }
 
@@ -704,12 +796,18 @@ export class InteractionTransferRenderer {
   private retire(transfer: InteractionTransfer): void {
     if (valid(transfer.node)) {
       transfer.node.active = false;
-      let pool = this.pools.get(transfer.product);
 
-      if (!pool) this.pools.set(transfer.product, (pool = []));
+      if (transfer.kind === 'discard') {
+        this.ownedNodes.delete(transfer.node);
+        transfer.node.destroy();
+      } else {
+        let pool = this.pools.get(transfer.product);
 
-      if (pool.length < MAX_TRANSFERS) pool.push(transfer.node);
-      else transfer.node.destroy();
+        if (!pool) this.pools.set(transfer.product, (pool = []));
+
+        if (pool.length < MAX_TRANSFERS) pool.push(transfer.node);
+        else transfer.node.destroy();
+      }
     }
 
     transfer.node = null;

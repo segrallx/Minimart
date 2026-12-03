@@ -1,0 +1,1019 @@
+{
+  "date": "2026-12-03",
+  "baseMain": "f010a09",
+  "passed": true,
+  "gameplayPassed": true,
+  "fullProjectVerify": {
+    "command": "npm run verify",
+    "passed": true,
+    "tests": 696,
+    "failures": 0,
+    "formatCommentsTypesPassed": true
+  },
+  "latestRelevantRegression": {
+    "passed": true,
+    "tests": 117,
+    "failures": 0,
+    "coversFinalBubbleLayoutAndPorterSwing": true
+  },
+  "builtLocally": true,
+  "deployedToDP5": false,
+  "trialUrl": "http://127.0.0.1:8499/restaurant-trial.html",
+  "parameters": {
+    "restaurant": {
+      "cashStationId": "video-restaurant-cash",
+      "cleanSeconds": 2,
+      "cookSeconds": 12,
+      "eatSeconds": 8,
+      "eggStationIds": [
+        "video-coop-1",
+        "video-coop-2",
+        "video-coop-3"
+      ],
+      "escapeChance": 0.15,
+      "escapeSpeedMultiplier": 2.2,
+      "exitPoint": {
+        "x": -83,
+        "y": 0,
+        "z": 0
+      },
+      "kitchenStationId": "video-kitchen",
+      "maxCustomers": 7,
+      "mealPrice": 20,
+      "product": "meal",
+      "requiresStage": "video-expansion",
+      "spawnPoint": {
+        "x": -83,
+        "y": 0,
+        "z": -4
+      },
+      "spawnSeconds": 5,
+      "tables": [
+        {
+          "cashPoint": {
+            "x": -31,
+            "y": 0,
+            "z": 25.5
+          },
+          "cleanPoint": {
+            "x": -31,
+            "y": 0,
+            "z": 27.5
+          },
+          "id": "table1",
+          "seatPoint": {
+            "x": -35.5,
+            "y": 0,
+            "z": 31
+          },
+          "servicePoint": {
+            "x": -31,
+            "y": 0,
+            "z": 27.5
+          },
+          "stationId": "video-table-1"
+        },
+        {
+          "cashPoint": {
+            "x": -16,
+            "y": 0,
+            "z": 25.5
+          },
+          "cleanPoint": {
+            "x": -16,
+            "y": 0,
+            "z": 27.5
+          },
+          "id": "table2",
+          "seatPoint": {
+            "x": -20.5,
+            "y": 0,
+            "z": 31
+          },
+          "servicePoint": {
+            "x": -16,
+            "y": 0,
+            "z": 27.5
+          },
+          "stationId": "video-table-2"
+        },
+        {
+          "cashPoint": {
+            "x": -31,
+            "y": 0,
+            "z": 9.5
+          },
+          "cleanPoint": {
+            "x": -31,
+            "y": 0,
+            "z": 11.5
+          },
+          "id": "table3",
+          "seatPoint": {
+            "x": -35.5,
+            "y": 0,
+            "z": 15
+          },
+          "servicePoint": {
+            "x": -31,
+            "y": 0,
+            "z": 11.5
+          },
+          "stationId": "video-table-3"
+        },
+        {
+          "cashPoint": {
+            "x": -16,
+            "y": 0,
+            "z": 9.5
+          },
+          "cleanPoint": {
+            "x": -16,
+            "y": 0,
+            "z": 11.5
+          },
+          "id": "table4",
+          "seatPoint": {
+            "x": -20.5,
+            "y": 0,
+            "z": 15
+          },
+          "servicePoint": {
+            "x": -16,
+            "y": 0,
+            "z": 11.5
+          },
+          "stationId": "video-table-4"
+        }
+      ],
+      "tomatoFieldId": "video-tomato-field",
+      "trashBin": {
+        "area": [
+          {
+            "x": -67,
+            "y": 0,
+            "z": 28.5
+          },
+          {
+            "x": -64,
+            "y": 0,
+            "z": 28.5
+          },
+          {
+            "x": -64,
+            "y": 0,
+            "z": 31.5
+          },
+          {
+            "x": -67,
+            "y": 0,
+            "z": 31.5
+          }
+        ],
+        "dropPoint": {
+          "x": -69,
+          "y": 2.4,
+          "z": 30
+        },
+        "point": {
+          "x": -65.5,
+          "y": 0,
+          "z": 30
+        }
+      },
+      "waitSeconds": 20,
+      "waitingPoints": [
+        {
+          "x": -67,
+          "y": 0,
+          "z": -4
+        },
+        {
+          "x": -67,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -63,
+          "y": 0,
+          "z": -4
+        }
+      ]
+    },
+    "kitchenCapacity": 4,
+    "kitchenDuration": 12,
+    "takeawayCoins": 6,
+    "prices": {
+      "video-expansion": 200,
+      "build-video-tomato-field": 80,
+      "build-video-coop-1": 100,
+      "build-video-kitchen": 120,
+      "build-video-table-1": 140,
+      "build-video-table-2": 160,
+      "build-video-table-3": 200,
+      "build-video-table-4": 220,
+      "build-video-coop-2": 180,
+      "build-video-coop-3": 240,
+      "restaurant-chef": 160,
+      "restaurant-porter": 180,
+      "restaurant-waiter": 200
+    }
+  },
+  "browser": {
+    "url": "http://127.0.0.1:8499/?scene=unity-egypt1201-video&qaSlot=unlock-editor&run=restaurant-browser-1796307105700",
+    "errors": [],
+    "network": [],
+    "geometry": {
+      "cookSeconds": 12,
+      "capacity": 4,
+      "width": 8.4,
+      "depth": 3.5,
+      "tables": [
+        {
+          "x": -31,
+          "z": 31
+        },
+        {
+          "x": -16,
+          "z": 31
+        },
+        {
+          "x": -31,
+          "z": 15
+        },
+        {
+          "x": -16,
+          "z": 15
+        }
+      ],
+      "zones": [
+        {
+          "id": "video-restaurant:kitchen-tomato",
+          "x1": -56,
+          "x2": -53,
+          "z1": 10.5,
+          "z2": 13.5
+        },
+        {
+          "id": "video-restaurant:kitchen-egg",
+          "x1": -43,
+          "x2": -40,
+          "z1": 10.5,
+          "z2": 13.5
+        },
+        {
+          "id": "video-restaurant:video-kitchen-output",
+          "x1": -49.5,
+          "x2": -46.5,
+          "z1": 5.5,
+          "z2": 8.5
+        }
+      ]
+    },
+    "milestones": {
+      "expansion": 130.59999999999545,
+      "manualTomato": 223.80000000001664,
+      "manualEgg": 238.55000000002,
+      "firstMeal": 263.2500000000256,
+      "firstDirty": 277.10000000002873,
+      "firstRestaurantSale": 277.55000000002883,
+      "firstAngryExit": 280.5000000000295,
+      "manualCycle": 284.4500000000304,
+      "takeawayAccepted": 289.00000000003143,
+      "takeawayPaid": 290.1000000000317,
+      "firstEscape": 490.4000000000772,
+      "firstDiscard": 591.1000000000101,
+      "complete": 593.500000000008
+    },
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 800,
+        "dpr": 2,
+        "canvasWidth": 2560,
+        "canvasHeight": 1600,
+        "rectWidth": 1280,
+        "rectHeight": 800,
+        "aspect": 1.6
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "dpr": 2,
+        "canvasWidth": 1688,
+        "canvasHeight": 780,
+        "rectWidth": 844,
+        "rectHeight": 390,
+        "aspect": 2.164102564102564
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dpr": 2,
+        "canvasWidth": 780,
+        "canvasHeight": 1688,
+        "rectWidth": 390,
+        "rectHeight": 844,
+        "aspect": 0.46208530805687204
+      }
+    ],
+    "initialFacilities": [
+      {
+        "name": "video-kitchen · 大餐加工桌",
+        "active": false,
+        "activeInHierarchy": false,
+        "position": [
+          -48,
+          0,
+          -12
+        ]
+      },
+      {
+        "name": "video-tomato-field · 番茄田",
+        "active": false,
+        "activeInHierarchy": false,
+        "position": [
+          0,
+          0,
+          25
+        ]
+      },
+      {
+        "name": "video-coop-1 · 鸡窝1",
+        "active": false,
+        "activeInHierarchy": false,
+        "position": [
+          -53,
+          0,
+          18
+        ]
+      },
+      {
+        "name": "video-coop-2 · 鸡窝2",
+        "active": false,
+        "activeInHierarchy": false,
+        "position": [
+          -64,
+          0,
+          18
+        ]
+      },
+      {
+        "name": "video-coop-3 · 鸡窝3",
+        "active": false,
+        "activeInHierarchy": false,
+        "position": [
+          -42,
+          0,
+          18
+        ]
+      },
+      {
+        "name": "video-table-1 · 餐桌1",
+        "active": false,
+        "activeInHierarchy": false,
+        "position": [
+          -31,
+          0,
+          -31
+        ]
+      },
+      {
+        "name": "video-table-2 · 餐桌2",
+        "active": false,
+        "activeInHierarchy": false,
+        "position": [
+          -16,
+          0,
+          -31
+        ]
+      },
+      {
+        "name": "video-table-3 · 餐桌3",
+        "active": false,
+        "activeInHierarchy": false,
+        "position": [
+          -31,
+          0,
+          -15
+        ]
+      },
+      {
+        "name": "video-table-4 · 餐桌4",
+        "active": false,
+        "activeInHierarchy": false,
+        "position": [
+          -16,
+          0,
+          -15
+        ]
+      }
+    ],
+    "initialBin": [
+      {
+        "name": "边侧垃圾桶 · 丢弃物品不含金币",
+        "active": false,
+        "activeInHierarchy": false,
+        "position": [
+          -69,
+          0,
+          -30
+        ]
+      }
+    ],
+    "expandedFacilities": [
+      {
+        "name": "video-kitchen · 大餐加工桌",
+        "active": true,
+        "activeInHierarchy": true,
+        "position": [
+          -48,
+          0,
+          -12
+        ]
+      },
+      {
+        "name": "video-tomato-field · 番茄田",
+        "active": true,
+        "activeInHierarchy": true,
+        "position": [
+          0,
+          0,
+          25
+        ]
+      },
+      {
+        "name": "video-coop-1 · 鸡窝1",
+        "active": true,
+        "activeInHierarchy": true,
+        "position": [
+          -53,
+          0,
+          18
+        ]
+      },
+      {
+        "name": "video-coop-2 · 鸡窝2",
+        "active": true,
+        "activeInHierarchy": true,
+        "position": [
+          -64,
+          0,
+          18
+        ]
+      },
+      {
+        "name": "video-coop-3 · 鸡窝3",
+        "active": true,
+        "activeInHierarchy": true,
+        "position": [
+          -42,
+          0,
+          18
+        ]
+      },
+      {
+        "name": "video-table-1 · 餐桌1",
+        "active": true,
+        "activeInHierarchy": true,
+        "position": [
+          -31,
+          0,
+          -31
+        ]
+      },
+      {
+        "name": "video-table-2 · 餐桌2",
+        "active": true,
+        "activeInHierarchy": true,
+        "position": [
+          -16,
+          0,
+          -31
+        ]
+      },
+      {
+        "name": "video-table-3 · 餐桌3",
+        "active": true,
+        "activeInHierarchy": true,
+        "position": [
+          -31,
+          0,
+          -15
+        ]
+      },
+      {
+        "name": "video-table-4 · 餐桌4",
+        "active": true,
+        "activeInHierarchy": true,
+        "position": [
+          -16,
+          0,
+          -15
+        ]
+      }
+    ],
+    "takeawayPaid": true,
+    "discard": {
+      "count": 6,
+      "before": {
+        "money": 12,
+        "earned": 2432,
+        "revenue": 2512,
+        "cash": 80,
+        "inventory": [
+          "tomato",
+          "tomato",
+          "tomato",
+          "tomato",
+          "tomato",
+          "tomato"
+        ],
+        "time": 591.1000000000101
+      },
+      "after": {
+        "money": 12,
+        "earned": 2432,
+        "revenue": 2532,
+        "cash": 100,
+        "inventory": [],
+        "time": 593.450000000008
+      },
+      "pauseBefore": {
+        "money": 12,
+        "earned": 2432,
+        "revenue": 2512,
+        "cash": 80,
+        "inventory": [
+          "tomato",
+          "tomato",
+          "tomato",
+          "tomato"
+        ],
+        "time": 591.5000000000098
+      },
+      "pauseAfter": {
+        "money": 12,
+        "earned": 2432,
+        "revenue": 2532,
+        "cash": 100,
+        "inventory": [
+          "tomato",
+          "tomato",
+          "tomato",
+          "tomato"
+        ],
+        "time": 592.5500000000088
+      }
+    },
+    "unpaidLedger": [
+      {
+        "customerId": "restaurant-customer-31",
+        "amount": 20,
+        "time": 490.4000000000772
+      },
+      {
+        "customerId": "restaurant-customer-38",
+        "amount": 20,
+        "time": 524.3000000000709
+      },
+      {
+        "customerId": "restaurant-customer-43",
+        "amount": 20,
+        "time": 573.650000000026
+      }
+    ],
+    "escapedCount": 3,
+    "domOverlaps": {
+      "12-takeaway": {
+        "fixedCount": 6,
+        "customerCount": 4,
+        "overlaps": []
+      },
+      "13-escape": {
+        "fixedCount": 6,
+        "customerCount": 6,
+        "overlaps": []
+      },
+      "14-discard": {
+        "fixedCount": 6,
+        "customerCount": 6,
+        "overlaps": []
+      }
+    },
+    "continuation": {
+      "seconds": 120,
+      "playerCommands": 0,
+      "servedBefore": 17,
+      "servedAfter": 26
+    },
+    "continuationEventCounts": {
+      "input:cotton": 96,
+      "worker-cotton-delivered:cotton": 96,
+      "ritual-dispatched:": 13,
+      "ritual-body-arrived:": 13,
+      "ritual-start:cloth": 12,
+      "ritual-body-depart:": 12,
+      "ritual-wrap:": 12,
+      "restaurant-served:meal": 10,
+      "produced:cloth": 70,
+      "pickup:cloth": 71,
+      "pickup:tomato": 10,
+      "coin-spawn:": 420,
+      "restaurant-finished:": 9,
+      "ritual-output:": 12,
+      "ritual-coffin:": 12,
+      "sale:": 12,
+      "pickup:cotton": 88,
+      "worker-mow:": 88,
+      "stock:cloth": 69,
+      "produced:meal": 10,
+      "restaurant-cook-start:": 10,
+      "restaurant-cleaned:": 9,
+      "restaurant-arrival:": 17,
+      "restaurant-seat-reserved:": 9,
+      "input:tomato": 9,
+      "pickup:meal": 9,
+      "restaurant-left-table:": 9,
+      "restaurant-angry:": 8,
+      "pickup:egg": 9,
+      "input:egg": 9
+    },
+    "saveLoadEqual": true
+  },
+  "naturalFlow": {
+    "commandsOnly": true,
+    "completedAt": 593.5500000000079,
+    "entrance": {
+      "spawnPoint": {
+        "x": -83,
+        "y": 0,
+        "z": -4
+      },
+      "exitPoint": {
+        "x": -83,
+        "y": 0,
+        "z": 0
+      },
+      "waitingPoints": [
+        {
+          "x": -67,
+          "y": 0,
+          "z": -4
+        },
+        {
+          "x": -67,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -63,
+          "y": 0,
+          "z": -4
+        }
+      ],
+      "checkedTablePaths": 4
+    },
+    "firstChapter": {
+      "firstPickup": 0.25,
+      "firstServiceStart": 1.6000000000000008,
+      "firstCoffin": 3.2499999999999964,
+      "firstCash": 3.2499999999999964,
+      "firstIncomeCollected": 4.199999999999993,
+      "firstDispatch": 4.849999999999991,
+      "cottonField": 7.649999999999981,
+      "firstHarvest": 7.79999999999998,
+      "firstCottonDelivered": 10.450000000000014,
+      "firstOwnCloth": 12.150000000000038,
+      "ownClothSupplied": 12.650000000000045,
+      "altarWorker": 20.250000000000153,
+      "altarWorkerService": 21.50000000000017,
+      "cottonWorker": 45.449999999999555,
+      "cottonWorkerHarvest": 45.649999999999544,
+      "cottonWorkerDelivery": 58.19999999999883,
+      "transporter": 76.99999999999777,
+      "transporterFirstDelivery": 83.24999999999741,
+      "expansion": 130.59999999999545
+    },
+    "milestones": {
+      "expansion": 130.59999999999545,
+      "manualTomato": 223.80000000001664,
+      "manualEgg": 238.55000000002,
+      "firstMeal": 263.2500000000256,
+      "firstDirty": 277.10000000002873,
+      "firstRestaurantSale": 277.55000000002883,
+      "firstAngryExit": 280.5000000000295,
+      "manualCycle": 284.4500000000304,
+      "takeawayAccepted": 289.00000000003143,
+      "takeawayPaid": 290.1000000000317,
+      "firstEscape": 490.4000000000772,
+      "firstDiscard": 591.1000000000101,
+      "complete": 593.500000000008
+    },
+    "takeaway": {
+      "time": 290.1000000000317,
+      "type": "restaurant-finished",
+      "amount": 6,
+      "customerId": "restaurant-customer-7",
+      "position": {
+        "x": -70,
+        "y": 0,
+        "z": 5.5
+      },
+      "customer": {
+        "phase": "restaurant-exit",
+        "takeaway": true,
+        "escaped": false,
+        "pending": 0,
+        "paid": true,
+        "basket": [
+          "meal"
+        ]
+      }
+    },
+    "discard": {
+      "before": {
+        "money": 12,
+        "earned": 2432,
+        "revenue": 2512,
+        "cash": 80,
+        "inventory": [
+          "tomato",
+          "tomato",
+          "tomato",
+          "tomato",
+          "tomato",
+          "tomato"
+        ],
+        "time": 591.1000000000101
+      },
+      "after": {
+        "money": 12,
+        "earned": 2432,
+        "revenue": 2532,
+        "cash": 100,
+        "inventory": [],
+        "time": 593.450000000008
+      },
+      "count": 6,
+      "pauseBefore": {
+        "money": 12,
+        "earned": 2432,
+        "revenue": 2512,
+        "cash": 80,
+        "inventory": [
+          "tomato",
+          "tomato",
+          "tomato",
+          "tomato"
+        ],
+        "time": 591.5000000000098
+      },
+      "pauseAfter": {
+        "money": 12,
+        "earned": 2432,
+        "revenue": 2532,
+        "cash": 100,
+        "inventory": [
+          "tomato",
+          "tomato",
+          "tomato",
+          "tomato"
+        ],
+        "time": 592.5500000000088
+      }
+    },
+    "continuation": {
+      "seconds": 120,
+      "playerCommands": 0,
+      "before": {
+        "served": 17,
+        "produced": 365,
+        "checkoutRevenue": 2532,
+        "cash": 100
+      },
+      "after": {
+        "served": 26,
+        "produced": 445,
+        "checkoutRevenue": 2952,
+        "cash": 520
+      }
+    },
+    "bodySupplyConserved": true,
+    "ritual": {
+      "phase": "idle",
+      "timer": 0,
+      "completed": 123,
+      "dispatched": 123,
+      "sequence": 123,
+      "serviceId": "ritual-123",
+      "operatorId": "worker-worker-4",
+      "materialConsumed": true,
+      "rewardCreated": true,
+      "coffinProgress": 1,
+      "queuedBodies": 3,
+      "startedAt": 651.4999999999552,
+      "bodyPreloadedAvailable": false,
+      "bodyConsumed": 123,
+      "bodyDelivered": 123,
+      "bodyDelivery": {
+        "active": false,
+        "elapsed": 5.2,
+        "progress": 1,
+        "sequence": 123
+      },
+      "cashCapacity": 300
+    },
+    "saveLoadEqual": true
+  },
+  "trial": {
+    "passed": true,
+    "errors": [],
+    "network": [],
+    "initial": {
+      "saveKey": "mm-unity-egypt1201-video-v1:unlock-editor:restaurant:chapter2-trial-v2",
+      "official": [
+        "official-save-untouched-1796306349596",
+        "official-save-untouched-1796306349596",
+        "official-save-untouched-1796306349596"
+      ],
+      "time": 131.35760000001926,
+      "money": 0,
+      "player": {
+        "x": -2,
+        "z": 5
+      },
+      "inventory": [],
+      "stages": [
+        "build-145",
+        "build-140",
+        "build-11",
+        "build-142",
+        "video-expansion"
+      ],
+      "hired": [
+        "worker-4",
+        "cotton-mower",
+        "worker-3"
+      ],
+      "tables": [
+        {
+          "id": "table1",
+          "active": false
+        },
+        {
+          "id": "table2",
+          "active": false
+        },
+        {
+          "id": "table3",
+          "active": false
+        },
+        {
+          "id": "table4",
+          "active": false
+        }
+      ],
+      "restaurant": {
+        "tables": [
+          {
+            "id": "table1",
+            "phase": "clean",
+            "customerId": null,
+            "timer": 0,
+            "dirtyAt": 0,
+            "cleanerId": null
+          },
+          {
+            "id": "table2",
+            "phase": "clean",
+            "customerId": null,
+            "timer": 0,
+            "dirtyAt": 0,
+            "cleanerId": null
+          },
+          {
+            "id": "table3",
+            "phase": "clean",
+            "customerId": null,
+            "timer": 0,
+            "dirtyAt": 0,
+            "cleanerId": null
+          },
+          {
+            "id": "table4",
+            "phase": "clean",
+            "customerId": null,
+            "timer": 0,
+            "dirtyAt": 0,
+            "cleanerId": null
+          }
+        ],
+        "spawnClock": 5,
+        "nextCustomer": 1,
+        "served": 0,
+        "angryLeft": 0,
+        "firstCooked": false,
+        "firstSupplied": false,
+        "firstCleaned": false,
+        "unpaidLedger": [],
+        "escapedCount": 0,
+        "takeawayServed": 0
+      },
+      "fieldActive": false,
+      "productionFacilities": [
+        {
+          "id": "video-tomato-field",
+          "active": false
+        },
+        {
+          "id": "video-kitchen",
+          "active": false
+        },
+        {
+          "id": "video-coop-1",
+          "active": false
+        },
+        {
+          "id": "video-coop-2",
+          "active": false
+        },
+        {
+          "id": "video-coop-3",
+          "active": false
+        }
+      ],
+      "tomatoCount": 0,
+      "fieldPad": {
+        "id": "build-video-tomato-field",
+        "name": "开垦番茄田",
+        "cost": 80,
+        "x": 0,
+        "z": -9,
+        "stations": [
+          "video-tomato-field"
+        ],
+        "requires": [
+          "video-expansion"
+        ],
+        "y": 0.2,
+        "requiresAny": [],
+        "nodeName": "",
+        "unlocked": false,
+        "visible": true,
+        "lockedBySection": false,
+        "available": true,
+        "remaining": 80,
+        "paid": 0,
+        "visibleRemaining": 80,
+        "complete": false
+      }
+    },
+    "realPaymentAndHarvest": {
+      "before": {
+        "x": -2,
+        "z": 5
+      },
+      "after": {
+        "x": 0,
+        "z": -25
+      },
+      "time": 151.60760000002387,
+      "lockedTomatoes": 0,
+      "paymentBefore": {
+        "money": 80,
+        "earned": 520
+      },
+      "paymentAfter": {
+        "money": 0,
+        "earned": 520
+      },
+      "padCost": 80,
+      "fieldActive": true
+    },
+    "savedTime": 151.60760000002387,
+    "reloadedTime": 151.8756999999881,
+    "reenteredTime": 152.54500000005953,
+    "officialAndV1SavesUnchanged": true
+  },
+  "preservedFirstChapterNodes": 1077,
+  "preservationChanges": 0,
+  "screenshots": [
+    "01-initial-hidden.png",
+    "03-backpack-tomato.png",
+    "05-cooking.png",
+    "06-eating.png",
+    "07-dirty.png",
+    "10-four-tables-three-jobs.png",
+    "11-viewport-390x844.png",
+    "12-takeaway.png",
+    "13-escape.png",
+    "14-discard.png",
+    "trial-first-locked.png"
+  ],
+  "limits": [
+    "顾客坐姿为本关程序顶点姿态，不是APK原生坐动画。",
+    "汉堡建筑和餐桌沿用可编辑占位，不宣称逐像素美术还原。",
+    "共享疲劳系统尚未合入，本版本仅接可选门面并验证回调，不宣称休息机制已上线。"
+  ]
+}

@@ -1,4 +1,9 @@
 // @ts-nocheck
+import {
+  restaurantMealPlacement,
+  restaurantSeated,
+  restaurantSeatedPositions,
+} from '../RestaurantPresentation';
 import { Node, MeshRenderer, Quat, isValid } from 'cc';
 import { PosePlayback, smoothYaw } from '../AnimationPlayback';
 import {
@@ -252,7 +257,8 @@ export class ActorRenderer {
     } else a.dustClock = 0;
 
     a.yaw = smoothYaw(a.yaw, e.yaw || 0, dt);
-    const position = characterRootPosition(e, a.yaw);
+    const seated = restaurantSeated(e.phase);
+    const position = seated ? [e.x, e.y ?? 0, -e.z] : characterRootPosition(e, a.yaw);
     const current = a.node.position;
 
     // Creator 相同值的 setter 也会使整棵角色树失效，站立时保留原变换即可。
@@ -287,7 +293,20 @@ export class ActorRenderer {
     a.pose.transition = characterTransitionDuration(action);
     a.pose.update(action, a.clipTime, dt);
 
-    const renderedPositions = this.mowing.sync(a, e, time);
+    const basePositions = this.mowing.sync(a, e, time);
+    let renderedPositions = basePositions;
+
+    if (seated) {
+      a.seatedPositions ??= [];
+
+      for (let index = 0; index < basePositions.length; index++)
+        a.seatedPositions[index] = restaurantSeatedPositions(
+          basePositions[index],
+          a.seatedPositions[index],
+        );
+
+      renderedPositions = a.seatedPositions;
+    }
 
     a.renderers.forEach(
       /** 将本帧身体姿态写入各自网格，确保不同子网格读取正确的顶点数组。 */
@@ -379,22 +398,29 @@ export class ActorRenderer {
       if (a.package) a.package.active = holdsCheckoutPackage(e);
     }
 
+    if (a.hat && a.hat.position.y !== (seated ? 0.35 : 0))
+      a.hat.setPosition(0, seated ? 0.35 : 0, 0);
+
     const signature = JSON.stringify([usingTrolley, inventory]);
 
     a.carry.active = !(e.role === 'customer' && e.phase === 'exit');
 
     if (a.signature !== signature) {
       a.carry.destroyAllChildren();
+      let mealIndex = 0;
 
       (videoCarry ? inventory.slice(0, 60) : inventory).forEach(
         /** 按库存顺序重建可见货物，并放到对应手部或购物车堆叠槽位。 */
         (p: any, i: number) => {
-          const n = this.factory.product(typeof p === 'string' ? p : p.product);
+          const product = typeof p === 'string' ? p : p.product;
+          const n = this.factory.product(product);
 
           a.carry.addChild(n);
 
           const placement = videoCarry
-            ? videoCarryPlacement(i)
+            ? product === 'meal'
+              ? restaurantMealPlacement(mealIndex++)
+              : videoCarryPlacement(i)
             : carriedPlacement(this.assets.presentation, a.role, i, usingTrolley);
 
           // 商品已按统一世界单位导入，只补偿人物缩放，避免手中货物跟着人物变大。

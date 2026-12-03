@@ -1,6 +1,6 @@
 /** 交接表现沿用原动画时长，库存与金钱状态始终由 Game 管理。 */
 export type InteractionTransferKind =
-  'pickup' | 'customer-pickup' | 'stock' | 'input' | 'cash' | 'payment';
+  'pickup' | 'customer-pickup' | 'stock' | 'input' | 'cash' | 'payment' | 'discard';
 
 export const INTERACTION_TIMING = Object.freeze({
   pickup: 0.15000000596046448,
@@ -12,6 +12,7 @@ export const INTERACTION_TIMING = Object.freeze({
   initialCash: 0.3499999940395355,
   cash: 0.5,
   payment: 0.44999998807907104,
+  discard: 0.35,
 });
 
 // 槽位来自原 APK 的 Player_Chef/Vehicle/CashSlot，对应 Transform 12507。

@@ -4,6 +4,7 @@ import { createDefaultLevelDefinition, PRODUCTS } from '../level/LevelDefaults';
 import type { LevelDefinition, WorkerJobDefinition } from '../level/LevelDefinition';
 import { WalkableSurfaceAuthoring } from './WalkableSurfaceAuthoring';
 import { RitualAuthoring } from './RitualAuthoring';
+import { RestaurantAuthoring } from './RestaurantAuthoring';
 import { VideoCourtyardAuthoring } from './VideoCourtyardAuthoring';
 import { FacilityAuthoring } from './FacilityAuthoring';
 import { StaticSourceAuthoring } from './StaticSourceAuthoring';
@@ -326,6 +327,11 @@ export class LevelAuthoring extends Component {
     return this.node.getComponentInChildren(RitualAuthoring);
   }
 
+  /** 返回第二章餐馆的真实作者组件，供渲染和运行读取同一份保存结果。 */
+  getRestaurantAuthoring(): RestaurantAuthoring | null {
+    return this.node.getComponentInChildren(RestaurantAuthoring);
+  }
+
   /** 按 APK 资源路径定位原生模型节点。 */
 
   getSourceNode(path: string): Node | null {
@@ -421,6 +427,7 @@ export class LevelAuthoring extends Component {
           'shelf',
           'feed',
           ...(this.getDefaultDefinition().ritual ? ['mower'] : []),
+          ...(this.getDefaultDefinition().restaurant ? ['chef', 'porter', 'waiter'] : []),
         ].includes(pad.workerRole)
       ) {
         errors.push(`员工职责无效：${pad.key}（须为本关支持的岗位）`);
@@ -859,6 +866,21 @@ export class LevelAuthoring extends Component {
         );
     }
 
+    if (defaults.restaurant) {
+      const restaurant = this.getRestaurantAuthoring();
+
+      if (!restaurant) throw new Error('第二章缺少已保存的餐馆作者节点');
+
+      result.restaurant = restaurant.getDefinition(defaults.restaurant);
+
+      const kitchen = result.stations!.find(
+        /** 厨房双输入按作者世界落点编译，不能与第一段织布机原料槽混用。 */
+        (station) => station.id === defaults.restaurant!.kitchenStationId,
+      );
+
+      if (kitchen) restaurant.compileKitchen(kitchen);
+    }
+
     return result;
   }
 
@@ -875,6 +897,25 @@ export class LevelAuthoring extends Component {
     if (!EDITOR) throw new Error('只允许在 Creator 编辑器补齐交互点位');
 
     return buildFacilityInteractions(this, JSON.parse(paletteJson));
+  }
+
+  /** 仅为第二章补齐交互节点及颜色，第一段已经保存的操作边线不会被全局重着色。 */
+  async buildRestaurantInteractionLayout(paletteJson = '{}') {
+    if (!EDITOR) throw new Error('只允许在 Creator 编辑器补齐餐馆交互点位');
+
+    const defaults = this.getDefaultDefinition();
+
+    const ids = defaults.stations
+      .filter(
+        /** 稳定章节设施前缀避免触及旧棉田、织布机及祭台作者节点。 */
+        (station) => station.id.startsWith('video-'),
+      )
+      .map(
+        /** 补建器只接收本章明确的设施身份，不按坐标范围猜测归属。 */
+        (station) => station.id,
+      );
+
+    return buildFacilityInteractions(this, JSON.parse(paletteJson), ids);
   }
 
   /** 显式同步修正后的原版规则和标记，保留已保存的地形、设施变换及游玩镜头。 */
