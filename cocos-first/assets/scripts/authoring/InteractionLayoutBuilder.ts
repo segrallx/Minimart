@@ -121,8 +121,12 @@ export async function buildFacilityInteractions(
       const style = areaKinds[area.side as keyof typeof areaKinds];
 
       if (style)
-        for (const renderer of area.node.getComponentsInChildren(MeshRenderer))
+        for (const renderer of area.node.getComponentsInChildren(MeshRenderer)) {
+          // 真实游玩操作框使用独立白边、金箭头或红色垃圾提示，不能被编辑器辅助范围重染色。
+          if (['蓝色底线', '操作标识细线'].includes(renderer.node.name)) continue;
+
           renderer.sharedMaterials = [material(style.color)];
+        }
     }
 
     let group = facility.node.getChildByName('交互编辑 · 点位与区域');

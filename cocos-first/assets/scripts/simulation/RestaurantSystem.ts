@@ -22,6 +22,8 @@ export interface RestaurantTableDefinition {
 export interface RestaurantDefinition {
   requiresStage: string;
   kitchenStationId: string;
+  /** 显式配置时所有餐费落到入口统一现金台；旧配置省略时仍按桌出币。 */
+  cashStationId?: string;
   tomatoFieldId: string;
   eggStationIds: string[];
   product: string;
@@ -36,6 +38,11 @@ export interface RestaurantDefinition {
   spawnSeconds?: number;
   maxCustomers?: number;
   mealPrice?: number;
+  /** 堂食顾客实际到入口后才抽取一次逃单，外带顾客不参与。 */
+  escapeChance?: number;
+  escapeSpeedMultiplier?: number;
+  /** 玩家垃圾桶输入区由作者逐点保存，丢弃站位和桶内落点各自独立。 */
+  trashBin?: { point: Point; area: Point[]; dropPoint: Point };
 }
 
 /** 一桌一次只容纳一个订单，垃圾和清理进度始终与现金独立保存。 */
@@ -58,6 +65,10 @@ export interface RestaurantState {
   firstCooked: boolean;
   firstSupplied: boolean;
   firstCleaned: boolean;
+  /** 逃单保留未付账目，角色离场或读档也不能把这笔收入补发给玩家。 */
+  unpaidLedger?: Array<{ customerId: string; amount: number; time: number }>;
+  escapedCount?: number;
+  takeawayServed?: number;
 }
 
 /** 拒绝无效时长和重复桌号，避免存档恢复后重复预约或加工时序失去边界。 */
@@ -100,10 +111,46 @@ export function validateRestaurantDefinition(definition: RestaurantDefinition): 
   )
     throw new Error('餐馆餐桌标识不可为空或重复');
 
+  if (
+    definition.cashStationId !== undefined &&
+    (typeof definition.cashStationId !== 'string' ||
+      !definition.cashStationId.trim() ||
+      definition.tables.some(
+        /** 统一现金台必须是独立设施，不能复用餐桌状态或普通货架身份。 */
+        (table) => table.stationId === definition.cashStationId,
+      ))
+  )
+    throw new Error('餐馆统一现金台必须使用独立且非空的设施标识');
+
+  if (
+    definition.escapeChance !== undefined &&
+    (!Number.isFinite(definition.escapeChance) ||
+      definition.escapeChance < 0 ||
+      definition.escapeChance > 1)
+  )
+    throw new Error('餐馆 escapeChance 必须为零到一之间的有限概率');
+
+  if (
+    definition.escapeSpeedMultiplier !== undefined &&
+    (!Number.isFinite(definition.escapeSpeedMultiplier) || definition.escapeSpeedMultiplier <= 0)
+  )
+    throw new Error('餐馆 escapeSpeedMultiplier 必须为有限正数');
+
+  if (
+    definition.trashBin &&
+    (definition.trashBin.area.length < 3 ||
+      !definition.trashBin.point ||
+      !definition.trashBin.dropPoint)
+  )
+    throw new Error('餐馆垃圾桶必须有独立站位、落点和至少三个区域顶点');
+
   for (const point of [
     definition.spawnPoint,
     definition.exitPoint,
     ...definition.waitingPoints,
+    ...(definition.trashBin
+      ? [definition.trashBin.point, definition.trashBin.dropPoint, ...definition.trashBin.area]
+      : []),
     ...definition.tables.flatMap(
       /** 所有业务点都来自作者场景，非法坐标不可静默投影到地图外。 */
       (table) => [table.seatPoint, table.servicePoint, table.cleanPoint, table.cashPoint],
@@ -117,6 +164,7 @@ export function validateRestaurantDefinition(definition: RestaurantDefinition): 
 /** 复用玩家、员工、寻路、库存和落地金币，补齐堂食、清桌与三岗协作。 */
 export class RestaurantSystem {
   readonly game: SimulationContext;
+  private discardClock = 0;
 
   /** 持有同一经营上下文，避免另建背包、计时或钱币实现。 */
   constructor(game: SimulationContext) {
@@ -127,6 +175,7 @@ export class RestaurantSystem {
 
       const ids = [
         this.definition.kitchenStationId,
+        ...(this.definition.cashStationId ? [this.definition.cashStationId] : []),
         this.definition.tomatoFieldId,
         ...this.definition.eggStationIds,
         ...this.definition.tables.map(
@@ -176,8 +225,15 @@ export class RestaurantSystem {
         firstCooked: false,
         firstSupplied: false,
         firstCleaned: false,
+        unpaidLedger: [],
+        escapedCount: 0,
+        takeawayServed: 0,
       };
     }
+
+    this.game.state.restaurant.unpaidLedger ??= [];
+    this.game.state.restaurant.escapedCount ??= 0;
+    this.game.state.restaurant.takeawayServed ??= 0;
 
     return this.game.state.restaurant;
   }
@@ -245,7 +301,10 @@ export class RestaurantSystem {
 
     const chef = this.game.state.workers.find(
       /** 仅厨房厨师可以代替玩家工作，其他岗位经过不会自动开工。 */
-      (worker) => worker.role === 'chef' && distance(worker, point) <= 0.35,
+      (worker) =>
+        worker.role === 'chef' &&
+        !this.game.workerFatigueSystem?.isResting(worker) &&
+        distance(worker, point) <= 0.35,
     );
 
     const player = this.game.state.player;
@@ -289,6 +348,9 @@ export class RestaurantSystem {
     kitchen.progress = 0;
     this.state!.firstCooked = true;
     this.game.state.stats.produced++;
+
+    if (chef && operator.id === chef.id) this.game.workerFatigueSystem?.recordCycle(chef);
+
     this.game._emit('produced', '大餐完成', { product: definition.product, to: kitchen });
   }
 
@@ -397,7 +459,83 @@ export class RestaurantSystem {
     this.game._emit('restaurant-arrival', '顾客来到餐馆', { customerId: customer.id });
   }
 
-  /** 顾客入座、吃饭和离场共用既有寻路，吃完后只生成一次桌旁收益。 */
+  /** 堂食只在真实放币点抽取一次逃单，外带固定低价付款；未付账目与离场速度均可存档。 */
+  private decideEscape(customer: Customer, amount: number): boolean {
+    if (customer.restaurantTakeaway) {
+      customer.restaurantEscapeDecided = true;
+
+      return false;
+    }
+
+    if (!customer.restaurantEscapeDecided) {
+      customer.restaurantEscapeDecided = true;
+      const chance = this.definition!.escapeChance ?? 0.15;
+
+      customer.restaurantEscaped = chance > 0 && this.game._random() < chance;
+    }
+
+    if (!customer.restaurantEscaped) return false;
+
+    const state = this.state!;
+
+    if (
+      !state.unpaidLedger!.some(
+        /** 相同顾客的逃单只记一次，重新加载途中状态不能重复累计。 */
+        (entry) => entry.customerId === customer.id,
+      )
+    ) {
+      state.unpaidLedger!.push({ customerId: customer.id, amount, time: this.game.state.time });
+      state.escapedCount = (state.escapedCount || 0) + 1;
+
+      this.game._emit('restaurant-escaped', '顾客逃单，未支付餐费', {
+        customerId: customer.id,
+        amount,
+        from: customer,
+        to: this.definition!.exitPoint,
+      });
+    }
+
+    customer.restaurantBaseSpeed ??= customer.speed ?? this.game.config.customerSpeed ?? 9;
+    customer.speed = customer.restaurantBaseSpeed * (this.definition!.escapeSpeedMultiplier ?? 2.2);
+    customer.restaurantPaymentCreated = false;
+    customer.pendingRestaurantPayment = amount;
+    customer.phase = 'restaurant-exit';
+    customer.path = [];
+    customer.target = null;
+
+    return true;
+  }
+
+  /** 交币提交先保存幂等标志，再生成真实落地现金，不把尚未领取的金额写入钱包。 */
+  private depositPayment(customer: Customer, station: Station, amount: number): void {
+    if (customer.restaurantPaymentCreated) return;
+
+    customer.restaurantPaymentCreated = true;
+    customer.pendingRestaurantPayment = 0;
+    this.state!.served++;
+
+    if (customer.restaurantTakeaway)
+      this.state!.takeawayServed = (this.state!.takeawayServed || 0) + 1;
+
+    this.game.state.served++;
+    this.game.state.checkoutRevenue += amount;
+    this.game._spawnCash(amount, station);
+    customer.phase = 'restaurant-exit';
+    customer.path = [];
+    customer.target = null;
+
+    this.game._emit(
+      'restaurant-finished',
+      this.definition!.cashStationId ? '顾客在餐馆入口交付金币' : '顾客离桌，留下垃圾和金币',
+      {
+        tableId: customer.restaurantTableId,
+        customerId: customer.id,
+        amount,
+      },
+    );
+  }
+
+  /** 顾客吃完先释放脏桌，集中收币时须真实走到入口交币，之后才沿同门离场。 */
   private customers(dt: number): void {
     const definition = this.definition!;
     const state = this.state!;
@@ -438,6 +576,32 @@ export class RestaurantSystem {
         continue;
       }
 
+      if (customer.phase === 'restaurant-pay') {
+        if (customer.restaurantPaymentCreated) {
+          customer.phase = 'restaurant-exit';
+          customer.path = [];
+          customer.target = null;
+
+          continue;
+        }
+
+        const cashier = definition.cashStationId && this.game.station(definition.cashStationId);
+        const amount = customer.pendingRestaurantPayment;
+
+        // 缺少真实存放台或台仍锁定时保留待付金额，不吞钱，也不允许顾客直接离场。
+        if (!cashier?.active || !Number.isSafeInteger(amount) || amount! < 0) continue;
+
+        const deposit = cashier.customerSlots?.[0] || cashier.usePoint;
+
+        if (this.travel(customer, deposit, dt)) {
+          if (this.decideEscape(customer, amount!)) continue;
+
+          this.depositPayment(customer, cashier, amount!);
+        }
+
+        continue;
+      }
+
       const table = definition.tables.find(
         /** 顾客始终绑定已预约桌位，不在行走中改坐另一桌。 */ (entry) =>
           entry.id === customer.restaurantTableId,
@@ -470,22 +634,22 @@ export class RestaurantSystem {
           saved.timer = 0;
           saved.dirtyAt = this.game.state.time;
           saved.customerId = null;
-          customer.phase = 'restaurant-exit';
           customer.path = [];
           customer.target = null;
-          state.served++;
-          this.game.state.served++;
           const amount = definition.mealPrice ?? this.game.product(definition.product).price;
-          const station = this.game.station(table.stationId)!;
 
-          this.game.state.checkoutRevenue += amount;
-          this.game._spawnCash(amount, station);
+          customer.pendingRestaurantPayment = amount;
+          customer.restaurantPaymentCreated = false;
 
-          this.game._emit('restaurant-finished', '顾客离桌，留下垃圾和金币', {
-            tableId: table.id,
-            customerId: customer.id,
-            amount,
-          });
+          if (definition.cashStationId) {
+            customer.phase = 'restaurant-pay';
+
+            this.game._emit('restaurant-left-table', '顾客用餐结束，前往入口放置金币', {
+              tableId: table.id,
+              customerId: customer.id,
+              amount,
+            });
+          } else this.depositPayment(customer, this.game.station(table.stationId)!, amount);
         }
       }
     }
@@ -533,6 +697,8 @@ export class RestaurantSystem {
       to: table.servicePoint,
       tableId: table.id,
     });
+
+    if (actor.role === 'waiter') this.game.workerFatigueSystem?.recordCycle(actor);
 
     return true;
   }
@@ -582,7 +748,191 @@ export class RestaurantSystem {
       operatorId: actor.id,
     });
 
+    if (actor.role === 'waiter') this.game.workerFatigueSystem?.recordCycle(actor);
+
     return true;
+  }
+
+  /** 用真实库存和桌面服务区选择堂食订单，防止外带抢走已到桌边准备交付的餐。 */
+  private servingTable(player: Actor): RestaurantTableDefinition | undefined {
+    if (!player.inventory.includes(this.definition!.product)) return undefined;
+
+    return this.definition!.tables.find(
+      /** 只选择可接触且已入座等餐的一桌，不隔墙向桌子送餐。 */
+      (entry) =>
+        this.tableOpen(entry) &&
+        distance(player, entry.servicePoint) <= 1.8 &&
+        this.state!.tables.find(
+          /** 空桌、脏桌与仍在走到座位的顾客都不接受餐盘。 */ (saved) => saved.id === entry.id,
+        )?.phase === 'waiting' &&
+        this.game.playerInteractions.nativeContact(
+          player,
+          this.game.station(entry.stationId),
+          'service',
+        ) !== false,
+    );
+  }
+
+  /** 仅近身且无遮挡的真实等位顾客可接外带，按距离选择一个目标。 */
+  private takeawayCustomer(): Customer | undefined {
+    if (!this.active || !this.definition!.cashStationId || this.game.state.paused) return undefined;
+
+    const player = this.game.state.player;
+
+    if (!player.inventory.includes(this.definition!.product) || this.servingTable(player))
+      return undefined;
+
+    return this.game.state.customers
+      .filter(
+        /** 预约入桌、正在吃饭或已经接过外带的顾客都不再领取一份新餐。 */
+        (customer) =>
+          customer.restaurant &&
+          customer.phase === 'restaurant-wait' &&
+          distance(player, customer) <= 2.4 &&
+          this.game._clearLine(player, customer, 0.05),
+      )
+      .sort(
+        /** 同时靠近多人时优先最近的一位，交餐始终只扣一份真实餐盘。 */
+        (a, b) => distance(player, a) - distance(player, b),
+      )[0];
+  }
+
+  /** 供气泡读取同一个真实外带候选，界面无需复制距离、墙体和堂食优先逻辑。 */
+  getTakeawayOffer(): { customerId: string; amount: number } | null {
+    const customer = this.takeawayCustomer();
+
+    return customer
+      ? {
+          customerId: customer.id,
+          amount: Math.floor(
+            (this.definition!.mealPrice ?? this.game.product(this.definition!.product).price) / 3,
+          ),
+        }
+      : null;
+  }
+
+  /** 从玩家背包原子交出一份大餐，顾客带餐直接去入口付三分之一餐费。 */
+  private takeaway(customer: Customer): boolean {
+    const definition = this.definition!;
+    const player = this.game.state.player;
+
+    if (!this.game.playerInteractions.takeInventory(player, definition.product)) return false;
+
+    const amount = Math.floor(
+      (definition.mealPrice ?? this.game.product(definition.product).price) / 3,
+    );
+
+    customer.restaurantTakeaway = true;
+    customer.restaurantEscapeDecided = true;
+    customer.restaurantEscaped = false;
+    customer.restaurantPaymentCreated = false;
+    customer.pendingRestaurantPayment = amount;
+    customer.basket = [definition.product];
+    customer.phase = definition.cashStationId ? 'restaurant-pay' : 'restaurant-exit';
+    customer.path = [];
+    customer.target = null;
+
+    // 旧逐桌配置没有统一放币处时不开放这项功能，正式第二章总有独立入口现金台。
+    this.game._emit('restaurant-takeaway', '等位顾客接过外带大餐', {
+      customerId: customer.id,
+      amount,
+      product: definition.product,
+      from: player,
+      to: customer,
+    });
+
+    return true;
+  }
+
+  /** 以作者多边形精确判定丢弃输入区，包含边界但不额外扩大到桶后方或隔墙。 */
+  private insideTrash(point: Point): boolean {
+    const bin = this.definition!.trashBin;
+
+    if (!bin) return false;
+
+    let inside = false;
+
+    for (let index = 0; index < bin.area.length; index++) {
+      const a = bin.area[index];
+      const b = bin.area[(index + 1) % bin.area.length];
+      const dx = b.x - a.x;
+      const dz = b.z - a.z;
+      const length = dx * dx + dz * dz;
+
+      const along = length
+        ? Math.max(0, Math.min(1, ((point.x - a.x) * dx + (point.z - a.z) * dz) / length))
+        : 0;
+
+      if ((point.x - a.x - along * dx) ** 2 + (point.z - a.z - along * dz) ** 2 <= 1e-12) {
+        inside = true;
+        break;
+      }
+
+      if (a.z > point.z !== b.z > point.z && point.x < a.x + ((point.z - a.z) * dx) / dz)
+        inside = !inside;
+    }
+
+    return inside && this.game._clearLine(point, bin.point, 0.05);
+  }
+
+  /** 垃圾桶只逐件清理玩家非货币商品，钱包和地上金币始终由现金系统独立保存。 */
+  private discard(dt: number): boolean {
+    const bin = this.definition!.trashBin;
+    const player = this.game.state.player;
+
+    if (!bin || !this.insideTrash(player)) {
+      this.discardClock = 0;
+
+      return false;
+    }
+
+    this.discardClock += dt;
+
+    let index = -1;
+
+    // 从背包末尾逐件投弃，兼容旧货币标识和显式货币元数据，避免把金币误当普通货物。
+    for (let position = player.inventory.length - 1; position >= 0; position--) {
+      const product = player.inventory[position];
+
+      if (
+        ['coin', 'coins', 'cash', 'money', 'gold'].includes(product.toLowerCase()) ||
+        this.game.products[product]?.isCurrency === true ||
+        this.game.products[product]?.currency === true
+      )
+        continue;
+
+      index = position;
+      break;
+    }
+
+    if (index < 0) this.discardClock = 0;
+    else if (this.discardClock + 1e-8 >= 0.2) {
+      this.discardClock = Math.max(0, this.discardClock - 0.2);
+      const [product] = player.inventory.splice(index, 1);
+
+      this.game._emit('restaurant-discard', '物品丢入垃圾桶，金币保留', {
+        product,
+        amount: 1,
+        from: player,
+        to: bin.dropPoint,
+      });
+    }
+
+    this.game.interaction = {
+      kind: 'restaurant-discard',
+      name: '丢弃物品（保留金币）',
+      description: '每0.2秒丢弃一件背包物品，金币不会丢弃',
+      progress: Math.min(1, this.discardClock / 0.2),
+      blocked: index < 0,
+      ...bin.point,
+    };
+
+    return true;
+  }
+
+  /** 重开或读档时只清理瞬时丢弃计时，不改变已经提交的实物和账目。 */
+  resetInteraction(): void {
+    this.discardClock = 0;
   }
 
   /** 玩家餐桌和厨位操作先于通用拾取，避免清理腾位后顺手拿走厨房成品。 */
@@ -592,17 +942,24 @@ export class RestaurantSystem {
     const player = this.game.state.player;
     const definition = this.definition!;
 
-    const serving = player.inventory.includes(definition.product)
-      ? definition.tables.find(
-          /** 先送达仍在等餐的桌位，不把手持餐盘放到空桌或垃圾上。 */
-          (entry) =>
-            this.tableOpen(entry) &&
-            distance(player, entry.servicePoint) <= 1.8 &&
-            this.state!.tables.find(
-              /** 只有真实待餐桌可以消费一份大餐。 */ (saved) => saved.id === entry.id,
-            )?.phase === 'waiting',
-        )
-      : undefined;
+    if (this.discard(dt)) return true;
+
+    const serving = this.servingTable(player);
+    const takeaway = !serving && definition.cashStationId ? this.takeawayCustomer() : undefined;
+
+    if (takeaway && this.takeaway(takeaway)) {
+      this.game.interaction = {
+        kind: 'restaurant-takeaway',
+        name: '交付外带',
+        description: `等位顾客带走一份大餐，支付${takeaway.pendingRestaurantPayment}金币`,
+        progress: 1,
+        blocked: false,
+        x: takeaway.x,
+        z: takeaway.z,
+      };
+
+      return true;
+    }
 
     const table =
       serving ||
@@ -875,6 +1232,25 @@ export class RestaurantSystem {
   private porter(worker: Worker, dt: number): void {
     const definition = this.definition!;
     const kitchen = this.game.station(definition.kitchenStationId);
+    const mowing = this.game.playerInteractions.mowing;
+
+    if (worker.mowing) {
+      mowing.update(
+        worker,
+        /** 每帧先完成已有挥刀；旧档出田后立即取消，已命中标志防止重复采收。 */
+        (station: Station) =>
+          this.game.playerInteractions.nativeContact(worker, station, 'output') !== false,
+      );
+
+      if (worker.mowing) {
+        worker.working = true;
+        worker.moving = false;
+        worker.path = [];
+        worker.target = null;
+
+        return;
+      }
+    }
 
     if (!kitchen?.active) return;
 
@@ -926,6 +1302,14 @@ export class RestaurantSystem {
       worker.clock = 0;
       this.game._act(worker, { s: kitchen, kind: 'input', product: carried });
 
+      if (
+        !worker.inventory.some(
+          /** 一批真实原料全部送完才记一次循环，不按单件或空跑计疲劳。 */
+          (product) => !!kitchen.recipe?.[product],
+        )
+      )
+        this.game.workerFatigueSystem?.recordCycle(worker);
+
       return;
     }
 
@@ -959,8 +1343,6 @@ export class RestaurantSystem {
     if (!source) return;
 
     if (source.mowToInventory) {
-      const mowing = this.game.playerInteractions.mowing;
-
       const patch = (source.cropPatches || [])
         .filter(
           /** 导航先找全田已成熟片，不能只查挥割距离内的片导致远处员工原地等待。 */
@@ -970,18 +1352,6 @@ export class RestaurantSystem {
           /** 选最近成熟片作为真实行走目标，抵达后再由挥割系统锁定命中片。 */
           (a, b) => distance(worker, a) - distance(worker, b),
         )[0];
-
-      mowing.update(
-        worker,
-        /** 农工的挥割命中仍需接触原生田块范围。 */ (station: Station) =>
-          this.game.playerInteractions.nativeContact(worker, station, 'output') !== false,
-      );
-
-      if (worker.inventory.length || worker.mowing) {
-        worker.working = !!worker.mowing;
-
-        return;
-      }
 
       if (!patch) return;
 
@@ -1020,6 +1390,8 @@ export class RestaurantSystem {
 
     worker.moving = false;
     worker.working = false;
+
+    if (this.game.workerFatigueSystem?.isResting(worker)) return true;
 
     if (worker.role === 'chef') {
       const kitchen = this.game.station(this.definition.kitchenStationId);

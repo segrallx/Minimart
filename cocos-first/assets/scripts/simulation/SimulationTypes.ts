@@ -52,6 +52,15 @@ export interface Customer extends Point {
   /** 有分区客流时固定出生客群，后续跨区采购不改变收银归属。 */
   customerGroupId?: string;
   cashierStationId?: string;
+  /** 吃完但尚未到入口存放台时的真实待付金额，随顾客一起存档。 */
+  pendingRestaurantPayment?: number;
+  /** 交币前先提交幂等标志，恢复途中或离店状态时不能重复发钱。 */
+  restaurantPaymentCreated?: boolean;
+  /** 外带保留真实餐盘并使用三分之一餐费，不入座也不参与堂食逃单。 */
+  restaurantTakeaway?: boolean;
+  restaurantEscapeDecided?: boolean;
+  /** 逃单角色保留未付款标志与金额，离场后由餐馆未付账簿接续记录。 */
+  restaurantEscaped?: boolean;
   mixedShopping?: boolean;
   yaw: number;
   phase: string;

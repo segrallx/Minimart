@@ -15,9 +15,9 @@
       "z": 12
     },
     "missingMeshes": 0,
-    "outputSlots": 6,
-    "persistentRenderers": 352,
-    "references": 96,
+    "outputSlots": 4,
+    "persistentRenderers": 437,
+    "references": 105,
     "spawnPoint": {
       "x": -83,
       "y": 0,
@@ -25,66 +25,76 @@
     },
     "tables": 4,
     "tomatoPatches": 25,
-    "validReferences": 96
+    "validReferences": 105
   },
   "feedCovers": {
-    "addedCollision": false,
-    "covers": [
-      {
-        "center": {
-          "x": -47.22141091629842,
-          "y": 0.4915000000000001,
-          "z": -19.046372933499335
-        },
-        "localFeedRange": {
-          "maxX": 3.675285,
-          "maxZ": -1.2,
-          "minX": -3.622839,
-          "minZ": -7.061615
-        },
-        "sourcePath": "/PROGRESS MANAGER/Animal_Chicken/chicken_Nest",
-        "stationId": "video-coop-1"
-      },
-      {
-        "center": {
-          "x": -58.22141091629842,
-          "y": 0.4915000000000001,
-          "z": -19.046372933499335
-        },
-        "localFeedRange": {
-          "maxX": 3.675285,
-          "maxZ": -1.2,
-          "minX": -3.622839,
-          "minZ": -7.061615
-        },
-        "sourcePath": "/PROGRESS MANAGER/Animal_Chicken/chicken_Nest",
-        "stationId": "video-coop-2"
-      },
-      {
-        "center": {
-          "x": -36.22141091629842,
-          "y": 0.4915000000000001,
-          "z": -19.046372933499335
-        },
-        "localFeedRange": {
-          "maxX": 3.675285,
-          "maxZ": -1.2,
-          "minX": -3.622839,
-          "minZ": -7.061615
-        },
-        "sourcePath": "/PROGRESS MANAGER/Animal_Chicken/chicken_Nest",
-        "stationId": "video-coop-3"
-      }
-    ],
-    "inputEnabled": false,
-    "preserveOverlappingNest": true
+    "preserved": true
   },
   "visualPolish": {
-    "fruits": 75,
-    "kitchenTop": 2.5,
-    "originalProduct": "mm/products.json:tomato",
-    "planeLayoutUnchanged": true,
-    "stockBase": 2.6
+    "preserved": true
+  },
+  "layoutUpgrade": {
+    "preserved": true
+  },
+  "trashBin": {
+    "native": true,
+    "preserved": true
+  },
+  "costs": {
+    "costs": [
+      {
+        "cost": 80,
+        "id": "build-video-tomato-field"
+      },
+      {
+        "cost": 100,
+        "id": "build-video-coop-1"
+      },
+      {
+        "cost": 120,
+        "id": "build-video-kitchen"
+      },
+      {
+        "cost": 140,
+        "id": "build-video-table-1"
+      },
+      {
+        "cost": 160,
+        "id": "build-video-table-2"
+      },
+      {
+        "cost": 200,
+        "id": "build-video-table-3"
+      },
+      {
+        "cost": 220,
+        "id": "build-video-table-4"
+      },
+      {
+        "cost": 180,
+        "id": "build-video-coop-2"
+      },
+      {
+        "cost": 240,
+        "id": "build-video-coop-3"
+      },
+      {
+        "cost": 160,
+        "id": "restaurant-chef"
+      },
+      {
+        "cost": 180,
+        "id": "restaurant-porter"
+      },
+      {
+        "cost": 200,
+        "id": "restaurant-waiter"
+      }
+    ],
+    "runtimeSaveModified": false
+  },
+  "interactionCues": {
+    "preserved": true
   },
   "dirty": {
     "isDirty": false

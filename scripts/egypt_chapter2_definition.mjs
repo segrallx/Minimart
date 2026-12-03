@@ -2,6 +2,7 @@
 export function appendRestaurantDefinition(definition) {
   const tomatoId = 'video-tomato-field';
   const kitchenId = 'video-kitchen';
+  const cashId = 'video-restaurant-cash';
   const coopIds = ['video-coop-1', 'video-coop-2', 'video-coop-3'];
   const dataset = definition.datasetRoot;
 
@@ -125,8 +126,8 @@ export function appendRestaurantDefinition(definition) {
 
   const ingredientSlots = Object.fromEntries(
     [
-      ['tomato', -52],
-      ['egg', -44],
+      ['tomato', -51],
+      ['egg', -45],
     ].map(
       /** 两种原料分别占独立槽组，不能混成同一堆。 */ ([product, x]) => [
         product,
@@ -145,43 +146,50 @@ export function appendRestaurantDefinition(definition) {
   );
 
   const kitchen = station(kitchenId, '大餐加工桌', 'machine', 'meal', -48, 12, {
-    width: 12,
-    depth: 5,
-    capacity: 6,
+    width: 8.4,
+    depth: 3.5,
+    capacity: 4,
     recipe: { tomato: 1, egg: 1 },
     inputs: { tomato: 0, egg: 0 },
     inputCapacity: 24,
-    duration: 4,
+    duration: 12,
     usePoint: { x: -48, y: 0, z: 16 },
     staffPoint: { x: -48, y: 0, z: 16 },
-    inputPoint: { x: -56.5, y: 0, z: 12 },
+    inputPoint: { x: -54.5, y: 0, z: 12 },
     outputPoint: { x: -48, y: 0, z: 7 },
     restaurantInputPoints: {
-      tomato: { x: -56.5, y: 0, z: 12 },
-      egg: { x: -39.5, y: 0, z: 12 },
+      tomato: { x: -54.5, y: 0, z: 12 },
+      egg: { x: -41.5, y: 0, z: 12 },
     },
     restaurantInputSlots: ingredientSlots,
     outputSlots: Array.from(
-      { length: 6 },
-      /** 完成大餐独立摆在朝向餐区的出餐侧。 */ (_, index) =>
-        slot('meal-output-' + index, -49.3 + (index % 3) * 1.3, 2.6, 9.4 + Math.floor(index / 3)),
+      { length: 4 },
+      /** 四份大餐按两行两列摆放，取餐面与原料木箱保持分离。 */ (_, index) =>
+        slot(
+          'meal-output-' + index,
+          -48.7 + (index % 2) * 1.4,
+          2.6,
+          10.9 + Math.floor(index / 2) * 1.4,
+        ),
     ),
-    navigationObstacles: [{ id: 'restaurant-kitchen-body', x1: -54, x2: -42, z1: 9.5, z2: 14.5 }],
+    navigationObstacles: [
+      { id: 'restaurant-kitchen-body', x1: -52.2, x2: -43.8, z1: 10.25, z2: 13.75 },
+    ],
     navigationAccessPoints: [
       { x: -48, z: 16 },
-      { x: -56.5, z: 12 },
-      { x: -39.5, z: 12 },
+      { x: -54.5, z: 12 },
+      { x: -41.5, z: 12 },
       { x: -48, z: 7 },
     ],
   });
 
   const tables = [
-    { x: -29, z: 27 },
-    { x: -20, z: 27 },
-    { x: -29, z: 18 },
-    { x: -20, z: 18 },
+    { x: -31, z: 31 },
+    { x: -16, z: 31 },
+    { x: -31, z: 15 },
+    { x: -16, z: 15 },
   ].map(
-    /** 四桌分别保存送餐、清理、入座与走廊侧领币点。 */ (point, index) => ({
+    /** 四桌扩大横纵间距，旧桌边现金锚点保留兼容，实际收益统一送到入口存台。 */ (point, index) => ({
       id: 'table' + (index + 1),
       stationId: 'video-table-' + (index + 1),
       seatPoint: { x: point.x - 4.5, y: 0, z: point.z },
@@ -225,13 +233,41 @@ export function appendRestaurantDefinition(definition) {
       }),
   );
 
-  appendById('stations', [tomato, ...coops, kitchen, ...tableStations]);
+  const entranceCash = station(cashId, '餐馆入口金币存放处', 'cashier', null, -70, 9, {
+    capacity: 0,
+    width: 3.5,
+    depth: 3,
+    queue: [],
+    queueSlots: [],
+    usePoint: { x: -66.5, y: 0, z: 9 },
+    cashPoint: { x: -70, y: 1.6, z: 9 },
+    cashApproachPoint: { x: -66.5, y: 0, z: 9 },
+    customerPoint: { x: -70, y: 0, z: 5.5 },
+    customerSlots: [{ x: -70, y: 0, z: 5.5 }],
+    cashStackStep: { x: 0, y: 0.18, z: 0 },
+    cashOutputSlots: Array.from(
+      { length: 12 },
+      /** 每桌收益统一保留在入口真实台面，领币区域位于台侧通道，不挤入桌面。 */ (_, index) =>
+        slot(
+          'restaurant-entrance-cash-' + index,
+          -70.9 + (index % 3) * 0.9,
+          1.6 + Math.floor(index / 6) * 0.18,
+          8.55 + (Math.floor(index / 3) % 2) * 0.9,
+        ),
+    ),
+    navigationObstacles: [
+      { id: 'restaurant-entrance-cash-body', x1: -71.75, x2: -68.25, z1: 7.5, z2: 10.5 },
+    ],
+    navigationAccessPoints: [{ x: -66.5, z: 9 }],
+  });
+
+  appendById('stations', [tomato, ...coops, kitchen, ...tableStations, entranceCash]);
 
   const stages = [
     {
       id: 'build-video-tomato-field',
       name: '开垦番茄田',
-      cost: 40,
+      cost: 80,
       x: 0,
       z: -9,
       stations: [tomatoId],
@@ -240,7 +276,7 @@ export function appendRestaurantDefinition(definition) {
     {
       id: 'build-video-coop-1',
       name: '鸡窝一',
-      cost: 40,
+      cost: 100,
       x: -53,
       z: -11,
       stations: [coopIds[0]],
@@ -249,7 +285,7 @@ export function appendRestaurantDefinition(definition) {
     {
       id: 'build-video-kitchen',
       name: '大餐加工桌',
-      cost: 60,
+      cost: 120,
       x: -48,
       z: 6,
       stations: [kitchenId],
@@ -259,17 +295,17 @@ export function appendRestaurantDefinition(definition) {
       /** 主餐桌串行开放，每桌只引用必要的直接前置。 */ (table, index) => ({
         id: 'build-video-table-' + (index + 1),
         name: '餐桌' + (index + 1),
-        cost: 40,
+        cost: [140, 160, 200, 220][index],
         x: table.x,
         z: table.z - 3.5,
-        stations: [table.stationId],
+        stations: index === 0 ? [table.stationId, cashId] : [table.stationId],
         requires: [index ? 'build-video-table-' + index : 'build-video-kitchen'],
       }),
     ),
     {
       id: 'build-video-coop-2',
       name: '鸡窝二',
-      cost: 80,
+      cost: 180,
       x: -64,
       z: -11,
       stations: [coopIds[1]],
@@ -278,7 +314,7 @@ export function appendRestaurantDefinition(definition) {
     {
       id: 'build-video-coop-3',
       name: '鸡窝三',
-      cost: 120,
+      cost: 240,
       x: -42,
       z: -11,
       stations: [coopIds[2]],
@@ -293,7 +329,7 @@ export function appendRestaurantDefinition(definition) {
       id: 'restaurant-chef',
       name: '厨师',
       role: 'chef',
-      cost: 60,
+      cost: 160,
       x: -58,
       z: 22,
       spawnPoint: { x: -59, z: 19 },
@@ -306,7 +342,7 @@ export function appendRestaurantDefinition(definition) {
       id: 'restaurant-porter',
       name: '原料搬运工',
       role: 'porter',
-      cost: 80,
+      cost: 180,
       x: -36,
       z: -7,
       spawnPoint: { x: -36, z: -3 },
@@ -320,10 +356,10 @@ export function appendRestaurantDefinition(definition) {
       id: 'restaurant-waiter',
       name: '服务员',
       role: 'waiter',
-      cost: 100,
-      x: -12,
-      z: 10,
-      spawnPoint: { x: -12, z: 6 },
+      cost: 200,
+      x: -20,
+      z: 5,
+      spawnPoint: { x: -22, z: 3 },
       requires: ['build-video-table-1'],
       visualRole: 'worker3',
       sourceStations: [kitchenId],
@@ -341,15 +377,15 @@ export function appendRestaurantDefinition(definition) {
 
   definition.interactionAreas ||= {};
 
-  for (const item of [tomato, ...coops, kitchen, ...tableStations]) {
+  for (const item of [tomato, ...coops, kitchen, ...tableStations, entranceCash]) {
     const output = item.outputPoint || item.usePoint;
 
     definition.interactionAreas[item.id] = {
       input:
         item.id === kitchenId
           ? [
-              area('kitchen-tomato', 'tomato', kitchen.restaurantInputPoints.tomato),
-              area('kitchen-egg', 'egg', kitchen.restaurantInputPoints.egg),
+              area('kitchen-tomato', 'tomato', kitchen.restaurantInputPoints.tomato, 3, 3),
+              area('kitchen-egg', 'egg', kitchen.restaurantInputPoints.egg, 3, 3),
             ]
           : [],
       output:
@@ -359,8 +395,8 @@ export function appendRestaurantDefinition(definition) {
                 item.id + '-output',
                 item.product,
                 output,
-                item.id === tomatoId ? 25 : 4,
-                item.id === tomatoId ? 25 : 4,
+                item.id === tomatoId ? 25 : item.id === kitchenId ? 3 : 4,
+                item.id === tomatoId ? 25 : item.id === kitchenId ? 3 : 4,
               ),
             ]
           : [],
@@ -370,7 +406,14 @@ export function appendRestaurantDefinition(definition) {
           : item.id.startsWith('video-table-')
             ? [area(item.id + '-service', 'meal', item.usePoint)]
             : [],
-      cash: item.cashPoint ? [area(item.id + '-cash', 'cash', item.cashPoint, 3, 3)] : [],
+      cash:
+        item.id === cashId
+          ? [area(item.id + '-cash', 'cash', item.cashApproachPoint, 4, 4)]
+          : item.id.startsWith('video-table-')
+            ? []
+            : item.cashPoint
+              ? [area(item.id + '-cash', 'cash', item.cashPoint, 3, 3)]
+              : [],
       root: { x: item.x, y: 0, z: item.z },
       dataset,
     };
@@ -379,6 +422,7 @@ export function appendRestaurantDefinition(definition) {
   definition.restaurant = {
     requiresStage: 'video-expansion',
     kitchenStationId: kitchenId,
+    cashStationId: cashId,
     tomatoFieldId: tomatoId,
     eggStationIds: coopIds,
     product: 'meal',
@@ -400,13 +444,25 @@ export function appendRestaurantDefinition(definition) {
         cashPoint,
       }),
     ),
-    cookSeconds: 4,
+    cookSeconds: 12,
     eatSeconds: 8,
     cleanSeconds: 2,
     waitSeconds: 20,
     spawnSeconds: 5,
     maxCustomers: 7,
     mealPrice: 20,
+    escapeChance: 0.15,
+    escapeSpeedMultiplier: 2.2,
+    trashBin: {
+      point: { x: -65.5, y: 0, z: 30 },
+      area: [
+        { x: -67, y: 0, z: 28.5 },
+        { x: -64, y: 0, z: 28.5 },
+        { x: -64, y: 0, z: 31.5 },
+        { x: -67, y: 0, z: 31.5 },
+      ],
+      dropPoint: { x: -69, y: 2.4, z: 30 },
+    },
   };
 
   definition.navigation.bounds.minX = Math.min(definition.navigation.bounds.minX, -85);

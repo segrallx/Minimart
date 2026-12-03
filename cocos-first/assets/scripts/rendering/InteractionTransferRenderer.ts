@@ -32,7 +32,7 @@ interface Pose {
   scale: number[];
 }
 interface Destination {
-  kind: 'actor' | 'stock' | 'cash' | 'pad';
+  kind: 'actor' | 'stock' | 'cash' | 'pad' | 'discard';
   id: string;
   index: number;
   stockKey?: string;
@@ -118,18 +118,24 @@ export class InteractionTransferRenderer {
         'initial-cash-collected',
         'coin-collected',
         'expansion-payment',
+        'restaurant-discard',
+        'restaurant-takeaway',
       ].includes(event.type)
     )
       return;
 
     const kind: InteractionTransferKind =
-      event.type === 'expansion-payment'
-        ? 'payment'
-        : event.type.endsWith('cash-collected') || event.type === 'coin-collected'
-          ? 'cash'
-          : event.type === 'mow-transfer'
-            ? 'input'
-            : event.type;
+      event.type === 'restaurant-discard'
+        ? 'discard'
+        : event.type === 'restaurant-takeaway'
+          ? 'pickup'
+          : event.type === 'expansion-payment'
+            ? 'payment'
+            : event.type.endsWith('cash-collected') || event.type === 'coin-collected'
+              ? 'cash'
+              : event.type === 'mow-transfer'
+                ? 'input'
+                : event.type;
 
     const startedAt = Number.isFinite(event.time) ? event.time : this.lastTime;
     const videoCurrency = usesVideoPresentation(this.assets.datasetRoot);
@@ -141,7 +147,80 @@ export class InteractionTransferRenderer {
     let rotateDuration: number = INTERACTION_TIMING.pickup;
     let duration: number = INTERACTION_TIMING.pickupVisual;
 
-    if (event.type === 'mow-transfer') {
+    if (event.type === 'restaurant-discard' || event.type === 'restaurant-takeaway') {
+      if (!event.from?.id || !event.to || !product || ['cash', 'coin', 'gold'].includes(product))
+        return;
+
+      const actor = this.actors.actors.get(String(event.from.id));
+      const children = liveChildren(actor?.carry);
+
+      const candidates = children.filter(
+        /** 同帧逐件交付或丢弃时，各次事件必须使用尚未消费的真实持物外观。 */
+        (node) => node.name === product && !this.usedSources.has(node),
+      );
+
+      const source = candidates[candidates.length - 1];
+      const sourceIndex = event.from.inventory?.length || 0;
+      const snapshot = this.actorSnapshot(event.from);
+
+      from = valid(source) ? this.nodePose(source) : this.actorPose(snapshot, sourceIndex, product);
+
+      if (valid(source)) this.usedSources.add(source);
+
+      if (kind === 'discard') {
+        if (!Number.isFinite(event.to.x) || !Number.isFinite(event.to.z)) return;
+
+        destination = {
+          kind: 'discard',
+          id: 'restaurant-trash-bin',
+          index: 0,
+          fallback: {
+            position: [event.to.x, event.to.y || 0, -event.to.z],
+            rotation: from.rotation.clone(),
+            scale: [0.08, 0.08, 0.08],
+          },
+        };
+
+        moveDuration = rotateDuration = duration = INTERACTION_TIMING.discard;
+        jumpVector = [0, 0.65, 0];
+      } else {
+        if (!event.to.id) return;
+
+        const target = this.actorSnapshot(event.to);
+        const index = Math.max(0, (event.to.basket || event.to.inventory || []).length - 1);
+
+        destination = {
+          kind: 'actor',
+          id: String(event.to.id),
+          index,
+          product,
+          snapshot: target,
+          fallback: this.actorPose(target, index, product),
+        };
+
+        jumpVector = [0, 0.45, 0];
+      }
+
+      const consumed = this.consumeIncoming(
+        String(event.from.id),
+        null,
+        product,
+        startedAt,
+        from,
+        true,
+      );
+
+      const removedIndex = consumed ?? (source ? children.indexOf(source) : sourceIndex);
+
+      for (const transfer of this.transfers) {
+        if (
+          transfer.destination.kind === 'actor' &&
+          transfer.destination.id === String(event.from.id) &&
+          transfer.destination.index > removedIndex
+        )
+          transfer.destination.index--;
+      }
+    } else if (event.type === 'mow-transfer') {
       if (!event.from?.id || !event.to?.id || !product) return;
 
       from = this.stationPose(event.from, product, Math.max(0, event.from.stock || 0), false);
@@ -621,7 +700,11 @@ export class InteractionTransferRenderer {
           };
     }
 
-    if (destination.kind === 'cash' || destination.kind === 'pad') {
+    if (
+      destination.kind === 'cash' ||
+      destination.kind === 'pad' ||
+      destination.kind === 'discard'
+    ) {
       return { pose: destination.fallback };
     }
 
@@ -713,12 +796,18 @@ export class InteractionTransferRenderer {
   private retire(transfer: InteractionTransfer): void {
     if (valid(transfer.node)) {
       transfer.node.active = false;
-      let pool = this.pools.get(transfer.product);
 
-      if (!pool) this.pools.set(transfer.product, (pool = []));
+      if (transfer.kind === 'discard') {
+        this.ownedNodes.delete(transfer.node);
+        transfer.node.destroy();
+      } else {
+        let pool = this.pools.get(transfer.product);
 
-      if (pool.length < MAX_TRANSFERS) pool.push(transfer.node);
-      else transfer.node.destroy();
+        if (!pool) this.pools.set(transfer.product, (pool = []));
+
+        if (pool.length < MAX_TRANSFERS) pool.push(transfer.node);
+        else transfer.node.destroy();
+      }
     }
 
     transfer.node = null;

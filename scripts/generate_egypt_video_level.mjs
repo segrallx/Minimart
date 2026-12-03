@@ -234,8 +234,9 @@ supply.name = '祭台布卷供应';
 supply.capacity = 9999;
 supply.stock = 0;
 supply.platformHeight = 2.5;
-supply.usePoint = { x: 40, y: 2.5, z: 14.5 + serviceShiftZ };
-supply.inputPoint = { ...supply.usePoint };
+supply.usePoint = { x: 39.094, y: 0, z: 11.977 };
+// 放布区按用户红框移到台阶左下地面，台上长桌与库存槽保持原位。
+supply.inputPoint = { x: 39.094, y: 0, z: 11.977 };
 
 supply.navigationObstacles = [
   { id: 'video-supply', x1: 37.9, x2: 42.1, z1: 16.4 + serviceShiftZ, z2: 23.6 + serviceShiftZ },
@@ -246,7 +247,12 @@ supply.shelfServiceEdge = [
   { x: 42.1, z: 16.4 + serviceShiftZ },
 ];
 
-interactions.u11.input = [area('supply-input', 'cloth', 40, 14.5 + serviceShiftZ, 4, 3)];
+interactions.u11.input = [
+  {
+    ...area('altar-cloth-ground', 'cloth', 39.094, 11.977, 4, 4),
+    contactHeight: 0,
+  },
+];
 
 // 纱布按低长桌上的两列三行逐层堆起，槽位随作者节点保存，不再使用高立式货架槽。
 slots.u11.inputSlots = Array.from(
@@ -458,6 +464,13 @@ const definition = {
     product: 'cloth',
     materialPerService: 1,
     cashCapacity: 300,
+    bodySupply: { capacity: 3, initial: 2 },
+    bodyDeliveryRoute: [
+      { x: 16, y: 0, z: 47 },
+      { x: 16, y: 0, z: 42 },
+      { x: 25, y: 0, z: 34 + serviceShiftZ },
+      { x: 52, y: 1, z: 34 + serviceShiftZ },
+    ],
     reward: 20,
     firstReward: 20,
     firstWrapSeconds: 1.2,

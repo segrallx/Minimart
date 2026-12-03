@@ -249,6 +249,27 @@ try {
 
       return {
         surfaces: g.levelDefinition.walkableSurfaces,
+        groundSupply: {
+          point: supply.inputPoint,
+          height: g.groundSurfaces.heightAt(supply.inputPoint),
+          walkable: g.isWalkable(supply.inputPoint.x, supply.inputPoint.z),
+          aboveContact: g.playerInteractions.nativeContact(
+            { ...supply.inputPoint, y: 2.5 },
+            supply,
+            'input',
+          ),
+          previousContact: g.playerInteractions.nativeContact(
+            { x: 40, y: 2.5, z: 19.5 },
+            supply,
+            'input',
+          ),
+          slotMinY: Math.min(
+            ...supply.inputSlots.map(
+              /** 工作点下移不搬动台上真实库存槽，飞行终点仍在低长桌。 */
+              (slot) => slot.y,
+            ),
+          ),
+        },
         groundCash: {
           point: altar.cashApproachPoint,
           areas: g.levelDefinition.interactionAreas[altar.id].cash,
@@ -299,7 +320,22 @@ try {
   );
 
   for (const probe of report.ground.underPlatform)
-    assert.equal(probe.contact, false, '台下禁止' + probe.name + '交互');
+    assert.equal(
+      probe.contact,
+      probe.name === 'supply',
+      probe.name === 'supply'
+        ? '用户指定台阶下真实放布区允许地面交互'
+        : '台下禁止' + probe.name + '交互',
+    );
+
+  assert.equal(report.ground.groundSupply.point.y, 0);
+  assert(report.ground.groundSupply.point.x > 37 && report.ground.groundSupply.point.x < 42);
+  assert(report.ground.groundSupply.point.z > 8 && report.ground.groundSupply.point.z < 15);
+  assert.equal(report.ground.groundSupply.height, 0);
+  assert.equal(report.ground.groundSupply.walkable, true);
+  assert.equal(report.ground.groundSupply.aboveContact, false);
+  assert.equal(report.ground.groundSupply.previousContact, false);
+  assert(report.ground.groundSupply.slotMinY >= 4.8, '货物仍须投到台上长桌库存槽');
 
   assert.equal(report.ground.groundCash.contact, true, '台前新增原生cash Mat允许地面领币');
   assert.equal(report.ground.groundCash.aboveContact, false, '新增地面cash Mat不混用台上高度');
@@ -467,6 +503,14 @@ try {
 
   assert.equal(report.layoutCorrections.cues.length, 6, '六处真实操作范围必须保存为作者节点');
 
+  const groundClothCue = report.layoutCorrections.cues.find(
+    /** 只按保存的地面放布Mat身份匹配，不把祭祀或取布框冒充用户红框。 */
+    (cue) => cue.contactId === 'video:altar-cloth-ground',
+  );
+
+  assert(groundClothCue, '新地面放布区必须有对应原生操作框');
+  assert.deepEqual(groundClothCue.point, report.ground.groundSupply.point);
+
   for (const cue of report.layoutCorrections.cues)
     assert(
       cue.active && cue.meshCount >= 7 && cue.visibleMeshes === cue.meshCount,
@@ -607,7 +651,7 @@ try {
       window.__groundCollectionCommanded = false;
       window.__videoOpeningSamples = [];
 
-      /** 采样真实DOM箭头状态，目标可以依原规则在屏外隐藏，但绝不能提前指向未获收入的开田。 */
+      /** 采样真实DOM箭头，屏外须保留方向提示，且不能提前指向未获收入的开田。 */
       window.__sampleVideoOpeningGuide = () => {
         c.cameraRig.camera.camera.update(true);
         c.lateUpdate();
@@ -631,6 +675,9 @@ try {
                 key,
                 visible: entry.visible,
                 arrow: entry.showArrow,
+                edge: entry.edgeArrow,
+                offscreen: entry.el.dataset.offscreen,
+                rotation: entry.arrow?.style.transform,
                 text: entry.el.textContent,
               }),
             ),
@@ -716,6 +763,49 @@ try {
     `(()=>{${YiquanFlowDriver.toString()};${EgyptVideoFlowDriver.toString()};` +
       'return new EgyptVideoFlowDriver();})()',
   );
+
+  report.groundSupplyFirstTransfer = await page.evaluate(
+    /** 自然取启动布后，在第一卷真正从台阶下投入时暂停；不传送、补布或直接改库存。 */
+    () => {
+      const c = window.__mm;
+      const g = c.simulation;
+      const supply = g.station(g.levelDefinition.ritual.supplyStationId);
+
+      for (let frame = 0; frame < 2400 && supply.stock === 0; frame++) window.__videoIncomeStep();
+
+      return {
+        player: { x: g.state.player.x, y: g.state.player.y, z: g.state.player.z },
+        stock: supply.stock,
+        contact: g.playerInteractions.nativeContact(g.state.player, supply, 'input'),
+        flights: c.sceneView.interactionRenderer.transfers
+          .filter(
+            /** 只接受真实供布台库存交接副本，不能用其它机器的棉花飞行充数。 */
+            (transfer) => transfer.product === 'cloth' && transfer.destination.id === supply.id,
+          )
+          .map(
+            /** 投入从地面背包起飞，最终仍落到保存的台上纱布槽。 */
+            (transfer) => ({
+              from: transfer.from.position,
+              to: transfer.destination.fallback.position,
+              visible: transfer.node?.activeInHierarchy,
+            }),
+          ),
+      };
+    },
+  );
+
+  assert.equal(report.groundSupplyFirstTransfer.player.y, 0);
+  assert(report.groundSupplyFirstTransfer.stock > 0);
+  assert.equal(report.groundSupplyFirstTransfer.contact, true);
+
+  assert(
+    report.groundSupplyFirstTransfer.flights.some(
+      /** 必须观察到真实地面到台上交接，不能只判断库存瞬时增加。 */
+      (flight) => flight.visible && flight.to[1] >= 4.8,
+    ),
+  );
+
+  await screenshot('ground-cloth-first-transfer.png');
 
   report.groundCashFirstFlight = await page.evaluate(
     /** 自然完成首单的一半现金领取时暂停，截图保留真实金币短弧而非静态背负。 */
@@ -1019,7 +1109,7 @@ try {
   const observedGuideKeys = [
     ...new Set(
       report.openingGuide.flatMap(
-        /** 实际出现的DOM key用于检查首次顺序，屏外暂未创建不伪装为可见。 */
+        /** 实际出现的DOM key用于检查首次顺序，屏外阶段也必须保留真实方向提示。 */
         (sample) =>
           sample.guides.map(
             /** 每个现存的阶段都应已经进入正式DOM。 */
@@ -1036,7 +1126,8 @@ try {
   );
 
   for (const sample of report.openingGuide) {
-    if (sample.guides.length) assert(sample.visibleArrows.length <= 1, '开局同屏只能一个目标箭头');
+    if (!sample.fieldOpen)
+      assert.equal(sample.visibleArrows.length, 1, '开局每个阶段须持续有一个屏内或屏边目标箭头');
 
     if (sample.earned < 20)
       assert(
@@ -1052,7 +1143,7 @@ try {
   for (const key of expectedGuideKeys)
     assert(
       report.openingGuide.some(
-        /** 正常移动过程中每个步骤至少应有一帧真实可见目标；不改变原屏外隐藏规则。 */
+        /** 正常移动过程中每个步骤都要有真实可见目标；屏外时使用边缘方向提示。 */
         (sample) =>
           sample.guides.some(
             /** 只接受实际显示箭头的DOM节点，不能仅存在一个隐藏标签。 */
@@ -1061,6 +1152,20 @@ try {
       ),
       '必须在正常视野中看见开局箭头：' + key,
     );
+
+  assert(
+    report.openingGuide.some(
+      /** 领齐首20后田贴在屏外，仍要保留真实黄色方向箭头帮助玩家开始寻路。 */
+      (sample) =>
+        sample.earned >= 20 &&
+        !sample.fieldOpen &&
+        sample.guides.some(
+          /** 标记和旋转都必须来自实际复用的DOM节点，不能仅检查helper配置。 */
+          (guide) => guide.visible && guide.arrow && guide.edge && guide.offscreen === 'true',
+        ),
+    ),
+    '开田目标在屏外时必须显示屏边方向箭头',
+  );
 
   report.currencyFlights = await page.evaluate(
     /** 导出自然收款和开田付款期间的真实轨迹，不补造事件或重定位飞币。 */
@@ -1361,12 +1466,12 @@ try {
     if (
       !platformDesktopCaptured &&
       checkpoint.staffOnPlatform &&
-      Math.abs((checkpoint.playerY || 0) - 2.5) < 1e-6
+      Math.abs(checkpoint.playerY || 0) < 1e-6
     ) {
       await page.setViewportSize({ width: 1280, height: 800 });
 
       await page.evaluate(
-        /** 自然行走抵达高台时拍摄玩家与操作员，不用传送或修改脚底高度来摆拍。 */
+        /** 拍摄台上操作员与台阶下放布区，不用传送或修改玩家脚底高度来摆拍。 */
         () => {
           const c = window.__mm;
           const altar = c.simulation.station(c.simulation.levelDefinition.ritual.altarStationId);
@@ -1419,7 +1524,7 @@ try {
   );
 
   assert(suppliedTableCaptured, '必须实际渲染已补货的供纱布长桌');
-  assert(platformDesktopCaptured, '必须捕获玩家与操作员真实同台的桌面画面');
+  assert(platformDesktopCaptured, '必须捕获台上操作员与台阶下放布区的桌面画面');
   assert(firstCoffinCaptured, '必须现场捕获金棺产出或运送');
   assert(report.workerCottonCarried >= 12, '员工须真实背起批量棉花');
   assert(report.workerCottonVisible >= 12, '员工背上须显示批量棉花');

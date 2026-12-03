@@ -1,0 +1,938 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "status": "passed",
+  "checkpointMain": "26da724",
+  "implementationBranch": "codex/egypt-video-first-segment",
+  "chapter2": {
+    "branch": "codex/egypt-video-chapter2",
+    "base": "26da724",
+    "worktree": ".worktrees/egypt-video-chapter2",
+    "threadId": "01a23be7-2353-7053-9cb9-125cea3a3e46"
+  },
+  "scope": "用户本轮复核与尸体配送；不将占位美术或最新数值宣称为原片逐像素/逐秒完全一致",
+  "release": {
+    "origin": "http://127.0.0.1:8498/",
+    "entry": "?scene=unity-egypt1201-video",
+    "localOnly": true,
+    "buildSucceeded": true,
+    "browserPassed": true,
+    "bodyBrowserPassed": true,
+    "errors": [],
+    "missingResources": []
+  },
+  "editor": {
+    "project": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-video-loom-facing/cocos-first",
+    "saved": true,
+    "sceneValid": true,
+    "brokenReferences": 0,
+    "delivery": {
+      "arrivalIsWarehouse": true,
+      "cargo": "2e7NjBUgdB8Y5n1qM2LddW",
+      "cart": "45FbQHF21OtZNQK4p6V9Ug",
+      "created": false,
+      "queuedBodyModels": 3,
+      "route": [
+        {
+          "x": 16,
+          "y": 0,
+          "z": 47
+        },
+        {
+          "x": 16,
+          "y": 0,
+          "z": 42
+        },
+        {
+          "x": 25,
+          "y": 0,
+          "z": 39
+        },
+        {
+          "x": 52,
+          "y": 1,
+          "z": 39
+        }
+      ]
+    }
+  },
+  "economy": {
+    "reward": 20,
+    "firstReward": 20,
+    "firstWrapSeconds": 1.2,
+    "wrapSeconds": 2.5,
+    "cashCapacity": 300,
+    "expansionCost": 200,
+    "jobs": [
+      {
+        "id": "worker-4",
+        "cost": 20
+      },
+      {
+        "id": "cotton-mower",
+        "cost": 80
+      },
+      {
+        "id": "worker-3",
+        "cost": 120
+      }
+    ]
+  },
+  "camera": {
+    "projection": 0,
+    "orthoHeight": 35,
+    "offset": {
+      "x": 77.379997,
+      "y": 253.929993,
+      "z": 310.619995
+    },
+    "definition": {
+      "orthoHeight": 35,
+      "offset": {
+        "x": 77.379997,
+        "y": 253.929993,
+        "z": 310.619995
+      },
+      "overviewBounds": {
+        "minX": -117,
+        "maxX": 117,
+        "minZ": -58,
+        "maxZ": 60,
+        "minY": 0,
+        "maxY": 28
+      }
+    }
+  },
+  "openingGuideTransitions": [
+    {
+      "time": 0,
+      "arrows": [
+        "build:guide:video-opening-take-cloth"
+      ],
+      "earned": 0
+    },
+    {
+      "time": 0.25,
+      "arrows": [
+        "build:guide:video-opening-stock-cloth"
+      ],
+      "earned": 0
+    },
+    {
+      "time": 0.8000000000000002,
+      "arrows": [
+        "build:guide:video-opening-ritual"
+      ],
+      "earned": 0
+    },
+    {
+      "time": 3.2499999999999964,
+      "arrows": [
+        "build:guide:video-opening-collect-revenue"
+      ],
+      "earned": 1
+    },
+    {
+      "time": 4.199999999999993,
+      "arrows": [
+        "build:guide:video-opening-open-field"
+      ],
+      "earned": 20
+    },
+    {
+      "time": 7.94999999999998,
+      "arrows": [],
+      "earned": 20
+    }
+  ],
+  "cashFlights": {
+    "samples": 292,
+    "normalizedScreenBounds": {
+      "minX": 0.4511056762038681,
+      "maxX": 0.5650484642643407,
+      "minY": 0.5114009592021983,
+      "maxY": 0.6023868232497621
+    }
+  },
+  "cottonBackpack": {
+    "capacity": 60,
+    "inventoryCount": 60,
+    "visibleCotton": 60,
+    "autoFeedEvents": 0
+  },
+  "maxCash": {
+    "capacity": 300,
+    "stateCapacity": 300,
+    "parking": {
+      "x": 45,
+      "z": 5
+    },
+    "walletBefore": 0,
+    "peakPending": 300,
+    "atMax": {
+      "time": 205.2000000000124,
+      "pending": 300,
+      "money": 0,
+      "sequence": 37,
+      "completed": 37,
+      "dispatched": 37,
+      "phase": "idle"
+    },
+    "afterWait": {
+      "pending": 300,
+      "sequence": 37,
+      "completed": 37,
+      "dispatched": 37,
+      "phase": "idle"
+    },
+    "blocked": true,
+    "renderedCoins": 300,
+    "lastFifteenRewards": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "maxLabel": "金币 MAX · 300"
+  },
+  "maxRecovery": {
+    "before": {
+      "money": 0,
+      "pending": 300,
+      "completed": 37,
+      "dispatched": 37
+    },
+    "collected": 40,
+    "peakPending": 300,
+    "after": {
+      "money": 46,
+      "pending": 274,
+      "completed": 38,
+      "dispatched": 38
+    }
+  },
+  "pacing": {
+    "method": "真实浏览器普通寻路驻留、0.05秒模拟步，含地面领币专项；无注资/造货/传送，非真人墙钟录像",
+    "milestones": {
+      "firstPickup": 0.25,
+      "firstServiceStart": 1.6000000000000008,
+      "firstCoffin": 3.2499999999999964,
+      "firstCash": 3.2499999999999964,
+      "firstIncomeCollected": 4.199999999999993,
+      "firstDispatch": 4.849999999999991,
+      "cottonField": 7.649999999999981,
+      "firstHarvest": 7.79999999999998,
+      "firstCottonDelivered": 10.450000000000014,
+      "firstOwnCloth": 12.150000000000038,
+      "ownClothSupplied": 12.650000000000045,
+      "altarWorker": 20.250000000000153,
+      "altarWorkerService": 21.50000000000017,
+      "cottonWorker": 45.449999999999555,
+      "cottonWorkerHarvest": 45.649999999999544,
+      "cottonWorkerDelivery": 58.19999999999883,
+      "transporter": 76.99999999999777,
+      "transporterFirstDelivery": 83.24999999999741,
+      "expansion": 130.59999999999545
+    },
+    "comparison": [
+      {
+        "milestone": "cottonField",
+        "target": 20,
+        "actual": 7.649999999999981,
+        "delta": -12.35000000000002
+      },
+      {
+        "milestone": "altarWorker",
+        "target": 40,
+        "actual": 20.250000000000153,
+        "delta": -19.749999999999847
+      },
+      {
+        "milestone": "cottonWorker",
+        "target": 50,
+        "actual": 45.449999999999555,
+        "delta": -4.550000000000445
+      },
+      {
+        "milestone": "transporter",
+        "target": 58,
+        "actual": 76.99999999999777,
+        "delta": 18.99999999999777
+      },
+      {
+        "milestone": "expansion",
+        "target": 65,
+        "actual": 130.59999999999545,
+        "delta": 65.59999999999545
+      }
+    ]
+  },
+  "continuation": {
+    "seconds": 30,
+    "playerCommands": 0,
+    "before": {
+      "time": 130.64999999999546,
+      "money": 0,
+      "dispatched": 22
+    },
+    "after": {
+      "time": 160.65000000000228,
+      "money": 0,
+      "dispatched": 28
+    },
+    "serviceCount": 6,
+    "mowerCount": 20,
+    "cottonDeliveryCount": 24,
+    "transportCount": 18
+  },
+  "regions": {
+    "initialFutureVisible": false,
+    "initialFutureMeshCount": 287,
+    "afterExpansionFutureVisible": true,
+    "afterExpansionPartitionVisible": false,
+    "expansion": {
+      "cost": 200,
+      "paid": 200,
+      "unlocked": true
+    }
+  },
+  "persistence": {
+    "before": {
+      "saveKey": "mm-unity-egypt1201-video-v1:unlock-editor:draft:video-browser-1796302922301",
+      "money": 46,
+      "dispatched": 38,
+      "stages": [
+        "build-145",
+        "build-140",
+        "build-11",
+        "build-142",
+        "video-expansion"
+      ],
+      "hired": [
+        "worker-4",
+        "cotton-mower",
+        "worker-3"
+      ],
+      "oldSave": "egypt-original-save-sentinel-1796302922300"
+    },
+    "after": {
+      "saveKey": "mm-unity-egypt1201-video-v1:unlock-editor:draft:video-browser-1796302922301",
+      "money": 46,
+      "dispatched": 38,
+      "stages": [
+        "build-145",
+        "build-140",
+        "build-11",
+        "build-142",
+        "video-expansion"
+      ],
+      "hired": [
+        "worker-4",
+        "cotton-mower",
+        "worker-3"
+      ],
+      "oldSave": "egypt-original-save-sentinel-1796302922300"
+    }
+  },
+  "bodies": {
+    "protocol": {
+      "scene": "unity-egypt1201-video",
+      "saveKey": "mm-unity-egypt1201-video-v1:unlock-editor:draft:body-supply-browser-1796302935989",
+      "bodySupply": {
+        "capacity": 3,
+        "initial": 2
+      },
+      "route": [
+        {
+          "x": 16,
+          "y": 0,
+          "z": 47
+        },
+        {
+          "x": 16,
+          "y": 0,
+          "z": 42
+        },
+        {
+          "x": 25,
+          "y": 0,
+          "z": 39
+        },
+        {
+          "x": 52,
+          "y": 1,
+          "z": 39
+        }
+      ],
+      "bodyDeliverySeconds": 5.2
+    },
+    "coverage": {
+      "natural": "正常开局、取布、割棉、招聘与长期经营，不注资或补库存",
+      "emptyFixture": "自然经营完成后载入守恒的空仓诊断存档，仅用于停工与恢复边界",
+      "photography": "仅将相机对准原生尸体仓库锚点，不传送或摆拍玩家"
+    },
+    "naturalFinal": {
+      "time": 284.0000000000303,
+      "phase": "load-body",
+      "queued": 2,
+      "delivered": 52,
+      "consumed": 53,
+      "preloaded": false,
+      "delivery": {
+        "active": false,
+        "elapsed": 5.2,
+        "progress": 1,
+        "sequence": 52
+      },
+      "cartVisible": false,
+      "cargoVisible": false,
+      "cartPosition": [
+        51.60118358565645,
+        0.9852290216909797,
+        -39
+      ],
+      "visibleQueue": 2,
+      "supply": 108,
+      "pendingCash": 0,
+      "completed": 52,
+      "dispatched": 52
+    },
+    "sampleCount": 5681,
+    "stableConsumptionIntervalCount": 22,
+    "stableConsumptionMedian": 5.250000000001194,
+    "configuredDeliverySeconds": 5.2,
+    "beforeReload": {
+      "time": 285.6500000000307,
+      "phase": "wrapping",
+      "queued": 2,
+      "delivered": 52,
+      "consumed": 53,
+      "preloaded": false,
+      "delivery": {
+        "active": true,
+        "elapsed": 1.6000000000000008,
+        "progress": 0.3076923076923078,
+        "sequence": 53
+      },
+      "cartVisible": true,
+      "cargoVisible": true,
+      "cartPosition": [
+        23.372099733195178,
+        0,
+        -39.542633422268274
+      ],
+      "visibleQueue": 2,
+      "supply": 108,
+      "pendingCash": 0,
+      "completed": 52,
+      "dispatched": 52
+    },
+    "afterReload": {
+      "time": 285.716799999983,
+      "phase": "wrapping",
+      "queued": 2,
+      "delivered": 52,
+      "consumed": 53,
+      "preloaded": false,
+      "delivery": {
+        "active": true,
+        "elapsed": 1.666799999952317,
+        "progress": 0.3205384615292917,
+        "sequence": 53
+      },
+      "cartVisible": true,
+      "cargoVisible": true,
+      "cartPosition": [
+        23.87792253516305,
+        0,
+        -39.374025821612314
+      ],
+      "visibleQueue": 2,
+      "supply": 108,
+      "pendingCash": 0,
+      "completed": 52,
+      "dispatched": 52
+    },
+    "afterArrival": {
+      "time": 289.2667999999838,
+      "phase": "load-body",
+      "queued": 2,
+      "delivered": 53,
+      "consumed": 54,
+      "preloaded": false,
+      "delivery": {
+        "active": false,
+        "elapsed": 5.2,
+        "progress": 1,
+        "sequence": 53
+      },
+      "cartVisible": false,
+      "cargoVisible": false,
+      "cartPosition": [
+        51.735185900495516,
+        0.9901920703887228,
+        -39
+      ],
+      "visibleQueue": 2,
+      "supply": 110,
+      "pendingCash": 0,
+      "completed": 53,
+      "dispatched": 53
+    },
+    "emptyFixture": {
+      "before": {
+        "time": 289.2667999999838,
+        "phase": "idle",
+        "queued": 0,
+        "delivered": 51,
+        "consumed": 54,
+        "preloaded": false,
+        "delivery": {
+          "active": false,
+          "elapsed": 0,
+          "progress": 0,
+          "sequence": 53
+        },
+        "cartVisible": false,
+        "cargoVisible": false,
+        "cartPosition": [
+          51.735185900495516,
+          0.9901920703887228,
+          -39
+        ],
+        "visibleQueue": 0,
+        "supply": 110,
+        "pendingCash": 0,
+        "completed": 53,
+        "dispatched": 53
+      },
+      "waiting": {
+        "time": 294.2667999999849,
+        "phase": "idle",
+        "queued": 0,
+        "delivered": 51,
+        "consumed": 54,
+        "preloaded": false,
+        "delivery": {
+          "active": true,
+          "elapsed": 4.94999999999999,
+          "progress": 0.9519230769230751,
+          "sequence": 54
+        },
+        "cartVisible": true,
+        "cargoVisible": true,
+        "cartPosition": [
+          50.0059179282826,
+          0.9261451084549112,
+          -39
+        ],
+        "visibleQueue": 0,
+        "supply": 113,
+        "pendingCash": 0,
+        "completed": 53,
+        "dispatched": 53
+      },
+      "resumed": {
+        "time": 294.516799999985,
+        "phase": "load-body",
+        "queued": 0,
+        "delivered": 52,
+        "consumed": 55,
+        "preloaded": false,
+        "delivery": {
+          "active": true,
+          "elapsed": 0,
+          "progress": 0,
+          "sequence": 55
+        },
+        "cartVisible": true,
+        "cargoVisible": true,
+        "cartPosition": [
+          16,
+          0,
+          -47
+        ],
+        "visibleQueue": 0,
+        "supply": 112,
+        "pendingCash": 0,
+        "completed": 53,
+        "dispatched": 53
+      }
+    },
+    "allSamplesConserved": true,
+    "allArrivalIdsUnique": true,
+    "deliveryRate": {
+      "trips": 52,
+      "median": 5.200000000001182,
+      "minimum": 5.199999999999704,
+      "maximum": 5.200000000001182
+    },
+    "browserCleanup": "close-protocol-timeout"
+  },
+  "checks": {
+    "priorMaxSnapshotVerify": {
+      "passed": 633,
+      "failed": 0
+    },
+    "currentFocusedCore": {
+      "passed": 20,
+      "failed": 0
+    },
+    "bodyCore": {
+      "passed": 8,
+      "failed": 0
+    },
+    "finalVerify": {
+      "passed": 640,
+      "failed": 0,
+      "durationMs": 1489695.861667,
+      "scope": "全项目回归从尸体核心稳定版启动；最后台阶下供布改动另以22项相关回归与最新完整/专项浏览器复验覆盖"
+    },
+    "latestAddedTargeted": {
+      "passed": 18,
+      "failed": 0,
+      "scope": "body core/rendering、屏边helper与真实DOM"
+    },
+    "latestStatic": {
+      "format": true,
+      "comments": true,
+      "typecheck": true,
+      "sourceFiles": 320,
+      "functionsAndCallbacks": 5426
+    },
+    "latestGroundTargeted": {
+      "passed": 22,
+      "failed": 0,
+      "scope": "ground cloth/cash、原生作者点、世界标签与首单经济"
+    }
+  },
+  "evidence": [
+    {
+      "file": "initial-overview-hidden.png",
+      "sha256": "7f3d2ed4eafd54856df0e10e98863a55377f362fc46ec7c0ddca99b08c7cf319"
+    },
+    {
+      "file": "loom-facing-input-empty-desktop.png",
+      "sha256": "dbd47ef7fc4d4772302c4a6bb169add1d20c9f79a9ca2f47d3eb36a024ba7342"
+    },
+    {
+      "file": "expansion-purchase-pad.png",
+      "sha256": "a6828d7bd15c0a9f36cf0480de0ecf2a0f104db941ac4660ead66a0b5cc0683f"
+    },
+    {
+      "file": "altar-platform-autonomous-desktop.png",
+      "sha256": "5e0f7651f9653b91b66a889994adcc226e892f50b993a0b014bbecd4adac5562"
+    },
+    {
+      "file": "ritual-max-three-hundred.png",
+      "sha256": "2dbabf6926f69e00261d0ca517ba4a53e9953664df20f28a9f8ed190d20a140e"
+    },
+    {
+      "file": "first-cart-in-transit.png",
+      "sha256": "ca586b2433db1509c2371086f50d94d1950ff8f5942386ccf7b1a6e99326109b"
+    },
+    {
+      "file": "gold-coins-and-field-direction.png",
+      "sha256": "42e9f92f1966e40bf4ab4743c131a862dc22d1ce6ce1e9ec0c48194d64dd7f8b"
+    },
+    {
+      "file": "ground-cloth-first-transfer.png",
+      "sha256": "0891bb2e47a39fb5145493f7849ffa4573ffc6abfc1670c295f967ffb197eb50"
+    }
+  ],
+  "openingGuideContinuous": true,
+  "openingGuideScreenEdgeSamples": 33,
+  "openingGuideScreenEdgeFieldExample": {
+    "time": 4.199999999999993,
+    "arrow": {
+      "key": "build:guide:video-opening-open-field",
+      "visible": true,
+      "arrow": true,
+      "edge": true,
+      "offscreen": "true",
+      "rotation": "rotate(76.6422deg)",
+      "text": ""
+    }
+  },
+  "sourceHashes": {
+    "cocos-first/assets/scenes/Store1201_Video.scene": "1e382a72fcc73d6f114ca67f10ded755d84a765cb44daed78458ab74fa125e01",
+    "cocos-first/assets/scripts/simulation/RitualSystem.ts": "a20c25d48290c3139128e9f36f5aa0a1845e9cd6fb07212a1229ec7fd6ada9e4",
+    "cocos-first/assets/scripts/runtime/WorldLabelOverlay.ts": "be558dffe8dc7cefd8bafde11f843129170164c2b595df87ffc5813fe6d7cec4",
+    "cocos-first/assets/scripts/InteractionCuePresentation.ts": "2916d4c03599710cb3cd6daece102ec1e26fd857e75f4a45a2e75adc00a369ef",
+    "cocos-first/assets/scripts/simulation/PlayerInteractionSystem.ts": "f9d58960f582a1df6f8af918b91b4f35435e4a93a74d758a90f5b62c74731941",
+    "cocos-first/assets/resources/mm/unity-egypt1201-video/level-definition.json": "0566cac1a51f363ca0558482c2095e50e99afe04494890b2cabee1243fb05318"
+  },
+  "groundSupply": {
+    "authoring": {
+      "timestamp": "2026-12-03T12:59:31.953Z",
+      "project": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-video-loom-facing/cocos-first",
+      "scene": "Store1201_Video",
+      "attempts": [
+        {
+          "contactHeight": 0,
+          "contactId": "video:altar-cloth-ground",
+          "corners": [
+            {
+              "x": 37.094,
+              "y": 0,
+              "z": 9.977
+            },
+            {
+              "x": 41.094,
+              "y": 0,
+              "z": 9.977
+            },
+            {
+              "x": 41.094,
+              "y": 0,
+              "z": 13.977
+            },
+            {
+              "x": 37.094,
+              "y": 0,
+              "z": 13.977
+            }
+          ],
+          "index": 0,
+          "inputPoint": {
+            "x": 39.094,
+            "y": 0,
+            "z": 11.977
+          },
+          "migrated": false,
+          "refreshedCues": 1,
+          "side": "input",
+          "stationId": "u11"
+        },
+        {
+          "contactHeight": 0,
+          "contactId": "video:altar-cloth-ground",
+          "corners": [
+            {
+              "x": 37.094,
+              "y": 0,
+              "z": 9.977
+            },
+            {
+              "x": 41.094,
+              "y": 0,
+              "z": 9.977
+            },
+            {
+              "x": 41.094,
+              "y": 0,
+              "z": 13.977
+            },
+            {
+              "x": 37.094,
+              "y": 0,
+              "z": 13.977
+            }
+          ],
+          "index": 0,
+          "inputPoint": {
+            "x": 39.094,
+            "y": 0,
+            "z": 11.977
+          },
+          "migrated": false,
+          "refreshedCues": 1,
+          "side": "input",
+          "stationId": "u11"
+        },
+        {
+          "contactHeight": 0,
+          "contactId": "video:altar-cloth-ground",
+          "corners": [
+            {
+              "x": 37.094,
+              "y": 0,
+              "z": 9.977
+            },
+            {
+              "x": 41.094,
+              "y": 0,
+              "z": 9.977
+            },
+            {
+              "x": 41.094,
+              "y": 0,
+              "z": 13.977
+            },
+            {
+              "x": 37.094,
+              "y": 0,
+              "z": 13.977
+            }
+          ],
+          "index": 0,
+          "inputPoint": {
+            "x": 39.094,
+            "y": 0,
+            "z": 11.977
+          },
+          "migrated": false,
+          "refreshedCues": 1,
+          "side": "input",
+          "stationId": "u11"
+        }
+      ],
+      "stable": true,
+      "nativeFullPrecision": {
+        "inputPoint": {
+          "x": 39.094,
+          "y": 0,
+          "z": 11.977
+        },
+        "usePoint": {
+          "x": 39.094,
+          "y": 0,
+          "z": 11.977
+        },
+        "corners": [
+          {
+            "x": 37.094,
+            "y": 0,
+            "z": 9.977
+          },
+          {
+            "x": 41.094,
+            "y": 0,
+            "z": 9.977
+          },
+          {
+            "x": 41.094,
+            "y": 0,
+            "z": 13.977
+          },
+          {
+            "x": 37.094,
+            "y": 0,
+            "z": 13.977
+          }
+        ]
+      },
+      "inputPoint": {
+        "x": 39.094,
+        "y": 0,
+        "z": 11.977
+      },
+      "usePoint": {
+        "x": 39.094,
+        "y": 0,
+        "z": 11.977
+      },
+      "inputAreas": [
+        {
+          "contactHeight": 0,
+          "contactId": "video:altar-cloth-ground",
+          "corners": [
+            {
+              "x": 37.094,
+              "y": 0,
+              "z": 9.977
+            },
+            {
+              "x": 41.094,
+              "y": 0,
+              "z": 9.977
+            },
+            {
+              "x": 41.094,
+              "y": 0,
+              "z": 13.977
+            },
+            {
+              "x": 37.094,
+              "y": 0,
+              "z": 13.977
+            }
+          ],
+          "product": "cloth"
+        }
+      ],
+      "unchangedInventorySlots": 96,
+      "dirty": {
+        "isDirty": false
+      },
+      "validation": {
+        "brokenCount": 0,
+        "brokenRefs": [],
+        "isValid": true,
+        "message": "Scene is valid — no broken asset references found.",
+        "totalAssetRefs": 0
+      },
+      "navigation": {
+        "inputPoint": {
+          "x": 39.094,
+          "y": 0,
+          "z": 11.977
+        },
+        "usePoint": {
+          "x": 39.094,
+          "y": 0,
+          "z": 11.977
+        },
+        "walkable": true,
+        "groundHeight": 0,
+        "pathFromClothOutput": [
+          {
+            "x": 39.094,
+            "z": 11.977
+          }
+        ],
+        "allCornersLeftOfStairs": true,
+        "allCornersSouthOfPlatform": true,
+        "overlappingObstacles": [],
+        "slotCount": 96
+      }
+    },
+    "browser": {
+      "point": {
+        "x": 39.094,
+        "y": 0,
+        "z": 11.977
+      },
+      "height": 0,
+      "walkable": true,
+      "aboveContact": false,
+      "previousContact": false,
+      "slotMinY": 4.8
+    },
+    "firstActualTransfer": {
+      "player": {
+        "x": 38.41170038047806,
+        "y": 0,
+        "z": 11.809486461639372
+      },
+      "stock": 1,
+      "contact": true,
+      "flights": [
+        {
+          "from": [
+            35.56305460734778,
+            2.4929609281857696,
+            -11.10980995540355
+          ],
+          "to": [
+            39.25,
+            4.8,
+            -22.7
+          ],
+          "visible": true
+        }
+      ]
+    }
+  }
+}

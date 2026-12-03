@@ -14,6 +14,8 @@ import type { RestaurantDefinition } from '../simulation/RestaurantSystem';
 import type { Point, SimulationState } from '../simulation/SimulationTypes';
 import { FacilityAuthoring } from './FacilityAuthoring';
 import { InteractionPointAuthoring } from './InteractionPointAuthoring';
+import { InteractionAreaAuthoring } from './InteractionAreaAuthoring';
+import { InteractionCueAuthoring } from './InteractionCueAuthoring';
 import { ObstacleAuthoring } from './ObstacleAuthoring';
 import { UnlockPadAuthoring, UnlockPadKind } from './UnlockPadAuthoring';
 import { SpawnMarker, SpawnRole } from './SpawnMarker';
@@ -56,6 +58,18 @@ export class RestaurantAuthoring extends Component {
   waitingPoints: Node[] = [];
   @property({ type: Node, displayName: '双原料加工桌设施' })
   kitchenNode: Node | null = null;
+  @property({ type: Node, displayName: '入口统一金币存放台' })
+  cashNode: Node | null = null;
+  @property({ type: [Node], displayName: '餐馆真实操作地面框与箭头' })
+  interactionCues: Node[] = [];
+  @property({ type: Node, displayName: '餐馆边侧垃圾桶' })
+  trashBinNode: Node | null = null;
+  @property({ type: Node, displayName: '逐件丢弃非金币物品站位' })
+  discardPoint: Node | null = null;
+  @property({ type: Node, displayName: '丢弃物品桶内落点' })
+  discardDropPoint: Node | null = null;
+  @property({ type: InteractionAreaAuthoring, displayName: '丢弃物品真实范围' })
+  discardArea: InteractionAreaAuthoring | null = null;
   @property({ type: Node, displayName: '番茄田设施' })
   fieldNode: Node | null = null;
   @property({ type: [Node], displayName: '可逐个解锁的自然产蛋鸡窝' })
@@ -94,8 +108,23 @@ export class RestaurantAuthoring extends Component {
     if (!this.spawnPoint || !this.exitPoint || this.tableNodes.length !== base.tables.length)
       throw new Error('第二章餐馆作者节点不完整，请先在 Creator 补建并保存');
 
+    if (base.trashBin && (!this.discardPoint || !this.discardDropPoint || !this.discardArea))
+      throw new Error('餐馆缺少已保存的垃圾桶站位或范围');
+
     return {
       ...base,
+      ...(this.discardPoint && this.discardDropPoint && this.discardArea
+        ? {
+            trashBin: {
+              point: point(this.discardPoint),
+              dropPoint: point(this.discardDropPoint),
+              area: this.discardArea.vertices.map(
+                /** 垃圾范围只取已保存顶点，不在运行时扩充到金币区域。 */
+                (node) => point(node),
+              ),
+            },
+          }
+        : {}),
       spawnPoint: point(this.spawnPoint),
       exitPoint: point(this.exitPoint),
       waitingPoints: this.waitingPoints.map(
@@ -143,7 +172,15 @@ export class RestaurantAuthoring extends Component {
 
     if (this.entranceNode) this.entranceNode.active = expanded;
 
-    for (const root of [this.kitchenNode, this.fieldNode, ...this.coopNodes, ...this.tableNodes]) {
+    if (this.trashBinNode) this.trashBinNode.active = expanded;
+
+    for (const root of [
+      this.kitchenNode,
+      this.fieldNode,
+      this.cashNode,
+      ...this.coopNodes,
+      ...this.tableNodes,
+    ]) {
       const id = root?.getComponent(FacilityAuthoring)?.stationId;
 
       if (root && id)
@@ -429,6 +466,585 @@ export class RestaurantAuthoring extends Component {
     };
   }
 
+  /** 新增可逐件丢弃非金币物品的原生垃圾桶，扩张前隐藏且不新增存档设施身份。 */
+  async ensureTrashBin(configJson: string) {
+    if (!EDITOR) throw new Error('只能在 Creator 补建餐馆垃圾桶');
+
+    if (this.trashBinNode) return { preserved: true, native: true };
+
+    const config = JSON.parse(configJson);
+    const defaults = this.node.parent?.getComponent(LevelAuthoring)?.getDefaultDefinition();
+    const definition = defaults?.restaurant?.trashBin;
+
+    if (!definition) throw new Error('缺少餐馆垃圾桶规则定义');
+
+    const root = new Node('边侧垃圾桶 · 丢弃物品不含金币');
+
+    this.node.addChild(root);
+    root.setPosition(definition.dropPoint.x, 0, -definition.dropPoint.z);
+    this.trashBinNode = root;
+
+    for (const binding of config.trashMeshes) {
+      const node = new Node(binding.sourcePath.split('/').pop());
+
+      root.addChild(node);
+      node.setScale(0.85, 0.85, 0.85);
+
+      if (binding.rotation)
+        node.setRotation(new Quat(...(binding.rotation as [number, number, number, number])));
+
+      const renderer = node.addComponent(MeshRenderer);
+
+      renderer.mesh = await persistent<Mesh>(binding.meshUuid);
+
+      renderer.sharedMaterials = await Promise.all(
+        binding.materialUuids.map(
+          /** 垃圾桶模型及桶口沿用原MiniMart多材质，不重新生成外观贴图。 */
+          (uuid: string) => persistent<Material>(uuid),
+        ),
+      );
+    }
+
+    /** 原生操作点与范围顶点独立可拖动，运行只编译当前保存结果。 */
+    const marker = (name: string, position: Point, parent = root) => {
+      const node = new Node(name);
+
+      parent.addChild(node);
+      node.setWorldPosition(position.x, position.y || 0, -position.z);
+
+      return node;
+    };
+
+    this.discardPoint = marker('丢弃非金币物品站位', definition.point);
+    this.discardDropPoint = marker('桶内物品落点', definition.dropPoint);
+    const areaNode = marker('丢弃物品真实范围', definition.point);
+    const area = areaNode.addComponent(InteractionAreaAuthoring);
+
+    area.side = 'discard';
+    area.product = '';
+
+    area.sourceJson = JSON.stringify({
+      contactId: 'video-restaurant:trash-bin',
+      product: '',
+      corners: definition.area,
+    });
+
+    area.vertices = definition.area.map(
+      /** 每个实际判定顶点均保存为原生节点，不用装饰框冒充另一套大范围。 */
+      (value, index) => marker('丢弃范围顶点 ' + (index + 1), value, areaNode),
+    );
+
+    this.discardArea = area;
+    const collision = new Node('碰撞 · 原MiniMart垃圾桶实体');
+
+    root.addChild(collision);
+    const obstacle = collision.addComponent(ObstacleAuthoring);
+
+    obstacle.obstacleId = 'restaurant-trash-bin';
+    obstacle.enabledAfterStage = 'video-expansion';
+    obstacle.size.set(3.4, 1, 3.45);
+
+    return {
+      native: true,
+      point: point(this.discardPoint),
+      dropPoint: point(this.discardDropPoint),
+      stationAdded: false,
+    };
+  }
+
+  /** 将本轮逐级递增的建设招聘费用同步到现有作者地贴，不改运行存档的已付款或已解锁状态。 */
+  syncRestaurantCosts() {
+    if (!EDITOR) throw new Error('只能在 Creator 同步第二章地贴费用');
+
+    const level = this.node.parent?.getComponent(LevelAuthoring);
+    const defaults = level?.getDefaultDefinition();
+    const report = [];
+
+    for (const pad of level?.node.getComponentsInChildren(UnlockPadAuthoring) || []) {
+      if (!(pad.unlockId.startsWith('build-video-') || pad.unlockId.startsWith('restaurant-')))
+        continue;
+
+      const source = [...defaults!.stages, ...defaults!.jobs].find(
+        /** 只更新本章稳定ID对应费用，第一段地贴和保存的前置节点引用保持原样。 */
+        (entry) => entry.id === pad.unlockId,
+      );
+
+      if (!source) throw new Error('找不到本章地贴费用：' + pad.unlockId);
+
+      pad.cost = source.cost;
+      report.push({ id: pad.unlockId, cost: pad.cost });
+    }
+
+    return { costs: report, runtimeSaveModified: false };
+  }
+
+  /** 显式升级餐区布局时同步设施、原生交互及槽位，不重建第一段或已有地形。 */
+  async upgradeRestaurantLayout(configJson: string) {
+    if (!EDITOR) throw new Error('只能在 Creator 调整餐馆原生布局');
+
+    const config = JSON.parse(configJson);
+    const level = this.node.parent?.getComponent(LevelAuthoring);
+
+    if (!level || !this.kitchenNode) throw new Error('缺少餐馆作者入口');
+
+    const defaults = level.getDefaultDefinition();
+    const restaurant = defaults.restaurant!;
+    const box = await persistent<Mesh>(`${builtin}@a804a`);
+    const stone = await persistent<Material>(config.materials.stone);
+    const gold = await persistent<Material>(config.materials.gold);
+
+    /** 原生点位按同一世界坐标设置，所有保存的点仍支持后续独立拖动。 */
+    const place = (node: Node, value: Point) =>
+      node.setWorldPosition(value.x, value.y || 0, -value.z);
+
+    /** 保留现有点组件身份，仅更新用户本次要求的工作面及落点。 */
+    const stationPoint = (root: Node, kind: string, value: Point, index = 0) => {
+      let component = root.getComponentsInChildren(InteractionPointAuthoring).find(
+        /** 稳定用途和顺序用于精确更新，不碰其它设施与作者范围。 */
+        (entry) => entry.kind === kind && entry.index === index,
+      );
+
+      if (!component) {
+        const node = new Node(kind + ' · ' + (index + 1));
+
+        root.addChild(node);
+        component = node.addComponent(InteractionPointAuthoring);
+        component.kind = kind;
+        component.index = index;
+      }
+
+      place(component.node, value);
+      component.sourceJson = JSON.stringify(value);
+
+      return component.node;
+    };
+
+    /** 区域顶点直接对应实际原生触发多边形，地面标识随后引用同一组顶点。 */
+    const stationArea = (root: Node, side: string, index: number, value: any) => {
+      let component = root.getComponentsInChildren(InteractionAreaAuthoring).find(
+        /** 每个商品的输入区保持独立组件，不能把双原料合成一个大范围。 */
+        (entry) => entry.side === side && entry.index === index,
+      );
+
+      if (!component) {
+        const node = new Node(side + '真实范围 · ' + index);
+
+        root.addChild(node);
+        component = node.addComponent(InteractionAreaAuthoring);
+        component.side = side;
+        component.index = index;
+      }
+
+      component.product = value.product;
+      component.sourceJson = JSON.stringify(value);
+
+      while (component.vertices.length < value.corners.length) {
+        const vertex = new Node('真实边界顶点 ' + (component.vertices.length + 1));
+
+        component.node.addChild(vertex);
+        component.vertices.push(vertex);
+      }
+
+      for (const [vertexIndex, vertex] of component.vertices.entries()) {
+        if (vertexIndex < value.corners.length) place(vertex, value.corners[vertexIndex]);
+      }
+
+      component.refreshVisual();
+    };
+
+    /** 同名实体原位更新，确保重放升级不会复制第二张金币台或重叠碰撞。 */
+    const part = (
+      name: string,
+      root: Node,
+      position: Point,
+      size: number[],
+      material: Material,
+    ) => {
+      let node = root.getChildByName(name);
+
+      if (!node) {
+        node = new Node(name);
+        root.addChild(node);
+      }
+
+      place(node, position);
+      node.setScale(size[0], size[1], size[2]);
+      const renderer = node.getComponent(MeshRenderer) || node.addComponent(MeshRenderer);
+
+      renderer.mesh = box;
+      renderer.sharedMaterials = [material];
+
+      return node;
+    };
+
+    for (const [index, table] of restaurant.tables.entries()) {
+      const root = this.tableNodes[index];
+
+      const station = defaults.stations.find(
+        /** 新桌距同时应用到真实模型、凳、餐盘、垃圾和业务站位。 */
+        (entry) => entry.id === table.stationId,
+      )!;
+
+      place(root, station);
+      root.getComponent(FacilityAuthoring)!.baselinePosition.set(root.worldPosition);
+      place(this.seatPoints[index], table.seatPoint);
+      place(this.servicePoints[index], table.servicePoint);
+      place(this.cleanPoints[index], table.cleanPoint);
+      place(this.cashPoints[index], table.cashPoint);
+      const oldCashPad = root.getChildByName('金币放置石垫');
+
+      if (oldCashPad) {
+        oldCashPad.removeFromParent();
+        oldCashPad.destroy();
+      }
+
+      for (const area of root.getComponentsInChildren(InteractionAreaAuthoring)) {
+        if (area.side === 'service')
+          stationArea(
+            root,
+            area.side,
+            area.index,
+            defaults.interactionAreas![station.id].service[0],
+          );
+      }
+    }
+
+    const kitchen = defaults.stations.find(
+      /** 厨房缩小仅作用于本设施，保留现有通路与十二秒配方参数。 */
+      (entry) => entry.id === restaurant.kitchenStationId,
+    )!;
+
+    const kitchenRoot = this.kitchenNode;
+    const model = kitchenRoot.getChildByName('埃及原生低长加工桌')!;
+
+    model.setScale(8.4 / 17.820667266845704, 2.5 / 3.632253646850586, 3.5 / 8.011008262634278);
+
+    const collider = kitchenRoot.getComponentsInChildren(ObstacleAuthoring).find(
+      /** 真实桌体碰撞与缩小后的模型一起回收，不保留挡人的旧大包围盒。 */
+      (entry) => entry.obstacleId === 'restaurant-kitchen-table',
+    );
+
+    collider?.size.set(8.4, 1, 3.5);
+    stationPoint(kitchenRoot, 'staffPoint', kitchen.staffPoint!);
+    stationPoint(kitchenRoot, 'usePoint', kitchen.usePoint);
+    stationPoint(kitchenRoot, 'inputPoint', kitchen.inputPoint!);
+    stationPoint(kitchenRoot, 'outputPoint', kitchen.outputPoint!);
+
+    for (const [productIndex, product] of ['tomato', 'egg'].entries()) {
+      place(this.ingredientPoints[productIndex], kitchen.restaurantInputPoints[product]);
+      const positions = kitchen.restaurantInputSlots[product];
+
+      const centerX =
+        positions.reduce(
+          /** 原料箱中心与实际库存槽中心相同，不再让货物浮在箱外。 */
+          (total: number, value: Point) => total + value.x,
+          0,
+        ) / positions.length;
+
+      const crate = kitchenRoot.getChildByName(
+        product === 'tomato' ? '番茄原料木箱' : '鸡蛋原料木箱',
+      )!;
+
+      crate.setWorldPosition(centerX, 1.05, -12);
+      crate.setScale(2.3, 2.1, 2.3);
+
+      for (const [slotIndex, value] of positions.entries())
+        place(this.ingredientSlots[productIndex * this.ingredientSlotCount + slotIndex], value);
+    }
+
+    while (this.outputSlots.length > kitchen.outputSlots!.length) {
+      const node = this.outputSlots.pop()!;
+
+      node.removeFromParent();
+      node.destroy();
+    }
+
+    for (const [index, value] of kitchen.outputSlots!.entries()) {
+      const node = stationPoint(kitchenRoot, 'outputSlots', value, index);
+
+      this.outputSlots[index] = node;
+    }
+
+    for (const side of ['input', 'output', 'service'] as const)
+      for (const [index, area] of defaults.interactionAreas![kitchen.id][side].entries())
+        stationArea(kitchenRoot, side, index, area);
+
+    const cashStation = defaults.stations.find(
+      /** 新现金台是单独设施，顾客餐费、旧档金币迁移与领币都绑定相同身份。 */
+      (entry) => entry.id === restaurant.cashStationId,
+    )!;
+
+    if (!cashStation) throw new Error('缺少入口统一金币台定义');
+
+    if (!this.cashNode) {
+      this.cashNode = level.getFacilityNode(cashStation.id);
+
+      if (!this.cashNode) {
+        this.cashNode = new Node('video-restaurant-cash · 餐馆入口金币存放');
+        this.node.addChild(this.cashNode);
+      }
+
+      const cashFacility =
+        this.cashNode.getComponent(FacilityAuthoring) ||
+        this.cashNode.addComponent(FacilityAuthoring);
+
+      cashFacility.stationId = cashStation.id;
+    }
+
+    place(this.cashNode, cashStation);
+
+    this.cashNode
+      .getComponent(FacilityAuthoring)!
+      .baselinePosition.set(this.cashNode.worldPosition);
+
+    part(
+      '入口金币石台',
+      this.cashNode,
+      { x: cashStation.x, y: 0.65, z: cashStation.z },
+      [3, 1.3, 3],
+      stone,
+    );
+
+    part(
+      '入口金币存放金色台面',
+      this.cashNode,
+      { x: cashStation.x, y: 1.35, z: cashStation.z },
+      [3.2, 0.15, 3.2],
+      gold,
+    );
+
+    stationPoint(this.cashNode, 'cashPoint', cashStation.cashPoint!);
+    stationPoint(this.cashNode, 'cashApproachPoint', cashStation.cashApproachPoint!);
+
+    for (const [index, value] of cashStation.customerSlots!.entries())
+      stationPoint(this.cashNode, 'customerSlots', value, index);
+
+    for (const [index, value] of cashStation.cashOutputSlots!.entries())
+      stationPoint(this.cashNode, 'cashOutputSlots', value, index);
+
+    for (const [index, area] of defaults.interactionAreas![cashStation.id].cash.entries())
+      stationArea(this.cashNode, 'cash', index, area);
+
+    let cashCollision = this.cashNode.getComponentInChildren(ObstacleAuthoring);
+
+    if (!cashCollision) {
+      const node = new Node('碰撞 · 入口金币台');
+
+      this.cashNode.addChild(node);
+      cashCollision = node.addComponent(ObstacleAuthoring);
+    }
+
+    place(cashCollision.node, cashStation);
+    cashCollision.obstacleId = 'restaurant-entrance-cash';
+    cashCollision.enabledAfterStage = 'build-video-table-1';
+    cashCollision.size.set(3.5, 1, 3);
+
+    for (const pad of level.node.getComponentsInChildren(UnlockPadAuthoring)) {
+      const source = defaults.stages.find(
+        /** 第一桌同时开放入口金币台，原地贴节点身份和其它章节前置保持不变。 */
+        (stage) => stage.id === pad.unlockId,
+      );
+
+      if (!source || !pad.unlockId.startsWith('build-video-')) continue;
+
+      pad.stationIds = [...source.stations];
+      place(pad.node, { ...source, y: 0.28 });
+      pad.baselinePosition.set(pad.node.worldPosition);
+    }
+
+    for (const pad of level.node.getComponentsInChildren(UnlockPadAuthoring)) {
+      if (!pad.unlockId.startsWith('restaurant-')) continue;
+
+      const source = defaults.jobs.find(
+        /** 招聘地贴侧移同步员工出生点，避免服务员招聘贴侵入新增桌间清理通道。 */
+        (job) => job.id === pad.unlockId,
+      );
+
+      if (!source) continue;
+
+      place(pad.node, { ...source, y: 0.28 });
+      pad.baselinePosition.set(pad.node.worldPosition);
+      const spawn = pad.node.getComponentInChildren(SpawnMarker);
+
+      if (spawn && source.spawnPoint) place(spawn.node, source.spawnPoint);
+    }
+
+    return {
+      tables: restaurant.tables.length,
+      cashStationId: cashStation.id,
+      kitchenWidth: 8.4,
+      kitchenDepth: 3.5,
+      outputSlots: this.outputSlots.length,
+    };
+  }
+
+  /** 操作标识直接引用真实投料、出餐、加工及领币区域，原生地面框与箭头随设施显隐。 */
+  async ensureRestaurantInteractionCues(configJson: string) {
+    if (!EDITOR) throw new Error('只能在 Creator 保存餐馆操作区域标识');
+
+    const config = JSON.parse(configJson);
+    const box = await persistent<Mesh>(`${builtin}@a804a`);
+    const blue = await persistent<Material>(config.materials.blue);
+    const white = await persistent<Material>(config.materials.white);
+    const gold = await persistent<Material>(config.materials.gold);
+    const red = await persistent<Material>(config.materials.red);
+    const level = this.node.parent?.getComponent(LevelAuthoring);
+
+    const plans = [
+      {
+        root: this.kitchenNode,
+        side: 'input',
+        index: 0,
+        point: this.ingredientPoints[0],
+        caption: '交番茄',
+        direction: new Vec3(1, 0, 0),
+      },
+      {
+        root: this.kitchenNode,
+        side: 'input',
+        index: 1,
+        point: this.ingredientPoints[1],
+        caption: '交鸡蛋',
+        direction: new Vec3(-1, 0, 0),
+      },
+      {
+        root: this.kitchenNode,
+        side: 'output',
+        index: 0,
+        point: this.kitchenNode?.getComponentsInChildren(InteractionPointAuthoring).find(
+          /** 出餐提示绑定真实outputPoint，而非模型或成品堆中心。 */
+          (entry) => entry.kind === 'outputPoint',
+        )?.node,
+        caption: '领取大餐',
+        direction: new Vec3(0, 0, -1),
+      },
+      {
+        root: this.kitchenNode,
+        side: 'service',
+        index: 0,
+        point: this.kitchenNode?.getComponentsInChildren(InteractionPointAuthoring).find(
+          /** 加工提示使用厨师与玩家共用的真实工作点。 */
+          (entry) => entry.kind === 'staffPoint',
+        )?.node,
+        caption: '加工大餐',
+        direction: new Vec3(0, 0, 1),
+      },
+      {
+        root: this.cashNode,
+        side: 'cash',
+        index: 0,
+        point: this.cashNode?.getComponentsInChildren(InteractionPointAuthoring).find(
+          /** 入口领币牌放在台旁可达站位，不能让玩家站到存钱台里面。 */
+          (entry) => entry.kind === 'cashApproachPoint',
+        )?.node,
+        caption: '入口领金币',
+        direction: new Vec3(-1, 0, 0),
+      },
+    ];
+
+    if (this.trashBinNode && this.discardPoint)
+      plans.push({
+        root: this.trashBinNode,
+        side: 'discard',
+        index: 0,
+        point: this.discardPoint,
+        caption: '丢弃物品（不含金币）',
+        direction: new Vec3(-1, 0, 0),
+      });
+
+    /** 同一原生线段保留蓝底白边，不能靠渲染时虚构另一套更大的操作框。 */
+    const stroke = (name: string, root: Node, material: Material, width: number) => {
+      let parent = root.getChildByName(name);
+
+      if (parent) {
+        const background = parent.getChildByName('蓝色底线')?.getComponent(MeshRenderer);
+        const foreground = parent.getChildByName('操作标识细线')?.getComponent(MeshRenderer);
+
+        if (background) background.sharedMaterials = [blue];
+
+        if (foreground) foreground.sharedMaterials = [material];
+
+        return parent;
+      }
+
+      parent = new Node(name);
+      root.addChild(parent);
+
+      for (const [label, color, scale] of [
+        ['蓝色底线', blue, width + 0.12],
+        ['操作标识细线', material, width],
+      ] as const) {
+        const node = new Node(label);
+
+        parent.addChild(node);
+        node.setPosition(0, label === '蓝色底线' ? 0 : 0.02, 0);
+        node.setScale(scale, 0.04, 1);
+        const renderer = node.addComponent(MeshRenderer);
+
+        renderer.mesh = box;
+        renderer.sharedMaterials = [color];
+      }
+
+      return parent;
+    };
+
+    this.interactionCues = [];
+
+    for (const plan of plans) {
+      const area = plan.root?.getComponentsInChildren(InteractionAreaAuthoring).find(
+        /** 每个提示仅匹配自己商品和用途的原生区域。 */
+        (entry) => entry.side === plan.side && entry.index === plan.index,
+      );
+
+      if (!area || !plan.point) throw new Error('餐馆缺少实际工作位或区域：' + plan.caption);
+
+      let node = area.node.getChildByName('操作标识 · ' + plan.caption);
+
+      if (!node) {
+        node = new Node('操作标识 · ' + plan.caption);
+        area.node.addChild(node);
+      }
+
+      const cue =
+        node.getComponent(InteractionCueAuthoring) || node.addComponent(InteractionCueAuthoring);
+
+      cue.caption = plan.caption;
+      cue.sourceArea = area;
+      cue.standPoint = plan.point;
+      cue.groundOffset = 0.14 - area.node.worldPosition.y;
+      cue.arrowApproachDistance = 0;
+
+      cue.arrowDirection = Vec3.transformQuat(
+        new Vec3(),
+        plan.direction,
+        Quat.invert(new Quat(), node.worldRotation),
+      );
+
+      cue.edges = area.vertices.map(
+        /** 框边严格覆盖实际三米交货区，三个操作框平面分离。 */
+        (_, index) =>
+          stroke('真实区域边线 ' + (index + 1), node!, plan.side === 'discard' ? red : white, 0.16),
+      );
+
+      cue.arrowParts = [0, 1, 2].map(
+        /** 箭头落在实际站位内，清楚提示靠近对应原料的一侧。 */
+        (index) => stroke('方向箭头 ' + (index + 1), node!, gold, 0.22),
+      );
+
+      cue.refresh();
+      this.interactionCues.push(node);
+    }
+
+    void level;
+
+    return {
+      cues: plans.map(
+        /** 保存文字与业务位置便于验收，不显示冗余实现说明。 */
+        (plan) => ({ caption: plan.caption, point: plan.point && point(plan.point) }),
+      ),
+    };
+  }
+
   /** 输出真实作者引用及持久模型的完整性，供保存后的Editor验收记录。 */
   getAuthoringAudit() {
     const references = [
@@ -437,6 +1053,12 @@ export class RestaurantAuthoring extends Component {
       this.exitPoint,
       this.kitchenNode,
       this.fieldNode,
+      this.cashNode,
+      this.trashBinNode,
+      this.discardPoint,
+      this.discardDropPoint,
+      this.discardArea?.node || null,
+      ...this.interactionCues,
       ...this.waitingPoints,
       ...this.coopNodes,
       ...this.tableNodes,
@@ -481,8 +1103,6 @@ export class RestaurantAuthoring extends Component {
     if (!EDITOR) throw new Error('只能在 Creator 中追加第二章作者场景');
 
     if (this.kitchenNode) {
-      this.refineLayout();
-
       return { preserved: true, tables: this.tableNodes.length };
     }
 

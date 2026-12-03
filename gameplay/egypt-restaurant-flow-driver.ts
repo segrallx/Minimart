@@ -12,6 +12,7 @@ interface RestaurantMission {
   started?: number;
   served?: number;
   cleaned?: number;
+  customerId?: string;
 }
 
 /** 从有限启动布开始自然走入餐馆，并以真实站位完成采集、备餐、送餐和清桌。 */
@@ -23,9 +24,28 @@ export class EgyptRestaurantFlowDriver extends YiquanFlowDriver {
   firstManualCycle = false;
   observedAngry = false;
   dirtyAngryBaseline: number | null = null;
+  takeawayCustomerId: string | null = null;
+  takeawayPaid = false;
+  discarded = 0;
+  discardHarvested = false;
+  discardTarget = 0;
+  discardBefore: any = null;
+  discardAfter: any = null;
+  discardPauseBefore: any = null;
+  discardPauseAfter: any = null;
+  discardPauseDone = false;
+  allFacilitiesReady = false;
+  observedGame: any = null;
 
   /** 保留原始餐馆事件及发生时刻，原料和收入均来自经营规则。 */
   override observe(event: any) {
+    const customer = this.observedGame?.state.customers.find(
+      /** 收款事件没有携带对象时仍从同一经营上下文读取真实角色位置及幂等标记。 */
+      (entry: any) => entry.id === event.customerId,
+    );
+
+    const actor = event.from || customer;
+
     this.events.push({
       time: event.time,
       type: event.type,
@@ -33,6 +53,18 @@ export class EgyptRestaurantFlowDriver extends YiquanFlowDriver {
       product: event.product,
       amount: event.amount,
       tableId: event.tableId,
+      customerId: event.customerId,
+      position: actor ? { x: actor.x, y: actor.y, z: actor.z } : null,
+      customer: customer
+        ? {
+            phase: customer.phase,
+            takeaway: !!customer.restaurantTakeaway,
+            escaped: !!customer.restaurantEscaped,
+            pending: customer.pendingRestaurantPayment,
+            paid: !!customer.restaurantPaymentCreated,
+            basket: [...customer.basket],
+          }
+        : null,
       operatorId: event.operatorId,
       workerId: event.workerId,
       jobId: event.jobId,
@@ -48,6 +80,30 @@ export class EgyptRestaurantFlowDriver extends YiquanFlowDriver {
 
     if (event.type === 'produced' && event.product === 'meal')
       this.milestones.firstMeal ??= event.time;
+
+    if (event.type === 'restaurant-takeaway') {
+      this.takeawayCustomerId = event.customerId;
+      this.milestones.takeawayAccepted ??= event.time;
+    }
+
+    if (event.type === 'restaurant-finished' && event.customerId === this.takeawayCustomerId) {
+      if (event.amount !== 6) throw new Error('真实外带顾客应在入口支付6金币');
+
+      this.takeawayPaid = true;
+      this.milestones.takeawayPaid ??= event.time;
+    }
+
+    if (event.type === 'restaurant-escaped') this.milestones.firstEscape ??= event.time;
+
+    if (event.type === 'restaurant-discard') {
+      if (!this.discarded && this.observedGame) {
+        this.discardBefore = this.moneySnapshot(this.observedGame);
+        this.discardBefore.inventory.push(event.product);
+      }
+
+      this.discarded += event.amount;
+      this.milestones.firstDiscard ??= event.time;
+    }
   }
 
   /** 使用当前设施归属查到建设地贴，避免验证器复制作者阶段编号。 */
@@ -77,7 +133,7 @@ export class EgyptRestaurantFlowDriver extends YiquanFlowDriver {
     if (keys.some(/** 缺失的建设引用必须暴露，不能自动免费启用。 */ (key) => !key))
       throw new Error('餐馆自然流程发现首条供应链缺少建设阶段');
 
-    if (this.firstManualCycle) {
+    if (this.firstManualCycle && this.takeawayPaid) {
       keys.push(
         'job:restaurant-chef',
         this.stageFor(game, definition.tables[1].stationId),
@@ -160,6 +216,38 @@ export class EgyptRestaurantFlowDriver extends YiquanFlowDriver {
 
     if (investment) return investment;
 
+    if (this.allFacilitiesReady && definition.trashBin) {
+      if (!this.discardHarvested) {
+        this.discardTarget ||=
+          bag.filter(
+            /** 已有番茄不冒充本次真正新割的三颗。 */
+            (product: string) => product === 'tomato',
+          ).length + 3;
+
+        return {
+          kind: 'discard-fetch',
+          station: definition.tomatoFieldId,
+          product: 'tomato',
+          minimum: this.discardTarget,
+          point: this.contactPoint(game, game.station(definition.tomatoFieldId), 'output'),
+        };
+      }
+
+      if (this.discarded >= 2 && !this.discardPauseDone)
+        return {
+          kind: 'discard-pause',
+          point: { x: definition.trashBin.point.x + 5, z: definition.trashBin.point.z },
+        };
+
+      if (!this.discardAfter) {
+        this.discardBefore ??= this.moneySnapshot(game);
+
+        return { kind: 'discard', point: definition.trashBin.point };
+      }
+
+      return { kind: 'await-escape', point: this.idlePoint(game) };
+    }
+
     const dirty = restaurant?.tables.find(
       /** 仅选择实际需要清理的已建餐桌，不根据顾客离场数量猜脏桌。 */
       (table: any) => table.phase === 'dirty' || table.phase === 'cleaning',
@@ -177,6 +265,47 @@ export class EgyptRestaurantFlowDriver extends YiquanFlowDriver {
       );
 
       return { kind: 'clean', tableId: dirty.id, point: table.cleanPoint };
+    }
+
+    if (this.firstManualCycle && !this.takeawayPaid) {
+      if (this.takeawayCustomerId)
+        return { kind: 'await-takeaway-payment', point: this.idlePoint(game) };
+
+      if (bag.includes(definition.product)) {
+        const candidates = state.customers
+          .filter(
+            /** 选择仍有足够耐心的新候位顾客，玩家本人正常走近交餐。 */
+            (customer: any) =>
+              customer.restaurant && customer.phase === 'restaurant-wait' && customer.wait < 12,
+          )
+          .sort(
+            /** 最近候位顾客优先，路程仍走真实导航。 */
+            (a: any, b: any) =>
+              Math.hypot(a.x - state.player.x, a.z - state.player.z) -
+              Math.hypot(b.x - state.player.x, b.z - state.player.z),
+          );
+
+        if (candidates[0]) {
+          const customer = candidates[0];
+
+          return {
+            kind: 'takeaway',
+            customerId: customer.id,
+            point: game._nearestFree({ x: customer.x + 1, z: customer.z }),
+          };
+        }
+
+        return { kind: 'await-customer', point: this.idlePoint(game) };
+      }
+
+      if (kitchen.stock > 0)
+        return {
+          kind: 'fetch',
+          station: kitchen.id,
+          product: definition.product,
+          minimum: 1,
+          point: this.contactPoint(game, kitchen, 'output'),
+        };
     }
 
     const cash = this.cashMission(game);
@@ -197,7 +326,11 @@ export class EgyptRestaurantFlowDriver extends YiquanFlowDriver {
       (table: any) => table.phase === 'waiting',
     );
 
-    if (waiting && bag.includes(definition.product)) {
+    if (
+      waiting &&
+      bag.includes(definition.product) &&
+      (!this.firstManualCycle || this.takeawayPaid)
+    ) {
       const table = definition.tables.find(
         /** 送餐点与清理点可分别在Creator修改，验证器不固定偏移。 */
         (entry: any) => entry.id === waiting.id,
@@ -284,6 +417,22 @@ export class EgyptRestaurantFlowDriver extends YiquanFlowDriver {
     return { kind: 'idle', point: this.idlePoint(game) };
   }
 
+  /** 丢弃期间的钱包、未领取现金和其它正常经营收益分别记账，避免把同时收款算成垃圾桶改钱。 */
+  private moneySnapshot(game: any): any {
+    return {
+      money: game.state.money,
+      earned: game.state.earned,
+      revenue: game.state.checkoutRevenue,
+      cash: game.state.cashPickups.reduce(
+        /** 逐枚按实际面额求现金总量，不使用网格数代替金额。 */
+        (sum: number, coin: any) => sum + coin.value,
+        0,
+      ),
+      inventory: [...game.state.player.inventory],
+      time: game.state.time,
+    };
+  }
+
   /** 所有驻留结束以真实库存、桌状态和支付完成为准，不调用动作提交或解锁接口。 */
   override missionComplete(game: any, mission: RestaurantMission): boolean {
     const state = game.state;
@@ -302,13 +451,17 @@ export class EgyptRestaurantFlowDriver extends YiquanFlowDriver {
         (coin: any) => coin.cashierId === mission.station,
       );
 
-    if (mission.kind === 'fetch')
-      return (
+    if (mission.kind === 'fetch' || mission.kind === 'discard-fetch') {
+      const complete =
         bag.filter(
           /** 背包中其它原料不计入本次领取目标。 */
           (product: string) => product === mission.product,
-        ).length >= mission.minimum! || bag.length >= state.player.capacity
-      );
+        ).length >= mission.minimum! || bag.length >= state.player.capacity;
+
+      if (complete && mission.kind === 'discard-fetch') this.discardHarvested = true;
+
+      return complete;
+    }
 
     if (mission.kind === 'deliver')
       return (
@@ -320,6 +473,55 @@ export class EgyptRestaurantFlowDriver extends YiquanFlowDriver {
     if (mission.kind === 'cook') return game.station(mission.station).stock >= mission.minimum!;
 
     if (mission.kind === 'serve') return !bag.includes(definition.product);
+
+    if (mission.kind === 'takeaway')
+      return (
+        !!this.takeawayCustomerId ||
+        !state.customers.some(
+          /** 已离开候位状态的对象不能追着强交，下一步重新找真实候位者。 */
+          (customer: any) =>
+            customer.id === mission.customerId && customer.phase === 'restaurant-wait',
+        )
+      );
+
+    if (mission.kind === 'await-customer') return age > 1;
+
+    if (mission.kind === 'await-takeaway-payment') return this.takeawayPaid;
+
+    if (mission.kind === 'discard') {
+      const complete = !bag.some(
+        /** 货币永远不当成垃圾；正常自然背包只包含采集和加工的商品。 */
+        (product: string) =>
+          !['cash', 'coin', 'coins', 'money', 'gold'].includes(product.toLowerCase()),
+      );
+
+      if (complete) this.discardAfter = this.moneySnapshot(game);
+
+      return complete || (this.discarded >= 2 && !this.discardPauseDone);
+    }
+
+    if (mission.kind === 'discard-pause') {
+      if (Math.hypot(state.player.x - mission.point.x, state.player.z - mission.point.z) > 0.35)
+        return false;
+
+      this.discardPauseBefore ??= this.moneySnapshot(game);
+
+      if (state.time - this.discardPauseBefore.time < 1) return false;
+
+      this.discardPauseAfter = this.moneySnapshot(game);
+
+      if (
+        JSON.stringify(this.discardPauseAfter.inventory) !==
+        JSON.stringify(this.discardPauseBefore.inventory)
+      )
+        throw new Error('离开垃圾桶原生输入区后仍发生丢弃');
+
+      this.discardPauseDone = true;
+
+      return true;
+    }
+
+    if (mission.kind === 'await-escape') return age > 1;
 
     if (mission.kind === 'observe-dirty') return this.observedAngry;
 
@@ -350,6 +552,8 @@ export class EgyptRestaurantFlowDriver extends YiquanFlowDriver {
 
   /** 前章完全复用既有自然流程；第二章只发普通寻路并在长时间卡点时留下完整诊断。 */
   override update(game: any, dt: number): void {
+    this.observedGame = game;
+
     if (this.done) return;
 
     if (!this.firstChapter.done) {
@@ -392,7 +596,17 @@ export class EgyptRestaurantFlowDriver extends YiquanFlowDriver {
       (id) => state.hired.includes(id),
     );
 
-    if (allBuilt && allHired && this.firstManualCycle && restaurant.served >= 3) {
+    this.allFacilitiesReady = allBuilt && allHired;
+
+    if (
+      allBuilt &&
+      allHired &&
+      this.firstManualCycle &&
+      this.takeawayPaid &&
+      (!definition.trashBin || this.discardAfter) &&
+      (restaurant.escapedCount || 0) >= 1 &&
+      restaurant.served >= 3
+    ) {
       this.done = true;
       this.milestones.complete = state.time;
       game.cancelMove();

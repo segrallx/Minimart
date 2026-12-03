@@ -302,6 +302,7 @@ export class PersistenceSystem {
           restaurant
             ? [
                 restaurant.kitchenStationId,
+                ...(restaurant.cashStationId ? [restaurant.cashStationId] : []),
                 restaurant.tomatoFieldId,
                 ...restaurant.eggStationIds,
                 ...restaurant.tables.map(
@@ -312,14 +313,21 @@ export class PersistenceSystem {
             : [],
         );
 
+        const firstChapterUpgrade =
+          !state.restaurant &&
+          [...expected].every(
+            /** 第一章旧档只允许补入本关显式声明的第二章设施。 */ (id) => additions.has(id),
+          );
+
+        const cashStationUpgrade =
+          !!restaurant?.cashStationId &&
+          expected.size === 1 &&
+          expected.has(restaurant.cashStationId);
+
         if (
           !restaurant ||
           save.levelId !== definition.id ||
-          state.restaurant ||
-          [...expected].some(
-            /** 普通关缺损或旧第一章既有设施缺失仍拒绝加载，不放宽完整性检查。 */ (id) =>
-              !additions.has(id),
-          )
+          (!firstChapterUpgrade && !cashStationUpgrade)
         )
           return false;
 
@@ -637,6 +645,23 @@ export class PersistenceSystem {
 
         Object.assign(station, copy(source), dynamic);
 
+        if (
+          station.id === definition.restaurant?.kitchenStationId &&
+          Number.isSafeInteger(station.stock) &&
+          Number.isSafeInteger(source.capacity) &&
+          source.capacity >= 0 &&
+          station.stock > source.capacity
+        ) {
+          // 成品台缩容只搬移旧存档的真实余货，不丢餐、不发钱，也不重新扣除加工原料。
+          const excess = station.stock - source.capacity;
+
+          for (let index = 0; index < excess; index++)
+            loaded.player.inventory.push(definition.restaurant.product);
+
+          // 旧档背包已满时仍完整归还，暂时超容量并由后续正常送餐自然释放空间。
+          station.stock = source.capacity;
+        }
+
         station.active = station.unlocked =
           definition.stages.some(
             /** 依据当前设施归属及已解锁阶段恢复启用状态，兼容手动编辑的解锁链。 */ (stage) =>
@@ -819,8 +844,30 @@ export class PersistenceSystem {
       for (const customer of loaded.customers)
         if (!customer.restaurant) game.customerAI.restoreCustomerGroup(customer);
 
+      const restaurantCash =
+        definition.restaurant?.cashStationId && game.station(definition.restaurant.cashStationId);
+
+      if (restaurantCash) {
+        const oldTableIds = new Set(
+          definition.restaurant!.tables.map(
+            /** 只迁移本餐馆旧桌上的金币，不影响第一章祭祀或其他收银收入。 */
+            (table) => table.stationId,
+          ),
+        );
+
+        for (const coin of loaded.cashPickups)
+          if (oldTableIds.has(coin.cashierId)) coin.cashierId = restaurantCash.id;
+
+        // 入口现金台只存币和领币，既有金币保留编号、面额与成熟时间，不恢复普通排队服务。
+        restaurantCash.queue = [];
+        restaurantCash.checkout = null;
+        game._cashSlotLayout(restaurantCash);
+      }
+
       for (const cashier of loaded.stations.filter(
-        /** 逐个恢复收银台的队列容量约束和现金堆布局。 */ (station) => station.kind === 'cashier',
+        /** 统一现金台不接普通结账队列，其余柜台沿用原恢复逻辑。 */
+        (station) =>
+          station.kind === 'cashier' && station.id !== definition.restaurant?.cashStationId,
       )) {
         const overflow = cashier.queue.splice(cashier.queueSlots.length);
 

@@ -8,7 +8,42 @@ export interface VideoOpeningGuide {
   z: number;
   y: number;
   build: true;
+  screenEdgeGuide: true;
   text: string;
+}
+
+/** 屏边方向仍指向同一真实世界目标，进入安全可见范围后恢复地面向下箭头。 */
+export function videoOpeningArrowPlacement(
+  targetX: number,
+  targetY: number,
+  viewport: { left: number; top: number; right: number; bottom: number },
+  scale: number,
+): { x: number; y: number; edge: boolean; rotation: number } | null {
+  if (!Number.isFinite(targetX) || !Number.isFinite(targetY)) return null;
+
+  const centerX = (viewport.left + viewport.right) / 2;
+  const centerY = (viewport.top + viewport.bottom) / 2;
+  const marginX = Math.max(28, 40 * scale);
+  const minX = Math.min(centerX, viewport.left + marginX);
+  const maxX = Math.max(centerX, viewport.right - marginX);
+  const minY = Math.min(centerY, viewport.top + Math.max(100, 80 * scale));
+  const maxY = Math.max(centerY, viewport.bottom - Math.max(96, 52 * scale));
+
+  if (targetX >= minX && targetX <= maxX && targetY >= minY && targetY <= maxY)
+    return { x: targetX, y: targetY, edge: false, rotation: 0 };
+
+  const dx = targetX - centerX;
+  const dy = targetY - centerY;
+  const xRatio = dx > 0 ? (maxX - centerX) / dx : dx < 0 ? (minX - centerX) / dx : Infinity;
+  const yRatio = dy > 0 ? (maxY - centerY) / dy : dy < 0 ? (minY - centerY) / dy : Infinity;
+  const ratio = Math.min(1, xRatio, yRatio);
+
+  return {
+    x: centerX + dx * ratio,
+    y: centerY + dy * ratio,
+    edge: true,
+    rotation: (Math.atan2(dy, dx) * 180) / Math.PI - 90,
+  };
 }
 
 /** 从真实存货、祭祀记录及已领取收益恢复开局进度，不另存教学标记或改动经营状态。 */
@@ -41,6 +76,7 @@ export function videoOpeningGuide(
           z: point.z,
           y: ground + 0.35,
           build: true,
+          screenEdgeGuide: true,
           text: '',
         }
       : null;

@@ -127,6 +127,10 @@ const config = {
     /** 复用原生番茄植株，挥割能力由独立田块定义决定。 */ (node) =>
       node.sourcePath === '/PROGRESS MANAGER/Plant_Tomato/plant_Tomato/plant_Tomato',
   ),
+  trashMeshes: map.nodes.filter(
+    /** 原MiniMart主垃圾桶及桶口部件完整复用，不去下载新的替代资源。 */
+    (node) => node.sourcePath.startsWith('/PROGRESS MANAGER/TrashBin/'),
+  ),
   table: egypt.nodes.find(
     /** 门前加工桌复用埃及低长木桌部件。 */ (node) =>
       node.sourcePath.includes('items_mm_altarTable_egyptPro'),
@@ -140,12 +144,31 @@ const built = await call('cocos_scene', {
   args: [JSON.stringify(config)],
 });
 
-const feedCovers = await call('cocos_scene', {
+const trashBin = await call('cocos_scene', {
   action: 'execute_method',
   uuid: c.properties.uuid.value,
-  name: 'ensureFeedCovers',
+  name: 'ensureTrashBin',
+  args: [JSON.stringify(config)],
+});
+
+const costs = await call('cocos_scene', {
+  action: 'execute_method',
+  uuid: c.properties.uuid.value,
+  name: 'syncRestaurantCosts',
   args: [],
 });
+
+// 已有地编的手工美术调整优先；仅初建或明确刷新初稿规格时重新校正尺寸与位置。
+const refreshVisuals = !built.preserved || process.argv.includes('--refresh-visuals');
+
+const feedCovers = refreshVisuals
+  ? await call('cocos_scene', {
+      action: 'execute_method',
+      uuid: c.properties.uuid.value,
+      name: 'ensureFeedCovers',
+      args: [],
+    })
+  : { preserved: true };
 
 const tomatoMeta = await json('cocos-first/assets/editor-models-unity1201/Chapter2Tomato.glb.meta');
 const tomatoAssets = Object.values(tomatoMeta.subMetas);
@@ -162,12 +185,25 @@ const tomatoMaterial = tomatoAssets.find(
 
 if (!tomatoMesh || !tomatoMaterial) throw new Error('番茄持久模型尚未完成Creator导入');
 
-const visualPolish = await call('cocos_scene', {
-  action: 'execute_method',
-  uuid: c.properties.uuid.value,
-  name: 'polishChapterVisuals',
-  args: [JSON.stringify({ meshUuid: tomatoMesh.uuid, materialUuid: tomatoMaterial.uuid })],
-});
+const visualPolish = refreshVisuals
+  ? await call('cocos_scene', {
+      action: 'execute_method',
+      uuid: c.properties.uuid.value,
+      name: 'polishChapterVisuals',
+      args: [JSON.stringify({ meshUuid: tomatoMesh.uuid, materialUuid: tomatoMaterial.uuid })],
+    })
+  : { preserved: true };
+
+const upgradeLayout = !built.preserved || process.argv.includes('--upgrade-layout');
+
+const layoutUpgrade = upgradeLayout
+  ? await call('cocos_scene', {
+      action: 'execute_method',
+      uuid: c.properties.uuid.value,
+      name: 'upgradeRestaurantLayout',
+      args: [JSON.stringify(config)],
+    })
+  : { preserved: true };
 
 if (process.argv.includes('--restore-first-chapter-guides')) {
   const preservation = await json('temp/egypt-restaurant/chapter1-preservation.json');
@@ -205,6 +241,16 @@ const interactions = await call('cocos_scene', {
   name: 'buildRestaurantInteractionLayout',
   args: [JSON.stringify(interactionPalette)],
 });
+
+const interactionCues =
+  upgradeLayout || !trashBin.preserved
+    ? await call('cocos_scene', {
+        action: 'execute_method',
+        uuid: c.properties.uuid.value,
+        name: 'ensureRestaurantInteractionCues',
+        args: [JSON.stringify(config)],
+      })
+    : { preserved: true };
 
 await call('cocos_scene', { action: 'save' });
 
@@ -259,6 +305,10 @@ await fs.writeFile(
       audit,
       feedCovers,
       visualPolish,
+      layoutUpgrade,
+      trashBin,
+      costs,
+      interactionCues,
       dirty,
     },
     null,
@@ -275,7 +325,22 @@ await fs.writeFile(
 
 await fs.writeFile(
   path.join(root, 'temp/egypt-chapter2/editor.json'),
-  JSON.stringify({ built, interactions, feedCovers, visualPolish, audit, dirty }, null, 2) + '\n',
+  JSON.stringify(
+    {
+      built,
+      interactions,
+      feedCovers,
+      visualPolish,
+      layoutUpgrade,
+      trashBin,
+      costs,
+      interactionCues,
+      audit,
+      dirty,
+    },
+    null,
+    2,
+  ) + '\n',
 );
 
 console.log(

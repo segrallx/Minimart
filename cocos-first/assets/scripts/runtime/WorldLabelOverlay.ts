@@ -1,7 +1,16 @@
-import { RESTAURANT_CLEAN_ICON } from '../RestaurantPresentation';
+import {
+  RESTAURANT_CLEAN_ICON,
+  restaurantInteractionHints,
+  restaurantCustomerPresentation,
+  separateRestaurantCustomerLabels,
+} from '../RestaurantPresentation';
 import { Vec3 } from 'cc';
 import { usesVideoPresentation, VIDEO_COIN_ICON } from '../VideoPresentation';
-import { videoInteractionHints, videoOpeningGuide } from '../InteractionCuePresentation';
+import {
+  videoInteractionHints,
+  videoOpeningArrowPlacement,
+  videoOpeningGuide,
+} from '../InteractionCuePresentation';
 import type { Camera } from 'cc';
 import { createCustomerBubble, syncCustomerBubble } from './CustomerBubblePresentation';
 
@@ -20,7 +29,10 @@ export interface WorldLabelEntry {
   visible: boolean;
   large?: boolean;
   showArrow?: boolean;
+  edgeArrow?: boolean;
+  arrowTransform?: string;
   patience?: number | null;
+  restaurantMood?: string;
 }
 
 /** MiniMart 保留这些公开字段，以兼容现有运行诊断入口。 */
@@ -36,6 +48,7 @@ export interface WorldLabelHost {
     unlocks?: any[];
     jobs?: any[];
     deliveryTasks?: any[];
+    restaurantSystem?: { getTakeawayOffer(): { customerId: string; amount: number } | null };
   };
   sceneView: {
     actors: Map<string, any>;
@@ -271,6 +284,7 @@ export function syncWorldLabels(host: WorldLabelHost): void {
   }
 
   labels.push(...videoInteractionHints(state, host.simulation.levelDefinition?.datasetRoot));
+  labels.push(...restaurantInteractionHints(state, host.simulation.levelDefinition?.restaurant));
 
   for (const task of host.simulation.deliveryTasks || []) {
     if (!task.available && !task.complete) continue;
@@ -287,35 +301,40 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     });
   }
 
+  const takeawayOffer = host.simulation.restaurantSystem?.getTakeawayOffer();
+
   for (const customer of state.customers || []) {
     if (customer.phase === 'entering') continue;
 
     const restaurant = customer.phase?.startsWith('restaurant-');
+
+    const restaurantStatus = restaurant
+      ? restaurantCustomerPresentation(customer, takeawayOffer)
+      : null;
+
     const exit = customer.phase === 'exit' || customer.phase === 'restaurant-exit';
     const queue = customer.phase === 'queue' || customer.phase === 'checkout';
 
     labels.push({
       x: customer.x,
       z: customer.z,
-      y: 8,
-      text:
-        restaurant && !exit
-          ? customer.phase === 'restaurant-wait'
-            ? '等位'
-            : customer.phase === 'restaurant-eat'
-              ? '用餐'
-              : '等餐'
-          : queue || exit
-            ? ''
-            : [
-                `${customer.currentCollected ?? customer.basket?.length ?? 0}`,
-                `/`,
-                `${customer.currentRequired ?? customer.desired ?? 1}`,
-              ].join(''),
+      y: restaurantStatus?.raised ? 10.5 : 8,
+      text: restaurant
+        ? restaurantStatus.text
+        : queue || exit
+          ? ''
+          : [
+              `${customer.currentCollected ?? customer.basket?.length ?? 0}`,
+              `/`,
+              `${customer.currentRequired ?? customer.desired ?? 1}`,
+            ].join(''),
       build: false,
       kind: restaurant ? 'restaurant-customer' : undefined,
       id: customer.id,
       product: restaurant ? 'meal' : customer.currentProduct,
+      icon: restaurantStatus?.icon,
+      restaurantTone: restaurantStatus?.tone,
+      escaped: !!customer.restaurantEscaped,
       queue,
       exit,
       angry: customer.angry,
@@ -359,14 +378,10 @@ export function syncWorldLabels(host: WorldLabelHost): void {
   }
 
   for (const station of state.stations || []) {
-    if (!station.active || !station.recipe) continue;
+    if (!station.active || !station.recipe || station.restaurantInputPoints) continue;
 
     for (const product of Object.keys(station.recipe)) {
-      const anchor =
-        host.worldUiAnchors.inputs?.[station.id]?.[product] ||
-        (station.restaurantInputPoints?.[product]
-          ? { ...station.restaurantInputPoints[product], y: 5 }
-          : null);
+      const anchor = host.worldUiAnchors.inputs?.[station.id]?.[product];
 
       if (!anchor) continue;
 
@@ -375,11 +390,7 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         id: `${station.id}:${product}`,
         kind: 'input',
         product,
-        text: station.restaurantInputPoints
-          ? station.inputs[product] > 0
-            ? String(station.inputs[product])
-            : '缺料'
-          : `${station.inputs[product] || 0}/${station.inputCapacity}`,
+        text: `${station.inputs[product] || 0}/${station.inputCapacity}`,
         patience: null,
       });
     }
@@ -422,7 +433,9 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     live.add(label.key);
 
     label.visible =
-      host.allMap || Math.hypot(label.x - state.player.x, label.z - state.player.z) <= 55;
+      label.screenEdgeGuide ||
+      host.allMap ||
+      Math.hypot(label.x - state.player.x, label.z - state.player.z) <= 55;
 
     if (!label.visible) continue;
 
@@ -443,6 +456,31 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     label.screenX = rect.left + (projected.x / canvas.width) * rect.width;
     label.screenY = rect.bottom - (projected.y / canvas.height) * rect.height;
 
+    if (label.screenEdgeGuide && !host.allMap) {
+      const placement = videoOpeningArrowPlacement(
+        label.screenX,
+        label.screenY,
+        {
+          left: Math.max(0, rect.left),
+          top: Math.max(0, rect.bottom - rect.height),
+          right: Math.min(innerWidth, rect.left + rect.width),
+          bottom: Math.min(innerHeight, rect.bottom),
+        },
+        uiScale,
+      );
+
+      label.visible = !!placement;
+
+      if (placement) {
+        label.screenX = placement.x;
+        label.screenY = placement.y;
+        label.edgeArrow = placement.edge;
+        label.arrowRotation = placement.rotation;
+      }
+
+      continue;
+    }
+
     label.visible =
       Number.isFinite(label.screenX) &&
       Number.isFinite(label.screenY) &&
@@ -451,6 +489,8 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       label.screenY >= 10 &&
       label.screenY <= innerHeight - 15;
   }
+
+  separateRestaurantCustomerLabels(labels, uiScale);
 
   for (const [key, entry] of host.labelNodes) {
     if (!live.has(key)) {
@@ -524,7 +564,15 @@ export function syncWorldLabels(host: WorldLabelHost): void {
 
     if (!label.visible) continue;
 
-    const translateY = (label.build && !label.job) || label.kind === 'max' ? '-100%' : '-50%';
+    if (label.kind === 'restaurant-customer' && entry.restaurantMood !== label.restaurantTone) {
+      entry.restaurantMood = label.restaurantTone;
+      entry.el.style.background = label.restaurantTone === 'escape' ? '#ffe0d9f2' : '#fff5e4ed';
+      entry.el.style.color = label.restaurantTone === 'escape' ? '#a33325' : '#5b462d';
+      entry.el.style.border = label.restaurantTone === 'escape' ? '1.5px solid #c64b3b' : 'none';
+    }
+
+    const translateY =
+      !label.edgeArrow && ((label.build && !label.job) || label.kind === 'max') ? '-100%' : '-50%';
 
     const transform = [
       `translate3d(${label.screenX}px,${label.screenY}px,0)`,
@@ -567,7 +615,7 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       entry.src = src;
     }
 
-    const value = !label.build && label.angry ? '' : label.text;
+    const value = !label.build && label.angry && !label.escaped ? '' : label.text;
 
     if (entry.value !== value) {
       entry.text.nodeValue = value;
@@ -576,6 +624,21 @@ export function syncWorldLabels(host: WorldLabelHost): void {
 
     if (label.build) {
       const arrow = !!next && label.id === padLabelId(next) && !host.allMap;
+
+      if (label.screenEdgeGuide) {
+        const edge = !!label.edgeArrow;
+        const arrowTransform = edge ? `rotate(${label.arrowRotation}deg)` : '';
+
+        if (entry.edgeArrow !== edge) {
+          entry.el.dataset.offscreen = String(edge);
+          entry.edgeArrow = edge;
+        }
+
+        if (entry.arrowTransform !== arrowTransform) {
+          entry.arrow.style.transform = arrowTransform;
+          entry.arrowTransform = arrowTransform;
+        }
+      }
 
       if (entry.showArrow !== arrow) {
         entry.arrow.style.display = arrow ? '' : 'none';

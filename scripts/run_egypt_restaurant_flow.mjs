@@ -29,6 +29,25 @@ function snapshot(current) {
     earned: state.earned,
     checkoutRevenue: state.checkoutRevenue,
     restaurant: structuredClone(state.restaurant),
+    ritual: structuredClone(state.ritual),
+    restaurantCustomers: state.customers
+      .filter(
+        /** 待支付、已支付和逃单中的角色保留自己的状态，读档不得凭空补单。 */
+        (customer) => customer.restaurant,
+      )
+      .map(
+        /** 路径可重规划，支付幂等标记与真实外带餐盘不可丢失。 */
+        (customer) => ({
+          id: customer.id,
+          phase: customer.phase,
+          basket: [...customer.basket],
+          takeaway: customer.restaurantTakeaway,
+          escaped: customer.restaurantEscaped,
+          pending: customer.pendingRestaurantPayment,
+          paid: customer.restaurantPaymentCreated,
+          decided: customer.restaurantEscapeDecided,
+        }),
+      ),
     playerInventory: [...state.player.inventory],
     workers: state.workers.map(
       /** 员工实际背负内容必须原样恢复，任务路径允许按作者布局重新规划。 */
@@ -65,6 +84,74 @@ try {
   assert(driver.observedAngry, '脏桌未清必须导致无座顾客等位超时愤怒离开');
   assert(driver.milestones.manualTomato !== undefined, '必须真实挥割并背起番茄');
   assert(driver.milestones.manualEgg !== undefined, '必须真实领取鸡窝自然产出的蛋');
+  assert(driver.takeawayPaid, '必须真实交出外带大餐并在入口收到6金币');
+  assert(game.state.restaurant.escapedCount >= 1, '真实默认随机必须观察到堂食逃单');
+  assert(game.state.restaurant.unpaidLedger.length >= 1, '逃单必须保留未付账目');
+  assert(driver.discarded >= 3 && driver.discardHarvested, '必须新割至少3番茄并真实逐件丢弃');
+  assert.equal(driver.discardAfter.money, driver.discardBefore.money, '丢弃不得改变玩家钱包');
+
+  assert.equal(
+    driver.discardBefore.inventory.length - driver.discardAfter.inventory.length,
+    driver.discarded,
+    '垃圾桶实际扣包件数必须与逐件丢弃事件守恒',
+  );
+
+  assert(driver.discardPauseDone, '必须离开输入区并验证不再继续丢弃');
+  assert.deepEqual(driver.discardPauseAfter.inventory, driver.discardPauseBefore.inventory);
+
+  assert.equal(
+    driver.discardAfter.cash - driver.discardBefore.cash,
+    driver.discardAfter.revenue -
+      driver.discardBefore.revenue -
+      (driver.discardAfter.earned - driver.discardBefore.earned),
+    '扣除同期真实经营收入和拾款后，垃圾桶不得改变现金池',
+  );
+
+  const cashStation = game.station(definition.restaurant.cashStationId);
+  const paymentPoint = cashStation.customerSlots[0] || cashStation.usePoint;
+
+  const payments = driver.events.filter(
+    /** 只统计顾客真正交币的完成事件，离桌事件不算提前收入。 */
+    (event) => event.type === 'restaurant-finished',
+  );
+
+  for (const payment of payments)
+    assert(
+      Math.hypot(payment.position.x - paymentPoint.x, payment.position.z - paymentPoint.z) <= 0.4,
+      '餐费必须由顾客真实走到入口再支付',
+    );
+
+  report.takeaway = payments.find(
+    /** 外带的6币订单必须有真实外带标记，不把堂食降价当外带。 */
+    (payment) => payment.customer?.takeaway && payment.amount === 6,
+  );
+
+  assert(report.takeaway && report.takeaway.customer.basket.includes('meal'));
+  assert(!report.takeaway.customer.escaped && report.takeaway.customer.paid);
+
+  const escapedIds = new Set(
+    game.state.restaurant.unpaidLedger.map(
+      /** 每笔未付账目对应唯一真实逃单顾客，不能在离场后补为已付订单。 */
+      (entry) => entry.customerId,
+    ),
+  );
+
+  assert(
+    !payments.some(
+      /** 默认随机逃单者必须没有任何收入完成事件。 */
+      (payment) => escapedIds.has(payment.customerId),
+    ),
+    '逃单顾客不得产生已付收入',
+  );
+
+  report.discard = {
+    before: driver.discardBefore,
+    after: driver.discardAfter,
+    count: driver.discarded,
+    pauseBefore: driver.discardPauseBefore,
+    pauseAfter: driver.discardPauseAfter,
+  };
+
   report.naturalCompletedAt = game.state.time;
 
   const beforeReload = snapshot(game);
@@ -182,6 +269,7 @@ try {
 
 report.milestones = driver.milestones;
 report.firstChapter = driver.firstChapter.milestones;
+report.firstChapterEvents = driver.firstChapter.events;
 report.events = driver.events;
 report.history = driver.history;
 report.mission = driver.mission;

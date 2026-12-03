@@ -8,7 +8,7 @@ export interface NativeInteractionMat {
   contactId: string;
   product: string;
   corners: readonly Point[];
-  /** 视频祭台台前领币区可显式声明独立接触高度，普通操作仍要求设施台面高度。 */
+  /** 视频关明确的台前领币和地面供布区可保存独立高度，其它操作仍要求设施台面高度。 */
   contactHeight?: number;
   capsule?: { start: Point; end: Point; radius: number };
 }

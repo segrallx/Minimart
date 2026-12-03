@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   videoInteractionHints,
+  videoOpeningArrowPlacement,
   videoOpeningGuide,
 } from '../cocos-first/assets/scripts/InteractionCuePresentation.ts';
 
@@ -208,4 +209,49 @@ test('开局箭头读档不倒退，使用作者点且不污染旧关', () => {
   assert.equal(videoOpeningGuide(saved, 'mm/unity-egypt1201'), null);
   saved.stations.push({ id: 'u142', active: true });
   assert.equal(videoOpeningGuide(saved, datasetRoot), null);
+});
+
+/** 黄色SVG原本向下，屏边旋转需分别朝真实目标的上下左右，回到屏内恢复零旋转。 */
+test('视频开局屏边箭头沿投影方向夹在安全边界且恢复原世界锚点', () => {
+  const viewport = { left: 0, top: 0, right: 1280, bottom: 720 };
+
+  for (const [x, y, expectedRotation, expectedX, expectedY] of [
+    [2000, 360, -90, 1240, 360],
+    [-200, 360, 90, 40, 360],
+    [640, -200, -180, 640, 100],
+    [640, 1200, 0, 640, 624],
+  ]) {
+    const placement = videoOpeningArrowPlacement(x, y, viewport, 1);
+
+    assert.equal(placement.edge, true);
+    assert.equal(placement.rotation, expectedRotation);
+    assert.equal(placement.x, expectedX);
+    assert.equal(placement.y, expectedY);
+  }
+
+  const diagonal = videoOpeningArrowPlacement(2000, 1200, viewport, 1);
+
+  assert.equal(diagonal.edge, true);
+  assert.equal(diagonal.y, 624);
+  assert(diagonal.x > 640 && diagonal.x < 1240);
+
+  assert.deepEqual(videoOpeningArrowPlacement(700, 400, viewport, 1), {
+    x: 700,
+    y: 400,
+    edge: false,
+    rotation: 0,
+  });
+
+  assert.equal(videoOpeningArrowPlacement(NaN, 400, viewport, 1), null);
+
+  const inset = videoOpeningArrowPlacement(
+    2500,
+    390,
+    { left: 100, top: 30, right: 900, bottom: 750 },
+    1.6,
+  );
+
+  assert.equal(inset.x, 836);
+  assert.equal(inset.y, 390);
+  assert.equal(inset.rotation, -90);
 });

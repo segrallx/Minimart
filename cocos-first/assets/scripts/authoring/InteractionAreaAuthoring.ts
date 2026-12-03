@@ -35,7 +35,7 @@ export class InteractionAreaAuthoring extends Component {
 
   @property({
     displayName: '使用区域独立接触高度',
-    tooltip: '仅视频祭台台前领币区启用；高度取本区域根节点。',
+    tooltip: '仅视频祭台台前领币区与楼梯下放布区启用；高度取本区域根节点。',
   })
   useContactHeight = false;
 

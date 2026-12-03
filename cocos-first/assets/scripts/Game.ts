@@ -145,6 +145,7 @@ export class Game implements SimulationContext {
     this._sectionGateStates = new Map();
     this.interaction = null;
     this.deliveryTaskSystem.resetInteraction();
+    this.restaurantSystem.resetInteraction();
   }
 
   /** 按关卡本金建立新局并独立记账、固定随机种子，同步导航和升级地贴。 */
