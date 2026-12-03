@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import { WORKER_FATIGUE_DEFAULTS } from '../cocos-first/assets/scripts/simulation/WorkerFatigueSystem.ts';
 import { DEFAULT_CARRY_DECAY } from '../cocos-first/assets/scripts/simulation/CarryDecaySystem.ts';
 import { THIEF_DEFAULTS } from '../cocos-first/assets/scripts/simulation/ThiefSystem.ts';
+import { appendRestaurantDefinition } from './egypt_chapter2_definition.mjs';
 
 const assets = new URL('../cocos-first/assets/', import.meta.url);
 const source = new URL('resources/mm/unity-egypt1201/', assets);
@@ -503,6 +504,8 @@ const definition = {
   },
 };
 
+appendRestaurantDefinition(definition);
+
 await fs.mkdir(target, { recursive: true });
 
 /** 资源基线不写meta；所有UUID由随后Creator导入产生。 */
@@ -518,6 +521,19 @@ await write('scene', {
   showCashierZones: false,
   nodes: sceneNodes,
 });
+
+for (const station of definition.stations) {
+  if (!station.id.startsWith('video-')) continue;
+
+  slots[station.id] = {
+    inputSlots: station.inputSlots || [],
+    outputSlots: station.outputSlots || [],
+    inputGroups: Object.entries(station.restaurantInputSlots || {}).map(
+      /** 双原料显式标记商品，渲染和转移动画不会把鸡蛋误放到番茄木箱。 */
+      ([productId, groupSlots]) => ({ productId, slots: groupSlots }),
+    ),
+  };
+}
 
 await write('interaction-slots', slots);
 await write('checkout-anchors', {});

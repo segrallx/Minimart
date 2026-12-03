@@ -11,8 +11,8 @@
   "releaseOrigin": "http://127.0.0.1:8500/",
   "browser": {
     "passed": true,
-    "url": "http://127.0.0.1:8500/?scene=unity-egypt1201-video&qaSlot=unlock-editor&run=gameplay-hazards-1796306300857",
-    "saveKey": "mm-unity-egypt1201-video-v1:unlock-editor:draft:gameplay-hazards-1796306300857",
+    "url": "http://127.0.0.1:8500/?scene=unity-egypt1201-video&qaSlot=unlock-editor&run=gameplay-hazards-1796308283835",
+    "saveKey": "mm-unity-egypt1201-video-v1:unlock-editor:draft:gameplay-hazards-1796308283835",
     "coverage": {
       "natural": "正常取布、割棉、首轮收入、招聘、工作五轮、靠近并逐币支付工资",
       "decay": "真实取得开局布卷及首单金币后普通走离，停留触发真实年龄警告和丢失",
@@ -96,7 +96,7 @@
     ]
   },
   "nativeAuthoring": {
-    "node": "a2U5FOaE9MvL3nD/13zN3M",
+    "node": "f1gyAWqLRJrLMSTKf27J4f",
     "anchors": 4,
     "stealReference": "d5TgdUOg1DraXkgRiAZSJ9",
     "definitions": {
@@ -185,7 +185,7 @@
       "顾客到入口统一付款点后突然加速逃单，该单不产币",
       "番茄田开局未建，实际金币付款后开放"
     ],
-    "status": "sent-to-active-chapter2-chat"
+    "status": "requirements-and-shared-fatigue-integrated-and-browser-passed"
   },
   "checks": {
     "fullVerify": {
@@ -201,7 +201,8 @@
         "中文函数注释",
         "TypeScript类型",
         "全部经营与表现回归"
-      ]
+      ],
+      "commit": "f6114f2"
     },
     "workerFatigueFocused": 20,
     "carryAndCombinedAndCreatorFocused": 18,
@@ -211,14 +212,19 @@
     "formerlyFailingFixtures": 33
   },
   "sourceHashes": {
-    "cocos-first/assets/scenes/Store1201_Video.scene": "6879373c66673e86ebeb33ed212aabddd73b755af1c445a33a10dbf5ce1f8775",
-    "cocos-first/assets/scripts/Game.ts": "80b7de15b9fb71648966b93e3a21fc8895dbdadc0930154f9affdfca609bd55a",
-    "cocos-first/assets/scripts/SceneView.ts": "e923e60e26520d3af40b733b3e9dc90fa4ae28467f7c4c6daad69a1ce184d754",
+    "cocos-first/assets/scenes/Store1201_Video.scene": "8e6ff34abfbbfdb0ca1cd7aa8513f104b22e2fa29258a42792c967c5aada95c8",
+    "cocos-first/assets/scripts/Game.ts": "f1d8f9dc93a87b1021d5677131f5e7115ca0738ccb7225e53ad8f6e6aa5b3aa4",
+    "cocos-first/assets/scripts/SceneView.ts": "87de0baba9da71099d1baf2fe6997705ae6833642f5c85eaed90ce7aacf5637c",
     "cocos-first/assets/scripts/simulation/WorkerFatigueSystem.ts": "44296e54b3402968c574ce0e7dfe056c91c41a308218adcc778734ba2a87d5e1",
     "cocos-first/assets/scripts/simulation/CarryDecaySystem.ts": "35c6331fa520fca0456265cbbdf814e2693b10ed0c441bcab72e5a4550728025",
     "cocos-first/assets/scripts/simulation/ThiefSystem.ts": "ad25080dc105837ea2d35d8ead0f19a6ce81454419429910204b05f16b894d74",
     "cocos-first/assets/scripts/authoring/GameplayHazardsAuthoring.ts": "a296625fa42ee78a655353b9986d64e4e295921fce6c7f6a61c151b036c4d610",
-    "cocos-first/assets/scripts/authoring/LevelAuthoring.ts": "7d6ddd8c76fcdb7e01d62cafd9383d6d217afa967550859aee4a8964a46595cf"
+    "cocos-first/assets/scripts/authoring/LevelAuthoring.ts": "936838fc5043edea49c3c828314695abd9cde25ed116cc443c7890826ca1735f",
+    "cocos-first/assets/scripts/level/LevelDefinition.ts": "7fa66a75a88d8e230067768f1edbf9397381e93e13a9060db906d0f60a112916",
+    "cocos-first/assets/scripts/simulation/RestaurantSystem.ts": "4091e2cf50ca6effe05b6dee65a80d0ce9fd68521d3f766687ae976a758aa331",
+    "cocos-first/assets/scripts/rendering/ActorRenderer.ts": "1625fdafafb6ee8bcbbfa2c861965131b8f515ce384373d7b8b1ce946cdb9787",
+    "cocos-first/assets/scripts/rendering/InteractionTransferRenderer.ts": "7606acd67109c1ded4d4b6b68b9616ba1cc3f42b27826b2e0cefa92765fdcc09",
+    "cocos-first/assets/scripts/runtime/WorldLabelOverlay.ts": "9ea08c4853242bbe3b18b90d12d626e34fa5d7e2d5f28e67ba1bbec4a9f99f16"
   },
   "evidence": [
     {
@@ -235,7 +241,7 @@
     },
     {
       "file": "old-wallet-coin-drops.png",
-      "sha256": "cf3052878f3767b24a19545cfb419b5b91fcdaf4d07db78dd451c33b0beb62e7"
+      "sha256": "b09a5b323e1e0a6c736decc47b2f76d4d1bcde3ece30741a25225275e201fc98"
     },
     {
       "file": "thief-carries-twenty-real-coins.png",
@@ -260,11 +266,15 @@
     {
       "file": "portrait-thief-disappears-in-gray-smoke.png",
       "sha256": "70eaf7b58f5dc44385cd2aa29e932c9e4d66bc5c9466ddbaf6bca51b992706d2"
+    },
+    {
+      "file": "restaurant-shared-wages.png",
+      "sha256": "1c89fb91e0bf7d15744edfc41d7d533127256cae7c9bb199ab3226dde8dfc446"
     }
   ],
   "portrait": {
     "passed": true,
-    "url": "http://127.0.0.1:8500/?scene=unity-egypt1201-video&qaSlot=unlock-editor&run=gameplay-hazards-1796306300859",
+    "url": "http://127.0.0.1:8500/?scene=unity-egypt1201-video&qaSlot=unlock-editor&run=gameplay-hazards-1796308283834",
     "viewport": {
       "width": 390,
       "height": 844,
@@ -307,7 +317,7 @@
     "creator": "3.8.6",
     "passed": true,
     "localOnly": true,
-    "completedAt": "2026-12-03 21:58:12 +08:00"
+    "completedAt": "2026-12-03 22:30:54 +08:00"
   },
   "naturalFlow": {
     "success": true,
@@ -379,5 +389,146 @@
       ]
     },
     "interpretation": "自动普通寻路基准，不等于真人耗时；新工资与损失规则下尚不符合原片一分钟节奏"
+  },
+  "integration": {
+    "main": "bcdc376",
+    "preservedNativeNodes": 2345,
+    "preservedAttributes": [
+      "name",
+      "position",
+      "rotation",
+      "scale",
+      "active",
+      "layer"
+    ],
+    "nativeAuthoringAddedInEditor": true,
+    "affectedRegressions": {
+      "passed": true,
+      "tests": 200,
+      "fail": 0
+    },
+    "restaurantFatigue": {
+      "passed": true,
+      "tests": 6,
+      "threeRoles": true,
+      "callbackSaveAtomic": true,
+      "completedTableReservationReleased": true
+    },
+    "restaurantNatural": {
+      "passed": true,
+      "naturalCommandsOnly": true,
+      "completedAt": 1125.2999999995243,
+      "zeroInput": [
+        {
+          "id": "worker-restaurant-chef",
+          "cycles": 5,
+          "paid": 0
+        },
+        {
+          "id": "worker-restaurant-porter",
+          "cycles": 5,
+          "paid": 0
+        },
+        {
+          "id": "worker-restaurant-waiter",
+          "cycles": 5,
+          "paid": 18
+        }
+      ],
+      "zeroInputSeconds": 125,
+      "maintenanceSeconds": 480,
+      "maintenancePlayerCommands": 134,
+      "servedBefore": 16,
+      "servedAfter": 39,
+      "wages": 1102,
+      "resumed": 56,
+      "takeaway": true,
+      "discarded": 7,
+      "persistence": true
+    },
+    "preflight": {
+      "passed": true,
+      "format": true,
+      "pythonFormat": true,
+      "chineseComments": true,
+      "typecheck": true
+    },
+    "restaurantBrowser": {
+      "passed": true,
+      "url": "http://127.0.0.1:8500/?scene=unity-egypt1201-video&qaSlot=unlock-editor&run=restaurant-browser-1796308702182",
+      "errors": [],
+      "network": [],
+      "milestones": {
+        "expansion": 185.60000000000795,
+        "firstFatigue": 186.7000000000082,
+        "firstWage": 190.6500000000091,
+        "firstResume": 192.9000000000096,
+        "manualTomato": 352.75000000004593,
+        "manualEgg": 357.1000000000469,
+        "firstMeal": 370.40000000004994,
+        "firstEscape": 567.2000000000319,
+        "firstDirty": 582.0500000000184,
+        "firstRestaurantSale": 582.2000000000182,
+        "firstAngryExit": 587.8500000000131,
+        "manualCycle": 591.8000000000095,
+        "takeawayAccepted": 594.7500000000068,
+        "takeawayPaid": 595.8500000000058,
+        "firstDiscard": 1354.349999999316,
+        "complete": 1356.9499999993136
+      },
+      "servedBefore": 22,
+      "servedAfter": 43,
+      "zeroInputResting": [
+        {
+          "id": "worker-restaurant-porter",
+          "cycles": 5,
+          "wage": 20,
+          "paid": 0,
+          "totalCycles": 5
+        },
+        {
+          "id": "worker-restaurant-waiter",
+          "cycles": 5,
+          "wage": 20,
+          "paid": 0,
+          "totalCycles": 10
+        }
+      ],
+      "viewports": [
+        {
+          "width": 1280,
+          "height": 800,
+          "dpr": 2,
+          "canvasWidth": 2560,
+          "canvasHeight": 1600,
+          "rectWidth": 1280,
+          "rectHeight": 800,
+          "aspect": 1.6
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "dpr": 2,
+          "canvasWidth": 1688,
+          "canvasHeight": 780,
+          "rectWidth": 844,
+          "rectHeight": 390,
+          "aspect": 2.164102564102564
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "dpr": 2,
+          "canvasWidth": 780,
+          "canvasHeight": 1688,
+          "rectWidth": 390,
+          "rectHeight": 844,
+          "aspect": 0.46208530805687204
+        }
+      ],
+      "browserCleanup": "close-protocol-timeout-browser-already-exited",
+      "cleanupNote": "实际浏览器已退出且无子进程，结束当前Node残余关闭协议等待；后续脚本已增加15秒上限",
+      "cleanupCodeBranchesChecked": 2
+    }
   }
 }

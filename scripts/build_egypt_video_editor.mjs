@@ -275,6 +275,12 @@ await import('./build_gameplay_hazards_editor.mjs');
 
 await call('cocos_scene', { action: 'save' });
 
+// 显式全场初建后接上第二章追加器；共享同一端口核对，禁止跨工作副本补建。
+if (definition.restaurant) {
+  process.env.MINIMART_IMPORT_MCP ||= 'http://127.0.0.1:3005/mcp';
+  await import('./build_egypt_chapter2_editor.mjs');
+}
+
 const compiled = await call('cocos_scene', {
   action: 'execute_method',
   uuid: a.properties.uuid.value,

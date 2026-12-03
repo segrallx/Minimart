@@ -62,6 +62,124 @@
       "requires": [
         "job:worker-3"
       ]
+    },
+    {
+      "id": "build-video-tomato-field",
+      "name": "开垦番茄田",
+      "cost": 80,
+      "x": 0,
+      "z": -9,
+      "stations": [
+        "video-tomato-field"
+      ],
+      "requires": [
+        "video-expansion"
+      ]
+    },
+    {
+      "id": "build-video-coop-1",
+      "name": "鸡窝一",
+      "cost": 100,
+      "x": -53,
+      "z": -11,
+      "stations": [
+        "video-coop-1"
+      ],
+      "requires": [
+        "build-video-tomato-field"
+      ]
+    },
+    {
+      "id": "build-video-kitchen",
+      "name": "大餐加工桌",
+      "cost": 120,
+      "x": -48,
+      "z": 6,
+      "stations": [
+        "video-kitchen"
+      ],
+      "requires": [
+        "build-video-coop-1"
+      ]
+    },
+    {
+      "id": "build-video-table-1",
+      "name": "餐桌1",
+      "cost": 140,
+      "x": -31,
+      "z": 27.5,
+      "stations": [
+        "video-table-1",
+        "video-restaurant-cash"
+      ],
+      "requires": [
+        "build-video-kitchen"
+      ]
+    },
+    {
+      "id": "build-video-table-2",
+      "name": "餐桌2",
+      "cost": 160,
+      "x": -16,
+      "z": 27.5,
+      "stations": [
+        "video-table-2"
+      ],
+      "requires": [
+        "build-video-table-1"
+      ]
+    },
+    {
+      "id": "build-video-table-3",
+      "name": "餐桌3",
+      "cost": 200,
+      "x": -31,
+      "z": 11.5,
+      "stations": [
+        "video-table-3"
+      ],
+      "requires": [
+        "build-video-table-2"
+      ]
+    },
+    {
+      "id": "build-video-table-4",
+      "name": "餐桌4",
+      "cost": 220,
+      "x": -16,
+      "z": 11.5,
+      "stations": [
+        "video-table-4"
+      ],
+      "requires": [
+        "build-video-table-3"
+      ]
+    },
+    {
+      "id": "build-video-coop-2",
+      "name": "鸡窝二",
+      "cost": 180,
+      "x": -64,
+      "z": -11,
+      "stations": [
+        "video-coop-2"
+      ],
+      "requires": [
+        "build-video-table-2"
+      ]
+    },
+    {
+      "id": "build-video-coop-3",
+      "name": "鸡窝三",
+      "cost": 240,
+      "x": -42,
+      "z": -11,
+      "stations": [
+        "video-coop-3"
+      ],
+      "requires": [
+        "build-video-table-4"
+      ]
     }
   ],
   "jobs": [
@@ -131,6 +249,85 @@
       ],
       "products": [
         "cloth"
+      ]
+    },
+    {
+      "id": "restaurant-chef",
+      "name": "厨师",
+      "role": "chef",
+      "cost": 160,
+      "x": -58,
+      "z": 22,
+      "spawnPoint": {
+        "x": -59,
+        "z": 19
+      },
+      "requires": [
+        "build-video-table-1"
+      ],
+      "visualRole": "worker2",
+      "targetStations": [
+        "video-kitchen"
+      ],
+      "products": [
+        "meal"
+      ]
+    },
+    {
+      "id": "restaurant-porter",
+      "name": "原料搬运工",
+      "role": "porter",
+      "cost": 180,
+      "x": -36,
+      "z": -7,
+      "spawnPoint": {
+        "x": -36,
+        "z": -3
+      },
+      "requires": [
+        "build-video-table-1"
+      ],
+      "visualRole": "worker1",
+      "sourceStations": [
+        "video-tomato-field",
+        "video-coop-1",
+        "video-coop-2",
+        "video-coop-3"
+      ],
+      "targetStations": [
+        "video-kitchen"
+      ],
+      "products": [
+        "tomato",
+        "egg"
+      ]
+    },
+    {
+      "id": "restaurant-waiter",
+      "name": "服务员",
+      "role": "waiter",
+      "cost": 200,
+      "x": -20,
+      "z": 5,
+      "spawnPoint": {
+        "x": -22,
+        "z": 3
+      },
+      "requires": [
+        "build-video-table-1"
+      ],
+      "visualRole": "worker3",
+      "sourceStations": [
+        "video-kitchen"
+      ],
+      "targetStations": [
+        "video-table-1",
+        "video-table-2",
+        "video-table-3",
+        "video-table-4"
+      ],
+      "products": [
+        "meal"
       ]
     }
   ],
@@ -3969,6 +4166,2512 @@
         "y": 0,
         "z": 13
       }
+    },
+    {
+      "id": "video-tomato-field",
+      "name": "番茄田",
+      "kind": "plant",
+      "product": "tomato",
+      "x": 0,
+      "y": 0,
+      "z": -25,
+      "active": false,
+      "unlocked": false,
+      "stock": 25,
+      "capacity": 25,
+      "width": 25,
+      "depth": 25,
+      "usePoint": {
+        "x": 0,
+        "y": 0,
+        "z": -25
+      },
+      "navigationObstacles": [],
+      "navigationAccessPoints": [],
+      "demandSource": false,
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0,
+      "outputPoint": {
+        "x": 0,
+        "y": 0,
+        "z": -25
+      },
+      "cropPatches": [
+        {
+          "id": "restaurant-tomato-0",
+          "x": -8,
+          "z": -33,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-1",
+          "x": -4,
+          "z": -33,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-2",
+          "x": 0,
+          "z": -33,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-3",
+          "x": 4,
+          "z": -33,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-4",
+          "x": 8,
+          "z": -33,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-5",
+          "x": -8,
+          "z": -29,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-6",
+          "x": -4,
+          "z": -29,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-7",
+          "x": 0,
+          "z": -29,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-8",
+          "x": 4,
+          "z": -29,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-9",
+          "x": 8,
+          "z": -29,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-10",
+          "x": -8,
+          "z": -25,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-11",
+          "x": -4,
+          "z": -25,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-12",
+          "x": 0,
+          "z": -25,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-13",
+          "x": 4,
+          "z": -25,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-14",
+          "x": 8,
+          "z": -25,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-15",
+          "x": -8,
+          "z": -21,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-16",
+          "x": -4,
+          "z": -21,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-17",
+          "x": 0,
+          "z": -21,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-18",
+          "x": 4,
+          "z": -21,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-19",
+          "x": 8,
+          "z": -21,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-20",
+          "x": -8,
+          "z": -17,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-21",
+          "x": -4,
+          "z": -17,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-22",
+          "x": 0,
+          "z": -17,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-23",
+          "x": 4,
+          "z": -17,
+          "readyAt": 0
+        },
+        {
+          "id": "restaurant-tomato-24",
+          "x": 8,
+          "z": -17,
+          "readyAt": 0
+        }
+      ],
+      "mowToInventory": true,
+      "mowReach": 7,
+      "mowRegrowSeconds": 8,
+      "regrowDuration": 8
+    },
+    {
+      "id": "video-coop-1",
+      "name": "鸡窝1",
+      "kind": "plant",
+      "product": "egg",
+      "x": -53,
+      "y": 0,
+      "z": -18,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 6,
+      "width": 7,
+      "depth": 7,
+      "usePoint": {
+        "x": -53,
+        "y": 0,
+        "z": -13
+      },
+      "navigationObstacles": [
+        {
+          "id": "restaurant-coop-body-0",
+          "x1": -56.5,
+          "x2": -49.5,
+          "z1": -21.5,
+          "z2": -16.5
+        }
+      ],
+      "navigationAccessPoints": [],
+      "demandSource": false,
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0,
+      "regrowDuration": 6,
+      "outputPoint": {
+        "x": -53,
+        "y": 0,
+        "z": -13
+      },
+      "outputSlots": [
+        {
+          "id": "coop-0-egg-0",
+          "x": -54,
+          "y": 0.35,
+          "z": -15.5,
+          "position": [
+            -54,
+            0.35,
+            15.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-0-egg-1",
+          "x": -53,
+          "y": 0.35,
+          "z": -15.5,
+          "position": [
+            -53,
+            0.35,
+            15.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-0-egg-2",
+          "x": -52,
+          "y": 0.35,
+          "z": -15.5,
+          "position": [
+            -52,
+            0.35,
+            15.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-0-egg-3",
+          "x": -54,
+          "y": 0.35,
+          "z": -14.5,
+          "position": [
+            -54,
+            0.35,
+            14.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-0-egg-4",
+          "x": -53,
+          "y": 0.35,
+          "z": -14.5,
+          "position": [
+            -53,
+            0.35,
+            14.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-0-egg-5",
+          "x": -52,
+          "y": 0.35,
+          "z": -14.5,
+          "position": [
+            -52,
+            0.35,
+            14.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video-coop-2",
+      "name": "鸡窝2",
+      "kind": "plant",
+      "product": "egg",
+      "x": -64,
+      "y": 0,
+      "z": -18,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 6,
+      "width": 7,
+      "depth": 7,
+      "usePoint": {
+        "x": -64,
+        "y": 0,
+        "z": -13
+      },
+      "navigationObstacles": [
+        {
+          "id": "restaurant-coop-body-1",
+          "x1": -67.5,
+          "x2": -60.5,
+          "z1": -21.5,
+          "z2": -16.5
+        }
+      ],
+      "navigationAccessPoints": [],
+      "demandSource": false,
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0,
+      "regrowDuration": 6,
+      "outputPoint": {
+        "x": -64,
+        "y": 0,
+        "z": -13
+      },
+      "outputSlots": [
+        {
+          "id": "coop-1-egg-0",
+          "x": -65,
+          "y": 0.35,
+          "z": -15.5,
+          "position": [
+            -65,
+            0.35,
+            15.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-1-egg-1",
+          "x": -64,
+          "y": 0.35,
+          "z": -15.5,
+          "position": [
+            -64,
+            0.35,
+            15.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-1-egg-2",
+          "x": -63,
+          "y": 0.35,
+          "z": -15.5,
+          "position": [
+            -63,
+            0.35,
+            15.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-1-egg-3",
+          "x": -65,
+          "y": 0.35,
+          "z": -14.5,
+          "position": [
+            -65,
+            0.35,
+            14.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-1-egg-4",
+          "x": -64,
+          "y": 0.35,
+          "z": -14.5,
+          "position": [
+            -64,
+            0.35,
+            14.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-1-egg-5",
+          "x": -63,
+          "y": 0.35,
+          "z": -14.5,
+          "position": [
+            -63,
+            0.35,
+            14.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video-coop-3",
+      "name": "鸡窝3",
+      "kind": "plant",
+      "product": "egg",
+      "x": -42,
+      "y": 0,
+      "z": -18,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 6,
+      "width": 7,
+      "depth": 7,
+      "usePoint": {
+        "x": -42,
+        "y": 0,
+        "z": -13
+      },
+      "navigationObstacles": [
+        {
+          "id": "restaurant-coop-body-2",
+          "x1": -45.5,
+          "x2": -38.5,
+          "z1": -21.5,
+          "z2": -16.5
+        }
+      ],
+      "navigationAccessPoints": [],
+      "demandSource": false,
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0,
+      "regrowDuration": 6,
+      "outputPoint": {
+        "x": -42,
+        "y": 0,
+        "z": -13
+      },
+      "outputSlots": [
+        {
+          "id": "coop-2-egg-0",
+          "x": -43,
+          "y": 0.35,
+          "z": -15.5,
+          "position": [
+            -43,
+            0.35,
+            15.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-2-egg-1",
+          "x": -42,
+          "y": 0.35,
+          "z": -15.5,
+          "position": [
+            -42,
+            0.35,
+            15.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-2-egg-2",
+          "x": -41,
+          "y": 0.35,
+          "z": -15.5,
+          "position": [
+            -41,
+            0.35,
+            15.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-2-egg-3",
+          "x": -43,
+          "y": 0.35,
+          "z": -14.5,
+          "position": [
+            -43,
+            0.35,
+            14.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-2-egg-4",
+          "x": -42,
+          "y": 0.35,
+          "z": -14.5,
+          "position": [
+            -42,
+            0.35,
+            14.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "coop-2-egg-5",
+          "x": -41,
+          "y": 0.35,
+          "z": -14.5,
+          "position": [
+            -41,
+            0.35,
+            14.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video-kitchen",
+      "name": "大餐加工桌",
+      "kind": "machine",
+      "product": "meal",
+      "x": -48,
+      "y": 0,
+      "z": 12,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 4,
+      "width": 8.4,
+      "depth": 3.5,
+      "usePoint": {
+        "x": -48,
+        "y": 0,
+        "z": 16
+      },
+      "navigationObstacles": [
+        {
+          "id": "restaurant-kitchen-body",
+          "x1": -52.2,
+          "x2": -43.8,
+          "z1": 10.25,
+          "z2": 13.75
+        }
+      ],
+      "navigationAccessPoints": [
+        {
+          "x": -48,
+          "z": 16
+        },
+        {
+          "x": -54.5,
+          "z": 12
+        },
+        {
+          "x": -41.5,
+          "z": 12
+        },
+        {
+          "x": -48,
+          "z": 7
+        }
+      ],
+      "demandSource": false,
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0,
+      "recipe": {
+        "tomato": 1,
+        "egg": 1
+      },
+      "inputs": {
+        "tomato": 0,
+        "egg": 0
+      },
+      "inputCapacity": 24,
+      "duration": 12,
+      "staffPoint": {
+        "x": -48,
+        "y": 0,
+        "z": 16
+      },
+      "inputPoint": {
+        "x": -54.5,
+        "y": 0,
+        "z": 12
+      },
+      "outputPoint": {
+        "x": -48,
+        "y": 0,
+        "z": 7
+      },
+      "restaurantInputPoints": {
+        "tomato": {
+          "x": -54.5,
+          "y": 0,
+          "z": 12
+        },
+        "egg": {
+          "x": -41.5,
+          "y": 0,
+          "z": 12
+        }
+      },
+      "restaurantInputSlots": {
+        "tomato": [
+          {
+            "id": "tomato-input-0",
+            "x": -51.65,
+            "y": 2.6,
+            "z": 11.35,
+            "position": [
+              -51.65,
+              2.6,
+              -11.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "tomato-input-1",
+            "x": -50.35,
+            "y": 2.6,
+            "z": 11.35,
+            "position": [
+              -50.35,
+              2.6,
+              -11.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "tomato-input-2",
+            "x": -51.65,
+            "y": 2.6,
+            "z": 12.65,
+            "position": [
+              -51.65,
+              2.6,
+              -12.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "tomato-input-3",
+            "x": -50.35,
+            "y": 2.6,
+            "z": 12.65,
+            "position": [
+              -50.35,
+              2.6,
+              -12.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "tomato-input-4",
+            "x": -51.65,
+            "y": 3.35,
+            "z": 11.35,
+            "position": [
+              -51.65,
+              3.35,
+              -11.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "tomato-input-5",
+            "x": -50.35,
+            "y": 3.35,
+            "z": 11.35,
+            "position": [
+              -50.35,
+              3.35,
+              -11.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "tomato-input-6",
+            "x": -51.65,
+            "y": 3.35,
+            "z": 12.65,
+            "position": [
+              -51.65,
+              3.35,
+              -12.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "tomato-input-7",
+            "x": -50.35,
+            "y": 3.35,
+            "z": 12.65,
+            "position": [
+              -50.35,
+              3.35,
+              -12.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "tomato-input-8",
+            "x": -51.65,
+            "y": 4.1,
+            "z": 11.35,
+            "position": [
+              -51.65,
+              4.1,
+              -11.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "tomato-input-9",
+            "x": -50.35,
+            "y": 4.1,
+            "z": 11.35,
+            "position": [
+              -50.35,
+              4.1,
+              -11.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "tomato-input-10",
+            "x": -51.65,
+            "y": 4.1,
+            "z": 12.65,
+            "position": [
+              -51.65,
+              4.1,
+              -12.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "tomato-input-11",
+            "x": -50.35,
+            "y": 4.1,
+            "z": 12.65,
+            "position": [
+              -50.35,
+              4.1,
+              -12.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "egg": [
+          {
+            "id": "egg-input-0",
+            "x": -45.65,
+            "y": 2.6,
+            "z": 11.35,
+            "position": [
+              -45.65,
+              2.6,
+              -11.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "egg-input-1",
+            "x": -44.35,
+            "y": 2.6,
+            "z": 11.35,
+            "position": [
+              -44.35,
+              2.6,
+              -11.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "egg-input-2",
+            "x": -45.65,
+            "y": 2.6,
+            "z": 12.65,
+            "position": [
+              -45.65,
+              2.6,
+              -12.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "egg-input-3",
+            "x": -44.35,
+            "y": 2.6,
+            "z": 12.65,
+            "position": [
+              -44.35,
+              2.6,
+              -12.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "egg-input-4",
+            "x": -45.65,
+            "y": 3.35,
+            "z": 11.35,
+            "position": [
+              -45.65,
+              3.35,
+              -11.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "egg-input-5",
+            "x": -44.35,
+            "y": 3.35,
+            "z": 11.35,
+            "position": [
+              -44.35,
+              3.35,
+              -11.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "egg-input-6",
+            "x": -45.65,
+            "y": 3.35,
+            "z": 12.65,
+            "position": [
+              -45.65,
+              3.35,
+              -12.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "egg-input-7",
+            "x": -44.35,
+            "y": 3.35,
+            "z": 12.65,
+            "position": [
+              -44.35,
+              3.35,
+              -12.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "egg-input-8",
+            "x": -45.65,
+            "y": 4.1,
+            "z": 11.35,
+            "position": [
+              -45.65,
+              4.1,
+              -11.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "egg-input-9",
+            "x": -44.35,
+            "y": 4.1,
+            "z": 11.35,
+            "position": [
+              -44.35,
+              4.1,
+              -11.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "egg-input-10",
+            "x": -45.65,
+            "y": 4.1,
+            "z": 12.65,
+            "position": [
+              -45.65,
+              4.1,
+              -12.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "egg-input-11",
+            "x": -44.35,
+            "y": 4.1,
+            "z": 12.65,
+            "position": [
+              -44.35,
+              4.1,
+              -12.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "outputSlots": [
+        {
+          "id": "meal-output-0",
+          "x": -48.7,
+          "y": 2.6,
+          "z": 10.9,
+          "position": [
+            -48.7,
+            2.6,
+            -10.9
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "meal-output-1",
+          "x": -47.300000000000004,
+          "y": 2.6,
+          "z": 10.9,
+          "position": [
+            -47.300000000000004,
+            2.6,
+            -10.9
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "meal-output-2",
+          "x": -48.7,
+          "y": 2.6,
+          "z": 12.3,
+          "position": [
+            -48.7,
+            2.6,
+            -12.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "meal-output-3",
+          "x": -47.300000000000004,
+          "y": 2.6,
+          "z": 12.3,
+          "position": [
+            -47.300000000000004,
+            2.6,
+            -12.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video-table-1",
+      "name": "餐桌1",
+      "kind": "shelf",
+      "product": null,
+      "x": -31,
+      "y": 0,
+      "z": 31,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 0,
+      "width": 4.5,
+      "depth": 3.8,
+      "usePoint": {
+        "x": -31,
+        "y": 0,
+        "z": 27.5
+      },
+      "navigationObstacles": [
+        {
+          "id": "restaurant-table-body-0",
+          "x1": -33.25,
+          "x2": -28.75,
+          "z1": 29.1,
+          "z2": 32.9
+        }
+      ],
+      "navigationAccessPoints": [],
+      "demandSource": false,
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0,
+      "cashPoint": {
+        "x": -31,
+        "y": 0,
+        "z": 25.5
+      },
+      "cashApproachPoint": {
+        "x": -31,
+        "y": 0,
+        "z": 25.5
+      },
+      "cashStackStep": {
+        "x": 0,
+        "y": 0.18,
+        "z": 0
+      },
+      "cashOutputSlots": [
+        {
+          "id": "table-0-cash-0",
+          "x": -31.8,
+          "y": 0.25,
+          "z": 25.5,
+          "position": [
+            -31.8,
+            0.25,
+            -25.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-0-cash-1",
+          "x": -31,
+          "y": 0.25,
+          "z": 25.5,
+          "position": [
+            -31,
+            0.25,
+            -25.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-0-cash-2",
+          "x": -30.2,
+          "y": 0.25,
+          "z": 25.5,
+          "position": [
+            -30.2,
+            0.25,
+            -25.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-0-cash-3",
+          "x": -31.8,
+          "y": 0.25,
+          "z": 26.2,
+          "position": [
+            -31.8,
+            0.25,
+            -26.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-0-cash-4",
+          "x": -31,
+          "y": 0.25,
+          "z": 26.2,
+          "position": [
+            -31,
+            0.25,
+            -26.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-0-cash-5",
+          "x": -30.2,
+          "y": 0.25,
+          "z": 26.2,
+          "position": [
+            -30.2,
+            0.25,
+            -26.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video-table-2",
+      "name": "餐桌2",
+      "kind": "shelf",
+      "product": null,
+      "x": -16,
+      "y": 0,
+      "z": 31,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 0,
+      "width": 4.5,
+      "depth": 3.8,
+      "usePoint": {
+        "x": -16,
+        "y": 0,
+        "z": 27.5
+      },
+      "navigationObstacles": [
+        {
+          "id": "restaurant-table-body-1",
+          "x1": -18.25,
+          "x2": -13.75,
+          "z1": 29.1,
+          "z2": 32.9
+        }
+      ],
+      "navigationAccessPoints": [],
+      "demandSource": false,
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0,
+      "cashPoint": {
+        "x": -16,
+        "y": 0,
+        "z": 25.5
+      },
+      "cashApproachPoint": {
+        "x": -16,
+        "y": 0,
+        "z": 25.5
+      },
+      "cashStackStep": {
+        "x": 0,
+        "y": 0.18,
+        "z": 0
+      },
+      "cashOutputSlots": [
+        {
+          "id": "table-1-cash-0",
+          "x": -16.8,
+          "y": 0.25,
+          "z": 25.5,
+          "position": [
+            -16.8,
+            0.25,
+            -25.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-1-cash-1",
+          "x": -16,
+          "y": 0.25,
+          "z": 25.5,
+          "position": [
+            -16,
+            0.25,
+            -25.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-1-cash-2",
+          "x": -15.200000000000001,
+          "y": 0.25,
+          "z": 25.5,
+          "position": [
+            -15.200000000000001,
+            0.25,
+            -25.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-1-cash-3",
+          "x": -16.8,
+          "y": 0.25,
+          "z": 26.2,
+          "position": [
+            -16.8,
+            0.25,
+            -26.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-1-cash-4",
+          "x": -16,
+          "y": 0.25,
+          "z": 26.2,
+          "position": [
+            -16,
+            0.25,
+            -26.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-1-cash-5",
+          "x": -15.200000000000001,
+          "y": 0.25,
+          "z": 26.2,
+          "position": [
+            -15.200000000000001,
+            0.25,
+            -26.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video-table-3",
+      "name": "餐桌3",
+      "kind": "shelf",
+      "product": null,
+      "x": -31,
+      "y": 0,
+      "z": 15,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 0,
+      "width": 4.5,
+      "depth": 3.8,
+      "usePoint": {
+        "x": -31,
+        "y": 0,
+        "z": 11.5
+      },
+      "navigationObstacles": [
+        {
+          "id": "restaurant-table-body-2",
+          "x1": -33.25,
+          "x2": -28.75,
+          "z1": 13.1,
+          "z2": 16.9
+        }
+      ],
+      "navigationAccessPoints": [],
+      "demandSource": false,
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0,
+      "cashPoint": {
+        "x": -31,
+        "y": 0,
+        "z": 9.5
+      },
+      "cashApproachPoint": {
+        "x": -31,
+        "y": 0,
+        "z": 9.5
+      },
+      "cashStackStep": {
+        "x": 0,
+        "y": 0.18,
+        "z": 0
+      },
+      "cashOutputSlots": [
+        {
+          "id": "table-2-cash-0",
+          "x": -31.8,
+          "y": 0.25,
+          "z": 9.5,
+          "position": [
+            -31.8,
+            0.25,
+            -9.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-2-cash-1",
+          "x": -31,
+          "y": 0.25,
+          "z": 9.5,
+          "position": [
+            -31,
+            0.25,
+            -9.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-2-cash-2",
+          "x": -30.2,
+          "y": 0.25,
+          "z": 9.5,
+          "position": [
+            -30.2,
+            0.25,
+            -9.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-2-cash-3",
+          "x": -31.8,
+          "y": 0.25,
+          "z": 10.2,
+          "position": [
+            -31.8,
+            0.25,
+            -10.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-2-cash-4",
+          "x": -31,
+          "y": 0.25,
+          "z": 10.2,
+          "position": [
+            -31,
+            0.25,
+            -10.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-2-cash-5",
+          "x": -30.2,
+          "y": 0.25,
+          "z": 10.2,
+          "position": [
+            -30.2,
+            0.25,
+            -10.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video-table-4",
+      "name": "餐桌4",
+      "kind": "shelf",
+      "product": null,
+      "x": -16,
+      "y": 0,
+      "z": 15,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 0,
+      "width": 4.5,
+      "depth": 3.8,
+      "usePoint": {
+        "x": -16,
+        "y": 0,
+        "z": 11.5
+      },
+      "navigationObstacles": [
+        {
+          "id": "restaurant-table-body-3",
+          "x1": -18.25,
+          "x2": -13.75,
+          "z1": 13.1,
+          "z2": 16.9
+        }
+      ],
+      "navigationAccessPoints": [],
+      "demandSource": false,
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0,
+      "cashPoint": {
+        "x": -16,
+        "y": 0,
+        "z": 9.5
+      },
+      "cashApproachPoint": {
+        "x": -16,
+        "y": 0,
+        "z": 9.5
+      },
+      "cashStackStep": {
+        "x": 0,
+        "y": 0.18,
+        "z": 0
+      },
+      "cashOutputSlots": [
+        {
+          "id": "table-3-cash-0",
+          "x": -16.8,
+          "y": 0.25,
+          "z": 9.5,
+          "position": [
+            -16.8,
+            0.25,
+            -9.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-3-cash-1",
+          "x": -16,
+          "y": 0.25,
+          "z": 9.5,
+          "position": [
+            -16,
+            0.25,
+            -9.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-3-cash-2",
+          "x": -15.200000000000001,
+          "y": 0.25,
+          "z": 9.5,
+          "position": [
+            -15.200000000000001,
+            0.25,
+            -9.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-3-cash-3",
+          "x": -16.8,
+          "y": 0.25,
+          "z": 10.2,
+          "position": [
+            -16.8,
+            0.25,
+            -10.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-3-cash-4",
+          "x": -16,
+          "y": 0.25,
+          "z": 10.2,
+          "position": [
+            -16,
+            0.25,
+            -10.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "table-3-cash-5",
+          "x": -15.200000000000001,
+          "y": 0.25,
+          "z": 10.2,
+          "position": [
+            -15.200000000000001,
+            0.25,
+            -10.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video-restaurant-cash",
+      "name": "餐馆入口金币存放处",
+      "kind": "cashier",
+      "product": null,
+      "x": -70,
+      "y": 0,
+      "z": 9,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 0,
+      "width": 3.5,
+      "depth": 3,
+      "usePoint": {
+        "x": -66.5,
+        "y": 0,
+        "z": 9
+      },
+      "navigationObstacles": [
+        {
+          "id": "restaurant-entrance-cash-body",
+          "x1": -71.75,
+          "x2": -68.25,
+          "z1": 7.5,
+          "z2": 10.5
+        }
+      ],
+      "navigationAccessPoints": [
+        {
+          "x": -66.5,
+          "z": 9
+        }
+      ],
+      "demandSource": false,
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0,
+      "queueSlots": [],
+      "cashPoint": {
+        "x": -70,
+        "y": 1.6,
+        "z": 9
+      },
+      "cashApproachPoint": {
+        "x": -66.5,
+        "y": 0,
+        "z": 9
+      },
+      "customerPoint": {
+        "x": -70,
+        "y": 0,
+        "z": 5.5
+      },
+      "customerSlots": [
+        {
+          "x": -70,
+          "y": 0,
+          "z": 5.5
+        }
+      ],
+      "cashStackStep": {
+        "x": 0,
+        "y": 0.18,
+        "z": 0
+      },
+      "cashOutputSlots": [
+        {
+          "id": "restaurant-entrance-cash-0",
+          "x": -70.9,
+          "y": 1.6,
+          "z": 8.55,
+          "position": [
+            -70.9,
+            1.6,
+            -8.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "restaurant-entrance-cash-1",
+          "x": -70,
+          "y": 1.6,
+          "z": 8.55,
+          "position": [
+            -70,
+            1.6,
+            -8.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "restaurant-entrance-cash-2",
+          "x": -69.10000000000001,
+          "y": 1.6,
+          "z": 8.55,
+          "position": [
+            -69.10000000000001,
+            1.6,
+            -8.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "restaurant-entrance-cash-3",
+          "x": -70.9,
+          "y": 1.6,
+          "z": 9.450000000000001,
+          "position": [
+            -70.9,
+            1.6,
+            -9.450000000000001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "restaurant-entrance-cash-4",
+          "x": -70,
+          "y": 1.6,
+          "z": 9.450000000000001,
+          "position": [
+            -70,
+            1.6,
+            -9.450000000000001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "restaurant-entrance-cash-5",
+          "x": -69.10000000000001,
+          "y": 1.6,
+          "z": 9.450000000000001,
+          "position": [
+            -69.10000000000001,
+            1.6,
+            -9.450000000000001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "restaurant-entrance-cash-6",
+          "x": -70.9,
+          "y": 1.78,
+          "z": 8.55,
+          "position": [
+            -70.9,
+            1.78,
+            -8.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "restaurant-entrance-cash-7",
+          "x": -70,
+          "y": 1.78,
+          "z": 8.55,
+          "position": [
+            -70,
+            1.78,
+            -8.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "restaurant-entrance-cash-8",
+          "x": -69.10000000000001,
+          "y": 1.78,
+          "z": 8.55,
+          "position": [
+            -69.10000000000001,
+            1.78,
+            -8.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "restaurant-entrance-cash-9",
+          "x": -70.9,
+          "y": 1.78,
+          "z": 9.450000000000001,
+          "position": [
+            -70.9,
+            1.78,
+            -9.450000000000001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "restaurant-entrance-cash-10",
+          "x": -70,
+          "y": 1.78,
+          "z": 9.450000000000001,
+          "position": [
+            -70,
+            1.78,
+            -9.450000000000001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "restaurant-entrance-cash-11",
+          "x": -69.10000000000001,
+          "y": 1.78,
+          "z": 9.450000000000001,
+          "position": [
+            -69.10000000000001,
+            1.78,
+            -9.450000000000001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
     }
   ],
   "productCatalog": {
@@ -4013,6 +6716,27 @@
       "color": "#d9b570",
       "objectType": 307,
       "demandQuota": 6
+    },
+    "tomato": {
+      "name": "番茄",
+      "price": 1,
+      "color": "#ee4c38",
+      "objectType": 1,
+      "demandQuota": 0
+    },
+    "egg": {
+      "name": "鸡蛋",
+      "price": 2,
+      "color": "#fff4dc",
+      "objectType": 2,
+      "demandQuota": 0
+    },
+    "meal": {
+      "name": "大餐",
+      "price": 20,
+      "color": "#f5b347",
+      "objectType": 901,
+      "demandQuota": 0
     }
   },
   "customerDemand": {
@@ -4060,7 +6784,7 @@
   "facilityTransforms": {},
   "navigation": {
     "bounds": {
-      "minX": -77,
+      "minX": -85,
       "maxX": 77,
       "minZ": -42,
       "maxZ": 42
@@ -4305,6 +7029,476 @@
         "z": 27
       },
       "dataset": "mm/unity-egypt1201-video"
+    },
+    "video-tomato-field": {
+      "input": [],
+      "output": [
+        {
+          "contactId": "video-restaurant:video-tomato-field-output",
+          "product": "tomato",
+          "corners": [
+            {
+              "x": -12.5,
+              "y": 0,
+              "z": -37.5
+            },
+            {
+              "x": 12.5,
+              "y": 0,
+              "z": -37.5
+            },
+            {
+              "x": 12.5,
+              "y": 0,
+              "z": -12.5
+            },
+            {
+              "x": -12.5,
+              "y": 0,
+              "z": -12.5
+            }
+          ]
+        }
+      ],
+      "service": [],
+      "cash": [],
+      "root": {
+        "x": 0,
+        "y": 0,
+        "z": -25
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "video-coop-1": {
+      "input": [],
+      "output": [
+        {
+          "contactId": "video-restaurant:video-coop-1-output",
+          "product": "egg",
+          "corners": [
+            {
+              "x": -55,
+              "y": 0,
+              "z": -15
+            },
+            {
+              "x": -51,
+              "y": 0,
+              "z": -15
+            },
+            {
+              "x": -51,
+              "y": 0,
+              "z": -11
+            },
+            {
+              "x": -55,
+              "y": 0,
+              "z": -11
+            }
+          ]
+        }
+      ],
+      "service": [],
+      "cash": [],
+      "root": {
+        "x": -53,
+        "y": 0,
+        "z": -18
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "video-coop-2": {
+      "input": [],
+      "output": [
+        {
+          "contactId": "video-restaurant:video-coop-2-output",
+          "product": "egg",
+          "corners": [
+            {
+              "x": -66,
+              "y": 0,
+              "z": -15
+            },
+            {
+              "x": -62,
+              "y": 0,
+              "z": -15
+            },
+            {
+              "x": -62,
+              "y": 0,
+              "z": -11
+            },
+            {
+              "x": -66,
+              "y": 0,
+              "z": -11
+            }
+          ]
+        }
+      ],
+      "service": [],
+      "cash": [],
+      "root": {
+        "x": -64,
+        "y": 0,
+        "z": -18
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "video-coop-3": {
+      "input": [],
+      "output": [
+        {
+          "contactId": "video-restaurant:video-coop-3-output",
+          "product": "egg",
+          "corners": [
+            {
+              "x": -44,
+              "y": 0,
+              "z": -15
+            },
+            {
+              "x": -40,
+              "y": 0,
+              "z": -15
+            },
+            {
+              "x": -40,
+              "y": 0,
+              "z": -11
+            },
+            {
+              "x": -44,
+              "y": 0,
+              "z": -11
+            }
+          ]
+        }
+      ],
+      "service": [],
+      "cash": [],
+      "root": {
+        "x": -42,
+        "y": 0,
+        "z": -18
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "video-kitchen": {
+      "input": [
+        {
+          "contactId": "video-restaurant:kitchen-tomato",
+          "product": "tomato",
+          "corners": [
+            {
+              "x": -56,
+              "y": 0,
+              "z": 10.5
+            },
+            {
+              "x": -53,
+              "y": 0,
+              "z": 10.5
+            },
+            {
+              "x": -53,
+              "y": 0,
+              "z": 13.5
+            },
+            {
+              "x": -56,
+              "y": 0,
+              "z": 13.5
+            }
+          ]
+        },
+        {
+          "contactId": "video-restaurant:kitchen-egg",
+          "product": "egg",
+          "corners": [
+            {
+              "x": -43,
+              "y": 0,
+              "z": 10.5
+            },
+            {
+              "x": -40,
+              "y": 0,
+              "z": 10.5
+            },
+            {
+              "x": -40,
+              "y": 0,
+              "z": 13.5
+            },
+            {
+              "x": -43,
+              "y": 0,
+              "z": 13.5
+            }
+          ]
+        }
+      ],
+      "output": [
+        {
+          "contactId": "video-restaurant:video-kitchen-output",
+          "product": "meal",
+          "corners": [
+            {
+              "x": -49.5,
+              "y": 0,
+              "z": 5.5
+            },
+            {
+              "x": -46.5,
+              "y": 0,
+              "z": 5.5
+            },
+            {
+              "x": -46.5,
+              "y": 0,
+              "z": 8.5
+            },
+            {
+              "x": -49.5,
+              "y": 0,
+              "z": 8.5
+            }
+          ]
+        }
+      ],
+      "service": [
+        {
+          "contactId": "video-restaurant:kitchen-work",
+          "product": "meal",
+          "corners": [
+            {
+              "x": -50,
+              "y": 0,
+              "z": 14
+            },
+            {
+              "x": -46,
+              "y": 0,
+              "z": 14
+            },
+            {
+              "x": -46,
+              "y": 0,
+              "z": 18
+            },
+            {
+              "x": -50,
+              "y": 0,
+              "z": 18
+            }
+          ]
+        }
+      ],
+      "cash": [],
+      "root": {
+        "x": -48,
+        "y": 0,
+        "z": 12
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "video-table-1": {
+      "input": [],
+      "output": [],
+      "service": [
+        {
+          "contactId": "video-restaurant:video-table-1-service",
+          "product": "meal",
+          "corners": [
+            {
+              "x": -33,
+              "y": 0,
+              "z": 25.5
+            },
+            {
+              "x": -29,
+              "y": 0,
+              "z": 25.5
+            },
+            {
+              "x": -29,
+              "y": 0,
+              "z": 29.5
+            },
+            {
+              "x": -33,
+              "y": 0,
+              "z": 29.5
+            }
+          ]
+        }
+      ],
+      "cash": [],
+      "root": {
+        "x": -31,
+        "y": 0,
+        "z": 31
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "video-table-2": {
+      "input": [],
+      "output": [],
+      "service": [
+        {
+          "contactId": "video-restaurant:video-table-2-service",
+          "product": "meal",
+          "corners": [
+            {
+              "x": -18,
+              "y": 0,
+              "z": 25.5
+            },
+            {
+              "x": -14,
+              "y": 0,
+              "z": 25.5
+            },
+            {
+              "x": -14,
+              "y": 0,
+              "z": 29.5
+            },
+            {
+              "x": -18,
+              "y": 0,
+              "z": 29.5
+            }
+          ]
+        }
+      ],
+      "cash": [],
+      "root": {
+        "x": -16,
+        "y": 0,
+        "z": 31
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "video-table-3": {
+      "input": [],
+      "output": [],
+      "service": [
+        {
+          "contactId": "video-restaurant:video-table-3-service",
+          "product": "meal",
+          "corners": [
+            {
+              "x": -33,
+              "y": 0,
+              "z": 9.5
+            },
+            {
+              "x": -29,
+              "y": 0,
+              "z": 9.5
+            },
+            {
+              "x": -29,
+              "y": 0,
+              "z": 13.5
+            },
+            {
+              "x": -33,
+              "y": 0,
+              "z": 13.5
+            }
+          ]
+        }
+      ],
+      "cash": [],
+      "root": {
+        "x": -31,
+        "y": 0,
+        "z": 15
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "video-table-4": {
+      "input": [],
+      "output": [],
+      "service": [
+        {
+          "contactId": "video-restaurant:video-table-4-service",
+          "product": "meal",
+          "corners": [
+            {
+              "x": -18,
+              "y": 0,
+              "z": 9.5
+            },
+            {
+              "x": -14,
+              "y": 0,
+              "z": 9.5
+            },
+            {
+              "x": -14,
+              "y": 0,
+              "z": 13.5
+            },
+            {
+              "x": -18,
+              "y": 0,
+              "z": 13.5
+            }
+          ]
+        }
+      ],
+      "cash": [],
+      "root": {
+        "x": -16,
+        "y": 0,
+        "z": 15
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "video-restaurant-cash": {
+      "input": [],
+      "output": [],
+      "service": [],
+      "cash": [
+        {
+          "contactId": "video-restaurant:video-restaurant-cash-cash",
+          "product": "cash",
+          "corners": [
+            {
+              "x": -68.5,
+              "y": 0,
+              "z": 7
+            },
+            {
+              "x": -64.5,
+              "y": 0,
+              "z": 7
+            },
+            {
+              "x": -64.5,
+              "y": 0,
+              "z": 11
+            },
+            {
+              "x": -68.5,
+              "y": 0,
+              "z": 11
+            }
+          ]
+        }
+      ],
+      "root": {
+        "x": -70,
+        "y": 0,
+        "z": 9
+      },
+      "dataset": "mm/unity-egypt1201-video"
     }
   },
   "camera": {
@@ -4530,5 +7724,185 @@
     "speechDuration": 1.8,
     "speechRadius": 6,
     "wage": 20
+  },
+  "restaurant": {
+    "requiresStage": "video-expansion",
+    "kitchenStationId": "video-kitchen",
+    "cashStationId": "video-restaurant-cash",
+    "tomatoFieldId": "video-tomato-field",
+    "eggStationIds": [
+      "video-coop-1",
+      "video-coop-2",
+      "video-coop-3"
+    ],
+    "product": "meal",
+    "spawnPoint": {
+      "x": -83,
+      "y": 0,
+      "z": -4
+    },
+    "exitPoint": {
+      "x": -83,
+      "y": 0,
+      "z": 0
+    },
+    "waitingPoints": [
+      {
+        "x": -67,
+        "y": 0,
+        "z": -4
+      },
+      {
+        "x": -67,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": -63,
+        "y": 0,
+        "z": -4
+      }
+    ],
+    "tables": [
+      {
+        "id": "table1",
+        "stationId": "video-table-1",
+        "seatPoint": {
+          "x": -35.5,
+          "y": 0,
+          "z": 31
+        },
+        "servicePoint": {
+          "x": -31,
+          "y": 0,
+          "z": 27.5
+        },
+        "cleanPoint": {
+          "x": -31,
+          "y": 0,
+          "z": 27.5
+        },
+        "cashPoint": {
+          "x": -31,
+          "y": 0,
+          "z": 25.5
+        }
+      },
+      {
+        "id": "table2",
+        "stationId": "video-table-2",
+        "seatPoint": {
+          "x": -20.5,
+          "y": 0,
+          "z": 31
+        },
+        "servicePoint": {
+          "x": -16,
+          "y": 0,
+          "z": 27.5
+        },
+        "cleanPoint": {
+          "x": -16,
+          "y": 0,
+          "z": 27.5
+        },
+        "cashPoint": {
+          "x": -16,
+          "y": 0,
+          "z": 25.5
+        }
+      },
+      {
+        "id": "table3",
+        "stationId": "video-table-3",
+        "seatPoint": {
+          "x": -35.5,
+          "y": 0,
+          "z": 15
+        },
+        "servicePoint": {
+          "x": -31,
+          "y": 0,
+          "z": 11.5
+        },
+        "cleanPoint": {
+          "x": -31,
+          "y": 0,
+          "z": 11.5
+        },
+        "cashPoint": {
+          "x": -31,
+          "y": 0,
+          "z": 9.5
+        }
+      },
+      {
+        "id": "table4",
+        "stationId": "video-table-4",
+        "seatPoint": {
+          "x": -20.5,
+          "y": 0,
+          "z": 15
+        },
+        "servicePoint": {
+          "x": -16,
+          "y": 0,
+          "z": 11.5
+        },
+        "cleanPoint": {
+          "x": -16,
+          "y": 0,
+          "z": 11.5
+        },
+        "cashPoint": {
+          "x": -16,
+          "y": 0,
+          "z": 9.5
+        }
+      }
+    ],
+    "cookSeconds": 12,
+    "eatSeconds": 8,
+    "cleanSeconds": 2,
+    "waitSeconds": 20,
+    "spawnSeconds": 5,
+    "maxCustomers": 7,
+    "mealPrice": 20,
+    "trashBin": {
+      "point": {
+        "x": -65.5,
+        "y": 0,
+        "z": 30
+      },
+      "area": [
+        {
+          "x": -67,
+          "y": 0,
+          "z": 28.5
+        },
+        {
+          "x": -64,
+          "y": 0,
+          "z": 28.5
+        },
+        {
+          "x": -64,
+          "y": 0,
+          "z": 31.5
+        },
+        {
+          "x": -67,
+          "y": 0,
+          "z": 31.5
+        }
+      ],
+      "dropPoint": {
+        "x": -69,
+        "y": 2.4,
+        "z": 30
+      }
+    },
+    "escapeChance": 0.15,
+    "escapeSpeedMultiplier": 2.2
   }
 }

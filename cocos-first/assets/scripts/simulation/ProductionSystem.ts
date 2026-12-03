@@ -78,6 +78,9 @@ export class ProductionSystem {
     for (const s of game.state.stations) {
       if (!s.active) continue;
 
+      // 餐馆双料加工由真实工作位驱动，不能在通用生产分支自动开工。
+      if (s.id === game.levelDefinition.restaurant?.kitchenStationId) continue;
+
       if (s.kind === 'delivery') {
         this.updateDelivery(s, dt);
       } else if (s.kind === 'plant') {

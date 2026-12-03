@@ -1,3 +1,9 @@
+import {
+  RESTAURANT_CLEAN_ICON,
+  restaurantInteractionHints,
+  restaurantCustomerPresentation,
+  separateRestaurantCustomerLabels,
+} from '../RestaurantPresentation';
 import { Vec3 } from 'cc';
 import { usesVideoPresentation, VIDEO_COIN_ICON } from '../VideoPresentation';
 import {
@@ -27,6 +33,7 @@ export interface WorldLabelEntry {
   edgeArrow?: boolean;
   arrowTransform?: string;
   patience?: number | null;
+  restaurantMood?: string;
 }
 
 /** MiniMart 保留这些公开字段，以兼容现有运行诊断入口。 */
@@ -38,10 +45,11 @@ export interface WorldLabelHost {
   allMap: boolean;
   simulation: {
     state: any;
-    levelDefinition?: { datasetRoot?: string };
+    levelDefinition?: { datasetRoot?: string; restaurant?: any };
     unlocks?: any[];
     jobs?: any[];
     deliveryTasks?: any[];
+    restaurantSystem?: { getTakeawayOffer(): { customerId: string; amount: number } | null };
   };
   sceneView: {
     actors: Map<string, any>;
@@ -181,13 +189,19 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       job: pad.role,
       jobIcon: pad.role ? host.uiIcons['job-' + pad.id] : null,
       jobTitle:
-        pad.role === 'cashier'
-          ? 'CASHIER'
-          : pad.role === 'shelf'
-            ? 'SHELVER'
-            : pad.id === 'chefA'
-              ? 'CHEF'
-              : 'FARMER',
+        pad.role === 'chef'
+          ? '厨师'
+          : pad.role === 'porter'
+            ? '原料搬运工'
+            : pad.role === 'waiter'
+              ? '服务员'
+              : pad.role === 'cashier'
+                ? 'CASHIER'
+                : pad.role === 'shelf'
+                  ? 'SHELVER'
+                  : pad.id === 'chefA'
+                    ? 'CHEF'
+                    : 'FARMER',
     }),
   );
 
@@ -272,6 +286,7 @@ export function syncWorldLabels(host: WorldLabelHost): void {
 
   labels.push(...videoInteractionHints(state, host.simulation.levelDefinition?.datasetRoot));
   labels.push(...dynamicActorHints(state, VIDEO_COIN_ICON));
+  labels.push(...restaurantInteractionHints(state, host.simulation.levelDefinition?.restaurant));
 
   for (const task of host.simulation.deliveryTasks || []) {
     if (!task.available && !task.complete) continue;
@@ -288,18 +303,27 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     });
   }
 
+  const takeawayOffer = host.simulation.restaurantSystem?.getTakeawayOffer();
+
   for (const customer of state.customers || []) {
     if (customer.phase === 'entering') continue;
 
-    const exit = customer.phase === 'exit';
+    const restaurant = customer.phase?.startsWith('restaurant-');
+
+    const restaurantStatus = restaurant
+      ? restaurantCustomerPresentation(customer, takeawayOffer)
+      : null;
+
+    const exit = customer.phase === 'exit' || customer.phase === 'restaurant-exit';
     const queue = customer.phase === 'queue' || customer.phase === 'checkout';
 
     labels.push({
       x: customer.x,
       z: customer.z,
-      y: 8,
-      text:
-        queue || exit
+      y: restaurantStatus?.raised ? 10.5 : 8,
+      text: restaurant
+        ? restaurantStatus.text
+        : queue || exit
           ? ''
           : [
               `${customer.currentCollected ?? customer.basket?.length ?? 0}`,
@@ -307,18 +331,56 @@ export function syncWorldLabels(host: WorldLabelHost): void {
               `${customer.currentRequired ?? customer.desired ?? 1}`,
             ].join(''),
       build: false,
+      kind: restaurant ? 'restaurant-customer' : undefined,
       id: customer.id,
-      product: customer.currentProduct,
+      product: restaurant ? 'meal' : customer.currentProduct,
+      icon: restaurantStatus?.icon,
+      restaurantTone: restaurantStatus?.tone,
+      escaped: !!customer.restaurantEscaped,
       queue,
       exit,
       angry: customer.angry,
       neutral: !!customer.demandChanged,
-      patience: customer.patienceVisible ? 1 - (customer.patienceProgress || 0) : null,
+      patience:
+        restaurant && customer.phase === 'restaurant-wait'
+          ? 1 -
+            (customer.wait || 0) / (host.simulation.levelDefinition.restaurant.waitSeconds || 20)
+          : customer.patienceVisible
+            ? 1 - (customer.patienceProgress || 0)
+            : null,
     });
   }
 
+  const restaurant = host.simulation.levelDefinition?.restaurant;
+
+  if (restaurant && state.restaurant) {
+    for (const table of state.restaurant.tables || []) {
+      const definition = restaurant.tables.find(
+        /** 表现按稳定餐桌标识关联作者点，不靠数组顺序推测桌位。 */
+        (entry: any) => entry.id === table.id,
+      );
+
+      const station = state.stations.find(
+        /** 未解锁桌子不显示清理提示，也不泄露未来餐区布局。 */
+        (entry: any) => entry.id === definition?.stationId,
+      );
+
+      if (!station?.active || !['dirty', 'cleaning'].includes(table.phase)) continue;
+
+      labels.push({
+        ...definition.cleanPoint,
+        y: (definition.cleanPoint.y || 0) + 4,
+        id: `restaurant-dirty:${table.id}`,
+        kind: 'restaurant-table',
+        text: table.phase === 'cleaning' ? '清理' : '脏桌',
+        icon: RESTAURANT_CLEAN_ICON,
+        patience: table.phase === 'cleaning' ? table.timer / restaurant.cleanSeconds : null,
+      });
+    }
+  }
+
   for (const station of state.stations || []) {
-    if (!station.active || !station.recipe) continue;
+    if (!station.active || !station.recipe || station.restaurantInputPoints) continue;
 
     for (const product of Object.keys(station.recipe)) {
       const anchor = host.worldUiAnchors.inputs?.[station.id]?.[product];
@@ -430,6 +492,8 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       label.screenY <= innerHeight - 15;
   }
 
+  separateRestaurantCustomerLabels(labels, uiScale);
+
   for (const [key, entry] of host.labelNodes) {
     if (!live.has(key)) {
       entry.el.remove();
@@ -486,6 +550,19 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         entry.icon.style.height = label.product === 'cash' ? '33px' : '23px';
         entry.tail.hidden = true;
         entry.bar.hidden = true;
+      } else if (label.kind === 'restaurant-customer') {
+        entry.el.style.color = '#5b462d';
+        entry.el.style.webkitTextStroke = '0';
+        entry.el.style.fontWeight = '700';
+        entry.el.style.fontSize = '15px';
+        entry.icon.style.width = entry.icon.style.height = '24px';
+      } else if (label.kind === 'restaurant-table') {
+        entry.el.style.background = '#fff2d9ee';
+        entry.el.style.color = '#66482e';
+        entry.el.style.fontSize = '15px';
+        entry.icon.style.width = entry.icon.style.height = '23px';
+        entry.el.style.webkitTextStroke = '0';
+        entry.tail.hidden = true;
       } else if (label.kind === 'input') {
         entry.el.style.background = '#30342c90';
         entry.tail.hidden = true;
@@ -500,6 +577,13 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     }
 
     if (!label.visible) continue;
+
+    if (label.kind === 'restaurant-customer' && entry.restaurantMood !== label.restaurantTone) {
+      entry.restaurantMood = label.restaurantTone;
+      entry.el.style.background = label.restaurantTone === 'escape' ? '#ffe0d9f2' : '#fff5e4ed';
+      entry.el.style.color = label.restaurantTone === 'escape' ? '#a33325' : '#5b462d';
+      entry.el.style.border = label.restaurantTone === 'escape' ? '1.5px solid #c64b3b' : 'none';
+    }
 
     const translateY =
       !label.edgeArrow && ((label.build && !label.job) || label.kind === 'max') ? '-100%' : '-50%';
@@ -545,7 +629,7 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       entry.src = src;
     }
 
-    const value = !label.build && label.angry ? '' : label.text;
+    const value = !label.build && label.angry && !label.escaped ? '' : label.text;
 
     if (entry.value !== value) {
       entry.text.nodeValue = value;
@@ -585,7 +669,9 @@ export function syncWorldLabels(host: WorldLabelHost): void {
 
         if (patience !== null) {
           entry.fill.style.transform = `scaleX(${patience})`;
-          entry.fill.style.background = patience < 0.3 ? '#ed6c50' : '#83cf4a';
+
+          entry.fill.style.background =
+            label.kind === 'restaurant-table' ? '#56aab4' : patience < 0.3 ? '#ed6c50' : '#83cf4a';
         }
 
         entry.patience = patience;

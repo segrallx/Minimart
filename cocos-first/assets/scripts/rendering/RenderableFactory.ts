@@ -16,6 +16,8 @@ export class RenderableFactory {
   product(product: string): Node {
     const assets = this.assets;
 
+    if (product === 'meal' && usesVideoPresentation(assets.datasetRoot)) return this.meal();
+
     if (assets.productParts[product]) {
       const node = new Node(product);
 
@@ -67,6 +69,85 @@ export class RenderableFactory {
       [0, 0, 0],
       scale,
     );
+  }
+
+  /** 大餐采用独立餐盘、番茄与煎蛋组合，清楚区分原料和可端走的完成品。 */
+  private meal(): Node {
+    const node = new Node('meal');
+    const assets = this.assets;
+
+    const plate = createShape(
+      '蓝边餐盘',
+      assets.coinMesh,
+      assets.productMaterials.mealRim,
+      [0, 0, 0],
+      [2.9, 0.7, 2.3],
+    );
+
+    node.addChild(plate);
+
+    node.addChild(
+      createShape(
+        '浅色盘心',
+        assets.coinMesh,
+        assets.productMaterials.mealPlate,
+        [0, 0.1, 0],
+        [2.5, 0.5, 1.9],
+      ),
+    );
+
+    node.addChild(
+      createShape(
+        '主食',
+        assets.sphere,
+        assets.productMaterials.mealRice,
+        [-0.55, 0.34, 0],
+        [0.9, 0.38, 1.2],
+      ),
+    );
+
+    node.addChild(
+      createShape(
+        '煎蛋蛋白',
+        assets.sphere,
+        assets.productMaterials.mealEgg,
+        [0.35, 0.3, -0.15],
+        [1.2, 0.2, 1.05],
+      ),
+    );
+
+    node.addChild(
+      createShape(
+        '金黄蛋心',
+        assets.sphere,
+        assets.productMaterials.mealYolk,
+        [0.42, 0.43, -0.12],
+        [0.5, 0.26, 0.5],
+      ),
+    );
+
+    for (const z of [-0.3, 0.25])
+      node.addChild(
+        createShape(
+          '番茄块',
+          assets.sphere,
+          assets.productMaterials.mealTomato,
+          [0.45, 0.37, z + 0.45],
+          [0.5, 0.45, 0.4],
+        ),
+      );
+
+    node.addChild(
+      createShape(
+        '绿叶配菜',
+        assets.sphere,
+        assets.productMaterials.mealLeaf,
+        [-0.6, 0.28, 0.6],
+        [0.75, 0.2, 0.5],
+      ),
+    );
+
+    return node;
   }
 
   /** 实例化原版附件，并恢复烘焙推车的原始缩放轴心以保持收车动作位置。 */

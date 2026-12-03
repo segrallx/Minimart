@@ -1,0 +1,142 @@
+{
+  "ver": "2.3.13",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "6c187564-f7e7-4721-9cc4-b83d8fd77f1c",
+  "files": [],
+  "subMetas": {
+    "40586": {
+      "importer": "gltf-embeded-image",
+      "uuid": "6c187564-f7e7-4721-9cc4-b83d8fd77f1c@40586",
+      "displayName": "",
+      "id": "40586",
+      "name": "UnnamedImage.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": false,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "e3d65": {
+      "importer": "gltf-mesh",
+      "uuid": "6c187564-f7e7-4721-9cc4-b83d8fd77f1c@e3d65",
+      "displayName": "",
+      "id": "e3d65",
+      "name": "OriginalMiniMartTomato.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 68
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e39f7": {
+      "importer": "texture",
+      "uuid": "6c187564-f7e7-4721-9cc4-b83d8fd77f1c@e39f7",
+      "displayName": "",
+      "id": "e39f7",
+      "name": "UnnamedTexture.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "6c187564-f7e7-4721-9cc4-b83d8fd77f1c@40586"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "fd06d": {
+      "importer": "gltf-material",
+      "uuid": "6c187564-f7e7-4721-9cc4-b83d8fd77f1c@fd06d",
+      "displayName": "",
+      "id": "fd06d",
+      "name": "OriginalTomatoPalette.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8b4c8": {
+      "importer": "gltf-scene",
+      "uuid": "6c187564-f7e7-4721-9cc4-b83d8fd77f1c@8b4c8",
+      "displayName": "",
+      "id": "8b4c8",
+      "name": "Chapter2Tomato.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "uri": "6c187564-f7e7-4721-9cc4-b83d8fd77f1c@40586"
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "6c187564-f7e7-4721-9cc4-b83d8fd77f1c@e3d65"
+      ],
+      "skeletons": [],
+      "textures": [
+        "6c187564-f7e7-4721-9cc4-b83d8fd77f1c@e39f7"
+      ],
+      "materials": [
+        "6c187564-f7e7-4721-9cc4-b83d8fd77f1c@fd06d"
+      ],
+      "scenes": [
+        "6c187564-f7e7-4721-9cc4-b83d8fd77f1c@8b4c8"
+      ]
+    }
+  }
+}

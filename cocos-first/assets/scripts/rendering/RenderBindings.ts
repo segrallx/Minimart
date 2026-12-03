@@ -1,9 +1,12 @@
+import type { RestaurantVisualBindings } from './RestaurantRenderer';
 import type { VideoCourtyardAuthoring } from '../authoring/VideoCourtyardAuthoring';
 import type { RitualAuthoring } from '../authoring/RitualAuthoring';
 import type { Mat4, Node } from 'cc';
 
 /** 由 LevelAuthoring 实现的结构接口，使渲染模块无需依赖编辑器组件。 */
 export interface RenderSceneBindings {
+  /** 餐馆只显隐本场景保存的餐盘和垃圾，不在运行时重建作者地图。 */
+  getRestaurantAuthoring?(): RestaurantVisualBindings | null;
   /** 视频全院使用持久原生节点，扩张只改变已保存分隔墙显隐。 */
   getVideoCourtyard?(): VideoCourtyardAuthoring | null;
   /** 祭台动态表现只读取本场景已保存的作者模型。 */

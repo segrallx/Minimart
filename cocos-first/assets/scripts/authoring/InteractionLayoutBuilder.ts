@@ -51,6 +51,7 @@ async function loadAsset<T>(uuid: string, reloadAsset = false): Promise<T> {
 export async function buildFacilityInteractions(
   authoring: LevelAuthoring,
   palette: Record<string, string>,
+  stationIds?: readonly string[],
 ) {
   const defaults = authoring.getDefaultDefinition();
   const sphere = await loadAsset<Mesh>(meshes.sphere);
@@ -85,6 +86,8 @@ export async function buildFacilityInteractions(
   };
 
   for (const facility of authoring.node.getComponentsInChildren(FacilityAuthoring)) {
+    if (stationIds && !stationIds.includes(facility.stationId)) continue;
+
     const station = defaults.stations.find(
       /** 作者设施必须引用当前关卡的稳定 ID，不能复用其他店同名模型坐标。 */
       (entry) => entry.id === facility.stationId,
@@ -118,8 +121,12 @@ export async function buildFacilityInteractions(
       const style = areaKinds[area.side as keyof typeof areaKinds];
 
       if (style)
-        for (const renderer of area.node.getComponentsInChildren(MeshRenderer))
+        for (const renderer of area.node.getComponentsInChildren(MeshRenderer)) {
+          // 真实游玩操作框使用独立白边、金箭头或红色垃圾提示，不能被编辑器辅助范围重染色。
+          if (['蓝色底线', '操作标识细线'].includes(renderer.node.name)) continue;
+
           renderer.sharedMaterials = [material(style.color)];
+        }
     }
 
     let group = facility.node.getChildByName('交互编辑 · 点位与区域');

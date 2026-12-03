@@ -172,6 +172,8 @@ export class RenderAssets {
       }
     } else {
       await this.loadProductParts(products, productRoot);
+
+      if (usesVideoPresentation(this.datasetRoot)) await this.loadRestaurantProducts();
     }
 
     this.slots = (
@@ -281,7 +283,7 @@ export class RenderAssets {
       materials[key] = material;
     }
 
-    for (const [id, product] of Object.entries<any>(this.productData)) {
+    for (const [id, product] of Object.entries<any>(products.products)) {
       const submeshes = product.submeshes || [
         { indices: product.indices, material: product.material },
       ];
@@ -302,6 +304,30 @@ export class RenderAssets {
         },
       );
     }
+  }
+
+  /** 第二章只补载既有番茄和鸡蛋商品，保持埃及几何与其他场景的缓存互不污染。 */
+  private async loadRestaurantProducts(): Promise<void> {
+    const source = (await loadResource<JsonAsset>('mm/products', JsonAsset)).json as any;
+    const products = { tomato: source.products.tomato, egg: source.products.egg };
+
+    this.productData = { ...this.productData, ...products };
+
+    const textures = Object.fromEntries(
+      Object.entries(source.textures).map(
+        /** 普通首店的持久调色板使用合并后文件名，导出元数据仍保留旧源名。 */
+        ([key, texture]: [string, any]) => [key, { ...texture, file: 'products-palette.png' }],
+      ),
+    );
+
+    await this.loadProductParts({ ...source, products, textures }, 'mm');
+    this.productMaterials.mealPlate = this.material('#f5e8cd');
+    this.productMaterials.mealRim = this.material('#2585b5');
+    this.productMaterials.mealRice = this.material('#f0c75c');
+    this.productMaterials.mealTomato = this.material('#df4734');
+    this.productMaterials.mealEgg = this.material('#fff3d3');
+    this.productMaterials.mealYolk = this.material('#f4a52e');
+    this.productMaterials.mealLeaf = this.material('#64a64c');
   }
 
   /** 载入各角色姿态与共享反馈资源，预计算动画包围盒以免运动时被错误裁剪。 */

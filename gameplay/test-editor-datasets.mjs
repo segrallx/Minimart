@@ -51,6 +51,9 @@ class VideoCourtyardStub {}
 /** 旧数据包没有经营风险组件，保留类型身份以验证默认配置不受影响。 */
 class GameplayHazardsStub {}
 
+/** 旧店夹具不含餐馆组件，只保留新作者类型身份，继续执行真实关卡编译逻辑。 */
+class RestaurantStub {}
+
 /** 兼容作者组件中读取的节点坐标。 */
 class VecStub {
   /** 保存向量值，不模拟引擎矩阵计算。 */
@@ -166,6 +169,8 @@ function loadAuthoring() {
 
     if (path === './VideoCourtyardAuthoring')
       return { VideoCourtyardAuthoring: VideoCourtyardStub };
+
+    if (path === './RestaurantAuthoring') return { RestaurantAuthoring: RestaurantStub };
 
     if (path === './DeliveryTaskAuthoring') return { DeliveryTaskAuthoring: DeliveryTaskStub };
 
