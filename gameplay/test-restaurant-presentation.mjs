@@ -18,6 +18,42 @@ import {
   characterAction,
 } from '../cocos-first/assets/scripts/CharacterPresentation.ts';
 
+/** 只有玩家实际进入加工区才显示缺料差值，已经开工后则始终显示真实保留进度。 */
+test('厨房缺料按交互显露，加工暂停仍显示真实进度', () => {
+  const kitchen = {
+    id: 'kitchen',
+    active: true,
+    recipe: { tomato: 4, egg: 4 },
+    inputs: { tomato: 2, egg: 0 },
+    stock: 0,
+    staffPoint: { x: 0, z: 0 },
+  };
+
+  const state = { stations: [kitchen] };
+  const definition = { kitchenStationId: 'kitchen' };
+  const feedback = { engaged: false, text: '番茄缺2 · 鸡蛋缺4', progress: null, status: 'missing' };
+
+  assert.equal(restaurantInteractionHints(state, definition, feedback)[0].text, '加工大餐');
+  feedback.engaged = true;
+  assert.equal(restaurantInteractionHints(state, definition, feedback)[0].text, feedback.text);
+  kitchen.processing = true;
+  kitchen.processingProgress = 0.5;
+  feedback.engaged = false;
+  feedback.progress = 0.5;
+  feedback.status = 'paused';
+  feedback.text = '加工暂停 · 50%';
+  const hint = restaurantInteractionHints(state, definition, feedback)[0];
+
+  assert.equal(hint.text, '加工暂停 · 50%');
+  assert.equal(hint.patience, 0.5);
+  assert.equal(hint.progressKind, 'cooking');
+  kitchen.processing = false;
+  feedback.status = 'full';
+  feedback.text = '餐台已满 · 先取餐';
+  feedback.progress = null;
+  assert.equal(restaurantInteractionHints(state, definition, feedback)[0].text, feedback.text);
+});
+
 /** 入座姿态必须仅用于已到桌的本关顾客，等位、走位和普通超市不弯腿。 */
 test('餐馆入座状态与普通购物、等位和离店隔离', () => {
   for (const phase of ['restaurant-food', 'restaurant-eat']) assert(restaurantSeated(phase));

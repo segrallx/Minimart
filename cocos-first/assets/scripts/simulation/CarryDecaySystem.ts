@@ -108,18 +108,28 @@ export class CarryDecaySystem {
     return stored;
   }
 
+  /** 正式首章未开棉田时保护启动布；只移除计龄资格，不补发实物或改变其他关卡。 */
+  private preservesProduct(product: string): boolean {
+    return (
+      isCurrencyInventoryProduct(product, this.game.products || {}) ||
+      (product === 'cloth' &&
+        this.game.levelDefinition.datasetRoot === 'mm/unity-egypt1201-video' &&
+        !this.game.state.unlockedStages?.includes('build-142'))
+    );
+  }
+
   /** 载入一次后清理无效年龄记录，但不替玩家生成、删除或补发真实钱物。 */
   private normalize(state: CarryDecayState): void {
     const now = this.game.state.time;
 
     state.lots = state.lots
       .filter(
-        /** 旧现金批次和无效记录不再计时；删除年龄记录不会退款或改变钱包。 */
+        /** 货币、开田前启动布和无效批次不计龄；只清记录，不退款或补货。 */
         (lot) =>
           lot &&
           typeof lot.product === 'string' &&
           lot.product.length > 0 &&
-          !isCurrencyInventoryProduct(lot.product, this.game.products || {}) &&
+          !this.preservesProduct(lot.product) &&
           Number.isSafeInteger(lot.count) &&
           lot.count > 0,
       )
@@ -171,13 +181,12 @@ export class CarryDecaySystem {
     const player = this.game.state.player;
 
     for (const product of player.inventory || []) {
-      if (!isCurrencyInventoryProduct(product, this.game.products || {}))
-        actual.set(product, (actual.get(product) || 0) + 1);
+      if (!this.preservesProduct(product)) actual.set(product, (actual.get(product) || 0) + 1);
     }
 
     state.lots = state.lots.filter(
-      /** 即使运行中接入旧快照，也只删除现金年龄，不动历史损失及真实钱包。 */
-      (lot) => !isCurrencyInventoryProduct(lot.product, this.game.products || {}),
+      /** 每帧清除被保护货物的旧年龄，开田后重新取得完整宽限，不动实物和历史损失。 */
+      (lot) => !this.preservesProduct(lot.product),
     );
 
     const tracked = new Map<string, number>();
@@ -242,7 +251,7 @@ export class CarryDecaySystem {
       return result;
 
     for (const [index, product] of Array.from(this.game.state.player.inventory.entries())) {
-      if (isCurrencyInventoryProduct(product, this.game.products || {})) continue;
+      if (this.preservesProduct(product)) continue;
 
       result.itemIndices.push(index);
       result.products[product] = (result.products[product] || 0) + 1;
@@ -277,11 +286,8 @@ export class CarryDecaySystem {
     const inventory = [...player.inventory];
 
     const items = inventory.flatMap(
-      /** 槽位编号来自扣除前的真实背包，货币物件留在原包中且不进入下落事件。 */
-      (product, sourceIndex) =>
-        isCurrencyInventoryProduct(product, this.game.products || {})
-          ? []
-          : [{ product, sourceIndex }],
+      /** 槽位来自扣量前真实背包，货币及未开田启动布不参与整堆下落。 */
+      (product, sourceIndex) => (this.preservesProduct(product) ? [] : [{ product, sourceIndex }]),
     );
 
     if (!items.length) return;
@@ -294,8 +300,8 @@ export class CarryDecaySystem {
     }
 
     player.inventory = inventory.filter(
-      /** 钱包完全不参与；旧档遗留货币物件也完整保留，不把它们当作普通货物。 */
-      (product) => isCurrencyInventoryProduct(product, this.game.products || {}),
+      /** 钱包、货币物件及开田前启动布完整保留，不把受保护物件当作到期货物。 */
+      (product) => this.preservesProduct(product),
     );
 
     state.lots = [];

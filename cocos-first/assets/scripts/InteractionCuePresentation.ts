@@ -241,6 +241,7 @@ export interface InteractionCueProjectedLabel {
   text?: string;
   product?: string;
   speech?: string;
+  progressKind?: string;
 }
 
 /** 先在屏幕上抬高操作牌，再避开相邻牌、地面落点及角色气泡，全程不读取DOM布局。 */
@@ -316,7 +317,7 @@ export function layoutInteractionCueLabels(
 
   for (const label of cues) {
     const width = (textWidth(label.text) + (label.product === 'cash' ? 33 : 23) + 24) * scale;
-    const height = (label.product === 'cash' ? 46 : 36) * scale;
+    const height = ((label.product === 'cash' ? 46 : 36) + (label.progressKind ? 10 : 0)) * scale;
     const minX = viewport.left + width / 2 + gap;
     const maxX = Math.max(minX, viewport.right - width / 2 - gap);
     const minY = viewport.top + height / 2 + gap;

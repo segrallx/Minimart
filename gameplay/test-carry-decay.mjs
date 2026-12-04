@@ -8,16 +8,25 @@ import {
 } from '../cocos-first/assets/scripts/simulation/CarryDecaySystem.ts';
 
 /** 独立模拟夹具只提供真实背包、钱包和共有时钟，系统不得依赖Creator或另造库存。 */
-function fixture({ inventory = [], money = 0, time = 0, definition, state } = {}) {
+function fixture({
+  inventory = [],
+  money = 0,
+  time = 0,
+  definition,
+  state,
+  datasetRoot,
+  unlockedStages = [],
+} = {}) {
   const events = [];
 
   const game = {
-    levelDefinition: { carryDecay: definition ?? { ...DEFAULT_CARRY_DECAY } },
+    levelDefinition: { carryDecay: definition ?? { ...DEFAULT_CARRY_DECAY }, datasetRoot },
     state: state || {
       player: { id: 'player', x: 10, y: 2.5, z: 12, yaw: 0, inventory: [...inventory] },
       money,
       time,
       paused: false,
+      unlockedStages: [...unlockedStages],
     },
     groundSurfaces: {
       /** 地面高度刻意区别于角色脚底，用实际掉落端点验证跨平台表现仍落地。 */
@@ -335,6 +344,127 @@ test('混货到期保留全部货币物件并保留原货槽编号', () => {
   advance(1000);
   assert.deepEqual(system.state.lots, []);
   assert.deepEqual(system.warning.itemIndices, []);
+});
+
+/** 启动布是开田前唯一生产入口，正式首章中无论持有多久都不闪、不损失或计龄。 */
+test('正式首章开田前启动布不超时且不建立年龄，金币与历史账目不变', () => {
+  const { game, system, events, advance } = fixture({
+    datasetRoot: 'mm/unity-egypt1201-video',
+    inventory: ['cloth', 'cloth'],
+    money: 7,
+  });
+
+  advance(10000);
+  assert.deepEqual(game.state.player.inventory, ['cloth', 'cloth']);
+  assert.deepEqual(system.warning, { cash: 0, products: {}, itemIndices: [] });
+  assert.deepEqual(system.state.lots, []);
+  assert.deepEqual(system.state.lostProducts, {});
+  assert.equal(system.state.lostMoney, 0);
+  assert.equal(game.state.money, 7);
+  assert.equal(events.length, 0);
+});
+
+/** 开田前读档清掉旧布龄，其他过期货物照常掉落，开田事件才为真实剩余布建立新年龄。 */
+test('旧档启动布安全保护，其他货物照常掉落，开田后布有完整三十秒宽限', () => {
+  const state = {
+    player: { id: 'player', x: 0, y: 0, z: 0, inventory: ['cloth', 'cotton', 'cloth'] },
+    time: 100,
+    money: 9,
+    paused: false,
+    unlockedStages: [],
+    carryDecay: {
+      version: 1,
+      nextId: 4,
+      lastDropAt: 98,
+      lostMoney: 2,
+      lostProducts: { cloth: 3 },
+      lots: [
+        { id: 1, product: 'cloth', count: 2, receivedAt: 0 },
+        { id: 2, product: 'cotton', count: 1, receivedAt: 0 },
+      ],
+    },
+  };
+
+  const { game, system, events, advance } = fixture({
+    datasetRoot: 'mm/unity-egypt1201-video',
+    state,
+  });
+
+  assert.deepEqual(system.warning.itemIndices, [1]);
+  advance(0);
+  assert.deepEqual(game.state.player.inventory, ['cloth', 'cloth']);
+  assert.deepEqual(system.state.lostProducts, { cloth: 3, cotton: 1 });
+  assert.deepEqual(events[0].items, [{ product: 'cotton', sourceIndex: 1 }]);
+  advance(100);
+  game.state.unlockedStages.push('build-142');
+  game._emit('stage-unlocked', '正常开田事件');
+  system.update(0);
+  assert.deepEqual(game.state.player.inventory, ['cloth', 'cloth']);
+  assert.equal(system.state.lots[0].receivedAt, 200);
+  assert.deepEqual(system.warning.itemIndices, []);
+  advance(29.999);
+  assert.deepEqual(system.warning.itemIndices, []);
+  advance(0.001);
+  assert.deepEqual(system.warning.itemIndices, [0, 1]);
+
+  const restored = fixture({
+    datasetRoot: 'mm/unity-egypt1201-video',
+    state: JSON.parse(JSON.stringify(game.state)),
+  });
+
+  restored.advance(2.999);
+  assert.deepEqual(restored.game.state.player.inventory, ['cloth', 'cloth']);
+  restored.advance(0.001);
+  assert.deepEqual(restored.game.state.player.inventory, []);
+  assert.deepEqual(restored.system.state.lostProducts, { cloth: 5, cotton: 1 });
+  assert.equal(restored.game.state.money, 9);
+  assert.equal(restored.system.state.lostMoney, 2);
+});
+
+/** 未开田时反复保存只保存实物，不能把总游玩时间转成布龄或读档时补发已丢物品。 */
+test('未开田存档反复重载仍保护原有布，不补发已经损失的布', () => {
+  const original = fixture({
+    datasetRoot: 'mm/unity-egypt1201-video',
+    inventory: ['cloth'],
+    money: 1,
+  });
+
+  original.advance(70);
+  original.system.state.lostProducts.cloth = 4;
+
+  const restored = fixture({
+    datasetRoot: 'mm/unity-egypt1201-video',
+    state: JSON.parse(JSON.stringify(original.game.state)),
+  });
+
+  restored.advance(80);
+  assert.deepEqual(restored.game.state.player.inventory, ['cloth']);
+  assert.deepEqual(restored.system.state.lots, []);
+  assert.equal(restored.system.state.lostProducts.cloth, 4);
+  restored.game.state.player.inventory = [];
+  restored.game._emit('stock', '启动布正常投入祭台');
+  restored.advance(100);
+  assert.deepEqual(restored.game.state.player.inventory, []);
+  assert.equal(restored.game.state.money, 1);
+  assert.equal(restored.system.state.lostProducts.cloth, 4);
+});
+
+/** 保护仅限正式首章且棉田未开，派生章节和已开田档仍遵守原整堆三十加三秒。 */
+test('启动布保护不扩散到已开田和其他dataset', () => {
+  for (const settings of [
+    { datasetRoot: 'mm/unity-egypt1201-video', unlockedStages: ['build-142'] },
+    { datasetRoot: 'mm/unity-egypt1201-video-chapter3' },
+    { datasetRoot: 'mm/unity-egypt1201' },
+    { datasetRoot: undefined },
+  ]) {
+    const { game, system, advance } = fixture({ ...settings, inventory: ['cloth'] });
+
+    advance(30);
+    assert.deepEqual(system.warning.itemIndices, [0]);
+    advance(3);
+    assert.deepEqual(game.state.player.inventory, []);
+    assert.deepEqual(system.state.lostProducts, { cloth: 1 });
+  }
 });
 
 /** 没声明此系统的旧场景既不增加存档字段也不改变旧玩家库存。 */

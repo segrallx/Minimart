@@ -187,6 +187,7 @@ export function validateRestaurantDefinition(definition: RestaurantDefinition): 
 
 /** 复用玩家、员工、寻路、库存和落地金币，补齐堂食、清桌与三岗协作。 */
 export class RestaurantSystem {
+  private kitchenWorking = false;
   readonly game: SimulationContext;
   private discardClock = 0;
   private discardBinId: string | null = null;
@@ -317,6 +318,7 @@ export class RestaurantSystem {
 
   /** 厨房属于餐馆专属生产，操作者离开立即暂停并保留已经扣料的加工进度。 */
   private cook(dt: number, locked: boolean): void {
+    this.kitchenWorking = false;
     const definition = this.definition!;
     const kitchen = this.game.station(definition.kitchenStationId);
 
@@ -361,6 +363,7 @@ export class RestaurantSystem {
     }
 
     operator.working = true;
+    this.kitchenWorking = true;
     operator.yaw = Math.atan2(kitchen.x - operator.x, kitchen.z - operator.z);
     kitchen.processingProgress += dt / (definition.cookSeconds ?? kitchen.duration ?? 4);
     kitchen.progress = Math.min(1, kitchen.processingProgress);
@@ -377,6 +380,58 @@ export class RestaurantSystem {
     if (chef && operator.id === chef.id) this.game.workerFatigueSystem?.recordCycle(chef);
 
     this.game._emit('produced', '大餐完成', { product: definition.product, to: kitchen });
+  }
+
+  /** 厨房反馈直接读取真实配方、加工计时和作者触发区，开工已扣料时不再误报缺料。 */
+  getKitchenFeedback(): {
+    engaged: boolean;
+    text: string;
+    progress: number | null;
+    status: 'ready' | 'missing' | 'processing' | 'paused' | 'full';
+  } | null {
+    const kitchen = this.definition && this.game.station(this.definition.kitchenStationId);
+
+    if (!this.active || !kitchen?.active) return null;
+
+    const engaged = this.contact(
+      this.game.state.player,
+      kitchen,
+      kitchen.staffPoint || kitchen.usePoint,
+      'service',
+    );
+
+    if (kitchen.stock >= kitchen.capacity)
+      return { engaged, text: '餐台已满 · 先取餐', progress: null, status: 'full' };
+
+    if (kitchen.processing) {
+      const progress = Math.max(0, Math.min(1, kitchen.processingProgress || 0));
+      const running = this.kitchenWorking && !this.game.state.paused;
+
+      return {
+        engaged,
+        text: `${running ? '加工中' : '加工暂停'} · ${Math.floor(progress * 100)}%`,
+        progress,
+        status: running ? 'processing' : 'paused',
+      };
+    }
+
+    const missing = Object.entries(kitchen.recipe || {})
+      .map(
+        /** 只展示不足差值，不重复常驻库存、配方或已经足量的原料。 */
+        ([product, amount]) => {
+          const lack = Math.max(0, Number(amount) - (kitchen.inputs?.[product] || 0));
+
+          return lack > 0 ? `${this.game.product(product).name}缺${lack}` : '';
+        },
+      )
+      .filter(Boolean);
+
+    return {
+      engaged,
+      text: missing.length ? missing.join(' · ') : '站在这里制作大餐',
+      progress: null,
+      status: missing.length ? 'missing' : 'ready',
+    };
   }
 
   /** 为最早等位者预约一张干净桌，预约与步行分离，避免多个顾客抢同一座位。 */
@@ -1106,13 +1161,15 @@ export class RestaurantSystem {
       kitchen?.active &&
       this.contact(player, kitchen, kitchen.staffPoint || kitchen.usePoint, 'service')
     ) {
+      const feedback = this.getKitchenFeedback()!;
+
       this.game.interaction = {
         kind: 'restaurant-cook',
         stationId: kitchen.id,
         name: '加工大餐',
-        description: '番茄＋鸡蛋，站在这里制作大餐',
-        progress: kitchen.processingProgress || 0,
-        blocked: !kitchen.processing,
+        description: feedback.text,
+        progress: feedback.progress || 0,
+        blocked: ['missing', 'full'].includes(feedback.status),
         ...(kitchen.staffPoint || kitchen.usePoint),
       };
 
@@ -1568,12 +1625,16 @@ export class RestaurantSystem {
               ['dirty', 'cleaning'].includes(table.phase),
           )
         ? '清理餐桌，让等位顾客入座'
-        : (kitchen?.inputs?.tomato || 0) < (kitchen?.recipe?.tomato || 1)
-          ? '割番茄，背到加工桌的番茄槽'
-          : (kitchen?.inputs?.egg || 0) < (kitchen?.recipe?.egg || 1)
-            ? '到鸡窝收鸡蛋，背到加工桌的鸡蛋槽'
-            : !kitchen?.stock
-              ? '站到加工位制作大餐，或招聘厨师'
-              : '把大餐送给顾客，清桌并领取入口现金台金币';
+        : kitchen && kitchen.stock >= kitchen.capacity
+          ? '餐台已满，先取餐送给顾客'
+          : kitchen?.processing
+            ? this.getKitchenFeedback()!.text
+            : (kitchen?.inputs?.tomato || 0) < (kitchen?.recipe?.tomato || 1)
+              ? '割番茄，背到加工桌的番茄槽'
+              : (kitchen?.inputs?.egg || 0) < (kitchen?.recipe?.egg || 1)
+                ? '到鸡窝收鸡蛋，背到加工桌的鸡蛋槽'
+                : !kitchen?.stock
+                  ? '站到加工位制作大餐，或招聘厨师'
+                  : '把大餐送给顾客，清桌并领取入口现金台金币';
   }
 }

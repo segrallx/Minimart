@@ -118,6 +118,7 @@ function until(game, predicate, message, frames = 600) {
 test('Creator loose ES5仅记录货物年龄并保留交付FIFO和闪烁索引', () => {
   const { game, events } = fixture();
 
+  game.state.unlockedStages.push('build-142');
   game.state.player.inventory.push('cotton', 'cloth', 'cotton');
   game._emit('pickup', '诊断背负三件物品');
   const lots = game.carryDecaySystem.state.lots;
@@ -153,6 +154,58 @@ test('Creator loose ES5仅记录货物年龄并保留交付FIFO和闪烁索引',
   );
 
   assert.equal(game.state.money + game.state.carryDecay.lostMoney, 25);
+});
+
+/** Creator实际编译也须清理开田前布龄，读档后开田从当刻起算且不增减真实钱物。 */
+test('Creator loose ES5启动布开田前保护，读档开田后获得完整宽限', () => {
+  const { game, definition } = fixture();
+
+  game.state.player.inventory.push('cloth');
+  game._emit('pickup', '诊断取得启动布');
+
+  until(
+    game,
+    /** 超过短诊断总寿命仍不能损失启动布。 */ () => game.state.time >= 10,
+    '开田前长期持有',
+  );
+
+  assert.deepEqual(plain(game.state.player.inventory), ['cloth']);
+  assert.equal(game.carryDecaySystem.state.lots.length, 0);
+  assert.deepEqual(plain(game.carryDecaySystem.warning.itemIndices), []);
+  const loaded = new Game({ levelDefinition: definition });
+
+  assert(loaded.load(game.serialize()));
+  loaded.state.unlockedStages.push('build-142');
+  loaded._emit('build', '诊断棉田开放事件');
+  const openedAt = loaded.state.time;
+
+  assert.equal(loaded.carryDecaySystem.state.lots[0].receivedAt, openedAt);
+
+  until(
+    loaded,
+    /** 只有本次开田后的时间才算布龄。 */ () => loaded.state.time - openedAt >= 4.8,
+    '开田后完整宽限',
+  );
+
+  assert.deepEqual(plain(loaded.carryDecaySystem.warning.itemIndices), []);
+
+  until(
+    loaded,
+    /** 短诊断五秒后才进入正常警告。 */ () => loaded.state.time - openedAt >= 5.1,
+    '进入正常警告',
+  );
+
+  assert.deepEqual(plain(loaded.carryDecaySystem.warning.itemIndices), [0]);
+
+  until(
+    loaded,
+    /** 再完成一秒警告才允许真实整堆损失。 */ () => loaded.state.time - openedAt >= 6.1,
+    '开田后正常掉落',
+  );
+
+  assert.deepEqual(plain(loaded.state.player.inventory), []);
+  assert.equal(loaded.carryDecaySystem.state.lostProducts.cloth, 1);
+  assert.equal(loaded.state.money, 25);
 });
 
 /** 工资及收币继续走正式钱包，编译与读档均不再为剩余金币建立衰减年龄。 */

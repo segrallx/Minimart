@@ -1040,6 +1040,57 @@ test('一桌三等位满员停生客，脏桌只保留三位等位且清桌后�
   assert.equal(game.state.restaurant.served, 1);
 });
 
+/** 反馈读取正式配方和生产状态，实际开工后不因原料已扣空而错误报告缺料。 */
+test('厨房反馈区分真实缺料、十二秒加工、离位暂停及餐台已满', () => {
+  const { definition } = fixture({ maxCustomers: 0 });
+
+  const source = definition.stations.find(
+    /** 保持正式双料配方和十二秒时长，仅使用专项夹具的独立站位。 */
+    (station) => station.id === definition.restaurant.kitchenStationId,
+  );
+
+  source.recipe = { tomato: 4, egg: 4 };
+  source.capacity = 4;
+  definition.restaurant.cookSeconds = 12;
+  const game = new Game({ levelDefinition: definition });
+  const kitchen = game.station('fixture-kitchen');
+
+  kitchen.inputs = { tomato: 2, egg: 1 };
+  stand(game, kitchen.staffPoint);
+  tick(game, 1);
+  let feedback = game.restaurantSystem.getKitchenFeedback();
+
+  assert.equal(feedback.engaged, true);
+  assert.equal(feedback.status, 'missing');
+  assert.equal(feedback.text, '番茄缺2 · 鸡蛋缺3');
+  assert.equal(game.interaction.description, feedback.text);
+  assert.equal(kitchen.processing, false);
+  assert.deepEqual(kitchen.inputs, { tomato: 2, egg: 1 });
+  kitchen.inputs = { tomato: 4, egg: 4 };
+  tick(game, 6);
+  feedback = game.restaurantSystem.getKitchenFeedback();
+  assert.equal(feedback.status, 'processing');
+  assert(Math.abs(feedback.progress - 0.5) < 1e-8);
+  assert(!feedback.text.includes('缺'));
+  assert.deepEqual(kitchen.inputs, { tomato: 0, egg: 0 });
+  stand(game, { x: 70, z: -60 });
+  tick(game, 2);
+  feedback = game.restaurantSystem.getKitchenFeedback();
+  assert.equal(feedback.status, 'paused');
+  assert.equal(feedback.engaged, false);
+  assert(Math.abs(feedback.progress - 0.5) < 1e-8);
+  assert.equal(kitchen.stock, 0);
+  stand(game, kitchen.staffPoint);
+  tick(game, 6);
+  assert.equal(kitchen.stock, 1);
+  assert.equal(game.restaurantSystem.getKitchenFeedback().status, 'missing');
+  kitchen.stock = 4;
+  tick(game, 0.1);
+  feedback = game.restaurantSystem.getKitchenFeedback();
+  assert.equal(feedback.status, 'full');
+  assert.equal(feedback.progress, null);
+});
+
 /** 十二秒加工与四份成品上限共同生效，满台期间不能预扣下一单原料或推进加工。 */
 test('十二秒一份大餐，满四份停工，真实取走后才继续下一单', () => {
   const { definition } = fixture({ maxCustomers: 0 });

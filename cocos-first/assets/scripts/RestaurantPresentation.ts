@@ -84,7 +84,8 @@ export interface RestaurantInteractionHint {
   text: string;
   kind: 'interaction-cue';
   icon?: string;
-  patience: null;
+  patience: number | null;
+  progressKind?: 'cooking';
 }
 
 /** 操作短牌与原生框共用站位，交货、取餐、加工、领币及丢弃不另造一套坐标。 */
@@ -100,6 +101,12 @@ export function restaurantInteractionHints(
     trashBin?: { point: Point };
     trashBins?: Array<{ id: string; point: Point; requiresStage?: string }>;
   },
+  feedback?: {
+    engaged: boolean;
+    text: string;
+    progress: number | null;
+    status: string;
+  } | null,
 ): RestaurantInteractionHint[] {
   if (!definition) return [];
 
@@ -146,7 +153,22 @@ export function restaurantInteractionHints(
 
     add('restaurant-meal-output', kitchen.outputPoint, 'meal', '领取大餐');
 
-    add('restaurant-cook', kitchen.staffPoint || kitchen.usePoint, 'meal', '加工大餐');
+    const cooking = kitchen.processing;
+    const showFeedback = feedback && (feedback.engaged || cooking || feedback.status === 'full');
+
+    add(
+      'restaurant-cook',
+      kitchen.staffPoint || kitchen.usePoint,
+      'meal',
+      showFeedback && feedback.status !== 'ready' ? feedback.text : '加工大餐',
+    );
+
+    const cookHint = hints[hints.length - 1];
+
+    if (cookHint?.id === 'restaurant-cook' && cooking) {
+      cookHint.patience = feedback?.progress ?? kitchen.processingProgress ?? 0;
+      cookHint.progressKind = 'cooking';
+    }
   }
 
   const cash = state.stations?.find(

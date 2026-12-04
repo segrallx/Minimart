@@ -15,6 +15,7 @@ import {
 import type { Camera } from 'cc';
 import { createCustomerBubble, syncCustomerBubble } from './CustomerBubblePresentation';
 import { dynamicActorHints } from '../DynamicActorPresentation';
+import type { RestaurantSystem } from '../simulation/RestaurantSystem';
 import {
   clinicCustomerPresentation,
   clinicInteractionHints,
@@ -39,6 +40,7 @@ export interface WorldLabelEntry {
   edgeArrow?: boolean;
   arrowTransform?: string;
   patience?: number | null;
+  progressKind?: string;
   restaurantMood?: string;
   clinicAngry?: boolean;
   wageSpeech?: HTMLSpanElement;
@@ -67,7 +69,10 @@ export interface WorldLabelHost {
     unlocks?: any[];
     jobs?: any[];
     deliveryTasks?: any[];
-    restaurantSystem?: { getTakeawayOffer(): { customerId: string; amount: number } | null };
+    restaurantSystem?: {
+      getTakeawayOffer(): { customerId: string; amount: number } | null;
+      getKitchenFeedback?: RestaurantSystem['getKitchenFeedback'];
+    };
   };
   sceneView: {
     actors: Map<string, any>;
@@ -313,7 +318,15 @@ export function syncWorldLabels(host: WorldLabelHost): void {
 
   labels.push(...videoInteractionHints(state, host.simulation.levelDefinition?.datasetRoot));
   labels.push(...dynamicActorHints(state, VIDEO_COIN_ICON));
-  labels.push(...restaurantInteractionHints(state, host.simulation.levelDefinition?.restaurant));
+
+  labels.push(
+    ...restaurantInteractionHints(
+      state,
+      host.simulation.levelDefinition?.restaurant,
+      host.simulation.restaurantSystem?.getKitchenFeedback?.(),
+    ),
+  );
+
   labels.push(...clinicInteractionHints(state, host.simulation.levelDefinition?.clinic));
 
   for (const task of host.simulation.deliveryTasks || []) {
@@ -377,6 +390,7 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       exit,
       angry: customer.angry,
       neutral: !!customer.demandChanged,
+      progressKind: restaurant && customer.phase === 'restaurant-eat' ? 'eating' : undefined,
       patience: clinic
         ? clinicWaitingPatience(customer, host.simulation.levelDefinition.clinic)
         : restaurant && customer.phase === 'restaurant-wait'
@@ -389,9 +403,11 @@ export function syncWorldLabels(host: WorldLabelHost): void {
                 (table) => table.id === customer.restaurantTableId,
               )?.timer || 0) /
                 (host.simulation.levelDefinition.restaurant.mealWaitSeconds || 30)
-            : customer.patienceVisible
-              ? 1 - (customer.patienceProgress || 0)
-              : null,
+            : restaurant && customer.phase === 'restaurant-eat'
+              ? customer.eatProgress || 0
+              : customer.patienceVisible
+                ? 1 - (customer.patienceProgress || 0)
+                : null,
     });
   }
 
@@ -631,7 +647,13 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         entry.icon.style.width = label.product === 'cash' ? '33px' : '23px';
         entry.icon.style.height = label.product === 'cash' ? '33px' : '23px';
         entry.tail.hidden = true;
-        entry.bar.hidden = true;
+        entry.bar.hidden = false;
+
+        entry.bar.style.cssText = [
+          'position:absolute;bottom:-8px;left:10%;width:80%;height:5px;',
+          'background:#dbd8c5;border-radius:4px;overflow:hidden;pointer-events:none',
+        ].join('');
+
         const connector = document.createElement('span');
         const endpoint = document.createElement('span');
 
@@ -654,11 +676,14 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         entry.connector = connector;
         entry.endpoint = endpoint;
       } else if (label.kind === 'restaurant-customer') {
+        entry.el.dataset.kind = 'restaurant-customer';
         entry.el.style.color = '#5b462d';
         entry.el.style.webkitTextStroke = '0';
         entry.el.style.fontWeight = '700';
         entry.el.style.fontSize = '15px';
         entry.icon.style.width = entry.icon.style.height = '24px';
+        entry.bar.style.width = '44px';
+        entry.bar.style.height = '5px';
       } else if (label.kind === 'restaurant-table') {
         entry.el.style.background = '#fff2d9ee';
         entry.el.style.color = '#66482e';
@@ -830,17 +855,29 @@ export function syncWorldLabels(host: WorldLabelHost): void {
           ? null
           : Math.max(0, Math.min(1, label.patience));
 
-      if (entry.patience !== patience) {
+      if (entry.patience !== patience || entry.progressKind !== label.progressKind) {
         entry.bar.style.display = patience === null ? 'none' : 'block';
+
+        entry.bar.title =
+          label.progressKind === 'cooking'
+            ? '加工进度'
+            : label.progressKind === 'eating'
+              ? '用餐进度'
+              : '等候耐心';
 
         if (patience !== null) {
           entry.fill.style.transform = `scaleX(${patience})`;
 
           entry.fill.style.background =
-            label.kind === 'restaurant-table' ? '#56aab4' : patience < 0.3 ? '#ed6c50' : '#83cf4a';
+            label.progressKind || label.kind === 'restaurant-table'
+              ? '#218c9e'
+              : patience < 0.3
+                ? '#ed6c50'
+                : '#83cf4a';
         }
 
         entry.patience = patience;
+        entry.progressKind = label.progressKind;
       }
     }
   }

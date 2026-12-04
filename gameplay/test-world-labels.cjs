@@ -859,6 +859,56 @@ assert.equal(m.labelNodes.get('interaction-cue:restaurant-cook').text.nodeValue,
 
 assert.equal(m.labelNodes.get('interaction-cue:restaurant-cash').text.nodeValue, '入口领金币');
 
+const kitchenFeedback = {
+  engaged: false,
+  text: '番茄缺2 · 鸡蛋缺4',
+  progress: null,
+  status: 'missing',
+};
+
+m.simulation.restaurantSystem = {
+  /** 本专项只替换公开反馈结果，不在覆盖层复制核心库存或触发范围判定。 */
+  getKitchenFeedback() {
+    return kitchenFeedback;
+  },
+  /** 厨房反馈专项不展示外带候选，保持顾客业务独立。 */
+  getTakeawayOffer() {
+    return null;
+  },
+};
+
+m.lateUpdate();
+const cookEntry = m.labelNodes.get('interaction-cue:restaurant-cook');
+
+assert.equal(cookEntry.text.nodeValue, '加工大餐');
+kitchenFeedback.engaged = true;
+m.lateUpdate();
+assert.equal(cookEntry.text.nodeValue, '番茄缺2 · 鸡蛋缺4');
+restaurantKitchen.processing = true;
+restaurantKitchen.processingProgress = 0.5;
+kitchenFeedback.status = 'processing';
+kitchenFeedback.text = '加工中 · 50%';
+kitchenFeedback.progress = 0.5;
+m.lateUpdate();
+assert.equal(cookEntry.bar.hidden, false);
+assert.equal(cookEntry.bar.style.display, 'block');
+assert.equal(cookEntry.fill.style.transform, 'scaleX(0.5)');
+assert.equal(cookEntry.bar.title, '加工进度');
+assert.equal(cookEntry.fill.style.background, '#218c9e');
+kitchenFeedback.status = 'paused';
+kitchenFeedback.text = '加工暂停 · 50%';
+kitchenFeedback.engaged = false;
+m.lateUpdate();
+assert.equal(cookEntry.text.nodeValue, '加工暂停 · 50%');
+assert.equal(cookEntry.fill.style.transform, 'scaleX(0.5)');
+restaurantKitchen.processing = false;
+restaurantKitchen.processingProgress = 0;
+kitchenFeedback.status = 'missing';
+kitchenFeedback.progress = null;
+m.lateUpdate();
+assert.equal(cookEntry.text.nodeValue, '加工大餐');
+assert.equal(cookEntry.bar.style.display, 'none');
+
 assert(!m.labelNodes.has('input:video-kitchen:tomato'));
 const restaurantCreates = creates;
 const restaurantInputTransform = restaurantInput.el.style.transform;
@@ -923,6 +973,17 @@ assert.equal(takeawayEntry.text.nodeValue, '可外带 · 6币');
 styleWrites = 0;
 m.lateUpdate();
 assert.equal(styleWrites, 0, 'takeaway offer must preserve unchanged-frame DOM caching');
+takeawayCustomer.phase = 'restaurant-eat';
+takeawayCustomer.eatProgress = 0.5;
+m.lateUpdate();
+assert.equal(takeawayEntry.text.nodeValue, '用餐');
+assert.equal(takeawayEntry.bar.style.display, 'block');
+assert.equal(takeawayEntry.fill.style.transform, 'scaleX(0.5)');
+assert.equal(takeawayEntry.bar.title, '用餐进度');
+assert.equal(takeawayEntry.fill.style.background, '#218c9e');
+styleWrites = 0;
+m.lateUpdate();
+assert.equal(styleWrites, 0, 'unchanged eating progress must reuse DOM and styles');
 takeawayCustomer.phase = 'restaurant-pay';
 takeawayCustomer.restaurantTakeaway = true;
 takeawayCustomer.pendingRestaurantPayment = 6;
