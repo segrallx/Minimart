@@ -1,11 +1,13 @@
-import type { SimulationContext } from './SimulationTypes.ts';
+import { isCurrencyInventoryProduct } from './InventoryRules.ts';
+import type { Point, SimulationContext } from './SimulationTypes.ts';
 
 /** 货物背负寿命按模拟时间计算，金币不参与闪烁和超时损失。 */
 export interface CarryDecayDefinition {
   holdSeconds: number;
   warningSeconds: number;
+  /** 兼容旧作者配置；整堆到期不再按此间隔逐件扣除。 */
   dropInterval: number;
-  /** 兼容旧作者配置和存档；货物现已直接消失，不再使用落地表现寿命。 */
+  /** 整堆同时下落并消失的短表现时长，不创建可拾回库存。 */
   dropLifetime: number;
 }
 
@@ -34,7 +36,7 @@ export interface CarryDecayWarning {
   itemIndices: number[];
 }
 
-/** 新关统一使用宽限三十秒、闪烁三秒、每一点五秒掉落一份的基础节奏。 */
+/** 背负最早货物满三十秒后整堆闪烁三秒，到期一次掉落全部非货币货物。 */
 export const DEFAULT_CARRY_DECAY: CarryDecayDefinition = {
   holdSeconds: 30,
   warningSeconds: 3,
@@ -42,7 +44,7 @@ export const DEFAULT_CARRY_DECAY: CarryDecayDefinition = {
   dropLifetime: 1.2,
 };
 
-/** 拒绝无限、负数和零间隔，避免失效计时或单帧清空整包物品。 */
+/** 拒绝无限、负数和无效旧间隔，确保警告及整堆下落时长可可靠计算。 */
 export function validateCarryDecayDefinition(definition: CarryDecayDefinition): void {
   for (const key of ['holdSeconds', 'dropInterval', 'dropLifetime'] as const) {
     if (!Number.isFinite(definition[key]) || definition[key] <= 0)
@@ -58,7 +60,7 @@ function nonnegativeInteger(value: unknown): number {
   return Number.isSafeInteger(value) && Number(value) >= 0 ? Number(value) : 0;
 }
 
-/** 跟踪玩家货物的独立批次年龄，到期只扣一件货物，钱包金币永不参与。 */
+/** 保留货物取得批次以对账，最早仍背负货物到期时整堆一次掉落，金币永不参与。 */
 export class CarryDecaySystem {
   readonly game: SimulationContext;
   private normalizedState: CarryDecayState | undefined;
@@ -117,7 +119,7 @@ export class CarryDecaySystem {
           lot &&
           typeof lot.product === 'string' &&
           lot.product.length > 0 &&
-          lot.product !== 'cash' &&
+          !isCurrencyInventoryProduct(lot.product, this.game.products || {}) &&
           Number.isSafeInteger(lot.count) &&
           lot.count > 0,
       )
@@ -169,12 +171,13 @@ export class CarryDecaySystem {
     const player = this.game.state.player;
 
     for (const product of player.inventory || []) {
-      if (product !== 'cash') actual.set(product, (actual.get(product) || 0) + 1);
+      if (!isCurrencyInventoryProduct(product, this.game.products || {}))
+        actual.set(product, (actual.get(product) || 0) + 1);
     }
 
     state.lots = state.lots.filter(
       /** 即使运行中接入旧快照，也只删除现金年龄，不动历史损失及真实钱包。 */
-      (lot) => lot.product !== 'cash',
+      (lot) => !isCurrencyInventoryProduct(lot.product, this.game.products || {}),
     );
 
     const tracked = new Map<string, number>();
@@ -223,88 +226,102 @@ export class CarryDecaySystem {
     }
   }
 
-  /** 警告从各自取得后三十秒开始，后拿的新物品不会跟随旧物一起闪烁。 */
+  /** 仍背负的最早货物开始警告后整堆一起闪，新拿货物不延长旧货的闪烁截止时间。 */
   get warning(): CarryDecayWarning {
     this.reconcile();
     const result: CarryDecayWarning = { cash: 0, products: {}, itemIndices: [] };
     const state = this.state;
     const definition = this.definition;
+    const oldest = state?.lots[0];
 
-    if (!state || !definition) return result;
-
-    for (const lot of state.lots) {
-      if (this.game.state.time - lot.receivedAt + 1e-8 < definition.holdSeconds) continue;
-
-      result.products[lot.product] = (result.products[lot.product] || 0) + lot.count;
-    }
-
-    const remaining = { ...result.products };
+    if (
+      !oldest ||
+      !definition ||
+      this.game.state.time - oldest.receivedAt + 1e-8 < definition.holdSeconds
+    )
+      return result;
 
     for (const [index, product] of Array.from(this.game.state.player.inventory.entries())) {
-      if (!(remaining[product] > 0)) continue;
+      if (isCurrencyInventoryProduct(product, this.game.products || {})) continue;
 
       result.itemIndices.push(index);
-      remaining[product]--;
+      result.products[product] = (result.products[product] || 0) + 1;
     }
 
     return result;
   }
 
-  /** 同一模拟时刻只允许间歇掉一份，长帧或恢复旧档不能把到期背负瞬间全部清空。 */
+  /** 最早仍背负货物满三十加三秒便原子清空整堆；长帧与重复更新也只发一次批量事件。 */
   update(_dt: number): void {
     if (this.game.state?.paused) return;
 
     this.reconcile();
     const state = this.state;
     const definition = this.definition;
+    const oldest = state?.lots[0];
 
-    if (!state || !definition) return;
+    if (!state || !definition || !oldest) return;
 
-    const now = this.game.state.time;
-
-    if (state.lastDropAt !== null && now - state.lastDropAt + 1e-8 < definition.dropInterval)
+    if (
+      this.game.state.time - oldest.receivedAt + 1e-8 <
+      definition.holdSeconds + definition.warningSeconds
+    )
       return;
 
-    const lot = state.lots.find(
-      /** 批次按取得时刻排列，只从已经完成闪烁宽限的最老实物中扣除。 */
-      (entry) =>
-        now - entry.receivedAt + 1e-8 >= definition.holdSeconds + definition.warningSeconds,
-    );
-
-    if (!lot) return;
-
-    this.drop(state, lot);
+    this.dropPile(state, oldest.receivedAt);
   }
 
-  /** 原子扣除到期货物并记损失，通知界面移除背负，不生成地面实体或可拾回库存。 */
-  private drop(state: CarryDecayState, lot: CarryDecayLot): void {
+  /** 一次提交所有非货币货槽及损失账目，再发单个整堆下落事件，表现不能反向改变库存。 */
+  private dropPile(state: CarryDecayState, oldestReceivedAt: number): void {
     const player = this.game.state.player;
-    const product = lot.product;
-    const sourceIndex = product === 'cash' ? -1 : player.inventory.indexOf(product);
+    const inventory = [...player.inventory];
 
-    if (sourceIndex < 0) {
-      this.reconcile();
-
-      return;
-    }
-
-    player.inventory.splice(sourceIndex, 1);
-    state.lostProducts[product] = (state.lostProducts[product] || 0) + 1;
-    lot.count--;
-
-    state.lots = state.lots.filter(
-      /** 已消失的批次立即释放，读档不会再次扣同一件货物。 */ (entry) => entry.count,
+    const items = inventory.flatMap(
+      /** 槽位编号来自扣除前的真实背包，货币物件留在原包中且不进入下落事件。 */
+      (product, sourceIndex) =>
+        isCurrencyInventoryProduct(product, this.game.products || {})
+          ? []
+          : [{ product, sourceIndex }],
     );
 
-    state.lastDropAt = this.game.state.time;
+    if (!items.length) return;
 
-    this.game._emit('carry-decay-drop', '背负物品消失', {
-      dropId: 'carry-drop-' + state.nextId++,
-      product,
-      amount: 1,
-      sourceIndex,
-      age: this.game.state.time - lot.receivedAt,
-      immediateDisappear: true,
+    const products: Record<string, number> = {};
+
+    for (const { product } of items) {
+      products[product] = (products[product] || 0) + 1;
+      state.lostProducts[product] = (state.lostProducts[product] || 0) + 1;
+    }
+
+    player.inventory = inventory.filter(
+      /** 钱包完全不参与；旧档遗留货币物件也完整保留，不把它们当作普通货物。 */
+      (product) => isCurrencyInventoryProduct(product, this.game.products || {}),
+    );
+
+    state.lots = [];
+    state.lastDropAt = this.game.state.time;
+    const dropId = 'carry-drop-' + state.nextId++;
+    const yaw = player.yaw || 0;
+
+    let groundPoint: Point = {
+      x: player.x + Math.cos(yaw) * 0.65,
+      z: player.z - Math.sin(yaw) * 0.65,
+    };
+
+    if (this.game.isWalkable && !this.game.isWalkable(groundPoint.x, groundPoint.z))
+      groundPoint = { x: player.x, z: player.z };
+
+    groundPoint.y = this.game.groundSurfaces?.heightAt(groundPoint) ?? player.y ?? 0;
+
+    this.game._emit('carry-decay-drop', '背负货物整堆掉落', {
+      dropId,
+      amount: items.length,
+      products,
+      items,
+      age: this.game.state.time - oldestReceivedAt,
+      lifetime: this.definition!.dropLifetime,
+      from: { id: player.id, x: player.x, y: player.y || 0, z: player.z, yaw, inventory },
+      groundPoint,
     });
   }
 }

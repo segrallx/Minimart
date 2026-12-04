@@ -671,16 +671,37 @@ assert.equal(fieldOpeningArrow.arrow.style.transform, '');
 assert.equal(fieldOpeningArrow.edgeArrow, false);
 m.simulation.state.unlockedStages = ['build-142'];
 m.simulation.unlocks[0].complete = true;
+m.simulation.state.videoOpeningGuide = { version: 1, loom: 'feed' };
+m.simulation.state.player.inventory = ['cotton'];
+m.lateUpdate();
+assert(m.labelNodes.get('build:guide:video-opening-feed-cotton').showArrow);
+assert(!m.labelNodes.get('build:job:cashierA').showArrow, 'loom guide precedes recruiting');
+m.simulation.state.videoOpeningGuide.loom = 'waiting';
 m.lateUpdate();
 
 assert(
   [...m.labelNodes.keys()].every(
-    /** 开田后移除四步临时箭头，把普通招聘指引重新交给原有选择逻辑。 */
+    /** 等待真实出布期间移除操作箭头，但不会提前引导招聘。 */
     (key) => !key.startsWith('build:guide:video-opening-'),
   ),
 );
 
-assert(m.labelNodes.get('build:job:cashierA').showArrow);
+assert(!m.labelNodes.get('build:job:cashierA').showArrow);
+m.simulation.state.videoOpeningGuide.loom = 'take';
+m.lateUpdate();
+assert(m.labelNodes.get('build:guide:video-opening-take-first-woven-cloth').showArrow);
+assert(!m.labelNodes.get('build:job:cashierA').showArrow);
+m.simulation.state.videoOpeningGuide.loom = 'done';
+m.simulation.state.player.inventory = [];
+m.lateUpdate();
+assert(!m.labelNodes.has('build:guide:video-opening-take-first-woven-cloth'));
+
+assert(
+  !m.labelNodes.get('build:job:cashierA').showArrow,
+  'finished opening never adds recruiting arrow',
+);
+
+delete m.simulation.state.videoOpeningGuide;
 m.simulation.unlocks = previousUnlocks;
 m.simulation.state.earned = previousEarned;
 m.simulation.state.ritual = previousRitual;

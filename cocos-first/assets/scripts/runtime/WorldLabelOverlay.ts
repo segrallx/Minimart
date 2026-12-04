@@ -298,6 +298,9 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     host.simulation.levelDefinition?.ritual?.materialPerService,
   );
 
+  // 视频首章的箭头由一次性开局教学独占，织布等待和完成后均不插入普通招聘目标。
+  if (host.simulation.levelDefinition?.datasetRoot === 'mm/unity-egypt1201-video') next = undefined;
+
   if (openingGuide) {
     labels.push(openingGuide);
     next = openingGuide;

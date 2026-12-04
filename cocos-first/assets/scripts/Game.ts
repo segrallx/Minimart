@@ -235,6 +235,7 @@ export class Game implements SimulationContext {
     this.obstacles = this.navigation.buildObstacles();
     this._syncUpgradePads();
     this.groundSurfaces.update();
+    this._restoreVideoOpeningGuide();
     this._emit('reset', '新的一天，开始营业');
 
     return this.state;
@@ -242,8 +243,9 @@ export class Game implements SimulationContext {
 
   /** 发送带当前模拟时刻的业务事件，让表现层按真实发生时间播放动作。 */
   _emit(type: string, text: string, extra: Record<string, any> = {}) {
-    // 所有收取和支出都先核对背负批次年龄，同帧先花再拿也不会把旧金币变新。
+    // 收发货物前核对背负批次年龄，同帧转移也不会把旧货物变新；金币不计龄。
     this.carryDecaySystem?.observeEvent();
+    this._observeVideoOpeningGuide(type, extra);
 
     this.onEvent({
       type,
@@ -251,6 +253,81 @@ export class Game implements SimulationContext {
       ...extra,
       time: this.state.time,
     });
+  }
+
+  /** 恢复首章单次织布教学，旧档仅在已有生产、取布或后期经营证据时向前迁移。 */
+  _restoreVideoOpeningGuide(): void {
+    if (this.levelDefinition.datasetRoot !== 'mm/unity-egypt1201-video') return;
+
+    const saved = this.state.videoOpeningGuide;
+
+    if (saved?.version === 1 && ['feed', 'waiting', 'take', 'done'].includes(saved.loom)) return;
+
+    const loom = this.station('u140');
+    const opened = this.station('u142')?.active || this.state.unlockedStages.includes('build-142');
+    const produced = this.state.stats?.produced || 0;
+
+    const initialCloth =
+      this.levelDefinition.stations.find(
+        /** 旧档补货计数只扣除本关真实初始布卷，不把历史初始量硬编码为另一版本。 */
+        (station) => station.id === 'u140',
+      )?.stock || 0;
+
+    const progressed = this.state.unlockedStages.some(
+      /** 首章初始三设施与开田之外的建设均已越过这段教学。 */
+      (id) => !['build-145', 'build-140', 'build-11', 'build-142'].includes(id),
+    );
+
+    const automated = this.state.hired.some(
+      /** 生产与搬布岗位已接手时不向旧档重新插入手动教学。 */
+      (id) => id === 'cotton-mower' || id === 'worker-3',
+    );
+
+    const taken =
+      produced > 0 &&
+      (this.state.player.inventory.includes('cloth') ||
+        (loom?.stock || 0) < produced ||
+        (this.state.stats?.stocked || 0) > initialCloth);
+
+    this.state.videoOpeningGuide = {
+      version: 1,
+      loom:
+        opened && (progressed || automated || taken)
+          ? 'done'
+          : opened && produced > 0 && (loom?.stock || 0) > 0
+            ? 'take'
+            : opened && (loom?.processing || (loom?.inputs?.cotton || 0) > 0)
+              ? 'waiting'
+              : 'feed',
+    };
+  }
+
+  /** 用真实投棉、出布和玩家取布事件推进教学，完成后任何清包或循环生产都不能重开。 */
+  _observeVideoOpeningGuide(type: string, event: Record<string, any>): void {
+    const guide = this.state.videoOpeningGuide;
+
+    if (!guide || guide.loom === 'done') return;
+
+    if (!this.station('u142')?.active && !this.state.unlockedStages.includes('build-142')) return;
+
+    if (
+      type === 'input' &&
+      event.product === 'cotton' &&
+      event.from?.id === this.state.player.id &&
+      event.to?.id === 'u140' &&
+      guide.loom === 'feed'
+    )
+      guide.loom = 'waiting';
+    else if (type === 'produced' && event.product === 'cloth' && event.to?.id === 'u140')
+      guide.loom = 'take';
+    else if (
+      type === 'pickup' &&
+      event.product === 'cloth' &&
+      event.from?.id === 'u140' &&
+      event.to?.id === this.state.player.id &&
+      guide.loom === 'take'
+    )
+      guide.loom = 'done';
   }
 
   /** 推进固定种子的线性同余序列，使相同操作下的客流选择可重复验证。 */

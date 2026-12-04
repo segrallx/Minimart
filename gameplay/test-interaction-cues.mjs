@@ -1,11 +1,130 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { Game } from './Game.ts';
 import {
   videoInteractionHints,
   videoOpeningArrowPlacement,
   videoOpeningGuide,
   layoutInteractionCueLabels,
 } from '../cocos-first/assets/scripts/InteractionCuePresentation.ts';
+
+const videoDefinition = JSON.parse(
+  fs.readFileSync(
+    new URL(
+      '../cocos-first/assets/resources/mm/unity-egypt1201-video/level-definition.json',
+      import.meta.url,
+    ),
+  ),
+);
+
+/** 专项通过正式交互和生产事件推进教学，不用背包空满代替完成事件。 */
+function loomGuideGame() {
+  const definition = structuredClone(videoDefinition);
+
+  definition.carryDecay = false;
+  definition.thief = false;
+
+  const game = new Game({ levelDefinition: definition });
+
+  game.station('u142').active = true;
+  game.state.unlockedStages.push('build-142');
+  game.state.stage = game.state.unlockedStages.length;
+  game.station('u140').stock = 0;
+
+  return game;
+}
+
+/** 完整教学必须等真实产布后才指向取布，取到一次后保存与清空背包均不能重播。 */
+test('开田后投棉、等待生产、取新布是一次性持久链路', () => {
+  const game = loomGuideGame();
+  const dataset = game.levelDefinition.datasetRoot;
+  const loom = game.station('u140');
+
+  const guide = /** 每步都从正式模拟状态获取实际箭头。 */ () =>
+    videoOpeningGuide(game.state, dataset);
+
+  assert.equal(guide(), null);
+  game.state.player.inventory.push('cotton', 'cotton');
+  assert.equal(guide().id, 'guide:video-opening-feed-cotton');
+  assert.deepEqual([guide().x, guide().z], [loom.inputPoint.x, loom.inputPoint.z]);
+  game.playerInteractions.act(game.state.player, { kind: 'input', s: loom, product: 'cotton' });
+  assert.equal(game.state.videoOpeningGuide.loom, 'waiting');
+  assert.equal(guide(), null);
+
+  const waiting = new Game({ levelDefinition: videoDefinition });
+
+  assert.equal(waiting.load(game.serialize()), true);
+  assert.equal(waiting.state.videoOpeningGuide.loom, 'waiting');
+  waiting.productionSystem.updateProduction(2);
+  assert.equal(waiting.state.videoOpeningGuide.loom, 'take');
+
+  assert.equal(
+    videoOpeningGuide(waiting.state, dataset).id,
+    'guide:video-opening-take-first-woven-cloth',
+  );
+
+  const produced = new Game({ levelDefinition: videoDefinition });
+
+  assert.equal(produced.load(waiting.serialize()), true);
+  assert.equal(produced.state.videoOpeningGuide.loom, 'take');
+
+  produced.playerInteractions.act(produced.state.player, {
+    kind: 'output',
+    s: produced.station('u140'),
+  });
+
+  assert.equal(produced.state.videoOpeningGuide.loom, 'done');
+  produced.state.player.inventory = ['cotton'];
+
+  produced.playerInteractions.act(produced.state.player, {
+    kind: 'input',
+    s: produced.station('u140'),
+    product: 'cotton',
+  });
+
+  produced.productionSystem.updateProduction(2);
+  assert.equal(produced.state.videoOpeningGuide.loom, 'done');
+  assert.equal(videoOpeningGuide(produced.state, dataset), null);
+  assert.equal(game.load(produced.serialize()), true);
+  assert.equal(game.state.videoOpeningGuide.loom, 'done');
+});
+
+/** 缺教学字段的旧档接续当前背棉、正在织布、已产未取，已有取布或后期证据则不重播。 */
+test('旧档织布教学向后兼容且后期存档不重播', () => {
+  for (const [patch, expected] of [
+    [{ inventory: ['cotton'] }, 'feed'],
+    [{ processing: true }, 'waiting'],
+    [{ cotton: 1 }, 'waiting'],
+    [{ produced: 1, stock: 1 }, 'take'],
+    [{ produced: 1, stock: 0 }, 'done'],
+    [{ produced: 1, stock: 1, inventory: ['cloth'] }, 'done'],
+    [{ hired: ['cotton-mower'] }, 'done'],
+    [{ stage: 'video-expansion' }, 'done'],
+  ]) {
+    const game = loomGuideGame();
+    const save = JSON.parse(game.serialize());
+
+    delete save.state.videoOpeningGuide;
+    save.state.player.inventory = patch.inventory || [];
+    save.state.stats.produced = patch.produced || 0;
+    save.state.hired = patch.hired || [];
+
+    if (patch.stage) save.state.unlockedStages.push(patch.stage);
+
+    save.state.stage = save.state.unlockedStages.length;
+
+    const loom = save.state.stations.find(
+      /** 旧档仅改变真实业务状态，不提前写入新的教学字段。 */ (station) => station.id === 'u140',
+    );
+
+    loom.stock = patch.stock || 0;
+    loom.processing = patch.processing || false;
+    loom.inputs.cotton = patch.cotton || 0;
+    assert.equal(game.load(save), true);
+    assert.equal(game.state.videoOpeningGuide.loom, expected, JSON.stringify(patch));
+  }
+});
 
 /** 夹具只声明实际工作点与库存，不注入额外动作或更大的交互距离。 */
 function stateFixture() {

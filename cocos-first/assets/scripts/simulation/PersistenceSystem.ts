@@ -970,6 +970,7 @@ export class PersistenceSystem {
 
       game.deliveryTaskSystem.restoreProgress();
       game.clinicSystem?.afterLoad();
+      game._restoreVideoOpeningGuide();
       normalizeOwnerUpgrades(game);
       game._syncUpgradePads();
 

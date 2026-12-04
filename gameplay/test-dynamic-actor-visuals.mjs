@@ -7,7 +7,10 @@ import {
   decayBlinkVisible,
   dynamicActorHints,
 } from '../cocos-first/assets/scripts/DynamicActorPresentation.ts';
-import { VIDEO_DATASET_ROOT } from '../cocos-first/assets/scripts/VideoPresentation.ts';
+import {
+  VIDEO_DATASET_ROOT,
+  videoCarryPlacement,
+} from '../cocos-first/assets/scripts/VideoPresentation.ts';
 
 const require = createRequire(import.meta.url);
 const { loadModule, Node } = require('./helpers/rendering-harness.cjs');
@@ -88,8 +91,8 @@ function fixture({ nativeRole } = {}) {
   return { assets, factory, space, actors, state };
 }
 
-/** 预警只对已到年龄的货物槽生效，角色、新货与全部钱包金币保持可见。 */
-test('过期预警只闪对应货物槽，角色、新货与金币均保持可见', () => {
+/** 预警只按共享系统传入的货物槽生效，角色和全部钱包金币保持可见。 */
+test('过期预警按对应货物槽闪烁，角色与金币均保持可见', () => {
   const { actors, state } = fixture();
   const warning = { cash: 0, products: { cotton: 1 }, itemIndices: [0] };
 
@@ -303,31 +306,164 @@ test('逐枚工资金币飞向员工身体，按到账时长及存档支付ID去
   restored.destroy();
 });
 
-/** 过期货物直接从背负消失；兼容入口不得为新旧事件创建地面副本。 */
-test('到期货物与旧现金事件均不生成掉落实体', () => {
+/** 整堆事件沿扣除前真实货槽同时下落，去重、暂停和销毁只改变瞬时视觉。 */
+test('整堆下落一次创建全部货槽，短落地后一起消失且不影响钱包库存', () => {
   const f = fixture();
   const renderer = new CarryDecayRenderer(f.assets, f.space, f.factory, f.actors);
   const before = JSON.stringify(f.state);
   const childrenBefore = f.space.root.children.length;
+  const player = f.actors.actors.get('player');
 
-  for (const product of ['cotton', 'cash']) {
-    renderer.feedback({
-      type: 'carry-decay-drop',
-      dropId: 'drop-' + product,
-      product,
-      sourceIndex: 0,
-      from: { ...f.state.player },
-      groundPoint: { x: 1, y: 0, z: 1 },
-      lifetime: 1.2,
-    });
+  const sources = player.carry.children.map(
+    /** 保存本帧真实骨骼及父链算出的货物世界坐标。 */ (node) => [
+      node.worldPosition.x,
+      node.worldPosition.y,
+      node.worldPosition.z,
+    ],
+  );
+
+  const event = {
+    type: 'carry-decay-drop',
+    dropId: 'whole-pile',
+    time: 0,
+    items: f.state.player.inventory.map(
+      /** 批量列表使用扣量前实际槽位，不把钱包金币混入。 */ (product, sourceIndex) => ({
+        product,
+        sourceIndex,
+      }),
+    ),
+    from: { ...f.state.player, inventory: [...f.state.player.inventory] },
+    groundPoint: { x: 0.65, y: 0, z: 0 },
+    lifetime: 1.2,
+  };
+
+  player.carry.children[0].active = false;
+  renderer.feedback(event);
+  renderer.feedback(event);
+  assert.equal(renderer.effects.length, 3);
+  assert.equal(f.space.root.children.length, childrenBefore + 3);
+
+  for (const [index, effect] of renderer.effects.entries()) {
+    assert.deepEqual(Array.from(effect.from), sources[index]);
+    assert.equal(effect.sourceIndex, index);
+    assert.equal(effect.startedAt, 0);
+    assert.equal(effect.node.active, true);
   }
+
+  renderer.sync({ time: 0.6 });
+
+  for (const effect of renderer.effects) {
+    assert.equal(effect.progress, 0.5);
+    assert(effect.node.position.y < effect.from[1]);
+  }
+
+  const paused = renderer.effects.map(
+    /** 同一模拟时间再次同步等于暂停，不能继续下落。 */ (effect) => effect.node.position.y,
+  );
+
+  renderer.sync({ time: 0.6 });
+
+  assert.deepEqual(
+    renderer.effects.map(/** 读取所有槽的冻结高度。 */ (effect) => effect.node.position.y),
+    paused,
+  );
+
+  renderer.sync({ time: 1.2 });
+  assert.equal(renderer.effects.length, 0);
+  assert.equal(f.space.root.children.length, childrenBefore);
+  renderer.destroy();
+  assert.equal(JSON.stringify(f.state), before);
+});
+
+/** 同帧业务投料后渲染外观尚旧时，整堆必须根据事件快照定位，不能借用错误旧货槽。 */
+test('正常业务转移与整堆下落不混用旧货物外观，时钟回退清理瞬时副本', () => {
+  const f = fixture();
+  const renderer = new CarryDecayRenderer(f.assets, f.space, f.factory, f.actors);
+  const player = f.actors.actors.get('player');
+  const inventory = ['cloth', 'cotton'];
+
+  renderer.feedback({
+    type: 'carry-decay-drop',
+    dropId: 'post-business-transfer',
+    time: 0,
+    items: inventory.map(
+      /** 模拟先交出旧棉花，再整堆掉落剩下两件的真实索引。 */ (product, sourceIndex) => ({
+        product,
+        sourceIndex,
+      }),
+    ),
+    from: { ...f.state.player, inventory },
+    groundPoint: { x: 0, y: 0, z: 0 },
+    lifetime: 1.2,
+  });
+
+  assert.equal(renderer.effects.length, 2);
+
+  assert.deepEqual(
+    Array.from(renderer.effects[0].from),
+    Array.from(f.actors.actorPoint(player, videoCarryPlacement(0).position)),
+  );
+
+  assert.equal(renderer.effects[0].product, 'cloth');
+  renderer.sync({ time: 0.6 });
+  renderer.sync({ time: 0.1 });
+  assert.equal(renderer.effects.length, 0);
+  renderer.destroy();
+});
+
+/** 业务库存可大于可见堆叠上限，整堆损失只为实际显示的六十槽创建一次下落副本。 */
+test('超过可见上限仍只下落六十槽，不复制隐藏库存', () => {
+  const f = fixture();
+  const renderer = new CarryDecayRenderer(f.assets, f.space, f.factory, f.actors);
+
+  f.state.player.inventory = Array(65).fill('cotton');
+  f.actors.sync(f.state, 0);
+
+  renderer.feedback({
+    type: 'carry-decay-drop',
+    dropId: 'visible-limit',
+    time: 0,
+    items: f.state.player.inventory.map(
+      /** 业务事件覆盖全部库存，表现层必须尊重角色原有可见槽上限。 */ (product, sourceIndex) => ({
+        product,
+        sourceIndex,
+      }),
+    ),
+    from: { ...f.state.player, inventory: [...f.state.player.inventory] },
+    groundPoint: { x: 0, y: 0, z: 0 },
+    lifetime: 1.2,
+  });
+
+  assert.equal(renderer.effects.length, 60);
+  assert.equal(renderer.effects[59].sourceIndex, 59);
+  renderer.destroy();
+});
+
+/** 货币事件、旧单件事件和无源事件不得创建落地金币或破坏现有业务渲染。 */
+test('货币、旧事件及无效批量事件不生成落地金币', () => {
+  const f = fixture();
+  const renderer = new CarryDecayRenderer(f.assets, f.space, f.factory, f.actors);
+  const childrenBefore = f.space.root.children.length;
+
+  renderer.feedback({ type: 'carry-decay-drop', dropId: 'missing-source', items: [] });
+  renderer.feedback({ type: 'carry-decay-drop', dropId: 'legacy', product: 'cash' });
+
+  renderer.feedback({
+    type: 'carry-decay-drop',
+    dropId: 'currency',
+    items: [
+      { product: 'cash', sourceIndex: 0 },
+      { product: 'gold', sourceIndex: 1 },
+    ],
+    from: { ...f.state.player },
+    groundPoint: { x: 0, y: 0, z: 0 },
+    lifetime: 1.2,
+  });
 
   renderer.sync({ time: 0.5 });
   assert.equal(renderer.effects.length, 0);
   assert.equal(f.space.root.children.length, childrenBefore);
-  renderer.sync({ time: 0 });
   renderer.destroy();
-  assert.equal(JSON.stringify(f.state), before);
 });
 
 /** 小偷作为第三种角色复用原骨骼且背真实金币，烟雾只响应一次标准离场事件。 */

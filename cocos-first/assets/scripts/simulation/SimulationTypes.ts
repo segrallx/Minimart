@@ -172,6 +172,8 @@ export interface GameEvent {
 }
 
 export interface SimulationState {
+  /** 视频首章开田后的单次织布教学；完成标记随存档保存，背包清空也不会重播。 */
+  videoOpeningGuide?: { version: 1; loom: 'feed' | 'waiting' | 'take' | 'done' };
   /** 保存玩家各批货物与金币年龄，读档不会重置宽限时间。 */
   carryDecay?: CarryDecayState;
   /** 小偷与普通员工分离，背币和追逐状态随当前关卡独立存档。 */

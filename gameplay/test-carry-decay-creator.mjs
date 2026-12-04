@@ -138,11 +138,12 @@ test('Creator loose ES5仅记录货物年龄并保留交付FIFO和闪烁索引',
     game,
     /** 正常投料后，剩余最老棉花到期须真实移出背包。 */ () =>
       game.state.carryDecay.lostProducts.cotton === 1,
-    '编译后应实际消失一件货物',
+    '编译后应实际掉落整堆货物',
   );
 
   assert.equal(game.state.money, 25);
-  assert.equal(game.state.player.inventory.length, 1);
+  assert.equal(game.state.player.inventory.length, 0);
+  assert.deepEqual(plain(game.state.carryDecay.lostProducts), { cloth: 1, cotton: 1 });
 
   assert.equal(
     events.filter(
