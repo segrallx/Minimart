@@ -23,7 +23,7 @@ export function walletWarningIndices(values: number[], warningCash: number): Set
   return indices;
 }
 
-/** 员工休息时始终保留金币，近处台词只按核心事件留下的展示截止时间出现。 */
+/** 员工用购物气泡索要未到账金币，近处台词单独显示，不能覆盖数量或提前认定飞币到账。 */
 export function dynamicActorHints(state: any, coinIcon: string): any[] {
   const labels: any[] = [];
 
@@ -40,10 +40,8 @@ export function dynamicActorHints(state: any, coinIcon: string): any[] {
       y: 10.5,
       icon: coinIcon,
       product: 'cash',
-      text:
-        fatigue.speechUntil > state.time
-          ? '给我金币。。。'
-          : String(Math.max(0, (fatigue.wage ?? 20) - (fatigue.paid || 0))),
+      text: String(Math.max(0, (fatigue.wage ?? 20) - (fatigue.arrived ?? fatigue.paid ?? 0))),
+      speech: fatigue.speechUntil > state.time ? '给我金币。。。' : '',
       patience: null,
     });
   }

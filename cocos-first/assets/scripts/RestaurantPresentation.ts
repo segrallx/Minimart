@@ -88,7 +88,11 @@ export interface RestaurantInteractionHint {
 
 /** 操作短牌与原生框共用站位，交货、取餐、加工、领币及丢弃不另造一套坐标。 */
 export function restaurantInteractionHints(
-  state: { stations?: Station[]; unlockedStages?: string[] },
+  state: {
+    stations?: Station[];
+    unlockedStages?: string[];
+    cashPickups?: Array<{ cashierId?: string; value: number; source?: string }>;
+  },
   definition?: {
     requiresStage?: string;
     kitchenStationId: string;
@@ -157,7 +161,21 @@ export function restaurantInteractionHints(
     (station) => station.id === definition.cashStationId && station.active,
   );
 
-  if (cash) add('restaurant-cash', cash.cashApproachPoint || cash.cashPoint, 'cash', '入口领金币');
+  if (cash) {
+    const amount = (state.cashPickups || []).reduce(
+      /** 只累计入口台已落地的餐费，小偷沿途散币及尚未交付的餐费不在台面余额内。 */
+      (total, coin) =>
+        total + (coin.cashierId === cash.id && coin.source !== 'thief-drop' ? coin.value : 0),
+      0,
+    );
+
+    add(
+      'restaurant-cash',
+      cash.cashApproachPoint || cash.cashPoint,
+      'cash',
+      amount > 0 ? `入口领金币 · ${amount}` : '入口领金币 · 暂无',
+    );
+  }
 
   if (definition.trashBin)
     add(

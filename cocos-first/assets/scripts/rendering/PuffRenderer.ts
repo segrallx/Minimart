@@ -11,6 +11,9 @@ export class PuffRenderer {
   readonly smokeBombs: any[] = [];
   private bombMaterial: any;
   private thiefSmokeMaterial: any;
+  private resumedWorkers = new Map<string, number>();
+  readonly resumeStars: any[] = [];
+  private resumeStarCursor = 0;
 
   /** 接入共享烟雾网格与世界空间，反馈池由渲染器单独维护。 */
   constructor(
@@ -40,8 +43,104 @@ export class PuffRenderer {
     }
   }
 
-  /** 循环复用池内对象，按世界坐标设置一次烟雾的寿命、尺寸和横向漂移。 */
-  emitPuff(x: number, y: number, z: number, size = 0.8, life = 0.3, gray = false) {
+  /** 三个相交的五角星面保证镜头转向后仍可见，复用金色材质，不读取或生成贴图。 */
+  private initializeResumeStars(): void {
+    if (this.resumeStars.length) return;
+
+    const positions: number[] = [];
+    const normals: number[] = [];
+    const indices: number[] = [];
+
+    for (let plane = 0; plane < 3; plane++) {
+      const start = positions.length / 3;
+      const normal = plane === 0 ? [0, 0, 1] : plane === 1 ? [1, 0, 0] : [0, 1, 0];
+
+      positions.push(0, 0, 0);
+      normals.push(...normal);
+
+      for (let point = 0; point < 10; point++) {
+        const angle = Math.PI / 2 + (point * Math.PI) / 5;
+        const radius = point % 2 ? 0.28 : 0.68;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+
+        positions.push(...(plane === 0 ? [x, y, 0] : plane === 1 ? [0, x, y] : [x, 0, y]));
+        normals.push(...normal);
+      }
+
+      for (let point = 0; point < 10; point++) {
+        const a = start + 1 + point;
+        const b = start + 1 + ((point + 1) % 10);
+
+        indices.push(start, a, b, start, b, a);
+      }
+    }
+
+    const mesh = this.assets.mesh({ positions, normals, indices });
+
+    for (let index = 0; index < 24; index++) {
+      const node = createShape('员工复工 · 金色星点 ' + index, mesh, this.assets.gold, [0, 0, 0]);
+
+      this.space.root.addChild(node);
+      node.active = false;
+      this.resumeStars.push({ node, age: 0, life: 1.25 });
+    }
+  }
+
+  /** 星环围住上半身与头侧并上浮，前一秒维持清晰尺寸，末尾短淡出后回收，不修改员工。 */
+  private updateResumeStars(dt: number): void {
+    for (const star of this.resumeStars) {
+      if (!star.node.active) continue;
+
+      star.age += Math.max(0, dt);
+
+      if (star.age >= star.life) {
+        star.node.active = false;
+        continue;
+      }
+
+      const t = star.age / star.life;
+      const angle = star.angle + t * 0.7;
+      const radius = 2.6 + t * 0.7;
+      const fade = star.age <= 1 ? 1 : (star.life - star.age) / (star.life - 1);
+      const scale = star.size * fade * (1 + Math.sin(t * Math.PI * 4) * 0.08);
+
+      star.node.setPosition(
+        star.x + Math.cos(angle) * radius,
+        star.y + 4 + star.layer * 0.9 + t * 2.4,
+        star.z + Math.sin(angle) * radius,
+      );
+
+      star.node.setScale(scale, scale, scale);
+      star.node.setRotationFromEuler(t * 90, (angle * 180) / Math.PI, t * 60);
+    }
+  }
+
+  /** 独立小池避免星点被连续采收烟雾顶掉，固定位置环绕本次真实复工站位。 */
+  private emitResumeStars(point: { x: number; y?: number; z: number }): void {
+    this.initializeResumeStars();
+
+    for (let index = 0; index < 12; index++) {
+      const star = this.resumeStars[this.resumeStarCursor++ % this.resumeStars.length];
+
+      Object.assign(star, {
+        x: point.x,
+        y: point.y || 0,
+        z: -point.z,
+        age: 0,
+        angle: (index * Math.PI) / 6,
+        layer: index % 3,
+        size: index % 2 ? 0.95 : 1.15,
+      });
+
+      star.node.active = true;
+    }
+
+    this.updateResumeStars(0);
+  }
+
+  /** 循环复用原池并设置寿命和站位；复工金色及小偷灰色只换已有材质，不另建特效。 */
+  emitPuff(x: number, y: number, z: number, size = 0.8, life = 0.3, gray = false, gold = false) {
     if (!this.puffs.length) return;
 
     const p = this.puffs[this.puffCursor++ % this.puffs.length];
@@ -53,6 +152,7 @@ export class PuffRenderer {
       size,
       life,
       gray,
+      gold,
       age: 0,
       drift: ((this.puffCursor % 3) - 1) * 0.7,
     });
@@ -63,7 +163,9 @@ export class PuffRenderer {
       renderer.setMaterial(
         gray
           ? (this.thiefSmokeMaterial ||= this.assets.material('#aaa7ad'))
-          : this.assets.puffMaterial,
+          : gold
+            ? this.assets.gold
+            : this.assets.puffMaterial,
         0,
       );
 
@@ -74,6 +176,8 @@ export class PuffRenderer {
 
   /** 推进活动烟雾的收缩与上浮，寿命结束后回收为隐藏状态。 */
   update(dt: number) {
+    this.updateResumeStars(dt);
+
     for (let index = this.smokeBombs.length - 1; index >= 0; index--) {
       const bomb = this.smokeBombs[index];
 
@@ -123,8 +227,31 @@ export class PuffRenderer {
     }
   }
 
-  /** 只为领取、补货及投入事件在对应交互端点生成短暂烟雾。 */
+  /** 交互用原池短烟；工资仅在最后到账产生的复工事件触发一次金色反馈，不响应单枚付款。 */
   feedback(event: any) {
+    if (event.type === 'reset') {
+      this.resumedWorkers.clear();
+      this.resumeStarCursor = 0;
+
+      for (const star of this.resumeStars) star.node.active = false;
+
+      return;
+    }
+
+    if (event.type === 'worker-fatigue-resumed') {
+      if (!event.workerId || !event.from || !Number.isSafeInteger(event.restSequence)) return;
+
+      const previous = this.resumedWorkers.get(event.workerId);
+
+      if (previous !== undefined && event.restSequence <= previous) return;
+
+      this.resumedWorkers.set(event.workerId, event.restSequence);
+
+      this.emitResumeStars(event.from);
+
+      return;
+    }
+
     if (event.type === 'thief-disappeared') {
       if (!event.smoke || !event.from) return;
 
@@ -192,6 +319,12 @@ export class PuffRenderer {
 
   /** 销毁全部池节点并清空记录，结束后续反馈的可用对象。 */
   destroy() {
+    this.resumedWorkers.clear();
+
+    for (const star of this.resumeStars) star.node.destroy();
+
+    this.resumeStars.length = 0;
+
     for (const bomb of this.smokeBombs) bomb.node.destroy();
 
     this.smokeBombs.length = 0;

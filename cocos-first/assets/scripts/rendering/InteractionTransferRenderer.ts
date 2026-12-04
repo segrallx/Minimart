@@ -274,7 +274,8 @@ export class InteractionTransferRenderer {
         scale: [1, 1, 1],
       };
 
-      if (videoCurrency || wage) {
+      if (wage) from = this.wageSourcePose(event);
+      else if (videoCurrency) {
         const actor = this.actors.actors.get('player');
         const coins = liveChildren(actor?.walletCoins);
         const coin = coins[Math.min(coins.length - 1, event.sourceIndex ?? coins.length - 1)];
@@ -612,6 +613,64 @@ export class InteractionTransferRenderer {
       y: actor.y || 0,
       z: actor.z,
       yaw: actor.yaw || 0,
+    };
+  }
+
+  /** 逐枚工资从付款前对应的背包币片出发；读档后按冻结快照重建，不借用已扣空的新钱包。 */
+  private wageSourcePose(event: any): Pose {
+    const source = event.from;
+    const actor = this.actors.actors.get('player');
+
+    const amount = Number.isFinite(source.walletMoney)
+      ? source.walletMoney
+      : (event.sourceIndex ?? 0) + 1;
+
+    const values = videoWalletValues(amount);
+
+    let logicalIndex = Math.max(
+      0,
+      Math.min(Math.floor(amount) - 1, event.sourceIndex ?? amount - 1),
+    );
+
+    let visibleIndex = 0;
+
+    while (visibleIndex < values.length - 1 && logicalIndex >= values[visibleIndex]) {
+      logicalIndex -= values[visibleIndex];
+      visibleIndex++;
+    }
+
+    const sameWallet =
+      actor?.walletCoinValues?.length === values.length &&
+      values.every(
+        /** 代表币面额也必须一致，不能用重载后已改变的币柱代替原支付位置。 */
+        (value, index) => actor.walletCoinValues[index] === value,
+      );
+
+    const coin = liveChildren(actor?.walletCoins)[visibleIndex];
+
+    if (sameWallet && valid(coin) && (event.startedAt ?? this.lastTime) + 1e-7 >= this.lastTime)
+      return this.nodePose(coin);
+
+    const placement = videoWalletPlacement(visibleIndex, !!source.inventory?.length);
+
+    const scale =
+      this.assets.sceneData?.characterScales?.player ?? this.assets.sceneData?.characterScale ?? 1;
+
+    const worldScale = actor?.node.worldScale || { x: scale, y: scale, z: scale };
+
+    const local = placement.position.map(
+      /** 背包币片大小独立，但挂点沿角色世界比例计算，保留台阶高度与原朝向。 */
+      (value, axis) => value * [worldScale.x, worldScale.y, worldScale.z][axis],
+    );
+
+    return {
+      position: transformPoint(
+        local,
+        characterRootPosition({ ...source, role: 'player' }),
+        180 - ((source.yaw || 0) * 180) / Math.PI,
+      ),
+      rotation: Quat.fromEuler(new Quat(), 0, 180 - ((source.yaw || 0) * 180) / Math.PI, 0),
+      scale: [1, 1, 1],
     };
   }
 

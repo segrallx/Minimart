@@ -161,9 +161,24 @@ export class SceneView {
     this.cashierZones.sync(state, game);
   }
 
-  /** 把模拟交互事件分发给烟雾与转移表现，提交任务只复用飞行动画而不创建库存。 */
+  /** 按真实交互分发飞币和反馈；最终工资到账的复工事件读取员工站位，不自行结算。 */
   feedback(event: any): void {
     this.carryDecayRenderer.feedback(event);
+
+    if (event.type === 'worker-fatigue-resumed') {
+      const worker = this.actorRenderer.actors.get(String(event.workerId));
+
+      if (!worker?.node || worker.node.isValid === false) return;
+
+      const point = worker.node.worldPosition;
+
+      this.puffRenderer.feedback({
+        ...event,
+        from: { x: point.x, y: point.y, z: -point.z },
+      });
+
+      return;
+    }
 
     if (event.type === 'delivery-task-progress') {
       const transfer = {

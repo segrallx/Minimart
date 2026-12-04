@@ -20,6 +20,7 @@ const EVENT_CLIPS: Readonly<Record<string, string>> = {
   hire: 'hire',
   upgrade: 'upgrade',
   complete: 'success',
+  'worker-fatigue-resumed': 'hire',
   discard: 'cancel',
 };
 
