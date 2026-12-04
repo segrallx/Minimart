@@ -208,6 +208,7 @@ test('区域四未付满不报结束，已完成存档保持结束弹窗且没�
   assert.equal(dialogs, 2, '已有显式重开确认不能被结束框覆盖');
   hud.resetConfirmationStep = 0;
   overlay.hidden = true;
-  hud.syncVideoFinaleDialog();
-  assert.equal(dialogs, 3, '取消重开后继续保留结束界面');
+  assert.equal(hud.syncVideoFinaleDialog(), false);
+  assert.equal(dialogs, 2, '取消重开后不再强制弹出结束界面');
+  assert.equal(overlay.hidden, true);
 });

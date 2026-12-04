@@ -78,6 +78,84 @@ function hudFixture() {
   return { hud, actions, overlay, content, click };
 }
 
+/** 已完成视频关只设置真实终点条件，取消动作仍经过正式按钮与通用弹窗方法。 */
+function finaleFixture() {
+  const f = hudFixture();
+
+  f.hud.game = {
+    levelDefinition: {
+      datasetRoot: 'mm/unity-egypt1201-video',
+      completionStageId: 'video-finale',
+    },
+  };
+
+  f.hud.state = {
+    completed: true,
+    unlockedStages: ['clinic-expansion', 'video-finale'],
+    money: 42,
+    expansionPaid: { 'video-finale': 300 },
+  };
+
+  return f;
+}
+
+test(
+  '视频终点重开任一步取消后不重弹结束框，也不清档或解除已完成状态',
+  /** 模拟连续帧和随后打开设置，取消不能被结束状态的自动同步覆盖。 */ () => {
+    for (const step of [1, 2]) {
+      const f = finaleFixture();
+      const progress = JSON.stringify(f.hud.state);
+
+      assert.equal(f.hud.syncVideoFinaleDialog(), true);
+      assert.match(f.content.innerHTML, /<h2>游戏结束<\/h2>/);
+      f.click('ask-reset');
+
+      if (step === 2) f.click('confirm-reset');
+
+      assert.equal(f.hud.syncVideoFinaleDialog(), true, '确认过程中不能覆盖确认框');
+      assert.match(f.content.innerHTML, new RegExp(`第 ${step} 次确认`));
+      f.click('dismiss');
+
+      for (let frame = 0; frame < 120; frame++) assert.equal(f.hud.syncVideoFinaleDialog(), false);
+
+      assert.equal(f.overlay.hidden, true);
+      assert.equal(JSON.stringify(f.hud.state), progress);
+      assert.deepEqual(f.actions, []);
+      f.hud.showSettings();
+      assert.equal(f.hud.syncVideoFinaleDialog(), false);
+      assert.match(f.content.innerHTML, /<h2>设置<\/h2>/);
+      assert.equal(f.overlay.hidden, false);
+    }
+  },
+);
+
+test(
+  '视频终点取消后仍可重新发起完整重开，首次载入和新一轮通关仍提示一次',
+  /** 关闭提示不能永久屏蔽新局完成；真正重置仍须两次独立确认。 */ () => {
+    const f = finaleFixture();
+
+    f.hud.syncVideoFinaleDialog();
+    f.click('ask-reset');
+    f.click('dismiss');
+    f.click('reset');
+    assert.deepEqual(f.actions, []);
+    f.click('ask-reset');
+    f.click('confirm-reset');
+    f.click('reset');
+    assert.deepEqual(f.actions, ['reset']);
+    f.hud.state = { completed: false, unlockedStages: [] };
+    assert.equal(f.hud.syncVideoFinaleDialog(), false);
+    f.hud.state = finaleFixture().hud.state;
+    assert.equal(f.hud.syncVideoFinaleDialog(), true);
+    assert.match(f.content.innerHTML, /<h2>游戏结束<\/h2>/);
+
+    const restored = finaleFixture();
+
+    assert.equal(restored.hud.syncVideoFinaleDialog(), true);
+    assert.match(restored.content.innerHTML, /<h2>游戏结束<\/h2>/);
+  },
+);
+
 test(
   '重置须两次独立确认，任一步取消或切换弹窗都会使确认失效',
   /** 覆盖绕过、重复点击和取消重试。 */ () => {

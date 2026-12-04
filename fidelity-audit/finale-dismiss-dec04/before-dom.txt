@@ -1,0 +1,23 @@
+- button "增加当前解锁所需金币":
+  - strong: "379"
+- button "角色与员工升级"
+- button "设置"
+- button "切换关卡": 关卡
+- status "第三章医馆目标":
+  - strong: 游戏结束
+  - text: 已投入
+  - generic: 300/300
+  - text: 最终目标
+  - generic: 300金币
+  - generic: 区域4已付款完成
+- status: 单指拖动移动 · 轻点寻路 · 双指缩放 · 右侧视角按钮调镜头
+- dialog "游戏菜单":
+  - text: 区域4 · 已完成
+  - generic: ★
+  - heading "游戏结束" [level=2]
+  - paragraph: 区域4已付满300金币，全部区域解锁完成。
+  - button "重新开始" [active]
+- button "开启视角模式，拖动调整镜头" [disabled]: 视角
+- generic: 打扫垃圾
+- generic: 打扫垃圾
+- button "进入全屏":

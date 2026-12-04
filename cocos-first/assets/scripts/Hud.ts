@@ -1695,7 +1695,7 @@ export class Hud {
     }
   }
 
-  /** 区域四实际付满后保持结束界面，取消重开确认会回到这里，已完成存档也不会继续经营。 */
+  /** 区域四付满后每次载入只自动提示一次，取消重开不会重弹，也不撤销通关或恢复经营。 */
   private syncVideoFinaleDialog(): boolean {
     const definition = this.game?.levelDefinition;
 
@@ -1714,6 +1714,8 @@ export class Hud {
       (overlay.dataset.kind === 'video-finale' || this.resetConfirmationStep > 0)
     )
       return true;
+
+    if (this.completedShown) return false;
 
     this.hideUpgrades();
     this.setMenu(false);

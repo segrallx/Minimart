@@ -1,0 +1,12 @@
+{
+  "capturedAt": "2026-12-04T13:21:08.506Z",
+  "firstCancelDom": "- generic: 设计分辨率 (1280X720)\n- button \"Rotate\"\n- generic: \"Debug Mode:\"\n- combobox:\n  - option \"None\"\n  - option \"Verbose\"\n  - option \"Info\" [selected]\n  - option \"Warn\"\n  - option \"Error\"\n  - option \"Info For Web Page\"\n  - option \"Warn For Web Page\"\n  - option \"Error For Web Page\"\n- button \"Show FPS\"\n- generic: \"FPS:\"\n- spinbutton: \"60\"\n- button \"Pause\"\n- button \"增加当前解锁所需金币\":\n  - strong: \"379\"\n- button \"角色与员工升级\"\n- button \"设置\"\n- button \"切换关卡\": 关卡\n- status \"第三章医馆目标\":\n  - strong: 游戏结束\n  - text: 已投入\n  - generic: 300/300\n  - text: 最终目标\n  - generic: 300金币\n  - generic: 区域4已付款完成\n- status: 单指拖动移动 · 轻点寻路 · 双指缩放 · 右侧视角按钮调镜头\n- button \"开启视角模式，拖动调整镜头\": 视角\n- generic: 打扫垃圾\n- generic: 打扫垃圾\n- generic \"区域原设计名称\":\n- button \"进入全屏\":",
+  "secondCancel": {
+    "result": {
+      "type": "string",
+      "value": "{\"overlayHidden\":true,\"completedShown\":true,\"completed\":true,\"money\":379,\"paid\":300,\"time\":3034.1706333351494}"
+    }
+  },
+  "errors": [],
+  "source": "当前通关档379金币的独立副本；UI正常点击，不改原档或注入假进度"
+}
