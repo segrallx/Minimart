@@ -100,6 +100,35 @@ test('厨师与服务员使用已存在的员工角色和工作片段', () => {
   assert.match(decodeURIComponent(RESTAURANT_MEAL_ICON), /<svg/);
 });
 
+/** 满料提示使用每种独立上限，常态只保留动作，超额旧档也不能假装尚有空间。 */
+test('厨房原料各自满二十显示MAX，未满不显示库存数，旧超额仍为MAX', () => {
+  const kitchen = {
+    id: 'kitchen',
+    active: true,
+    inputs: { tomato: 20, egg: 19 },
+    inputCapacity: 20,
+    restaurantInputPoints: { tomato: { x: -1, z: 0 }, egg: { x: 1, z: 0 } },
+  };
+
+  const hints = /** 每次从正式提示生成器读取实际动作牌。 */ () =>
+    restaurantInteractionHints({ stations: [kitchen] }, { kitchenStationId: 'kitchen' });
+
+  assert.deepEqual(
+    hints().map(/** 只检查实际存在的两处原料动作牌。 */ (hint) => hint.text),
+    ['交番茄 MAX', '交鸡蛋'],
+  );
+
+  kitchen.inputs = { tomato: 24, egg: 20 };
+
+  assert.deepEqual(
+    hints().map(/** 超额旧货物只影响满状态，不显示常驻库存数量。 */ (hint) => hint.text),
+    ['交番茄 MAX', '交鸡蛋 MAX'],
+  );
+
+  kitchen.inputs.tomato = 16;
+  assert.equal(hints()[0].text, '交番茄');
+});
+
 /** 操作牌必须绑定实际投料、取餐和加工站位，不能随库存展示槽移动。 */
 test('餐馆五处操作提示读取保存后的独立作者点并只有入口领币', () => {
   const kitchen = {

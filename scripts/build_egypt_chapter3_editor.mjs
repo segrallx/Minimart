@@ -119,6 +119,14 @@ const paymentQueue = await call('cocos_scene', {
   args: [],
 });
 
+// 区域四只补终点付款地贴，重复执行保留已有作者位置，不创建空经营区域。
+await call('cocos_scene', {
+  action: 'execute_method',
+  uuid: clinic.properties.uuid.value,
+  name: 'ensureFinalAreaPad',
+  args: [],
+});
+
 const paymentAccess =
   !built.preserved || process.argv.includes('--refine-payment')
     ? await call('cocos_scene', {

@@ -107,7 +107,7 @@ export class RestaurantAuthoring extends Component {
   @property({ visible: false })
   patchIds: string[] = [];
   @property({ visible: false })
-  ingredientSlotCount = 12;
+  ingredientSlotCount = 20;
 
   /** 编译玩家可拖动的餐桌、出入口和投料节点，保存后的布局是游戏的坐标来源。 */
   getDefinition(base: RestaurantDefinition): RestaurantDefinition {
@@ -661,6 +661,135 @@ export class RestaurantAuthoring extends Component {
     }
 
     return { costs: report, runtimeSaveModified: false };
+  }
+
+  /** 显式补齐鸡舍扩产地贴和二十件原料槽，保留已有节点位置与运行存档。 */
+  upgradeEggSupplyAndIngredientSlots() {
+    if (!EDITOR) throw new Error('只能在 Creator 升级餐馆供给作者节点');
+
+    const level = this.node.parent?.getComponent(LevelAuthoring);
+
+    if (!level || !this.kitchenNode) throw new Error('缺少餐馆作者入口');
+
+    const defaults = level.getDefaultDefinition();
+
+    const kitchen = defaults.stations.find(
+      /** 原料扩容只修改本章厨房，不影响首章织布或其它关卡。 */
+      (station) => station.id === defaults.restaurant!.kitchenStationId,
+    )!;
+
+    const oldCount = this.ingredientSlotCount;
+    const nextSlots: Node[] = [];
+
+    for (const [productIndex, product] of ['tomato', 'egg'].entries()) {
+      const positions = kitchen.restaurantInputSlots[product];
+
+      const existing = this.ingredientSlots.slice(
+        productIndex * oldCount,
+        (productIndex + 1) * oldCount,
+      );
+
+      if (existing.length > positions.length)
+        throw new Error('原料槽超出本次目标，拒绝删除作者节点');
+
+      for (const [index, value] of positions.entries()) {
+        let node = existing[index];
+
+        if (!node) {
+          node = new Node(`${product}原料库存槽 ${index + 1}`);
+          this.kitchenNode.addChild(node);
+          node.setWorldPosition(value.x, value.y || 0, -value.z);
+        }
+
+        nextSlots.push(node);
+      }
+    }
+
+    this.ingredientSlots = nextSlots;
+    this.ingredientSlotCount = kitchen.restaurantInputSlots.tomato.length;
+    let visibleEggSlots = 0;
+
+    for (const coop of this.coopNodes) {
+      for (const slot of coop.getComponentsInChildren(InteractionPointAuthoring)) {
+        if (slot.kind !== 'outputSlots') continue;
+
+        const root = coop.worldPosition;
+
+        // 原模型黄巢在鸡的左侧；蛋底高于巢底，避免与白鸡重叠而看不清库存。
+        slot.node.setWorldPosition(
+          root.x - 6 + (slot.index % 3) * 1.4,
+          1.3,
+          root.z - 1.5 + Math.floor(slot.index / 3) * 1.5,
+        );
+
+        visibleEggSlots++;
+      }
+    }
+
+    const pads = level.node.getComponentsInChildren(UnlockPadAuthoring);
+    const updated = [];
+
+    for (const id of [
+      'build-video-coop-1',
+      'build-video-coop-2',
+      'build-video-coop-3',
+      'clinic-expansion',
+      'build-clinic-room-02',
+      'job:clinic-housekeeper',
+    ]) {
+      const pad = pads.find(
+        /** 建设和招聘都复用已有作者对象，不能用同名ID误绑另一种地贴。 */
+        (entry) => entry.key === id,
+      );
+
+      const stage = id.startsWith('job:')
+        ? defaults.jobs.find(
+            /** 招聘阶段去掉业务键前缀后查独立岗位。 */
+            (entry) => entry.id === id.slice(4),
+          )
+        : defaults.stages.find(
+            /** 前置取同源定义，作者与运行时同步变更。 */ (entry) => entry.id === id,
+          );
+
+      if (!pad || !stage) throw new Error('缺少待升级地贴：' + id);
+
+      pad.label = stage.name;
+      pad.cost = stage.cost;
+
+      if (id === 'job:clinic-housekeeper') {
+        const markers = pad.node.getComponentsInChildren(SpawnMarker).map(
+          /** 地贴移离南墙时保留真实员工出生位置，不能把岗位随付款框拖进病房。 */
+          (marker) => ({ node: marker.node, position: marker.node.worldPosition.clone() }),
+        );
+
+        pad.node.setWorldPosition(-48, pad.node.worldPosition.y, 104);
+        pad.baselinePosition.set(pad.node.worldPosition);
+
+        for (const marker of markers) marker.node.setWorldPosition(marker.position);
+      }
+
+      pad.prerequisites = (stage.requires || []).map(
+        /** 绑定真实原生地贴引用，医馆仍要求餐厅四桌全部建好。 */
+        (required) => {
+          const prerequisite = pads.find(
+            /** 只定位所需直接前置。 */ (entry) => entry.key === required,
+          );
+
+          if (!prerequisite) throw new Error('缺少前置地贴：' + required);
+
+          return prerequisite.node;
+        },
+      );
+
+      updated.push({ id, requires: stage.requires, cost: pad.cost });
+    }
+
+    return {
+      ingredientSlots: nextSlots.length,
+      slotsPerProduct: this.ingredientSlotCount,
+      visibleEggSlots,
+      pads: updated,
+    };
   }
 
   /** 显式升级餐区布局时同步设施、原生交互及槽位，不重建第一段或已有地形。 */

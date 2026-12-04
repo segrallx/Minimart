@@ -4,7 +4,13 @@ import { Game } from './Game.ts';
 import { validateClinicDefinition } from '../cocos-first/assets/scripts/simulation/ClinicSystem.ts';
 
 /** 独立小图只配置医馆及床体碰撞，收入、预约、患者行走均由正式Game推进。 */
-function fixture({ region = true, roomCount = 1, maxCustomers = 1, wall = false } = {}) {
+function fixture({
+  region = true,
+  roomCount = 1,
+  maxCustomers = 1,
+  wall = false,
+  completedOpeningGuide = false,
+} = {}) {
   const rooms = Array.from(
     { length: 6 },
     /** 每间房拥有独立床位、床侧站位和付费建设状态。 */ (_, index) => ({
@@ -163,6 +169,9 @@ function fixture({ region = true, roomCount = 1, maxCustomers = 1, wall = false 
     onEvent: (event) => events.push(event),
   });
 
+  // 员工专项把已完成教学作为明确前置，只隔离验证后续岗位；首轮专项必须真实操作完成。
+  if (completedOpeningGuide) game.clinicSystem.state.openingGuide = { phase: 'done' };
+
   return { game, rooms, definition, events };
 }
 
@@ -226,20 +235,203 @@ function admitFirst(game) {
   );
 }
 
-/** 未解锁区域和未建首房都不能免费生成患者或占用床位。 */
-test('锁区或没有已建房间时不生成医馆顾客', () => {
-  for (const options of [{ region: false }, { roomCount: 0 }]) {
-    const { game } = fixture(options);
+/** 未开放医馆仍不能提前出现患者，不把其它章节顾客误当作首名病人。 */
+test('锁区时不生成医馆顾客', () => {
+  const { game } = fixture({ region: false });
 
-    tick(game, 20);
+  tick(game, 20);
 
-    assert.equal(
-      game.state.customers.filter(/** 仅数医馆患者。 */ (customer) => customer.clinic).length,
-      0,
-    );
+  assert.equal(
+    game.state.customers.filter(/** 仅数医馆患者。 */ (customer) => customer.clinic).length,
+    0,
+  );
 
-    assert.equal(game.state.clinic.served, 0);
+  assert.equal(game.state.clinic.served, 0);
+});
+
+/** 支付真实区域费用后首客立即从医馆入口出发，尚未建房时只占候诊位且不办理入房。 */
+test('解锁医馆即来首客，未建首房仍按正常节奏候诊且不会进锁房', () => {
+  const { definition } = fixture({ region: false, roomCount: 0, maxCustomers: 9 });
+
+  definition.startingMoney = 1;
+  const events = [];
+
+  const game = new Game({
+    levelDefinition: definition,
+    /** 仅记录真实到院和接诊事件，不向患者写入候诊或入房进度。 */
+    onEvent: (event) => events.push(event),
+  });
+
+  tick(game, 1);
+  assert.equal(game.state.customers.length, 0);
+  assert(game.unlock('clinic-expansion'));
+  assert.equal(game.state.money, 0);
+  tick(game, 0.05);
+  const patient = game.state.customers[0];
+
+  assert.equal(patient.clinic, true);
+  assert.equal(patient.phase, 'clinic-wait');
+
+  assert.deepEqual(
+    [patient.x, patient.z],
+    [definition.clinic.spawnPoint.x, definition.clinic.spawnPoint.z],
+  );
+
+  assert.equal(patient.clinicRoomId, null);
+  stand(game, definition.clinic.receptionPoint);
+  tick(game, 5.8);
+  assert.equal(game.state.customers.length, 1, '首客之后仍遵循六秒正常客流节奏');
+  assert.equal(patient.clinicAtReception, true);
+  assert.equal(patient.clinicReceptionProgress, 0);
+  tick(game, 8);
+  assert.equal(game.state.customers.length, definition.clinic.waitingPoints.length);
+
+  assert(
+    game.state.customers.every(
+      /** 所有患者都只候诊，不提前占用锁定诊室。 */ (entry) =>
+        entry.phase === 'clinic-wait' && entry.clinicRoomId === null,
+    ),
+  );
+
+  assert(
+    game.state.clinic.rooms.every(
+      /** 未付款诊室保持空房，不凭候诊者自动建设。 */ (room) => !room.built && !room.customerId,
+    ),
+  );
+
+  assert.equal(
+    events.filter(/** 只有真实到院才产生事件。 */ (event) => event.type === 'clinic-arrival')
+      .length,
+    3,
+  );
+
+  assert.equal(
+    events.filter(
+      /** 无可用诊室时前台不能提前办入住。 */ (event) => event.type === 'clinic-admitted',
+    ).length,
+    0,
+  );
+
+  assert.equal(game.state.clinic.served, 0);
+});
+
+/** 旧档尚无首客可立即接续；首客到院后保存计数与节拍，不因反复载入重复生成。 */
+test('旧档解锁无客人能恢复首客，重复读档不重刷首客或打断正常节奏', () => {
+  const { game, definition } = fixture({ roomCount: 0, maxCustomers: 9 });
+
+  game.clinicSystem.state.spawnClock = 0;
+  const loaded = new Game({ levelDefinition: definition });
+
+  assert(loaded.load(game.serialize()));
+  tick(loaded, 0.05);
+  assert.equal(loaded.state.customers.length, 1);
+  const id = loaded.state.customers[0].id;
+  const save = loaded.serialize();
+
+  for (let reload = 0; reload < 3; reload++) {
+    assert(loaded.load(save));
+    tick(loaded, 0.05);
+    assert.equal(loaded.state.customers.length, 1);
+    assert.equal(loaded.state.customers[0].id, id);
+    assert.equal(loaded.state.clinic.nextCustomer, 2);
   }
+
+  tick(loaded, 5.8);
+  assert.equal(loaded.state.customers.length, 1);
+  tick(loaded, 0.2);
+  assert.equal(loaded.state.customers.length, 2);
+
+  assert.equal(
+    new Set(
+      loaded.state.customers.map(/** 到院身份单调增长，不覆盖旧患者。 */ (patient) => patient.id),
+    ).size,
+    2,
+  );
+});
+
+/** 教学只根据成功动作推进，部分接诊、部分治疗及部分清扫均保持当前步骤。 */
+test('首轮教学实际接诊、治好和打扫后逐步推进，存档及旧档恢复后不重播', () => {
+  const { game, definition, rooms } = fixture();
+
+  /** 缺教学字段的旧档按真实预约与清扫证据恢复，而不是看背包或累计收入猜阶段。 */
+  const legacyPhase = (phase) => {
+    const save = JSON.parse(game.serialize());
+
+    delete save.state.clinic.openingGuide;
+    const loaded = new Game({ levelDefinition: definition });
+
+    assert(loaded.load(save));
+    assert.equal(loaded.clinicSystem.state.openingGuide.phase, phase);
+  };
+
+  tick(game, 0.05);
+  assert.equal(game.state.clinic.openingGuide.phase, 'reception');
+  legacyPhase('reception');
+  const patient = game.state.customers[0];
+
+  until(game, /** 接诊只从病人实际到达候诊点后开始。 */ () => patient.clinicAtReception);
+  stand(game, definition.clinic.receptionPoint);
+  tick(game, 1);
+  assert.equal(game.state.clinic.openingGuide.phase, 'reception');
+
+  until(
+    game,
+    /** 接诊手续完整成功后才切换治疗目标。 */ () =>
+      patient.phase === 'clinic-room' || patient.phase === 'clinic-treat',
+  );
+
+  assert.equal(game.state.clinic.openingGuide.phase, 'treat');
+  assert.equal(game.state.clinic.openingGuide.customerId, patient.id);
+  assert.equal(game.state.clinic.openingGuide.roomId, rooms[0].id);
+  legacyPhase('treat');
+  game._applyHire('clinic-housekeeper');
+
+  until(
+    game,
+    /** 患者沿路径真正入床，不能用接诊结束冒充已经治疗。 */ () => patient.phase === 'clinic-treat',
+  );
+
+  stand(game, rooms[0].servicePoint);
+  tick(game, 2);
+  assert.equal(game.state.clinic.openingGuide.phase, 'treat');
+  tick(game, 2);
+  assert.equal(game.state.clinic.openingGuide.phase, 'clean');
+  legacyPhase('clean');
+  stand(game, { x: 90, z: -60 });
+  tick(game, 3);
+  assert.equal(game.state.clinic.rooms[0].cleanProgress, 0, '已聘清洁员不能跳过首次手动清扫');
+  assert.equal(game.state.clinic.openingGuide.phase, 'clean');
+  stand(game, rooms[0].cleanPoint);
+  tick(game, 1);
+  assert.equal(game.state.clinic.openingGuide.phase, 'clean');
+  tick(game, 1);
+  assert.equal(game.state.clinic.openingGuide.phase, 'done');
+  legacyPhase('done');
+  const loaded = new Game({ levelDefinition: definition });
+
+  assert(loaded.load(game.serialize()));
+  tick(loaded, 0.5);
+  assert.equal(loaded.state.clinic.openingGuide.phase, 'done');
+});
+
+/** 首次未成功疗养的患者离院后允许重试，清扫失败床不能冒充首次成功教学闭环。 */
+test('首轮病人怒离后引导重试，打扫失败床不提前完成教学', () => {
+  const { game, rooms } = fixture();
+  const patient = admitFirst(game);
+
+  game.levelDefinition.clinic.bedWaitSeconds = 0.5;
+  assert.equal(game.state.clinic.openingGuide.phase, 'treat');
+  stand(game, { x: 90, z: -60 });
+  tick(game, 0.55);
+  assert.equal(patient.clinicAbandoned, true);
+  assert.equal(game.state.clinic.openingGuide.phase, 'reception');
+  assert.equal(game.state.clinic.rooms[0].phase, 'dirty');
+  stand(game, rooms[0].cleanPoint);
+  tick(game, 2);
+  assert.equal(game.state.clinic.openingGuide.phase, 'reception');
+  assert.equal(game.state.clinic.rooms[0].phase, 'empty');
+  assert.equal(game.state.clinic.turnovers, 0);
+  assert.equal(game.state.clinic.revenue, 0);
 });
 
 /** 进度条只在真实床侧停留时推进，离开、镜头锁控和暂停都不能自动治好。 */
@@ -290,8 +482,10 @@ test('新付费房等待疗法选择，选完才分房且不能重复或选择�
   assert.equal(room.therapyChoicePending, true);
   assert.equal(game.clinicSystem.pendingTherapyChoice.id, rooms[0].id);
   stand(game, definition.clinic.receptionPoint);
-  tick(game, 31);
-  assert.equal(game.state.customers.length, 0);
+  tick(game, 5);
+  assert.equal(game.state.customers.length, 1);
+  assert.equal(game.state.customers[0].phase, 'clinic-wait');
+  assert.equal(game.state.customers[0].clinicReceptionProgress, 0);
   assert.equal(game.state.clinic.angryLeft, 0);
   assert.equal(room.customerId, null);
   assert.equal(room.cycleNumber, 0);
@@ -745,7 +939,7 @@ test('玩家清扫半程离开暂停，返回继续，读档先隐藏直到再�
 
 /** 保洁只有走到清洁位才显示自己的清扫进度，离开工作位时使用相同暂停规则。 */
 test('保洁头顶清扫状态绑定员工，走开暂停且返回完成后隐藏', () => {
-  const { game, rooms } = fixture();
+  const { game, rooms } = fixture({ completedOpeningGuide: true });
 
   admitFirst(game);
   stand(game, rooms[0].servicePoint);
@@ -805,7 +999,7 @@ test('保洁头顶清扫状态绑定员工，走开暂停且返回完成后隐�
 
 /** 玩家和保洁同帧位于同一操作框时仍只推进一次，头顶归属锁定实际首个操作者。 */
 test('玩家与保洁同帧清扫不重复推进，完成只记一次保洁疲劳', () => {
-  const { game, rooms } = fixture();
+  const { game, rooms } = fixture({ completedOpeningGuide: true });
 
   admitFirst(game);
   stand(game, rooms[0].servicePoint);
@@ -1139,7 +1333,7 @@ test('新增护理员按十次完整疗养休息，工资到账后复工', () =>
 
 /** 接诊和清洁员工使用独立职责，但任务完成后都计入同一个疲劳实现。 */
 test('接诊员与清洁员各自提交真实完整任务', () => {
-  const { game, rooms } = fixture();
+  const { game, rooms } = fixture({ completedOpeningGuide: true });
 
   game._applyHire('clinic-receptionist');
   game._applyHire('clinic-housekeeper');
@@ -1372,7 +1566,7 @@ test('护理员转接下一间疗养，接诊员和护理员都不抢清洁位',
 
 /** 清洁员只走清洁位，完成后也返回独立待命区，不在治疗工作位继续占床。 */
 test('清洁员在独立清扫点整理，完成后返回自己的待命点', () => {
-  const { game, rooms } = fixture();
+  const { game, rooms } = fixture({ completedOpeningGuide: true });
 
   admitFirst(game);
   game._applyHire('clinic-housekeeper');

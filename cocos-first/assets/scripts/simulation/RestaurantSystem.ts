@@ -1093,6 +1093,15 @@ export class RestaurantSystem {
     this.discardBinId = null;
   }
 
+  /** 玩家端着大餐时不能再领第二份，旧档多份仍可逐份送出，员工沿用既有任务容量。 */
+  canCollectMeal(actor: Actor, station: Station): boolean {
+    return (
+      actor.id !== this.game.state.player.id ||
+      station.id !== this.definition?.kitchenStationId ||
+      !actor.inventory.includes(this.definition.product)
+    );
+  }
+
   /** 玩家餐桌和厨位操作先于通用拾取，避免清理腾位后顺手拿走厨房成品。 */
   interact(dt: number): boolean {
     if (this.discard(dt)) return true;

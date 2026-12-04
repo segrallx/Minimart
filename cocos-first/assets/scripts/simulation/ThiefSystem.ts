@@ -2,8 +2,20 @@ import type { Actor, Point, SimulationContext, Station } from './SimulationTypes
 import { distance } from './SimulationMath.ts';
 import { effectivePlayerSpeed } from '../BalanceRules.ts';
 
+/** 每章复用自己的已保存入口和现金设施，章节锁定时不能成为随机出生候选。 */
+export interface ThiefRegionDefinition {
+  id: string;
+  requiresStage?: string;
+  spawnPoint: Point;
+  entryPoint: Point;
+  exitPoint: Point;
+  cashierIds: string[];
+  patrolBounds: { minX: number; maxX: number; minZ: number; maxZ: number };
+}
+
 /** 小偷只从已落地的真实收益中取币，入口与活动边界由 Creator 作者节点编译。 */
 export interface ThiefDefinition {
+  regions?: ThiefRegionDefinition[];
   spawnPoint: Point;
   entryPoint: Point;
   stealPoint?: Point;
@@ -48,6 +60,9 @@ export const THIEF_DEFAULTS = {
 /** 不把入场、取币和追逐混成一个计时器；重载保持当前路线和原截止时间。 */
 export interface ThiefActor extends Actor {
   role: 'thief';
+  regionId?: string;
+  exitPoint?: Point;
+  exiting?: boolean;
   phase: 'enter' | 'steal' | 'wander' | 'surprised' | 'flee';
   money: number;
   cashierId: string;
@@ -80,6 +95,10 @@ export function validateThiefDefinition(definition: ThiefDefinition): void {
     definition.spawnPoint,
     definition.entryPoint,
     ...(definition.stealPoint === undefined ? [] : [definition.stealPoint]),
+    ...(definition.regions || []).flatMap(
+      /** 各章门点必须来自实际作者引用，不能用缺省零坐标替代。 */
+      (region) => [region.spawnPoint, region.entryPoint, region.exitPoint],
+    ),
   ]) {
     if (
       !point ||
@@ -127,15 +146,46 @@ export function validateThiefDefinition(definition: ThiefDefinition): void {
   )
     throw new Error('小偷再次进场时间上限不能小于下限');
 
-  const bounds = definition.patrolBounds;
+  if (definition.regions) {
+    const ids = new Set<string>();
 
-  if (
-    bounds &&
-    (!Object.values(bounds).every(Number.isFinite) ||
-      bounds.minX >= bounds.maxX ||
-      bounds.minZ >= bounds.maxZ)
-  )
-    throw new Error('小偷巡游和逃跑边界必须为有效矩形');
+    if (!definition.regions.length) throw new Error('小偷章节入口不能为空数组');
+
+    for (const region of definition.regions) {
+      if (!region.id || ids.has(region.id)) throw new Error('小偷章节入口ID必须非空且不重复');
+
+      ids.add(region.id);
+
+      if (!region.patrolBounds) throw new Error('小偷章节必须保存巡游边界');
+
+      if (
+        !region.cashierIds?.length ||
+        region.cashierIds.some(
+          /** 每章必须明确自己的现金设施，避免随机出生后跨章偷取另一现金堆。 */
+          (id) => typeof id !== 'string' || !id,
+        )
+      )
+        throw new Error('小偷章节必须引用实际现金设施');
+    }
+  }
+
+  for (const bounds of [
+    definition.patrolBounds,
+    ...(definition.regions || []).map(
+      /** 每章巡游和逃跑只使用本章实际开放的边界。 */ (region) => region.patrolBounds,
+    ),
+  ]) {
+    if (
+      bounds &&
+      (!(['minX', 'maxX', 'minZ', 'maxZ'] as const).every(
+        /** 不接受漏掉边界字段的部分对象，避免随机生成NaN目标。 */ (key) =>
+          Number.isFinite(bounds[key]),
+      ) ||
+        bounds.minX >= bounds.maxX ||
+        bounds.minZ >= bounds.maxZ)
+    )
+      throw new Error('小偷巡游和逃跑边界必须为有效矩形');
+  }
 }
 
 /** 真实进入、偷取、受惊、追逐、落币和永久损失共用现有时间、导航与现金数组。 */
@@ -192,13 +242,16 @@ export class ThiefSystem {
   }
 
   /** 只找存在真实柜台的落地收益，不把自己的掉币、玩家钱包或在途付款算成可偷财物。 */
-  private targetCashier(): Station | undefined {
+  private targetCashier(region?: ThiefRegionDefinition): Station | undefined {
     const totals = new Map<string, number>();
 
     for (const coin of this.game.state.cashPickups) {
       if (
         coin.source === 'thief-drop' ||
         !this.game.station(coin.cashierId) ||
+        (region &&
+          (!region.cashierIds.includes(coin.cashierId) ||
+            !this.game.station(coin.cashierId)?.active)) ||
         coin.age < (this.game.config.coinPickupDelay ?? 0.2)
       )
         continue;
@@ -212,6 +265,30 @@ export class ThiefSystem {
     )[0];
 
     return richest && richest[1] > 0 ? this.game.station(richest[0]) : undefined;
+  }
+
+  /** 未声明多章入口的旧配置沿用单门；新配置只返回当前已解锁章节。 */
+  private availableRegions(): ThiefRegionDefinition[] {
+    return (this.definition?.regions || []).filter(
+      /** 章节解锁只看真实阶段状态，不因玩家走近或现金堆存在而提前开放。 */
+      (region) =>
+        !region.requiresStage || this.game.state.unlockedStages.includes(region.requiresStage),
+    );
+  }
+
+  /** 旧档没有章节标识时按原现金设施归属关联，保留位置、背币和已消耗的追逐时间。 */
+  private regionFor(thief: ThiefActor): ThiefRegionDefinition | undefined {
+    const regions = this.definition?.regions;
+
+    return thief.regionId
+      ? regions?.find(
+          /** 已有标识稳定绑定原章，不能读档重新随机章节。 */ (region) =>
+            region.id === thief.regionId,
+        )
+      : regions?.find(
+          /** 旧单门小偷按真实偷取目标迁移，不复制余额或生成新角色。 */ (region) =>
+            region.cashierIds.includes(thief.cashierId),
+        );
   }
 
   /** 优先采用被偷设施自身的实际领币站位，避免多柜台时在旧祭台隔空取另一柜台的钱。 */
@@ -231,12 +308,33 @@ export class ThiefSystem {
     const game = this.game;
     const state = this.state!;
     const definition = this.definition!;
-    const cashier = this.targetCashier();
 
-    if (!cashier) return;
+    const candidates = definition.regions
+      ? this.availableRegions().flatMap(
+          /** 仍要求真实可偷收益，空章不生成假金币，候选章节之间均匀随机。 */
+          (region) => {
+            const cashier = this.targetCashier(region);
+
+            return cashier ? [{ region, cashier }] : [];
+          },
+        )
+      : [{ region: undefined, cashier: this.targetCashier() }];
+
+    const candidate =
+      candidates[
+        candidates.length > 1
+          ? Math.min(candidates.length - 1, Math.floor(game._random() * candidates.length))
+          : 0
+      ];
+
+    const cashier = candidate?.cashier;
+    const region = candidate?.region;
+
+    if (!cashier || game.state.thieves.length) return;
 
     const thief: ThiefActor = {
-      ...definition.spawnPoint,
+      ...(region?.spawnPoint || definition.spawnPoint),
+      ...(region ? { regionId: region.id, exitPoint: { ...region.exitPoint } } : {}),
       id: `thief-${state.nextId++}`,
       role: 'thief',
       yaw: 0,
@@ -256,14 +354,24 @@ export class ThiefSystem {
 
     game.state.thieves.push(thief);
     state.spawned++;
-    game._go(thief, definition.entryPoint);
-    game._emit('thief-spawn', '小偷从门口溜进来了', { thiefId: thief.id, from: { ...thief } });
+    game._go(thief, region?.entryPoint || definition.entryPoint);
+
+    game._emit('thief-spawn', '小偷从门口溜进来了', {
+      thiefId: thief.id,
+      regionId: thief.regionId,
+      from: { ...thief },
+    });
   }
 
   /** 同一个活动边界用于巡游和逃跑；只接受可站且有路径的点，不横穿墙或隐藏分区。 */
   private chooseTarget(thief: ThiefActor, fleeing: boolean): void {
     const game = this.game;
-    const bounds = this.definition!.patrolBounds || game.levelDefinition.navigation.bounds;
+
+    const bounds =
+      this.regionFor(thief)?.patrolBounds ||
+      this.definition!.patrolBounds ||
+      game.levelDefinition.navigation.bounds;
+
     const away = Math.atan2(thief.z - game.state.player.z, thief.x - game.state.player.x);
     let chosen: Point | undefined;
     let score = -Infinity;
@@ -537,8 +645,25 @@ export class ThiefSystem {
     const game = this.game;
     const state = this.state!;
 
-    if (!this.readyToSpawn())
-      for (const thief of [...game.state.thieves] as ThiefActor[]) this.remove(thief, false, true);
+    for (const [index, thief] of Array.from((game.state.thieves as ThiefActor[]).entries())) {
+      const region = this.regionFor(thief);
+
+      if (
+        !this.readyToSpawn() ||
+        index > 0 ||
+        (this.definition.regions && (!region || !this.availableRegions().includes(region)))
+      ) {
+        this.remove(thief, false, true);
+        continue;
+      }
+
+      if (region && !thief.regionId) {
+        thief.regionId = region.id;
+        thief.exitPoint = { ...region.exitPoint };
+
+        if (thief.phase === 'enter' && !thief.entryPassed) game._go(thief, region.entryPoint);
+      }
+    }
 
     if (controlsLocked) {
       const elapsed = Math.max(0, dt);
@@ -574,8 +699,17 @@ export class ThiefSystem {
         game.state.time - thief.fleeStartedAt >=
           (this.definition.fleeSeconds ?? THIEF_DEFAULTS.fleeSeconds)
       ) {
-        this.remove(thief, false);
-        continue;
+        const exit = this.regionFor(thief)?.exitPoint || thief.exitPoint;
+
+        if (!exit || distance(thief, exit) <= 0.35) {
+          this.remove(thief, false);
+          continue;
+        }
+
+        thief.exiting = true;
+
+        if (!thief.target || distance(thief.target, exit) > 0.01 || !thief.path?.length)
+          game._go(thief, exit);
       }
 
       if (
@@ -652,6 +786,11 @@ export class ThiefSystem {
           thief.phase = 'steal';
           thief.phaseAt = game.state.time;
         }
+      } else if (thief.exiting) {
+        const exit = this.regionFor(thief)?.exitPoint || thief.exitPoint;
+
+        if (exit && distance(thief, exit) <= 0.35) this.remove(thief, false);
+        else if (exit) game._go(thief, exit);
       } else this.chooseTarget(thief, thief.phase === 'flee');
     }
   }

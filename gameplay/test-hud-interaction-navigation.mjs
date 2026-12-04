@@ -15,6 +15,16 @@ const big = JSON.parse(
   ),
 );
 
+const video = JSON.parse(
+  readFileSync(
+    new URL(
+      '../cocos-first/assets/resources/mm/unity-egypt1201-video/level-definition.json',
+      import.meta.url,
+    ),
+    'utf8',
+  ),
+);
+
 /** 隔离真实导航与交互，弹层关闭只记录调用，不依赖渲染设备或修改存档前置。 */
 function fixture(definition) {
   const game = new Game({ levelDefinition: definition, config: { maxCustomers: 0 } });
@@ -36,6 +46,79 @@ function fixture(definition) {
 
   return { game, hud, moves };
 }
+
+/** 只建立终点可付边界，按钮仍执行正式HUD寻路，不能因导航直接扣钱、清包或建设。 */
+test('视频终点可付时下一目标优先区域四，现金与背包不能把玩家拉回生产链', () => {
+  const { game, hud, moves } = fixture(video);
+
+  game.state.unlockedStages = game.levelDefinition.stages
+    .filter(
+      /** 终点本身仍未支付，前置经营作为本导航边界的已完成条件。 */ (stage) =>
+        stage.id !== 'video-finale',
+    )
+    .map(/** 保留正式阶段身份，不另造终点位置。 */ (stage) => stage.id);
+
+  game.state.stage = game.state.unlockedStages.length;
+
+  game.state.hired = game.levelDefinition.jobs.map(
+    /** 前置岗位确已雇佣才允许终点候选。 */ (job) => job.id,
+  );
+
+  game.state.money = 338;
+  game.state.player.inventory = ['cotton'];
+  game.state.cashPickups = [{ id: 'existing-cash', cashierId: 'u145', x: 60, z: 8, value: 10 }];
+
+  hud.toast = /** 导航提示不能更改经营状态。 */ () => {};
+
+  const before = JSON.stringify(game.state);
+
+  hud.guide();
+  assert.deepEqual(moves, [{ x: 68, z: -81 }]);
+  assert.equal(JSON.stringify(game.state), before);
+  assert.equal(game.state.expansionPaid?.['video-finale'] || 0, 0);
+});
+
+/** 金币不足、前置未齐、已付款或其它关都保持旧现金优先级，不能跳过正常经营规则。 */
+test('终点缺钱、前置未开、已完成及派生关不改变旧下一目标顺序', () => {
+  for (const boundary of ['poor', 'locked', 'complete', 'other']) {
+    const { game, hud, moves } = fixture(video);
+
+    game.state.unlockedStages = game.levelDefinition.stages
+      .filter(
+        /** 终点之外的真实前置作为每个边界的基础配置。 */ (stage) => stage.id !== 'video-finale',
+      )
+      .map(/** 用正式ID建立候选可用性。 */ (stage) => stage.id);
+
+    game.state.hired = game.levelDefinition.jobs.map(
+      /** 招聘前置由现有字段查询。 */ (job) => job.id,
+    );
+
+    game.state.money = boundary === 'poor' ? 299 : 338;
+    game.state.player.inventory = ['cotton'];
+    game.state.cashPickups = [{ id: 'existing-cash', cashierId: 'u145', x: 60, z: 8, value: 10 }];
+
+    if (boundary === 'locked')
+      game.state.hired = game.state.hired.filter(
+        /** 缺少真实护士岗位时终点前置尚未通过。 */ (id) => id !== 'clinic-nurse',
+      );
+
+    if (boundary === 'complete') game.state.unlockedStages.push('video-finale');
+
+    if (boundary === 'other') game.levelDefinition.datasetRoot = 'mm/unity-egypt1201-video-other';
+
+    game.state.stage = game.state.unlockedStages.length;
+
+    hud.toast = /** 只记录普通导航，不建立DOM提示层。 */ () => {};
+
+    const before = JSON.stringify(game.state);
+
+    hud.guide();
+    const altar = game.station('u145');
+
+    assert.deepEqual(moves, [{ x: altar.usePoint.x, z: altar.usePoint.z }], boundary);
+    assert.equal(JSON.stringify(game.state), before);
+  }
+});
 
 test(
   'Big milk navigation ends inside the actual output mat instead of the old worker point',

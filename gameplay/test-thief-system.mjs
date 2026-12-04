@@ -477,3 +477,284 @@ test('小偷选中另一更富柜台后必须走到该柜台取币，不在旧�
     assert.equal(wealth(f), 30);
   }
 });
+
+/** 三章诊断仅配置原生已存在的门和现金点，允许指定开放阶段与有限本金以验证风险归属。 */
+function regionalFixture({
+  chapter2 = true,
+  chapter3 = true,
+  amounts = [5, 7, 9],
+  random = 0,
+} = {}) {
+  const regions = [
+    {
+      id: 'chapter-1',
+      requiresStage: 'video-expansion',
+      spawnPoint: { x: 16, y: 0, z: 40 },
+      entryPoint: { x: 16, y: 0, z: 36 },
+      exitPoint: { x: 16, y: 0, z: 40 },
+      cashierIds: ['u145'],
+      patrolBounds: { minX: 0, maxX: 70, minZ: -2, maxZ: 35 },
+    },
+    {
+      id: 'chapter-2',
+      requiresStage: 'video-expansion',
+      spawnPoint: source.restaurant.spawnPoint,
+      entryPoint: { x: -78, y: 0, z: -2 },
+      exitPoint: source.restaurant.exitPoint,
+      cashierIds: [source.restaurant.cashStationId],
+      patrolBounds: { minX: -78, maxX: -7, minZ: -43, maxZ: 43 },
+    },
+    {
+      id: 'chapter-3',
+      requiresStage: 'clinic-expansion',
+      spawnPoint: source.clinic.spawnPoint,
+      entryPoint: source.clinic.spawnPoint,
+      exitPoint: source.clinic.exitPoint,
+      cashierIds: ['clinic-room-01'],
+      patrolBounds: source.clinic.bounds,
+    },
+  ];
+
+  const f = fixture(
+    0,
+    /** 诊断显式缩短首次等待，但总开放门槛保持第二章解锁，不因第三章有钱就提前刷。 */
+    (definition) => {
+      definition.thief.regions = structuredClone(regions);
+      definition.thief.requiredStageId = 'video-expansion';
+      definition.thief.fleeSeconds = 0.2;
+      definition.thief.dropInterval = 0.2;
+      definition.thief.fleeSpeed = 10;
+
+      if (chapter2) definition.initialUnlockedStages.push('video-expansion');
+
+      if (chapter3) definition.initialUnlockedStages.push('clinic-expansion');
+    },
+  );
+
+  Object.assign(f.game.state.player, { x: 75, y: 0, z: 40 });
+  f.game._random = /** 固定候选章节抽样，巡游仍使用正式寻路和可走边界。 */ () => random;
+
+  for (const [index, region] of regions.entries()) {
+    const cashier = f.game.station(region.cashierIds[0]);
+
+    // 本金与现金设施只用于独立专项，不写正式开局或浏览器存档。
+    cashier.active = true;
+    f.game._spawnCash(amounts[index], cashier);
+  }
+
+  return {
+    ...f,
+    regions,
+    issued: amounts.reduce(/** 所有章本金共用同一个守恒总额。 */ (sum, amount) => sum + amount, 0),
+  };
+}
+
+/** 随机按章节抽取而非全场选最富柜台，同一角色从本章门进入且只在本章实际现金点偷币。 */
+test('三章有真实收益时可控随机覆盖各章，门口及取币归属不跨章且全场只一只', () => {
+  for (const [index, random] of [0, 0.5, 0.999].entries()) {
+    const f = regionalFixture({ random });
+
+    tick(f, 0.2);
+    const thief = f.game.state.thieves[0];
+    const region = f.regions[index];
+
+    assert.equal(thief.regionId, region.id);
+    assert.equal(thief.cashierId, region.cashierIds[0]);
+
+    const spawn = f.events.find(
+      /** 角色已经正常迈步时仍按首次事件核对真实出生门。 */ (event) => event.type === 'thief-spawn',
+    );
+
+    assert.deepEqual([spawn.from.x, spawn.from.z], [region.spawnPoint.x, region.spawnPoint.z]);
+    assert.deepEqual(thief.exitPoint, region.exitPoint);
+    const otherSystem = new ThiefSystem(f.game);
+
+    otherSystem.update(0);
+    assert.equal(f.game.state.thieves.length, 1);
+    const moving = wander(f);
+
+    assert.equal(moving.money, [5, 7, 9][index]);
+    assert.equal(f.game.state.thief.spawned, 1);
+    const point = f.game.station(region.cashierIds[0]).cashApproachPoint;
+
+    for (const event of f.events.filter(
+      /** 盗取事件必须来自本章真实现金点的近距离。 */ (event) => event.type === 'thief-steal',
+    )) {
+      assert(Math.hypot(event.to.x - point.x, event.to.z - point.z) <= 0.6);
+    }
+
+    assert.equal(wealth(f), f.issued);
+  }
+});
+
+/** 第一章本就开放也必须等第二章总门槛；医馆锁着时即使有钱也不进入候选。 */
+test('第二章前全局不刷，第三章未开放不刷，空章收益与掉落币不构成候选', () => {
+  const locked = regionalFixture({ chapter2: false, chapter3: false, random: 0.999 });
+
+  tick(locked, 2);
+  assert.equal(locked.game.state.thieves.length, 0);
+  locked.game.state.unlockedStages.push('video-expansion');
+  tick(locked, 0.05);
+  assert.equal(locked.game.state.thieves[0].regionId, 'chapter-2');
+  const onlyClinic = regionalFixture({ amounts: [0, 0, 9], random: 0 });
+
+  tick(onlyClinic, 0.2);
+  assert.equal(onlyClinic.game.state.thieves[0].regionId, 'chapter-3');
+  const noIncome = regionalFixture({ amounts: [0, 0, 0] });
+
+  noIncome.game.state.cashPickups.push({
+    id: 'old-drop',
+    cashierId: 'thief-loot',
+    source: 'thief-drop',
+    value: 1,
+    x: 0,
+    y: 0.2,
+    z: 0,
+    age: 1,
+    droppedAt: 0,
+    groundHeight: 0,
+  });
+
+  tick(noIncome, 1);
+  assert.equal(noIncome.game.state.thieves.length, 0);
+});
+
+/** 各章追逐使用同一真钱、掉币和离场事务，十秒窗口后仍须沿路径走到本章离开点。 */
+test('三章小偷沿真实路径从各自门离场，途中掉币守恒且不会在计时到点远程消失', () => {
+  for (const [index, random] of [0, 0.5, 0.999].entries()) {
+    const f = regionalFixture({ random });
+    const thief = wander(f);
+
+    Object.assign(f.game.state.player, { x: thief.x + 5, y: thief.y, z: thief.z });
+    tick(f, 0.45);
+    assert.equal(thief.phase, 'flee');
+    Object.assign(f.game.state.player, { x: 75, y: 0, z: -115 });
+    tick(f, 0.3);
+    assert.equal(f.game.state.thieves.length, 1, '追逐计时到点但还没走到门时不能原地消失');
+    assert.equal(thief.exiting, true);
+
+    until(
+      f,
+      /** 只接受真实到门后的正式离场事件。 */ () => f.game.state.thieves.length === 0,
+      '应走回本章离开点',
+    );
+
+    const disappeared = f.events.find(
+      /** 该轮唯一离场必须提交真实门口位置。 */ (event) => event.type === 'thief-disappeared',
+    );
+
+    const exit = f.regions[index].exitPoint;
+
+    assert(Math.hypot(disappeared.from.x - exit.x, disappeared.from.z - exit.z) <= 0.35);
+    assert.equal(f.game.state.thief.spawned, 1);
+    assert.equal(f.game.state.thief.escaped, 1);
+
+    assert(
+      f.events.some(/** 逃跑中确实经过正式掉币分支。 */ (event) => event.type === 'thief-drop'),
+    );
+
+    assert.equal(wealth(f), f.issued);
+  }
+});
+
+/** 新区域标识持久保存；旧单门档以真实柜台映射章节，不重随机、不补发钱、不重开计时。 */
+test('多章小偷途中读档保留门与背币，旧无章节档按目标迁移且兼容单门关', () => {
+  const f = regionalFixture({ random: 0.5 });
+  const thief = wander(f);
+  const before = structuredClone(thief);
+  const loaded = regionalFixture({ random: 0.999, amounts: [0, 0, 0] });
+
+  assert(loaded.game.load(f.game.serialize()));
+  tick(loaded, 0.05);
+  const restored = loaded.game.state.thieves[0];
+
+  assert.equal(restored.id, before.id);
+  assert.equal(restored.regionId, 'chapter-2');
+  assert.equal(restored.money, before.money);
+  assert.deepEqual(restored.exitPoint, before.exitPoint);
+  assert.equal(restored.phaseAt, before.phaseAt);
+  assert.equal(wealth(loaded), f.issued);
+  const legacy = fixture();
+  const oldThief = wander(legacy);
+  const migrated = regionalFixture({ amounts: [0, 0, 0] });
+
+  assert.equal(oldThief.regionId, undefined);
+  assert(migrated.game.load(legacy.game.serialize()));
+  migrated.game.state.unlockedStages.push('video-expansion');
+  const prior = structuredClone(migrated.game.state.thieves[0]);
+
+  tick(migrated, 0.05);
+  assert.equal(migrated.game.state.thieves[0].regionId, 'chapter-1');
+  assert.equal(migrated.game.state.thieves[0].money, prior.money);
+  assert.equal(migrated.game.state.thieves[0].phaseAt, prior.phaseAt);
+  assert.equal(wealth(migrated), wealth(legacy));
+});
+
+/** 多门作者输入若错配就拒绝，不能静默借用全场最富柜台或无限范围。 */
+test('多章入口拒绝重复标识、缺失门点及缺失现金目标', () => {
+  const f = regionalFixture();
+
+  for (const change of [
+    /** 重复ID会让旧档无法稳定恢复出生章。 */ (regions) => {
+      regions[1].id = regions[0].id;
+    },
+    /** 有限坐标检查必须覆盖新增每一章入口。 */ (regions) => {
+      regions[2].exitPoint.x = Infinity;
+    },
+    /** 空现金列表不能自动扩大为全场偷取。 */ (regions) => {
+      regions[0].cashierIds = [];
+    },
+    /** 没有作者巡游边界时不能回退成整场任意乱跑。 */ (regions) => {
+      delete regions[1].patrolBounds;
+    },
+  ]) {
+    const definition = structuredClone(f.game.levelDefinition.thief);
+
+    change(definition.regions);
+    assert.throws(/** 只核对明确非法的新增区域配置。 */ () => validateThiefDefinition(definition));
+  }
+});
+
+/** 修复旧异常多实例档只移走多余角色，其实际背币落地待拾，不修改历史抓获和永久损失。 */
+test('异常旧档多只小偷收敛为全局一只且多余背币真实落地守恒', () => {
+  const f = regionalFixture();
+  const thief = wander(f);
+
+  const extra = {
+    ...structuredClone(thief),
+    id: 'thief-legacy-extra',
+    regionId: 'chapter-3',
+    money: 3,
+  };
+
+  // 构造旧异常档中的第二笔真实盗取：现金少三枚、额外角色多三枚，不能给测试虚增总财富。
+  for (let index = 0; index < 3; index++) {
+    const coin = f.game.state.cashPickups.find(
+      /** 第二笔盗取只扣医馆已落地的有限诊断本金。 */ (entry) =>
+        entry.cashierId === 'clinic-room-01',
+    );
+
+    coin.value--;
+
+    if (!coin.value) f.game.state.cashPickups.splice(f.game.state.cashPickups.indexOf(coin), 1);
+  }
+
+  f.game.state.thieves.push(extra);
+  f.game.state.thief.spawned++;
+  f.game.state.thief.stolen += 3;
+  f.game.state.thief.nextId++;
+  assert.equal(wealth(f), f.issued);
+  const loaded = regionalFixture({ amounts: [0, 0, 0] });
+
+  assert(loaded.game.load(f.game.serialize()));
+  tick(loaded, 0.05);
+  assert.equal(loaded.game.state.thieves.length, 1);
+  assert.equal(loaded.game.state.thieves[0].id, thief.id);
+  assert.equal(loaded.game.state.thieves[0].money, thief.money);
+  assert.equal(loaded.game.state.thief.dropped, 3);
+  assert.equal(loaded.game.state.thief.escapedLoss, 0);
+  assert.equal(loaded.game.state.thief.caught, 0);
+  assert.equal(loaded.game.state.thief.escaped, 0);
+  assert.equal(loaded.game.state.money, 0);
+  assert.equal(wealth(loaded), f.issued);
+});

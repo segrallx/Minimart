@@ -7,12 +7,80 @@ import {
   clinicLying,
   clinicRoomText,
   clinicWaitingPatience,
+  clinicOpeningGuide,
 } from '../cocos-first/assets/scripts/ClinicPresentation.ts';
 
 const require = createRequire(import.meta.url);
 const { loadModule, Node, Vec3 } = require('./helpers/rendering-harness.cjs');
 const { ClinicRenderer } = loadModule('rendering/ClinicRenderer.ts');
 const { ActorRenderer } = loadModule('rendering/ActorRenderer.ts');
+
+/** 黄色箭头只投向真实已启用业务点，未建房时沿原建设地贴，完成后永不重播。 */
+test('医馆首轮箭头按建设、接诊、治疗、打扫切换并读取作者点', () => {
+  const room = {
+    id: 'room',
+    stageId: 'build-room',
+    servicePoint: { x: 10, z: 20 },
+    cleanPoint: { x: 12, z: 20 },
+  };
+
+  const definition = { requiresStage: 'open', receptionPoint: { x: -10, z: 0 }, rooms: [room] };
+
+  const savedRoom = {
+    id: 'room',
+    built: false,
+    therapy: null,
+    phase: 'empty',
+    therapyChoicePending: false,
+  };
+
+  const state = {
+    unlockedStages: [],
+    clinic: { rooms: [savedRoom], openingGuide: { phase: 'reception' } },
+  };
+
+  const unlocks = [{ id: 'build-room', available: true, x: 5, z: 9 }];
+
+  const guide = /** 每次渲染都重新读取当前真实作者点和持久阶段，不累计本地计时。 */ () =>
+    clinicOpeningGuide(state, definition, unlocks);
+
+  assert.equal(guide(), null);
+  state.unlockedStages.push('open');
+  assert.equal(guide().id, 'guide:clinic-opening-build-room');
+  assert.deepEqual([guide().x, guide().z], [5, 9]);
+  savedRoom.built = true;
+  savedRoom.therapyChoicePending = true;
+  assert.equal(guide(), null);
+  savedRoom.therapyChoicePending = false;
+  savedRoom.therapy = 'acupuncture';
+  assert.equal(guide().id, 'guide:clinic-opening-reception');
+  assert.deepEqual([guide().x, guide().z], [-10, 0]);
+  state.clinic.openingGuide = { phase: 'treat', roomId: 'room', customerId: 'first' };
+  assert.equal(guide().id, 'guide:clinic-opening-treat');
+  assert.deepEqual([guide().x, guide().z], [10, 20]);
+  room.servicePoint.x = 11;
+  assert.equal(guide().x, 11);
+  state.clinic.openingGuide.phase = 'clean';
+  assert.equal(guide().id, 'guide:clinic-opening-clean');
+  assert.deepEqual([guide().x, guide().z], [12, 20]);
+  const before = JSON.stringify(state);
+
+  guide();
+  assert.equal(JSON.stringify(state), before);
+  state.clinic.openingGuide.phase = 'done';
+  assert.equal(guide(), null);
+  const jobs = [{ id: 'clinic-housekeeper', available: true, x: 4, z: 3 }];
+
+  assert.equal(
+    clinicOpeningGuide(state, definition, unlocks, jobs).id,
+    'guide:clinic-opening-hire-cleaner',
+  );
+
+  jobs[0].hired = true;
+  assert.equal(clinicOpeningGuide(state, definition, unlocks, jobs), null);
+  delete state.clinic.openingGuide;
+  assert.equal(guide(), null);
+});
 
 /** 原生床侧进度条只在已建房真实治疗时出现，离开暂停后隐藏，恢复不重置或重复缩放。 */
 test('医馆床侧三维进度条以左端为锚且重返后延续持久进度', () => {

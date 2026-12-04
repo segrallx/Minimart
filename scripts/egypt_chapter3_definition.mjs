@@ -208,7 +208,7 @@ export function appendClinicDefinition(definition) {
       x: -55,
       z: -29,
       stations: ['clinic-cash'],
-      requires: ['build-video-coop-2', 'build-video-coop-3'],
+      requires: ['build-video-table-4', 'build-video-coop-3'],
     },
     ...rooms.map(
       /** 只保存直接前置；02房的首周转教学由医馆系统过滤，无免费地贴。 */ (room, index) => ({
@@ -218,9 +218,24 @@ export function appendClinicDefinition(definition) {
         x: room.doorPoint.x,
         z: room.doorPoint.z + (index < 3 ? -2.2 : 2.2),
         stations: [room.stationId],
-        requires: [index ? rooms[index - 1].stageId : 'clinic-expansion'],
+        requires: [
+          index === 1
+            ? 'job:clinic-housekeeper'
+            : index
+              ? rooms[index - 1].stageId
+              : 'clinic-expansion',
+        ],
       }),
     ),
+    {
+      id: 'video-finale',
+      name: '区域4',
+      cost: 300,
+      x: 68,
+      z: -81,
+      stations: [],
+      requires: ['build-clinic-room-06', 'job:clinic-receptionist', 'job:clinic-nurse'],
+    },
   ];
 
   append('stages', stages);
@@ -230,7 +245,7 @@ export function appendClinicDefinition(definition) {
     [
       ['clinic-receptionist', '接诊员', 160, -73, -55, 'build-clinic-room-01'],
       ['clinic-nurse', '护理员', 180, -44, -55, 'build-clinic-room-01'],
-      ['clinic-housekeeper', '保洁布草员', 200, -73, -110, 'build-clinic-room-02'],
+      ['clinic-housekeeper', '保洁布草员', 200, -48, -104, 'build-clinic-room-01'],
     ].map(
       /** 新岗位逐个招聘，不把自动化强插进逐房建设主线。 */ ([id, name, cost, x, z, requires]) => ({
         id,
@@ -270,6 +285,53 @@ export function appendClinicDefinition(definition) {
 
   definition.navigation.bounds.minZ = Math.min(definition.navigation.bounds.minZ, -120);
   definition.clinic = clinic;
+  definition.completionStageId = 'video-finale';
+
+  // 医馆复用患者真实门外出生与离场点，不把候诊位误当大门。
+  if (definition.thief) {
+    const region = {
+      id: 'chapter-3',
+      requiresStage: 'clinic-expansion',
+      spawnPoint: {
+        x: -83,
+        y: 0,
+        z: -76,
+      },
+      entryPoint: {
+        x: -83,
+        y: 0,
+        z: -76,
+      },
+      exitPoint: {
+        x: -83,
+        y: 0,
+        z: -81,
+      },
+      cashierIds: [
+        'clinic-cash',
+        'clinic-room-01',
+        'clinic-room-02',
+        'clinic-room-03',
+        'clinic-room-04',
+        'clinic-room-05',
+        'clinic-room-06',
+      ],
+      patrolBounds: {
+        minX: -78,
+        maxX: 78,
+        minZ: -117,
+        maxZ: -43,
+      },
+    };
+
+    definition.thief.regions = [
+      ...(definition.thief.regions || []).filter(
+        /** 重复生成只替换医馆章节，不删前两章真实入口。 */
+        (entry) => entry.id !== region.id,
+      ),
+      region,
+    ];
+  }
 
   return definition;
 }

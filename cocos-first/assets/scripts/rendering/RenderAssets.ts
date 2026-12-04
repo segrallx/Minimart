@@ -79,9 +79,10 @@ export class RenderAssets {
       this.productMaterials[id] = this.material(color);
   }
 
-  /** 创建共享静态网格并登记销毁责任，避免场景退出后遗留 GPU 资源。 */
+  /** 创建共享网格时补齐真实顶点包围盒，使运行时商品参与剔除与投影，并统一登记销毁责任。 */
   mesh(geometry: any): Mesh {
-    const mesh = utils.createMesh(geometry);
+    // 导出商品的bounds数组不是引擎的minPos/maxPos；缺少计算会令MeshRenderer.worldBounds为空。
+    const mesh = utils.createMesh(geometry, undefined, { calculateBounds: true });
 
     this.ownedMeshes.add(mesh);
 

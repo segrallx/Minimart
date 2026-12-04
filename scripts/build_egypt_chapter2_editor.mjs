@@ -261,6 +261,16 @@ const currentDefinition = await json(
 
 if (currentDefinition.clinic) await import('./build_egypt_chapter3_editor.mjs');
 
+// 供给扩容在医馆作者补齐后执行；初建或显式要求才同步，不覆盖后续人工维护。
+if (!built.preserved || process.argv.includes('--upgrade-supply')) {
+  await call('cocos_scene', {
+    action: 'execute_method',
+    uuid: c.properties.uuid.value,
+    name: 'upgradeEggSupplyAndIngredientSlots',
+    args: [],
+  });
+}
+
 const compiled = await call('cocos_scene', {
   action: 'execute_method',
   uuid: a.properties.uuid.value,

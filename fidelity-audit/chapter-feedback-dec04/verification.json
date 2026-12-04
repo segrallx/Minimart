@@ -1,0 +1,47 @@
+{
+  "fullVerify": {
+    "command": "npm run verify",
+    "tests": 891,
+    "passed": 887,
+    "failed": 4,
+    "durationMs": 1003716.011125,
+    "failureFile": "gameplay/test-video-opening-rules.mjs",
+    "cause": "legacy single-entry fixture retained new regions stage gates",
+    "runtimeChangedForFailureFix": false
+  },
+  "finalCurrentTests": {
+    "tests": 894,
+    "passed": 894,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 44069.439875,
+    "scope": "all current test files except already passed, unaffected test-big-store-full-playthrough.mjs"
+  },
+  "retainedBigPlaythrough": {
+    "passed": true,
+    "durationMs": 1002636.553708,
+    "built": 97,
+    "hired": 27,
+    "served": 4812,
+    "runtimeDependencyChangedAfterRun": false
+  },
+  "thiefMigrationRegression": {
+    "passed": 42,
+    "failed": 0
+  },
+  "finalNavigationRegression": {
+    "passed": 6,
+    "failed": 0
+  },
+  "finalNativeRegression": {
+    "passed": 8,
+    "failed": 0
+  },
+  "formatPythonCommentsTypes": true,
+  "chineseCommentFunctions": 7594,
+  "gameSha256": "7694c7312eeb7479781dbd63b48560e210488f99d0357ecd04fe570a0efaa265",
+  "creatorSavedAndClosed": true,
+  "externalGitPush": false,
+  "dp5UnitySvnTouched": false
+}

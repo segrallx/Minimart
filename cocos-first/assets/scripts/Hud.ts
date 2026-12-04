@@ -1018,6 +1018,28 @@ export class Hud {
 
     if (!state) return;
 
+    if (
+      this.game?.levelDefinition?.datasetRoot === 'mm/unity-egypt1201-video' &&
+      this.game.levelDefinition.completionStageId === 'video-finale'
+    ) {
+      const finale = this.options('unlocks').find(
+        /** 已开放且付得起的最终地贴优先于拾币和背包处理，导航本身不扣钱或解锁。 */
+        (pad: any) =>
+          pad.id === 'video-finale' &&
+          pad.available &&
+          !pad.complete &&
+          !pad.unlocked &&
+          !state.unlockedStages?.includes(pad.id) &&
+          (pad.remaining ?? pad.cost) <= state.money,
+      );
+
+      if (finale) {
+        this.goTo(finale);
+
+        return;
+      }
+    }
+
     const bag = state.player.inventory || [],
       stations = (state.stations || []).filter(
         /* 只在已开放站点中规划经营目标。 */ (s: any) => this.active(s),
@@ -1393,7 +1415,32 @@ export class Hud {
       : 0;
 
     const complete = clinic.completed === true;
-    const title = complete ? '第3章目标完成' : '第3章 · 医馆目标';
+
+    const finale =
+      this.game.levelDefinition.datasetRoot === 'mm/unity-egypt1201-video' &&
+      this.game.levelDefinition.completionStageId === 'video-finale' &&
+      this.game.levelDefinition.stages?.find(
+        /** 最终目标必须来自正式地贴，而非医馆经营成就。 */ (stage: any) =>
+          stage.id === 'video-finale',
+      );
+
+    const ended = finale && this.state.unlockedStages?.includes(finale.id);
+
+    const finalePad =
+      finale &&
+      this.game.unlocks?.find(
+        /** 地贴运行状态保留实际投入及前置显隐。 */ (pad: any) => pad.id === finale.id,
+      );
+
+    const paid = finale ? Math.min(finale.cost, this.state.expansionPaid?.[finale.id] || 0) : 0;
+
+    const title = finale
+      ? ended
+        ? '游戏结束'
+        : '最终目标 · 区域4'
+      : complete
+        ? '第3章目标完成'
+        : '第3章 · 医馆目标';
 
     const detail = complete
       ? '可继续接诊经营'
@@ -1401,17 +1448,33 @@ export class Hud {
         ? `已建${built}/${rooms.length}房 · 每房需完成周转`
         : '每房收费并清扫后计入周转';
 
-    const markup = [
-      `<strong class="mm-clinic-goal-title">${title}</strong>`,
-      `<div class="mm-clinic-goal-counts"><span>成功周转<b>${turnovers}/12</b></span>`,
-      `<span>成功营业房间<b>${successful}/${rooms.length}</b></span></div>`,
-      `<small>${detail}</small>`,
-    ].join('');
+    const markup = finale
+      ? [
+          `<strong class="mm-clinic-goal-title">${title}</strong>`,
+          `<div class="mm-clinic-goal-counts"><span>已投入<b>`,
+          `${ended ? finale.cost : paid}/${finale.cost}</b></span>`,
+          `<span>最终目标<b>${finale.cost}金币</b></span></div>`,
+          `<small>${
+            ended
+              ? '区域4已付款完成'
+              : finalePad?.available
+                ? paid >= finale.cost
+                  ? '等待投入金币落地'
+                  : '前往区域4，付满后游戏结束'
+                : '解锁全部设施和岗位后开放'
+          }</small>`,
+        ].join('')
+      : [
+          `<strong class="mm-clinic-goal-title">${title}</strong>`,
+          `<div class="mm-clinic-goal-counts"><span>成功周转<b>${turnovers}/12</b></span>`,
+          `<span>成功营业房间<b>${successful}/${rooms.length}</b></span></div>`,
+          `<small>${detail}</small>`,
+        ].join('');
 
     if (markup === this.lastClinicGoalMarkup) return;
 
     this.lastClinicGoalMarkup = markup;
-    panel.dataset.complete = String(complete);
+    panel.dataset.complete = String(finale ? ended : complete);
     panel.innerHTML = markup;
   }
 
@@ -1580,6 +1643,8 @@ export class Hud {
 
     const overlay = this.q('.mm-overlay');
 
+    if (this.syncVideoFinaleDialog()) return;
+
     if (this.syncClinicTherapyChoice()) return;
 
     if (state.paused && overlay.hidden) {
@@ -1623,6 +1688,44 @@ export class Hud {
         ].join(''),
       );
     }
+  }
+
+  /** 区域四实际付满后保持结束界面，取消重开确认会回到这里，已完成存档也不会继续经营。 */
+  private syncVideoFinaleDialog(): boolean {
+    const definition = this.game?.levelDefinition;
+
+    if (
+      definition?.datasetRoot !== 'mm/unity-egypt1201-video' ||
+      definition.completionStageId !== 'video-finale' ||
+      !this.state?.unlockedStages?.includes('video-finale') ||
+      !this.state.completed
+    )
+      return false;
+
+    const overlay = this.q('.mm-overlay');
+
+    if (
+      !overlay.hidden &&
+      (overlay.dataset.kind === 'video-finale' || this.resetConfirmationStep > 0)
+    )
+      return true;
+
+    this.hideUpgrades();
+    this.setMenu(false);
+
+    this.showDialog(
+      [
+        '<span class="mm-kicker">区域4 · 已完成</span>',
+        '<div class="mm-win-medal" aria-hidden="true">★</div>',
+        '<h2>游戏结束</h2><p>区域4已付满300金币，全部区域解锁完成。</p>',
+        '<div class="mm-dialog-actions"><button data-cmd="ask-reset" class="mm-primary">重新开始</button></div>',
+      ].join(''),
+    );
+
+    overlay.dataset.kind = 'video-finale';
+    this.completedShown = true;
+
+    return true;
   }
 
   /** 新房付清后必须先选疗法；仅在待选房变化时重建弹窗，保留连续帧的键盘焦点。 */

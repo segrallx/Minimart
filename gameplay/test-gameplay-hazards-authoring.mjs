@@ -32,6 +32,16 @@ function scriptType(name) {
 
 /** 复用已验证的TRS替身，只补本次作者方法需要的原生节点查询和世界定位。 */
 class Node extends engine.Node {
+  /** 按已注册类名查询当前场景持久作者，复现Creator字符串组件入口而非运行JSON。 */
+  getComponentInChildren(name) {
+    return (
+      this.getComponentsInChildren(Component).find(
+        /** 仅在真实父子树内按作者类身份查找，不使用持久点的相似名称。 */
+        (component) => component.constructor.name === name,
+      ) || null
+    );
+  }
+
   /** 具名直系节点用于幂等复用，不把其他子树的同名节点拿来覆盖。 */
   getChildByName(name) {
     return (
@@ -257,3 +267,111 @@ test(
     }
   },
 );
+
+/** 章节组件替身只承载从真实保存场景恢复的原生节点引用，不另提供门坐标副本。 */
+class RestaurantAuthoring extends Component {}
+
+/** 医馆没有独立外门中心，真实患者出生及离院节点就是该章入场和逃离来源。 */
+class ClinicAuthoring extends Component {}
+
+/** 三章门引用读取原生场景及完整祖先TRS，编辑父节点后重新编译仍采用实际世界位置。 */
+test('多章小偷入口来自实际章节作者，门和医馆边界随原生父节点编辑变化', () => {
+  const scene = json(sceneRoot + 'Store1201_Video.scene');
+  const cache = new Map();
+
+  /** 从保存父链恢复原生世界点，旋转和缩放也必须计入，不能只相加局部坐标。 */
+  function hydrate(index) {
+    if (cache.has(index)) return cache.get(index);
+
+    const saved = scene[index];
+    const node = new Node(saved._name);
+
+    cache.set(index, node);
+
+    if (saved._parent) hydrate(saved._parent.__id__).addChild(node);
+
+    node.setPosition(saved._lpos.x, saved._lpos.y, saved._lpos.z);
+    node.setRotation(new engine.Quat(saved._lrot.x, saved._lrot.y, saved._lrot.z, saved._lrot.w));
+    node.setScale(saved._lscale.x, saved._lscale.y, saved._lscale.z);
+
+    return node;
+  }
+
+  /** 脚本meta身份与保存引用共同恢复组件，不从基础定义猜门中心或候诊位置。 */
+  function component(name, Type) {
+    const saved = scene.find(
+      /** 按真实压缩脚本UUID定位唯一作者。 */ (entry) => entry.__type__ === scriptType(name),
+    );
+
+    const instance = hydrate(saved.node.__id__).addComponent(Type);
+
+    for (const [key, value] of Object.entries(saved)) {
+      if (
+        key === 'node' ||
+        (!(key in instance) &&
+          !['spawnPoint', 'exitPoint', 'entranceNode', 'boundsCorners'].includes(key))
+      )
+        continue;
+
+      if (value && typeof value === 'object' && '__id__' in value)
+        instance[key] = hydrate(value.__id__);
+      else if (Array.isArray(value))
+        instance[key] = value.map(
+          /** 医馆边界角点保留同一组保存节点引用。 */ (entry) =>
+            entry && typeof entry === 'object' && '__id__' in entry ? hydrate(entry.__id__) : entry,
+        );
+      else instance[key] = value;
+    }
+
+    return instance;
+  }
+
+  const author = component('GameplayHazardsAuthoring', GameplayHazardsAuthoring);
+  const restaurant = component('RestaurantAuthoring', RestaurantAuthoring);
+  const clinic = component('ClinicAuthoring', ClinicAuthoring);
+
+  const base = {
+    thief: {
+      regions: ['chapter-1', 'chapter-2', 'chapter-3'].map(
+        /** 基础数据只声明区域语义，入口故意占位以证明坐标真值来自原生引用。 */
+        (id) => ({
+          id,
+          spawnPoint: { x: 0, z: 0 },
+          entryPoint: { x: 0, z: 0 },
+          exitPoint: { x: 0, z: 0 },
+          cashierIds: ['test'],
+          patrolBounds: { minX: -1, maxX: 1, minZ: -1, maxZ: 1 },
+        }),
+      ),
+    },
+  };
+
+  const result = plain(author.getDefinitions(base)).thief.regions;
+
+  assert.deepEqual(result[0].spawnPoint, { x: 16, y: 0, z: 40 });
+  assert.deepEqual(result[1].spawnPoint, { x: -83, y: 0, z: -4 });
+  assert.deepEqual(result[1].entryPoint, { x: -78, y: 0, z: -2 });
+  assert.deepEqual(result[1].exitPoint, { x: -83, y: 0, z: 0 });
+  assert.deepEqual(result[2].spawnPoint, { x: -83, y: 0, z: -76 });
+  assert.deepEqual(result[2].entryPoint, result[2].spawnPoint);
+  assert.deepEqual(result[2].exitPoint, { x: -83, y: 0, z: -81 });
+  assert.deepEqual(result[2].patrolBounds, { minX: -78, maxX: 78, minZ: -117, maxZ: -43 });
+  restaurant.node.setPosition(5, 2, -7);
+  clinic.spawnPoint.parent.setPosition(4, 0, 6);
+  clinic.spawnPoint.parent.setRotationFromEuler(0, 15, 0);
+  clinic.spawnPoint.parent.setScale(1.1, 1, 1.2);
+  const changed = plain(author.getDefinitions(base)).thief.regions;
+  const spawn = clinic.spawnPoint.worldPosition;
+
+  assert.deepEqual(changed[1].entryPoint, { x: -73, y: 2, z: 5 });
+  assert.deepEqual(changed[2].spawnPoint, { x: spawn.x, y: spawn.y, z: -spawn.z });
+  assert.notDeepEqual(changed[2].patrolBounds, result[2].patrolBounds);
+  const missing = fixture().author;
+
+  missing.buildLayout();
+
+  assert.throws(
+    /** 原生章节作者缺失时明确失败，不把零点或JSON占位冒充门。 */ () =>
+      missing.getDefinitions(base),
+  );
+});

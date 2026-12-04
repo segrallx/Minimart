@@ -517,22 +517,26 @@ export class PlayerInteractionSystem {
           });
         }
 
+        const mealAllowed = game.restaurantSystem?.canCollectMeal(actor, s) ?? true;
+
         for (const trigger of this.contactTriggers(actor, s, 'output', s.outputPoint))
           actions.push({
             s,
             contactId: trigger.contactId,
             point: s.outputPoint,
-            priority: s.stock && game._hasCapacity(actor) ? 80 : 3,
+            priority: s.stock && game._hasCapacity(actor) && mealAllowed ? 80 : 3,
             kind: 'output',
-            can: s.stock > 0 && game._hasCapacity(actor),
+            can: s.stock > 0 && game._hasCapacity(actor) && mealAllowed,
             name: `取货 · ${game.product(s.product).name}`,
-            description: s.stock
-              ? game._hasCapacity(actor)
-                ? '自动收取加工成品'
-                : '背包已满'
-              : s.processing
-                ? '正在制作'
-                : '先到另一侧投料',
+            description: !mealAllowed
+              ? '已端一份大餐，先去送餐'
+              : s.stock
+                ? game._hasCapacity(actor)
+                  ? '自动收取加工成品'
+                  : '背包已满'
+                : s.processing
+                  ? '正在制作'
+                  : '先到另一侧投料',
           });
       } else if (s.kind === 'plant' || s.kind === 'delivery') {
         const mowing = !!s.autoFeedTargets || !!s.mowToInventory;
@@ -612,6 +616,13 @@ export class PlayerInteractionSystem {
         to: s,
       });
     } else if (kind === 'input') {
+      // 厨房真实库存可能来自超额旧档或同帧投料，执行时再次核验，不吞包中原料。
+      if (
+        s.id === game.levelDefinition.restaurant?.kitchenStationId &&
+        (s.inputs?.[action.product] || 0) >= s.inputCapacity
+      )
+        return;
+
       if (!game._takeInventory(actor, action.product)) return;
 
       s.inputs[action.product]++;
@@ -622,6 +633,8 @@ export class PlayerInteractionSystem {
         to: s,
       });
     } else if (kind === 'output' || kind === 'harvest') {
+      if (kind === 'output' && game.restaurantSystem?.canCollectMeal(actor, s) === false) return;
+
       if (s.autoFeedTargets || s.mowToInventory) {
         this.mowing.start(actor, s);
 

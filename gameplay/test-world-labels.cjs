@@ -859,6 +859,18 @@ assert.equal(m.labelNodes.get('interaction-cue:restaurant-cook').text.nodeValue,
 
 assert.equal(m.labelNodes.get('interaction-cue:restaurant-cash').text.nodeValue, '入口领金币');
 
+restaurantKitchen.inputCapacity = 20;
+restaurantKitchen.inputs = { tomato: 20, egg: 20 };
+m.lateUpdate();
+assert.equal(restaurantInput.text.nodeValue, '交番茄 MAX');
+assert.equal(m.labelNodes.get('interaction-cue:restaurant-egg-input').text.nodeValue, '交鸡蛋 MAX');
+restaurantKitchen.inputs = { tomato: 19, egg: 21 };
+m.lateUpdate();
+assert.equal(restaurantInput.text.nodeValue, '交番茄');
+assert.equal(m.labelNodes.get('interaction-cue:restaurant-egg-input').text.nodeValue, '交鸡蛋 MAX');
+restaurantKitchen.inputs = { tomato: 5, egg: 2 };
+m.lateUpdate();
+
 const kitchenFeedback = {
   engaged: false,
   text: '番茄缺2 · 鸡蛋缺4',
@@ -1086,6 +1098,29 @@ assert.equal(clinicAngryEntry.bar.style.display, 'none');
 clinicPatient.angry = false;
 m.lateUpdate();
 assert.equal(m.labelNodes.has('clinic-customer:clinic-patient'), false, '正常康复离院不留怒离牌');
+
+m.simulation.levelDefinition.clinic.receptionPoint = { x: -2, z: -3 };
+m.simulation.levelDefinition.clinic.rooms[0].cleanPoint = { x: 2, z: 1 };
+clinicRoom.built = true;
+clinicRoom.therapy = 'acupuncture';
+clinicRoom.phase = 'empty';
+m.simulation.state.clinic.openingGuide = { phase: 'reception' };
+m.lateUpdate();
+assert(m.labelNodes.get('build:guide:clinic-opening-reception').showArrow);
+m.simulation.state.clinic.openingGuide = { phase: 'treat', roomId: 'clinic-01' };
+m.lateUpdate();
+assert(!m.labelNodes.has('build:guide:clinic-opening-reception'));
+assert(m.labelNodes.get('build:guide:clinic-opening-treat').showArrow);
+m.simulation.state.clinic.openingGuide.phase = 'clean';
+m.lateUpdate();
+assert(!m.labelNodes.has('build:guide:clinic-opening-treat'));
+assert(m.labelNodes.get('build:guide:clinic-opening-clean').showArrow);
+styleWrites = 0;
+m.lateUpdate();
+assert.equal(styleWrites, 0, 'unchanged clinic guide must reuse DOM and transforms');
+m.simulation.state.clinic.openingGuide.phase = 'done';
+m.lateUpdate();
+assert(!m.labelNodes.has('build:guide:clinic-opening-clean'));
 
 m.clearLabels();
 assert.equal(m.labelNodes.size, 0);

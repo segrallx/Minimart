@@ -17,6 +17,7 @@ function previousDefinition() {
   );
 
   delete definition.clinic;
+  definition.completionStageId = 'video-expansion';
 
   definition.stations = definition.stations.filter(
     /** 旧版本没有医馆设施，但完整保留前两章真实生产链。 */ (station) =>
@@ -25,7 +26,9 @@ function previousDefinition() {
 
   definition.stages = definition.stages.filter(
     /** 按本章稳定命名剔除新阶段，不修改前两章的历史前置。 */ (stage) =>
-      stage.id !== 'clinic-expansion' && !stage.id.startsWith('build-clinic-'),
+      stage.id !== 'clinic-expansion' &&
+      stage.id !== 'video-finale' &&
+      !stage.id.startsWith('build-clinic-'),
   );
 
   definition.jobs = definition.jobs.filter(

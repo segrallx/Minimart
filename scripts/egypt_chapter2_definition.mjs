@@ -104,12 +104,12 @@ export function appendRestaurantDefinition(definition) {
         outputPoint: { x: point.x, y: 0, z: point.z + 5 },
         outputSlots: Array.from(
           { length: 6 },
-          /** 鸡蛋在窝前堆放，可见库存与实际可取数量一致。 */ (_, eggIndex) =>
+          /** 原网格黄巢位于白鸡左侧，六蛋在巢内分开放置并共用真实吸取槽。 */ (_, eggIndex) =>
             slot(
               'coop-' + index + '-egg-' + eggIndex,
-              point.x - 1 + (eggIndex % 3),
-              0.35,
-              point.z + 2.5 + Math.floor(eggIndex / 3),
+              point.x - 6 + (eggIndex % 3) * 1.4,
+              1.3,
+              point.z + 1.5 - Math.floor(eggIndex / 3) * 1.5,
             ),
         ),
         navigationObstacles: [
@@ -132,8 +132,8 @@ export function appendRestaurantDefinition(definition) {
       /** 两种原料分别占独立槽组，不能混成同一堆。 */ ([product, x]) => [
         product,
         Array.from(
-          { length: 12 },
-          /** 每层四件，库存多时向上堆叠并保留槽位身份。 */ (_, index) =>
+          { length: 20 },
+          /** 每层四件、共五层，二十件实际容量与原生可编辑槽位保持一致。 */ (_, index) =>
             slot(
               product + '-input-' + index,
               x - 0.65 + (index % 2) * 1.3,
@@ -151,7 +151,7 @@ export function appendRestaurantDefinition(definition) {
     capacity: 4,
     recipe: { tomato: 4, egg: 4 },
     inputs: { tomato: 0, egg: 0 },
-    inputCapacity: 24,
+    inputCapacity: 20,
     duration: 6,
     usePoint: { x: -48, y: 0, z: 16 },
     staffPoint: { x: -48, y: 0, z: 16 },
@@ -275,7 +275,7 @@ export function appendRestaurantDefinition(definition) {
     },
     {
       id: 'build-video-coop-1',
-      name: '鸡窝一',
+      name: '鸡舍1',
       cost: 100,
       x: -53,
       z: -11,
@@ -304,21 +304,21 @@ export function appendRestaurantDefinition(definition) {
     ),
     {
       id: 'build-video-coop-2',
-      name: '鸡窝二',
+      name: '鸡舍2',
       cost: 180,
       x: -64,
       z: -11,
       stations: [coopIds[1]],
-      requires: ['build-video-table-2'],
+      requires: ['build-video-table-1'],
     },
     {
       id: 'build-video-coop-3',
-      name: '鸡窝三',
+      name: '鸡舍3',
       cost: 240,
       x: -42,
       z: -11,
       stations: [coopIds[2]],
-      requires: ['build-video-table-4'],
+      requires: ['build-video-coop-2'],
     },
   ];
 
@@ -479,6 +479,73 @@ export function appendRestaurantDefinition(definition) {
       dropPoint: { x: -69, y: 2.4, z: 30 },
     },
   };
+
+  // 小偷共用全局调度，各章仅保存自己真实入口和可偷收益范围。
+  if (definition.thief) {
+    const regions = [
+      {
+        id: 'chapter-1',
+        requiresStage: 'video-expansion',
+        spawnPoint: {
+          x: 16,
+          y: 0,
+          z: 40,
+        },
+        entryPoint: {
+          x: 16,
+          y: 0,
+          z: 36,
+        },
+        exitPoint: {
+          x: 16,
+          y: 0,
+          z: 40,
+        },
+        cashierIds: ['u145'],
+        patrolBounds: {
+          minX: 0,
+          maxX: 70,
+          minZ: -2,
+          maxZ: 35,
+        },
+      },
+      {
+        id: 'chapter-2',
+        requiresStage: 'video-expansion',
+        spawnPoint: {
+          x: -83,
+          y: 0,
+          z: -4,
+        },
+        entryPoint: {
+          x: -78,
+          y: 0,
+          z: -2,
+        },
+        exitPoint: {
+          x: -83,
+          y: 0,
+          z: 0,
+        },
+        cashierIds: ['video-restaurant-cash'],
+        patrolBounds: {
+          minX: -78,
+          maxX: -7,
+          minZ: -43,
+          maxZ: 43,
+        },
+      },
+    ];
+
+    definition.thief.regions = [
+      ...(definition.thief.regions || []).filter(
+        /** 只覆盖前两章，保留已追加的医馆入口。 */
+        (region) =>
+          !regions.some(/** 稳定章节ID避免重复生成多个入口。 */ (entry) => entry.id === region.id),
+      ),
+      ...regions,
+    ];
+  }
 
   definition.navigation.bounds.minX = Math.min(definition.navigation.bounds.minX, -85);
 

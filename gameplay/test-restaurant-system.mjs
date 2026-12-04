@@ -409,6 +409,78 @@ function serve(game, table) {
   );
 }
 
+/** 玩家取餐上限只阻止新增，不截断旧档餐盘或干涉员工原有业务。 */
+test('玩家最多端一份大餐，旧档多份保留且员工领取不受此限制', () => {
+  const { game, definition } = fixture({ maxCustomers: 0 });
+  const kitchen = game.station('fixture-kitchen');
+
+  cook(game, 4);
+  takeMeal(game);
+  tick(game, 2);
+  assert.deepEqual(game.state.player.inventory, ['meal']);
+  assert.equal(kitchen.stock, 3);
+  assert.equal(game.interaction.blocked, true);
+  assert.match(game.interaction.description, /先去送餐/);
+  game._act(game.state.player, { kind: 'output', s: kitchen });
+  assert.deepEqual(game.state.player.inventory, ['meal']);
+  assert.equal(kitchen.stock, 3);
+
+  // 此边界模拟已有多餐旧存档，载入后不以新限制删除任何真实餐盘。
+  game.state.player.inventory.push('meal');
+  const loaded = new Game({ levelDefinition: definition });
+
+  assert(loaded.load(game.serialize()));
+  tick(loaded, 0.5);
+  assert.deepEqual(loaded.state.player.inventory, ['meal', 'meal']);
+  assert.equal(loaded.station('fixture-kitchen').stock, 3);
+
+  const worker = {
+    ...loaded.state.player,
+    id: 'fixture-waiter',
+    role: 'waiter',
+    inventory: ['meal'],
+  };
+
+  loaded._act(worker, { kind: 'output', s: loaded.station('fixture-kitchen') });
+  assert.deepEqual(worker.inventory, ['meal', 'meal']);
+  assert.equal(loaded.station('fixture-kitchen').stock, 2);
+  assert.equal(loaded.discardInventory('meal'), 2);
+  tick(loaded, 0.5);
+  assert.deepEqual(loaded.state.player.inventory, ['meal']);
+  assert.equal(loaded.station('fixture-kitchen').stock, 1);
+});
+
+/** 原料上限按每种分别核验，十九补一后停止，超额旧库存与包中原料均不截断或吞掉。 */
+test('厨房每种原料满二十后停止收货，超额旧档保持守恒', () => {
+  const { definition } = fixture({ maxCustomers: 0 });
+
+  const source = definition.stations.find(
+    /** 使用当前通用厨房夹具的真实输入区域，只把两种原料上限设为二十。 */
+    (station) => station.id === definition.restaurant.kitchenStationId,
+  );
+
+  source.inputCapacity = 20;
+  const game = new Game({ levelDefinition: definition });
+  const kitchen = game.station('fixture-kitchen');
+
+  kitchen.inputs = { tomato: 19, egg: 20 };
+  game.state.player.inventory = ['tomato', 'tomato', 'egg'];
+  stand(game, kitchen.inputPoint);
+  tick(game, 1);
+  assert.deepEqual(kitchen.inputs, { tomato: 20, egg: 20 });
+  assert.deepEqual(game.state.player.inventory, ['tomato', 'egg']);
+  game._act(game.state.player, { kind: 'input', s: kitchen, product: 'egg' });
+  assert.deepEqual(kitchen.inputs, { tomato: 20, egg: 20 });
+  assert.deepEqual(game.state.player.inventory, ['tomato', 'egg']);
+  kitchen.inputs = { tomato: 24, egg: 21 };
+  const loaded = new Game({ levelDefinition: definition });
+
+  assert(loaded.load(game.serialize()));
+  tick(loaded, 1);
+  assert.deepEqual(loaded.station('fixture-kitchen').inputs, { tomato: 24, egg: 21 });
+  assert.deepEqual(loaded.state.player.inventory, ['tomato', 'egg']);
+});
+
 /** 双原料开工后离开厨位暂停，回来继续且加工中途读档不重复消费材料。 */
 test('餐馆只有双料齐全且人在厨位才加工，离开和锁控均暂停', () => {
   const { game } = fixture({ maxCustomers: 0 });
@@ -1250,8 +1322,12 @@ test('餐馆缩容保留已扣原料和加工进度，取走满台成品后续�
   assert.equal(kitchen.stock, 4);
   assert.equal(kitchen.processingProgress, progress, '旧档加工中的餐在满台时也必须暂停');
   assert.deepEqual(kitchen.inputs, inputs);
-  takeMeal(loaded);
+  // 玩家已持迁移保留的一餐，由员工实际领取一份，释放成品台继续既有加工。
+  const waiter = { id: 'legacy-waiter', inventory: [], ...kitchen.outputPoint };
+
+  loaded._act(waiter, { kind: 'output', s: kitchen });
   assert.equal(kitchen.stock, 3);
+  assert.deepEqual(waiter.inventory, ['meal']);
   stand(loaded, kitchen.staffPoint);
   tick(loaded, 5.95);
   assert.equal(kitchen.stock, 3);
@@ -1259,7 +1335,7 @@ test('餐馆缩容保留已扣原料和加工进度，取走满台成品后续�
   assert.equal(kitchen.stock, 4);
   assert.equal(kitchen.processing, false);
   assert.deepEqual(kitchen.inputs, inputs, '延续原来的半份加工不重复扣除双料');
-  assert.deepEqual(loaded.state.player.inventory, ['meal', 'meal']);
+  assert.deepEqual(loaded.state.player.inventory, ['meal']);
 });
 
 /** 给既有餐馆夹具添加真实入口现金台，省略此扩展的历史夹具仍逐桌出币。 */

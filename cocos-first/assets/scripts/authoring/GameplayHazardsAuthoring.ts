@@ -2,7 +2,7 @@ import { _decorator, Component, Node } from 'cc';
 import { EDITOR } from 'cc/env';
 import type { WorkerFatigueDefinition } from '../simulation/WorkerFatigueSystem';
 import type { CarryDecayDefinition } from '../simulation/CarryDecaySystem';
-import type { ThiefDefinition } from '../simulation/ThiefSystem';
+import type { ThiefDefinition, ThiefRegionDefinition } from '../simulation/ThiefSystem';
 import type { Point } from '../simulation/SimulationTypes';
 import { FacilityAuthoring } from './FacilityAuthoring';
 import { InteractionPointAuthoring } from './InteractionPointAuthoring';
@@ -19,6 +19,14 @@ interface HazardLayoutConfig {
   spawnPoint?: Point;
   entryPoint?: Point;
   patrolBounds?: { minX: number; maxX: number; minZ: number; maxZ: number };
+}
+
+/** 复用已有章节组件的持久入口引用，不在危险机制另造一套顾客门或位置数据。 */
+interface ChapterEntranceAuthoring extends Component {
+  spawnPoint: Node | null;
+  exitPoint: Node | null;
+  entranceNode?: Node | null;
+  boundsCorners?: Node[];
 }
 
 /** 三种通用机制显式存于作者组件，旧关不挂组件便不新增危险与费用。 */
@@ -113,6 +121,79 @@ export class GameplayHazardsAuthoring extends Component {
     return { x: position.x, y: position.y, z: -position.z };
   }
 
+  /** 各章入口从已保存的实际门与患者路径编译，移动作者节点后下次预览立即采用新世界坐标。 */
+  private compileRegions(regions: ThiefRegionDefinition[]): ThiefRegionDefinition[] {
+    return regions.map(
+      /** 第一章使用小偷原门，餐厅使用原门楼，医馆沿患者实际出生及离院路径。 */
+      (region) => {
+        if (region.id === 'chapter-1') {
+          const min = this.point(this.thiefPatrolMin, '第一章范围最小角');
+          const max = this.point(this.thiefPatrolMax, '第一章范围最大角');
+
+          return {
+            ...region,
+            spawnPoint: this.point(this.thiefSpawnPoint, '第一章出生门'),
+            entryPoint: this.point(this.thiefEntryPoint, '第一章入院门'),
+            exitPoint: this.point(this.thiefSpawnPoint, '第一章逃离门'),
+            patrolBounds: {
+              minX: Math.min(min.x, max.x),
+              maxX: Math.max(min.x, max.x),
+              minZ: Math.min(min.z, max.z),
+              maxZ: Math.max(min.z, max.z),
+            },
+          };
+        }
+
+        const type =
+          region.id === 'chapter-2'
+            ? 'RestaurantAuthoring'
+            : region.id === 'chapter-3'
+              ? 'ClinicAuthoring'
+              : undefined;
+
+        if (!type) return { ...region };
+
+        const author = this.node.scene.getComponentInChildren<ChapterEntranceAuthoring>(type);
+
+        if (!author) throw new Error('小偷章节缺少原生作者组件：' + type);
+
+        const result = {
+          ...region,
+          spawnPoint: this.point(author.spawnPoint, region.id + '真实顾客出生'),
+          entryPoint: this.point(
+            type === 'RestaurantAuthoring' ? author.entranceNode || null : author.spawnPoint,
+            region.id + '真实入场门',
+          ),
+          exitPoint: this.point(author.exitPoint, region.id + '真实顾客离开'),
+        };
+
+        if (type === 'ClinicAuthoring' && author.boundsCorners?.length) {
+          const corners = author.boundsCorners.map(
+            /** 诊所边界已由原生角点保存，父层级平移旋转缩放后重新投影到逻辑平面。 */
+            (node) => this.point(node, '医馆边界'),
+          );
+
+          result.patrolBounds = {
+            minX: Math.min(
+              ...corners.map(/** 取变换后所有角点的横向下界。 */ (corner) => corner.x),
+            ),
+            maxX: Math.max(
+              ...corners.map(/** 取变换后所有角点的横向上界。 */ (corner) => corner.x),
+            ),
+            minZ: Math.min(
+              ...corners.map(/** 取变换后所有角点的纵向下界。 */ (corner) => corner.z),
+            ),
+            maxZ: Math.max(
+              ...corners.map(/** 取变换后所有角点的纵向上界。 */ (corner) => corner.z),
+            ),
+          };
+        }
+
+        return result;
+      },
+    );
+  }
+
   /** 编译当前作者参数，显式关闭保留false，不能被派生关默认值重新启用。 */
   getDefinitions(base: GameplayHazardDefinitions = {}): GameplayHazardDefinitions {
     const workerFatigue = this.workerFatigueEnabled
@@ -148,6 +229,9 @@ export class GameplayHazardsAuthoring extends Component {
 
       thief = {
         ...(base.thief || {}),
+        ...(base.thief && base.thief.regions
+          ? { regions: this.compileRegions(base.thief.regions) }
+          : {}),
         spawnPoint: this.point(this.thiefSpawnPoint, '门口出生点'),
         entryPoint: this.point(this.thiefEntryPoint, '入院点'),
         stealPoint: this.point(this.thiefStealPoint, '地面偷币参考'),

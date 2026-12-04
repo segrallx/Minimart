@@ -12,6 +12,47 @@ export class UnlockSystem {
     this.game = game;
   }
 
+  /** 只有视频关明确保存的区域四终点可在持续经营模式下结束，其它关保持原规则。 */
+  get videoFinaleStageId(): string | undefined {
+    const definition = this.game.levelDefinition;
+
+    return definition.datasetRoot === 'mm/unity-egypt1201-video' &&
+      definition.completionStageId === 'video-finale' &&
+      definition.stages.some(
+        /** 终点必须是本关真实建设地贴，不能只凭字符串提前完成。 */ (stage) =>
+          stage.id === 'video-finale',
+      )
+      ? 'video-finale'
+      : undefined;
+  }
+
+  /** 旧医馆成就不等于终点付款；读档只以已解锁区域四恢复结束状态，不发奖励或重播事件。 */
+  restoreCompletion(): void {
+    const finale = this.videoFinaleStageId;
+
+    if (finale) this.game.state.completed = this.game.state.unlockedStages.includes(finale);
+  }
+
+  /** 终点沿用正式解锁记录和完成事件，只在全部余款真实落地后提交一次。 */
+  private completeStage(id: string): void {
+    const game = this.game;
+    const finale = this.videoFinaleStageId === id;
+
+    if (
+      game.state.completed ||
+      !game.state.unlockedStages.includes(id) ||
+      id !== (game.levelDefinition.completionStageId || 'nextMart') ||
+      (!finale &&
+        (game.levelDefinition.continuousOperation ||
+          game.deliveryTaskSystem.hasCompletionTasks ||
+          game.levelDefinition.completionAllPads))
+    )
+      return;
+
+    game.state.completed = true;
+    game._emit('complete', finale ? '游戏结束' : '第一家超市经营目标达成！', { stageId: id });
+  }
+
   /** 把从零累计的等级经验转换为对外展示的等级。 */
   get rank() {
     const game = this.game;
@@ -262,15 +303,7 @@ export class UnlockSystem {
     for (const s of game.state.stations)
       if (game.levelDefinition.stages[index].stations.includes(s.id)) s.active = s.unlocked = true;
 
-    if (
-      !game.levelDefinition.continuousOperation &&
-      !game.deliveryTaskSystem.hasCompletionTasks &&
-      !game.levelDefinition.completionAllPads &&
-      id === (game.levelDefinition.completionStageId || 'nextMart')
-    ) {
-      game.state.completed = true;
-      game._emit('complete', '第一家超市经营目标达成！');
-    }
+    this.completeStage(id);
 
     this.updateAllPadCompletion();
 
@@ -655,15 +688,6 @@ export class UnlockSystem {
 
     this.updateAllPadCompletion();
 
-    if (
-      !game.levelDefinition.continuousOperation &&
-      !game.deliveryTaskSystem.hasCompletionTasks &&
-      !game.levelDefinition.completionAllPads &&
-      game.state.unlockedStages.includes(game.levelDefinition.completionStageId || 'nextMart') &&
-      !game.state.completed
-    ) {
-      game.state.completed = true;
-      game._emit('complete', '第一家超市经营目标达成！');
-    }
+    this.completeStage(game.levelDefinition.completionStageId || 'nextMart');
   }
 }

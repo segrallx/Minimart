@@ -20,6 +20,7 @@ import {
   clinicCustomerPresentation,
   clinicInteractionHints,
   clinicWaitingPatience,
+  clinicOpeningGuide,
 } from '../ClinicPresentation';
 
 /** 缓存单个世界锚点的 DOM 与已显示值，避免每帧重建图标。 */
@@ -314,6 +315,18 @@ export function syncWorldLabels(host: WorldLabelHost): void {
   if (openingGuide) {
     labels.push(openingGuide);
     next = openingGuide;
+  }
+
+  const clinicGuide = clinicOpeningGuide(
+    state,
+    host.simulation.levelDefinition?.clinic,
+    host.simulation.unlocks,
+    host.simulation.jobs,
+  );
+
+  if (clinicGuide) {
+    labels.push(clinicGuide);
+    next = clinicGuide;
   }
 
   labels.push(...videoInteractionHints(state, host.simulation.levelDefinition?.datasetRoot));

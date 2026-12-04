@@ -7,6 +7,7 @@ const require = createRequire(import.meta.url);
 const { loadModule, cc, Node, Vec3, Quat } = require('./helpers/rendering-harness.cjs');
 const { InteractionTransferRenderer } = loadModule('rendering/InteractionTransferRenderer.ts');
 const { RenderableFactory } = loadModule('rendering/RenderableFactory.ts');
+const { StockRenderer } = loadModule('rendering/StockRenderer.ts');
 
 /** 最小共享资源只验证本章槽位语义，不借用运行库存或改动其他场景。 */
 function assets() {
@@ -19,6 +20,76 @@ function assets() {
     productMaterials: {},
   };
 }
+
+/** 二十个作者槽必须各显示一件，静态货堆和投料动画均使用同一真实世界位置。 */
+test('厨房满二十件全部可见且投料落点与作者槽一致', () => {
+  const definition = JSON.parse(
+    fs.readFileSync(
+      new URL(
+        '../cocos-first/assets/resources/mm/unity-egypt1201-video/level-definition.json',
+        import.meta.url,
+      ),
+    ),
+  );
+
+  const kitchen = definition.stations.find(
+    /** 直接核对正式作者编译数据，不用临时二十槽掩盖实际只有十二槽的问题。 */
+    (station) => station.id === definition.restaurant.kitchenStationId,
+  );
+
+  const source = assets();
+  const root = new Node('厨房世界');
+
+  const renderer = new StockRenderer(
+    source,
+    { root },
+    {
+      /** 每件原料单独实例，缺少槽位就无法通过可见数量断言。 */
+      product: (product) => new Node(product),
+    },
+  );
+
+  const transfer = new InteractionTransferRenderer(source, {}, {}, { actors: new Map() }, {});
+
+  kitchen.active = true;
+  kitchen.stock = 0;
+  kitchen.inputs = { tomato: 20, egg: 20 };
+  renderer.sync({ stations: [kitchen] });
+
+  for (const product of ['tomato', 'egg']) {
+    const slots = kitchen.restaurantInputSlots[product];
+    const nodes = renderer.stock.get(`${kitchen.id}:input:${product}`);
+
+    assert.equal(slots.length, 20);
+
+    assert.equal(
+      nodes.filter(/** 统计真实原料节点显隐，库存数字本身不算可见证据。 */ (node) => node.active)
+        .length,
+      20,
+    );
+
+    assert.equal(
+      new Set(
+        slots.map(
+          /** 同层格点或不同层高度必须可区分，不能把额外货物重叠在最后一槽。 */ (slot) =>
+            slot.position.join(','),
+        ),
+      ).size,
+      20,
+    );
+
+    assert.deepEqual(transfer.stationPose(kitchen, product, 19, true).position, slots[19].position);
+
+    assert.deepEqual(
+      [nodes[19].position.x, nodes[19].position.y, nodes[19].position.z],
+      slots[19].position,
+    );
+  }
+
+  kitchen.inputs = { tomato: 24, egg: 21 };
+  renderer.sync({ stations: [kitchen] });
+  assert.deepEqual(kitchen.inputs, { tomato: 24, egg: 21 });
+});
 
 /** 保存后的世界原料槽不能再次套设施差量，投料落点须与静态原料堆一致。 */
 test('餐馆交接读取分别保存的双原料世界槽并保留旋转缩放', () => {

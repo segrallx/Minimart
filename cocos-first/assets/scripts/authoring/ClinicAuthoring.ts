@@ -499,6 +499,77 @@ export class ClinicAuthoring extends Component {
     };
   }
 
+  /** 幂等补建区域四原生地贴及直接前置，重复执行保留手工摆位，不创建额外场地或设施。 */
+  ensureFinalAreaPad() {
+    if (!EDITOR) throw new Error('只能在Creator中补建区域四终点地贴');
+
+    const level = this.node.parent?.getComponent(LevelAuthoring);
+    const definition = level?.getDefaultDefinition();
+
+    const source = definition?.stages.find(
+      /** 正式配置决定名称、费用和前置，不在作者辅助方法中另造一份经营数据。 */
+      (stage) => stage.id === 'video-finale',
+    );
+
+    if (!level || definition?.datasetRoot !== 'mm/unity-egypt1201-video' || !source)
+      throw new Error('当前视频工程缺少区域四正式定义');
+
+    const pads = level.node.getComponentsInChildren(UnlockPadAuthoring);
+
+    const existing = pads.filter(
+      /** 全关唯一身份避免重跑方法后出现重叠收费地贴。 */ (pad) => pad.key === source.id,
+    );
+
+    if (existing.length > 1) throw new Error('区域四地贴重复，请先在Editor检查原生节点');
+
+    const prerequisites = source.requires.map(
+      /** 原生引用与正式直接前置相同，任一缺失立即停止而不保存悬空引用。 */ (id) => {
+        const dependency = pads.find(
+          /** 招聘前置通过带job前缀的统一key解析。 */ (pad) => pad.key === id,
+        );
+
+        if (!dependency) throw new Error(`区域四缺少原生前置：${id}`);
+
+        return dependency.node;
+      },
+    );
+
+    const created = existing.length === 0;
+    let pad = existing[0];
+
+    if (!pad) {
+      const root = new Node('地贴 · 区域4');
+
+      (this.node.getChildByName('第3章唯一区域地贴与逐房建设、三岗招聘') || this.node).addChild(
+        root,
+      );
+
+      root.setWorldPosition(source.x, source.y ?? 0.28, -source.z);
+      pad = root.addComponent(UnlockPadAuthoring);
+      pad.baselinePosition.set(root.worldPosition);
+    }
+
+    pad.kind = UnlockPadKind.Build;
+    pad.unlockId = source.id;
+    pad.label = source.name;
+    pad.cost = source.cost;
+    pad.stationIds = [...source.stations];
+    pad.prerequisites = prerequisites;
+    pad.prerequisitesAny = [];
+    pad.hasSectionGate = false;
+    pad.focusOverride = true;
+    pad.focusOnAppear = false;
+    pad.focusOnUnlock = false;
+
+    return {
+      created,
+      id: pad.key,
+      cost: pad.cost,
+      point: point(pad.node),
+      requires: [...source.requires],
+    };
+  }
+
   /** 将可编辑业务顶点和持久操作边框关联，框内判定与可见区域始终使用同一数据。 */
   private ensureClinicWorkArea(
     parent: Node,

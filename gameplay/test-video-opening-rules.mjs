@@ -209,9 +209,17 @@ function thiefFixture({ expanded = false, legacyGate = false } = {}) {
   if (legacyGate) {
     delete definition.thief.requiredStageId;
     delete definition.thief.requiredJobId;
+    // 旧缺省门槛属于单门版本；不能继承新多章入口各自的第二章门槛。
+    delete definition.thief.regions;
   }
 
-  const game = new Game({ levelDefinition: definition });
+  const events = [];
+
+  const game = new Game({
+    levelDefinition: definition,
+    /** 记录真实门口生成事件，移动后的角色位置不能替代出生位置证据。 */
+    onEvent: (event) => events.push(structuredClone(event)),
+  });
 
   game.state.unlockedStages.push('build-142');
 
@@ -224,7 +232,7 @@ function thiefFixture({ expanded = false, legacyGate = false } = {}) {
   const system = game.thiefSystem;
   const due = system.state.nextSpawnAt;
 
-  return { game, system, due };
+  return { game, system, due, events };
 }
 
 /** 只推进正常小偷时钟和真实现金落地年龄，不生成额外收益或调用私有spawn。 */
@@ -250,6 +258,8 @@ function restoreThief(saved, { legacyGate = false } = {}) {
   if (legacyGate) {
     delete definition.thief.requiredStageId;
     delete definition.thief.requiredJobId;
+    // 旧缺省门槛属于单门版本；不能继承新多章入口各自的第二章门槛。
+    delete definition.thief.regions;
   }
 
   const events = [];
@@ -471,5 +481,91 @@ test('第二章已解锁旧小偷与旧缺省门槛恢复均继续活动，不�
       ).length,
       0,
     );
+  }
+});
+
+/** 保留正式三章配置，仅预置有限落地本金和对应现金设施，不能把旧单门夹具冒充多章机制。 */
+function formalRegionalThiefFixture(random, expanded = false) {
+  const fixture = thiefFixture({ expanded });
+
+  fixture.game._random = /** 固定章节抽样，实际门、现金身份和阶段前置均读取正式定义。 */ () =>
+    random;
+
+  for (const id of ['video-restaurant-cash', 'clinic-room-01']) {
+    const cashier = fixture.game.station(id);
+
+    // 仅诊断预置未来章节的有限现金，证明有钱不等于章节已开放。
+    cashier.active = true;
+    cashier.unlocked = true;
+    fixture.game._spawnCash(20, cashier);
+  }
+
+  assert.deepEqual(fixture.game.levelDefinition.thief.regions, source.thief.regions);
+  assert.equal(cashTotal(fixture.game), 60);
+
+  return fixture;
+}
+
+/** 正式多章的总门槛和每章门槛均保留；未来章节即使预先有钱也不能绕过真实解锁。 */
+test('正式三章配置第二章前全局不刷，扩张后只能从已开章节原门进场', () => {
+  assert.deepEqual(
+    source.thief.regions.map(
+      /** 正式数组必须确实包括三章，不能删除regions后让兼容用例冒充新机制覆盖。 */
+      (region) => region.id,
+    ),
+    ['chapter-1', 'chapter-2', 'chapter-3'],
+  );
+
+  for (const [random, expected] of [
+    [0, 'chapter-1'],
+    [0.999, 'chapter-2'],
+  ]) {
+    const fixture = formalRegionalThiefFixture(random);
+
+    tickThief(fixture, fixture.due + 10);
+    assert.equal(fixture.game.state.thieves.length, 0);
+    assert.equal(fixture.system.state.spawned, 0);
+    assert.equal(cashTotal(fixture.game), 60);
+    fixture.game.state.unlockedStages.push('video-expansion');
+    tickThief(fixture, 0.05);
+    assert.equal(fixture.game.state.thieves.length, 1);
+    const thief = fixture.game.state.thieves[0];
+
+    const region = source.thief.regions.find(
+      /** 只按正式稳定章节ID查找原生门定义。 */ (entry) => entry.id === expected,
+    );
+
+    assert.equal(thief.regionId, expected);
+    assert(region.cashierIds.includes(thief.cashierId));
+    assert.deepEqual([thief.x, thief.z], [region.spawnPoint.x, region.spawnPoint.z]);
+    assert.equal(fixture.game.state.unlockedStages.includes('clinic-expansion'), false);
+    assert.equal(cashTotal(fixture.game), 60);
+  }
+});
+
+/** 医馆开放后真实三章都参与抽样；首次等待、原门和在场单实例不因增加章节而改变。 */
+test('正式医馆解锁后原三章门随机可达，首次计时和全局单实例保持', () => {
+  for (const [index, random] of [0, 0.5, 0.999].entries()) {
+    const fixture = formalRegionalThiefFixture(random, true);
+
+    fixture.game.state.unlockedStages.push('clinic-expansion');
+    tickThief(fixture, fixture.due - 0.1);
+    assert.equal(fixture.game.state.thieves.length, 0);
+    tickThief(fixture, 0.15);
+    assert.equal(fixture.game.state.thieves.length, 1);
+    const thief = fixture.game.state.thieves[0];
+    const region = source.thief.regions[index];
+
+    const spawn = fixture.events.find(
+      /** 小偷正常迈步不改变首次生成事件里的原门位置。 */ (event) => event.type === 'thief-spawn',
+    );
+
+    assert.equal(thief.regionId, region.id);
+    assert(region.cashierIds.includes(thief.cashierId));
+    assert.deepEqual([spawn.from.x, spawn.from.z], [region.spawnPoint.x, region.spawnPoint.z]);
+    tickThief(fixture, 0.05);
+    assert.equal(fixture.game.state.thieves.length, 1);
+    assert.equal(fixture.system.state.spawned, 1);
+    assert.equal(cashTotal(fixture.game), 60);
   }
 });

@@ -1,6 +1,104 @@
 import type { Point } from './simulation/SimulationTypes.ts';
 import { VIDEO_COIN_ICON } from './VideoPresentation.ts';
 import { RESTAURANT_CLEAN_ICON } from './RestaurantPresentation.ts';
+import type { ClinicState } from './simulation/ClinicSystem.ts';
+
+/** 医馆首轮只复用已有建设、接诊、治疗和清扫点，表现层不推进持久教学阶段。 */
+export function clinicOpeningGuide(
+  state: { clinic?: ClinicState; unlockedStages?: string[]; hired?: string[] },
+  definition?: {
+    requiresStage?: string;
+    receptionPoint?: Point;
+    rooms?: ClinicRoomPresentationDefinition[];
+  },
+  unlocks: Array<Point & { id: string; complete?: boolean; available?: boolean }> = [],
+  jobs: Array<Point & { id: string; hired?: boolean; available?: boolean }> = [],
+): (Point & { id: string; build: true; screenEdgeGuide: true; text: string }) | null {
+  const clinic = state.clinic;
+  const guide = clinic?.openingGuide;
+
+  if (
+    !clinic ||
+    !guide ||
+    !definition ||
+    (definition.requiresStage && !state.unlockedStages?.includes(definition.requiresStage))
+  )
+    return null;
+
+  /** 黄色箭头投向保存的真实业务点，镜头外沿用现有屏边指向能力。 */
+  const at = (step: string, point?: Point) =>
+    point
+      ? {
+          ...point,
+          y: (point.y || 0) + 0.35,
+          id: `guide:clinic-opening-${step}`,
+          build: true as const,
+          screenEdgeGuide: true as const,
+          text: '',
+        }
+      : null;
+
+  if (guide.phase === 'done') {
+    const cleaner = jobs.find(
+      /** 首轮手动整理完成后才指招聘，已雇佣的旧档不重复显示这一步经营目标。 */
+      (job) => job.id === 'clinic-housekeeper' && !job.hired && job.available,
+    );
+
+    return state.hired?.includes('clinic-housekeeper') ? null : at('hire-cleaner', cleaner);
+  }
+
+  const rooms = definition.rooms || [];
+
+  const built = clinic.rooms.filter(
+    /** 未付款或尚未选择疗法的房间不能承接首次治疗，保持已有建设流程。 */
+    (room) => room.built && !room.therapyChoicePending && !!room.therapy,
+  );
+
+  if (!built.length) {
+    if (
+      clinic.rooms.some(
+        /** 待选择疗法时由原有选择弹窗接管，不指向未启用的床侧。 */ (room) => room.built,
+      )
+    )
+      return null;
+
+    const pad = unlocks.find(
+      /** 直接使用当前可建房间的真实地贴，不重复构造建设前置或价格。 */
+      (entry) =>
+        !entry.complete &&
+        entry.available !== false &&
+        rooms.some(/** 作者配置的房间阶段决定建设目标。 */ (room) => room.stageId === entry.id),
+    );
+
+    return at('build-room', pad);
+  }
+
+  if (guide.phase === 'reception') {
+    const dirty = built.find(
+      /** 首次治疗失败留下的脏床需先恢复，清扫失败床不会把教学误判为完成。 */
+      (room) => room.phase === 'dirty',
+    );
+
+    if (dirty)
+      return at(
+        'recover-room',
+        rooms.find(
+          /** 恢复箭头只指这一间实际脏房，不推进接诊阶段。 */ (room) => room.id === dirty.id,
+        )?.cleanPoint,
+      );
+
+    return at('reception', definition.receptionPoint);
+  }
+
+  const room = rooms.find(
+    /** 治疗和清扫始终绑定首次真实接诊的房间，不跟着其他空床或订单漂移。 */
+    (entry) =>
+      entry.id === guide.roomId &&
+      built.some(/** 读档后该房仍须真正可用。 */ (current) => current.id === entry.id),
+  );
+
+  return at(guide.phase, guide.phase === 'clean' ? room?.cleanPoint : room?.servicePoint);
+}
 
 /** 仅复用已有垃圾图像，医馆清扫不接入餐厅的顾客、收费或清桌状态。 */
 export const CLINIC_CLEAN_ICON = RESTAURANT_CLEAN_ICON;

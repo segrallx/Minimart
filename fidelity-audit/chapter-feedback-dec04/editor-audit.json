@@ -1,0 +1,232 @@
+{
+  "validation": [],
+  "restaurant": {
+    "coops": 3,
+    "exitPoint": {
+      "x": -83,
+      "y": 0,
+      "z": 0
+    },
+    "ingredientSlots": 40,
+    "kitchen": {
+      "x": -48,
+      "y": 0,
+      "z": 12
+    },
+    "missingMeshes": 0,
+    "outputSlots": 4,
+    "persistentRenderers": 453,
+    "references": 126,
+    "spawnPoint": {
+      "x": -83,
+      "y": 0,
+      "z": -4
+    },
+    "tables": 4,
+    "tomatoPatches": 25,
+    "validReferences": 126
+  },
+  "clinic": {
+    "cleanPoints": [
+      {
+        "x": -19.5,
+        "y": 0,
+        "z": -68
+      },
+      {
+        "x": 15.5,
+        "y": 0,
+        "z": -68
+      },
+      {
+        "x": 50.5,
+        "y": 0,
+        "z": -68
+      },
+      {
+        "x": -19.5,
+        "y": 0,
+        "z": -95
+      },
+      {
+        "x": 15.5,
+        "y": 0,
+        "z": -95
+      },
+      {
+        "x": 50.5,
+        "y": 0,
+        "z": -95
+      }
+    ],
+    "cleaningProgressBars": 6,
+    "cleaningProgressFills": 6,
+    "depositPoint": {
+      "x": -65,
+      "y": 0,
+      "z": -77
+    },
+    "doorCashPoints": [
+      {
+        "x": -26.7,
+        "y": 0,
+        "z": -77.5
+      },
+      {
+        "x": 8.3,
+        "y": 0,
+        "z": -77.5
+      },
+      {
+        "x": 43.3,
+        "y": 0,
+        "z": -77.5
+      },
+      {
+        "x": -26.7,
+        "y": 0,
+        "z": -84.5
+      },
+      {
+        "x": 8.3,
+        "y": 0,
+        "z": -84.5
+      },
+      {
+        "x": 43.3,
+        "y": 0,
+        "z": -84.5
+      }
+    ],
+    "gates": 2,
+    "missingMaterials": 0,
+    "missingMeshes": 0,
+    "paymentQueueSlots": 6,
+    "persistentRenderers": 486,
+    "points": [
+      {
+        "x": -19.5,
+        "y": 0,
+        "z": -62
+      },
+      {
+        "x": 15.5,
+        "y": 0,
+        "z": -62
+      },
+      {
+        "x": 50.5,
+        "y": 0,
+        "z": -62
+      },
+      {
+        "x": -19.5,
+        "y": 0,
+        "z": -101
+      },
+      {
+        "x": 15.5,
+        "y": 0,
+        "z": -101
+      },
+      {
+        "x": 50.5,
+        "y": 0,
+        "z": -101
+      }
+    ],
+    "progressBars": 6,
+    "receptionAreaVertices": 4,
+    "receptionPoint": {
+      "x": -52,
+      "y": 0,
+      "z": -74
+    },
+    "references": 120,
+    "rooms": 6,
+    "trashParts": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "validReferences": 120
+  },
+  "finaleIdempotency": {
+    "cost": 300,
+    "created": false,
+    "id": "video-finale",
+    "point": {
+      "x": 68,
+      "y": 0.28,
+      "z": -81
+    },
+    "requires": [
+      "build-clinic-room-06",
+      "job:clinic-receptionist",
+      "job:clinic-nurse"
+    ]
+  },
+  "dirty": {
+    "isDirty": false
+  },
+  "project": {
+    "cocosVersion": "Unknown",
+    "config": {
+      "__version__": "1.0.6",
+      "custom_joint_texture_layouts": [],
+      "fbx": {
+        "legacyFbxImporter": {
+          "visible": true
+        },
+        "material": {
+          "smart": true
+        }
+      },
+      "general": {
+        "designResolution": {
+          "fitHeight": false,
+          "fitWidth": true,
+          "height": 720,
+          "width": 1280
+        },
+        "downloadMaxConcurrency": 15,
+        "highQuality": true,
+        "renderPipeline": "fd8ec536-a354-4a17-9c74-4f3883c378c8"
+      },
+      "layer": [],
+      "physics": {
+        "allowSleep": true,
+        "autoSimulation": true,
+        "defaultMaterial": "ba21476f-2866-4f81-9c4d-6e359316e448",
+        "fixedTimeStep": 0.0166667,
+        "gravity": {
+          "x": 0,
+          "y": -10,
+          "z": 0
+        },
+        "maxSubSteps": 1,
+        "sleepThreshold": 0.1
+      },
+      "script": {
+        "allowDeclareFields": true,
+        "exportsConditions": [
+          "browser"
+        ],
+        "importMap": "",
+        "loose": true,
+        "preserveSymlinks": false,
+        "previewBrowserslistConfigFile": "",
+        "sortingPlugin": [],
+        "useDefineForClassFields": true
+      },
+      "sorting-layer": {}
+    },
+    "name": "MyMiniMart-First-Level",
+    "path": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/chapter2-coop-pads/cocos-first",
+    "uuid": "188c08fb-4ee6-4927-9472-1275ff48c484",
+    "version": "1.0.0"
+  }
+}

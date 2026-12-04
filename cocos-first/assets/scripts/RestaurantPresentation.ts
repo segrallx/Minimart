@@ -147,7 +147,7 @@ export function restaurantInteractionHints(
         `restaurant-${product}-input`,
         kitchen.restaurantInputPoints?.[product],
         product,
-        `交${name}`,
+        `交${name}${(kitchen.inputs?.[product] || 0) >= kitchen.inputCapacity! ? ' MAX' : ''}`,
       );
     }
 

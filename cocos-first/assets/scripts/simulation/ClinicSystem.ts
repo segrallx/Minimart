@@ -94,6 +94,12 @@ export interface ClinicTurnover {
 
 /** 医馆独立保存六房、患者账单和收入，外章客流与结算不进入本账本。 */
 export interface ClinicState {
+  /** 首次接诊、治疗和清扫各自实际完成后推进，绑定同一患者和房号并永久保存。 */
+  openingGuide?: {
+    phase: 'reception' | 'treat' | 'clean' | 'done';
+    roomId?: string;
+    customerId?: string;
+  };
   version: 1;
   rooms: ClinicRoomState[];
   nextCustomer: number;
@@ -273,6 +279,43 @@ export class ClinicSystem {
         room.therapy ??= null;
         room.therapyChoicePending ??= false;
       }
+    }
+
+    if (!state.openingGuide) {
+      const successful = state.records.find(
+        /** 旧档已成功清扫的治疗记录足以结束教学，不要求玩家再重复做一轮。 */
+        (record) => !record.abandoned && record.cleaned,
+      );
+
+      const current = state.records.find(
+        /** 尚未清扫的有效预约用于恢复治疗中或待打扫的原步骤。 */
+        (record) =>
+          !record.abandoned &&
+          !record.cleaned &&
+          state.rooms.some(
+            /** 当前患者必须仍占该房或已留下自己的待清扫床位。 */
+            (room) =>
+              room.customerId === record.customerId || room.dirtyCycle === record.customerId,
+          ),
+      );
+
+      const room =
+        current &&
+        state.rooms.find(
+          /** 旧档关联使用真实房号，不能拿另一房的脏床冒充首轮已治疗。 */
+          (entry) => entry.id === current.roomId,
+        );
+
+      state.openingGuide =
+        successful || state.firstTurnover || state.turnovers > 0
+          ? { phase: 'done' }
+          : current
+            ? {
+                phase: room?.dirtyCycle === current.customerId ? 'clean' : 'treat',
+                roomId: current.roomId,
+                customerId: current.customerId,
+              }
+            : { phase: 'reception' };
     }
 
     return state;
@@ -581,20 +624,19 @@ export class ClinicSystem {
     }
   }
 
-  /** 入院容量只按已建房和真实候诊位计算，不把锁定房位当成免费床位。 */
+  /** 解锁即允许首客从原生入口候诊，后续沿正常节奏和候诊容量，不给未建房预约床位。 */
   private spawn(dt: number): void {
     const definition = this.definition!;
     const state = this.state!;
 
     const open = state.rooms.filter(
-      /** 付清房费但尚未选疗法不算营业，不能让弹窗期间的顾客白等生气。 */
+      /** 未选疗法仍不计可用床位，区域开放后的候诊容量由真实排队点单独提供。 */
       (room) => room.built && !room.therapyChoicePending && !!room.therapy,
     );
 
-    if (!open.length) return;
-
     state.spawnClock += dt;
     const patients = this.patients();
+    const firstArrival = state.nextCustomer === 1 && !patients.length;
 
     const limit = Math.min(
       definition.maxCustomers ?? 9,
@@ -602,7 +644,7 @@ export class ClinicSystem {
     );
 
     if (
-      state.spawnClock < (definition.spawnSeconds ?? 6) ||
+      (!firstArrival && state.spawnClock < (definition.spawnSeconds ?? 6)) ||
       patients.length >= limit ||
       patients.filter(
         /** 候诊人数不能超过保存的真实排队点。 */
@@ -728,6 +770,9 @@ export class ClinicSystem {
       completed: false,
       amount: 0,
     });
+
+    if (this.state!.openingGuide?.phase === 'reception')
+      this.state!.openingGuide = { phase: 'treat', roomId: room.id, customerId: patient.id };
 
     this.workerCycle(actor, `clinic:admit:${patient.id}`);
 
@@ -862,6 +907,9 @@ export class ClinicSystem {
     patient.clinicAtPayment = false;
     this.state!.angryLeft++;
 
+    if (this.state!.openingGuide?.customerId === patient.id)
+      this.state!.openingGuide = { phase: 'reception' };
+
     if (room) {
       const definition = this.roomDefinition(room.id)!;
 
@@ -966,6 +1014,11 @@ export class ClinicSystem {
     patient.clinicAtPayment = false;
     patient.path = [];
     patient.target = null;
+
+    const guide = this.state!.openingGuide;
+
+    if (guide?.phase === 'treat' && guide.customerId === patient.id && guide.roomId === room.id)
+      guide.phase = 'clean';
 
     const operator = actor || this.actor(room.operatorId);
 
@@ -1080,7 +1133,11 @@ export class ClinicSystem {
       (entry) => entry.id === definition.id,
     )!;
 
-    if (room.phase !== 'dirty' || !this.contact(actor, definition.cleanPoint, definition.cleanArea))
+    if (
+      room.phase !== 'dirty' ||
+      (actor.id !== this.game.state.player.id && this.needsOpeningClean(room)) ||
+      !this.contact(actor, definition.cleanPoint, definition.cleanArea)
+    )
       return false;
 
     room.cleaningActive = true;
@@ -1119,6 +1176,11 @@ export class ClinicSystem {
     if (record) record.cleaned = true;
 
     const cycle = room.dirtyCycle;
+
+    const guide = state.openingGuide;
+
+    if (guide?.phase === 'clean' && guide.roomId === room.id && guide.customerId === cycle)
+      guide.phase = 'done';
 
     room.dirtyCycle = null;
     const completed = this.commitTurnovers();
@@ -1244,11 +1306,21 @@ export class ClinicSystem {
     if (this.travel(worker, room.servicePoint, dt)) this.heal(worker, room, dt);
   }
 
-  /** 清洁员独立走到脏床旁完成整理，未到点或正在休息都不能远程翻房。 */
+  /** 首次成功疗养留下的教学床须由玩家清扫，已有员工也不能提前替玩家完成该步骤。 */
+  private needsOpeningClean(room: ClinicRoomState): boolean {
+    const guide = this.state!.openingGuide;
+
+    return (
+      guide?.phase === 'clean' && guide.roomId === room.id && guide.customerId === room.dirtyCycle
+    );
+  }
+
+  /** 清洁员只整理非首轮教学床，未到点或正在休息都不能远程翻房。 */
   private housekeeper(worker: Worker, dt: number): void {
     const room = this.state!.rooms.find(
       /** 优先让最早可恢复的脏房重新接客。 */
-      (entry) => entry.built && entry.phase === 'dirty' && entry.hasTrash,
+      (entry) =>
+        entry.built && entry.phase === 'dirty' && entry.hasTrash && !this.needsOpeningClean(entry),
     );
 
     if (!room) {
@@ -1389,13 +1461,15 @@ export class ClinicSystem {
         ? '靠近疗愈房床侧，停留填满进度条'
         : dirty
           ? '靠近待清理床位，停留整理恢复空房'
-          : this.patients().some(
-                /** 仅有候诊者时才提示接诊，不对空大厅误报。 */
-                (patient) => patient.phase === 'clinic-wait',
+          : !state.rooms.some(
+                /** 房间未建时优先引导付费建设，候诊者不代表已有可用床位。 */ (room) => room.built,
               )
-            ? '到台后绿色接诊框，为候诊顾客分房'
-            : !state.rooms.some(/** 首房没有建成前不提示并不存在的患者。 */ (room) => room.built)
-              ? '建设01疗愈房，开始接待顾客'
+            ? '建设01疗愈房，开始接待顾客'
+            : this.patients().some(
+                  /** 仅有候诊者时才提示接诊，不对空大厅误报。 */
+                  (patient) => patient.phase === 'clinic-wait',
+                )
+              ? '到台后绿色接诊框，为候诊顾客分房'
               : '继续建设疗愈房，接诊、疗养和清理';
   }
 }

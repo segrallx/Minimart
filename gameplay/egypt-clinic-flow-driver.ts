@@ -21,7 +21,12 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
 
   /** 记录医馆本章事件，前两章收入只作为真实投资来源而不混入疗养营业统计。 */
   override observe(event: any): void {
-    if (!event.type.startsWith('clinic-') && event.type !== 'coin-collected') return;
+    if (
+      !event.type.startsWith('clinic-') &&
+      event.type !== 'coin-collected' &&
+      !(event.type === 'complete' && event.stageId === 'video-finale')
+    )
+      return;
 
     const patient = this.observedGame?.state.customers.find(
       /** 在正式事件当帧读取真实患者位置，证明是在房门口实际放钱而非提前发币。 */
@@ -173,7 +178,7 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
     return { kind: 'trial-ready', point };
   }
 
-  /** 先投资整区和各房，再接诊、近身疗养、清理并领取门口金币，顾客自行放钱离院。 */
+  /** 首房手动周转后真实招聘清洁员再逐房投资，候诊不能阻断未建首房时的正常筹资。 */
   override plan(game: any): any {
     const definition = game.levelDefinition.clinic;
     const state = game.state;
@@ -208,6 +213,14 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
 
     if (cash) return cash;
 
+    const cleaner = game.jobs.find(
+      /** 首轮完整教学结束后才前往现有招聘地贴，不免费雇人或绕过可付状态。 */
+      (job: any) => job.id === 'clinic-housekeeper' && job.available && !job.hired,
+    );
+
+    if (clinic.openingGuide?.phase === 'done' && cleaner && cleaner.remaining <= state.money)
+      return { kind: 'job', key: cleaner.id, point: cleaner };
+
     for (const room of definition.rooms) {
       const pad = game.unlocks.find(
         /** 每次仅投资前置已通过且尚未启用的真实房间地贴。 */
@@ -217,6 +230,44 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
 
       if (pad && pad.remaining <= state.money) return { kind: 'pad', key: pad.id, point: pad };
     }
+
+    if (
+      game.unlockSystem?.videoFinaleStageId &&
+      definition.rooms.every(
+        /** 终点需要六房与全部医馆岗位，先以正常招聘补齐真实前置。 */
+        (room: any) =>
+          clinic.rooms.some(
+            /** 按房号核对建设结果。 */ (saved: any) => saved.id === room.id && saved.built,
+          ),
+      )
+    ) {
+      const job = game.jobs.find(
+        /** 只招聘正式已显露且能付清的本章岗位，不直接创建员工。 */
+        (entry: any) =>
+          entry.id.startsWith('clinic-') &&
+          entry.available &&
+          !entry.hired &&
+          entry.remaining <= state.money,
+      );
+
+      if (job) return { kind: 'job', key: job.id, point: job };
+
+      const finale = game.unlocks.find(
+        /** 沿用正式区域四付款点，余额不足时继续正常医馆经营攒钱。 */
+        (entry: any) =>
+          entry.id === game.unlockSystem.videoFinaleStageId && entry.available && !entry.complete,
+      );
+
+      if (finale && finale.remaining <= state.money)
+        return { kind: 'pad', key: finale.id, point: finale };
+    }
+
+    if (
+      !clinic.rooms.some(
+        /** 候诊者可先入场，但未建首房时仍须经营挣钱付房费。 */ (room: any) => room.built,
+      )
+    )
+      return this.funding(game);
 
     const healing = clinic.rooms
       .filter(
@@ -271,14 +322,6 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
     )
       return { kind: 'clinic-admit', point: definition.receptionPoint };
 
-    if (
-      !clinic.rooms.some(
-        /** 没有首床时继续经营攒钱，不等待不会生成的患者。 */
-        (room: any) => room.built,
-      )
-    )
-      return this.funding(game);
-
     return { kind: 'clinic-wait', point: definition.receptionPoint };
   }
 
@@ -294,6 +337,8 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
     );
 
     if (mission.kind === 'pad') return state.unlockedStages.includes(mission.key);
+
+    if (mission.kind === 'job') return state.hired.includes(mission.key);
 
     if (mission.kind === 'clinic-heal') return room?.phase !== 'healing';
 
@@ -314,6 +359,15 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
       return Math.hypot(state.player.x - mission.point.x, state.player.z - mission.point.z) < 0.35;
 
     return state.time - mission.started >= 0.5;
+  }
+
+  /** 配有最终地贴时必须等真实付满才结束驱动，旧独立医馆夹具仍以既有经营成就为终点。 */
+  private goalComplete(game: any): boolean {
+    const finale = game.unlockSystem?.videoFinaleStageId;
+
+    return finale
+      ? !!game.state.completed && game.state.unlockedStages.includes(finale)
+      : !!game.state.clinic?.completed;
   }
 
   /** 只发送普通移动与正式疗法选择，长时间无进展时保留诊断，不用传送修复路线。 */
@@ -366,7 +420,7 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
     for (const room of state.clinic?.rooms || [])
       if (room.completedTurnovers > 0) this.completedRooms.add(room.id);
 
-    if (state.clinic?.completed) {
+    if (this.goalComplete(game)) {
       this.done = true;
       this.milestones.complete ??= state.time;
       game.cancelMove();

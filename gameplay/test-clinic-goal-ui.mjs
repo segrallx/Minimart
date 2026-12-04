@@ -148,3 +148,66 @@ test('完成目标常驻且JSON读档可恢复，持续营业更新真实周转�
   assert.match(panel.innerHTML, /第3章目标完成/);
   assert.equal(writes(), 2);
 });
+
+/** 医馆经营成就只保留为历史，最终目标卡与结束弹窗都须等正式终点实付完成。 */
+test('区域四未付满不报结束，已完成存档保持结束弹窗且没有继续经营入口', () => {
+  const { hud, panel } = fixture();
+  const overlay = { hidden: true, dataset: {} };
+  let dialogs = 0;
+  let content = '';
+
+  hud.game.levelDefinition.datasetRoot = 'mm/unity-egypt1201-video';
+  hud.game.levelDefinition.completionStageId = 'video-finale';
+  hud.game.levelDefinition.stages = [{ id: 'video-finale', cost: 300 }];
+  hud.game.unlocks = [{ id: 'video-finale', available: true }];
+  hud.state.unlockedStages.push('clinic-expansion');
+  hud.state.clinic.completed = true;
+  hud.state.expansionPaid = { 'video-finale': 120 };
+
+  hud.q = /** 返回真实目标卡和弹窗容器两个界面边界，拒绝未声明选择器。 */ (selector) => {
+    assert(['.mm-clinic-goal', '.mm-overlay'].includes(selector));
+
+    return selector === '.mm-clinic-goal' ? panel : overlay;
+  };
+
+  hud.hideUpgrades = /** 专项无升级层，保留真实弹窗调用路径。 */ () => {};
+
+  hud.setMenu = /** 专项不构建菜单，关闭不影响经营状态。 */ () => {};
+
+  hud.showDialog = /** 记录实际传给通用弹窗的内容，不另造结束页面。 */ (markup) => {
+    content = markup;
+    overlay.hidden = false;
+    dialogs++;
+  };
+
+  hud.renderClinicGoal();
+  assert.match(panel.innerHTML, /最终目标 · 区域4/);
+  assert.match(panel.innerHTML, /120\/300/);
+  assert.equal(panel.dataset.complete, 'false');
+  assert.equal(hud.syncVideoFinaleDialog(), false);
+  assert.equal(dialogs, 0);
+  hud.state.unlockedStages.push('video-finale');
+  hud.state.completed = true;
+  hud.renderClinicGoal();
+  assert.match(panel.innerHTML, /游戏结束/);
+  assert.equal(panel.dataset.complete, 'true');
+  assert.equal(hud.syncVideoFinaleDialog(), true);
+  assert.match(content, /<h2>游戏结束<\/h2>/);
+  assert.match(content, /data-cmd="ask-reset"/);
+  assert.doesNotMatch(content, /继续经营|data-cmd="dismiss"/);
+  hud.syncVideoFinaleDialog();
+  assert.equal(dialogs, 1);
+  hud.state = JSON.parse(JSON.stringify(hud.state));
+  hud.completedShown = false;
+  overlay.hidden = true;
+  hud.syncVideoFinaleDialog();
+  assert.equal(dialogs, 2, '恢复已完成存档必须重新显示结束界面');
+  hud.resetConfirmationStep = 1;
+  delete overlay.dataset.kind;
+  hud.syncVideoFinaleDialog();
+  assert.equal(dialogs, 2, '已有显式重开确认不能被结束框覆盖');
+  hud.resetConfirmationStep = 0;
+  overlay.hidden = true;
+  hud.syncVideoFinaleDialog();
+  assert.equal(dialogs, 3, '取消重开后继续保留结束界面');
+});

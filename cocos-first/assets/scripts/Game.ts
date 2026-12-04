@@ -362,11 +362,14 @@ export class Game implements SimulationContext {
       controlsLocked?: boolean;
     } = { x: 0, z: 0 },
   ) {
-    if (this.state.paused) return;
+    if (this.state.paused || (this.state.completed && this.unlockSystem.videoFinaleStageId)) return;
 
     dt = clamp(Number.isFinite(dt) ? dt : 0, 0, 0.1);
     this.state.time += dt;
     this.unlockSystem.settlePadCash();
+
+    if (this.state.completed && this.unlockSystem.videoFinaleStageId) return;
+
     const controlsLocked = !!input.controlsLocked;
 
     if (controlsLocked) this.cancelMove();
@@ -379,6 +382,8 @@ export class Game implements SimulationContext {
     this._updateInitialCash(dt);
 
     if (!controlsLocked) this._updateExpansionPads(dt);
+
+    if (this.state.completed && this.unlockSystem.videoFinaleStageId) return;
 
     this._updateProduction(dt);
     this._updateCheckouts(dt);
