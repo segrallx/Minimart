@@ -345,9 +345,16 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         restaurant && customer.phase === 'restaurant-wait'
           ? 1 -
             (customer.wait || 0) / (host.simulation.levelDefinition.restaurant.waitSeconds || 20)
-          : customer.patienceVisible
-            ? 1 - (customer.patienceProgress || 0)
-            : null,
+          : restaurant && customer.phase === 'restaurant-food'
+            ? 1 -
+              (host.simulation.state.restaurant?.tables.find(
+                /** 入座等餐读取持久桌钟，暂停和读档不会重置耐心条。 */
+                (table) => table.id === customer.restaurantTableId,
+              )?.timer || 0) /
+                (host.simulation.levelDefinition.restaurant.mealWaitSeconds || 30)
+            : customer.patienceVisible
+              ? 1 - (customer.patienceProgress || 0)
+              : null,
     });
   }
 

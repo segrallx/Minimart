@@ -42,8 +42,10 @@ export function usesTrolley(e: any, hasTrolley = false) {
   return e.role === 'customer' && e.phase !== 'exit' && (hasTrolley || e.desired > 3);
 }
 
-/** 根据移动、持物和收银工作状态选用原动作，交接飞行期间继续保持持物姿势。 */
+/** 员工罢工统一坐地，部分工资和飞币途中仍保持；其余身份沿用原移动、持物和工作动作。 */
 export function characterAction(e: any, moving: boolean, hasTrolley = false) {
+  if (e.role === 'worker' && e.fatigue?.resting) return 'Sit_Caught';
+
   const carrying =
     (e.role === 'customer' ? visibleCustomerItems(e) : e.inventory || []).length > 0 ||
     usesTrolley(e, hasTrolley) ||
@@ -84,8 +86,10 @@ export function characterClipRate(e: any, action: string) {
   return Math.max(0, speed) / 23;
 }
 
-/** 沿用原 Stickman / StickmanMainPlayer 的固定过渡时长：收银为 0.25 秒，其他为 0.1 秒。 */
+/** 原动作保留固定过渡；罢工用短暂骨骼姿态混合坐下，到账起身仍回到原工作过渡。 */
 export function characterTransitionDuration(action: string) {
+  if (action === 'Sit_Caught') return 0.18;
+
   return action === 'Work_Cashier' ? 0.25 : 0.1;
 }
 

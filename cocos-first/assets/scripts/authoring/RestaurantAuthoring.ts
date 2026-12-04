@@ -48,6 +48,9 @@ function point(node: Node): Point {
 @ccclass('RestaurantAuthoring')
 @menu('MiniMart/第二章餐馆地编')
 export class RestaurantAuthoring extends Component {
+  @property({ min: 0.1, displayName: '入座等餐耐心（秒）' })
+  mealWaitSeconds = 30;
+
   @property({ type: Node, displayName: '餐馆西门与门洞' })
   entranceNode: Node | null = null;
   @property({ type: Node, displayName: '顾客出生（西门外入场侧）' })
@@ -113,6 +116,7 @@ export class RestaurantAuthoring extends Component {
 
     return {
       ...base,
+      mealWaitSeconds: this.mealWaitSeconds,
       ...(this.discardPoint && this.discardDropPoint && this.discardArea
         ? {
             trashBin: {

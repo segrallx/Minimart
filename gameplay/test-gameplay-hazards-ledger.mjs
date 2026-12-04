@@ -180,8 +180,8 @@ function payWithOldAndNewMoney(f, worker) {
   assert.equal(f.game.state.stats.workerWages, 20);
 }
 
-/** 工资飞行读档只续交旧交易，剩余老币按原年龄到期，后收的币不会被一起提前丢掉。 */
-test('正式Game工资与过期共享FIFO，途中读档不重扣且余币原龄掉落', () => {
+/** 工资飞行读档只续交旧交易，旧本金和后收金币都不再受背负衰减影响。 */
+test('正式Game工资途中读档不重扣，余币越过旧衰减边界仍保留', () => {
   const f = fixture();
   const worker = restingEmployee(f);
 
@@ -213,34 +213,31 @@ test('正式Game工资与过期共享FIFO，途中读档不重扣且余币原龄
 
   until(
     resumed,
-    /** 只观察正式时钟进入五秒警告阶段。 */ () => resumed.game.state.time >= 5,
-    '旧币警告',
+    /** 越过原警告与掉落边界，实际钱包不再因持有时长损失。 */ () => resumed.game.state.time >= 10,
+    '剩余金币长期保留',
   );
 
-  assert.equal(resumed.game.carryDecaySystem.warning.cash, 5);
-
-  until(
-    resumed,
-    /** 六秒时只能有一枚旧金币损失。 */ () => resumed.game.state.carryDecay.lostMoney === 1,
-    '首枚旧币过期',
-  );
-
-  assert.equal(resumed.game.state.money, 14);
-  assert.equal(resumed.game.carryDecaySystem.warning.cash, 4);
+  assert.equal(resumed.game.carryDecaySystem.warning.cash, 0);
+  assert.equal(resumed.game.state.money, 15);
+  assert.equal(resumed.game.state.carryDecay.lostMoney, 0);
   assert.equal(wealth(resumed.game), 35);
 });
 
-/** 同局实际发工资、衰减、偷取、掉币与拾回，拾回的钱是新取得批次而不是恢复已过期年龄。 */
-test('三系统同局逐帧守恒，拾回小偷币重新计龄，超时只损失余款', () => {
+/** 同局实际发工资、货物衰减、偷取、掉币与拾回，金币只受真实业务影响。 */
+test('三系统同局逐帧守恒，货物超时消失但拾回小偷币不再衰减', () => {
   const f = fixture();
   const worker = restingEmployee(f);
 
   payWithOldAndNewMoney(f, worker);
 
+  f.game.state.player.inventory.push('cotton');
+  f.game._emit('pickup', '组合夹具取得一件棉花');
+
   until(
     f,
-    /** 让旧钱包通过正式衰减先丢掉一枚。 */ () => f.game.state.carryDecay.lostMoney === 1,
-    '旧背币开始掉落',
+    /** 货物仍经正式衰减消失，不通过修改钱包制造余额。 */ () =>
+      f.game.state.carryDecay.lostProducts.cotton === 1,
+    '背负货物到期消失',
   );
 
   issue(f, 20);
@@ -257,14 +254,8 @@ test('三系统同局逐帧守恒，拾回小偷币重新计龄，超时只损�
   assert.equal(thief.money, 20);
   assert.equal(f.game.thiefSystem.state.stolen, 20);
 
-  until(
-    f,
-    /** 在未发现的小偷巡游期让旧钱包自然耗尽，隔离拾回金币的新取得年龄。 */ () =>
-      f.game.state.money === 0,
-    '旧钱包全部到期',
-  );
-
-  assert.equal(f.game.state.carryDecay.lostMoney, 15);
+  assert.equal(f.game.state.money, 15);
+  assert.equal(f.game.state.carryDecay.lostMoney, 0);
   f.game.teleport(thief.x + 5, thief.z);
 
   until(
@@ -302,17 +293,11 @@ test('三系统同局逐帧守恒，拾回小偷币重新计龄，超时只损�
 
   assert.equal(f.game.carryDecaySystem.warning.cash, 0);
 
-  const received = f.game.state.carryDecay.lots.filter(
-    /** 已过期的旧钱包已清空，当前金币批次只能来自刚刚追回。 */ (lot) => lot.product === 'cash',
-  );
-
-  assert(received.length > 0);
-
-  assert(
-    received.every(
-      /** 拾回时写入当前取得时间，不继承最早本金时刻。 */ (lot) =>
-        f.game.state.time - lot.receivedAt < 0.1,
+  assert.equal(
+    f.game.state.carryDecay.lots.some(
+      /** 追回金币不再建立任何背负年龄。 */ (lot) => lot.product === 'cash',
     ),
+    false,
   );
 
   f.game.teleport(70, -30);
@@ -333,14 +318,18 @@ test('三系统同局逐帧守恒，拾回小偷币重新计龄，超时只损�
 
   assert(loaded.game.load(f.game.serialize()));
 
+  const wallet = loaded.game.state.money;
+
   until(
     loaded,
-    /** 等追回的新币也按新年龄到期，不能因读档免于损失或反复损失。 */ () =>
-      loaded.game.state.money === 0,
-    '追回金币自己的计时到期',
+    /** 保存后越过旧金币过期时长，追回的钱也必须完整保留。 */ () =>
+      loaded.game.state.time >= f.game.state.time + 10,
+    '追回金币长期保留',
   );
 
-  assert.equal(loaded.game.state.carryDecay.lostMoney, 15 + recovered);
+  assert.equal(loaded.game.state.money, wallet);
+  assert.equal(loaded.game.state.money, 15 + recovered);
+  assert.equal(loaded.game.state.carryDecay.lostMoney, 0);
   assert.equal(loaded.game.thiefSystem.state.escapedLoss, escapedLoss);
   assert.equal(loaded.game.thiefSystem.state.escaped, 1);
   assert.equal(wealth(loaded.game), 55);

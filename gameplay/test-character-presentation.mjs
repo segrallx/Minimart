@@ -27,6 +27,45 @@ const workers = JSON.parse(
 
 const exportedAnimator = { worker1: 19384, worker2: 19434, worker3: 19441, worker4: 19378 };
 
+/** 统一员工身份覆盖现有及未来岗位，部分支付和途中到币不能绕过正式resting标志。 */
+test('所有岗位的罢工优先选择坐姿，最终到账后恢复各自原工作动作', () => {
+  for (const jobRole of ['cashier', 'mower', 'shelf', 'porter', 'chef', 'waiter', 'future-role']) {
+    for (const [paid, arrived] of [
+      [0, 0],
+      [10, 7],
+      [20, 19],
+    ]) {
+      const entity = {
+        role: 'worker',
+        jobRole,
+        working: true,
+        inventory: ['cloth'],
+        fatigue: { resting: true, paid, arrived },
+      };
+
+      assert.equal(characterAction(entity, true), 'Sit_Caught');
+    }
+
+    const resumed = {
+      role: 'worker',
+      jobRole,
+      working: true,
+      inventory: [],
+      fatigue: { resting: false },
+    };
+
+    assert.equal(
+      characterAction(resumed, false),
+      ['cashier', 'chef', 'waiter'].includes(jobRole) ? 'Work_Cashier' : 'Idle_Happy',
+    );
+  }
+
+  assert.equal(
+    characterAction({ role: 'player', fatigue: { resting: true } }, false),
+    'Idle_Happy',
+  );
+});
+
 test(
   'customer visual origin restores the original model-parent offset without resizing attachments',
   /** 用原推车世界矩阵反推导航根，再对照模型根世界矩阵，防止整组附件前移半单位。 */ () => {

@@ -103,46 +103,63 @@ test('同类新货不重置旧货年龄，也不跟着旧货提前闪烁掉落',
   assert.equal(system.state.lostProducts.cotton, 3);
 });
 
-/** 先花旧币、后花新币，给工人发工资不应刷新其它剩余金币的取得时间。 */
-test('部分支付按旧批次扣款，剩余老金币仍按原年龄掉落', () => {
-  const { game, system, advance } = fixture({ money: 3 });
+/** 金币收入与工资支出仍改变真实钱包，但任何持有时长都不建立年龄或触发损失。 */
+test('新旧金币在收入、支付和长期持有后均不闪烁或掉落', () => {
+  const { game, system, events, advance } = fixture({ money: 3 });
 
   advance(20);
   game.state.money += 2;
   game._emit('coin-collected', '收取新币');
-  advance(9);
   game.state.money -= 2;
   game._emit('worker-wage-payment', '支付两枚工资');
-  advance(1);
-  assert.equal(system.warning.cash, 1);
-  advance(3);
-  assert.equal(game.state.money, 2);
-  assert.equal(system.state.lostMoney, 1);
+  advance(10000);
+  assert.equal(game.state.money, 3);
+  assert.equal(system.state.lostMoney, 0);
   assert.equal(system.warning.cash, 0);
-  advance(17);
-  assert.equal(system.warning.cash, 2);
-  advance(3);
-  assert.equal(game.state.money, 1);
+  assert.deepEqual(system.state.lots, []);
+
+  assert.equal(
+    events.filter(/** 收支事件本身不应变成掉落。 */ (e) => e.type === 'carry-decay-drop').length,
+    0,
+  );
 });
 
-/** 相同一帧花一枚又收一枚虽然余额不变，但重新收到的金币必须保持新年龄。 */
-test('同帧支出与收入分别观察，净额相同也不会把新币当旧币', () => {
-  const { game, system, advance } = fixture({ money: 2 });
+/** 旧档现金年龄被移除，原有损失账目保留；不补币也不继续扣币。 */
+test('旧现金批次安全迁移且历史损失与小偷落地币保持原样', () => {
+  const state = {
+    player: { id: 'player', x: 0, y: 0, z: 0, inventory: ['cloth'] },
+    time: 100,
+    money: 7,
+    paused: false,
+    cashPickups: [{ id: 'thief-drop-1', source: 'thief-drop', value: 1 }],
+    carryDecay: {
+      version: 1,
+      nextId: 3,
+      lastDropAt: 98,
+      lostMoney: 9,
+      lostProducts: { cotton: 2 },
+      lots: [
+        { id: 1, product: 'cash', count: 7, receivedAt: 0 },
+        { id: 2, product: 'cloth', count: 1, receivedAt: 90 },
+      ],
+    },
+  };
 
-  advance(32);
-  game.state.money--;
-  game._emit('worker-wage-payment', '一枚工资');
-  game.state.money++;
-  game._emit('coin-collected', '同帧新币');
-  advance(1);
-  assert.equal(game.state.money, 1);
-  assert.equal(system.state.lostMoney, 1);
-  assert.equal(system.warning.cash, 0);
-  advance(1.5);
-  assert.equal(game.state.money, 1);
-  advance(27.5);
-  assert.equal(game.state.time, 62);
-  assert.equal(system.warning.cash, 1);
+  const { game, system, advance } = fixture({ state });
+
+  assert.deepEqual(
+    system.state.lots.map(/** 迁移只留下真实货物。 */ (lot) => lot.product),
+    ['cloth'],
+  );
+
+  advance(100);
+  assert.equal(game.state.money, 7);
+  assert.equal(system.state.lostMoney, 9);
+  assert.equal(system.state.lostProducts.cotton, 2);
+
+  assert.deepEqual(game.state.cashPickups, [
+    { id: 'thief-drop-1', source: 'thief-drop', value: 1 },
+  ]);
 });
 
 /** 商品投料与新收货遵守同样的FIFO规则，旧货交出后不凭空记作掉落损失。 */
@@ -160,30 +177,31 @@ test('正常交付与重新取得不混淆损失，所有商品共用一个年�
   assert.deepEqual(game.state.player.inventory, ['cloth']);
   assert.equal(game.state.money, 1);
   advance(1.5);
-  assert.equal(game.state.money, 0);
+  assert.equal(game.state.money, 1);
   assert.deepEqual(system.state.lostProducts, { cotton: 1 });
-  assert.equal(system.state.lostMoney, 1);
+  assert.equal(system.state.lostMoney, 0);
   assert.deepEqual(system.warning.itemIndices, []);
 });
 
-/** 真实存档保留取得时刻及掉落节流，重载不得重获宽限或重复掉同一枚金币。 */
-test('警告与掉落中的JSON重载保留年龄、损失与间歇', () => {
-  const original = fixture({ money: 3 });
+/** 货物取得时刻及消失间隔必须保存，重载不延长宽限也不重复扣除。 */
+test('货物警告与消失中的JSON重载保留年龄、损失与间歇', () => {
+  const original = fixture({ money: 3, inventory: ['cloth', 'cloth', 'cloth'] });
 
   original.advance(31);
   const restored = fixture({ state: JSON.parse(JSON.stringify(original.game.state)) });
 
-  assert.equal(restored.system.warning.cash, 3);
+  assert.deepEqual(restored.system.warning.itemIndices, [0, 1, 2]);
   restored.advance(2);
-  assert.equal(restored.game.state.money, 2);
+  assert.equal(restored.game.state.player.inventory.length, 2);
   restored.advance(0.5);
   const savedAfterDrop = fixture({ state: JSON.parse(JSON.stringify(restored.game.state)) });
 
   savedAfterDrop.advance(0.9);
-  assert.equal(savedAfterDrop.game.state.money, 2);
+  assert.equal(savedAfterDrop.game.state.player.inventory.length, 2);
   savedAfterDrop.advance(0.1);
-  assert.equal(savedAfterDrop.game.state.money, 1);
-  assert.equal(savedAfterDrop.system.state.lostMoney, 2);
+  assert.equal(savedAfterDrop.game.state.player.inventory.length, 1);
+  assert.equal(savedAfterDrop.system.state.lostProducts.cloth, 2);
+  assert.equal(savedAfterDrop.game.state.money, 3);
 });
 
 /** 首次迁移旧存档不能根据存档已玩总时长立即丢货，宽限从接入系统时开始。 */
@@ -194,25 +212,26 @@ test('旧档已有钱物给完整宽限，新档年龄不因重开对象而丢�
   advance(29.99);
   assert.equal(game.state.money, 2);
   advance(0.01);
-  assert.equal(system.warning.cash, 2);
+  assert.equal(system.warning.cash, 0);
   advance(3);
   assert.equal(game.state.player.inventory.length, 0);
   assert.equal(game.state.money, 2);
 });
 
-/** 暂停不推进共有时钟，即使继续调用系统也不能扣除背上的钱物。 */
-test('暂停期间不老化、不掉落，恢复后接续剩余秒数', () => {
-  const { game, system, advance } = fixture({ money: 1 });
+/** 暂停不推进共有时钟，货物警告及剩余寿命在恢复后接续。 */
+test('暂停期间货物不老化、不消失，金币始终保留', () => {
+  const { game, system, advance } = fixture({ money: 1, inventory: ['cloth'] });
 
   advance(32);
   game.state.paused = true;
   advance(100);
   assert.equal(game.state.time, 32);
-  assert.equal(game.state.money, 1);
-  assert.equal(system.warning.cash, 1);
+  assert.equal(game.state.player.inventory.length, 1);
+  assert.deepEqual(system.warning.itemIndices, [0]);
   game.state.paused = false;
   advance(1);
-  assert.equal(game.state.money, 0);
+  assert.equal(game.state.player.inventory.length, 0);
+  assert.equal(game.state.money, 1);
 });
 
 /** 长时间跳步也只触发一件，性能顿帧不能把所有已过期单位追补成一帧清空。 */
@@ -229,31 +248,29 @@ test('长帧与重复同刻更新都不会成批清空背包', () => {
   assert.equal(game.state.player.inventory.length, 1);
 });
 
-/** 大金钱包按批次保存而不逐币建对象，真实一枚损失仍保持余额与账目守恒。 */
-test('大额钱包批次紧凑且真实余额每次只减一枚', () => {
+/** 钱包规模不再影响年龄表，长帧既不创建金币批次也不损失余额。 */
+test('大额钱包不建立衰减记录', () => {
   const { game, system, advance } = fixture({ money: 100000 });
 
-  assert.equal(system.state.lots.length, 1);
-  assert.equal(system.state.lots[0].count, 100000);
-  advance(33);
-  assert.equal(game.state.money, 99999);
-  assert.equal(system.state.lostMoney, 1);
-  assert.equal(system.state.lots.length, 1);
-  assert.equal(game.state.money + system.state.lostMoney, 100000);
+  assert.equal(system.state.lots.length, 0);
+  advance(100000);
+  assert.equal(game.state.money, 100000);
+  assert.equal(system.state.lostMoney, 0);
+  assert.equal(system.state.lots.length, 0);
 });
 
-/** 掉落事件保留当时位置并落到实际可行走地面，不创建可再拾取金币导致复制循环。 */
-test('事件使用独立玩家快照和真实地面，障碍拒绝时落在玩家脚边', () => {
-  const { game, events, advance } = fixture({ money: 1 });
+/** 货物消失仅通知数量变化，不产生地面位置、临时实体或可拾回库存。 */
+test('到期货物直接移除且事件不包含落地表现', () => {
+  const { game, events, advance } = fixture({ inventory: ['cloth'], money: 1 });
 
-  game.isWalkable = /** 附近有墙时不把临时掉落终点放进墙里。 */ () => false;
   advance(33);
-  assert.equal(events[0].product, 'cash');
-  assert.deepEqual(events[0].groundPoint, { x: 10, z: 12, y: 0.625 });
-  assert.equal(events[0].lifetime, 1.2);
+  assert.equal(events[0].product, 'cloth');
+  assert.equal(events[0].immediateDisappear, true);
+  assert.equal(events[0].groundPoint, undefined);
+  assert.equal(events[0].lifetime, undefined);
   assert.equal(events[0].sourceIndex, 0);
-  game.state.player.x = 50;
-  assert.equal(events[0].from.x, 10);
+  assert.deepEqual(game.state.player.inventory, []);
+  assert.equal(game.state.money, 1);
   assert.equal(game.state.cashPickups, undefined);
 });
 
@@ -318,19 +335,19 @@ test('正式Game逐帧更新与真实序列化保持警告年龄和一次掉落'
 
   for (let frame = 0; frame < 620; frame++) game.update(0.05);
 
-  assert.equal(game.carryDecaySystem.warning.cash, 4);
+  assert.equal(game.carryDecaySystem.warning.cash, 0);
   assert.deepEqual(game.carryDecaySystem.warning.itemIndices, [0]);
   const restored = new Game({ levelDefinition: definition });
 
   assert(restored.load(game.serialize()));
-  assert.equal(restored.carryDecaySystem.warning.cash, 4);
+  assert.equal(restored.carryDecaySystem.warning.cash, 0);
   assert.deepEqual(restored.carryDecaySystem.warning.itemIndices, [0]);
 
   for (let frame = 0; frame < 40; frame++) restored.update(0.05);
 
-  assert.equal(restored.state.money, 3);
-  assert.equal(restored.state.carryDecay.lostMoney, 1);
-  assert.equal(restored.state.player.inventory.length, 1);
+  assert.equal(restored.state.money, 4);
+  assert.equal(restored.state.carryDecay.lostMoney, 0);
+  assert.equal(restored.state.player.inventory.length, 0);
 
   assert.equal(
     events.filter(

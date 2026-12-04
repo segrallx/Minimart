@@ -115,7 +115,7 @@ function until(game, predicate, message, frames = 600) {
 }
 
 /** 实际ES5必须记录Map数量、移除正常交付批次，并保留Array.entries得到的商品闪烁索引。 */
-test('Creator loose ES5实际记录钱物年龄、交付FIFO及库存闪烁索引', () => {
+test('Creator loose ES5仅记录货物年龄并保留交付FIFO和闪烁索引', () => {
   const { game, events } = fixture();
 
   game.state.player.inventory.push('cotton', 'cloth', 'cotton');
@@ -123,25 +123,26 @@ test('Creator loose ES5实际记录钱物年龄、交付FIFO及库存闪烁索�
   const lots = game.carryDecaySystem.state.lots;
 
   assert.equal(
-    lots.reduce(/** 真实批次必须覆盖二十五币和三件商品。 */ (sum, lot) => sum + lot.count, 0),
-    28,
+    lots.reduce(/** 真实批次仅覆盖三件商品，不含二十五枚金币。 */ (sum, lot) => sum + lot.count, 0),
+    3,
   );
 
   game.state.player.inventory.splice(0, 1);
   game._emit('input', '诊断正常投出第一件棉花');
   until(game, /** 等进入短诊断警告期。 */ () => game.state.time >= 5, '真实计时应进入警告');
-  assert.equal(game.carryDecaySystem.warning.cash, 25);
+  assert.equal(game.carryDecaySystem.warning.cash, 0);
   assert.deepEqual(plain(game.carryDecaySystem.warning.products), { cloth: 1, cotton: 1 });
   assert.deepEqual(plain(game.carryDecaySystem.warning.itemIndices), [0, 1]);
 
   until(
     game,
-    /** 现金最早取得，首个到期单位须真实扣钱包。 */ () => game.state.carryDecay.lostMoney === 1,
-    '编译后应实际掉一枚钱',
+    /** 正常投料后，剩余最老棉花到期须真实移出背包。 */ () =>
+      game.state.carryDecay.lostProducts.cotton === 1,
+    '编译后应实际消失一件货物',
   );
 
-  assert.equal(game.state.money, 24);
-  assert.equal(game.state.player.inventory.length, 2);
+  assert.equal(game.state.money, 25);
+  assert.equal(game.state.player.inventory.length, 1);
 
   assert.equal(
     events.filter(
@@ -153,8 +154,8 @@ test('Creator loose ES5实际记录钱物年龄、交付FIFO及库存闪烁索�
   assert.equal(game.state.money + game.state.carryDecay.lostMoney, 25);
 });
 
-/** 工资和收币会在同一编译门面里逐次改变Map，读档不能把剩余旧币的年龄全部重置。 */
-test('Creator loose ES5真实工资FIFO、部分余额与警告读档不失效', () => {
+/** 工资及收币继续走正式钱包，编译与读档均不再为剩余金币建立衰减年龄。 */
+test('Creator loose ES5工资支付及读档后金币不参与衰减', () => {
   const fatigue = { cyclesPerPayment: 5, wage: 20, payDwell: 0.05, payInterval: 0.05 };
   const { game, definition } = fixture(fatigue);
 
@@ -192,24 +193,13 @@ test('Creator loose ES5真实工资FIFO、部分余额与警告读档不失效',
 
   until(
     loaded,
-    /** 恢复后的旧本金仍在五秒进入警告，新币继续保留自己的年龄。 */ () => loaded.state.time >= 5,
-    '旧币按原时间警告',
+    /** 越过短诊断衰减边界，钱包依旧只保留真实工资支出。 */ () => loaded.state.time >= 10,
+    '剩余金币长期保留',
   );
 
-  assert.equal(loaded.carryDecaySystem.warning.cash, 5);
-
-  until(
-    loaded,
-    /** 首次丢掉旧币后，新币金额不能一起被错误删除。 */ () =>
-      loaded.state.carryDecay.lostMoney === 1,
-    '旧币仍应掉落',
-  );
-
-  assert.equal(loaded.state.money, 14);
-  assert.equal(loaded.carryDecaySystem.warning.cash, 4);
-
-  assert.equal(
-    loaded.state.money + loaded.state.stats.workerWages + loaded.state.carryDecay.lostMoney,
-    35,
-  );
+  assert.equal(loaded.carryDecaySystem.warning.cash, 0);
+  assert.equal(loaded.state.money, 15);
+  assert.equal(loaded.state.carryDecay.lostMoney, 0);
+  assert.equal(loaded.state.carryDecay.lots.length, 0);
+  assert.equal(loaded.state.money + loaded.state.stats.workerWages, 35);
 });

@@ -14,7 +14,11 @@ for role in ["player", "customer", "worker1", "worker2", "worker3", "worker4"]:
     }
     for t, f in zip(out["topology"], d["clips"]["Idle_Happy"]["frames"][0]):
         t["normals"] = f["normals"]
-    for name in ["Idle_Happy", "Run", "Idle_Happy_Carry", "Run_Carry", "Work_Cashier"]:
+    names = ["Idle_Happy", "Run", "Idle_Happy_Carry", "Run_Carry", "Work_Cashier"]
+    # 员工罢工复用原骨骼坐姿，不给玩家和顾客增加无关片段。
+    if role.startswith("worker"):
+        names.append("Sit_Caught")
+    for name in names:
         c = d["clips"][name]
         nf = len(c["frames"])
         ix = sorted(set(min(nf - 1, round(i * 1.5)) for i in range(int(c["duration"] * 20) + 1)))

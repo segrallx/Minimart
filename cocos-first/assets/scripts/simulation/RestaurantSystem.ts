@@ -35,6 +35,8 @@ export interface RestaurantDefinition {
   eatSeconds?: number;
   cleanSeconds?: number;
   waitSeconds?: number;
+  /** 入座后的等餐耐心独立计时，不沿用入口等位已耗掉的时间。 */
+  mealWaitSeconds?: number;
   spawnSeconds?: number;
   maxCustomers?: number;
   mealPrice?: number;
@@ -78,6 +80,7 @@ export function validateRestaurantDefinition(definition: RestaurantDefinition): 
     'eatSeconds',
     'cleanSeconds',
     'waitSeconds',
+    'mealWaitSeconds',
     'spawnSeconds',
   ] as const) {
     const value = definition[key];
@@ -619,11 +622,41 @@ export class RestaurantSystem {
           customer.phase = 'restaurant-food';
           customer.seatedAt = this.game.state.time;
           saved.phase = 'waiting';
+          saved.timer = 0;
 
           // 入座后朝向真实桌中心，服务站位只负责送餐，不能把顾客转向走廊。
           const center = this.game.station(table.stationId) || table.servicePoint;
 
           customer.yaw = Math.atan2(center.x - customer.x, center.z - customer.z);
+        }
+      } else if (customer.phase === 'restaurant-food') {
+        saved.timer += dt;
+
+        if (saved.timer + 1e-8 >= (definition.mealWaitSeconds ?? 30)) {
+          saved.phase = 'clean';
+          saved.customerId = null;
+          saved.timer = 0;
+          saved.cleanerId = null;
+          customer.phase = 'restaurant-exit';
+          customer.angry = true;
+          customer.path = [];
+          customer.target = null;
+          state.angryLeft++;
+
+          for (const worker of this.game.state.workers) {
+            if (worker.restaurantTask?.tableId !== table.id) continue;
+
+            // 释放失效订单的路程预约；已经端起的真实餐盘留给下一位顾客。
+            worker.restaurantTask = null;
+            worker.path = [];
+            worker.target = null;
+          }
+
+          this.game._emit('restaurant-angry', '等餐太久，顾客生气离开', {
+            customerId: customer.id,
+            tableId: table.id,
+            reason: 'meal-timeout',
+          });
         }
       } else if (customer.phase === 'restaurant-eat') {
         saved.timer += dt;

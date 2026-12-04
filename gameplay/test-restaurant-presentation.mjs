@@ -74,6 +74,10 @@ test('餐馆五处操作提示读取保存后的独立作者点并只有入口�
       egg: { x: -41.5, y: 0, z: 12 },
     },
     restaurantInputSlots: { tomato: [{ x: 500, z: 500 }] },
+    inputs: { tomato: 7, egg: 4 },
+    recipe: { tomato: 4, egg: 4 },
+    inputCapacity: 12,
+    stock: 2,
     outputPoint: { x: -48, y: 0, z: 7 },
     staffPoint: { x: -48, y: 0, z: 16 },
   };
@@ -105,7 +109,7 @@ test('餐馆五处操作提示读取保存后的独立作者点并只有入口�
       /** 五个短牌各自说明真实用途，不把成品取餐当成原料库存。 */
       (hint) => hint.text,
     ),
-    ['交番茄', '交鸡蛋', '领取大餐', '加工大餐', '入口领金币'],
+    ['交番茄 7/12 · 每餐4', '交鸡蛋 4/12 · 每餐4', '领取大餐 · 2份', '加工大餐', '入口领金币'],
   );
 
   assert.deepEqual(
@@ -148,14 +152,14 @@ test('未保存的餐馆交货点不会伪装成共用工作点提示', () => {
   assert(
     !hints.some(
       /** 鸡蛋交货框未保存时，不借番茄或加工站位冒充。 */
-      (hint) => hint.text === '交鸡蛋',
+      (hint) => hint.id === 'restaurant-egg-input',
     ),
   );
 
   assert.equal(
     hints.filter(
       /** 取餐和加工仍能分别来自已经保存的设施业务点。 */
-      (hint) => ['领取大餐', '加工大餐'].includes(hint.text),
+      (hint) => ['restaurant-meal-output', 'restaurant-cook'].includes(hint.id),
     ).length,
     2,
   );

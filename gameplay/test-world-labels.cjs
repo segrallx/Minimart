@@ -801,9 +801,15 @@ m.worldUiAnchors.inputs['video-kitchen'] = { tomato: { x: 500, y: 500, z: 500 } 
 m.lateUpdate();
 const restaurantInput = m.labelNodes.get('interaction-cue:restaurant-tomato-input');
 
-assert.equal(restaurantInput.text.nodeValue, '交番茄');
-assert.equal(m.labelNodes.get('interaction-cue:restaurant-egg-input').text.nodeValue, '交鸡蛋');
-assert.equal(m.labelNodes.get('interaction-cue:restaurant-meal-output').text.nodeValue, '领取大餐');
+assert.equal(restaurantInput.text.nodeValue, '交番茄 5/12 · 每餐1');
+assert.equal(
+  m.labelNodes.get('interaction-cue:restaurant-egg-input').text.nodeValue,
+  '交鸡蛋 2/12 · 每餐1',
+);
+assert.equal(
+  m.labelNodes.get('interaction-cue:restaurant-meal-output').text.nodeValue,
+  '领取大餐 · 0份',
+);
 assert.equal(m.labelNodes.get('interaction-cue:restaurant-cook').text.nodeValue, '加工大餐');
 assert.equal(m.labelNodes.get('interaction-cue:restaurant-cash').text.nodeValue, '入口领金币');
 assert(!m.labelNodes.has('input:video-kitchen:tomato'));

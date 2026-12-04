@@ -126,9 +126,29 @@ export function restaurantInteractionHints(
   };
 
   if (kitchen) {
-    add('restaurant-tomato-input', kitchen.restaurantInputPoints?.tomato, 'tomato', '交番茄');
-    add('restaurant-egg-input', kitchen.restaurantInputPoints?.egg, 'egg', '交鸡蛋');
-    add('restaurant-meal-output', kitchen.outputPoint, 'meal', '领取大餐');
+    for (const [product, name] of [
+      ['tomato', '番茄'],
+      ['egg', '鸡蛋'],
+    ]) {
+      const count = kitchen.inputs?.[product] || 0;
+      const capacity = kitchen.inputCapacity || 12;
+      const required = kitchen.recipe?.[product] || 0;
+
+      add(
+        `restaurant-${product}-input`,
+        kitchen.restaurantInputPoints?.[product],
+        product,
+        `交${name} ${count}/${capacity} · 每餐${required}`,
+      );
+    }
+
+    add(
+      'restaurant-meal-output',
+      kitchen.outputPoint,
+      'meal',
+      `领取大餐 · ${kitchen.stock || 0}份`,
+    );
+
     add('restaurant-cook', kitchen.staffPoint || kitchen.usePoint, 'meal', '加工大餐');
   }
 

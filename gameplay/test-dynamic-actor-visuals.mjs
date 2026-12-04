@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { Game } from './Game.ts';
 import {
   decayBlinkVisible,
   dynamicActorHints,
-  walletWarningIndices,
 } from '../cocos-first/assets/scripts/DynamicActorPresentation.ts';
 import { VIDEO_DATASET_ROOT } from '../cocos-first/assets/scripts/VideoPresentation.ts';
 
@@ -16,7 +17,7 @@ const { CarryDecayRenderer } = loadModule('rendering/CarryDecayRenderer.ts');
 const { PuffRenderer } = loadModule('rendering/PuffRenderer.ts');
 
 /** 使用实际角色渲染器与节点父链，动画空拓扑只排除本测试无关的GPU采样。 */
-function fixture() {
+function fixture({ nativeRole } = {}) {
   const root = new Node('临时视觉测试世界');
 
   const assets = {
@@ -32,6 +33,20 @@ function fixture() {
       return { color };
     },
   };
+
+  if (nativeRole) {
+    const data = JSON.parse(
+      readFileSync(
+        new URL(
+          `../cocos-first/assets/resources/mm/characters/${nativeRole}-play.json`,
+          import.meta.url,
+        ),
+      ),
+    );
+
+    // 保留真实骨骼烘焙坐标；空渲染拓扑仅排除本测试无关的GPU上传。
+    assets.characterData[nativeRole] = { ...data, topology: [], bounds: [] };
+  }
 
   const factory = {
     /** 创建原产品根节点，实际槽位计算仍由ActorRenderer负责。 */
@@ -53,7 +68,17 @@ function fixture() {
     player: { x: 0, y: 0, z: 0, yaw: 0, inventory: ['cotton', 'cloth', 'cotton'] },
     customers: [],
     workers: [
-      { id: 'worker-test', jobId: 'shelf', role: 'shelf', x: 3, y: 0, z: 0, yaw: 0, inventory: [] },
+      {
+        id: 'worker-test',
+        jobId: 'shelf',
+        role: 'shelf',
+        visualRole: nativeRole || 'worker1',
+        x: 3,
+        y: 0,
+        z: 0,
+        yaw: 0,
+        inventory: [],
+      },
     ],
     thieves: [],
   };
@@ -63,10 +88,10 @@ function fixture() {
   return { assets, factory, space, actors, state };
 }
 
-/** 预警只对已到年龄的绝对库存槽和金额片段生效，新加入的物料和币片保持可见。 */
-test('过期预警只闪对应背负槽和旧币，不闪角色或新货', () => {
+/** 预警只对已到年龄的货物槽生效，角色、新货与全部钱包金币保持可见。 */
+test('过期预警只闪对应货物槽，角色、新货与金币均保持可见', () => {
   const { actors, state } = fixture();
-  const warning = { cash: 2, products: { cotton: 1 }, itemIndices: [0] };
+  const warning = { cash: 0, products: { cotton: 1 }, itemIndices: [0] };
 
   state.time = 0.2;
   actors.sync(state, 0, warning);
@@ -77,22 +102,124 @@ test('过期预警只闪对应背负槽和旧币，不闪角色或新货', () =>
   assert.equal(player.carry.children[0].active, false);
   assert.equal(player.carry.children[1].active, true);
   assert.equal(player.carry.children[2].active, true);
-  assert.equal(player.walletCoins.children[0].active, false);
-  assert.equal(player.walletCoins.children[1].active, false);
+  assert.equal(player.walletCoins.children[0].active, true);
+  assert.equal(player.walletCoins.children[1].active, true);
   assert.equal(player.walletCoins.children[2].active, true);
   state.time = 0.4;
   actors.sync(state, 0, warning);
   assert.equal(player.carry.children[0].active, true);
-  assert.deepEqual([...walletWarningIndices([3, 2, 2], 4)], [0, 1]);
   actors.sync(state, 0);
   assert(player.walletCoins.children.every(/** 无预警时恢复所有原背币。 */ (node) => node.active));
   state.workers[0].fatigue = { resting: true };
   state.workers[0].working = true;
   state.workers[0].mowing = { yaw: 1 };
   actors.sync(state, 0);
-  assert.equal(actors.actors.get('worker-test').action, 'Idle_Happy');
+  assert.equal(actors.actors.get('worker-test').action, 'Sit_Caught');
   assert.equal(state.workers[0].working, true, '停工作画面不能改写模拟状态');
   assert.equal(state.workers[0].mowing.yaw, 1);
+});
+
+/** 四套员工真实原生坐姿降下躯干并前伸双腿，保持模型比例、导航根和共享片段不变。 */
+test('四套员工均使用原生坐地骨骼片段，部分工资及飞币中保持，读档恢复后到账起身', () => {
+  for (const nativeRole of ['worker1', 'worker2', 'worker3', 'worker4']) {
+    const f = fixture({ nativeRole });
+    const data = f.assets.characterData[nativeRole];
+    const immutableClips = JSON.stringify(data.clips);
+
+    const game = new Game({
+      config: { maxCustomers: 0 },
+      levelDefinition: { workerFatigue: {}, carryDecay: false, thief: false },
+    });
+
+    game.state.workers = [f.state.workers[0]];
+    let worker = game.state.workers[0];
+
+    /** 渲染直接读取实际工资系统员工快照，不把动画完成当作付清交易。 */
+    const render = (simulation) => {
+      worker = simulation.state.workers[0];
+
+      f.actors.syncActor(
+        { ...worker, role: 'worker', jobRole: worker.role },
+        simulation.state.time,
+        0.25,
+      );
+
+      return f.actors.actors.get(worker.id);
+    };
+
+    /** 仅推进正式工资模块；付薪、抵达和复工全部使用同一真实模拟时钟。 */
+    const tick = (simulation) => {
+      simulation.state.time += 0.05;
+      simulation.workerFatigueSystem.update(0.05);
+    };
+
+    /** 身体与帽子都纳入高度，防止只换上半身或整体压缩冒充坐姿。 */
+    const top = (positions) =>
+      Math.max(
+        ...positions.flatMap(
+          /** 逐个原网格提取纵坐标，验证实际采样得到的骨骼形变。 */ (part) =>
+            Array.from(part).filter(
+              /** 每三分量中的第二项为高度。 */ (_, index) => index % 3 === 1,
+            ),
+        ),
+      );
+
+    const standing = top(render(game).pose.positions);
+
+    for (let cycle = 0; cycle < 5; cycle++) game.workerFatigueSystem.recordCycle(worker);
+
+    let actor = render(game);
+
+    assert.equal(actor.action, 'Sit_Caught');
+    assert(top(actor.pose.positions) < standing - 0.8, '真实坐姿必须明显降低头部和躯干');
+    assert.deepEqual([actor.node.scale.x, actor.node.scale.y, actor.node.scale.z], [1, 1, 1]);
+
+    assert.deepEqual(
+      [actor.node.position.x, actor.node.position.y, actor.node.position.z],
+      [3, 0, 0],
+    );
+
+    assert.equal(worker.moving, false);
+    assert.equal(worker.working, false);
+    Object.assign(game.state.player, { x: worker.x, y: worker.y, z: worker.z });
+    game.state.money = 20;
+
+    for (let frame = 0; frame < 100 && worker.fatigue.paid < 10; frame++) tick(game);
+
+    assert.equal(worker.fatigue.paid, 10);
+    assert.equal(render(game).action, 'Sit_Caught');
+
+    const restored = new Game({
+      config: { maxCustomers: 0 },
+      levelDefinition: { workerFatigue: {}, carryDecay: false, thief: false },
+    });
+
+    assert(restored.load(game.serialize()));
+    assert.equal(render(restored).action, 'Sit_Caught', '部分付款读档继续坐着，不先播站立');
+
+    for (let frame = 0; frame < 100 && worker.fatigue.paid < 20; frame++) tick(restored);
+
+    assert.equal(worker.fatigue.paid, 20);
+    assert(worker.fatigue.arrived < 20);
+    assert.equal(worker.fatigue.resting, true);
+    assert.equal(render(restored).action, 'Sit_Caught', '二十枚已扣、末币在途时仍坐着');
+
+    for (let frame = 0; frame < 20 && worker.fatigue.resting; frame++) tick(restored);
+
+    actor = render(restored);
+    assert.equal(worker.fatigue.arrived, 20);
+    assert.equal(worker.fatigue.resting, false);
+    assert.equal(actor.action, 'Idle_Happy');
+    assert(top(actor.pose.positions) > standing - 0.2);
+    assert.equal(restored.state.money, 0);
+    assert.equal(restored.state.stats.workerWages, 20);
+
+    assert.equal(
+      JSON.stringify(data.clips),
+      immutableClips,
+      '所有员工共用的原生片段不得被渲染改写',
+    );
+  }
 });
 
 /** 正在休息的员工保留金币头标，精确台词遵循模拟截止时间；普通员工不加新标牌。 */
@@ -170,38 +297,30 @@ test('逐枚工资金币飞向员工身体，按到账时长及存档支付ID去
   restored.destroy();
 });
 
-/** 过期掉落从旧槽开始，落地短暂停留后移除副本，金额与库存保持模拟值。 */
-test('过期货币与货物副本落地后消失且不会返还库存', () => {
+/** 过期货物直接从背负消失；兼容入口不得为新旧事件创建地面副本。 */
+test('到期货物与旧现金事件均不生成掉落实体', () => {
   const f = fixture();
   const renderer = new CarryDecayRenderer(f.assets, f.space, f.factory, f.actors);
-
-  const event = {
-    type: 'carry-decay-drop',
-    time: 0,
-    dropId: 'drop1',
-    product: 'cotton',
-    sourceIndex: 0,
-    from: { ...f.state.player, id: 'player' },
-    groundPoint: { x: 1, y: 0, z: 1 },
-    lifetime: 1.2,
-  };
-
   const before = JSON.stringify(f.state);
+  const childrenBefore = f.space.root.children.length;
 
-  renderer.feedback(event);
-  renderer.feedback(event);
-  assert.equal(renderer.effects.length, 1);
+  for (const product of ['cotton', 'cash']) {
+    renderer.feedback({
+      type: 'carry-decay-drop',
+      dropId: 'drop-' + product,
+      product,
+      sourceIndex: 0,
+      from: { ...f.state.player },
+      groundPoint: { x: 1, y: 0, z: 1 },
+      lifetime: 1.2,
+    });
+  }
+
   renderer.sync({ time: 0.5 });
-  assert.equal(renderer.effects[0].phase, 'ground');
-  assert(Math.abs(renderer.effects[0].node.position.y - 0.4) < 1e-9);
-  renderer.sync({ time: 1 });
-  assert.equal(renderer.effects[0].phase, 'vanish');
-  renderer.sync({ time: 1.2 });
   assert.equal(renderer.effects.length, 0);
-  renderer.feedback({ ...event, time: 1.2, dropId: 'drop2', product: 'cash', sourceIndex: 19 });
-  assert.equal(renderer.effects[0].node.name, '过期掉落 drop2 · cash');
+  assert.equal(f.space.root.children.length, childrenBefore);
+  renderer.sync({ time: 0 });
   renderer.destroy();
-  assert.equal(renderer.effects.length, 0);
   assert.equal(JSON.stringify(f.state), before);
 });
 

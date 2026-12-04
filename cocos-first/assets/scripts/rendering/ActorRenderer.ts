@@ -145,7 +145,7 @@ export class ActorRenderer {
 
   /** 创建或更新单个角色的姿态、朝向、脚步特效、配饰及持物，不改模拟库存。 */
   syncActor(e: any, time: number, dt: number, warning?: CarryWarning) {
-    // 休息时停下工作与镰刀动作，复制表现快照以免改写模拟员工状态。
+    // 休息时停下工作与镰刀，由共享动作选择原生坐姿；复制快照不改模拟及真实付款状态。
     if (e.fatigue?.resting) e = { ...e, working: false, mowing: null };
 
     const id = String(e.id);

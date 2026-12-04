@@ -1,14 +1,15 @@
-import type { Point, SimulationContext } from './SimulationTypes.ts';
+import type { SimulationContext } from './SimulationTypes.ts';
 
-/** 背负寿命按模拟时间计算，物品与金币共用先闪烁、再间歇掉落的配置。 */
+/** 货物背负寿命按模拟时间计算，金币不参与闪烁和超时损失。 */
 export interface CarryDecayDefinition {
   holdSeconds: number;
   warningSeconds: number;
   dropInterval: number;
+  /** 兼容旧作者配置和存档；货物现已直接消失，不再使用落地表现寿命。 */
   dropLifetime: number;
 }
 
-/** 同一时刻收到的同类物品可成批保存，避免大额钱包为每枚金币建立存档对象。 */
+/** 同一时刻收到的同类货物成批保存，不为钱包金币建立年龄记录。 */
 export interface CarryDecayLot {
   id: number;
   product: string;
@@ -16,7 +17,7 @@ export interface CarryDecayLot {
   receivedAt: number;
 }
 
-/** 钱包与背包仍是数量真值；此状态只保存年龄、掉落节流和不可逆损失账目。 */
+/** 背包仍是数量真值；保存货物年龄和损失，旧金币损失账目只为兼容保留。 */
 export interface CarryDecayState {
   version: 1;
   nextId: number;
@@ -26,7 +27,7 @@ export interface CarryDecayState {
   lostProducts: Record<string, number>;
 }
 
-/** 表现层按商品与背包索引闪烁，金币数量独立于材料背包和员工工资。 */
+/** 表现层按商品与背包索引闪烁；cash兼容既有调用且始终为零。 */
 export interface CarryDecayWarning {
   cash: number;
   products: Record<string, number>;
@@ -57,7 +58,7 @@ function nonnegativeInteger(value: unknown): number {
   return Number.isSafeInteger(value) && Number(value) >= 0 ? Number(value) : 0;
 }
 
-/** 跟踪真实玩家背负的独立批次年龄，到期只扣除实际存在的一份物品或一枚金币。 */
+/** 跟踪玩家货物的独立批次年龄，到期只扣一件货物，钱包金币永不参与。 */
 export class CarryDecaySystem {
   readonly game: SimulationContext;
   private normalizedState: CarryDecayState | undefined;
@@ -111,11 +112,12 @@ export class CarryDecaySystem {
 
     state.lots = state.lots
       .filter(
-        /** 缺失商品或非正计数不能作为真实货物；对账会为缺少的真货补建新年龄。 */
+        /** 旧现金批次和无效记录不再计时；删除年龄记录不会退款或改变钱包。 */
         (lot) =>
           lot &&
           typeof lot.product === 'string' &&
           lot.product.length > 0 &&
+          lot.product !== 'cash' &&
           Number.isSafeInteger(lot.count) &&
           lot.count > 0,
       )
@@ -157,7 +159,7 @@ export class CarryDecaySystem {
     this.reconcile();
   }
 
-  /** 按真实背包和钱包对齐批次数量，正常交付或支付优先移除同商品最老的计时单位。 */
+  /** 只按真实货物对齐批次数量，正常交付优先移除同商品最老的计时单位。 */
   reconcile(): void {
     const state = this.state;
 
@@ -166,10 +168,15 @@ export class CarryDecaySystem {
     const actual = new Map<string, number>();
     const player = this.game.state.player;
 
-    for (const product of player.inventory || [])
-      actual.set(product, (actual.get(product) || 0) + 1);
+    for (const product of player.inventory || []) {
+      if (product !== 'cash') actual.set(product, (actual.get(product) || 0) + 1);
+    }
 
-    actual.set('cash', Math.max(0, Math.floor(this.game.state.money || 0)));
+    state.lots = state.lots.filter(
+      /** 即使运行中接入旧快照，也只删除现金年龄，不动历史损失及真实钱包。 */
+      (lot) => lot.product !== 'cash',
+    );
+
     const tracked = new Map<string, number>();
 
     for (const lot of state.lots)
@@ -228,8 +235,7 @@ export class CarryDecaySystem {
     for (const lot of state.lots) {
       if (this.game.state.time - lot.receivedAt + 1e-8 < definition.holdSeconds) continue;
 
-      if (lot.product === 'cash') result.cash += lot.count;
-      else result.products[lot.product] = (result.products[lot.product] || 0) + lot.count;
+      result.products[lot.product] = (result.products[lot.product] || 0) + lot.count;
     }
 
     const remaining = { ...result.products };
@@ -270,60 +276,35 @@ export class CarryDecaySystem {
     this.drop(state, lot);
   }
 
-  /** 原子扣背负、记损失，再通知表现复制旧背负网格；地面实物没有可拾取库存。 */
+  /** 原子扣除到期货物并记损失，通知界面移除背负，不生成地面实体或可拾回库存。 */
   private drop(state: CarryDecayState, lot: CarryDecayLot): void {
     const player = this.game.state.player;
     const product = lot.product;
+    const sourceIndex = product === 'cash' ? -1 : player.inventory.indexOf(product);
 
-    const sourceIndex =
-      product === 'cash'
-        ? Math.max(0, this.game.state.money - 1)
-        : player.inventory.indexOf(product);
-
-    if (sourceIndex < 0 || (product === 'cash' && this.game.state.money < 1)) {
+    if (sourceIndex < 0) {
       this.reconcile();
 
       return;
     }
 
-    if (product === 'cash') {
-      this.game.state.money--;
-      state.lostMoney++;
-    } else {
-      player.inventory.splice(sourceIndex, 1);
-      state.lostProducts[product] = (state.lostProducts[product] || 0) + 1;
-    }
-
+    player.inventory.splice(sourceIndex, 1);
+    state.lostProducts[product] = (state.lostProducts[product] || 0) + 1;
     lot.count--;
 
     state.lots = state.lots.filter(
-      /** 已掉尽的批次立即释放，读档不会再次扣同一份实物。 */ (entry) => entry.count,
+      /** 已消失的批次立即释放，读档不会再次扣同一件货物。 */ (entry) => entry.count,
     );
 
     state.lastDropAt = this.game.state.time;
-    const dropId = state.nextId++;
-    const direction = dropId % 2 ? 1 : -1;
-    const yaw = player.yaw || 0;
 
-    let point: Point = {
-      x: player.x + Math.cos(yaw) * 0.65 * direction,
-      z: player.z - Math.sin(yaw) * 0.65 * direction,
-    };
-
-    if (this.game.isWalkable && !this.game.isWalkable(point.x, point.z))
-      point = { x: player.x, z: player.z };
-
-    point.y = this.game.groundSurfaces?.heightAt(point) ?? player.y ?? 0;
-
-    this.game._emit('carry-decay-drop', product === 'cash' ? '背负金币掉落' : '背负物品掉落', {
-      dropId: 'carry-drop-' + dropId,
+    this.game._emit('carry-decay-drop', '背负物品消失', {
+      dropId: 'carry-drop-' + state.nextId++,
       product,
       amount: 1,
       sourceIndex,
       age: this.game.state.time - lot.receivedAt,
-      lifetime: this.definition!.dropLifetime,
-      from: { id: player.id, x: player.x, y: player.y || 0, z: player.z, yaw },
-      groundPoint: point,
+      immediateDisappear: true,
     });
   }
 }

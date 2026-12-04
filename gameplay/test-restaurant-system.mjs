@@ -246,6 +246,98 @@ function stand(game, point) {
   game.teleport(point.x, point.z);
 }
 
+/** 入座等待独立计时，未收到餐盘时应在三十秒后腾出干净桌且不产生餐费。 */
+test('入座等餐超时生气离开并释放未用餐桌', () => {
+  const { game, events, definition } = fixture({ tableCount: 1, maxCustomers: 1 });
+
+  definition.restaurant.mealWaitSeconds = 30;
+
+  until(
+    game,
+    /** 只有真实到座后才开始本次耐心验收，走路与入口等待不计入。 */
+    () =>
+      game.state.customers.some(
+        /** 取正式系统生成并实际入座的第一位顾客。 */
+        (customer) => customer.phase === 'restaurant-food',
+      ),
+  );
+
+  const customer = game.state.customers.find(
+    /** 保存该顾客的引用，之后离场也能核对其未付费。 */
+    (entry) => entry.phase === 'restaurant-food',
+  );
+
+  definition.restaurant.maxCustomers = 0;
+  tick(game, 29);
+  assert.equal(customer.phase, 'restaurant-food');
+  assert.equal(game.state.restaurant.tables[0].phase, 'waiting');
+  tick(game, 1.1);
+  assert.equal(customer.phase, 'restaurant-exit');
+  assert.equal(customer.angry, true);
+  assert.equal(game.state.restaurant.tables[0].phase, 'clean');
+  assert.equal(game.state.restaurant.tables[0].customerId, null);
+  assert.equal(game.state.restaurant.served, 0);
+  assert.equal(game.state.checkoutRevenue, 0);
+  assert.equal(game.state.cashPickups.length, 0);
+
+  assert(
+    events.some(
+      /** 明确区分入座没上餐与门口没座位的生气原因。 */
+      (event) => event.type === 'restaurant-angry' && event.reason === 'meal-timeout',
+    ),
+  );
+});
+
+/** 桌钟随存档保留，临近超时读档不能重新获得完整等待时间。 */
+test('等餐耐心读档续计并清理服务员失效预约但保留餐盘', () => {
+  const { game, definition } = fixture({ tableCount: 1, maxCustomers: 1 });
+
+  until(
+    game,
+    /** 到桌后再截取剩余耐心，避免把寻路计时误当等待计时。 */
+    () =>
+      game.state.customers.some(
+        /** 本夹具只允许一个顾客进入，故其等餐身份唯一。 */
+        (customer) => customer.phase === 'restaurant-food',
+      ),
+  );
+
+  definition.restaurant.maxCustomers = 0;
+  tick(game, 28);
+  const loaded = new Game({ levelDefinition: definition });
+
+  assert(loaded.load(game.serialize()));
+  const table = loaded.state.restaurant.tables[0];
+
+  const customer = loaded.state.customers.find(
+    /** 使用存档里的稳定顾客标识恢复关联，不构造替代顾客。 */
+    (entry) => entry.id === table.customerId,
+  );
+
+  // 仅此边界夹具构造途中预约，验证超时不会吞掉员工已经携带的实物。
+  const worker = {
+    id: 'fixture-delayed-waiter',
+    role: 'waiter',
+    inventory: ['meal'],
+    restaurantTask: { kind: 'serve', tableId: table.id },
+    path: [{ x: 40, z: 40 }],
+    target: { x: 40, z: 40 },
+    x: 80,
+    z: 70,
+    yaw: 0,
+  };
+
+  loaded.state.workers.push(worker);
+  tick(loaded, 1);
+  assert.equal(customer.phase, 'restaurant-food');
+  tick(loaded, 1.1);
+  assert.equal(customer.phase, 'restaurant-exit');
+  assert.equal(worker.restaurantTask, null);
+  assert.deepEqual(worker.inventory, ['meal']);
+  assert.equal(table.phase, 'clean');
+  assert.equal(loaded.state.restaurant.served, 0);
+});
+
 /** 使用有限双原料库存制作指定份数，每份必须经真实厨位加工完成。 */
 function cook(game, count) {
   const kitchen = game.station('fixture-kitchen');
@@ -806,7 +898,14 @@ test('餐桌作者位置变化后读档重排现金到新槽，金额和服务�
 test('餐馆拒绝零值与非有限时长，以及重复桌号或桌设施号', () => {
   const { definition } = fixture({ maxCustomers: 0 });
 
-  for (const key of ['cookSeconds', 'eatSeconds', 'cleanSeconds', 'waitSeconds', 'spawnSeconds']) {
+  for (const key of [
+    'cookSeconds',
+    'eatSeconds',
+    'cleanSeconds',
+    'waitSeconds',
+    'mealWaitSeconds',
+    'spawnSeconds',
+  ]) {
     for (const value of [0, -1, NaN, Infinity]) {
       const invalid = structuredClone(definition.restaurant);
 
@@ -839,6 +938,7 @@ test('一桌三等位满员停生客，脏桌只保留三位等位且清桌后�
   const events = [];
 
   definition.restaurant.waitSeconds = 9999;
+  definition.restaurant.mealWaitSeconds = 9999;
 
   const game = new Game({
     levelDefinition: definition,

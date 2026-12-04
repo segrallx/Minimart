@@ -448,6 +448,7 @@ export function appendRestaurantDefinition(definition) {
     eatSeconds: 8,
     cleanSeconds: 2,
     waitSeconds: 20,
+    mealWaitSeconds: 30,
     spawnSeconds: 5,
     maxCustomers: 7,
     mealPrice: 20,
