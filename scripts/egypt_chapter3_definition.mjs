@@ -65,17 +65,21 @@ export function appendClinicDefinition(definition) {
       return {
         id,
         stationId: id,
+        cashStationId: id,
         stageId: 'build-' + id,
         bedPoint: { x, y: 2.35, z },
         bedYaw: 0,
         servicePoint: { x: x + 5.5, y: 0, z },
-        cleanPoint: { x: x + 5.5, y: 0, z },
+        cleanPoint: { x: x + 5.5, y: 0, z: z + (index < 3 ? -6 : 6) },
         doorPoint: { x, y: 0, z: index < 3 ? -75 : -87 },
+        doorCashPoint: { x: x - 1.7, y: 0, z: index < 3 ? -77.5 : -84.5 },
+        serviceArea: area(id + '-service', { x: x + 5.5, z }).corners,
+        cleanArea: area(id + '-clean', { x: x + 5.5, z: z + (index < 3 ? -6 : 6) }).corners,
       };
     },
   );
 
-  const cashPoint = { x: -66, y: 1.9, z: -63 };
+  const cashPoint = { x: -58, y: 2.1, z: -80 };
 
   const clinic = {
     requiresStage: 'clinic-expansion',
@@ -84,12 +88,13 @@ export function appendClinicDefinition(definition) {
     spawnPoint: { x: -83, y: 0, z: -76 },
     exitPoint: { x: -83, y: 0, z: -81 },
     waitingPoints: [
-      { x: -69, y: 0, z: -74 },
-      { x: -69, y: 0, z: -79 },
-      { x: -64, y: 0, z: -79 },
+      { x: -64, y: 0, z: -74 },
+      { x: -69, y: 0, z: -72 },
+      { x: -74, y: 0, z: -70 },
     ],
-    receptionPoint: { x: -60, y: 0, z: -62 },
-    paymentPoint: { x: -60, y: 0, z: -67 },
+    receptionPoint: { x: -52, y: 0, z: -74 },
+    receptionArea: area('reception', { x: -52, z: -74 }).corners,
+    paymentPoint: { x: -52, y: 0, z: -80 },
     depositPoint: { x: -73, y: 0, z: -63 },
     paymentWaitingPoints: [
       { x: -73, y: 0, z: -63 },
@@ -105,6 +110,8 @@ export function appendClinicDefinition(definition) {
     receptionJobId: 'clinic-receptionist',
     nurseJobId: 'clinic-nurse',
     housekeeperJobId: 'clinic-housekeeper',
+    nurseIdlePoint: { x: -46, y: 0, z: -65 },
+    housekeeperIdlePoint: { x: -46, y: 0, z: -97 },
     treatmentSeconds: 4,
     cleanSeconds: 2,
     receptionSeconds: 2,
@@ -121,14 +128,14 @@ export function appendClinicDefinition(definition) {
 
   const cash = station(
     'clinic-cash',
-    '医馆康复收费台',
-    { x: -66, z: -63 },
+    '医馆接诊台',
+    { x: -58, z: -77 },
     {
       kind: 'cashier',
-      width: 5,
-      depth: 4,
+      width: 4,
+      depth: 10,
       cashPoint,
-      cashApproachPoint: { x: -60, y: 0, z: -67 },
+      cashApproachPoint: { x: -52, y: 0, z: -87 },
       usePoint: clinic.paymentPoint,
       customerPoint: clinic.depositPoint,
       customerSlots: clinic.paymentWaitingPoints,
@@ -148,9 +155,7 @@ export function appendClinicDefinition(definition) {
           ],
         }),
       ),
-      navigationObstacles: [
-        { id: 'clinic-reception-body', x1: -68.5, x2: -63.5, z1: -65, z2: -61 },
-      ],
+      navigationObstacles: [{ id: 'clinic-reception-body', x1: -60, x2: -56, z1: -82, z2: -72 }],
     },
   );
 
@@ -160,6 +165,27 @@ export function appendClinicDefinition(definition) {
         width: 5.5,
         depth: 10,
         usePoint: room.servicePoint,
+        cashPoint: { ...room.doorCashPoint, y: 0.25 },
+        cashApproachPoint: {
+          x: room.doorPoint.x + 2,
+          y: 0,
+          z: room.doorCashPoint.z,
+        },
+        cashStackStep: { x: 0, y: 0.18, z: 0 },
+        cashOutputSlots: Array.from(
+          { length: 12 },
+          /** 康复现金真实放在本房门口，不再混入前厅或其它章节现金池。 */ (_, coinIndex) => ({
+            id: room.id + '-cash-' + coinIndex,
+            x: room.doorCashPoint.x - 0.8 + (coinIndex % 3) * 0.8,
+            y: 0.25 + Math.floor(coinIndex / 6) * 0.18,
+            z: room.doorCashPoint.z + (Math.floor(coinIndex / 3) % 2) * 0.65,
+            position: [
+              room.doorCashPoint.x - 0.8 + (coinIndex % 3) * 0.8,
+              0.25 + Math.floor(coinIndex / 6) * 0.18,
+              -room.doorCashPoint.z - (Math.floor(coinIndex / 3) % 2) * 0.65,
+            ],
+          }),
+        ),
         navigationObstacles: [
           {
             id: room.id + '-bed',
@@ -180,7 +206,7 @@ export function appendClinicDefinition(definition) {
       name: '第3章医馆区域',
       cost: 260,
       x: -55,
-      z: -34,
+      z: -29,
       stations: ['clinic-cash'],
       requires: ['build-video-coop-2', 'build-video-coop-3'],
     },
@@ -213,7 +239,12 @@ export function appendClinicDefinition(definition) {
         cost,
         x,
         z,
-        spawnPoint: { x: x + 4, y: 0, z },
+        spawnPoint:
+          id === 'clinic-receptionist'
+            ? clinic.receptionPoint
+            : id === 'clinic-nurse'
+              ? clinic.nurseIdlePoint
+              : clinic.housekeeperIdlePoint,
         requires: [requires],
         visualRole: id === 'clinic-nurse' ? 'worker2' : 'worker3',
         targetStations: rooms.map(
@@ -229,8 +260,10 @@ export function appendClinicDefinition(definition) {
     definition.interactionAreas[item.id] = {
       input: [],
       output: [],
-      service: [area(item.id + '-service', item.usePoint)],
-      cash: item.id === cash.id ? [area('cash', item.cashApproachPoint, 4, 4)] : [],
+      service: [
+        area(item.id + '-service', item.id === cash.id ? clinic.receptionPoint : item.usePoint),
+      ],
+      cash: item.id === cash.id ? [] : [area(item.id + '-cash', item.cashApproachPoint, 3, 3)],
       root: { x: item.x, y: 0, z: item.z },
       dataset,
     };

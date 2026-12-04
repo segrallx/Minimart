@@ -10,6 +10,7 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
   stopBeforeClinic: boolean;
   restaurantReady = false;
   completedRooms = new Set<string>();
+  observedGame: any = null;
 
   /** 试玩起点模式只在自然建齐餐厅并挣足首房费用后停止，医馆区域仍需玩家亲自付费。 */
   constructor(options: { stopBeforeClinic?: boolean } = {}) {
@@ -21,13 +22,20 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
   override observe(event: any): void {
     if (!event.type.startsWith('clinic-') && event.type !== 'coin-collected') return;
 
+    const patient = this.observedGame?.state.customers.find(
+      /** 在正式事件当帧读取真实患者位置，证明是在房门口实际放钱而非提前发币。 */
+      (entry: any) => entry.id === event.customerId,
+    );
+
     this.events.push({
       time: event.time,
       type: event.type,
       roomId: event.roomId,
       customerId: event.customerId,
       amount: event.amount,
+      cashSource: event.cashSource,
       operatorId: event.operatorId,
+      position: patient ? { x: patient.x, y: patient.y || 0, z: patient.z } : null,
     });
 
     if (event.type === 'clinic-entered-room') this.milestones.firstPatientInBed ??= event.time;
@@ -80,24 +88,37 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
     return null;
   }
 
-  /** 本章独立现金必须走到自己的领币范围，不在祭台或餐厅收款区隔空领取。 */
+  /** 每间房的疗养收入落在自己门口，玩家真实走近该房领币范围，不经过前台结算。 */
   private clinicCash(game: any): any {
-    const id = game.levelDefinition.clinic.cashStationId;
+    const ids = new Set(
+      game.levelDefinition.clinic.rooms.map(
+        /** 门口现金只认所属房间设施，不借用前台、祭台或餐厅现金台。 */
+        (room: any) => room.stationId,
+      ),
+    );
 
-    if (
-      !game.state.cashPickups.some(
-        /** 只将医馆账单生成的现金作为本趟领取目标。 */
-        (coin: any) => coin.cashierId === id,
+    const coin = game.state.cashPickups
+      .filter(
+        /** 只有已经实际放在医馆房门口的金币才生成领取任务。 */
+        (entry: any) => ids.has(entry.cashierId),
       )
-    )
-      return null;
+      .sort(
+        /** 多房同时离院时先走到最近的真实金币堆。 */
+        (a: any, b: any) =>
+          Math.hypot(a.x - game.state.player.x, a.z - game.state.player.z) -
+          Math.hypot(b.x - game.state.player.x, b.z - game.state.player.z),
+      )[0];
 
-    const station = game.station(id);
+    if (!coin) return null;
+
+    const station = game.station(coin.cashierId);
+
+    if (!station.cashApproachPoint) throw new Error('疗愈房缺少已保存的门口领币点：' + station.id);
 
     return {
       kind: 'clinic-cash',
-      station: id,
-      point: station.cashApproachPoint || station.usePoint,
+      station: station.id,
+      point: station.cashApproachPoint,
     };
   }
 
@@ -113,14 +134,41 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
       (entry: any) => entry.id === game.levelDefinition.clinic.requiresStage,
     );
 
-    const point = { x: pad.x + 10, z: pad.z + 7 };
+    const range = game.levelDefinition.simulation?.padRange ?? 4.5;
 
-    if (!this.reachable(game, point)) throw new Error('医馆解锁地贴旁缺少可达试玩等待位');
+    const payable = [...game.unlocks, ...game.jobs].filter(
+      /** 等待位不能误踩当前任何可付费建设或招聘地贴。 */
+      (entry: any) => entry.available && !entry.complete,
+    );
+
+    const point = [
+      { x: 10, z: -2 },
+      { x: -10, z: -2 },
+      { x: 12, z: 3 },
+      { x: -12, z: 3 },
+      { x: 10, z: 7 },
+      { x: 0, z: 10 },
+    ]
+      .map(
+        /** 候选随真实地贴移动，避免把鸡窝或墙体附近固定坐标当成安全点。 */
+        (offset) => ({ x: pad.x + offset.x, z: pad.z + offset.z }),
+      )
+      .find(
+        /** 既检查完整可达路径，也给所有当前投币范围保留额外净距。 */
+        (candidate) =>
+          this.reachable(game, candidate) &&
+          payable.every(
+            /** 招聘与建设采用相同真实付款半径，不能只绕过医馆入口本身。 */
+            (entry: any) => Math.hypot(candidate.x - entry.x, candidate.z - entry.z) > range + 1.5,
+          ),
+      );
+
+    if (!point) throw new Error('医馆解锁地贴旁缺少可达且不误投币的试玩等待位');
 
     return { kind: 'trial-ready', point };
   }
 
-  /** 先投资整区和各房，再按真实床况接诊、疗养、收费与清理，房间自动分配仍由正式系统负责。 */
+  /** 先投资整区和各房，再接诊、近身疗养、清理并领取门口金币，顾客自行放钱离院。 */
   override plan(game: any): any {
     const definition = game.levelDefinition.clinic;
     const state = game.state;
@@ -164,14 +212,6 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
 
       if (pad && pad.remaining <= state.money) return { kind: 'pad', key: pad.id, point: pad };
     }
-
-    const patient = state.customers.find(
-      /** 付款只处理医馆已离床患者，不让前两章客人进入本章收银任务。 */
-      (entry: any) => entry.clinic && entry.phase === 'clinic-pay',
-    );
-
-    if (patient)
-      return { kind: 'clinic-pay', customerId: patient.id, point: definition.paymentPoint };
 
     const healing = clinic.rooms.find(
       /** 床侧进度由真实患者和近身服务产生，预约路上可正常等待进入。 */
@@ -237,12 +277,6 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
 
     if (mission.kind === 'clinic-clean') return room?.phase !== 'dirty';
 
-    if (mission.kind === 'clinic-pay')
-      return !state.customers.some(
-        /** 顾客账单完成后进入独立离场，不能只按玩家到台判断已付款。 */
-        (entry: any) => entry.id === mission.customerId && entry.phase === 'clinic-pay',
-      );
-
     if (mission.kind === 'clinic-cash')
       return !state.cashPickups.some(
         /** 后续房仍可能在营业，只要求本趟现金实际领取。 */
@@ -264,6 +298,7 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
   override update(game: any, dt: number): void {
     if (this.done) return;
 
+    this.observedGame = game;
     this.attach(game);
     this.firstChapter.attach(game);
 

@@ -66,6 +66,7 @@ const html = [
   'main{padding:28px}h1{font-size:26px}a{color:#174f7c}</style>',
   '<main><h1>正在进入第3章…</h1>',
   '<p>餐厅已发展完成。踩地贴开放疗养区，建房后靠近床侧完成疗养。</p>',
+  '<p>顾客会到房门口放金币并离院；走近领取，再到清扫框打扫房间。</p>',
   '<a href="/?scene=unity-egypt1201-video">从第一章开始</a></main>',
   '<script>',
   '/** 首次访问才写独立自然试玩档，再次进入保留当前经营进度。 */',

@@ -308,9 +308,11 @@ function loadWorldLabelOverlay() {
                   ? require('./helpers/rendering-harness.cjs').loadModule(
                       'DynamicActorPresentation.ts',
                     )
-                  : id === '../RestaurantPresentation'
-                    ? loadRestaurantPresentation()
-                    : {},
+                  : id === '../ClinicPresentation'
+                    ? require('./helpers/rendering-harness.cjs').loadModule('ClinicPresentation.ts')
+                    : id === '../RestaurantPresentation'
+                      ? loadRestaurantPresentation()
+                      : {},
   };
 
   vm.runInNewContext(compiled.outputText, moduleContext);

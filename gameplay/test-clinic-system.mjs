@@ -13,8 +13,9 @@ function fixture({ region = true, roomCount = 1, maxCustomers = 1, wall = false 
       stageId: `build-clinic-room-0${index + 1}`,
       bedPoint: { x: index * 14, y: 2.35, z: 20 },
       servicePoint: { x: index * 14 + 5.5, y: 0, z: 20 },
-      cleanPoint: { x: index * 14 + 5.5, y: 0, z: 20 },
+      cleanPoint: { x: index * 14 + 5.5, y: 0, z: 26 },
       doorPoint: { x: index * 14 + 5.5, z: 10 },
+      doorCashPoint: { x: index * 14 + 5.5, y: 0, z: 10 },
     }),
   );
 
@@ -30,6 +31,15 @@ function fixture({ region = true, roomCount = 1, maxCustomers = 1, wall = false 
       (room) =>
         station(room.stationId, room.bedPoint.x, room.bedPoint.z, {
           usePoint: room.servicePoint,
+          cashPoint: { ...room.doorCashPoint, y: 0.5 },
+          cashApproachPoint: { x: room.doorCashPoint.x + 3, y: 0, z: room.doorCashPoint.z },
+          cashOutputSlots: [{ ...room.doorCashPoint, y: 0.5 }],
+          cashPickupArea: [
+            { x: room.doorCashPoint.x + 2, z: 9 },
+            { x: room.doorCashPoint.x + 4, z: 9 },
+            { x: room.doorCashPoint.x + 4, z: 11 },
+            { x: room.doorCashPoint.x + 2, z: 11 },
+          ],
           navigationObstacles: [
             {
               id: `${room.id}-bed`,
@@ -115,6 +125,8 @@ function fixture({ region = true, roomCount = 1, maxCustomers = 1, wall = false 
       exitPoint: { x: -75, z: -15 },
       receptionPoint: { x: -35, z: -5 },
       paymentPoint: { x: -35, z: -5 },
+      nurseIdlePoint: { x: -25, z: -15 },
+      housekeeperIdlePoint: { x: -25, z: 40 },
       depositPoint: { x: -40, z: -10 },
       paymentWaitingPoints: [
         { x: -40, z: -10 },
@@ -256,6 +268,60 @@ test('近身治疗累计四秒，离开隐藏并暂停原有进度', () => {
   assert.equal(game.state.clinic.revenue, 0);
 });
 
+/** 入章提示按真实地贴门槛与距离出现，未完成餐厅或仍在远处时保留原章目标。 */
+test('第3章地贴可用且三十单位内才提示整区解锁', () => {
+  const { definition } = fixture({ region: false });
+  const configured = structuredClone(definition);
+
+  const expansion = configured.stages.find(
+    /** 找到真实整区建设阶段，沿用它的作者坐标。 */
+    (stage) => stage.id === configured.clinic.requiresStage,
+  );
+
+  configured.stages.unshift({
+    id: 'fixture-restaurant-complete',
+    name: '餐厅完成',
+    cost: 1,
+    x: 100,
+    z: 80,
+    requires: [],
+    stations: [],
+  });
+
+  expansion.requires = ['fixture-restaurant-complete'];
+  const blocked = new Game({ levelDefinition: configured });
+
+  stand(blocked, expansion);
+  blocked.state.objective = '继续发展餐厅';
+  blocked.clinicSystem.updateObjective();
+  assert.equal(blocked.state.objective, '继续发展餐厅');
+  configured.initialUnlockedStages = ['fixture-restaurant-complete'];
+  const ready = new Game({ levelDefinition: configured });
+
+  stand(ready, { x: expansion.x + 30, z: expansion.z });
+  ready.state.objective = '祭台使用布料完成包裹';
+  ready.clinicSystem.updateObjective();
+  assert.equal(ready.state.objective, '踩下第3章地贴，开放疗养区域');
+  stand(ready, { x: expansion.x + 31, z: expansion.z });
+  ready.state.objective = '继续发展餐厅';
+  ready.clinicSystem.updateObjective();
+  assert.equal(ready.state.objective, '继续发展餐厅');
+  assert.equal(ready.clinicSystem.active, false);
+});
+
+/** 区域已经开放后仍使用房间目标，不能再次提示购买整区或覆盖区外章节目标。 */
+test('区域解锁后继续采用医馆内部目标及范围隔离', () => {
+  const { game, definition } = fixture({ roomCount: 0 });
+
+  stand(game, definition.clinic.receptionPoint);
+  game.clinicSystem.updateObjective();
+  assert.equal(game.state.objective, '建设01疗愈房，开始接待顾客');
+  game.state.player.z = definition.clinic.bounds.maxZ + 1;
+  game.state.objective = '继续发展餐厅';
+  game.clinicSystem.updateObjective();
+  assert.equal(game.state.objective, '继续发展餐厅');
+});
+
 /** 墙内外距离再近也必须通过真实清晰路径判定，不能隔墙触发疗养。 */
 test('薄墙隔开的近距离玩家不能推进床侧疗养', () => {
   const { game } = fixture({ wall: true });
@@ -267,8 +333,8 @@ test('薄墙隔开的近距离玩家不能推进床侧疗养', () => {
   assert.equal(game.state.clinic.rooms[0].healingActive, false);
 });
 
-/** 医馆账单在离房后实际到付款点才出币，并与外章收入、客数严格分开。 */
-test('康复后到独立付款点结算一次，不污染外章统计', () => {
+/** 门口自动出钱不依赖任何前台操作，收入与其它两章保持独立。 */
+test('康复后实际走到本房门口自动放三十金币，再独立离院', () => {
   const { game, rooms, events } = fixture();
   const patient = admitFirst(game);
 
@@ -277,73 +343,136 @@ test('康复后到独立付款点结算一次，不污染外章统计', () => {
   assert.equal(game.state.cashPickups.length, 0);
   assert.equal(game.state.clinic.served, 0);
   assert.equal(game.state.clinic.revenue, 0);
-  tick(game, 0.5);
-  assert.equal(game.state.clinic.revenue, 0);
   stand(game, game.levelDefinition.clinic.paymentPoint);
-  until(game, /** 实际到账是唯一付款完成条件。 */ () => patient.clinicPaymentCreated);
+  tick(game, 0.1);
+  assert.equal(game.state.clinic.revenue, 0);
+  stand(game, { x: 90, z: -60 });
+
+  until(
+    game,
+    /** 无需玩家或员工到前台，患者自己实际走到房门放钱。 */
+    () => patient.clinicPaymentCreated,
+  );
+
   assert.equal(game.state.clinic.served, 1);
   assert.equal(game.state.clinic.revenue, 30);
   assert.equal(game.state.served, 0);
   assert.equal(game.state.checkoutRevenue, 0);
 
-  assert.equal(
-    events.filter(/** 幂等付款只允许一个业务事件。 */ (event) => event.type === 'clinic-paid')
-      .length,
-    1,
+  const payments = events.filter(
+    /** 一单只允许一个门口放币事务。 */
+    (event) => event.type === 'clinic-paid',
+  );
+
+  assert.equal(payments.length, 1);
+  assert.equal(payments[0].cashSource, rooms[0].stationId);
+
+  assert(
+    Math.hypot(
+      payments[0].from.x - rooms[0].doorCashPoint.x,
+      payments[0].from.z - rooms[0].doorCashPoint.z,
+    ) <= 0.4,
   );
 
   assert(
     game.state.cashPickups.every(
-      /** 所有钱币都归医馆现金台。 */
-      (cash) => cash.cashierId === 'clinic-cash',
+      /** 本房门口现金归属与前台完全分离。 */
+      (cash) => cash.cashierId === rooms[0].stationId,
     ),
+  );
+
+  assert(
+    events
+      .filter(
+        /** 金币出场表现也必须从房门开始，不能从床中心穿墙飞出。 */
+        (event) => event.type === 'coin-spawn',
+      )
+      .every(
+        /** 出场源坐标使用当前房门点，而不移动房间永久中心。 */
+        (event) =>
+          event.from.x === rooms[0].doorCashPoint.x && event.from.z === rooms[0].doorCashPoint.z,
+      ),
+  );
+
+  assert.equal(game.station(rooms[0].stationId).x, rooms[0].bedPoint.x);
+
+  assert.equal(
+    game.state.cashPickups.reduce(
+      /** 真实生成三十金币，不是仅记收入。 */
+      (sum, cash) => sum + cash.value,
+      0,
+    ),
+    30,
+  );
+
+  until(
+    game,
+    /** 放币后沿医馆独立出口真正离场。 */
+    () =>
+      !game.state.customers.some(
+        /** 唯一患者已经走出本章。 */
+        (customer) => customer.id === patient.id,
+      ),
   );
 
   const restored = fixture().game;
 
   assert.equal(restored.load(game.serialize()), true);
-  tick(restored, 8);
-  assert.equal(restored.state.clinic.served, 1);
+  tick(restored, 3);
   assert.equal(restored.state.clinic.revenue, 30);
-});
-
-/** 第二房必须等同一客人的收费和清洁均完成，二者先后顺序不影响一次性周转。 */
-test('先清洁后付款也只完成一次首轮，随后开放第二房地贴', () => {
-  const { game, rooms } = fixture();
-
-  admitFirst(game);
 
   assert.equal(
-    game.expansions.find(/** 第二房真实建设项。 */ (stage) => stage.id === rooms[1].stageId)
-      .visible,
-    false,
+    restored.state.cashPickups.reduce(
+      /** 已离院患者读档不得重复出钱。 */
+      (sum, cash) => sum + cash.value,
+      0,
+    ),
+    30,
   );
+});
 
+/** 留在治疗点不会顺手打扫，垃圾必须在分离的清洁位处理后房间才能复用。 */
+test('门口已付款但不打扫垃圾不能接人或开放第二房', () => {
+  const { game, rooms } = fixture({ maxCustomers: 4 });
+
+  admitFirst(game);
   stand(game, rooms[0].servicePoint);
   tick(game, 4);
-  tick(game, 2);
-  assert.equal(game.state.clinic.rooms[0].phase, 'empty');
-  assert.equal(game.state.clinic.firstTurnover, false);
+  const room = game.state.clinic.rooms[0];
+
+  assert.equal(room.phase, 'dirty');
+  assert.equal(room.hasTrash, true);
+  tick(game, 4);
+  assert.equal(game.state.clinic.revenue, 30);
+  assert.equal(room.phase, 'dirty');
+  assert.equal(room.hasTrash, true);
+  assert.equal(room.cleanProgress, 0);
   assert.equal(game.clinicSystem.canUnlockStage(rooms[1].stageId), false);
-  stand(game, game.levelDefinition.clinic.paymentPoint);
-  until(game, /** 收费和清洁都已真实提交。 */ () => game.state.clinic.firstTurnover);
+  stand(game, game.levelDefinition.clinic.receptionPoint);
+  tick(game, 5);
+  assert.equal(room.customerId, null);
+  assert.equal(room.phase, 'dirty');
+  stand(game, rooms[0].cleanPoint);
+  tick(game, 1);
+  assert.equal(room.phase, 'dirty');
+  assert.equal(room.hasTrash, true);
+  tick(game, 1);
+  assert.equal(room.phase, 'empty');
+  assert.equal(room.hasTrash, false);
   assert.equal(game.state.clinic.turnovers, 1);
-  assert.equal(game.state.clinic.rooms[0].completedTurnovers, 1);
+  assert.equal(room.completedTurnovers, 1);
 
   assert.equal(
     game.expansions.find(
-      /** 首轮事实真实开放下一块地贴。 */
+      /** 首客付钱并清理后下一间才可建设。 */
       (stage) => stage.id === rooms[1].stageId,
     ).visible,
     true,
   );
-
-  tick(game, 2);
-  assert.equal(game.state.clinic.turnovers, 1);
 });
 
-/** 底层逐枚出币时允许事件回调立即存档，重载后不能丢掉尚未生成的二十九枚。 */
-test('第一枚医馆金币事件内存档仍能恢复整单三十金币', () => {
+/** 底层首枚出币事件内存档，剩余二十九枚仍从同一房门现金池恢复。 */
+test('第一枚门口金币事件内存档仍能恢复整单及本房归属', () => {
   const { game, rooms } = fixture();
 
   admitFirst(game);
@@ -352,19 +481,17 @@ test('第一枚医馆金币事件内存档仍能恢复整单三十金币', () =>
   let snapshot;
 
   game.onEvent =
-    /** 只保存首枚金币事务边界的正式状态，不修改患者或其它业务进度。 */
+    /** 首枚金币的正式事务边界只保存，不修改业务进度。 */
     (event) => {
       if (event.type === 'coin-spawn' && !snapshot) snapshot = game.serialize();
     };
 
-  stand(game, game.levelDefinition.clinic.paymentPoint);
-
-  until(game, /** 患者真实到台并触发第一枚现金事件。 */ () => !!snapshot);
-
+  stand(game, { x: 90, z: -60 });
+  until(game, /** 患者真实走到门口后自动出现第一枚金币。 */ () => !!snapshot);
   const saved = JSON.parse(snapshot);
 
   assert.equal(saved.state.clinic.cashDeposits[0].remaining, 29);
-  assert.equal(saved.state.clinic.revenue, 30);
+  assert.equal(saved.state.clinic.cashDeposits[0].sourceStationId, rooms[0].stationId);
   const restored = fixture().game;
 
   assert.equal(restored.load(snapshot), true);
@@ -374,13 +501,19 @@ test('第一枚医馆金币事件内存档仍能恢复整单三十金币', () =>
   assert.equal(restored.state.clinic.revenue, 30);
 
   assert.equal(
-    restored.state.money +
-      restored.state.cashPickups.reduce(
-        /** 已取走和仍在台上的金币都属于同一笔真实医馆收入。 */
-        (sum, cash) => sum + cash.value,
-        0,
-      ),
+    restored.state.cashPickups.reduce(
+      /** 恢复的是完整原账单，不重记收入。 */
+      (sum, cash) => sum + cash.value,
+      0,
+    ),
     30,
+  );
+
+  assert(
+    restored.state.cashPickups.every(
+      /** 恢复余款继续属于原房间。 */
+      (cash) => cash.cashierId === rooms[0].stationId,
+    ),
   );
 });
 
@@ -438,50 +571,132 @@ test('独立排队不溢出，锁定房间不接客', () => {
   );
 });
 
-/** 调整作者收费点后读档，不能用旧的到位布尔值在员工帧中提前收钱。 */
-test('付款点编辑后读档清到位标记，保留部分收费进度并重新走到队首', () => {
-  const { game, rooms, definition } = fixture();
-
-  game._applyHire('clinic-receptionist');
+/** 旧版未付前台账单继续按同一患者身份去本房门口，已付标记绝不能重复生钱。 */
+test('旧前台未付账迁往本房门口，已付旧账读档不重复生成', () => {
+  const { game, rooms } = fixture();
   const patient = admitFirst(game);
 
   stand(game, rooms[0].servicePoint);
   tick(game, 4);
   stand(game, { x: 90, z: -60 });
+  const legacy = JSON.parse(game.serialize());
 
-  until(
-    game,
-    /** 取真实已到旧收费点、只差最后一点手续的账单，不注入进度。 */
-    () => patient.phase === 'clinic-pay' && patient.clinicPaymentProgress >= 0.9,
+  const savedPatient = legacy.state.customers.find(
+    /** 构造旧版本前台付款途中存档。 */
+    (customer) => customer.id === patient.id,
   );
 
-  const progress = patient.clinicPaymentProgress;
-  const edited = structuredClone(definition);
+  savedPatient.x = -40;
+  savedPatient.z = -10;
+  savedPatient.clinicAtPayment = true;
+  savedPatient.clinicPaymentProgress = 0.95;
+  savedPatient.target = { x: -40, z: -10 };
+  const restored = fixture().game;
 
-  edited.clinic.depositPoint.z += 8;
-  edited.clinic.paymentWaitingPoints[0].z += 8;
-  const restored = new Game({ levelDefinition: edited });
-
-  assert.equal(restored.load(game.serialize()), true);
+  assert.equal(restored.load(legacy), true);
 
   const recovered = restored.state.customers.find(
-    /** 继续同一账单，不生成替代顾客或清空已办手续。 */ (customer) => customer.id === patient.id,
+    /** 旧顾客身份与账单保持原样。 */
+    (customer) => customer.id === patient.id,
   );
 
   assert.equal(recovered.clinicAtPayment, false);
-  assert.equal(recovered.clinicPaymentProgress, progress);
   restored.update(0.1);
-  assert.equal(recovered.phase, 'clinic-pay');
-  assert.equal(recovered.clinicPaymentProgress, progress);
   assert.equal(restored.state.clinic.revenue, 0);
+  assert.equal(recovered.phase, 'clinic-pay');
 
   until(
     restored,
-    /** 到新作者队首后才允许接诊员继续剩下的收费进度。 */
+    /** 顾客自己走到本房门口后才结算旧未付账。 */
     () => recovered.clinicPaymentCreated,
   );
 
   assert.equal(restored.state.clinic.revenue, 30);
+  const paidLegacy = JSON.parse(restored.serialize());
+
+  const paidPatient = paidLegacy.state.customers.find(
+    /** 模拟更早版本留下的已付旧阶段标记。 */
+    (customer) => customer.id === patient.id,
+  );
+
+  paidPatient.phase = 'clinic-pay';
+  const resumed = fixture().game;
+
+  assert.equal(resumed.load(paidLegacy), true);
+  tick(resumed, 2);
+  assert.equal(resumed.state.clinic.served, 1);
+  assert.equal(resumed.state.clinic.revenue, 30);
+
+  assert.equal(
+    resumed.state.cashPickups.reduce(
+      /** 已付旧账不能再生成第二份门口现金。 */
+      (sum, cash) => sum + cash.value,
+      0,
+    ),
+    30,
+  );
+});
+
+/** 旧trial前台未领的钱与待出币余款迁移到房门，金额、身份、年龄和收入统计都保留。 */
+test('旧前台现金和余款迁移保留资金与脏房垃圾，不清除玩家进度', () => {
+  const { game, rooms } = fixture();
+  const patient = admitFirst(game);
+
+  stand(game, rooms[0].servicePoint);
+  tick(game, 4);
+  stand(game, { x: 90, z: -60 });
+  until(game, /** 先由正式系统产生原有三十金币收入。 */ () => patient.clinicPaymentCreated);
+  const legacy = JSON.parse(game.serialize());
+
+  const originalCoins = legacy.state.cashPickups.slice(0, 9).map(
+    /** 模拟旧前台池已经落地的九枚，剩余二十一枚仍在旧出币账本。 */
+    (coin, index) => ({ ...coin, cashierId: 'clinic-cash', age: index + 0.25 }),
+  );
+
+  legacy.state.cashPickups = originalCoins;
+
+  legacy.state.clinic.cashDeposits = [
+    { customerId: patient.id, remaining: 21, sourceStationId: 'clinic-cash' },
+  ];
+
+  delete legacy.state.clinic.rooms[0].hasTrash;
+  const restored = fixture().game;
+  const wallet = legacy.state.money;
+
+  assert.equal(restored.load(legacy), true);
+  assert.equal(restored.state.money, wallet);
+  assert.equal(restored.state.clinic.revenue, 30);
+  assert.equal(restored.state.clinic.served, 1);
+  assert.equal(restored.state.clinic.rooms[0].phase, 'dirty');
+  assert.equal(restored.state.clinic.rooms[0].hasTrash, true);
+
+  for (const coin of originalCoins) {
+    const migrated = restored.state.cashPickups.find(
+      /** 每枚币保留原编号。 */
+      (entry) => entry.id === coin.id,
+    );
+
+    assert.equal(migrated.value, coin.value);
+    assert.equal(migrated.age, coin.age);
+    assert.equal(migrated.cashierId, rooms[0].stationId);
+    assert.equal(migrated.clinicLegacyCash, true);
+  }
+
+  assert.equal(restored.state.clinic.cashDeposits[0].sourceStationId, rooms[0].stationId);
+  tick(restored, 0.1);
+  assert.equal(restored.state.clinic.cashDeposits.length, 0);
+
+  assert.equal(
+    restored.state.cashPickups.reduce(
+      /** 九枚旧钱和二十一枚余款仍恰好三十。 */
+      (sum, coin) => sum + coin.value,
+      0,
+    ),
+    30,
+  );
+
+  assert.equal(restored.state.clinic.revenue, 30);
+  assert.equal(restored.state.money, wallet);
 });
 
 /** 调整作者候诊点后读档，接诊员必须等患者重新到位才能继续分房手续。 */
@@ -553,11 +768,12 @@ test('新增护理员按五次完整疗养接共享疲劳', () => {
 
     stand(game, rooms[0].cleanPoint);
     tick(game, 2);
-    stand(game, game.levelDefinition.clinic.paymentPoint);
+    stand(game, game.station(rooms[0].stationId).cashApproachPoint);
+    tick(game, 2);
 
     until(
       game,
-      /** 每轮都经过医馆独立结账和清洁。 */
+      /** 每轮顾客自己门口付款，玩家只打扫并领取真实金币。 */
       () => game.state.clinic.turnovers >= cycle + 1,
     );
   }
@@ -611,34 +827,36 @@ test('接诊员与清洁员各自提交真实完整任务', () => {
 
   until(
     game,
-    /** 康复收费与翻房均由已经雇佣的对应员工独立完成。 */
+    /** 自动门口付款与独立清扫完成后形成一次周转。 */
     () => game.state.clinic.turnovers === 1,
   );
 
   const receptionist = game.state.workers.find(
-    /** 接诊和收费都归同一接诊岗位。 */ (worker) => worker.role === 'clinic-receptionist',
+    /** 接诊员只计分房，不因自动门口付款额外增加工资轮次。 */ (worker) =>
+      worker.role === 'clinic-receptionist',
   );
 
   const housekeeper = game.state.workers.find(
     /** 清洁与治疗岗位的疲劳不能互相累计。 */ (worker) => worker.role === 'clinic-housekeeper',
   );
 
-  assert.equal(game.workerFatigueSystem.state(receptionist).totalCycles, 2);
+  assert.equal(game.workerFatigueSystem.state(receptionist).totalCycles, 1);
   assert.equal(game.workerFatigueSystem.state(housekeeper).totalCycles, 1);
 });
 
-/** 多房康复后使用医馆专属收费队列，只有实际到队首的一人可以结账。 */
-test('多房康复顾客在独立离院队列分别等候和结算', () => {
-  const { game, rooms } = fixture({ roomCount: 2, maxCustomers: 2 });
+/** 不同患者从各自房门出钱，玩家领取一房现金不能消耗另一房的现金池。 */
+test('两房门口现金分别生成和领取，跨房及读档保持总量守恒', () => {
+  const { game, rooms, events } = fixture({ roomCount: 2, maxCustomers: 2 });
 
   admitFirst(game);
 
   until(
     game,
-    /** 接诊真实分配两个独立床位，不直接注入患者。 */
+    /** 正式接诊让两个房间各有一名患者，不直接写入房况。 */
     () =>
       game.state.customers.filter(
-        /** 两床都入房之后才分别治疗。 */ (customer) => customer.phase === 'clinic-treat',
+        /** 等两人都真实入床后再分别治疗。 */
+        (customer) => customer.phase === 'clinic-treat',
       ).length === 2,
   );
 
@@ -647,29 +865,69 @@ test('多房康复顾客在独立离院队列分别等候和结算', () => {
     tick(game, 4);
   }
 
-  tick(game, 5);
+  stand(game, { x: 90, z: -60 });
 
-  const paying = game.state.customers.filter(
-    /** 康复客只有医馆付款阶段，不进入普通店或餐馆收银。 */
-    (customer) => customer.phase === 'clinic-pay',
+  until(
+    game,
+    /** 两人分别走到本房门口放钱，无需前台服务。 */
+    () => game.state.clinic.served === 2,
   );
 
-  assert.equal(paying.length, 2);
+  for (const room of rooms.slice(0, 2))
+    assert.equal(
+      game.state.cashPickups
+        .filter(/** 核对六房现金源中当前房间的金额。 */ (coin) => coin.cashierId === room.stationId)
+        .reduce(/** 每位顾客实际留下三十金币。 */ (sum, coin) => sum + coin.value, 0),
+      30,
+    );
+
+  assert(
+    events
+      .filter(/** 所有付款都标记稳定所属房间。 */ (event) => event.type === 'clinic-paid')
+      .every(
+        /** 顾客确实位于对应门口才产生事件。 */
+        (event) => {
+          const room = rooms.find(
+            /** 现金源与房间编号一一对应。 */
+            (entry) => entry.stationId === event.cashSource,
+          );
+
+          return (
+            Math.hypot(event.from.x - room.doorCashPoint.x, event.from.z - room.doorCashPoint.z) <=
+            0.4
+          );
+        },
+      ),
+  );
+
+  stand(game, game.station(rooms[0].stationId).cashApproachPoint);
+  tick(game, 3);
+  assert.equal(game.state.money, 30);
 
   assert.equal(
-    paying.filter(
-      /** 只有第一个真实队首可以被接诊员收款。 */ (customer) => customer.clinicAtPayment,
-    ).length,
-    1,
+    game.state.cashPickups.reduce(
+      /** 第二房的现金仍然留在门口。 */
+      (sum, coin) => sum + coin.value,
+      0,
+    ),
+    30,
   );
 
-  assert(Math.hypot(paying[0].x - paying[1].x, paying[0].z - paying[1].z) > 3);
-  stand(game, game.levelDefinition.clinic.paymentPoint);
+  const restored = fixture({ roomCount: 2, maxCustomers: 2 }).game;
 
-  until(game, /** 两人依次到队首后形成两笔独立收入。 */ () => game.state.clinic.served === 2);
+  assert.equal(restored.load(game.serialize()), true);
 
-  assert.equal(game.state.clinic.revenue, 60);
-  assert.equal(game.state.checkoutRevenue, 0);
+  assert.equal(
+    restored.state.money +
+      restored.state.cashPickups.reduce(
+        /** 保存后两房资金仍是六十，不重记收入或丢未领金币。 */ (sum, coin) => sum + coin.value,
+        0,
+      ),
+    60,
+  );
+
+  assert.equal(restored.state.clinic.revenue, 60);
+  assert.equal(restored.state.checkoutRevenue, 0);
 });
 
 /** 房间配置错误应开局拒绝，不能留下永远填不满的进度条或重复房号。 */
@@ -697,5 +955,172 @@ test('拒绝重复房号、无限时长和无效床侧坐标', () => {
         rooms: [{ ...config.rooms[0], servicePoint: { x: NaN, z: 0 } }],
       }),
     /有限坐标/,
+  );
+});
+
+/** 护理员没有患者时真实离开床侧，脏房只留给独立清洁工作位。 */
+test('护理员完成后返待命点，不留在脏床旁或代替清洁员打扫', () => {
+  const { game, rooms } = fixture();
+
+  game._applyHire('clinic-receptionist');
+  game._applyHire('clinic-nurse');
+
+  const nurse = game.state.workers.find(
+    /** 找正式招聘创建的独立护理角色。 */
+    (worker) => worker.role === 'clinic-nurse',
+  );
+
+  const receptionist = game.state.workers.find(
+    /** 接诊员始终只在前台。 */
+    (worker) => worker.role === 'clinic-receptionist',
+  );
+
+  until(
+    game,
+    /** 不安排玩家治疗，由护理员真实完成本房疗养。 */
+    () => game.state.clinic.rooms[0].phase === 'dirty',
+  );
+
+  until(
+    game,
+    /** 没有下一位治疗任务时沿导航走回护理员自己的待命点。 */
+    () =>
+      Math.hypot(
+        nurse.x - game.levelDefinition.clinic.nurseIdlePoint.x,
+        nurse.z - game.levelDefinition.clinic.nurseIdlePoint.z,
+      ) <= 0.4,
+  );
+
+  assert.equal(game.state.clinic.rooms[0].phase, 'dirty');
+  assert.equal(game.state.clinic.rooms[0].hasTrash, true);
+  assert.equal(game.state.clinic.rooms[0].cleanProgress, 0);
+  assert(Math.hypot(nurse.x - rooms[0].cleanPoint.x, nurse.z - rooms[0].cleanPoint.z) > 3);
+
+  assert(
+    Math.hypot(
+      receptionist.x - game.levelDefinition.clinic.receptionPoint.x,
+      receptionist.z - game.levelDefinition.clinic.receptionPoint.z,
+    ) <= 0.4,
+  );
+
+  assert.equal(game.workerFatigueSystem.state(receptionist).totalCycles, 1);
+  assert.equal(game.workerFatigueSystem.state(nurse).totalCycles, 1);
+});
+
+/** 有另一间正在疗养时，护理员转去该房的治疗位，不能在第一间脏房占位清理。 */
+test('护理员转接下一间疗养，接诊员和护理员都不抢清洁位', () => {
+  const { game } = fixture({ roomCount: 2, maxCustomers: 2 });
+
+  game._applyHire('clinic-receptionist');
+  game._applyHire('clinic-nurse');
+
+  const nurse = game.state.workers.find(
+    /** 唯一护理员负责两房疗养。 */
+    (worker) => worker.role === 'clinic-nurse',
+  );
+
+  until(
+    game,
+    /** 玩家远离两床，两次疗养只能由护理员分别完成。 */
+    () =>
+      game.state.clinic.rooms
+        .slice(0, 2)
+        .every(/** 两个已建房都治疗完成且留下垃圾。 */ (room) => room.phase === 'dirty'),
+  );
+
+  assert.equal(game.workerFatigueSystem.state(nurse).totalCycles, 2);
+
+  assert(
+    game.state.clinic.rooms.slice(0, 2).every(
+      /** 护理员不会执行任何一房的垃圾清理。 */
+      (room) => room.hasTrash && room.cleanProgress === 0,
+    ),
+  );
+});
+
+/** 清洁员只走清洁位，完成后也返回独立待命区，不在治疗工作位继续占床。 */
+test('清洁员在独立清扫点整理，完成后返回自己的待命点', () => {
+  const { game, rooms } = fixture();
+
+  admitFirst(game);
+  game._applyHire('clinic-housekeeper');
+
+  const housekeeper = game.state.workers.find(
+    /** 只雇清洁员，疗养由玩家完成。 */
+    (worker) => worker.role === 'clinic-housekeeper',
+  );
+
+  stand(game, rooms[0].servicePoint);
+  tick(game, 4);
+  stand(game, { x: 90, z: -60 });
+
+  until(
+    game,
+    /** 清洁员走到不同工作点后实际完成两秒清理。 */
+    () => game.state.clinic.rooms[0].phase === 'empty',
+  );
+
+  assert(
+    Math.hypot(housekeeper.x - rooms[0].cleanPoint.x, housekeeper.z - rooms[0].cleanPoint.z) <= 0.4,
+  );
+
+  assert(
+    Math.hypot(housekeeper.x - rooms[0].servicePoint.x, housekeeper.z - rooms[0].servicePoint.z) >
+      3,
+  );
+
+  assert.equal(game.state.clinic.rooms[0].hasTrash, false);
+  assert.equal(game.workerFatigueSystem.state(housekeeper).totalCycles, 1);
+
+  until(
+    game,
+    /** 无新垃圾后走回自己的待命位。 */
+    () =>
+      Math.hypot(
+        housekeeper.x - game.levelDefinition.clinic.housekeeperIdlePoint.x,
+        housekeeper.z - game.levelDefinition.clinic.housekeeperIdlePoint.z,
+      ) <= 0.4,
+  );
+});
+
+/** 原生接诊框内角点距离超过旧半径也应能工作，但高差和框外必须拒绝。 */
+test('接诊按作者多边形含边界判断，仍保留高度约束', () => {
+  const { definition } = fixture();
+  const center = definition.clinic.receptionPoint;
+
+  definition.clinic.receptionArea = [
+    { x: center.x - 2, z: center.z - 2 },
+    { x: center.x + 2, z: center.z - 2 },
+    { x: center.x + 2, z: center.z + 2 },
+    { x: center.x - 2, z: center.z + 2 },
+  ];
+
+  const game = new Game({ levelDefinition: definition });
+
+  until(
+    game,
+    /** 玩家仍远离前台，先让顾客真实进入候诊点。 */
+    () =>
+      game.state.customers.some(
+        /** 只有真实到点才允许开始接诊。 */
+        (customer) => customer.clinicAtReception,
+      ),
+  );
+
+  stand(game, { x: center.x + 2.1, z: center.z + 2 });
+  tick(game, 1);
+  assert.equal(game.state.customers[0].clinicReceptionProgress, 0);
+  stand(game, { x: center.x + 2, z: center.z + 2 });
+  game.state.player.y = 4;
+  assert.equal(game.clinicSystem.interact(1), false);
+  assert.equal(game.state.customers[0].clinicReceptionProgress, 0);
+  game.state.player.y = 0;
+
+  until(
+    game,
+    /** 框内角点虽然超过旧圆半径，仍按实际操作框完成接诊。 */
+    () =>
+      game.state.customers[0].phase === 'clinic-room' ||
+      game.state.customers[0].phase === 'clinic-treat',
   );
 });

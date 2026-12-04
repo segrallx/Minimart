@@ -19,7 +19,7 @@
     {
       "name": "clinic-trial-save.json",
       "status": 200,
-      "bytes": 68252,
+      "bytes": 68264,
       "contentType": "application/json",
       "url": "http://127.0.0.1:8511/clinic-trial-save.json"
     }
@@ -32,6 +32,11 @@
   "roomsBuilt": 0,
   "clinicServed": 0,
   "clinicRevenue": 0,
-  "simulatedSeconds": 1060.9999999995828,
-  "repeatedEntry": "localStorage已有独立试玩档时不覆写，继续该档"
+  "simulatedSeconds": 1061.0499999995827,
+  "repeatedEntry": "localStorage已有独立试玩档时不覆写，继续该档",
+  "startPosition": {
+    "x": -44.99268446787082,
+    "z": -30.99692415126387
+  },
+  "browserRegression": "trial-browser.json"
 }

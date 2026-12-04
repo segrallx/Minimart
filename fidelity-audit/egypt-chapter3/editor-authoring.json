@@ -6,59 +6,87 @@
     "rooms": 6
   },
   "paymentQueue": {
-    "preserved": false,
+    "preserved": true,
     "slots": 6
   },
   "paymentAccess": {
-    "depositPoint": {
-      "x": -73,
-      "y": 0,
-      "z": -63
-    },
-    "paymentWaitingPoints": [
-      {
-        "x": -73,
-        "y": 0,
-        "z": -63
-      },
-      {
-        "x": -73,
-        "y": 0,
-        "z": -58
-      },
-      {
-        "x": -73,
-        "y": 0,
-        "z": -53
-      },
-      {
-        "x": -73,
-        "y": 0,
-        "z": -48
-      },
-      {
-        "x": -67,
-        "y": 0,
-        "z": -48
-      },
-      {
-        "x": -67,
-        "y": 0,
-        "z": -53
-      }
-    ]
+    "preserved": true
   },
   "audit": {
+    "cleanPoints": [
+      {
+        "x": -19.5,
+        "y": 0,
+        "z": -68
+      },
+      {
+        "x": 15.5,
+        "y": 0,
+        "z": -68
+      },
+      {
+        "x": 50.5,
+        "y": 0,
+        "z": -68
+      },
+      {
+        "x": -19.5,
+        "y": 0,
+        "z": -95
+      },
+      {
+        "x": 15.5,
+        "y": 0,
+        "z": -95
+      },
+      {
+        "x": 50.5,
+        "y": 0,
+        "z": -95
+      }
+    ],
     "depositPoint": {
-      "x": -73,
+      "x": -65,
       "y": 0,
-      "z": -63
+      "z": -77
     },
+    "doorCashPoints": [
+      {
+        "x": -26.7,
+        "y": 0,
+        "z": -77.5
+      },
+      {
+        "x": 8.3,
+        "y": 0,
+        "z": -77.5
+      },
+      {
+        "x": 43.3,
+        "y": 0,
+        "z": -77.5
+      },
+      {
+        "x": -26.7,
+        "y": 0,
+        "z": -84.5
+      },
+      {
+        "x": 8.3,
+        "y": 0,
+        "z": -84.5
+      },
+      {
+        "x": 43.3,
+        "y": 0,
+        "z": -84.5
+      }
+    ],
     "gates": 2,
     "missingMaterials": 0,
     "missingMeshes": 0,
     "paymentQueueSlots": 6,
-    "persistentRenderers": 178,
+    "persistentRenderers": 474,
     "points": [
       {
         "x": -19.5,
@@ -92,9 +120,23 @@
       }
     ],
     "progressBars": 6,
-    "references": 81,
+    "receptionAreaVertices": 4,
+    "receptionPoint": {
+      "x": -52,
+      "y": 0,
+      "z": -74
+    },
+    "references": 108,
     "rooms": 6,
-    "validReferences": 81
+    "trashParts": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "validReferences": 108
   },
   "dirty": {
     "isDirty": false

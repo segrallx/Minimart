@@ -1,5 +1,9 @@
 import type { Point } from './simulation/SimulationTypes.ts';
 import { VIDEO_COIN_ICON } from './VideoPresentation.ts';
+import { RESTAURANT_CLEAN_ICON } from './RestaurantPresentation.ts';
+
+/** 仅复用已有垃圾图像，医馆清扫不接入餐厅的顾客、收费或清桌状态。 */
+export const CLINIC_CLEAN_ICON = RESTAURANT_CLEAN_ICON;
 
 /** 医馆采用绿色护理标记，与餐盘、原料和工资金币保持清楚区分。 */
 export const CLINIC_CARE_ICON =
@@ -51,6 +55,7 @@ export interface ClinicRoomPresentationState {
   cleanProgress?: number;
   linen?: string;
   cleaned?: boolean;
+  hasTrash?: boolean;
 }
 
 /** 单房提示使用作者组件编译的世界业务点，调整床位后文字与护理范围一起移动。 */
@@ -59,6 +64,7 @@ export interface ClinicRoomPresentationDefinition {
   name?: string;
   stageId?: string;
   stationId?: string;
+  cashStationId?: string;
   servicePoint?: Point;
   cleanPoint?: Point;
   bedPoint?: Point;
@@ -95,7 +101,7 @@ export function clinicRoomVisible(
   );
 }
 
-/** 治疗中的房间保留百分比，离开护理范围时明确提示继续靠近，清洁则说明尚缺布草。 */
+/** 治疗中的房间保留百分比，离开护理范围时提示继续靠近，脏房则明确需要打扫垃圾。 */
 export function clinicRoomText(room: ClinicRoomPresentationState, name: string): string {
   if (room.phase === 'healing') {
     const progress = Math.round(clinicProgress(room.healingProgress) * 100);
@@ -103,7 +109,7 @@ export function clinicRoomText(room: ClinicRoomPresentationState, name: string):
     return room.healingActive ? `${name} · 疗养 ${progress}%` : `${name} · 靠近疗养 ${progress}%`;
   }
 
-  if (room.phase === 'dirty') return room.cleaned ? `${name} · 待换布草` : `${name} · 待清理`;
+  if (room.phase === 'dirty') return `${name} · 待打扫`;
 
   return room.customerId ? `${name} · 已预约` : `${name} · 空闲`;
 }
@@ -114,15 +120,12 @@ export function clinicInteractionHints(
     clinic?: { rooms?: ClinicRoomPresentationState[] };
     stations?: ClinicHintStation[];
     unlockedStages?: string[];
+    cashPickups?: { cashierId?: string; value?: number }[];
   },
   definition?: {
     requiresStage?: string;
     rooms?: ClinicRoomPresentationDefinition[];
     receptionPoint?: Point;
-    paymentPoint?: Point;
-    cashStationId?: string;
-    cashPoint?: Point;
-    cashPickupPoint?: Point;
   },
 ): ClinicWorldHint[] {
   if (!definition || !state.clinic) return [];
@@ -148,23 +151,7 @@ export function clinicInteractionHints(
     });
   };
 
-  const cash = state.stations?.find(
-    /** 指示牌与实际现金池显隐一起读取医馆专属现金台。 */
-    (station) => station.id === definition.cashStationId && station.active,
-  );
-
   add('clinic-reception', definition.receptionPoint, '接诊');
-  add('clinic-payment', definition.paymentPoint, '康复收费');
-
-  add(
-    'clinic-cash',
-    definition.cashPickupPoint ||
-      definition.cashPoint ||
-      cash?.cashApproachPoint ||
-      cash?.cashPoint,
-    '医馆领金币',
-    true,
-  );
 
   for (const [index, room] of (definition.rooms || []).entries()) {
     if (!clinicRoomVisible(state, room)) continue;
@@ -177,6 +164,36 @@ export function clinicInteractionHints(
     const point = room.servicePoint || room.bedPoint;
 
     if (!current || !point) continue;
+
+    const cashSource = room.cashStationId || room.stationId;
+
+    const cash = state.stations?.find(
+      /** 门口只认本房真实现金归属，不向前台或隔壁房间借领币点。 */
+      (station) => station.id === cashSource && station.active,
+    );
+
+    if (
+      state.cashPickups?.some(
+        /** 只有已落地且能领取的本房金币才显示指示，待付款和在途金额不提前提示。 */
+        (coin) => coin.cashierId === cashSource && (coin.value || 0) > 0,
+      )
+    )
+      add(`clinic-cash:${room.id}`, cash?.cashApproachPoint || cash?.cashPoint, '领取金币', true);
+
+    if (current.phase === 'dirty') {
+      if ((current.hasTrash ?? true) && room.cleanPoint)
+        hints.push({
+          ...room.cleanPoint,
+          y: (room.cleanPoint.y || 0) + 2,
+          id: `clinic-clean:${room.id}`,
+          kind: 'interaction-cue',
+          text: '打扫垃圾',
+          icon: CLINIC_CLEAN_ICON,
+          patience: null,
+        });
+
+      continue;
+    }
 
     const number = room.id.match(/(\d+)$/)?.[1] || String(index + 1);
     const name = room.name || `${number.padStart(2, '0')}房`;
@@ -209,7 +226,7 @@ export function clinicCustomerPresentation(customer: { phase?: string; clinicRoo
         : customer.phase === 'clinic-treat'
           ? '疗养中'
           : customer.phase === 'clinic-pay'
-            ? '康复 · 去付款'
+            ? '康复 · 离院'
             : '';
 
   return { text, icon: CLINIC_CARE_ICON };

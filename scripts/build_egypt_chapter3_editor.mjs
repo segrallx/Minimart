@@ -129,6 +129,32 @@ const paymentAccess =
       })
     : { preserved: true };
 
+if (process.argv.includes('--reposition-entry'))
+  await call('cocos_scene', {
+    action: 'execute_method',
+    uuid: clinic.properties.uuid.value,
+    name: 'repositionClinicEntryPad',
+    args: [],
+  });
+
+// 仅在明确修正遮挡时调整条的位置与静态房牌，普通补建保留作者手工调整。
+if (process.argv.includes('--ui-clearance'))
+  for (const name of ['repositionProgressBars', 'hideStaticRoomLabels'])
+    await call('cocos_scene', {
+      action: 'execute_method',
+      uuid: clinic.properties.uuid.value,
+      name,
+      args: [],
+    });
+
+if (process.argv.includes('--reception-layout'))
+  await call('cocos_scene', {
+    action: 'execute_method',
+    uuid: clinic.properties.uuid.value,
+    name: 'reconfigureReceptionLayout',
+    args: [],
+  });
+
 await call('cocos_scene', { action: 'save' });
 
 const compiled = await call('cocos_scene', {

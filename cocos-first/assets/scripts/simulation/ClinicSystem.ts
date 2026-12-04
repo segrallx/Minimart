@@ -9,8 +9,12 @@ export interface ClinicRoomDefinition {
   bedPoint: Point;
   bedYaw?: number;
   servicePoint: Point;
+  serviceArea?: Point[];
   cleanPoint: Point;
+  cleanArea?: Point[];
   doorPoint?: Point;
+  doorCashPoint?: Point;
+  cashStationId?: string;
 }
 
 /** 仅显式配置的医馆进入本系统，所有业务坐标均读取作者场景。 */
@@ -24,6 +28,9 @@ export interface ClinicDefinition {
   exitPoint: Point;
   waitingPoints: Point[];
   receptionPoint: Point;
+  receptionArea?: Point[];
+  nurseIdlePoint?: Point;
+  housekeeperIdlePoint?: Point;
   paymentPoint: Point;
   depositPoint?: Point;
   paymentWaitingPoints?: Point[];
@@ -57,6 +64,7 @@ export interface ClinicRoomState {
   cleanProgress: number;
   linen: 'clean' | 'dirty' | 'none';
   cleaned: boolean;
+  hasTrash: boolean;
   operatorId: string | null;
   cleanerId: string | null;
   cycleNumber: number;
@@ -90,7 +98,12 @@ export interface ClinicState {
   firstTurnover: boolean;
   completed: boolean;
   records: ClinicTurnover[];
-  cashDeposits: Array<{ customerId: string; remaining: number }>;
+  cashDeposits: Array<{
+    customerId: string;
+    remaining: number;
+    roomId?: string;
+    sourceStationId?: string;
+  }>;
 }
 
 /** 配置错误在开局时明确拒绝，避免患者走到无效房间或永久无法完成进度条。 */
@@ -105,6 +118,20 @@ export function validateClinicDefinition(definition: ClinicDefinition): void {
 
   if (ids.some(/** 空房号不能绑定作者节点。 */ (id) => !id) || new Set(ids).size !== ids.length)
     throw new Error('医馆房号必须非空且唯一');
+
+  const areas = [
+    definition.receptionArea,
+    ...definition.rooms.flatMap(
+      /** 疗养和清洁操作框独立检查，空框不能误当作允许全图操作。 */
+      (room) => [room.serviceArea, room.cleanArea],
+    ),
+  ].filter(
+    /** 没有保存多边形的旧作者配置继续使用距离接触。 */
+    (area): area is Point[] => area !== undefined,
+  );
+
+  if (areas.some(/** 有效接触范围至少需要三个顶点。 */ (area) => area.length < 3))
+    throw new Error('医馆交互区域至少需要三个顶点');
 
   for (const key of [
     'treatmentSeconds',
@@ -136,10 +163,17 @@ export function validateClinicDefinition(definition: ClinicDefinition): void {
     definition.laundryPoint,
     definition.linenPoint,
     ...definition.waitingPoints,
+    ...(definition.receptionArea || []),
+    ...areas.flat(),
     ...(definition.paymentWaitingPoints || []),
     ...definition.rooms.flatMap(
       /** 取床、治疗和清洁点都必须是作者保存的有限坐标。 */
-      (room) => [room.bedPoint, room.servicePoint, room.cleanPoint],
+      (room) => [
+        room.bedPoint,
+        room.servicePoint,
+        room.cleanPoint,
+        room.doorCashPoint || room.doorPoint,
+      ],
     ),
     ...[definition.depositPoint].filter(
       /** 可选独立付款点未配置时沿用现金台顾客站位。 */ (point): point is Point => !!point,
@@ -205,6 +239,7 @@ export class ClinicSystem {
           cleanProgress: 0,
           linen: 'none',
           cleaned: true,
+          hasTrash: false,
           operatorId: null,
           cleanerId: null,
           cycleNumber: 0,
@@ -263,6 +298,7 @@ export class ClinicSystem {
 
     for (const room of state.rooms) {
       room.healingActive = false;
+      room.hasTrash = room.phase === 'dirty';
       room.healingUpdatedAt = -1;
       room.lastWorkAt = -1;
       room.lastCleanAt = -1;
@@ -280,6 +316,7 @@ export class ClinicSystem {
           room.phase = 'dirty';
           room.linen = 'dirty';
           room.cleaned = false;
+          room.hasTrash = true;
         }
       }
     }
@@ -288,6 +325,13 @@ export class ClinicSystem {
       customer.clinicLastServiceAt = -1;
       customer.clinicAtPayment = false;
       customer.clinicAtReception = false;
+
+      if (customer.phase === 'clinic-pay') {
+        customer.path = [];
+        customer.target = null;
+
+        if (customer.clinicPaymentCreated) customer.phase = 'clinic-exit';
+      }
 
       if (customer.phase === 'clinic-treat') {
         const room = this.roomDefinition(customer.clinicRoomId);
@@ -298,6 +342,46 @@ export class ClinicSystem {
           customer.y = room.bedPoint.y ?? 2.35;
         }
       }
+    }
+
+    for (const deposit of state.cashDeposits) {
+      if (deposit.sourceStationId && deposit.sourceStationId !== this.definition!.cashStationId)
+        continue;
+
+      const roomId =
+        deposit.roomId ||
+        state.records.find(
+          /** 旧版前台待出币账本仍可由唯一患者账单追溯所属房间。 */
+          (record) => record.customerId === deposit.customerId,
+        )?.roomId ||
+        customers.find(
+          /** 尚在院内的旧客人补充缺失账单的房号，不重新产生收入。 */
+          (customer) => customer.id === deposit.customerId,
+        )?.clinicRoomId;
+
+      const room = this.roomDefinition(roomId);
+
+      deposit.roomId = roomId;
+      deposit.sourceStationId = room?.stationId || this.definition!.cashStationId;
+    }
+
+    const legacyRoom = this.definition!.rooms.find(
+      /** 旧前台散币无法追溯患者时，保守归并至首个已建房门口并保留标记。 */
+      (room) => this.game.station(room.stationId)?.active,
+    );
+
+    if (legacyRoom)
+      for (const coin of this.game.state.cashPickups) {
+        if (coin.cashierId !== this.definition!.cashStationId) continue;
+
+        coin.cashierId = legacyRoom.stationId;
+        coin.clinicLegacyCash = true;
+      }
+
+    for (const room of this.definition!.rooms) {
+      const station = this.game.station(room.stationId);
+
+      if (station) this.game._cashSlotLayout(station);
     }
   }
 
@@ -313,13 +397,44 @@ export class ClinicSystem {
     );
   }
 
-  /** 实际操作面要求近身及无遮挡，不能在薄墙外隔房推进治疗。 */
-  private contact(actor: Point, point: Point): boolean {
+  /** 多边形包含边缘并支持凹形，运行范围与Creator保存的操作框一致。 */
+  private insideArea(point: Point, corners: Point[]): boolean {
+    let inside = false;
+
+    for (let index = 0; index < corners.length; index++) {
+      const a = corners[index];
+      const b = corners[(index + 1) % corners.length];
+      const dx = b.x - a.x;
+      const dz = b.z - a.z;
+      const length = dx * dx + dz * dz;
+
+      const t = length
+        ? Math.max(0, Math.min(1, ((point.x - a.x) * dx + (point.z - a.z) * dz) / length))
+        : 0;
+
+      if ((point.x - a.x - t * dx) ** 2 + (point.z - a.z - t * dz) ** 2 <= 1e-12) return true;
+
+      if (a.z > point.z !== b.z > point.z && point.x < a.x + ((point.z - a.z) * dx) / dz)
+        inside = !inside;
+    }
+
+    return inside;
+  }
+
+  /** 作者操作框优先于旧半径，仍要求同层且无遮挡，不隔墙执行服务。 */
+  private contact(actor: Point, point: Point, area?: Point[]): boolean {
     return (
-      distance(actor, point) <= (this.definition!.interactionRadius ?? 2.1) &&
+      (area?.length
+        ? this.insideArea(actor, area)
+        : distance(actor, point) <= (this.definition!.interactionRadius ?? 2.1)) &&
       Math.abs((actor.y || 0) - (point.y || 0)) <= 1.5 &&
       this.game._clearLine(actor, point, 0.05)
     );
+  }
+
+  /** 前台只使用接诊操作区，旧前台收费点不再承担任何自动扣款或收款。 */
+  private receptionContact(actor: Actor): boolean {
+    return this.contact(actor, this.definition!.receptionPoint, this.definition!.receptionArea);
   }
 
   /** 寻路失败时留在原地等待，不能在导航不可达时远程服务或瞬移患者。 */
@@ -443,57 +558,20 @@ export class ClinicSystem {
     return undefined;
   }
 
-  /** 收费队列与候诊队列各有独立作者点，队首之外的康复患者不能抢先付款。 */
-  private paymentPoints(): Point[] {
-    const definition = this.definition!;
-
-    const configured =
-      definition.paymentWaitingPoints || this.game.station(definition.cashStationId)?.customerSlots;
-
-    return configured?.length ? configured : [definition.depositPoint || definition.paymentPoint];
-  }
-
-  /** 在台工作进度只由一位操作者每帧推进一次，先收费再接新客。 */
+  /** 接诊员与玩家只在前台为候诊顾客分房，不再承担康复收费。 */
   private reception(actor: Actor, dt: number): boolean {
     const definition = this.definition!;
     const patients = this.patients();
 
-    const payable = patients.find(
-      /** 已康复且真实走到付款位的账单优先。 */
-      (customer) =>
-        customer.phase === 'clinic-pay' &&
-        customer.clinicAtPayment &&
-        !customer.clinicPaymentCreated,
-    );
-
-    if (payable && this.contact(actor, definition.paymentPoint)) {
-      if (payable.clinicLastServiceAt === this.game.state.time) return true;
-
-      payable.clinicLastServiceAt = this.game.state.time;
-      payable.clinicPaymentProgress += dt;
-      actor.working = true;
-
-      if (payable.clinicPaymentProgress + 1e-8 >= (definition.paymentSeconds ?? 1))
-        this.pay(payable, actor);
-
-      return true;
-    }
-
-    if (!this.contact(actor, definition.receptionPoint)) return false;
+    if (!this.receptionContact(actor)) return false;
 
     const patient = patients.find(
       /** 接诊顺序由到院顺序决定，不跳过前面的候诊者。 */
       (customer) => customer.phase === 'clinic-wait' && customer.clinicAtReception,
     );
 
-    const committed = patients.filter(
-      /** 已预约、在床和康复患者共同预占离院队列，不让现金台满时继续过量接诊。 */
-      (customer) => ['clinic-room', 'clinic-treat', 'clinic-pay'].includes(customer.phase),
-    ).length;
-
     if (
       !patient ||
-      committed >= this.paymentPoints().length ||
       !this.state!.rooms.some(
         /** 无空床时不能先办手续预占锁定房。 */
         (room) =>
@@ -541,10 +619,9 @@ export class ClinicSystem {
     return true;
   }
 
-  /** 患者实际入床后才可以疗养；出床先释放脏房，再走前厅付款。 */
+  /** 患者实际入床后才疗养，离床到本房门口自动放币，再从本章出口离开。 */
   private customers(dt: number): void {
     let waitingIndex = 0;
-    let paymentIndex = 0;
 
     for (const patient of this.patients()) {
       patient.moving = false;
@@ -573,10 +650,18 @@ export class ClinicSystem {
       }
 
       if (patient.phase === 'clinic-pay') {
-        const index = paymentIndex++;
-        const deposit = this.paymentPoints()[index];
+        if (patient.clinicPaymentCreated) {
+          patient.phase = 'clinic-exit';
+          patient.path = [];
+          patient.target = null;
 
-        patient.clinicAtPayment = !!deposit && this.travel(patient, deposit, dt) && index === 0;
+          continue;
+        }
+
+        const room = this.roomDefinition(patient.clinicRoomId);
+        const deposit = room && (room.doorCashPoint || room.doorPoint);
+
+        if (deposit && this.travel(patient, deposit, dt)) this.pay(patient);
 
         continue;
       }
@@ -625,7 +710,11 @@ export class ClinicSystem {
       (entry) => entry.id === room.customerId && entry.phase === 'clinic-treat',
     );
 
-    if (!patient || room.phase !== 'healing' || !this.contact(actor, definition.servicePoint))
+    if (
+      !patient ||
+      room.phase !== 'healing' ||
+      !this.contact(actor, definition.servicePoint, definition.serviceArea)
+    )
       return false;
 
     room.healingActive = true;
@@ -647,13 +736,14 @@ export class ClinicSystem {
     return true;
   }
 
-  /** 疗养完成后先释放脏房，患者真实离床前往医馆独立付款点。 */
+  /** 疗养结束立即留下垃圾，患者先去本房门口放币，房间必须另行打扫。 */
   private finishHealing(patient: Customer, room: ClinicRoomState, actor?: Actor): void {
     room.healingProgress = 1;
     room.healingActive = false;
     room.phase = 'dirty';
     room.linen = 'dirty';
     room.cleaned = false;
+    room.hasTrash = true;
     room.cleanProgress = 0;
     room.customerId = null;
     room.dirtyCycle = patient.id;
@@ -671,18 +761,19 @@ export class ClinicSystem {
 
     if (operator) this.workerCycle(operator, `clinic:heal:${patient.id}`);
 
-    this.game._emit('clinic-healed', '疗养完成，顾客前往前厅付款', {
+    this.game._emit('clinic-healed', '疗养完成，顾客前往本房门口放下金币', {
       customerId: patient.id,
       roomId: room.id,
       amount: patient.clinicBill,
     });
   }
 
-  /** 先提交付款幂等标记及收入，再向指定现金台生成真实金币。 */
-  private pay(patient: Customer, actor: Actor): void {
+  /** 顾客实际走到所属房门后自动放币，先提交幂等账单再生成本房金币。 */
+  private pay(patient: Customer): void {
     if (patient.clinicPaymentCreated) return;
 
-    const station = this.game.station(this.definition!.cashStationId);
+    const room = this.roomDefinition(patient.clinicRoomId);
+    const station = room && this.game.station(room.stationId);
 
     if (!station?.active) return;
 
@@ -706,15 +797,22 @@ export class ClinicSystem {
       record.amount = amount;
     }
 
-    state.cashDeposits.push({ customerId: patient.id, remaining: amount });
+    state.cashDeposits.push({
+      customerId: patient.id,
+      remaining: amount,
+      roomId: patient.clinicRoomId,
+      sourceStationId: station.id,
+    });
+
     const completed = this.commitTurnovers();
 
-    this.workerCycle(actor, `clinic:pay:${patient.id}`);
     this.settleCash();
 
-    this.game._emit('clinic-paid', '顾客在医馆完成付款', {
+    this.game._emit('clinic-paid', '顾客在本房门口放下金币后离院', {
       customerId: patient.id,
       roomId: patient.clinicRoomId,
+      cashSource: station.id,
+      from: { id: patient.id, x: patient.x, y: patient.y || 0, z: patient.z },
       amount,
     });
 
@@ -724,15 +822,38 @@ export class ClinicSystem {
   /** 先保存待出币余款再逐枚提交现金，任何落币事件内存档都能继续剩余金额。 */
   private settleCash(): void {
     const state = this.state!;
-    const station = this.game.station(this.definition!.cashStationId);
 
-    if (!station?.active) return;
+    for (const deposit of state.cashDeposits) {
+      const roomId =
+        deposit.roomId ||
+        state.records.find(
+          /** 兼容旧版没有出币来源字段的已记账余款。 */
+          (record) => record.customerId === deposit.customerId,
+        )?.roomId;
 
-    for (const deposit of state.cashDeposits)
+      const source =
+        deposit.sourceStationId ||
+        this.roomDefinition(roomId)?.stationId ||
+        this.definition!.cashStationId;
+
+      const station = this.game.station(source);
+
+      if (!station?.active) continue;
+
+      const room =
+        this.roomDefinition(roomId) ||
+        this.definition!.rooms.find(
+          /** 兼容只有来源设施而没有房号的待出币记录。 */ (entry) => entry.stationId === source,
+        );
+
+      const origin = room?.doorCashPoint || room?.doorPoint || station.cashPoint || station;
+      const cashSnapshot = { ...station, x: origin.x, z: origin.z };
+
       while (deposit.remaining > 0) {
         deposit.remaining--;
-        this.game._spawnCash(1, station);
+        this.game._spawnCash(1, cashSnapshot);
       }
+    }
 
     state.cashDeposits = state.cashDeposits.filter(
       /** 只保留尚未在真实现金台生成的钱，已到账部分不因读档再生。 */
@@ -749,7 +870,8 @@ export class ClinicSystem {
       (entry) => entry.id === definition.id,
     )!;
 
-    if (room.phase !== 'dirty' || !this.contact(actor, definition.cleanPoint)) return false;
+    if (room.phase !== 'dirty' || !this.contact(actor, definition.cleanPoint, definition.cleanArea))
+      return false;
 
     if (room.lastCleanAt === this.game.state.time) return true;
 
@@ -766,6 +888,7 @@ export class ClinicSystem {
     if (room.cleanProgress + 1e-8 < 1) return true;
 
     room.cleaned = true;
+    room.hasTrash = false;
     room.linen = 'clean';
     room.phase = 'empty';
     room.healingProgress = 0;
@@ -884,10 +1007,23 @@ export class ClinicSystem {
   private nurse(worker: Worker, dt: number): void {
     const patient = this.patients().find(
       /** 优先服务最早入床且仍未完成疗养的患者。 */
-      (entry) => entry.phase === 'clinic-treat',
+      (entry) =>
+        entry.phase === 'clinic-treat' &&
+        this.state!.rooms.some(
+          /** 已经变脏或失去预约的旧角色标记不能让护理员继续占床。 */
+          (room) =>
+            room.id === entry.clinicRoomId &&
+            room.built &&
+            room.phase === 'healing' &&
+            room.customerId === entry.id,
+        ),
     );
 
-    if (!patient) return;
+    if (!patient) {
+      this.idle(worker, this.definition!.nurseIdlePoint, dt);
+
+      return;
+    }
 
     const room = this.roomDefinition(patient.clinicRoomId)!;
 
@@ -898,14 +1034,30 @@ export class ClinicSystem {
   private housekeeper(worker: Worker, dt: number): void {
     const room = this.state!.rooms.find(
       /** 优先让最早可恢复的脏房重新接客。 */
-      (entry) => entry.built && entry.phase === 'dirty',
+      (entry) => entry.built && entry.phase === 'dirty' && entry.hasTrash,
     );
 
-    if (!room) return;
+    if (!room) {
+      this.idle(worker, this.definition!.housekeeperIdlePoint, dt);
+
+      return;
+    }
 
     const definition = this.roomDefinition(room.id)!;
 
     if (this.travel(worker, definition.cleanPoint, dt)) this.clean(worker, definition, dt);
+  }
+
+  /** 没有本岗任务时真实走回独立待命位，不占另一岗位的床侧工作点。 */
+  private idle(worker: Worker, point: Point | undefined, dt: number): void {
+    const destination =
+      point ||
+      this.game.levelDefinition.jobs.find(
+        /** 老作者配置缺少专门待命节点时，沿用该员工岗位的出生点。 */
+        (job) => job.id === worker.jobId,
+      )?.spawnPoint;
+
+    if (destination) this.travel(worker, destination, dt);
   }
 
   /** 三个新增岗位全部接共享疲劳，休息时不移动或继续推进服务进度。 */
@@ -918,14 +1070,7 @@ export class ClinicSystem {
     worker.working = false;
 
     if (worker.role === 'clinic-receptionist') {
-      const payable = this.patients().some(
-        /** 已到台的付款比新的接诊优先。 */
-        (entry) => entry.phase === 'clinic-pay' && entry.clinicAtPayment,
-      );
-
-      const point = payable ? this.definition.paymentPoint : this.definition.receptionPoint;
-
-      if (this.travel(worker, point, dt)) this.reception(worker, dt);
+      if (this.travel(worker, this.definition.receptionPoint, dt)) this.reception(worker, dt);
     } else if (worker.role === 'clinic-nurse') this.nurse(worker, dt);
     else if (worker.role === 'clinic-housekeeper') this.housekeeper(worker, dt);
 
@@ -959,12 +1104,26 @@ export class ClinicSystem {
     }
   }
 
-  /** 只在玩家身处医馆时接管前台提示，前两章继续经营但不互相覆盖目标。 */
+  /** 区域地贴可用且玩家靠近时提示入章，解锁后仅在医馆内接管前台目标。 */
   updateObjective(): void {
-    if (!this.active) return;
+    const definition = this.definition;
 
-    const definition = this.definition!;
+    if (!definition) return;
+
     const player = this.game.state.player;
+
+    if (!this.active) {
+      const expansion = this.game.expansions.find(
+        /** 只提示真实满足直接前置的唯一整区地贴，不提前覆盖旧章教学。 */
+        (stage) => stage.id === definition.requiresStage && stage.available && !stage.unlocked,
+      );
+
+      if (expansion && distance(player, expansion) <= 30)
+        this.game.state.objective = '踩下第3章地贴，开放疗养区域';
+
+      return;
+    }
+
     const bounds = definition.bounds;
 
     const north =
@@ -988,9 +1147,13 @@ export class ClinicSystem {
 
     const state = this.state!;
 
-    const paying = this.patients().some(
-      /** 医馆已形成的现金优先结算。 */
-      (patient) => patient.phase === 'clinic-pay',
+    const doorCash = this.game.state.cashPickups.some(
+      /** 只提示本章房门现金，不把餐馆或祭台收入混成疗养操作。 */
+      (coin) =>
+        definition.rooms.some(
+          /** 六房每个现金池用所属房间设施标识独立登记。 */
+          (room) => room.stationId === coin.cashierId,
+        ),
     );
 
     const healing = state.rooms.find(
@@ -1003,8 +1166,8 @@ export class ClinicSystem {
       (room) => room.phase === 'dirty',
     );
 
-    this.game.state.objective = paying
-      ? '回医馆前厅接诊台，办理康复收费'
+    this.game.state.objective = doorCash
+      ? '到疗愈房门口领取金币'
       : healing
         ? '靠近疗愈房床侧，停留填满进度条'
         : dirty
@@ -1013,7 +1176,7 @@ export class ClinicSystem {
                 /** 仅有候诊者时才提示接诊，不对空大厅误报。 */
                 (patient) => patient.phase === 'clinic-wait',
               )
-            ? '到医馆接诊台，为候诊顾客分配房间'
+            ? '到台后绿色接诊框，为候诊顾客分房'
             : !state.rooms.some(/** 首房没有建成前不提示并不存在的患者。 */ (room) => room.built)
               ? '建设01疗愈房，开始接待顾客'
               : '继续建设疗愈房，接诊、疗养和清理';

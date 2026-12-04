@@ -14,6 +14,7 @@ import type { ClinicDefinition } from '../simulation/ClinicSystem';
 import type { Point } from '../simulation/SimulationTypes';
 import { FacilityAuthoring } from './FacilityAuthoring';
 import { InteractionAreaAuthoring } from './InteractionAreaAuthoring';
+import { InteractionCueAuthoring } from './InteractionCueAuthoring';
 import { InteractionPointAuthoring } from './InteractionPointAuthoring';
 import { LevelAuthoring } from './LevelAuthoring';
 import { ObstacleAuthoring } from './ObstacleAuthoring';
@@ -74,6 +75,18 @@ export class ClinicAuthoring extends Component {
   progressRoots: Node[] = [];
   @property({ type: [Node], displayName: '疗养进度条填充（中心枢轴）' })
   progressFills: Node[] = [];
+  @property({ type: [Node], displayName: '房号编辑标记（游玩隐藏）' })
+  roomLabelNodes: Node[] = [];
+  @property({ type: [Node], displayName: '每房门口顾客放币点' })
+  doorCashPoints: Node[] = [];
+  @property({ type: [InteractionAreaAuthoring], displayName: '每房疗养真实范围' })
+  roomServiceAreas: InteractionAreaAuthoring[] = [];
+  @property({ type: [InteractionAreaAuthoring], displayName: '每房清扫真实范围' })
+  roomCleanAreas: InteractionAreaAuthoring[] = [];
+  @property({ type: [Node], displayName: '每房疗养操作框' })
+  serviceCueRoots: Node[] = [];
+  @property({ type: [Node], displayName: '每房清扫操作框' })
+  cleanCueRoots: Node[] = [];
   @property({ type: [Node], displayName: '待清洁床单' })
   dirtyNodes: Node[] = [];
   @property({ type: [Node], displayName: '已整理的干净床单' })
@@ -92,8 +105,12 @@ export class ClinicAuthoring extends Component {
   waitingPoints: Node[] = [];
   @property({ type: Node, displayName: '接诊员与玩家接诊站位' })
   receptionPoint: Node | null = null;
+  @property({ type: InteractionAreaAuthoring, displayName: '桌后接诊真实范围' })
+  receptionArea: InteractionAreaAuthoring | null = null;
   @property({ type: Node, displayName: '玩家收费与领币站位' })
   paymentPoint: Node | null = null;
+  @property({ type: Node, displayName: '旧档兼容领币点（新流程在每房门口领）' })
+  cashPickupPoint: Node | null = null;
   @property({ type: Node, displayName: '顾客康复交费点' })
   depositPoint: Node | null = null;
   @property({ type: [Node], displayName: '康复付款队列（与候诊分开）' })
@@ -102,6 +119,10 @@ export class ClinicAuthoring extends Component {
   laundryPoint: Node | null = null;
   @property({ type: Node, displayName: '净布草后勤站位' })
   linenPoint: Node | null = null;
+  @property({ type: Node, displayName: '护理员独立待命点' })
+  nurseIdlePoint: Node | null = null;
+  @property({ type: Node, displayName: '保洁员独立待命点' })
+  housekeeperIdlePoint: Node | null = null;
 
   /** 游戏加载即隐藏未开放区域，Editor始终保留完整可编辑作者层级。 */
   onLoad(): void {
@@ -123,6 +144,18 @@ export class ClinicAuthoring extends Component {
 
     for (const [index, root] of this.roomNodes.entries())
       root.active = expanded && state.unlockedStages.includes('build-' + this.roomIds[index]);
+
+    for (const label of this.roomLabelNodes) label.active = false;
+
+    for (const [index, id] of this.roomIds.entries()) {
+      const room = state.clinic?.rooms?.find(
+        /** 状态按稳定房号读取，不能用数组顺序替代房间身份。 */ (entry: any) => entry.id === id,
+      );
+
+      if (this.serviceCueRoots[index]) this.serviceCueRoots[index].active = room?.phase !== 'dirty';
+
+      if (this.cleanCueRoots[index]) this.cleanCueRoots[index].active = room?.phase === 'dirty';
+    }
   }
 
   /** 编译全部房间和公共点位，原生节点变换是预览与存档恢复时唯一布局来源。 */
@@ -156,6 +189,9 @@ export class ClinicAuthoring extends Component {
       exitPoint: point(this.exitPoint),
       waitingPoints: this.waitingPoints.map(/** 顺序对应独立候诊槽。 */ (node) => point(node)),
       receptionPoint: point(this.receptionPoint),
+      receptionArea: this.receptionArea?.vertices.map(
+        /** 接诊范围来自实际框顶点，玩家站在显示框内即可办理。 */ (node) => point(node),
+      ),
       paymentPoint: point(this.paymentPoint),
       depositPoint: point(this.depositPoint),
       paymentWaitingPoints: this.paymentWaitingPoints.map(
@@ -163,6 +199,10 @@ export class ClinicAuthoring extends Component {
       ),
       laundryPoint: point(this.laundryPoint),
       linenPoint: point(this.linenPoint),
+      nurseIdlePoint: this.nurseIdlePoint ? point(this.nurseIdlePoint) : base.nurseIdlePoint,
+      housekeeperIdlePoint: this.housekeeperIdlePoint
+        ? point(this.housekeeperIdlePoint)
+        : base.housekeeperIdlePoint,
       gates: base.gates?.map(
         /** 门中心同样取保存引用，日后挪门不会留下旧跨章锚点。 */ (gate, index) => ({
           ...gate,
@@ -178,6 +218,15 @@ export class ClinicAuthoring extends Component {
           servicePoint: point(this.servicePoints[index]),
           cleanPoint: point(this.cleanPoints[index]),
           doorPoint: point(this.doorPoints[index]),
+          doorCashPoint: this.doorCashPoints[index]
+            ? point(this.doorCashPoints[index])
+            : room.doorCashPoint,
+          serviceArea: this.roomServiceAreas[index]?.vertices.map(
+            /** 疗养和清扫分别保存自己的可编辑顶点。 */ (node) => point(node),
+          ),
+          cleanArea: this.roomCleanAreas[index]?.vertices.map(
+            /** 清扫操作与疗养点分离，避免刚治好仍原地站着就清掉垃圾。 */ (node) => point(node),
+          ),
         }),
       ),
     };
@@ -300,12 +349,491 @@ export class ClinicAuthoring extends Component {
     return { hidden, navigationChanged: false };
   }
 
+  /** 把六条进度条移到各自床的上方，远离床侧玩家头部与背负金币，不改变实际服务点。 */
+  repositionProgressBars() {
+    if (!EDITOR) throw new Error('只能在Creator中保存疗养进度条位置');
+
+    const positions = [];
+
+    for (const [index, root] of this.progressRoots.entries()) {
+      const bed = this.bedPoints[index];
+
+      if (!bed) throw new Error('进度条缺少对应床位：' + index);
+
+      root.setWorldPosition(bed.worldPosition.x, 5, bed.worldPosition.z);
+      positions.push({ roomId: this.roomIds[index], point: point(root) });
+    }
+
+    return { positions, servicePointsChanged: false };
+  }
+
+  /** 静态房号只保留Editor作者语义；运行房名由建设地贴及已建房动态状态提供，避免遮住价格。 */
+  hideStaticRoomLabels() {
+    if (!EDITOR) throw new Error('只能在Creator中保存静态房号的游玩显隐');
+
+    const labels = this.node.getComponentsInChildren(RegionLabelAuthoring).filter(
+      /** 只处理本章六个房号，不碰其他章节或公共设施标牌。 */
+      (author) => author.labelId.startsWith('clinic-room-') && author.labelId.endsWith('-label'),
+    );
+
+    this.roomLabelNodes = labels.map(
+      /** 现有DOM标牌按阶段判定，设置同一显露与隐藏阶段可确保游戏中始终不显示。 */
+      (author) => {
+        author.requiresStage = 'clinic-expansion';
+        author.hideAfterStage = 'clinic-expansion';
+
+        return author.node;
+      },
+    );
+
+    return { editorLabelsPreserved: this.roomLabelNodes.length, runtimeVisible: false };
+  }
+
+  /** 显式移动区域地贴到门前净空，避开闭合门叶的默认镜头遮挡，不自动覆盖日后手工摆位。 */
+  repositionClinicEntryPad() {
+    if (!EDITOR) throw new Error('只能在Creator中调整第3章区域地贴');
+
+    const level = this.node.parent?.getComponent(LevelAuthoring);
+
+    const source = level?.getDefaultDefinition().stages.find(
+      /** 只移动本章唯一的区域地贴，不改变房间、岗位、价格或解锁关系。 */
+      (stage) => stage.id === 'clinic-expansion',
+    );
+
+    const pad = level?.node
+      .getComponentsInChildren(UnlockPadAuthoring)
+      .find(/** 使用稳定身份定位真实作者节点。 */ (entry) => entry.unlockId === 'clinic-expansion');
+
+    if (!source || !pad) throw new Error('第3章区域地贴作者或基础位置缺失');
+
+    pad.node.setWorldPosition(source.x, pad.node.worldPosition.y, -source.z);
+    pad.baselinePosition.set(pad.node.worldPosition);
+
+    return {
+      id: pad.unlockId,
+      point: point(pad.node),
+      cost: pad.cost,
+      prerequisitesChanged: false,
+    };
+  }
+
+  /** 将可编辑业务顶点和持久操作边框关联，框内判定与可见区域始终使用同一数据。 */
+  private ensureClinicWorkArea(
+    parent: Node,
+    caption: string,
+    location: Point,
+    side: string,
+    index: number,
+    width: number,
+    color: Material,
+    white: Material,
+    mesh: Mesh,
+  ) {
+    let area = parent.getComponentsInChildren(InteractionAreaAuthoring).find(
+      /** 稳定用途与索引允许复用原作者范围。 */
+      (entry) => entry.side === side && entry.index === index,
+    );
+
+    if (!area) {
+      const node = new Node('真实交互范围 · ' + caption);
+
+      parent.addChild(node);
+      area = node.addComponent(InteractionAreaAuthoring);
+    }
+
+    area.side = side;
+    area.index = index;
+    area.product = side === 'cash' ? 'cash' : '';
+    area.node.setWorldPosition(location.x, 0, -location.z);
+
+    area.sourceJson = JSON.stringify({
+      contactId: 'clinic:' + parent.name + ':' + caption,
+      product: area.product,
+    });
+
+    for (const [vertex, [x, z]] of [
+      [-1, -1],
+      [1, -1],
+      [1, 1],
+      [-1, 1],
+    ].entries()) {
+      let node = area.vertices[vertex];
+
+      if (!node) {
+        node = new Node('范围顶点 ' + vertex);
+        area.node.addChild(node);
+        area.vertices.push(node);
+      }
+
+      node.setWorldPosition(location.x + (x * width) / 2, 0, -location.z - (z * width) / 2);
+    }
+
+    let visual = area.node.getChildByName('操作框与方向箭头');
+
+    if (!visual) {
+      visual = new Node('操作框与方向箭头');
+      area.node.addChild(visual);
+    }
+
+    const cue =
+      visual.getComponent(InteractionCueAuthoring) || visual.addComponent(InteractionCueAuthoring);
+
+    cue.caption = caption;
+    cue.sourceArea = area;
+    cue.standPoint = area.node;
+    cue.groundOffset = 0.14;
+    cue.arrowDirection.set(-1, 0, 0);
+
+    /** 线段父节点供现有标识组件按端点缩放，白衬与色线错层保证在房间底色上仍清楚。 */
+    const line = (name: string) => {
+      const root = new Node(name);
+
+      visual!.addChild(root);
+
+      for (const [label, material, thickness, y] of [
+        ['白色衬边', white, 0.3, 0],
+        ['操作颜色', color, 0.18, 0.04],
+      ] as const) {
+        const node = new Node(label);
+
+        root.addChild(node);
+        node.setPosition(0, y, 0);
+        node.setScale(thickness, 0.06, 1);
+        const renderer = node.addComponent(MeshRenderer);
+
+        renderer.mesh = mesh;
+        renderer.sharedMaterials = [material];
+      }
+
+      return root;
+    };
+
+    if (!cue.edges.length)
+      cue.edges = [0, 1, 2, 3].map(
+        /** 四边严格连接实际业务顶点。 */ (value) => line('边框 ' + value),
+      );
+
+    if (!cue.arrowParts.length)
+      cue.arrowParts = [0, 1, 2].map(
+        /** 三段箭头均为保存的原生节点。 */ (value) => line('箭头 ' + value),
+      );
+
+    cue.refresh();
+
+    return { area, visual };
+  }
+
+  /** 显式应用用户确认的长接诊台、逐房门口金币和独立清扫位，不重建六房或移动疗养点。 */
+  async reconfigureReceptionLayout() {
+    if (!EDITOR) throw new Error('只能在Creator中调整接诊台和每房操作点');
+
+    const level = this.node.parent?.getComponent(LevelAuthoring);
+    const definition = level?.getDefaultDefinition();
+    const clinic = definition?.clinic;
+
+    const cash = definition?.stations.find(
+      /** 前厅设施保留稳定身份，旧档金额不因地编调整而清零。 */ (entry) =>
+        entry.id === clinic?.cashStationId,
+    );
+
+    if (!level || !definition || !clinic || !cash || !this.cashNode || !this.areaRoot)
+      throw new Error('缺少已保存的医馆和新接诊布局定义');
+
+    const mesh = await persistent<Mesh>(builtinBox);
+    const body = this.cashNode.getChildByName('接诊台底座')?.getComponent(MeshRenderer);
+    const top = this.cashNode.getChildByName('接诊台白台面')?.getComponent(MeshRenderer);
+    const green = this.cleanLinenNodes[0]?.getComponent(MeshRenderer)?.sharedMaterials[0];
+
+    const amber = this.gateClosures[0]?.getChildByName('门叶金币横梁')?.getComponent(MeshRenderer)
+      ?.sharedMaterials[0];
+
+    const wood = body?.sharedMaterials[0];
+    const white = top?.sharedMaterials[0];
+
+    if (!body || !top || !green || !amber || !wood || !white)
+      throw new Error('缺少持久模型材质引用，不生成临时材质');
+
+    /** 全部站位和库存按世界坐标设置，父设施移动后不叠加第二次位移。 */
+    const setPoint = (node: Node, value: Point) =>
+      node.setWorldPosition(value.x, value.y || 0, -value.z);
+
+    /** 原生点按用途复用，设施移动时仍带动自己的业务点。 */
+    const nativePoint = (parent: Node, name: string, value: Point, kind: string, index = 0) => {
+      let author = parent
+        .getComponentsInChildren(InteractionPointAuthoring)
+        .find(
+          /** 只匹配同一业务槽，不动其它房间。 */ (entry) =>
+            entry.kind === kind && entry.index === index,
+        );
+
+      if (!author) {
+        const node = new Node(name);
+
+        parent.addChild(node);
+        author = node.addComponent(InteractionPointAuthoring);
+      }
+
+      author.kind = kind;
+      author.index = index;
+      author.sourceJson = JSON.stringify(value);
+      setPoint(author.node, value);
+
+      return author.node;
+    };
+
+    /** 可见纸团和污物使用持久原生网格，游玩只按脏房状态切换整组。 */
+    const part = (
+      parent: Node,
+      name: string,
+      material: Material,
+      position: number[],
+      scale: number[],
+    ) => {
+      const node = new Node(name);
+
+      parent.addChild(node);
+      node.setPosition(position[0], position[1], position[2]);
+      node.setScale(scale[0], scale[1], scale[2]);
+      const renderer = node.addComponent(MeshRenderer);
+
+      renderer.mesh = mesh;
+      renderer.sharedMaterials = [material];
+
+      return node;
+    };
+
+    setPoint(this.cashNode, cash);
+    this.cashNode.name = '医馆独立接诊台';
+
+    this.cashNode
+      .getComponent(FacilityAuthoring)!
+      .baselinePosition.set(this.cashNode.worldPosition);
+
+    body.node.setScale(cash.width, 1.7, cash.depth);
+    setPoint(body.node, { x: cash.x, y: 0.85, z: cash.z });
+    top.node.setScale(cash.width + 0.4, 0.25, cash.depth + 0.4);
+    setPoint(top.node, { x: cash.x, y: 1.85, z: cash.z });
+
+    for (const obstacle of this.cashNode.getComponentsInChildren(ObstacleAuthoring)) {
+      if (obstacle.obstacleId !== 'clinic-reception-body') continue;
+
+      setPoint(obstacle.node, cash);
+      obstacle.size.set(cash.width, 1, cash.depth);
+    }
+
+    if (!this.receptionPoint) throw new Error('缺少接诊站位');
+
+    this.receptionPoint.setParent(this.cashNode, true);
+    setPoint(this.receptionPoint, clinic.receptionPoint);
+    let receptionAnchor = this.receptionPoint.getComponent(InteractionPointAuthoring);
+
+    if (!receptionAnchor)
+      receptionAnchor = this.receptionPoint.addComponent(InteractionPointAuthoring);
+
+    receptionAnchor.kind = 'usePoint';
+    receptionAnchor.sourceJson = JSON.stringify(clinic.receptionPoint);
+
+    if (this.paymentPoint) {
+      setPoint(this.paymentPoint, clinic.paymentPoint);
+      const legacy = this.paymentPoint.getComponent(InteractionPointAuthoring);
+
+      if (legacy) legacy.kind = 'legacyClinicPaymentPoint';
+    }
+
+    this.cashPickupPoint = nativePoint(
+      this.cashNode,
+      '旧档兼容领币点',
+      cash.cashApproachPoint!,
+      'cashApproachPoint',
+    );
+
+    nativePoint(this.cashNode, '旧档现金输出点', cash.cashPoint!, 'cashPoint');
+
+    for (const [index, slot] of (cash.cashOutputSlots || []).entries())
+      nativePoint(this.cashNode, '旧档现金槽 ' + index, slot, 'cashOutputSlots', index);
+
+    for (const [index, value] of clinic.waitingPoints.entries())
+      setPoint(this.waitingPoints[index], value);
+
+    for (const [index, value] of (clinic.paymentWaitingPoints || []).entries())
+      if (this.paymentWaitingPoints[index]) setPoint(this.paymentWaitingPoints[index], value);
+
+    this.receptionArea = this.ensureClinicWorkArea(
+      this.cashNode,
+      '接诊',
+      clinic.receptionPoint,
+      'service',
+      0,
+      4,
+      green,
+      white,
+      mesh,
+    ).area;
+
+    for (const [index, room] of clinic.rooms.entries()) {
+      const root = this.roomNodes[index];
+
+      const station = definition.stations.find(
+        /** 每房是独立现金来源，读档仍按本房身份保存。 */ (entry) => entry.id === room.stationId,
+      )!;
+
+      setPoint(this.cleanPoints[index], room.cleanPoint);
+
+      this.doorCashPoints[index] = nativePoint(
+        root,
+        '顾客门口放币点',
+        room.doorCashPoint!,
+        'clinicDoorCashPoint',
+      );
+
+      nativePoint(root, '房门口现金点', station.cashPoint!, 'cashPoint');
+      nativePoint(root, '门口领币站位', station.cashApproachPoint!, 'cashApproachPoint');
+
+      for (const [slotIndex, slot] of (station.cashOutputSlots || []).entries())
+        nativePoint(root, '房门口现金槽 ' + slotIndex, slot, 'cashOutputSlots', slotIndex);
+
+      for (const child of root.children) if (child.name === '床侧真实站位框') child.active = false;
+
+      const service = this.ensureClinicWorkArea(
+        root,
+        '疗养',
+        room.servicePoint,
+        'service',
+        0,
+        4,
+        green,
+        white,
+        mesh,
+      );
+
+      const clean = this.ensureClinicWorkArea(
+        root,
+        '打扫',
+        room.cleanPoint,
+        'service',
+        1,
+        4,
+        amber,
+        white,
+        mesh,
+      );
+
+      this.roomServiceAreas[index] = service.area;
+      this.roomCleanAreas[index] = clean.area;
+      this.serviceCueRoots[index] = service.visual;
+      this.cleanCueRoots[index] = clean.visual;
+
+      this.ensureClinicWorkArea(
+        root,
+        '门口领金币',
+        station.cashApproachPoint!,
+        'cash',
+        0,
+        3,
+        amber,
+        white,
+        mesh,
+      );
+
+      let trash = root.getChildByName('房内地面垃圾');
+
+      if (!trash) {
+        trash = new Node('房内地面垃圾');
+        root.addChild(trash);
+
+        for (const [piece, [x, z]] of [
+          [-0.7, -0.5],
+          [0.4, -0.1],
+          [-0.1, 0.8],
+          [0.8, 0.7],
+        ].entries()) {
+          const paper = part(trash, '纸团 ' + (piece + 1), white, [x, 0.24, z], [0.8, 0.38, 0.7]);
+
+          paper.setRotationFromEuler(12 + piece * 9, piece * 37, 15);
+        }
+
+        part(trash, '污物一', wood, [-0.5, 0.06, 0.4], [1.3, 0.12, 0.9]);
+        part(trash, '污物二', wood, [0.5, 0.06, -0.6], [1.0, 0.12, 0.8]);
+      }
+
+      setPoint(trash, { x: room.cleanPoint.x - 1.7, y: 0, z: room.cleanPoint.z });
+      const oldTrash = this.dirtyNodes[index];
+
+      if (oldTrash && oldTrash !== trash) {
+        oldTrash.removeFromParent();
+        oldTrash.destroy();
+      }
+
+      this.dirtyNodes[index] = trash;
+    }
+
+    this.nurseIdlePoint = nativePoint(
+      this.areaRoot,
+      '护理员独立待命点',
+      clinic.nurseIdlePoint!,
+      'clinicNurseIdle',
+    );
+
+    this.housekeeperIdlePoint = nativePoint(
+      this.areaRoot,
+      '保洁员独立待命点',
+      clinic.housekeeperIdlePoint!,
+      'clinicHousekeeperIdle',
+    );
+
+    for (const spawn of level.node.getComponentsInChildren(SpawnMarker)) {
+      if (spawn.role !== SpawnRole.Worker || !spawn.markerId.startsWith('clinic-')) continue;
+
+      const job = definition.jobs.find(
+        /** 三个岗位分别读取自己显式的工作或待命位置。 */ (entry) => entry.id === spawn.markerId,
+      );
+
+      if (job?.spawnPoint) setPoint(spawn.node, job.spawnPoint);
+    }
+
+    return {
+      counter: { x: cash.x, z: cash.z, width: cash.width, depth: cash.depth },
+      reception: point(this.receptionPoint),
+      cleanPoints: this.cleanPoints.map(/** 审计疗养和清扫的分离位置。 */ (node) => point(node)),
+      trashGroups: this.dirtyNodes.length,
+      belts: this.refineWallBelts(),
+    };
+  }
+
+  /** 饰条沿墙短轴向两侧外推，长轴端部略内收，消除共面闪烁而不修改碰撞。 */
+  refineWallBelts() {
+    if (!EDITOR) throw new Error('只能在Creator中保存墙饰条修正');
+
+    let count = 0;
+
+    for (const renderer of this.node.getComponentsInChildren(MeshRenderer)) {
+      if (renderer.node.name !== '蓝色墙腰') continue;
+
+      const body = renderer.node.parent?.getChildByName('墙体');
+
+      if (!body) continue;
+
+      const horizontal = body.scale.x >= body.scale.z;
+
+      renderer.node.setScale(
+        horizontal ? Math.max(0.01, body.scale.x - 0.04) : body.scale.x + 0.06,
+        0.3,
+        horizontal ? body.scale.z + 0.06 : Math.max(0.01, body.scale.z - 0.04),
+      );
+
+      count++;
+    }
+
+    return { adjustedBelts: count, normalOffsetPerSide: 0.03, navigationChanged: false };
+  }
+
   /** 首次构建只追加本章与双门边界，重复调用完整保留用户已经调整的场景。 */
   async buildChapter(configJson: string) {
     if (!EDITOR) throw new Error('只能在Creator中创建第三章原生作者场景');
 
     if (this.areaRoot) {
       this.hidePathFloors();
+      this.hideStaticRoomLabels();
 
       return { preserved: true, rooms: this.roomNodes.length };
     }
@@ -381,11 +909,15 @@ export class ClinicAuthoring extends Component {
 
       shape('墙体', node, 'stone', { ...location, y: height / 2 }, [width, height, depth]);
 
-      shape('蓝色墙腰', node, 'blue', { ...location, y: height * 0.65 }, [
-        width + 0.05,
-        0.3,
-        depth,
-      ]);
+      shape(
+        '蓝色墙腰',
+        node,
+        'blue',
+        { ...location, y: height * 0.65 },
+        width >= depth
+          ? [Math.max(0.01, width - 0.04), 0.3, depth + 0.06]
+          : [width + 0.06, 0.3, Math.max(0.01, depth - 0.04)],
+      );
 
       obstacle('clinic-' + name, node, location, width, depth, enabled);
 
@@ -578,21 +1110,16 @@ export class ClinicAuthoring extends Component {
       ])
         shape('床侧真实站位框', root, 'white', { x, y: 0.11, z }, [width, 0.08, depth]);
 
-      const bar = group('靠近时疗养进度条', root, { ...room.servicePoint, y: 5.0 });
+      const barPoint = { ...room.bedPoint, y: 5.0 };
+      const bar = group('靠近时疗养进度条', root, barPoint);
 
-      const back = shape(
-        '进度条底框',
-        bar,
-        'dark',
-        { ...room.servicePoint, y: 5.0 },
-        [5.4, 0.7, 0.35],
-      );
+      const back = shape('进度条底框', bar, 'dark', barPoint, [5.4, 0.7, 0.35]);
 
       const fill = shape(
         '进度条填充',
         bar,
         'green',
-        { ...room.servicePoint, y: 5.0, z: center.z - 0.26 },
+        { ...barPoint, z: center.z - 0.26 },
         [5, 0.45, 0.08],
       );
 
@@ -607,8 +1134,9 @@ export class ClinicAuthoring extends Component {
       label.title = String(index + 1).padStart(2, '0') + '疗愈房';
       label.category = 'service';
       label.requiresStage = 'clinic-expansion';
-      label.hideAfterStage = room.stageId || 'build-' + room.id;
+      label.hideAfterStage = 'clinic-expansion';
       label.anchorHeight = 3;
+      this.roomLabelNodes.push(labelNode);
       obstacle(room.id + '-bed', root, center, station.width, station.depth, room.stageId);
     }
 
@@ -622,8 +1150,15 @@ export class ClinicAuthoring extends Component {
     cashFacility.stationId = clinic.cashStationId;
     cashFacility.sourcePath = 'Clinic/Reception';
     cashFacility.baselinePosition.set(this.cashNode.worldPosition);
-    shape('接诊台底座', this.cashNode, 'wood', { ...cashDefinition, y: 0.85 }, [5, 1.7, 4]);
-    shape('接诊台白台面', this.cashNode, 'white', { ...cashDefinition, y: 1.85 }, [5.4, 0.25, 4.3]);
+    shape('接诊台底座', this.cashNode, 'wood', { ...cashDefinition, y: 0.85 }, [4, 1.7, 10]);
+
+    shape(
+      '接诊台白台面',
+      this.cashNode,
+      'white',
+      { ...cashDefinition, y: 1.85 },
+      [4.4, 0.25, 10.4],
+    );
 
     this.receptionPoint = marker('玩家接诊站位', area, clinic.receptionPoint);
 
@@ -649,7 +1184,7 @@ export class ClinicAuthoring extends Component {
       node.getComponent(InteractionPointAuthoring)!.index = index;
     }
 
-    obstacle('clinic-reception-body', this.cashNode, cashDefinition, 5, 4);
+    obstacle('clinic-reception-body', this.cashNode, cashDefinition, 4, 10);
     this.spawnPoint = marker('独立医馆顾客出生', area, clinic.spawnPoint);
     this.exitPoint = marker('独立医馆顾客离院', area, clinic.exitPoint);
 
@@ -736,6 +1271,8 @@ export class ClinicAuthoring extends Component {
     level.minZ = Math.min(level.minZ, -120);
     this.ensurePaymentQueue();
     this.hidePathFloors();
+    this.hideStaticRoomLabels();
+    await this.reconfigureReceptionLayout();
 
     return {
       preserved: false,
@@ -754,6 +1291,9 @@ export class ClinicAuthoring extends Component {
       this.spawnPoint,
       this.exitPoint,
       this.receptionPoint,
+      this.receptionArea?.node || null,
+      this.nurseIdlePoint,
+      this.housekeeperIdlePoint,
       this.paymentPoint,
       this.depositPoint,
       this.laundryPoint,
@@ -768,6 +1308,10 @@ export class ClinicAuthoring extends Component {
       ...this.doorPoints,
       ...this.progressRoots,
       ...this.progressFills,
+      ...this.roomLabelNodes,
+      ...this.doorCashPoints,
+      ...this.roomServiceAreas.map(/** 每房服务范围必须实际保存。 */ (area) => area.node),
+      ...this.roomCleanAreas.map(/** 每房打扫范围必须实际保存。 */ (area) => area.node),
       ...this.dirtyNodes,
       ...this.cleanLinenNodes,
       ...this.waitingPoints,
@@ -781,6 +1325,13 @@ export class ClinicAuthoring extends Component {
       gates: this.gatePoints.length,
       progressBars: this.progressFills.length,
       paymentQueueSlots: this.paymentWaitingPoints.length,
+      receptionPoint: this.receptionPoint && point(this.receptionPoint),
+      receptionAreaVertices: this.receptionArea?.vertices.length || 0,
+      doorCashPoints: this.doorCashPoints.map(/** 输出门口实际放币点。 */ (node) => point(node)),
+      cleanPoints: this.cleanPoints.map(/** 输出独立清扫位。 */ (node) => point(node)),
+      trashParts: this.dirtyNodes.map(
+        /** 每房垃圾须有可见实体子模型。 */ (node) => node.children.length,
+      ),
       depositPoint: this.depositPoint && point(this.depositPoint),
       references: references.length,
       validReferences: references.filter(

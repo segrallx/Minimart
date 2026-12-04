@@ -48,6 +48,7 @@ function snapshot(current) {
         customerId: room.customerId,
         healingProgress: room.healingProgress,
         cleanProgress: room.cleanProgress,
+        hasTrash: room.hasTrash,
         completedTurnovers: room.completedTurnovers,
       }),
     ),
@@ -120,6 +121,39 @@ try {
     game.state.clinic.served * (definition.clinic.price ?? 30),
     '医馆收入只按本章实际付款账单累计',
   );
+
+  const payments = driver.events.filter(
+    /** 本章患者自己走到房门口放钱，不能通过前台人工收费推进。 */
+    (event) => event.type === 'clinic-paid',
+  );
+
+  assert.equal(payments.length, game.state.clinic.served);
+
+  for (const payment of payments) {
+    const room = definition.clinic.rooms.find(
+      /** 同一患者只给自己刚离开的房间付款，不将别房或前台当作现金归属。 */
+      (entry) => entry.id === payment.roomId,
+    );
+
+    const door = room.doorCashPoint || room.doorPoint;
+
+    assert.equal(payment.cashSource, room.stationId, '现金归属必须是患者实际使用的房间');
+
+    assert(
+      payment.position &&
+        Math.hypot(payment.position.x - door.x, payment.position.z - door.z) <= 0.45,
+      '患者必须真实到达所属房门口后才生成收入',
+    );
+  }
+
+  assert(
+    !driver.history.some(
+      /** 自然驱动不再有去前台办理离院结算的人工任务。 */
+      (entry) => entry.kind === 'clinic-pay',
+    ),
+  );
+
+  report.doorPayments = payments;
 
   assert(
     game.state.customers

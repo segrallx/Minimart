@@ -54,6 +54,9 @@ class GameplayHazardsStub {}
 /** 旧店夹具不含餐馆组件，只保留新作者类型身份，继续执行真实关卡编译逻辑。 */
 class RestaurantStub {}
 
+/** 旧店夹具不含医馆组件，仅隔离新增作者依赖，继续验证生产关卡编译与场景数据隔离。 */
+class ClinicStub {}
+
 /** 兼容作者组件中读取的节点坐标。 */
 class VecStub {
   /** 保存向量值，不模拟引擎矩阵计算。 */
@@ -171,6 +174,9 @@ function loadAuthoring() {
       return { VideoCourtyardAuthoring: VideoCourtyardStub };
 
     if (path === './RestaurantAuthoring') return { RestaurantAuthoring: RestaurantStub };
+
+    if (path === './ClinicAuthoring' || path === './ClinicAuthoring.ts')
+      return { ClinicAuthoring: ClinicStub };
 
     if (path === './DeliveryTaskAuthoring') return { DeliveryTaskAuthoring: DeliveryTaskStub };
 

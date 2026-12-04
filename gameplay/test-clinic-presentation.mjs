@@ -85,10 +85,15 @@ test('医馆床侧三维进度条以左端为锚且重返后延续持久进度',
 
   room.phase = 'dirty';
   room.linen = 'dirty';
+  room.hasTrash = true;
   renderer.sync(state, game);
   assert.equal(root.active, false);
   assert.equal(dirty.active, true);
   assert.equal(linen.active, false);
+
+  room.hasTrash = false;
+  renderer.sync(state, game);
+  assert.equal(dirty.active, false, '真实垃圾清完后不得仅凭旧dirty阶段继续显示');
 
   state.unlockedStages = [];
   renderer.sync(state, game);
@@ -113,8 +118,11 @@ test('医馆房态只读取已建房作者点且不会混入购物需求或餐�
     rooms: [
       {
         id: room.id,
+        stationId: room.id,
+        cashStationId: room.id,
         stageId: 'build-clinic-room-06',
         servicePoint: { x: 33, y: 0, z: -90 },
+        cleanPoint: { x: 33, y: 0, z: -96 },
       },
     ],
   };
@@ -125,7 +133,9 @@ test('医馆房态只读取已建房作者点且不会混入购物需求或餐�
     stations: [
       { id: 'restaurant-cash', active: true, cashApproachPoint: { x: 999, z: 999 } },
       { id: 'clinic-cash', active: true, cashApproachPoint: { x: 14, z: -60 } },
+      { id: room.id, active: true, cashApproachPoint: { x: 30, z: -84 } },
     ],
+    cashPickups: [{ cashierId: room.id, value: 30 }],
   };
 
   const hints = clinicInteractionHints(state, definition);
@@ -139,21 +149,46 @@ test('医馆房态只读取已建房作者点且不会混入购物需求或餐�
   assert.equal(hint.z, -90);
   assert.equal(hint.y, 10, '疗养中的房态牌高于高度5的原生条，避免文字遮挡真实填充');
   assert.equal(hint.patience, null);
-  assert.equal(hints[1].text, '康复收费');
-  assert.equal(hints[2].text, '医馆领金币');
-  assert.equal(hints[2].x, 14);
+  assert.equal(hints[1].text, '领取金币');
+  assert.equal(hints[1].x, 30);
+  assert.equal(hints[1].z, -84);
+  assert.equal(hints.length, 3, '前台只接诊，没有旧的收费或领币提示');
+
+  assert.equal(
+    clinicInteractionHints({ ...state, cashPickups: [] }, definition).length,
+    2,
+    '本房没有实际金币时不提前显示领取提示',
+  );
+
   room.healingActive = false;
   assert.equal(clinicRoomText(room, '06房'), '06房 · 靠近疗养 40%');
 
   assert.equal(
     clinicInteractionHints({ ...state, unlockedStages: ['clinic-expansion'] }, definition).length,
-    3,
+    1,
+  );
+
+  room.phase = 'dirty';
+  room.hasTrash = true;
+
+  const dirtyHints = clinicInteractionHints(state, definition);
+
+  const clean = dirtyHints.find(
+    /** 清扫位独立于疗养站位和门口金币。 */ (entry) => entry.text === '打扫垃圾',
+  );
+
+  assert.equal(clean.x, 33);
+  assert.equal(clean.z, -96);
+  assert.equal(dirtyHints.length, 3, '脏房只显示清扫与有币的门口，不叠加房态百分比牌');
+
+  assert(
+    !dirtyHints.some(/** 脏房不再同时显示另一块房态牌。 */ (entry) => entry.kind === 'clinic-room'),
   );
 
   assert.equal(clinicInteractionHints({ ...state, unlockedStages: [] }, definition).length, 0);
   assert.equal(clinicInteractionHints(state).length, 0);
   assert.equal(clinicCustomerPresentation({ phase: 'clinic-wait' }).text, '候诊');
-  assert.equal(clinicCustomerPresentation({ phase: 'clinic-pay' }).text, '康复 · 去付款');
+  assert.equal(clinicCustomerPresentation({ phase: 'clinic-pay' }).text, '康复 · 离院');
   assert.equal(clinicCustomerPresentation({ phase: 'clinic-exit' }).text, '');
 });
 

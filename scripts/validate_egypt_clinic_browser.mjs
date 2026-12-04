@@ -221,6 +221,8 @@ async function bedside(roomId) {
         fillScaleX: a.progressFills[index].scale.x,
         fillX: a.progressFills[index].position.x,
         dirtyVisible: a.dirtyNodes[index].activeInHierarchy,
+        hasTrash: room.hasTrash,
+        cleanProgress: room.cleanProgress,
         patientId: patient?.id,
         patientPhase: patient?.phase,
         patientClinic: patient?.clinic,
@@ -284,7 +286,7 @@ async function progressProjection(roomId) {
 async function act(point, condition, options = {}) {
   return page.evaluate(
     /** 同步实际Game和WebGL，保留所有原有经营、员工工资与金币飞行事件。 */
-    ({ target, test, maxFrames, roomId, patientId, threshold, gate }) => {
+    ({ target, test, maxFrames, roomId, patientId, threshold, gate, cashSource }) => {
       const c = window.__mm;
       const g = c.simulation;
 
@@ -333,9 +335,14 @@ async function act(point, condition, options = {}) {
                     ? room?.phase === 'dirty'
                     : test === 'paid'
                       ? patient?.clinicPaymentCreated || !patient
-                      : test === 'cleaned'
-                        ? room?.phase === 'empty'
-                        : frame === maxFrames - 1;
+                      : test === 'cash-collected'
+                        ? !g.state.cashPickups.some(
+                            /** 只等待本房门口的现金被实际领取。 */
+                            (coin) => coin.cashierId === cashSource,
+                          )
+                        : test === 'cleaned'
+                          ? room?.phase === 'empty'
+                          : frame === maxFrames - 1;
 
         if (done) {
           c.sceneView.sync(g.state, g);
@@ -389,6 +396,130 @@ async function screenshot(name, target, zoom = 26) {
   report.screenshots.push(name);
 }
 
+/** 对已保存的蓝饰条读取真实厚度，再以玩家连续行走和跟随相机拍多帧，核验移动时没有共面花纹。 */
+async function validateWallMotion() {
+  const geometry = await page.evaluate(
+    /** 以墙体、蓝条的实际世界尺度核对法线间距，不靠截图中的一条蓝线猜深度。 */
+    () => {
+      const root = window.__mm.levelAuthoring.getClinicAuthoring().node;
+      const belts = [];
+
+      /** 只检查本章有成对墙体与蓝腰的持久节点，其他章节原模型保持原样。 */
+      const visit = (node) => {
+        const wall = node.getChildByName('墙体');
+        const belt = node.getChildByName('蓝色墙腰');
+
+        if (wall && belt) {
+          const horizontal = Math.abs(wall.worldScale.x) >= Math.abs(wall.worldScale.z);
+          const widthDelta = Math.abs(belt.worldScale.x) - Math.abs(wall.worldScale.x);
+          const depthDelta = Math.abs(belt.worldScale.z) - Math.abs(wall.worldScale.z);
+          const xOffset = Math.abs(belt.worldPosition.x - wall.worldPosition.x);
+          const zOffset = Math.abs(belt.worldPosition.z - wall.worldPosition.z);
+          const material = belt.getComponent('cc.MeshRenderer')?.sharedMaterials[0];
+
+          belts.push({
+            name: node.name,
+            width: Math.abs(wall.worldScale.x),
+            depth: Math.abs(wall.worldScale.z),
+            faceClearance:
+              (horizontal ? depthDelta : widthDelta) / 2 - (horizontal ? zOffset : xOffset),
+            endInset:
+              -(horizontal ? widthDelta : depthDelta) / 2 - (horizontal ? xOffset : zOffset),
+            material: material?.name || null,
+          });
+        }
+
+        for (const child of node.children) visit(child);
+      };
+
+      visit(root);
+
+      return belts;
+    },
+  );
+
+  assert(geometry.length >= 30, '必须覆盖南边界和六房墙面蓝饰条');
+
+  for (const belt of geometry) {
+    assert(belt.faceClearance >= 0.025, '蓝条与墙面仍共面：' + belt.name);
+    assert(belt.endInset >= 0.015, '蓝条长轴端帽尚未收进墙角：' + belt.name);
+    assert(belt.material && /Video-blue/.test(belt.material), '蓝饰条缺少原持久蓝材质');
+  }
+
+  const raw = new URL('../temp/egypt-clinic/wall-motion/', import.meta.url);
+
+  await fs.mkdir(raw, { recursive: true });
+  const frames = [];
+
+  for (const route of [
+    { id: 'room-corner', from: { x: -5, z: -81 }, to: { x: -47, z: -81 } },
+    { id: 'south-boundary', from: { x: -35, z: -46 }, to: { x: 25, z: -46 } },
+  ]) {
+    await act(route.from, 'arrived');
+
+    await page.evaluate(
+      /** 只发一次普通移动，后续相机跟随玩家连续行走，不逐帧传送或固定世界视角。 */
+      (point) => {
+        if (!window.__mm.simulation.moveTo(point.x, point.z))
+          throw new Error('墙面移动验收缺少真实路径：' + JSON.stringify(point));
+      },
+      route.to,
+    );
+
+    for (let index = 0; index < 12; index++) {
+      await act(null, 'wait', { maxFrames: 3 });
+
+      await page.evaluate(
+        /** 摄影只按当前真实玩家位置跟随，相邻帧对应不同位置及投影视角。 */
+        () => {
+          const c = window.__mm;
+
+          c.cameraRig.update(c.simulation.state.player, 30, false);
+          c.cameraRig.camera.camera.update(true);
+          c.hud.update(c.simulation.state, c.simulation);
+          c.lateUpdate();
+        },
+      );
+
+      await page.evaluate(
+        /** 等待两帧提交实际移动后的墙体，截图不复用旧帧。 */
+        () =>
+          new Promise(
+            /** 第二帧读出稳定WebGL画面。 */ (resolve) =>
+              requestAnimationFrame(
+                /** 第一帧刷新跟随镜头。 */ () => requestAnimationFrame(resolve),
+              ),
+          ),
+      );
+
+      const name = `wall-${route.id}-${String(index).padStart(2, '0')}.png`;
+      const file = new URL(name, raw);
+
+      await page.screenshot({ path: file.pathname, scale: 'css' });
+
+      const sample = await page.evaluate(
+        /** 位置与时间用于确认每帧确实在行走，避免静止镜头掩盖深度闪烁。 */
+        () => ({
+          time: window.__mm.simulation.state.time,
+          player: {
+            x: window.__mm.simulation.state.player.x,
+            z: window.__mm.simulation.state.player.z,
+          },
+        }),
+      );
+
+      frames.push({ route: route.id, frame: index, ...sample, raw: file.pathname });
+
+      if ([0, 4, 8, 11].includes(index)) {
+        await fs.copyFile(file, new URL(name, output));
+        report.screenshots.push(name);
+      }
+    }
+  }
+
+  return { geometry, frames, rawDirectory: raw.pathname, ordinaryMovement: true };
+}
+
 try {
   await page.goto(url.href, { waitUntil: 'domcontentloaded' });
   await ready();
@@ -426,6 +557,7 @@ try {
             customerId: event.customerId,
             roomId: event.roomId,
             amount: event.amount,
+            cashSource: event.cashSource,
           });
       };
 
@@ -447,8 +579,11 @@ try {
   assert(report.loaded.loaded);
   assert.equal(report.loaded.roomCount, 6);
   assert(!report.loaded.hired.includes(report.loaded.definition.nurseJobId));
-  assert.notEqual(report.loaded.definition.cashStationId, report.loaded.restaurant.cashStationId);
   assert.notDeepEqual(report.loaded.definition.spawnPoint, report.loaded.restaurant.spawnPoint);
+
+  for (const entry of report.loaded.definition.rooms)
+    assert.notEqual(entry.cashStationId || entry.stationId, report.loaded.restaurant.cashStationId);
+
   report.expanded = await authoredState();
   assert(report.expanded.areaVisible);
   assert.equal(report.expanded.gates.length, 2);
@@ -547,20 +682,58 @@ try {
   assert.equal(report.healed.phase, 'dirty');
   assert.equal(report.healed.rootVisible, false);
   assert(report.healed.dirtyVisible);
-  await screenshot('browser-05-healed-room-dirty.png', room.bedPoint, 26);
+  assert(report.healed.hasTrash);
 
-  await act(report.loaded.definition.paymentPoint, 'paid', { patientId });
-
-  await screenshot(
-    'browser-06-independent-clinic-cash.png',
-    report.loaded.definition.receptionPoint,
-    27,
+  assert(
+    Math.hypot(room.cleanPoint.x - room.servicePoint.x, room.cleanPoint.z - room.servicePoint.z) >=
+      5.9,
   );
 
+  await act(null, 'wait', { maxFrames: 80 });
+  report.stillAtTreatmentPoint = await bedside(room.id);
+  assert.equal(report.stillAtTreatmentPoint.phase, 'dirty', '治疗原位停留不能顺带完成清扫');
+  assert.equal(report.stillAtTreatmentPoint.cleanProgress, 0);
+  assert(report.stillAtTreatmentPoint.hasTrash && report.stillAtTreatmentPoint.dirtyVisible);
+  await screenshot('browser-05-healed-room-trash.png', room.bedPoint, 26);
+  await act(null, 'paid', { patientId });
+
+  report.roomCash = await page.evaluate(
+    /** 患者自行到本房门口放下金币，玩家仍在治疗点，不存在前台收费操作。 */
+    (id) => {
+      const g = window.__mm.simulation;
+
+      const room = g.levelDefinition.clinic.rooms.find(
+        /** 按同房独立现金取门口站位。 */ (entry) => entry.id === id,
+      );
+
+      const source = room.cashStationId || room.stationId;
+      const station = g.station(source);
+
+      return {
+        source,
+        point: station.cashApproachPoint,
+        coins: g.state.cashPickups.filter(
+          /** 只数该房已落地的真实金币。 */ (coin) => coin.cashierId === source,
+        ),
+        frontCash: g.state.cashPickups.filter(
+          /** 前台已不接收疗养费用。 */ (coin) => coin.cashierId === 'clinic-cash',
+        ),
+      };
+    },
+    room.id,
+  );
+
+  assert.equal(report.roomCash.source, room.stationId);
+  assert(report.roomCash.coins.length > 0, '本房门口必须确实留下可领取现金');
+  assert.equal(report.roomCash.frontCash.length, 0, '医馆前台不再代收本房费用');
+  await screenshot('browser-06-room-door-coins.png', room.doorCashPoint || room.doorPoint, 25);
+  await act(report.roomCash.point, 'cash-collected', { cashSource: report.roomCash.source });
   await act(room.cleanPoint, 'cleaned', { roomId: room.id });
   report.cleaned = await bedside(room.id);
   assert.equal(report.cleaned.phase, 'empty');
   assert.equal(report.cleaned.dirtyVisible, false);
+  assert.equal(report.cleaned.hasTrash, false);
+  await screenshot('browser-07-cleaned-room.png', room.bedPoint, 26);
 
   report.final = await page.evaluate(
     /** 结账证据与实际独立现金归属同时保存，所有患者仍归医馆而非餐厅。 */
@@ -571,7 +744,6 @@ try {
       return {
         served: g.state.clinic.served,
         revenue: g.state.clinic.revenue,
-        cashStationId: g.levelDefinition.clinic.cashStationId,
         cash: g.state.cashPickups.map(
           /** 独立现金归属来自实际币片。 */ (coin) => ({
             id: coin.id,
@@ -600,6 +772,7 @@ try {
 
   assert.equal(paid.length, 1);
   assert.equal(paid[0].amount, report.loaded.definition.price);
+  assert.equal(paid[0].cashSource, room.stationId);
   assert(report.final.served > report.loaded.served);
 
   assert(
@@ -622,6 +795,7 @@ try {
   );
 
   assert(report.officialSavesUntouched);
+  report.wallMotion = await validateWallMotion();
   assert.deepEqual(report.errors, []);
   assert.deepEqual(report.network, []);
   report.passed = true;

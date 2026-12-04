@@ -95,7 +95,7 @@ export class ClinicRenderer {
       }
 
       if (author.dirtyNodes[index])
-        author.dirtyNodes[index].active = built && room?.phase === 'dirty';
+        author.dirtyNodes[index].active = built && (room?.hasTrash ?? room?.phase === 'dirty');
 
       if (author.cleanLinenNodes?.[index])
         author.cleanLinenNodes[index].active = built && room?.linen === 'clean';
