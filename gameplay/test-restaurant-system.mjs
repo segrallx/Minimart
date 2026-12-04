@@ -1041,17 +1041,17 @@ test('一桌三等位满员停生客，脏桌只保留三位等位且清桌后�
 });
 
 /** 反馈读取正式配方和生产状态，实际开工后不因原料已扣空而错误报告缺料。 */
-test('厨房反馈区分真实缺料、十二秒加工、离位暂停及餐台已满', () => {
+test('厨房反馈区分真实缺料、六秒加工、离位暂停及餐台已满', () => {
   const { definition } = fixture({ maxCustomers: 0 });
 
   const source = definition.stations.find(
-    /** 保持正式双料配方和十二秒时长，仅使用专项夹具的独立站位。 */
+    /** 保持正式双料配方和六秒时长，仅使用专项夹具的独立站位。 */
     (station) => station.id === definition.restaurant.kitchenStationId,
   );
 
   source.recipe = { tomato: 4, egg: 4 };
   source.capacity = 4;
-  definition.restaurant.cookSeconds = 12;
+  definition.restaurant.cookSeconds = 6;
   const game = new Game({ levelDefinition: definition });
   const kitchen = game.station('fixture-kitchen');
 
@@ -1067,7 +1067,7 @@ test('厨房反馈区分真实缺料、十二秒加工、离位暂停及餐台�
   assert.equal(kitchen.processing, false);
   assert.deepEqual(kitchen.inputs, { tomato: 2, egg: 1 });
   kitchen.inputs = { tomato: 4, egg: 4 };
-  tick(game, 6);
+  tick(game, 3);
   feedback = game.restaurantSystem.getKitchenFeedback();
   assert.equal(feedback.status, 'processing');
   assert(Math.abs(feedback.progress - 0.5) < 1e-8);
@@ -1081,7 +1081,7 @@ test('厨房反馈区分真实缺料、十二秒加工、离位暂停及餐台�
   assert(Math.abs(feedback.progress - 0.5) < 1e-8);
   assert.equal(kitchen.stock, 0);
   stand(game, kitchen.staffPoint);
-  tick(game, 6);
+  tick(game, 3);
   assert.equal(kitchen.stock, 1);
   assert.equal(game.restaurantSystem.getKitchenFeedback().status, 'missing');
   kitchen.stock = 4;

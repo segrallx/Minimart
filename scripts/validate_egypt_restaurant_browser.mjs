@@ -331,7 +331,7 @@ try {
     },
   );
 
-  assert.equal(report.geometry.cookSeconds, 12);
+  assert.equal(report.geometry.cookSeconds, 6);
   assert.equal(report.geometry.capacity, 4);
   assert(Math.abs(report.geometry.width - 8.4) < 0.001);
   assert(Math.abs(report.geometry.depth - 3.5) < 0.001);
