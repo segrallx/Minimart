@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-12-04T09:15:06.533Z",
+  "sourceCommit": "a4c10b7",
+  "pickup": {
+    "result": {
+      "type": "string",
+      "value": "{\"bag\":[\"cloth\",\"cloth\"],\"label\":\"背篓 布卷 2\",\"hidden\":false}"
+    }
+  },
+  "deposit": {
+    "result": {
+      "type": "string",
+      "value": "{\"bag\":[],\"label\":\"背篓 \",\"hidden\":true,\"ritual\":{\"phase\":\"idle\",\"timer\":0,\"completed\":0,\"dispatched\":0,\"sequence\":0,\"serviceId\":null,\"operatorId\":null,\"materialConsumed\":false,\"rewardCreated\":false,\"coffinProgress\":0,\"queuedBodies\":3,\"startedAt\":0.01619999998807907,\"bodyPreloadedAvailable\":true,\"bodyConsumed\":0,\"bodyDelivered\":1,\"bodyDelivery\":{\"active\":false,\"elapsed\":5.2,\"progress\":1,\"sequence\":1},\"cashCapacity\":300},\"draws\":95}"
+    }
+  },
+  "errors": [],
+  "inputs": "独立新档正常点击取布、放布；不注入资源或进度，不另跑整章"
+}

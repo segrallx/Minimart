@@ -1,0 +1,119 @@
+{
+  "sourceCommit": "a4c10b7",
+  "fullVerifyInitial": {
+    "tests": 910,
+    "passed": 909,
+    "failed": 1,
+    "durationMs": 950024.217584,
+    "failure": "旧渲染替身Material缺少引擎默认passes数组；仅补齐测试替身，无运行时修改"
+  },
+  "finalCurrentTests": {
+    "tests": 909,
+    "passed": 909,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 39291.042583,
+    "excluded": "test-big-store-full-playthrough.mjs，已在首次全量中通过且不依赖所修测试替身"
+  },
+  "longBigStorePassed": {
+    "done": true,
+    "gameSeconds": 32263.999999670745,
+    "configuredFacilities": 88,
+    "activeFacilities": 86,
+    "inactiveStationIds": [
+      "Plant_Coffee10",
+      "Plant_Coffee9"
+    ],
+    "buildPads": 97,
+    "jobPads": 27,
+    "unlocked": 97,
+    "hired": 27,
+    "served": 4812,
+    "initialCollected": 20,
+    "earned": 44542,
+    "spent": 44518,
+    "money": 44,
+    "stocked": [
+      "bread",
+      "butter",
+      "carrot",
+      "coffee",
+      "coffeeBag",
+      "coffeeCup",
+      "cola",
+      "egg",
+      "flour",
+      "ketchup",
+      "milk",
+      "mozzarella",
+      "pizza",
+      "sauce",
+      "tomato",
+      "waterBottle",
+      "wheat"
+    ],
+    "produced": [
+      "bread",
+      "butter",
+      "coffeeBag",
+      "coffeeCup",
+      "cola",
+      "egg",
+      "flour",
+      "ketchup",
+      "milk",
+      "mozzarella",
+      "pizza",
+      "sauce"
+    ],
+    "pickedUp": [
+      "bread",
+      "butter",
+      "carrot",
+      "coffee",
+      "coffeeBag",
+      "coffeeCup",
+      "cola",
+      "egg",
+      "flour",
+      "ketchup",
+      "milk",
+      "mozzarella",
+      "pizza",
+      "sauce",
+      "tomato",
+      "waterBottle",
+      "wheat"
+    ],
+    "inputProducts": [
+      "coffee",
+      "coffeeBag",
+      "egg",
+      "flour",
+      "milk",
+      "sauce",
+      "tomato",
+      "wheat"
+    ],
+    "paymentCount": 2783,
+    "paidPads": 124,
+    "routeTimeouts": 10,
+    "lastMission": null,
+    "lastGoal": null
+  },
+  "longBigStoreDurationMs": 949493.713542,
+  "checksPassed": [
+    "npm run format",
+    "npm run format:check",
+    "npm run format:python:check",
+    "npm run check:comments",
+    "npm run typecheck"
+  ],
+  "comments": {
+    "sourceFiles": 386,
+    "functionsAndCallbacks": 7643
+  },
+  "runtimeSourceChangedAfterFormalBuild": false,
+  "fullRerunAfterFixtureFix": false
+}

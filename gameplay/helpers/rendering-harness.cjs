@@ -468,9 +468,10 @@ class MeshRenderer {
 }
 
 class Material {
-  /** 创建独立材质属性容器，避免不同测试材质互相污染。 */
+  /** 创建独立属性容器和引擎默认空通道表；替身未编译着色器时不伪造可合批通道。 */
   constructor() {
     this.properties = {};
+    this.passes = [];
   }
 
   /** 记录初始化选项，供着色器与管线配置断言读取。 */
