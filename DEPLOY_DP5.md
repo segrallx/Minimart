@@ -13,21 +13,26 @@
   HTTP 服务只绑定本机当前局域网地址，根目录为
   `.worktrees/egypt-throughplay/output/dp5/validation-www`，
   与原 DP5 服务及旧预览隔离。Mac 更换网络地址或服务停止后需要重新提供入口。
-- 最新源码提交 `e10c39b`，已合入本地 main；在 `.worktrees/ritual-two-cloth` 运行标准命令完整重建，
-  Creator 日志确认 `build success in 23766`，完整静态包共1040文件。
-- 包：`.worktrees/ritual-two-cloth/output/dp5/Mummy-e10c39b-24eac2e142b9.zip`，
-  168849981字节，SHA-256：
-  `24eac2e142b936e29e7545d08a18b2c22e5ab392a539848b4df54fed5b561326`。
-  站点身份为 `mummy-video`，本机版本为 `20261204T034313Z-24eac2e142b9`。
+- 最新源码提交 `5d91451`，已合入本地 main；在 `.worktrees/loom-guide-decay` 运行标准命令完整重建，
+  Creator 日志确认 `build success in 56276`，完整静态包共1040文件。
+- 包：`.worktrees/loom-guide-decay/output/dp5/Mummy-5d91451-9024cd95d41f.zip`，
+  168851701字节，SHA-256：
+  `9024cd95d41f9a94124cca7bbfb88fb5416d6abf76f7733817928c1aea67d4ea`。
+  站点身份为 `mummy-video`，本机版本为 `20261204T041019Z-9024cd95d41f`。
 - 新版包含每木乃伊2布、小偷第二章门控及旧档撤出、疲劳10轮、无数量动作短牌、
   抬高避让及地面连接线、第一章常开角落垃圾桶。用户取消的三次付薪满级免工资没有保留。
   原贯通存档和同浏览器独立开局在受影响处正常输入复核通过，128项专项及格式、类型、注释检查通过。
+- 追加开田后投棉→首产布取布的一次性箭头教学，取布后及读档均不重播；
+  货物改为最早剩余货物满30秒后整堆闪3秒，再一起下落1.2秒后消失，金币保持。
+  同一规则存档正常操作验证、41件一次清空及60金币保留、下落连续帧和53项受影响专项均通过。
 - 已从局域网地址实际HTTP下载1040文件核对SHA-256及MIME，零不一致；556份gzip使用级别9，
-  原字节143373460、传输36536289，解压全部匹配；8项必验资源的identity原文件回退通过。
+  原字节143378922、传输36537575，解压全部匹配；8项必验资源的identity原文件回退通过。
   未降低素材质量或删减资源。完整构建在Chrome打开正确第一章，钱包0、启动布2、角落桶可见，
   错误日志为空；仅核对发布入口，没有另跑第二场通关，也未清理旧存档。
   本轮证据见 `fidelity-audit/ritual-two-cloth/体验调优记录.md`、`local-http-validation.json` 和
-  `local-browser-smoke.json`。首次待审版本 `20261204T030926Z-3d00221ba0d4` 及其完整包保留可回滚。
+  `local-browser-smoke.json`；最新追加验收见 `fidelity-audit/loom-guide-decay/验收记录.md`、
+  `local-http-validation.json` 及 `local-browser-smoke.json`。
+  前版 `20261204T034313Z-24eac2e142b9`、首次待审版及对应完整包均保留可回滚。
 - 前两章同档贯通、工资飞币及金色复工星环实测和经济风险见
   `fidelity-audit/egypt-throughplay/试玩记录.md`；HTTP证据为同目录
   `local-http-validation.json`。全自动餐馆的工资摊销与逃单收支仍有风险，餐价20未擅自改变。
