@@ -944,6 +944,7 @@ export class PersistenceSystem {
       }
 
       game.deliveryTaskSystem.restoreProgress();
+      game._restoreVideoOpeningGuide();
       normalizeOwnerUpgrades(game);
       game._syncUpgradePads();
 

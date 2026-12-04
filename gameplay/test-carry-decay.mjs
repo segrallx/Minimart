@@ -50,57 +50,67 @@ function fixture({ inventory = [], money = 0, time = 0, definition, state } = {}
   return { game, system, events, advance };
 }
 
-/** 警告和实际损失的边界不能提前，间歇掉落也不能按每帧重复扣数。 */
-test('三十秒警告、三十三秒首掉，之后一点五秒只掉一件', () => {
+/** 警告和实际损失的边界不能提前，到期一次清空并发出整堆事件。 */
+test('三十秒整堆警告、三十三秒全部掉落且只发一次事件', () => {
   const { game, system, events, advance } = fixture({ inventory: ['cotton', 'cotton', 'cotton'] });
 
   advance(29.999);
   assert.deepEqual(system.warning, { cash: 0, products: {}, itemIndices: [] });
   assert.equal(game.state.player.inventory.length, 3);
   advance(0.001);
-
-  assert.deepEqual(system.warning, {
-    cash: 0,
-    products: { cotton: 3 },
-    itemIndices: [0, 1, 2],
-  });
-
+  assert.deepEqual(system.warning, { cash: 0, products: { cotton: 3 }, itemIndices: [0, 1, 2] });
   advance(2.999);
   assert.equal(game.state.player.inventory.length, 3);
   advance(0.001);
-  assert.equal(game.state.player.inventory.length, 2);
-  assert.equal(system.state.lostProducts.cotton, 1);
+  assert.deepEqual(game.state.player.inventory, []);
+  assert.equal(system.state.lostProducts.cotton, 3);
   assert.equal(events.length, 1);
-  advance(1.499);
-  assert.equal(game.state.player.inventory.length, 2);
-  advance(0.001);
-  assert.equal(game.state.player.inventory.length, 1);
-  assert.equal(events.length, 2);
-  assert.equal(events[0].amount, 1);
-  assert.notEqual(events[0].dropId, events[1].dropId);
+  assert.equal(events[0].amount, 3);
+
+  assert.deepEqual(events[0].items, [
+    { product: 'cotton', sourceIndex: 0 },
+    { product: 'cotton', sourceIndex: 1 },
+    { product: 'cotton', sourceIndex: 2 },
+  ]);
+
+  system.update(0);
+  advance(100);
+  assert.equal(events.length, 1);
 });
 
-/** 同类货物的新批次独立计时，拿一朵新棉花不能让旧棉花重获三十秒宽限。 */
-test('同类新货不重置旧货年龄，也不跟着旧货提前闪烁掉落', () => {
-  const { game, system, advance } = fixture({ inventory: ['cotton', 'cotton'] });
+/** 收割小批次不各自延迟逐件掉落，新货随当前货堆到期，清空后才能开始新周期。 */
+test('同类新货不重置最早年龄，整堆一起闪烁和掉落', () => {
+  const { game, system, events, advance } = fixture({ inventory: ['cotton'] });
 
-  advance(29);
+  for (let batch = 0; batch < 2; batch++) {
+    advance(0.2);
+    game.state.player.inventory.push('cotton');
+    game._emit('pickup', '连续收割小批次');
+  }
+
+  advance(28.6);
   game.state.player.inventory.push('cotton');
-  game._emit('pickup', '新棉花入包');
+  game._emit('pickup', '到期前拿新棉花');
   advance(1);
-  assert.deepEqual(system.warning.itemIndices, [0, 1]);
+  assert.deepEqual(system.warning.itemIndices, [0, 1, 2, 3]);
   advance(3);
-  assert.equal(game.state.player.inventory.length, 2);
-  assert.deepEqual(system.warning.itemIndices, [0]);
-  advance(1.5);
-  assert.equal(game.state.player.inventory.length, 1);
+  assert.deepEqual(game.state.player.inventory, []);
+  assert.equal(system.state.lostProducts.cotton, 4);
+
+  assert.equal(
+    events.filter(/** 普通收货事件不算损失。 */ (e) => e.type === 'carry-decay-drop').length,
+    1,
+  );
+
+  game.state.player.inventory.push('cotton');
+  game._emit('pickup', '清空后重新拿货');
+  advance(29.999);
   assert.deepEqual(system.warning.itemIndices, []);
-  advance(24.5);
-  assert.equal(game.state.time, 59);
+  advance(0.001);
   assert.deepEqual(system.warning.itemIndices, [0]);
   advance(3);
-  assert.equal(game.state.player.inventory.length, 0);
-  assert.equal(system.state.lostProducts.cotton, 3);
+  assert.deepEqual(game.state.player.inventory, []);
+  assert.equal(system.state.lostProducts.cotton, 5);
 });
 
 /** 金币收入与工资支出仍改变真实钱包，但任何持有时长都不建立年龄或触发损失。 */
@@ -162,8 +172,8 @@ test('旧现金批次安全迁移且历史损失与小偷落地币保持原样',
   ]);
 });
 
-/** 商品投料与新收货遵守同样的FIFO规则，旧货交出后不凭空记作掉落损失。 */
-test('正常交付与重新取得不混淆损失，所有商品共用一个年龄规则', () => {
+/** 正常投料不算损失，但旧货仍在时新货加入同一超时货堆，混合商品一起清空。 */
+test('正常交付与重新取得不混淆损失，混货整堆掉落', () => {
   const { game, system, advance } = fixture({ inventory: ['cloth', 'cotton'], money: 1 });
 
   advance(31);
@@ -171,20 +181,37 @@ test('正常交付与重新取得不混淆损失，所有商品共用一个年�
   game._emit('stock', '正常放布');
   game.state.player.inventory.push('cloth');
   game._emit('pickup', '取新布');
-  assert.deepEqual(system.warning.products, { cotton: 1 });
-  assert.deepEqual(system.warning.itemIndices, [0]);
+  assert.deepEqual(system.warning.products, { cotton: 1, cloth: 1 });
+  assert.deepEqual(system.warning.itemIndices, [0, 1]);
   advance(2);
-  assert.deepEqual(game.state.player.inventory, ['cloth']);
+  assert.deepEqual(game.state.player.inventory, []);
   assert.equal(game.state.money, 1);
-  advance(1.5);
-  assert.equal(game.state.money, 1);
-  assert.deepEqual(system.state.lostProducts, { cotton: 1 });
+  assert.deepEqual(system.state.lostProducts, { cotton: 1, cloth: 1 });
   assert.equal(system.state.lostMoney, 0);
   assert.deepEqual(system.warning.itemIndices, []);
 });
 
-/** 货物取得时刻及消失间隔必须保存，重载不延长宽限也不重复扣除。 */
-test('货物警告与消失中的JSON重载保留年龄、损失与间歇', () => {
+/** 同类货物正常先交出旧批次后，只余新货应按新批次年龄继续，不凭空保留旧计时。 */
+test('FIFO消耗全部旧货后新货仍保留自己的取得年龄', () => {
+  const { game, system, advance } = fixture({ inventory: ['cotton', 'cotton'] });
+
+  advance(20);
+  game.state.player.inventory.push('cotton');
+  game._emit('pickup', '新棉花入包');
+  game.state.player.inventory.splice(0, 2);
+  game._emit('stock', '两件旧棉花正常交付');
+  advance(13);
+  assert.deepEqual(game.state.player.inventory, ['cotton']);
+  assert.deepEqual(system.warning.itemIndices, []);
+  advance(17);
+  assert.deepEqual(system.warning.itemIndices, [0]);
+  advance(3);
+  assert.deepEqual(game.state.player.inventory, []);
+  assert.deepEqual(system.state.lostProducts, { cotton: 1 });
+});
+
+/** 货物取得时刻及整堆损失必须保存，警告中重载不延长宽限，掉落后重载不重复扣除。 */
+test('货物警告与掉落后的JSON重载保留年龄及整堆损失', () => {
   const original = fixture({ money: 3, inventory: ['cloth', 'cloth', 'cloth'] });
 
   original.advance(31);
@@ -192,16 +219,16 @@ test('货物警告与消失中的JSON重载保留年龄、损失与间歇', () =
 
   assert.deepEqual(restored.system.warning.itemIndices, [0, 1, 2]);
   restored.advance(2);
-  assert.equal(restored.game.state.player.inventory.length, 2);
-  restored.advance(0.5);
+  assert.equal(restored.game.state.player.inventory.length, 0);
+  assert.equal(restored.system.state.lostProducts.cloth, 3);
+  assert.equal(restored.events.length, 1);
   const savedAfterDrop = fixture({ state: JSON.parse(JSON.stringify(restored.game.state)) });
 
-  savedAfterDrop.advance(0.9);
-  assert.equal(savedAfterDrop.game.state.player.inventory.length, 2);
-  savedAfterDrop.advance(0.1);
-  assert.equal(savedAfterDrop.game.state.player.inventory.length, 1);
-  assert.equal(savedAfterDrop.system.state.lostProducts.cloth, 2);
+  savedAfterDrop.advance(100);
+  assert.equal(savedAfterDrop.game.state.player.inventory.length, 0);
+  assert.equal(savedAfterDrop.system.state.lostProducts.cloth, 3);
   assert.equal(savedAfterDrop.game.state.money, 3);
+  assert.equal(savedAfterDrop.events.length, 0);
 });
 
 /** 首次迁移旧存档不能根据存档已玩总时长立即丢货，宽限从接入系统时开始。 */
@@ -234,18 +261,21 @@ test('暂停期间货物不老化、不消失，金币始终保留', () => {
   assert.equal(game.state.money, 1);
 });
 
-/** 长时间跳步也只触发一件，性能顿帧不能把所有已过期单位追补成一帧清空。 */
-test('长帧与重复同刻更新都不会成批清空背包', () => {
-  const { game, system, advance } = fixture({ inventory: ['cloth', 'cloth', 'cloth'], money: 5 });
+/** 长时间跳步仍一次清空整堆，重复更新不能重复损失或发事件。 */
+test('长帧一次清空整堆且重复同刻更新不再扣除', () => {
+  const { game, system, events, advance } = fixture({
+    inventory: ['cloth', 'cloth', 'cloth'],
+    money: 5,
+  });
 
   advance(10000);
-  assert.equal(game.state.player.inventory.length, 2);
+  assert.deepEqual(game.state.player.inventory, []);
   system.update(0);
   system.update(0);
-  assert.equal(game.state.player.inventory.length, 2);
+  assert.deepEqual(game.state.player.inventory, []);
+  assert.equal(system.state.lostProducts.cloth, 3);
+  assert.equal(events.length, 1);
   assert.equal(game.state.money, 5);
-  advance(1.5);
-  assert.equal(game.state.player.inventory.length, 1);
 });
 
 /** 钱包规模不再影响年龄表，长帧既不创建金币批次也不损失余额。 */
@@ -259,19 +289,52 @@ test('大额钱包不建立衰减记录', () => {
   assert.equal(system.state.lots.length, 0);
 });
 
-/** 货物消失仅通知数量变化，不产生地面位置、临时实体或可拾回库存。 */
-test('到期货物直接移除且事件不包含落地表现', () => {
-  const { game, events, advance } = fixture({ inventory: ['cloth'], money: 1 });
+/** 批量事件保留扣除前实际槽位和真实地面高度，只有短表现，不生成可拾回库存。 */
+test('整堆事件包含全部货槽及下落端点，障碍时回落脚下且钱包不变', () => {
+  const { game, events, advance } = fixture({ inventory: ['cloth', 'cotton'], money: 1 });
 
+  game.isWalkable = /** 掉落前方有障碍时应回落到当前可站立点。 */ () => false;
   advance(33);
-  assert.equal(events[0].product, 'cloth');
-  assert.equal(events[0].immediateDisappear, true);
-  assert.equal(events[0].groundPoint, undefined);
-  assert.equal(events[0].lifetime, undefined);
-  assert.equal(events[0].sourceIndex, 0);
+
+  assert.deepEqual(events[0].items, [
+    { product: 'cloth', sourceIndex: 0 },
+    { product: 'cotton', sourceIndex: 1 },
+  ]);
+
+  assert.deepEqual(events[0].products, { cloth: 1, cotton: 1 });
+  assert.equal(events[0].amount, 2);
+  assert.deepEqual(events[0].from.inventory, ['cloth', 'cotton']);
+  assert.deepEqual(events[0].groundPoint, { x: 10, y: 0.625, z: 12 });
+  assert.equal(events[0].lifetime, 1.2);
   assert.deepEqual(game.state.player.inventory, []);
   assert.equal(game.state.money, 1);
   assert.equal(game.state.cashPickups, undefined);
+});
+
+/** 历史金币商品与元数据标注的货币也不得闪烁或掉落，不仅保护钱包数字。 */
+test('混货到期保留全部货币物件并保留原货槽编号', () => {
+  const { game, system, events, advance } = fixture({
+    inventory: ['coin', 'cotton', 'cash', 'gold', 'voucher', 'cloth'],
+    money: 23,
+  });
+
+  game.products = { voucher: { isCurrency: true } };
+  system.observeEvent();
+  advance(30);
+  assert.deepEqual(system.warning.itemIndices, [1, 5]);
+  advance(3);
+  assert.deepEqual(game.state.player.inventory, ['coin', 'cash', 'gold', 'voucher']);
+  assert.deepEqual(system.state.lostProducts, { cotton: 1, cloth: 1 });
+
+  assert.deepEqual(events[0].items, [
+    { product: 'cotton', sourceIndex: 1 },
+    { product: 'cloth', sourceIndex: 5 },
+  ]);
+
+  assert.equal(game.state.money, 23);
+  advance(1000);
+  assert.deepEqual(system.state.lots, []);
+  assert.deepEqual(system.warning.itemIndices, []);
 });
 
 /** 没声明此系统的旧场景既不增加存档字段也不改变旧玩家库存。 */

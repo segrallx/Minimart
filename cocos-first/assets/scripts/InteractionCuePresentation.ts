@@ -1,9 +1,9 @@
 import { usesVideoPresentation, VIDEO_COIN_ICON } from './VideoPresentation.ts';
 
-/** 开局四步使用同一黄色世界箭头，第三步可等待玩家实际领取首轮收益。 */
+/** 开局经营与开田后首轮织布共用黄色世界箭头，实际取到新布后永久结束。 */
 export interface VideoOpeningGuide {
   id: string;
-  order: 1 | 2 | 3 | 4;
+  order: 1 | 2 | 3 | 4 | 5 | 6;
   x: number;
   z: number;
   y: number;
@@ -55,13 +55,6 @@ export function videoOpeningGuide(
 ): VideoOpeningGuide | null {
   if (!usesVideoPresentation(datasetRoot)) return null;
 
-  const field = state.stations?.find(
-    /** 开田后立即交回正常招聘引导，读档时同样不会重新播放四步开局。 */
-    (station: any) => station.id === 'u142' && station.active,
-  );
-
-  if (field || state.unlockedStages?.includes('build-142')) return null;
-
   /** 以实际工作点生成箭头，取布点的货物高度不抬高地面操作箭头。 */
   const at = (
     step: string,
@@ -81,6 +74,28 @@ export function videoOpeningGuide(
           text: '',
         }
       : null;
+
+  const field = state.stations?.find(
+    /** 开田后的织布教学沿用同一持久状态，不以背包临时变空重启。 */
+    (station: any) => station.id === 'u142' && station.active,
+  );
+
+  const loom = state.stations?.find(
+    /** 投棉和取布均指向已保存的织布机工作点，不新增地编范围。 */
+    (station: any) => station.id === 'u140' && station.active,
+  );
+
+  if (field || state.unlockedStages?.includes('build-142')) {
+    const phase = state.videoOpeningGuide?.loom;
+
+    if (phase === 'take')
+      return at('take-first-woven-cloth', 6, loom?.outputPoint || loom?.usePoint, loom?.y || 0);
+
+    if (phase === 'feed' && state.player?.inventory?.includes('cotton'))
+      return at('feed-cotton', 5, loom?.inputPoint, loom?.y || 0);
+
+    return null;
+  }
 
   if ((state.earned || 0) >= 20) {
     const pad = unlocks.find(
@@ -123,11 +138,6 @@ export function videoOpeningGuide(
 
     return at('stock-cloth', 2, point, point?.y ?? 2.5);
   }
-
-  const loom = state.stations?.find(
-    /** 首步只引向首台织布机的真实取货位，不增加送棉或割草教程。 */
-    (station: any) => station.id === 'u140' && station.active,
-  );
 
   return at('take-cloth', 1, loom?.outputPoint || loom?.usePoint, loom?.y || 0);
 }

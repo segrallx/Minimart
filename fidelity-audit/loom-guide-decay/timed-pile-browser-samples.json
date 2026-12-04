@@ -1,0 +1,75 @@
+{
+  "samples": [
+    {
+      "elapsed": 28.341,
+      "carry": "背篓 棉花 38",
+      "dropped": false
+    },
+    {
+      "elapsed": 28.691,
+      "carry": "背篓 棉花 39",
+      "dropped": false
+    },
+    {
+      "elapsed": 29.071,
+      "carry": "背篓 棉花 41",
+      "dropped": false
+    },
+    {
+      "elapsed": 29.359,
+      "carry": "背篓 棉花 41",
+      "dropped": false
+    },
+    {
+      "elapsed": 29.79,
+      "carry": "背篓 棉花 41",
+      "dropped": false
+    },
+    {
+      "elapsed": 30.145,
+      "carry": "背篓 棉花 41",
+      "dropped": false
+    },
+    {
+      "elapsed": 30.425,
+      "carry": "背篓 棉花 41",
+      "dropped": false
+    },
+    {
+      "elapsed": 30.719,
+      "carry": "背篓 棉花 41",
+      "dropped": false
+    },
+    {
+      "elapsed": 31.561,
+      "carry": "背篓 棉花 41",
+      "dropped": false
+    },
+    {
+      "elapsed": 31.967,
+      "carry": "背篓 棉花 41",
+      "dropped": false
+    },
+    {
+      "elapsed": 32.286,
+      "carry": "背篓 棉花 41",
+      "dropped": false
+    },
+    {
+      "elapsed": 32.835,
+      "carry": "背篓 棉花 41",
+      "dropped": false
+    },
+    {
+      "elapsed": 33.252,
+      "carry": "背篓 棉花 41",
+      "dropped": false
+    },
+    {
+      "elapsed": 33.907,
+      "carry": "",
+      "dropped": true
+    }
+  ],
+  "after": "- generic: 设计分辨率 (1280X720)\n- button \"Rotate\"\n- generic: \"Debug Mode:\"\n- combobox:\n  - option \"None\"\n  - option \"Verbose\"\n  - option \"Info\" [selected]\n  - option \"Warn\"\n  - option \"Error\"\n  - option \"Info For Web Page\"\n  - option \"Warn For Web Page\"\n  - option \"Error For Web Page\"\n- button \"Show FPS\"\n- generic: \"FPS:\"\n- spinbutton: \"60\"\n- button \"Pause\"\n- button \"增加当前解锁所需金币\":\n  - strong: \"60\"\n- button \"角色与员工升级\"\n- button \"设置\"\n- button \"切换关卡\": 关卡\n- status: 背负货物整堆掉落\n- button \"开启视角模式，拖动调整镜头\": 视角\n- generic: 投棉\n- generic: 取布 · 暂无布料\n- generic: 放布\n- generic: 祭祀处理\n- generic: 领金币\n- generic: 丢弃物品（不含金币）\n- button \"进入全屏\":"
+}
