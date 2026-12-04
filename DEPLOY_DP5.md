@@ -5,6 +5,31 @@
 最新发布：`20261201T110319Z-cbdc2ca2a10b`（2026-12-01），详情见文末。
 独立一权关试玩：`20261201T104402Z-15cf35a5f6f5`，使用下方独立入口。
 
+## 2026-12-04 木乃伊前两章局域网待审版
+
+- 用户最新要求先在 Mac 局域网试玩，确认无问题后再发布 DP5。**本版尚未发布到 DP5。**
+- Mac 入口：`http://10.10.129.241:8897/mummy-video/?scene=unity-egypt1201-video`。
+  同一个 `Store1201_Video` 入口由第一章正常开局，西扩后继续第二章；不提供第二章跳关入口。
+  HTTP 服务只绑定本机当前局域网地址，根目录在下方 worktree 的 `output/dp5/validation-www`，
+  与原 DP5 服务及旧预览隔离。Mac 更换网络地址或服务停止后需要重新提供入口。
+- 源码提交 `d1d4388`，已合入本地 main；从对应 worktree 运行标准命令完整重建，
+  Creator 日志确认 `build success in 51218`，完整静态包共1040文件。
+- 包：`.worktrees/egypt-throughplay/output/dp5/Mummy-d1d4388-3d00221ba0d4.zip`，
+  168846044字节，SHA-256：
+  `3d00221ba0d4e70f003b531f921b5c1720186a8996d8737e73b2e13076f78abd`。
+  站点身份为 `mummy-video`，本机版本为 `20261204T030926Z-3d00221ba0d4`。
+- 已从局域网地址实际HTTP下载1040文件核对SHA-256及MIME，零不一致；556份gzip使用级别9，
+  原字节143358660、传输36532631，解压全部匹配；8项必验资源的identity原文件回退通过。
+  未降低素材质量或删减资源。完整构建在Chrome打开正确第一章，钱包0、布卷2，错误日志为空；
+  仅核对发布入口，没有另跑第二场通关，也未清理旧存档。
+- 前两章同档贯通、工资飞币及金色复工星环实测和经济风险见
+  `fidelity-audit/egypt-throughplay/试玩记录.md`；HTTP证据为同目录
+  `local-http-validation.json`。全自动餐馆的工资摊销与逃单收支仍有风险，餐价20未擅自改变。
+- 待用户明确确认后，沿用DP5既有服务发布到独立预览根
+  `%USERPROFILE%\DP5-WebPreview\www\myminimart\previews`，站点 `mummy-video`，
+  base URL 为 `http://127.0.0.1:8787/myminimart/previews`，保留共享首页和旧版回滚。
+  当前会话没有DP5执行/私有传包通道，不能把本机验收误称为DP5发布完成。
+
 ## 当前服务
 
 - MyMinimart 的内网入口是 `http://10.10.128.109:8787/`。Mac 已经通过现有 VPN 路由验收。它仅绑定 DP5 内网地址，未开放公网。
