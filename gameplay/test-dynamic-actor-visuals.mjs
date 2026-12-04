@@ -237,12 +237,18 @@ test('工资提示和小偷惊叹严格跟随真实角色状态', () => {
   const hints = dynamicActorHints(state, 'gold-icon');
 
   assert.equal(hints.length, 3);
-  assert.equal(hints[0].text, '给我金币。。。');
+  assert.equal(hints[0].text, '17');
+  assert.equal(hints[0].speech, '给我金币。。。');
   assert.equal(hints[0].icon, 'gold-icon');
   assert.equal(hints[1].text, '10');
   assert.equal(hints[2].text, '!');
   state.time = 12;
+  state.workers[0].fatigue.arrived = 1;
   state.thieves[0].phase = 'flee';
+  const laterHints = dynamicActorHints(state, 'gold-icon');
+
+  assert.equal(laterHints[0].text, '19', '未到账金币不能提前从索要数量中扣除');
+  assert.equal(laterHints[0].speech, '');
   assert.equal(dynamicActorHints(state, 'gold-icon').length, 2);
   assert.equal(dynamicActorHints({ workers: [], thieves: [] }, 'gold-icon').length, 0);
 });

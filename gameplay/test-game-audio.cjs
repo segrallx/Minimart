@@ -232,6 +232,7 @@ test(
       ['hire', 'hire'],
       ['upgrade', 'upgrade'],
       ['complete', 'success'],
+      ['worker-fatigue-resumed', 'hire'],
     ];
 
     for (const [event, clip] of cases) {

@@ -753,7 +753,13 @@ m.simulation.state.thieves = [{ id: 'thief', x: 4, z: 0, phase: 'surprised' }];
 m.lateUpdate();
 const wageHint = m.labelNodes.get('worker-wage:resting-worker');
 
-assert.equal(wageHint.text.nodeValue, '给我金币。。。');
+assert.equal(wageHint.text.nodeValue, '17');
+assert.equal(wageHint.wageSpeech.textContent, '给我金币。。。');
+assert.equal(wageHint.wageSpeech.hidden, false);
+assert.equal(wageHint.el.dataset.presentation, 'mobile-customer-bubble');
+assert.equal(wageHint.el.style.width, '50px');
+assert.equal(wageHint.icon.style.width, '28px');
+assert.equal(wageHint.tail.hidden, false);
 assert.equal(wageHint.icon.src, loadVideoPresentation().VIDEO_COIN_ICON);
 assert.equal(m.labelNodes.get('thief-alert:thief').text.nodeValue, '!');
 const dynamicCreates = creates;
@@ -766,6 +772,7 @@ m.simulation.state.time = 12;
 m.simulation.state.thieves[0].phase = 'flee';
 m.lateUpdate();
 assert.equal(wageHint.text.nodeValue, '17');
+assert.equal(wageHint.wageSpeech.hidden, true);
 assert(!m.labelNodes.has('thief-alert:thief'));
 m.simulation.state.workers[0].fatigue.resting = false;
 m.lateUpdate();
@@ -802,16 +809,24 @@ m.lateUpdate();
 const restaurantInput = m.labelNodes.get('interaction-cue:restaurant-tomato-input');
 
 assert.equal(restaurantInput.text.nodeValue, '交番茄 5/12 · 每餐1');
+
 assert.equal(
   m.labelNodes.get('interaction-cue:restaurant-egg-input').text.nodeValue,
   '交鸡蛋 2/12 · 每餐1',
 );
+
 assert.equal(
   m.labelNodes.get('interaction-cue:restaurant-meal-output').text.nodeValue,
   '领取大餐 · 0份',
 );
+
 assert.equal(m.labelNodes.get('interaction-cue:restaurant-cook').text.nodeValue, '加工大餐');
-assert.equal(m.labelNodes.get('interaction-cue:restaurant-cash').text.nodeValue, '入口领金币');
+
+assert.equal(
+  m.labelNodes.get('interaction-cue:restaurant-cash').text.nodeValue,
+  '入口领金币 · 暂无',
+);
+
 assert(!m.labelNodes.has('input:video-kitchen:tomato'));
 const restaurantCreates = creates;
 const restaurantInputTransform = restaurantInput.el.style.transform;

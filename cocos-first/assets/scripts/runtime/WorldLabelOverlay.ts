@@ -34,6 +34,8 @@ export interface WorldLabelEntry {
   arrowTransform?: string;
   patience?: number | null;
   restaurantMood?: string;
+  wageSpeech?: HTMLSpanElement;
+  speech?: string;
 }
 
 /** MiniMart 保留这些公开字段，以兼容现有运行诊断入口。 */
@@ -534,14 +536,30 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         entry.el.style.fontWeight = '800';
         entry.tail.hidden = true;
         entry.bar.style.width = '100%';
-      } else if (label.kind === 'worker-wage' || label.kind === 'thief-alert') {
+      } else if (label.kind === 'worker-wage') {
+        createCustomerBubble(entry, host.uiIcons['customer-circle']);
+        entry.el.dataset.kind = 'worker-wage';
+        entry.bar.hidden = true;
+        const speech = document.createElement('span');
+
+        speech.style.cssText = [
+          'position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);',
+          'padding:5px 8px;border-radius:10px;background:#fff5e4ed;',
+          'font:400 15px/1.2 "MiniMart Original",system-ui;color:#49351b;',
+          '-webkit-text-stroke:0;white-space:nowrap',
+        ].join('');
+
+        speech.hidden = true;
+        entry.el.appendChild(speech);
+        entry.wageSpeech = speech;
+      } else if (label.kind === 'thief-alert') {
         entry.el.dataset.kind = label.kind;
         entry.el.style.background = '#fff9e7f5';
-        entry.el.style.color = label.kind === 'thief-alert' ? '#b92f20' : '#49351b';
+        entry.el.style.color = '#b92f20';
         entry.el.style.webkitTextStroke = '0';
         entry.el.style.fontWeight = '900';
-        entry.el.style.fontSize = label.kind === 'thief-alert' ? '36px' : '19px';
-        entry.icon.hidden = label.kind === 'thief-alert';
+        entry.el.style.fontSize = '36px';
+        entry.icon.hidden = true;
         entry.icon.style.width = '33px';
         entry.icon.style.height = '33px';
         entry.bar.hidden = true;
@@ -584,6 +602,12 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     }
 
     if (!label.visible) continue;
+
+    if (entry.wageSpeech && entry.speech !== label.speech) {
+      entry.wageSpeech.textContent = label.speech;
+      entry.wageSpeech.hidden = !label.speech;
+      entry.speech = label.speech;
+    }
 
     if (label.kind === 'restaurant-customer' && entry.restaurantMood !== label.restaurantTone) {
       entry.restaurantMood = label.restaurantTone;

@@ -109,7 +109,13 @@ test('餐馆五处操作提示读取保存后的独立作者点并只有入口�
       /** 五个短牌各自说明真实用途，不把成品取餐当成原料库存。 */
       (hint) => hint.text,
     ),
-    ['交番茄 7/12 · 每餐4', '交鸡蛋 4/12 · 每餐4', '领取大餐 · 2份', '加工大餐', '入口领金币'],
+    [
+      '交番茄 7/12 · 每餐4',
+      '交鸡蛋 4/12 · 每餐4',
+      '领取大餐 · 2份',
+      '加工大餐',
+      '入口领金币 · 暂无',
+    ],
   );
 
   assert.deepEqual(
@@ -130,6 +136,27 @@ test('餐馆五处操作提示读取保存后的独立作者点并只有入口�
   kitchen.restaurantInputPoints.tomato.x = -57;
   assert.equal(restaurantInteractionHints(state, definition)[0].x, -57);
   assert.equal(restaurantInteractionHints({ ...state, unlockedStages: [] }, definition).length, 0);
+});
+
+/** 入口余额只反映真实存放台现金，其他柜台与追贼散币不能误导玩家到空台领钱。 */
+test('餐馆入口余额累计落地餐费并排除其他柜台和小偷散币', () => {
+  const state = {
+    stations: [{ id: 'restaurant-cash', active: true, cashApproachPoint: { x: -5, z: 2 } }],
+    cashPickups: [
+      { cashierId: 'restaurant-cash', value: 12 },
+      { cashierId: 'restaurant-cash', value: 8 },
+      { cashierId: 'altar-cash', value: 100 },
+      { cashierId: 'restaurant-cash', value: 7, source: 'thief-drop' },
+    ],
+    money: 900,
+    customers: [{ pendingRestaurantPayment: 20 }],
+  };
+
+  const definition = { kitchenStationId: 'kitchen', cashStationId: 'restaurant-cash' };
+
+  assert.equal(restaurantInteractionHints(state, definition)[0].text, '入口领金币 · 20');
+  state.cashPickups.splice(0, 2);
+  assert.equal(restaurantInteractionHints(state, definition)[0].text, '入口领金币 · 暂无');
 });
 
 /** 缺少独立原生投料点时不回退到共用入口，以免画出不存在的交货区域。 */
