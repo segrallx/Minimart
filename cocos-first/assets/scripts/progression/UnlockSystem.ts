@@ -155,7 +155,10 @@ export class UnlockSystem {
 
     return game.levelDefinition.stages.map(
       /** 区分激活来源决定的可见状态与分区门槛决定的收款状态。 */ (g, i) => {
-        const visible = this.activationReady(g.requires, g.requiresAny, g.requiresAnyDelays);
+        const visible =
+          this.activationReady(g.requires, g.requiresAny, g.requiresAnyDelays) &&
+          (game.clinicSystem?.canUnlockStage(g.id) ?? true);
+
         const sectionOpen = this.sectionGateOpen(`stage:${g.id}`, g.sectionGate, visible);
 
         return {
@@ -242,6 +245,7 @@ export class UnlockSystem {
     if (
       index < 0 ||
       game.state.unlockedStages.includes(id) ||
+      game.clinicSystem?.canUnlockStage(id) === false ||
       !this.activationReady(
         game.levelDefinition.stages[index].requires,
         game.levelDefinition.stages[index].requiresAny,

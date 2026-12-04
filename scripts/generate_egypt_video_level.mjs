@@ -4,6 +4,7 @@ import { WORKER_FATIGUE_DEFAULTS } from '../cocos-first/assets/scripts/simulatio
 import { DEFAULT_CARRY_DECAY } from '../cocos-first/assets/scripts/simulation/CarryDecaySystem.ts';
 import { THIEF_DEFAULTS } from '../cocos-first/assets/scripts/simulation/ThiefSystem.ts';
 import { appendRestaurantDefinition } from './egypt_chapter2_definition.mjs';
+import { appendClinicDefinition } from './egypt_chapter3_definition.mjs';
 
 const assets = new URL('../cocos-first/assets/', import.meta.url);
 const source = new URL('resources/mm/unity-egypt1201/', assets);
@@ -505,6 +506,7 @@ const definition = {
 };
 
 appendRestaurantDefinition(definition);
+appendClinicDefinition(definition);
 
 await fs.mkdir(target, { recursive: true });
 
@@ -540,8 +542,8 @@ await write('checkout-anchors', {});
 await write('world-ui-anchors', { inputs: {}, jobs: {}, maxSlots: {} });
 const padDescriptors = {};
 
-for (const item of [...stages, ...jobs]) {
-  const isJob = jobs.includes(item);
+for (const item of [...definition.stages, ...definition.jobs]) {
+  const isJob = definition.jobs.includes(item);
 
   padDescriptors[isJob ? 'job:' + item.id : item.id] = {
     icon: isJob ? (item.role === 'cashier' ? 'Cashier' : 'Shelver') : 'storeExpansionIcon',

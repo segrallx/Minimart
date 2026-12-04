@@ -145,6 +145,7 @@ export class PersistenceSystem {
       customerActivationSlots: definition.customerActivationSlots,
       customerGroups: definition.customerGroups,
       restaurant: definition.restaurant,
+      clinic: definition.clinic,
       stations: definition.stations.map(
         /** 提取设施位置与交互槽位，检测编辑器布局变化对旧路径的影响。 */ (station) => ({
           id: station.id,
@@ -316,7 +317,9 @@ export class PersistenceSystem {
         const firstChapterUpgrade =
           !state.restaurant &&
           [...expected].every(
-            /** 第一章旧档只允许补入本关显式声明的第二章设施。 */ (id) => additions.has(id),
+            /** 第一章旧档可补入已声明的新章节设施，但不能接受未知设施缺失。 */ (id) =>
+              additions.has(id) ||
+              (!!definition.clinic && !state.clinic && id.startsWith('clinic-')),
           );
 
         const cashStationUpgrade =
@@ -324,10 +327,22 @@ export class PersistenceSystem {
           expected.size === 1 &&
           expected.has(restaurant.cashStationId);
 
+        const clinicUpgrade =
+          !!definition.clinic &&
+          !state.clinic &&
+          [...expected].every(
+            /** 同时兼容更早餐馆现金台升级与新增医馆，但不接受其它旧设施缺损。 */
+            (id) =>
+              id === restaurant?.cashStationId ||
+              definition.stations.some(
+                /** 本章设施使用稳定独立前缀，不误认原餐馆或祭祀设施。 */
+                (station) => station.id === id && station.id.startsWith('clinic-'),
+              ),
+          );
+
         if (
-          !restaurant ||
           save.levelId !== definition.id ||
-          (!firstChapterUpgrade && !cashStationUpgrade)
+          (!firstChapterUpgrade && !cashStationUpgrade && !clinicUpgrade)
         )
           return false;
 
@@ -842,7 +857,8 @@ export class PersistenceSystem {
       }
 
       for (const customer of loaded.customers)
-        if (!customer.restaurant) game.customerAI.restoreCustomerGroup(customer);
+        if (!customer.restaurant && !customer.clinic)
+          game.customerAI.restoreCustomerGroup(customer);
 
       const restaurantCash =
         definition.restaurant?.cashStationId && game.station(definition.restaurant.cashStationId);
@@ -894,6 +910,15 @@ export class PersistenceSystem {
       }
 
       for (const customer of loaded.customers) {
+        if (customer.clinic && definition.clinic) {
+          if (layoutChanged) {
+            customer.path = [];
+            customer.target = null;
+          }
+
+          continue;
+        }
+
         if (customer.restaurant && definition.restaurant) {
           if (layoutChanged) {
             customer.target = null;
@@ -944,6 +969,7 @@ export class PersistenceSystem {
       }
 
       game.deliveryTaskSystem.restoreProgress();
+      game.clinicSystem?.afterLoad();
       normalizeOwnerUpgrades(game);
       game._syncUpgradePads();
 

@@ -1,4 +1,5 @@
 import type { RestaurantVisualBindings } from './RestaurantRenderer';
+import type { ClinicAuthoring } from '../authoring/ClinicAuthoring';
 import type { VideoCourtyardAuthoring } from '../authoring/VideoCourtyardAuthoring';
 import type { RitualAuthoring } from '../authoring/RitualAuthoring';
 import type { Mat4, Node } from 'cc';
@@ -7,6 +8,8 @@ import type { Mat4, Node } from 'cc';
 export interface RenderSceneBindings {
   /** 餐馆只显隐本场景保存的餐盘和垃圾，不在运行时重建作者地图。 */
   getRestaurantAuthoring?(): RestaurantVisualBindings | null;
+  /** 医馆只同步持久床位、房态和疗养进度，不在运行时补造六房地图。 */
+  getClinicAuthoring?(): ClinicAuthoring | null;
   /** 视频全院使用持久原生节点，扩张只改变已保存分隔墙显隐。 */
   getVideoCourtyard?(): VideoCourtyardAuthoring | null;
   /** 祭台动态表现只读取本场景已保存的作者模型。 */

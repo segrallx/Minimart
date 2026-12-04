@@ -6,6 +6,7 @@ import { WalkableSurfaceAuthoring } from './WalkableSurfaceAuthoring';
 import { RitualAuthoring } from './RitualAuthoring';
 import { GameplayHazardsAuthoring } from './GameplayHazardsAuthoring';
 import { RestaurantAuthoring } from './RestaurantAuthoring';
+import { ClinicAuthoring } from './ClinicAuthoring.ts';
 import { VideoCourtyardAuthoring } from './VideoCourtyardAuthoring';
 import { FacilityAuthoring } from './FacilityAuthoring';
 import { StaticSourceAuthoring } from './StaticSourceAuthoring';
@@ -338,6 +339,11 @@ export class LevelAuthoring extends Component {
     return this.node.getComponentInChildren(RestaurantAuthoring);
   }
 
+  /** 医馆运行和渲染读取同一份已保存的六房作者节点与近身服务点。 */
+  getClinicAuthoring(): ClinicAuthoring | null {
+    return this.node.getComponentInChildren(ClinicAuthoring);
+  }
+
   /** 按 APK 资源路径定位原生模型节点。 */
 
   getSourceNode(path: string): Node | null {
@@ -434,6 +440,9 @@ export class LevelAuthoring extends Component {
           'feed',
           ...(this.getDefaultDefinition().ritual ? ['mower'] : []),
           ...(this.getDefaultDefinition().restaurant ? ['chef', 'porter', 'waiter'] : []),
+          ...(this.getDefaultDefinition().clinic
+            ? ['clinic-receptionist', 'clinic-nurse', 'clinic-housekeeper']
+            : []),
         ].includes(pad.workerRole)
       ) {
         errors.push(`员工职责无效：${pad.key}（须为本关支持的岗位）`);
@@ -889,6 +898,14 @@ export class LevelAuthoring extends Component {
       );
 
       if (kitchen) restaurant.compileKitchen(kitchen);
+    }
+
+    if (defaults.clinic) {
+      const clinic = this.getClinicAuthoring();
+
+      if (!clinic) throw new Error('第三章缺少已保存的六房医馆作者节点');
+
+      result.clinic = clinic.getDefinition(defaults.clinic);
     }
 
     return result;

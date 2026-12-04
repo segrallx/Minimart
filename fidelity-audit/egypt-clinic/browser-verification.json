@@ -1,0 +1,1528 @@
+{
+  "passed": true,
+  "url": "http://127.0.0.1:8511/?scene=unity-egypt1201-video&qaSlot=unlock-editor&run=clinic-browser-1796354060605",
+  "errors": [],
+  "network": [],
+  "screenshots": [
+    "browser-01-six-rooms-landscape.png",
+    "browser-02-bedside-progress-landscape.png",
+    "browser-03-left-bed-progress-hidden.png",
+    "browser-04-bedside-progress-portrait.png",
+    "browser-05-healed-room-dirty.png",
+    "browser-06-independent-clinic-cash.png"
+  ],
+  "provenance": {
+    "browserStart": "正常冷启动后，加载自然经营形成的六房存档继续试玩",
+    "naturalFullFlowInThisBrowser": false,
+    "naturalCommandsOnly": true,
+    "fullFlowReport": "temp/egypt-clinic/natural-flow.json",
+    "fullFlowPassed": true,
+    "fullFlowSeconds": 2588.450000000651,
+    "fullFlowPaid": 52,
+    "saveSha256": "a30c53b357b7c5e588af4497d564ae9ca3770a5d97fad56face198e1d3ef6766"
+  },
+  "cold": {
+    "areaVisible": false,
+    "roomIds": [
+      "clinic-room-01",
+      "clinic-room-02",
+      "clinic-room-03",
+      "clinic-room-04",
+      "clinic-room-05",
+      "clinic-room-06"
+    ],
+    "rooms": [
+      {
+        "name": "设施 · clinic-room-01",
+        "active": false,
+        "visible": false,
+        "meshes": 12
+      },
+      {
+        "name": "设施 · clinic-room-02",
+        "active": false,
+        "visible": false,
+        "meshes": 12
+      },
+      {
+        "name": "设施 · clinic-room-03",
+        "active": false,
+        "visible": false,
+        "meshes": 12
+      },
+      {
+        "name": "设施 · clinic-room-04",
+        "active": false,
+        "visible": false,
+        "meshes": 12
+      },
+      {
+        "name": "设施 · clinic-room-05",
+        "active": false,
+        "visible": false,
+        "meshes": 12
+      },
+      {
+        "name": "设施 · clinic-room-06",
+        "active": false,
+        "visible": false,
+        "meshes": 12
+      }
+    ],
+    "beds": [
+      {
+        "name": "床上人体中心",
+        "active": true,
+        "visible": false,
+        "meshes": 0
+      },
+      {
+        "name": "床上人体中心",
+        "active": true,
+        "visible": false,
+        "meshes": 0
+      },
+      {
+        "name": "床上人体中心",
+        "active": true,
+        "visible": false,
+        "meshes": 0
+      },
+      {
+        "name": "床上人体中心",
+        "active": true,
+        "visible": false,
+        "meshes": 0
+      },
+      {
+        "name": "床上人体中心",
+        "active": true,
+        "visible": false,
+        "meshes": 0
+      },
+      {
+        "name": "床上人体中心",
+        "active": true,
+        "visible": false,
+        "meshes": 0
+      }
+    ],
+    "gates": [
+      {
+        "name": "整区付清后移除的门叶",
+        "active": true,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "整区付清后移除的门叶",
+        "active": true,
+        "visible": false,
+        "meshes": 2
+      }
+    ],
+    "progress": [
+      {
+        "name": "靠近时疗养进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "靠近时疗养进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "靠近时疗养进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "靠近时疗养进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "靠近时疗养进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "靠近时疗养进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      }
+    ],
+    "whitePaths": [
+      {
+        "name": "中央走廊",
+        "active": false,
+        "visible": false
+      },
+      {
+        "name": "首章南门接走廊",
+        "active": false,
+        "visible": false
+      },
+      {
+        "name": "餐厅南门接前厅",
+        "active": false,
+        "visible": false
+      }
+    ],
+    "camera": {
+      "width": 1280,
+      "height": 800,
+      "dpr": 2,
+      "canvasWidth": 2560,
+      "canvasHeight": 1600,
+      "aspect": 1.6
+    }
+  },
+  "loaded": {
+    "loaded": true,
+    "served": 52,
+    "revenue": 1560,
+    "roomCount": 6,
+    "hired": [
+      "worker-4",
+      "cotton-mower",
+      "worker-3"
+    ],
+    "definition": {
+      "requiresStage": "clinic-expansion",
+      "cashStationId": "clinic-cash",
+      "receptionJobId": "clinic-receptionist",
+      "nurseJobId": "clinic-nurse",
+      "housekeeperJobId": "clinic-housekeeper",
+      "treatmentSeconds": 4,
+      "cleanSeconds": 2,
+      "receptionSeconds": 2,
+      "paymentSeconds": 1,
+      "spawnSeconds": 6,
+      "waitSeconds": 30,
+      "maxCustomers": 9,
+      "price": 30,
+      "bounds": {
+        "minX": -78,
+        "maxX": 78,
+        "minZ": -117,
+        "maxZ": -43
+      },
+      "rooms": [
+        {
+          "id": "clinic-room-01",
+          "stationId": "clinic-room-01",
+          "stageId": "build-clinic-room-01",
+          "bedYaw": 0,
+          "bedPoint": {
+            "x": -25,
+            "y": 2.35,
+            "z": -62
+          },
+          "servicePoint": {
+            "x": -19.5,
+            "y": 0,
+            "z": -62
+          },
+          "cleanPoint": {
+            "x": -19.5,
+            "y": 0,
+            "z": -62
+          },
+          "doorPoint": {
+            "x": -25,
+            "y": 0,
+            "z": -75
+          }
+        },
+        {
+          "id": "clinic-room-02",
+          "stationId": "clinic-room-02",
+          "stageId": "build-clinic-room-02",
+          "bedYaw": 0,
+          "bedPoint": {
+            "x": 10,
+            "y": 2.35,
+            "z": -62
+          },
+          "servicePoint": {
+            "x": 15.5,
+            "y": 0,
+            "z": -62
+          },
+          "cleanPoint": {
+            "x": 15.5,
+            "y": 0,
+            "z": -62
+          },
+          "doorPoint": {
+            "x": 10,
+            "y": 0,
+            "z": -75
+          }
+        },
+        {
+          "id": "clinic-room-03",
+          "stationId": "clinic-room-03",
+          "stageId": "build-clinic-room-03",
+          "bedYaw": 0,
+          "bedPoint": {
+            "x": 45,
+            "y": 2.35,
+            "z": -62
+          },
+          "servicePoint": {
+            "x": 50.5,
+            "y": 0,
+            "z": -62
+          },
+          "cleanPoint": {
+            "x": 50.5,
+            "y": 0,
+            "z": -62
+          },
+          "doorPoint": {
+            "x": 45,
+            "y": 0,
+            "z": -75
+          }
+        },
+        {
+          "id": "clinic-room-04",
+          "stationId": "clinic-room-04",
+          "stageId": "build-clinic-room-04",
+          "bedYaw": 0,
+          "bedPoint": {
+            "x": -25,
+            "y": 2.35,
+            "z": -101
+          },
+          "servicePoint": {
+            "x": -19.5,
+            "y": 0,
+            "z": -101
+          },
+          "cleanPoint": {
+            "x": -19.5,
+            "y": 0,
+            "z": -101
+          },
+          "doorPoint": {
+            "x": -25,
+            "y": 0,
+            "z": -87
+          }
+        },
+        {
+          "id": "clinic-room-05",
+          "stationId": "clinic-room-05",
+          "stageId": "build-clinic-room-05",
+          "bedYaw": 0,
+          "bedPoint": {
+            "x": 10,
+            "y": 2.35,
+            "z": -101
+          },
+          "servicePoint": {
+            "x": 15.5,
+            "y": 0,
+            "z": -101
+          },
+          "cleanPoint": {
+            "x": 15.5,
+            "y": 0,
+            "z": -101
+          },
+          "doorPoint": {
+            "x": 10,
+            "y": 0,
+            "z": -87
+          }
+        },
+        {
+          "id": "clinic-room-06",
+          "stationId": "clinic-room-06",
+          "stageId": "build-clinic-room-06",
+          "bedYaw": 0,
+          "bedPoint": {
+            "x": 45,
+            "y": 2.35,
+            "z": -101
+          },
+          "servicePoint": {
+            "x": 50.5,
+            "y": 0,
+            "z": -101
+          },
+          "cleanPoint": {
+            "x": 50.5,
+            "y": 0,
+            "z": -101
+          },
+          "doorPoint": {
+            "x": 45,
+            "y": 0,
+            "z": -87
+          }
+        }
+      ],
+      "spawnPoint": {
+        "x": -83,
+        "y": 0,
+        "z": -76
+      },
+      "exitPoint": {
+        "x": -83,
+        "y": 0,
+        "z": -81
+      },
+      "waitingPoints": [
+        {
+          "x": -69,
+          "y": 0,
+          "z": -74
+        },
+        {
+          "x": -69,
+          "y": 0,
+          "z": -79
+        },
+        {
+          "x": -64,
+          "y": 0,
+          "z": -79
+        }
+      ],
+      "receptionPoint": {
+        "x": -60,
+        "y": 0,
+        "z": -62
+      },
+      "paymentPoint": {
+        "x": -60,
+        "y": 0,
+        "z": -67
+      },
+      "depositPoint": {
+        "x": -73,
+        "y": 0,
+        "z": -63
+      },
+      "paymentWaitingPoints": [
+        {
+          "x": -73,
+          "y": 0,
+          "z": -63
+        },
+        {
+          "x": -73,
+          "y": 0,
+          "z": -58
+        },
+        {
+          "x": -73,
+          "y": 0,
+          "z": -53
+        },
+        {
+          "x": -73,
+          "y": 0,
+          "z": -48
+        },
+        {
+          "x": -67,
+          "y": 0,
+          "z": -48
+        },
+        {
+          "x": -67,
+          "y": 0,
+          "z": -53
+        }
+      ],
+      "laundryPoint": {
+        "x": -48,
+        "y": 0,
+        "z": -109
+      },
+      "linenPoint": {
+        "x": -34,
+        "y": 0,
+        "z": -112
+      },
+      "gates": [
+        {
+          "id": "clinic-gate-restaurant",
+          "x": -55,
+          "y": 0,
+          "z": -43,
+          "width": 12
+        },
+        {
+          "id": "clinic-gate-first-chapter",
+          "x": 65,
+          "y": 0,
+          "z": -43,
+          "width": 12
+        }
+      ]
+    },
+    "restaurant": {
+      "requiresStage": "video-expansion",
+      "kitchenStationId": "video-kitchen",
+      "cashStationId": "video-restaurant-cash",
+      "tomatoFieldId": "video-tomato-field",
+      "product": "meal",
+      "cookSeconds": 12,
+      "eatSeconds": 8,
+      "cleanSeconds": 2,
+      "waitSeconds": 20,
+      "mealWaitSeconds": 30,
+      "spawnSeconds": 5,
+      "maxCustomers": 7,
+      "mealPrice": 20,
+      "escapeChance": 0.15,
+      "escapeSpeedMultiplier": 2.2,
+      "eggStationIds": [
+        "video-coop-1",
+        "video-coop-2",
+        "video-coop-3"
+      ],
+      "spawnPoint": {
+        "x": -83,
+        "y": 0,
+        "z": -4
+      },
+      "exitPoint": {
+        "x": -83,
+        "y": 0,
+        "z": 0
+      },
+      "waitingPoints": [
+        {
+          "x": -67,
+          "y": 0,
+          "z": -4
+        },
+        {
+          "x": -67,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -63,
+          "y": 0,
+          "z": -4
+        }
+      ],
+      "tables": [
+        {
+          "id": "table1",
+          "stationId": "video-table-1",
+          "seatPoint": {
+            "x": -35.5,
+            "y": 0,
+            "z": 31
+          },
+          "servicePoint": {
+            "x": -31,
+            "y": 0,
+            "z": 27.5
+          },
+          "cleanPoint": {
+            "x": -31,
+            "y": 0,
+            "z": 27.5
+          },
+          "cashPoint": {
+            "x": -31,
+            "y": 0,
+            "z": 25.5
+          }
+        },
+        {
+          "id": "table2",
+          "stationId": "video-table-2",
+          "seatPoint": {
+            "x": -20.5,
+            "y": 0,
+            "z": 31
+          },
+          "servicePoint": {
+            "x": -16,
+            "y": 0,
+            "z": 27.5
+          },
+          "cleanPoint": {
+            "x": -16,
+            "y": 0,
+            "z": 27.5
+          },
+          "cashPoint": {
+            "x": -16,
+            "y": 0,
+            "z": 25.5
+          }
+        },
+        {
+          "id": "table3",
+          "stationId": "video-table-3",
+          "seatPoint": {
+            "x": -35.5,
+            "y": 0,
+            "z": 15
+          },
+          "servicePoint": {
+            "x": -31,
+            "y": 0,
+            "z": 11.5
+          },
+          "cleanPoint": {
+            "x": -31,
+            "y": 0,
+            "z": 11.5
+          },
+          "cashPoint": {
+            "x": -31,
+            "y": 0,
+            "z": 9.5
+          }
+        },
+        {
+          "id": "table4",
+          "stationId": "video-table-4",
+          "seatPoint": {
+            "x": -20.5,
+            "y": 0,
+            "z": 15
+          },
+          "servicePoint": {
+            "x": -16,
+            "y": 0,
+            "z": 11.5
+          },
+          "cleanPoint": {
+            "x": -16,
+            "y": 0,
+            "z": 11.5
+          },
+          "cashPoint": {
+            "x": -16,
+            "y": 0,
+            "z": 9.5
+          }
+        }
+      ],
+      "trashBin": {
+        "point": {
+          "x": -65.5,
+          "y": 0,
+          "z": 30
+        },
+        "dropPoint": {
+          "x": -69,
+          "y": 2.4,
+          "z": 30
+        },
+        "area": [
+          {
+            "x": -67,
+            "y": 0,
+            "z": 28.5
+          },
+          {
+            "x": -64,
+            "y": 0,
+            "z": 28.5
+          },
+          {
+            "x": -64,
+            "y": 0,
+            "z": 31.5
+          },
+          {
+            "x": -67,
+            "y": 0,
+            "z": 31.5
+          }
+        ]
+      }
+    }
+  },
+  "expanded": {
+    "areaVisible": true,
+    "roomIds": [
+      "clinic-room-01",
+      "clinic-room-02",
+      "clinic-room-03",
+      "clinic-room-04",
+      "clinic-room-05",
+      "clinic-room-06"
+    ],
+    "rooms": [
+      {
+        "name": "设施 · clinic-room-01",
+        "active": true,
+        "visible": true,
+        "meshes": 12
+      },
+      {
+        "name": "设施 · clinic-room-02",
+        "active": true,
+        "visible": true,
+        "meshes": 12
+      },
+      {
+        "name": "设施 · clinic-room-03",
+        "active": true,
+        "visible": true,
+        "meshes": 12
+      },
+      {
+        "name": "设施 · clinic-room-04",
+        "active": true,
+        "visible": true,
+        "meshes": 12
+      },
+      {
+        "name": "设施 · clinic-room-05",
+        "active": true,
+        "visible": true,
+        "meshes": 12
+      },
+      {
+        "name": "设施 · clinic-room-06",
+        "active": true,
+        "visible": true,
+        "meshes": 12
+      }
+    ],
+    "beds": [
+      {
+        "name": "床上人体中心",
+        "active": true,
+        "visible": true,
+        "meshes": 0
+      },
+      {
+        "name": "床上人体中心",
+        "active": true,
+        "visible": true,
+        "meshes": 0
+      },
+      {
+        "name": "床上人体中心",
+        "active": true,
+        "visible": true,
+        "meshes": 0
+      },
+      {
+        "name": "床上人体中心",
+        "active": true,
+        "visible": true,
+        "meshes": 0
+      },
+      {
+        "name": "床上人体中心",
+        "active": true,
+        "visible": true,
+        "meshes": 0
+      },
+      {
+        "name": "床上人体中心",
+        "active": true,
+        "visible": true,
+        "meshes": 0
+      }
+    ],
+    "gates": [
+      {
+        "name": "整区付清后移除的门叶",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "整区付清后移除的门叶",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      }
+    ],
+    "progress": [
+      {
+        "name": "靠近时疗养进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "靠近时疗养进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "靠近时疗养进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "靠近时疗养进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "靠近时疗养进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "靠近时疗养进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      }
+    ],
+    "whitePaths": [
+      {
+        "name": "中央走廊",
+        "active": false,
+        "visible": false
+      },
+      {
+        "name": "首章南门接走廊",
+        "active": false,
+        "visible": false
+      },
+      {
+        "name": "餐厅南门接前厅",
+        "active": false,
+        "visible": false
+      }
+    ],
+    "camera": {
+      "width": 1280,
+      "height": 800,
+      "dpr": 2,
+      "canvasWidth": 2560,
+      "canvasHeight": 1600,
+      "aspect": 1.6
+    }
+  },
+  "gateRoutes": [
+    {
+      "id": "clinic-gate-restaurant",
+      "frames": 14,
+      "seconds": 0.7000000000000001,
+      "crossed": true
+    },
+    {
+      "id": "clinic-gate-first-chapter",
+      "frames": 14,
+      "seconds": 0.7000000000000001,
+      "crossed": true
+    }
+  ],
+  "treating": {
+    "roomId": "clinic-room-02",
+    "phase": "healing",
+    "progress": 0.20000000000000004,
+    "active": true,
+    "rootVisible": true,
+    "fillVisible": true,
+    "fillScaleX": 1.0000000000000002,
+    "fillX": -1.9999999999999998,
+    "dirtyVisible": false,
+    "patientId": "clinic-customer-163",
+    "patientPhase": "clinic-treat",
+    "patientClinic": true,
+    "lying": true,
+    "player": {
+      "x": 15.5,
+      "z": -62
+    }
+  },
+  "left": {
+    "roomId": "clinic-room-02",
+    "phase": "healing",
+    "progress": 0.21250000000000005,
+    "active": false,
+    "rootVisible": false,
+    "fillVisible": false,
+    "fillScaleX": 1.0625000000000002,
+    "fillX": -1.96875,
+    "dirtyVisible": false,
+    "patientId": "clinic-customer-163",
+    "patientPhase": "clinic-treat",
+    "patientClinic": true,
+    "lying": true,
+    "player": {
+      "x": 10,
+      "z": -75
+    }
+  },
+  "paused": {
+    "roomId": "clinic-room-02",
+    "phase": "healing",
+    "progress": 0.21250000000000005,
+    "active": false,
+    "rootVisible": false,
+    "fillVisible": false,
+    "fillScaleX": 1.0625000000000002,
+    "fillX": -1.96875,
+    "dirtyVisible": false,
+    "patientId": "clinic-customer-163",
+    "patientPhase": "clinic-treat",
+    "patientClinic": true,
+    "lying": true,
+    "player": {
+      "x": 10,
+      "z": -75
+    }
+  },
+  "resumed": {
+    "roomId": "clinic-room-02",
+    "phase": "healing",
+    "progress": 0.36250000000000016,
+    "active": true,
+    "rootVisible": true,
+    "fillVisible": true,
+    "fillScaleX": 1.8125000000000009,
+    "fillX": -1.5937499999999996,
+    "dirtyVisible": false,
+    "patientId": "clinic-customer-163",
+    "patientPhase": "clinic-treat",
+    "patientClinic": true,
+    "lying": true,
+    "player": {
+      "x": 15.5,
+      "z": -62
+    }
+  },
+  "portrait": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "canvasWidth": 780,
+    "canvasHeight": 1688,
+    "aspect": 0.46208530805687204
+  },
+  "healed": {
+    "roomId": "clinic-room-02",
+    "phase": "dirty",
+    "progress": 1,
+    "active": false,
+    "rootVisible": false,
+    "fillVisible": false,
+    "fillScaleX": 5,
+    "fillX": 0,
+    "dirtyVisible": true,
+    "player": {
+      "x": 15.5,
+      "z": -62
+    }
+  },
+  "cleaned": {
+    "roomId": "clinic-room-02",
+    "phase": "empty",
+    "progress": 0,
+    "active": false,
+    "rootVisible": false,
+    "fillVisible": false,
+    "fillScaleX": 0,
+    "fillX": -2.5,
+    "dirtyVisible": false,
+    "player": {
+      "x": 15.5,
+      "z": -62
+    }
+  },
+  "final": {
+    "served": 53,
+    "revenue": 1590,
+    "cashStationId": "clinic-cash",
+    "cash": [
+      {
+        "id": "thief-drop-50",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-52",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-53",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-54",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-55",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-56",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-57",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-58",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-59",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-60",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-61",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-62",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-63",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-64",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-65",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-66",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-67",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-68",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-69",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-70",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-71",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-72",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-73",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-74",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-75",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-76",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-77",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-78",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-79",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-80",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-81",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-82",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-83",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-84",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-85",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-86",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-87",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-88",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-89",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-90",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-91",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-92",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-93",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-94",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-95",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-96",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-97",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-98",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-99",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-100",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-101",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-102",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-103",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-104",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-105",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "thief-drop-106",
+        "owner": "thief-loot",
+        "value": 1
+      },
+      {
+        "id": "coin5381",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5382",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5383",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5384",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5385",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5386",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5387",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5388",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5389",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5390",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5391",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5392",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5393",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5394",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5395",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5396",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5397",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5398",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5399",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5400",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5401",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5402",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5403",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5404",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5405",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5406",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5407",
+        "owner": "clinic-cash",
+        "value": 1
+      },
+      {
+        "id": "coin5408",
+        "owner": "clinic-cash",
+        "value": 1
+      }
+    ],
+    "patients": [
+      {
+        "id": "clinic-customer-164",
+        "phase": "clinic-treat",
+        "restaurant": false
+      },
+      {
+        "id": "clinic-customer-165",
+        "phase": "clinic-treat",
+        "restaurant": false
+      },
+      {
+        "id": "clinic-customer-166",
+        "phase": "clinic-treat",
+        "restaurant": false
+      },
+      {
+        "id": "clinic-customer-167",
+        "phase": "clinic-exit",
+        "restaurant": false
+      },
+      {
+        "id": "clinic-customer-168",
+        "phase": "clinic-wait",
+        "restaurant": false
+      },
+      {
+        "id": "clinic-customer-169",
+        "phase": "clinic-wait",
+        "restaurant": false
+      },
+      {
+        "id": "clinic-customer-170",
+        "phase": "clinic-wait",
+        "restaurant": false
+      }
+    ],
+    "events": [
+      {
+        "type": "clinic-arrival",
+        "time": 2591.450000000662,
+        "customerId": "clinic-customer-164"
+      },
+      {
+        "type": "clinic-arrival",
+        "time": 2597.500000000684,
+        "customerId": "clinic-customer-165"
+      },
+      {
+        "type": "clinic-admitted",
+        "time": 2609.050000000726,
+        "customerId": "clinic-customer-163",
+        "roomId": "clinic-room-02"
+      },
+      {
+        "type": "clinic-arrival",
+        "time": 2609.100000000726,
+        "customerId": "clinic-customer-166"
+      },
+      {
+        "type": "clinic-admitted",
+        "time": 2611.500000000735,
+        "customerId": "clinic-customer-164",
+        "roomId": "clinic-room-03"
+      },
+      {
+        "type": "clinic-admitted",
+        "time": 2613.950000000744,
+        "customerId": "clinic-customer-165",
+        "roomId": "clinic-room-04"
+      },
+      {
+        "type": "clinic-arrival",
+        "time": 2615.150000000748,
+        "customerId": "clinic-customer-167"
+      },
+      {
+        "type": "clinic-admitted",
+        "time": 2616.4000000007527,
+        "customerId": "clinic-customer-166",
+        "roomId": "clinic-room-05"
+      },
+      {
+        "type": "clinic-entered-room",
+        "time": 2618.3000000007596,
+        "customerId": "clinic-customer-163",
+        "roomId": "clinic-room-02"
+      },
+      {
+        "type": "clinic-entered-room",
+        "time": 2619.9500000007656,
+        "customerId": "clinic-customer-165",
+        "roomId": "clinic-room-04"
+      },
+      {
+        "type": "clinic-arrival",
+        "time": 2621.20000000077,
+        "customerId": "clinic-customer-168"
+      },
+      {
+        "type": "clinic-entered-room",
+        "time": 2624.200000000781,
+        "customerId": "clinic-customer-164",
+        "roomId": "clinic-room-03"
+      },
+      {
+        "type": "clinic-entered-room",
+        "time": 2625.800000000787,
+        "customerId": "clinic-customer-166",
+        "roomId": "clinic-room-05"
+      },
+      {
+        "type": "clinic-arrival",
+        "time": 2627.250000000792,
+        "customerId": "clinic-customer-169"
+      },
+      {
+        "type": "clinic-healed",
+        "time": 2629.100000000799,
+        "customerId": "clinic-customer-163",
+        "roomId": "clinic-room-02",
+        "amount": 30
+      },
+      {
+        "type": "clinic-paid",
+        "time": 2639.9500000008384,
+        "customerId": "clinic-customer-163",
+        "roomId": "clinic-room-02",
+        "amount": 30
+      },
+      {
+        "type": "clinic-arrival",
+        "time": 2645.1500000008573,
+        "customerId": "clinic-customer-170"
+      },
+      {
+        "type": "clinic-cleaned",
+        "time": 2645.5000000008586,
+        "roomId": "clinic-room-02"
+      }
+    ]
+  },
+  "landscape": {
+    "width": 1280,
+    "height": 800,
+    "dpr": 2,
+    "canvasWidth": 2560,
+    "canvasHeight": 1600,
+    "aspect": 1.6
+  },
+  "officialSavesUntouched": true
+}

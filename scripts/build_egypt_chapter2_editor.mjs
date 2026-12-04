@@ -254,6 +254,13 @@ const interactionCues =
 
 await call('cocos_scene', { action: 'save' });
 
+// 定义包含医馆时先补齐第三章原生作者，再编译整场，保证全场初建不会缺失必需作者组件。
+const currentDefinition = await json(
+  'cocos-first/assets/resources/mm/unity-egypt1201-video/level-definition.json',
+);
+
+if (currentDefinition.clinic) await import('./build_egypt_chapter3_editor.mjs');
+
 const compiled = await call('cocos_scene', {
   action: 'execute_method',
   uuid: a.properties.uuid.value,

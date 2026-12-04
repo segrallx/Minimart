@@ -14,6 +14,7 @@ import {
 import type { Camera } from 'cc';
 import { createCustomerBubble, syncCustomerBubble } from './CustomerBubblePresentation';
 import { dynamicActorHints } from '../DynamicActorPresentation';
+import { clinicCustomerPresentation, clinicInteractionHints } from '../ClinicPresentation';
 
 /** 缓存单个世界锚点的 DOM 与已显示值，避免每帧重建图标。 */
 export interface WorldLabelEntry {
@@ -45,7 +46,7 @@ export interface WorldLabelHost {
   allMap: boolean;
   simulation: {
     state: any;
-    levelDefinition?: { datasetRoot?: string; restaurant?: any };
+    levelDefinition?: { datasetRoot?: string; restaurant?: any; clinic?: any };
     unlocks?: any[];
     jobs?: any[];
     deliveryTasks?: any[];
@@ -188,8 +189,9 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       id: padLabelId(pad),
       job: pad.role,
       jobIcon: pad.role ? host.uiIcons['job-' + pad.id] : null,
-      jobTitle:
-        pad.role === 'chef'
+      jobTitle: pad.id?.startsWith('clinic-')
+        ? pad.name
+        : pad.role === 'chef'
           ? '厨师'
           : pad.role === 'porter'
             ? '原料搬运工'
@@ -287,6 +289,7 @@ export function syncWorldLabels(host: WorldLabelHost): void {
   labels.push(...videoInteractionHints(state, host.simulation.levelDefinition?.datasetRoot));
   labels.push(...dynamicActorHints(state, VIDEO_COIN_ICON));
   labels.push(...restaurantInteractionHints(state, host.simulation.levelDefinition?.restaurant));
+  labels.push(...clinicInteractionHints(state, host.simulation.levelDefinition?.clinic));
 
   for (const task of host.simulation.deliveryTasks || []) {
     if (!task.available && !task.complete) continue;
@@ -308,7 +311,12 @@ export function syncWorldLabels(host: WorldLabelHost): void {
   for (const customer of state.customers || []) {
     if (customer.phase === 'entering') continue;
 
+    if (customer.phase === 'clinic-treat' || customer.phase === 'clinic-exit') continue;
+
+    const clinic = customer.phase?.startsWith('clinic-');
     const restaurant = customer.phase?.startsWith('restaurant-');
+
+    const clinicStatus = clinic ? clinicCustomerPresentation(customer) : null;
 
     const restaurantStatus = restaurant
       ? restaurantCustomerPresentation(customer, takeawayOffer)
@@ -321,28 +329,31 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       x: customer.x,
       z: customer.z,
       y: restaurantStatus?.raised ? 10.5 : 8,
-      text: restaurant
-        ? restaurantStatus.text
-        : queue || exit
-          ? ''
-          : [
-              `${customer.currentCollected ?? customer.basket?.length ?? 0}`,
-              `/`,
-              `${customer.currentRequired ?? customer.desired ?? 1}`,
-            ].join(''),
+      text: clinic
+        ? clinicStatus.text
+        : restaurant
+          ? restaurantStatus.text
+          : queue || exit
+            ? ''
+            : [
+                `${customer.currentCollected ?? customer.basket?.length ?? 0}`,
+                `/`,
+                `${customer.currentRequired ?? customer.desired ?? 1}`,
+              ].join(''),
       build: false,
-      kind: restaurant ? 'restaurant-customer' : undefined,
+      kind: clinic ? 'clinic-customer' : restaurant ? 'restaurant-customer' : undefined,
       id: customer.id,
-      product: restaurant ? 'meal' : customer.currentProduct,
-      icon: restaurantStatus?.icon,
+      product: clinic ? 'clinic-care' : restaurant ? 'meal' : customer.currentProduct,
+      icon: clinicStatus?.icon || restaurantStatus?.icon,
       restaurantTone: restaurantStatus?.tone,
       escaped: !!customer.restaurantEscaped,
       queue,
       exit,
       angry: customer.angry,
       neutral: !!customer.demandChanged,
-      patience:
-        restaurant && customer.phase === 'restaurant-wait'
+      patience: clinic
+        ? null
+        : restaurant && customer.phase === 'restaurant-wait'
           ? 1 -
             (customer.wait || 0) / (host.simulation.levelDefinition.restaurant.waitSeconds || 20)
           : restaurant && customer.phase === 'restaurant-food'
@@ -570,6 +581,16 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         entry.icon.style.width = entry.icon.style.height = '23px';
         entry.el.style.webkitTextStroke = '0';
         entry.tail.hidden = true;
+      } else if (label.kind === 'clinic-room' || label.kind === 'clinic-customer') {
+        entry.el.dataset.kind = label.kind;
+        entry.el.style.background = '#edf8eaf2';
+        entry.el.style.color = '#285c4d';
+        entry.el.style.fontSize = label.kind === 'clinic-room' ? '16px' : '15px';
+        entry.el.style.fontWeight = '800';
+        entry.el.style.webkitTextStroke = '0';
+        entry.icon.style.width = entry.icon.style.height = '24px';
+        entry.tail.hidden = label.kind === 'clinic-room';
+        entry.bar.hidden = true;
       } else if (label.kind === 'input') {
         entry.el.style.background = '#30342c90';
         entry.tail.hidden = true;

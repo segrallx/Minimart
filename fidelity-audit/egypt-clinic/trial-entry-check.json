@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "verification": "HTTP、真实SceneCatalog键和入口源码核对，非浏览器实机验收",
+  "urls": [
+    {
+      "name": "index.html",
+      "status": 200,
+      "bytes": 1791,
+      "contentType": "text/html",
+      "url": "http://127.0.0.1:8511/index.html"
+    },
+    {
+      "name": "clinic-trial.html",
+      "status": 200,
+      "bytes": 1540,
+      "contentType": "text/html",
+      "url": "http://127.0.0.1:8511/clinic-trial.html"
+    },
+    {
+      "name": "clinic-trial-save.json",
+      "status": 200,
+      "bytes": 68252,
+      "contentType": "application/json",
+      "url": "http://127.0.0.1:8511/clinic-trial-save.json"
+    }
+  ],
+  "formalSaveKey": "mm-unity-egypt1201-video-v1",
+  "trialSaveKey": "mm-unity-egypt1201-video-v1:unlock-editor:clinic:chapter3-trial-v1",
+  "automaticRun": false,
+  "saveMoney": 420,
+  "clinicUnlocked": false,
+  "roomsBuilt": 0,
+  "clinicServed": 0,
+  "clinicRevenue": 0,
+  "simulatedSeconds": 1060.9999999995828,
+  "repeatedEntry": "localStorage已有独立试玩档时不覆写，继续该档"
+}

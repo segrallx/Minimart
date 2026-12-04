@@ -1,0 +1,217 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createRequire } from 'node:module';
+import {
+  clinicCustomerPresentation,
+  clinicInteractionHints,
+  clinicLying,
+  clinicRoomText,
+} from '../cocos-first/assets/scripts/ClinicPresentation.ts';
+
+const require = createRequire(import.meta.url);
+const { loadModule, Node, Vec3 } = require('./helpers/rendering-harness.cjs');
+const { ClinicRenderer } = loadModule('rendering/ClinicRenderer.ts');
+const { ActorRenderer } = loadModule('rendering/ActorRenderer.ts');
+
+/** 原生床侧进度条只在已建房真实治疗时出现，离开暂停后隐藏，恢复不重置或重复缩放。 */
+test('医馆床侧三维进度条以左端为锚且重返后延续持久进度', () => {
+  const root = new Node('床侧进度');
+  const fill = new Node('满量填充');
+  const dirty = new Node('脏布草标记');
+  const linen = new Node('床上干净布草');
+
+  root.addChild(fill);
+  fill.setScale(5, 0.3, 0.2);
+  fill.setPosition(0, 0.1, 0);
+
+  const author = {
+    roomIds: ['clinic-room-01'],
+    progressRoots: [root],
+    progressFills: [fill],
+    dirtyNodes: [dirty],
+    cleanLinenNodes: [linen],
+    /** 测试只读取作者业务引用，显隐总入口仍由正式渲染器调用。 */
+    updateVisibility() {},
+  };
+
+  const renderer = new ClinicRenderer(author);
+
+  const room = {
+    id: 'clinic-room-01',
+    phase: 'healing',
+    healingProgress: 0.25,
+    healingActive: true,
+    linen: 'clean',
+  };
+
+  const state = {
+    unlockedStages: ['clinic-expansion', 'build-clinic-room-01'],
+    clinic: { rooms: [room] },
+  };
+
+  const game = {
+    levelDefinition: {
+      clinic: {
+        requiresStage: 'clinic-expansion',
+        rooms: [{ id: room.id, stageId: 'build-clinic-room-01' }],
+      },
+    },
+  };
+
+  const immutableState = JSON.stringify(state);
+
+  renderer.sync(state, game);
+  assert(root.active);
+  assert(fill.active);
+  assert.equal(fill.scale.x, 1.25);
+  assert.equal(fill.position.x, -1.875);
+  assert.equal(fill.position.x - fill.scale.x / 2, -2.5);
+  assert.equal(dirty.active, false);
+  assert.equal(linen.active, true);
+  assert.equal(JSON.stringify(state), immutableState);
+
+  room.healingActive = false;
+  renderer.sync(state, game);
+  assert.equal(root.active, false);
+  assert.equal(fill.active, false);
+  assert.equal(room.healingProgress, 0.25);
+
+  room.healingActive = true;
+  room.healingProgress = 0.75;
+  renderer.sync(state, game);
+  assert(root.active);
+  assert.equal(fill.scale.x, 3.75);
+  assert.equal(fill.position.x - fill.scale.x / 2, -2.5);
+
+  room.phase = 'dirty';
+  room.linen = 'dirty';
+  renderer.sync(state, game);
+  assert.equal(root.active, false);
+  assert.equal(dirty.active, true);
+  assert.equal(linen.active, false);
+
+  state.unlockedStages = [];
+  renderer.sync(state, game);
+  assert.equal(root.active, false);
+  assert.equal(dirty.active, false);
+});
+
+/** 未开放区或未建房不泄露操作，房号按稳定ID显示，不受作者数组排列影响。 */
+test('医馆房态只读取已建房作者点且不会混入购物需求或餐费', () => {
+  const room = {
+    id: 'clinic-room-06',
+    phase: 'healing',
+    healingProgress: 0.4,
+    healingActive: true,
+  };
+
+  const definition = {
+    requiresStage: 'clinic-expansion',
+    receptionPoint: { x: 10, y: 0, z: -60 },
+    paymentPoint: { x: 11, y: 0, z: -61 },
+    cashStationId: 'clinic-cash',
+    rooms: [
+      {
+        id: room.id,
+        stageId: 'build-clinic-room-06',
+        servicePoint: { x: 33, y: 0, z: -90 },
+      },
+    ],
+  };
+
+  const state = {
+    clinic: { rooms: [room] },
+    unlockedStages: ['clinic-expansion', 'build-clinic-room-06'],
+    stations: [
+      { id: 'restaurant-cash', active: true, cashApproachPoint: { x: 999, z: 999 } },
+      { id: 'clinic-cash', active: true, cashApproachPoint: { x: 14, z: -60 } },
+    ],
+  };
+
+  const hints = clinicInteractionHints(state, definition);
+
+  const hint = hints.find(
+    /** 只检查该房自己的护理站位。 */ (entry) => entry.kind === 'clinic-room',
+  );
+
+  assert.equal(hint.text, '06房 · 疗养 40%');
+  assert.equal(hint.x, 33);
+  assert.equal(hint.z, -90);
+  assert.equal(hint.y, 10, '疗养中的房态牌高于高度5的原生条，避免文字遮挡真实填充');
+  assert.equal(hint.patience, null);
+  assert.equal(hints[1].text, '康复收费');
+  assert.equal(hints[2].text, '医馆领金币');
+  assert.equal(hints[2].x, 14);
+  room.healingActive = false;
+  assert.equal(clinicRoomText(room, '06房'), '06房 · 靠近疗养 40%');
+
+  assert.equal(
+    clinicInteractionHints({ ...state, unlockedStages: ['clinic-expansion'] }, definition).length,
+    3,
+  );
+
+  assert.equal(clinicInteractionHints({ ...state, unlockedStages: [] }, definition).length, 0);
+  assert.equal(clinicInteractionHints(state).length, 0);
+  assert.equal(clinicCustomerPresentation({ phase: 'clinic-wait' }).text, '候诊');
+  assert.equal(clinicCustomerPresentation({ phase: 'clinic-pay' }).text, '康复 · 去付款');
+  assert.equal(clinicCustomerPresentation({ phase: 'clinic-exit' }).text, '');
+});
+
+/** 顾客仅在实际治疗阶段躺到床面，康复付款和普通餐馆顾客都恢复既有直立角色变换。 */
+test('疗养客身体中心对准床位且离床后恢复站姿和地面影子', () => {
+  const root = new Node('医馆世界');
+
+  const assets = {
+    datasetRoot: 'mm/unity-egypt1201-video',
+    sceneData: { characterScale: 1 },
+    characterData: {
+      customer: {
+        clips: { Idle_Happy: { frames: [[[0, 0, 0, 0, 6, 0]]], duration: 1 } },
+        topology: [],
+        bounds: [],
+      },
+    },
+    presentation: { ordinaryCustomerHats: [{ key: null }] },
+  };
+
+  const actors = new ActorRenderer(
+    assets,
+    { root },
+    {},
+    { /** 空拓扑测试不检查脚步烟尘，只保留正式运动调用接口。 */ emitPuff() {} },
+  );
+
+  const patient = {
+    id: 'clinic-patient-1',
+    role: 'customer',
+    phase: 'clinic-treat',
+    x: 12,
+    y: 2.35,
+    z: -75,
+    yaw: 0,
+    desired: 1,
+    basket: [],
+  };
+
+  actors.syncActor(patient, 0, 0.05);
+  const actor = actors.actors.get(patient.id);
+  const midpoint = Vec3.transformMat4(new Vec3(), new Vec3(0, 3, 0), actor.node.worldMatrix);
+  const head = Vec3.transformMat4(new Vec3(), new Vec3(0, 6, 0), actor.node.worldMatrix);
+
+  assert.equal(midpoint.x, patient.x);
+  assert(Math.abs(midpoint.y - patient.y) < 1e-6);
+  assert(Math.abs(midpoint.z + patient.z) < 1e-6);
+  assert(head.z < midpoint.z, '头部沿逻辑正Z，床和人体长轴一致');
+  assert.equal(actor.shadow.active, false);
+  assert.equal(actor.carry.active, false);
+
+  actors.syncActor({ ...patient, phase: 'clinic-pay', y: 0 }, 0.1, 0.05);
+  const up = Vec3.transformMat4(new Vec3(), new Vec3(0, 1, 0), actor.node.worldMatrix);
+
+  assert.equal(actor.clinicLying, false);
+  assert.equal(actor.shadow.active, true);
+  assert.equal(actor.node.position.y, 0);
+  assert(Math.abs(up.y - 1) < 1e-6);
+  assert.equal(clinicLying('restaurant-food'), false);
+  assert.equal(clinicLying('clinic-room'), false);
+});

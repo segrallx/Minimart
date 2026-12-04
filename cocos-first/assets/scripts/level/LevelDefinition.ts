@@ -1,5 +1,6 @@
 import type { GroundSurface } from '../simulation/GroundSurfaceSystem.ts';
 import type { RestaurantDefinition } from '../simulation/RestaurantSystem.ts';
+import type { ClinicDefinition } from '../simulation/ClinicSystem.ts';
 import { validateRitualDefinition } from '../simulation/RitualSystem.ts';
 import type { RitualDefinition } from '../simulation/RitualSystem.ts';
 import {
@@ -48,7 +49,17 @@ export interface UnlockDefinition extends Point {
 export interface WorkerJobDefinition extends Point {
   id: string;
   name: string;
-  role: 'cashier' | 'shelf' | 'feed' | 'mower' | 'chef' | 'porter' | 'waiter';
+  role:
+    | 'cashier'
+    | 'shelf'
+    | 'feed'
+    | 'mower'
+    | 'chef'
+    | 'porter'
+    | 'waiter'
+    | 'clinic-receptionist'
+    | 'clinic-nurse'
+    | 'clinic-housekeeper';
   /** 综合搬运岗位同时服务显式目标中的工厂输入；缺省时保持旧岗位职责。 */
   includeFactoryInputs?: boolean;
   cost: number;
@@ -204,6 +215,8 @@ export interface LevelDefinition {
   thief?: ThiefDefinition | false;
   /** 第二章独立启用双料备餐、堂食和清理，其他关卡保持原经营规则。 */
   restaurant?: RestaurantDefinition;
+  /** 第三章六房医馆独立接诊，疗养由玩家床侧停留推进并共享本关存档。 */
+  clinic?: ClinicDefinition;
   /** 单节点的出现和解锁镜头覆盖；缺省节点继续沿用该店原有规则。 */
   padFocus?: Record<string, { appear: boolean; unlock: boolean }>;
   /** Creator 数值作者组件的稀疏覆盖，与各关原始配置分开保存。 */

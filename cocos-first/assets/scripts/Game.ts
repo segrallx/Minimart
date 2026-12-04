@@ -12,6 +12,7 @@ import type {
 import { clamp, copy } from './simulation/SimulationMath.ts';
 import { GroundSurfaceSystem } from './simulation/GroundSurfaceSystem.ts';
 import { RestaurantSystem } from './simulation/RestaurantSystem.ts';
+import { ClinicSystem } from './simulation/ClinicSystem.ts';
 import { RitualSystem } from './simulation/RitualSystem.ts';
 import { WorkerFatigueSystem } from './simulation/WorkerFatigueSystem.ts';
 import { CarryDecaySystem } from './simulation/CarryDecaySystem.ts';
@@ -60,6 +61,7 @@ export class Game implements SimulationContext {
   carryDecaySystem: CarryDecaySystem;
   thiefSystem: ThiefSystem;
   restaurantSystem: RestaurantSystem;
+  clinicSystem: ClinicSystem;
   checkoutSystem: CheckoutSystem;
   productionSystem: ProductionSystem;
   cashSystem: CashSystem;
@@ -97,6 +99,7 @@ export class Game implements SimulationContext {
     this.carryDecaySystem = new CarryDecaySystem(this);
     this.thiefSystem = new ThiefSystem(this);
     this.restaurantSystem = new RestaurantSystem(this);
+    this.clinicSystem = new ClinicSystem(this);
     this.checkoutSystem = new CheckoutSystem(this);
     this.productionSystem = new ProductionSystem(this);
     this.cashSystem = new CashSystem(this);
@@ -155,6 +158,7 @@ export class Game implements SimulationContext {
     this.interaction = null;
     this.deliveryTaskSystem.resetInteraction();
     this.restaurantSystem.resetInteraction();
+    this.clinicSystem.resetInteraction();
   }
 
   /** 按关卡本金建立新局并独立记账、固定随机种子，同步导航和升级地贴。 */
@@ -225,6 +229,8 @@ export class Game implements SimulationContext {
     if (definition.upgradeRules || definition.balance) normalizeOwnerUpgrades(this);
 
     if (definition.restaurant) this.restaurantSystem.state;
+
+    if (definition.clinic) this.clinicSystem.state;
 
     this.obstacles = this.navigation.buildObstacles();
     this._syncUpgradePads();
@@ -300,19 +306,29 @@ export class Game implements SimulationContext {
     this._updateProduction(dt);
     this._updateCheckouts(dt);
 
-    if (!this.levelDefinition.ritual && !this.levelDefinition.restaurant) this._updateCustomers(dt);
+    if (
+      !this.levelDefinition.ritual &&
+      !this.levelDefinition.restaurant &&
+      !this.levelDefinition.clinic
+    )
+      this._updateCustomers(dt);
 
     this._updateWorkers(dt);
     this.groundSurfaces.update();
     this.ritualSystem.update(dt, controlsLocked);
     this.restaurantSystem.update(dt, controlsLocked);
+    this.clinicSystem.update(dt, controlsLocked);
 
     if (!controlsLocked) {
       this._updateCashPickups(dt);
       this._updateUpgradePads(dt);
     }
 
-    if (!this.levelDefinition.ritual && !this.levelDefinition.restaurant)
+    if (
+      !this.levelDefinition.ritual &&
+      !this.levelDefinition.restaurant &&
+      !this.levelDefinition.clinic
+    )
       this._updateCustomerPopulation();
 
     if (!controlsLocked) this.playerInteractions.interact(dt);
@@ -323,6 +339,7 @@ export class Game implements SimulationContext {
     if (this.levelDefinition.ritual) this.updateRitualObjective();
 
     this.restaurantSystem.updateObjective();
+    this.clinicSystem.updateObjective();
 
     // 先处理小偷和可追回金币，再按实际背负年龄扣掉过期货物，账本始终只有一套。
     this.thiefSystem.update(dt, controlsLocked);

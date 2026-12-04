@@ -180,6 +180,98 @@
       "requires": [
         "build-video-table-4"
       ]
+    },
+    {
+      "id": "clinic-expansion",
+      "name": "第3章医馆区域",
+      "cost": 260,
+      "x": -55,
+      "z": -34,
+      "stations": [
+        "clinic-cash"
+      ],
+      "requires": [
+        "build-video-coop-2",
+        "build-video-coop-3"
+      ]
+    },
+    {
+      "id": "build-clinic-room-01",
+      "name": "01疗愈房",
+      "cost": 160,
+      "x": -25,
+      "z": -77.2,
+      "stations": [
+        "clinic-room-01"
+      ],
+      "requires": [
+        "clinic-expansion"
+      ]
+    },
+    {
+      "id": "build-clinic-room-02",
+      "name": "02疗愈房",
+      "cost": 200,
+      "x": 10,
+      "z": -77.2,
+      "stations": [
+        "clinic-room-02"
+      ],
+      "requires": [
+        "build-clinic-room-01"
+      ]
+    },
+    {
+      "id": "build-clinic-room-03",
+      "name": "03疗愈房",
+      "cost": 240,
+      "x": 45,
+      "z": -77.2,
+      "stations": [
+        "clinic-room-03"
+      ],
+      "requires": [
+        "build-clinic-room-02"
+      ]
+    },
+    {
+      "id": "build-clinic-room-04",
+      "name": "04疗愈房",
+      "cost": 280,
+      "x": -25,
+      "z": -84.8,
+      "stations": [
+        "clinic-room-04"
+      ],
+      "requires": [
+        "build-clinic-room-03"
+      ]
+    },
+    {
+      "id": "build-clinic-room-05",
+      "name": "05疗愈房",
+      "cost": 320,
+      "x": 10,
+      "z": -84.8,
+      "stations": [
+        "clinic-room-05"
+      ],
+      "requires": [
+        "build-clinic-room-04"
+      ]
+    },
+    {
+      "id": "build-clinic-room-06",
+      "name": "06疗愈房",
+      "cost": 360,
+      "x": 45,
+      "z": -84.8,
+      "stations": [
+        "clinic-room-06"
+      ],
+      "requires": [
+        "build-clinic-room-05"
+      ]
     }
   ],
   "jobs": [
@@ -328,6 +420,81 @@
       ],
       "products": [
         "meal"
+      ]
+    },
+    {
+      "id": "clinic-receptionist",
+      "name": "接诊员",
+      "role": "clinic-receptionist",
+      "cost": 160,
+      "x": -73,
+      "z": -55,
+      "spawnPoint": {
+        "x": -69,
+        "y": 0,
+        "z": -55
+      },
+      "requires": [
+        "build-clinic-room-01"
+      ],
+      "visualRole": "worker3",
+      "targetStations": [
+        "clinic-room-01",
+        "clinic-room-02",
+        "clinic-room-03",
+        "clinic-room-04",
+        "clinic-room-05",
+        "clinic-room-06"
+      ]
+    },
+    {
+      "id": "clinic-nurse",
+      "name": "护理员",
+      "role": "clinic-nurse",
+      "cost": 180,
+      "x": -44,
+      "z": -55,
+      "spawnPoint": {
+        "x": -40,
+        "y": 0,
+        "z": -55
+      },
+      "requires": [
+        "build-clinic-room-01"
+      ],
+      "visualRole": "worker2",
+      "targetStations": [
+        "clinic-room-01",
+        "clinic-room-02",
+        "clinic-room-03",
+        "clinic-room-04",
+        "clinic-room-05",
+        "clinic-room-06"
+      ]
+    },
+    {
+      "id": "clinic-housekeeper",
+      "name": "保洁布草员",
+      "role": "clinic-housekeeper",
+      "cost": 200,
+      "x": -73,
+      "z": -110,
+      "spawnPoint": {
+        "x": -69,
+        "y": 0,
+        "z": -110
+      },
+      "requires": [
+        "build-clinic-room-02"
+      ],
+      "visualRole": "worker3",
+      "targetStations": [
+        "clinic-room-01",
+        "clinic-room-02",
+        "clinic-room-03",
+        "clinic-room-04",
+        "clinic-room-05",
+        "clinic-room-06"
       ]
     }
   ],
@@ -6672,6 +6839,445 @@
           ]
         }
       ]
+    },
+    {
+      "id": "clinic-cash",
+      "name": "医馆康复收费台",
+      "kind": "cashier",
+      "product": null,
+      "x": -66,
+      "y": 0,
+      "z": -63,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 0,
+      "width": 5,
+      "depth": 4,
+      "usePoint": {
+        "x": -60,
+        "y": 0,
+        "z": -67
+      },
+      "demandSource": false,
+      "navigationObstacles": [
+        {
+          "id": "clinic-reception-body",
+          "x1": -68.5,
+          "x2": -63.5,
+          "z1": -65,
+          "z2": -61
+        }
+      ],
+      "navigationAccessPoints": [],
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0,
+      "cashPoint": {
+        "x": -66,
+        "y": 1.9,
+        "z": -63
+      },
+      "cashApproachPoint": {
+        "x": -60,
+        "y": 0,
+        "z": -67
+      },
+      "customerPoint": {
+        "x": -73,
+        "y": 0,
+        "z": -63
+      },
+      "customerSlots": [
+        {
+          "x": -73,
+          "y": 0,
+          "z": -63
+        },
+        {
+          "x": -73,
+          "y": 0,
+          "z": -58
+        },
+        {
+          "x": -73,
+          "y": 0,
+          "z": -53
+        },
+        {
+          "x": -73,
+          "y": 0,
+          "z": -48
+        },
+        {
+          "x": -67,
+          "y": 0,
+          "z": -48
+        },
+        {
+          "x": -67,
+          "y": 0,
+          "z": -53
+        }
+      ],
+      "queueSlots": [],
+      "cashStackStep": {
+        "x": 0,
+        "y": 0.18,
+        "z": 0
+      },
+      "cashOutputSlots": [
+        {
+          "id": "clinic-cash-slot-0",
+          "x": -67,
+          "y": 1.9,
+          "z": -63,
+          "position": [
+            -67,
+            1.9,
+            63
+          ]
+        },
+        {
+          "id": "clinic-cash-slot-1",
+          "x": -66,
+          "y": 1.9,
+          "z": -63,
+          "position": [
+            -66,
+            1.9,
+            63
+          ]
+        },
+        {
+          "id": "clinic-cash-slot-2",
+          "x": -65,
+          "y": 1.9,
+          "z": -63,
+          "position": [
+            -65,
+            1.9,
+            63
+          ]
+        },
+        {
+          "id": "clinic-cash-slot-3",
+          "x": -67,
+          "y": 1.9,
+          "z": -62.2,
+          "position": [
+            -67,
+            1.9,
+            62.2
+          ]
+        },
+        {
+          "id": "clinic-cash-slot-4",
+          "x": -66,
+          "y": 1.9,
+          "z": -62.2,
+          "position": [
+            -66,
+            1.9,
+            62.2
+          ]
+        },
+        {
+          "id": "clinic-cash-slot-5",
+          "x": -65,
+          "y": 1.9,
+          "z": -62.2,
+          "position": [
+            -65,
+            1.9,
+            62.2
+          ]
+        },
+        {
+          "id": "clinic-cash-slot-6",
+          "x": -67,
+          "y": 2.1,
+          "z": -63,
+          "position": [
+            -67,
+            2.1,
+            63
+          ]
+        },
+        {
+          "id": "clinic-cash-slot-7",
+          "x": -66,
+          "y": 2.1,
+          "z": -63,
+          "position": [
+            -66,
+            2.1,
+            63
+          ]
+        },
+        {
+          "id": "clinic-cash-slot-8",
+          "x": -65,
+          "y": 2.1,
+          "z": -63,
+          "position": [
+            -65,
+            2.1,
+            63
+          ]
+        },
+        {
+          "id": "clinic-cash-slot-9",
+          "x": -67,
+          "y": 2.1,
+          "z": -62.2,
+          "position": [
+            -67,
+            2.1,
+            62.2
+          ]
+        },
+        {
+          "id": "clinic-cash-slot-10",
+          "x": -66,
+          "y": 2.1,
+          "z": -62.2,
+          "position": [
+            -66,
+            2.1,
+            62.2
+          ]
+        },
+        {
+          "id": "clinic-cash-slot-11",
+          "x": -65,
+          "y": 2.1,
+          "z": -62.2,
+          "position": [
+            -65,
+            2.1,
+            62.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinic-room-01",
+      "name": "01疗愈房",
+      "kind": "shelf",
+      "product": null,
+      "x": -25,
+      "y": 0,
+      "z": -62,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 0,
+      "width": 5.5,
+      "depth": 10,
+      "usePoint": {
+        "x": -19.5,
+        "y": 0,
+        "z": -62
+      },
+      "demandSource": false,
+      "navigationObstacles": [
+        {
+          "id": "clinic-room-01-bed",
+          "x1": -27.75,
+          "x2": -22.25,
+          "z1": -67,
+          "z2": -57
+        }
+      ],
+      "navigationAccessPoints": [],
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0
+    },
+    {
+      "id": "clinic-room-02",
+      "name": "02疗愈房",
+      "kind": "shelf",
+      "product": null,
+      "x": 10,
+      "y": 0,
+      "z": -62,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 0,
+      "width": 5.5,
+      "depth": 10,
+      "usePoint": {
+        "x": 15.5,
+        "y": 0,
+        "z": -62
+      },
+      "demandSource": false,
+      "navigationObstacles": [
+        {
+          "id": "clinic-room-02-bed",
+          "x1": 7.25,
+          "x2": 12.75,
+          "z1": -67,
+          "z2": -57
+        }
+      ],
+      "navigationAccessPoints": [],
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0
+    },
+    {
+      "id": "clinic-room-03",
+      "name": "03疗愈房",
+      "kind": "shelf",
+      "product": null,
+      "x": 45,
+      "y": 0,
+      "z": -62,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 0,
+      "width": 5.5,
+      "depth": 10,
+      "usePoint": {
+        "x": 50.5,
+        "y": 0,
+        "z": -62
+      },
+      "demandSource": false,
+      "navigationObstacles": [
+        {
+          "id": "clinic-room-03-bed",
+          "x1": 42.25,
+          "x2": 47.75,
+          "z1": -67,
+          "z2": -57
+        }
+      ],
+      "navigationAccessPoints": [],
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0
+    },
+    {
+      "id": "clinic-room-04",
+      "name": "04疗愈房",
+      "kind": "shelf",
+      "product": null,
+      "x": -25,
+      "y": 0,
+      "z": -101,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 0,
+      "width": 5.5,
+      "depth": 10,
+      "usePoint": {
+        "x": -19.5,
+        "y": 0,
+        "z": -101
+      },
+      "demandSource": false,
+      "navigationObstacles": [
+        {
+          "id": "clinic-room-04-bed",
+          "x1": -27.75,
+          "x2": -22.25,
+          "z1": -106,
+          "z2": -96
+        }
+      ],
+      "navigationAccessPoints": [],
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0
+    },
+    {
+      "id": "clinic-room-05",
+      "name": "05疗愈房",
+      "kind": "shelf",
+      "product": null,
+      "x": 10,
+      "y": 0,
+      "z": -101,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 0,
+      "width": 5.5,
+      "depth": 10,
+      "usePoint": {
+        "x": 15.5,
+        "y": 0,
+        "z": -101
+      },
+      "demandSource": false,
+      "navigationObstacles": [
+        {
+          "id": "clinic-room-05-bed",
+          "x1": 7.25,
+          "x2": 12.75,
+          "z1": -106,
+          "z2": -96
+        }
+      ],
+      "navigationAccessPoints": [],
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0
+    },
+    {
+      "id": "clinic-room-06",
+      "name": "06疗愈房",
+      "kind": "shelf",
+      "product": null,
+      "x": 45,
+      "y": 0,
+      "z": -101,
+      "active": false,
+      "unlocked": false,
+      "stock": 0,
+      "capacity": 0,
+      "width": 5.5,
+      "depth": 10,
+      "usePoint": {
+        "x": 50.5,
+        "y": 0,
+        "z": -101
+      },
+      "demandSource": false,
+      "navigationObstacles": [
+        {
+          "id": "clinic-room-06-bed",
+          "x1": 42.25,
+          "x2": 47.75,
+          "z1": -106,
+          "z2": -96
+        }
+      ],
+      "navigationAccessPoints": [],
+      "regrow": 0,
+      "progress": 0,
+      "queue": [],
+      "processing": false,
+      "processingProgress": 0
     }
   ],
   "productCatalog": {
@@ -6786,7 +7392,7 @@
     "bounds": {
       "minX": -85,
       "maxX": 77,
-      "minZ": -42,
+      "minZ": -120,
       "maxZ": 42
     },
     "obstacles": []
@@ -7499,6 +8105,306 @@
         "z": 9
       },
       "dataset": "mm/unity-egypt1201-video"
+    },
+    "clinic-room-01": {
+      "input": [],
+      "output": [],
+      "service": [
+        {
+          "contactId": "clinic:clinic-room-01-service",
+          "product": "",
+          "corners": [
+            {
+              "x": -21.5,
+              "y": 0,
+              "z": -64
+            },
+            {
+              "x": -17.5,
+              "y": 0,
+              "z": -64
+            },
+            {
+              "x": -17.5,
+              "y": 0,
+              "z": -60
+            },
+            {
+              "x": -21.5,
+              "y": 0,
+              "z": -60
+            }
+          ]
+        }
+      ],
+      "cash": [],
+      "root": {
+        "x": -25,
+        "y": 0,
+        "z": -62
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "clinic-room-02": {
+      "input": [],
+      "output": [],
+      "service": [
+        {
+          "contactId": "clinic:clinic-room-02-service",
+          "product": "",
+          "corners": [
+            {
+              "x": 13.5,
+              "y": 0,
+              "z": -64
+            },
+            {
+              "x": 17.5,
+              "y": 0,
+              "z": -64
+            },
+            {
+              "x": 17.5,
+              "y": 0,
+              "z": -60
+            },
+            {
+              "x": 13.5,
+              "y": 0,
+              "z": -60
+            }
+          ]
+        }
+      ],
+      "cash": [],
+      "root": {
+        "x": 10,
+        "y": 0,
+        "z": -62
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "clinic-room-03": {
+      "input": [],
+      "output": [],
+      "service": [
+        {
+          "contactId": "clinic:clinic-room-03-service",
+          "product": "",
+          "corners": [
+            {
+              "x": 48.5,
+              "y": 0,
+              "z": -64
+            },
+            {
+              "x": 52.5,
+              "y": 0,
+              "z": -64
+            },
+            {
+              "x": 52.5,
+              "y": 0,
+              "z": -60
+            },
+            {
+              "x": 48.5,
+              "y": 0,
+              "z": -60
+            }
+          ]
+        }
+      ],
+      "cash": [],
+      "root": {
+        "x": 45,
+        "y": 0,
+        "z": -62
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "clinic-room-04": {
+      "input": [],
+      "output": [],
+      "service": [
+        {
+          "contactId": "clinic:clinic-room-04-service",
+          "product": "",
+          "corners": [
+            {
+              "x": -21.5,
+              "y": 0,
+              "z": -103
+            },
+            {
+              "x": -17.5,
+              "y": 0,
+              "z": -103
+            },
+            {
+              "x": -17.5,
+              "y": 0,
+              "z": -99
+            },
+            {
+              "x": -21.5,
+              "y": 0,
+              "z": -99
+            }
+          ]
+        }
+      ],
+      "cash": [],
+      "root": {
+        "x": -25,
+        "y": 0,
+        "z": -101
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "clinic-room-05": {
+      "input": [],
+      "output": [],
+      "service": [
+        {
+          "contactId": "clinic:clinic-room-05-service",
+          "product": "",
+          "corners": [
+            {
+              "x": 13.5,
+              "y": 0,
+              "z": -103
+            },
+            {
+              "x": 17.5,
+              "y": 0,
+              "z": -103
+            },
+            {
+              "x": 17.5,
+              "y": 0,
+              "z": -99
+            },
+            {
+              "x": 13.5,
+              "y": 0,
+              "z": -99
+            }
+          ]
+        }
+      ],
+      "cash": [],
+      "root": {
+        "x": 10,
+        "y": 0,
+        "z": -101
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "clinic-room-06": {
+      "input": [],
+      "output": [],
+      "service": [
+        {
+          "contactId": "clinic:clinic-room-06-service",
+          "product": "",
+          "corners": [
+            {
+              "x": 48.5,
+              "y": 0,
+              "z": -103
+            },
+            {
+              "x": 52.5,
+              "y": 0,
+              "z": -103
+            },
+            {
+              "x": 52.5,
+              "y": 0,
+              "z": -99
+            },
+            {
+              "x": 48.5,
+              "y": 0,
+              "z": -99
+            }
+          ]
+        }
+      ],
+      "cash": [],
+      "root": {
+        "x": 45,
+        "y": 0,
+        "z": -101
+      },
+      "dataset": "mm/unity-egypt1201-video"
+    },
+    "clinic-cash": {
+      "input": [],
+      "output": [],
+      "service": [
+        {
+          "contactId": "clinic:clinic-cash-service",
+          "product": "",
+          "corners": [
+            {
+              "x": -62,
+              "y": 0,
+              "z": -69
+            },
+            {
+              "x": -58,
+              "y": 0,
+              "z": -69
+            },
+            {
+              "x": -58,
+              "y": 0,
+              "z": -65
+            },
+            {
+              "x": -62,
+              "y": 0,
+              "z": -65
+            }
+          ]
+        }
+      ],
+      "cash": [
+        {
+          "contactId": "clinic:cash",
+          "product": "",
+          "corners": [
+            {
+              "x": -62,
+              "y": 0,
+              "z": -69
+            },
+            {
+              "x": -58,
+              "y": 0,
+              "z": -69
+            },
+            {
+              "x": -58,
+              "y": 0,
+              "z": -65
+            },
+            {
+              "x": -62,
+              "y": 0,
+              "z": -65
+            }
+          ]
+        }
+      ],
+      "root": {
+        "x": -66,
+        "y": 0,
+        "z": -63
+      },
+      "dataset": "mm/unity-egypt1201-video"
     }
   },
   "camera": {
@@ -7905,5 +8811,284 @@
     },
     "escapeChance": 0.15,
     "escapeSpeedMultiplier": 2.2
+  },
+  "clinic": {
+    "requiresStage": "clinic-expansion",
+    "bounds": {
+      "minX": -78,
+      "maxX": 78,
+      "minZ": -117,
+      "maxZ": -43
+    },
+    "rooms": [
+      {
+        "id": "clinic-room-01",
+        "stationId": "clinic-room-01",
+        "stageId": "build-clinic-room-01",
+        "bedPoint": {
+          "x": -25,
+          "y": 2.35,
+          "z": -62
+        },
+        "bedYaw": 0,
+        "servicePoint": {
+          "x": -19.5,
+          "y": 0,
+          "z": -62
+        },
+        "cleanPoint": {
+          "x": -19.5,
+          "y": 0,
+          "z": -62
+        },
+        "doorPoint": {
+          "x": -25,
+          "y": 0,
+          "z": -75
+        }
+      },
+      {
+        "id": "clinic-room-02",
+        "stationId": "clinic-room-02",
+        "stageId": "build-clinic-room-02",
+        "bedPoint": {
+          "x": 10,
+          "y": 2.35,
+          "z": -62
+        },
+        "bedYaw": 0,
+        "servicePoint": {
+          "x": 15.5,
+          "y": 0,
+          "z": -62
+        },
+        "cleanPoint": {
+          "x": 15.5,
+          "y": 0,
+          "z": -62
+        },
+        "doorPoint": {
+          "x": 10,
+          "y": 0,
+          "z": -75
+        }
+      },
+      {
+        "id": "clinic-room-03",
+        "stationId": "clinic-room-03",
+        "stageId": "build-clinic-room-03",
+        "bedPoint": {
+          "x": 45,
+          "y": 2.35,
+          "z": -62
+        },
+        "bedYaw": 0,
+        "servicePoint": {
+          "x": 50.5,
+          "y": 0,
+          "z": -62
+        },
+        "cleanPoint": {
+          "x": 50.5,
+          "y": 0,
+          "z": -62
+        },
+        "doorPoint": {
+          "x": 45,
+          "y": 0,
+          "z": -75
+        }
+      },
+      {
+        "id": "clinic-room-04",
+        "stationId": "clinic-room-04",
+        "stageId": "build-clinic-room-04",
+        "bedPoint": {
+          "x": -25,
+          "y": 2.35,
+          "z": -101
+        },
+        "bedYaw": 0,
+        "servicePoint": {
+          "x": -19.5,
+          "y": 0,
+          "z": -101
+        },
+        "cleanPoint": {
+          "x": -19.5,
+          "y": 0,
+          "z": -101
+        },
+        "doorPoint": {
+          "x": -25,
+          "y": 0,
+          "z": -87
+        }
+      },
+      {
+        "id": "clinic-room-05",
+        "stationId": "clinic-room-05",
+        "stageId": "build-clinic-room-05",
+        "bedPoint": {
+          "x": 10,
+          "y": 2.35,
+          "z": -101
+        },
+        "bedYaw": 0,
+        "servicePoint": {
+          "x": 15.5,
+          "y": 0,
+          "z": -101
+        },
+        "cleanPoint": {
+          "x": 15.5,
+          "y": 0,
+          "z": -101
+        },
+        "doorPoint": {
+          "x": 10,
+          "y": 0,
+          "z": -87
+        }
+      },
+      {
+        "id": "clinic-room-06",
+        "stationId": "clinic-room-06",
+        "stageId": "build-clinic-room-06",
+        "bedPoint": {
+          "x": 45,
+          "y": 2.35,
+          "z": -101
+        },
+        "bedYaw": 0,
+        "servicePoint": {
+          "x": 50.5,
+          "y": 0,
+          "z": -101
+        },
+        "cleanPoint": {
+          "x": 50.5,
+          "y": 0,
+          "z": -101
+        },
+        "doorPoint": {
+          "x": 45,
+          "y": 0,
+          "z": -87
+        }
+      }
+    ],
+    "spawnPoint": {
+      "x": -83,
+      "y": 0,
+      "z": -76
+    },
+    "exitPoint": {
+      "x": -83,
+      "y": 0,
+      "z": -81
+    },
+    "waitingPoints": [
+      {
+        "x": -69,
+        "y": 0,
+        "z": -74
+      },
+      {
+        "x": -69,
+        "y": 0,
+        "z": -79
+      },
+      {
+        "x": -64,
+        "y": 0,
+        "z": -79
+      }
+    ],
+    "receptionPoint": {
+      "x": -60,
+      "y": 0,
+      "z": -62
+    },
+    "paymentPoint": {
+      "x": -60,
+      "y": 0,
+      "z": -67
+    },
+    "depositPoint": {
+      "x": -73,
+      "y": 0,
+      "z": -63
+    },
+    "paymentWaitingPoints": [
+      {
+        "x": -73,
+        "y": 0,
+        "z": -63
+      },
+      {
+        "x": -73,
+        "y": 0,
+        "z": -58
+      },
+      {
+        "x": -73,
+        "y": 0,
+        "z": -53
+      },
+      {
+        "x": -73,
+        "y": 0,
+        "z": -48
+      },
+      {
+        "x": -67,
+        "y": 0,
+        "z": -48
+      },
+      {
+        "x": -67,
+        "y": 0,
+        "z": -53
+      }
+    ],
+    "cashStationId": "clinic-cash",
+    "laundryPoint": {
+      "x": -48,
+      "y": 0,
+      "z": -109
+    },
+    "linenPoint": {
+      "x": -34,
+      "y": 0,
+      "z": -112
+    },
+    "receptionJobId": "clinic-receptionist",
+    "nurseJobId": "clinic-nurse",
+    "housekeeperJobId": "clinic-housekeeper",
+    "treatmentSeconds": 4,
+    "cleanSeconds": 2,
+    "receptionSeconds": 2,
+    "paymentSeconds": 1,
+    "spawnSeconds": 6,
+    "waitSeconds": 30,
+    "maxCustomers": 9,
+    "price": 30,
+    "gates": [
+      {
+        "id": "clinic-gate-restaurant",
+        "x": -55,
+        "y": 0,
+        "z": -43,
+        "width": 12
+      },
+      {
+        "id": "clinic-gate-first-chapter",
+        "x": 65,
+        "y": 0,
+        "z": -43,
+        "width": 12
+      }
+    ]
   }
 }

@@ -462,6 +462,7 @@ export class PlayerInteractionSystem {
     for (const s of game.state.stations) {
       if (
         !s.active ||
+        game.clinicSystem?.isClinicStation(s.id) ||
         game.restaurantSystem?.isTable(s.id) ||
         s.id === game.levelDefinition.restaurant?.cashStationId
       )
@@ -709,6 +710,8 @@ export class PlayerInteractionSystem {
       /** 离开真实作物接触区就停止挥割，不隔远程地形收割。 */
       (station) => this.nativeContact(p, station, 'output') === true,
     );
+
+    if (game.clinicSystem?.interact(dt)) return;
 
     if (game.restaurantSystem?.interact(dt)) return;
 

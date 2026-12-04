@@ -4,6 +4,7 @@ import {
   restaurantSeated,
   restaurantSeatedPositions,
 } from '../RestaurantPresentation';
+import { clinicLying, clinicLyingTransform } from '../ClinicPresentation';
 import { Node, MeshRenderer, Quat, isValid } from 'cc';
 import { PosePlayback, smoothYaw } from '../AnimationPlayback';
 import {
@@ -233,6 +234,17 @@ export class ActorRenderer {
         clipTime: time + Number(id.replace(/\D/g, '') || 0) * 0.13,
       };
 
+      let lower = Infinity;
+      let upper = -Infinity;
+
+      for (const positions of pose.positions)
+        for (let index = 1; index < positions.length; index += 3) {
+          lower = Math.min(lower, positions[index]);
+          upper = Math.max(upper, positions[index]);
+        }
+
+      a.clinicHalfHeight = Number.isFinite(lower + upper) ? (lower + upper) / 2 : 3;
+
       this.actors.set(id, a);
 
       // 接触阴影让脚部在原白色地面上仍清晰可辨。
@@ -245,6 +257,7 @@ export class ActorRenderer {
       );
 
       node.addChild(shadow);
+      a.shadow = shadow;
 
       if (e.role === 'thief') this.addThiefAppearance(node);
     }
@@ -252,7 +265,7 @@ export class ActorRenderer {
     const moved = Math.hypot(e.x - a.lastX, e.z - a.lastZ) > 0.002;
 
     a.moveHold = moved ? 0.06 : Math.max(0, a.moveHold - dt);
-    const moving = moved || a.moveHold > 0;
+    const moving = !clinicLying(e.phase) && (moved || a.moveHold > 0);
 
     a.lastX = e.x;
     a.lastZ = e.z;
@@ -276,7 +289,20 @@ export class ActorRenderer {
 
     a.yaw = smoothYaw(a.yaw, e.yaw || 0, dt);
     const seated = restaurantSeated(e.phase);
-    const position = seated ? [e.x, e.y ?? 0, -e.z] : characterRootPosition(e, a.yaw);
+    const lying = clinicLying(e.phase);
+
+    if (lying) a.yaw = e.yaw || 0;
+
+    const clinicPose = lying
+      ? clinicLyingTransform({ ...e, yaw: a.yaw }, a.clinicHalfHeight * a.node.scale.y)
+      : null;
+
+    const position = clinicPose
+      ? clinicPose.position
+      : seated
+        ? [e.x, e.y ?? 0, -e.z]
+        : characterRootPosition(e, a.yaw);
+
     const current = a.node.position;
 
     // Creator 相同值的 setter 也会使整棵角色树失效，站立时保留原变换即可。
@@ -285,10 +311,15 @@ export class ActorRenderer {
 
     if (e.mowing) a.yaw = smoothYaw(a.yaw, e.mowing.yaw, dt);
 
-    if (a.renderedYaw !== a.yaw) {
-      a.node.setRotationFromEuler(0, 180 - (a.yaw * 180) / Math.PI, 0);
+    if (a.renderedYaw !== a.yaw || a.clinicLying !== lying) {
+      if (clinicPose) a.node.setRotationFromEuler(...clinicPose.rotation);
+      else a.node.setRotationFromEuler(0, 180 - (a.yaw * 180) / Math.PI, 0);
+
       a.renderedYaw = a.yaw;
+      a.clinicLying = lying;
     }
+
+    if (a.shadow) a.shadow.active = !lying;
 
     const videoCarry = usesVideoPresentation(this.assets.datasetRoot) && e.role !== 'customer';
     const inventory = e.role === 'customer' ? visibleCustomerItems(e) : e.inventory || [];
@@ -421,7 +452,7 @@ export class ActorRenderer {
 
     const signature = JSON.stringify([usingTrolley, inventory]);
 
-    a.carry.active = !(e.role === 'customer' && e.phase === 'exit');
+    a.carry.active = !lying && !(e.role === 'customer' && e.phase === 'exit');
 
     if (a.signature !== signature) {
       a.carry.destroyAllChildren();

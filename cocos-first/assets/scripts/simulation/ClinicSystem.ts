@@ -1,0 +1,1021 @@
+import type { Actor, Customer, Point, SimulationContext, Worker } from './SimulationTypes.ts';
+import { copy, distance } from './SimulationMath.ts';
+
+/** 六间房分别保存作者点位，床面与玩家操作面不得混用。 */
+export interface ClinicRoomDefinition {
+  id: string;
+  stationId: string;
+  stageId?: string;
+  bedPoint: Point;
+  bedYaw?: number;
+  servicePoint: Point;
+  cleanPoint: Point;
+  doorPoint?: Point;
+}
+
+/** 仅显式配置的医馆进入本系统，所有业务坐标均读取作者场景。 */
+export interface ClinicDefinition {
+  requiresStage: string;
+  rooms: ClinicRoomDefinition[];
+  cashStationId: string;
+  receptionStationId?: string;
+  laundryStationId?: string;
+  spawnPoint: Point;
+  exitPoint: Point;
+  waitingPoints: Point[];
+  receptionPoint: Point;
+  paymentPoint: Point;
+  depositPoint?: Point;
+  paymentWaitingPoints?: Point[];
+  laundryPoint: Point;
+  linenPoint: Point;
+  bounds?: { minX: number; maxX: number; minZ: number; maxZ: number };
+  gates?: Array<Point & { id: string; width: number }>;
+  receptionJobId?: string;
+  nurseJobId?: string;
+  housekeeperJobId?: string;
+  treatmentSeconds?: number;
+  receptionSeconds?: number;
+  paymentSeconds?: number;
+  cleanSeconds?: number;
+  spawnSeconds?: number;
+  waitSeconds?: number;
+  maxCustomers?: number;
+  interactionRadius?: number;
+  price?: number;
+}
+
+/** 建设资格、疗养、清洁和布草分开保存，避免空房预约与清洁收款互相覆盖。 */
+export interface ClinicRoomState {
+  id: string;
+  built: boolean;
+  phase: 'empty' | 'healing' | 'dirty';
+  customerId: string | null;
+  healingProgress: number;
+  healingActive: boolean;
+  healingUpdatedAt: number;
+  cleanProgress: number;
+  linen: 'clean' | 'dirty' | 'none';
+  cleaned: boolean;
+  operatorId: string | null;
+  cleanerId: string | null;
+  cycleNumber: number;
+  dirtyCycle: string | null;
+  completedTurnovers: number;
+  lastWorkAt: number;
+  lastCleanAt: number;
+}
+
+/** 每位客人的结账与换床独立到达，均完成才提交一次完整周转。 */
+export interface ClinicTurnover {
+  customerId: string;
+  roomId: string;
+  paid: boolean;
+  cleaned: boolean;
+  completed: boolean;
+  amount: number;
+}
+
+/** 医馆独立保存六房、患者账单和收入，外章客流与结算不进入本账本。 */
+export interface ClinicState {
+  version: 1;
+  rooms: ClinicRoomState[];
+  nextCustomer: number;
+  spawnClock: number;
+  roomCursor: number;
+  served: number;
+  revenue: number;
+  angryLeft: number;
+  turnovers: number;
+  firstTurnover: boolean;
+  completed: boolean;
+  records: ClinicTurnover[];
+  cashDeposits: Array<{ customerId: string; remaining: number }>;
+}
+
+/** 配置错误在开局时明确拒绝，避免患者走到无效房间或永久无法完成进度条。 */
+export function validateClinicDefinition(definition: ClinicDefinition): void {
+  if (!definition.requiresStage || !definition.cashStationId || !definition.rooms.length)
+    throw new Error('医馆必须声明区域、现金台和独立房间');
+
+  const ids = definition.rooms.map(
+    /** 房号必须稳定且唯一，不能用数组位置作为存档键。 */
+    (room) => room.id,
+  );
+
+  if (ids.some(/** 空房号不能绑定作者节点。 */ (id) => !id) || new Set(ids).size !== ids.length)
+    throw new Error('医馆房号必须非空且唯一');
+
+  for (const key of [
+    'treatmentSeconds',
+    'receptionSeconds',
+    'paymentSeconds',
+    'cleanSeconds',
+    'spawnSeconds',
+    'waitSeconds',
+    'interactionRadius',
+  ] as const) {
+    const value = definition[key];
+
+    if (value !== undefined && (!Number.isFinite(value) || value <= 0))
+      throw new Error(`医馆 ${key} 必须为有限正数`);
+  }
+
+  for (const key of ['price'] as const) {
+    const value = definition[key];
+
+    if (value !== undefined && (!Number.isSafeInteger(value) || value <= 0))
+      throw new Error(`医馆 ${key} 必须为正整数`);
+  }
+
+  for (const point of [
+    definition.spawnPoint,
+    definition.exitPoint,
+    definition.receptionPoint,
+    definition.paymentPoint,
+    definition.laundryPoint,
+    definition.linenPoint,
+    ...definition.waitingPoints,
+    ...(definition.paymentWaitingPoints || []),
+    ...definition.rooms.flatMap(
+      /** 取床、治疗和清洁点都必须是作者保存的有限坐标。 */
+      (room) => [room.bedPoint, room.servicePoint, room.cleanPoint],
+    ),
+    ...[definition.depositPoint].filter(
+      /** 可选独立付款点未配置时沿用现金台顾客站位。 */ (point): point is Point => !!point,
+    ),
+  ])
+    if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.z))
+      throw new Error('医馆业务点必须使用有限坐标');
+}
+
+/** 独立医馆接待、近身疗养和离院结算复用底层寻路与金币表现，不复用外章客流。 */
+export class ClinicSystem {
+  readonly game: SimulationContext;
+
+  /** 医馆只持有当前关卡门面，旧关没有配置时不创建本章状态。 */
+  constructor(game: SimulationContext) {
+    this.game = game;
+
+    if (this.definition) validateClinicDefinition(this.definition);
+  }
+
+  /** 每次读取当前配置，支持作者保存后的布局而不缓存旧点位。 */
+  get definition(): ClinicDefinition | undefined {
+    return (this.game.levelDefinition as unknown as { clinic?: ClinicDefinition }).clinic;
+  }
+
+  /** 旧档幂等补齐新章字段，不能清空钱包、预约、治疗进度或在途物品。 */
+  get state(): ClinicState | undefined {
+    const definition = this.definition;
+
+    if (!definition || !this.game.state) return undefined;
+
+    const state = (this.game.state.clinic ??= {
+      version: 1,
+      rooms: [],
+      nextCustomer: 1,
+      spawnClock: definition.spawnSeconds ?? 6,
+      roomCursor: 0,
+      served: 0,
+      revenue: 0,
+      angryLeft: 0,
+      turnovers: 0,
+      firstTurnover: false,
+      completed: false,
+      records: [],
+      cashDeposits: [],
+    }) as ClinicState;
+
+    state.records ??= [];
+    state.cashDeposits ??= [];
+
+    for (const room of definition.rooms)
+      if (
+        !state.rooms.some(/** 位置变更不改变房号对应的历史状态。 */ (entry) => entry.id === room.id)
+      )
+        state.rooms.push({
+          id: room.id,
+          built: false,
+          phase: 'empty',
+          customerId: null,
+          healingProgress: 0,
+          healingActive: false,
+          healingUpdatedAt: -1,
+          cleanProgress: 0,
+          linen: 'none',
+          cleaned: true,
+          operatorId: null,
+          cleanerId: null,
+          cycleNumber: 0,
+          dirtyCycle: null,
+          completedTurnovers: 0,
+          lastWorkAt: -1,
+          lastCleanAt: -1,
+        });
+
+    return state;
+  }
+
+  /** 只有同一个真实区域建设阶段完成后，才允许客流、后勤和房间营业。 */
+  get active(): boolean {
+    return (
+      !!this.definition && this.game.state.unlockedStages.includes(this.definition.requiresStage)
+    );
+  }
+
+  /** 第二房需要首轮收费和清洁都完成，其它真实建设沿用配置中的直接前置。 */
+  canUnlockStage(id: string): boolean {
+    return id !== 'build-clinic-room-02' || !!this.state?.firstTurnover;
+  }
+
+  /** 医馆设施不走通用货架售货或玩家收银动作，避免一件物料被两套业务消费。 */
+  isClinicStation(id: string): boolean {
+    const definition = this.definition;
+
+    return (
+      !!definition &&
+      [
+        definition.cashStationId,
+        definition.receptionStationId,
+        definition.laundryStationId,
+        ...definition.rooms.map(
+          /** 每个房间设施均由本系统处理预约和服务。 */ (room) => room.stationId,
+        ),
+      ].includes(id)
+    );
+  }
+
+  /** 重开或读档只清临时显示，不让房间已完成的治疗或整理回到零。 */
+  resetInteraction(): void {
+    if (!this.game.state) return;
+
+    for (const room of this.state?.rooms || []) room.healingActive = false;
+  }
+
+  /** 对编辑后失效的房间预约保守释放，在途服务与已发生收费仍按各自唯一归属恢复。 */
+  afterLoad(): void {
+    const state = this.state;
+
+    if (!state) return;
+
+    const customers = this.patients();
+
+    for (const room of state.rooms) {
+      room.healingActive = false;
+      room.healingUpdatedAt = -1;
+      room.lastWorkAt = -1;
+      room.lastCleanAt = -1;
+
+      if (
+        room.customerId &&
+        !customers.some(
+          /** 已有患者才可保留预约，不用重载重新生成另一名患者。 */
+          (customer) => customer.id === room.customerId,
+        )
+      ) {
+        room.customerId = null;
+
+        if (room.phase === 'healing') {
+          room.phase = 'dirty';
+          room.linen = 'dirty';
+          room.cleaned = false;
+        }
+      }
+    }
+
+    for (const customer of customers) {
+      customer.clinicLastServiceAt = -1;
+      customer.clinicAtPayment = false;
+      customer.clinicAtReception = false;
+
+      if (customer.phase === 'clinic-treat') {
+        const room = this.roomDefinition(customer.clinicRoomId);
+
+        if (room) {
+          customer.x = room.bedPoint.x;
+          customer.z = room.bedPoint.z;
+          customer.y = room.bedPoint.y ?? 2.35;
+        }
+      }
+    }
+  }
+
+  /** 统一按稳定房号读取作者点，未知房号保持为空而不回退到第一张床。 */
+  private roomDefinition(id: string): ClinicRoomDefinition | undefined {
+    return this.definition?.rooms.find(/** 原生作者和存档由房号关联。 */ (room) => room.id === id);
+  }
+
+  /** 只获取医馆患者，餐馆和其它关卡的顾客不占本章容量。 */
+  private patients(): Customer[] {
+    return this.game.state.customers.filter(
+      /** 医馆明确持有自己的患者标记。 */ (customer) => customer.clinic,
+    );
+  }
+
+  /** 实际操作面要求近身及无遮挡，不能在薄墙外隔房推进治疗。 */
+  private contact(actor: Point, point: Point): boolean {
+    return (
+      distance(actor, point) <= (this.definition!.interactionRadius ?? 2.1) &&
+      Math.abs((actor.y || 0) - (point.y || 0)) <= 1.5 &&
+      this.game._clearLine(actor, point, 0.05)
+    );
+  }
+
+  /** 寻路失败时留在原地等待，不能在导航不可达时远程服务或瞬移患者。 */
+  private travel(actor: Actor | Customer, point: Point, dt: number): boolean {
+    const floor = { x: point.x, y: 0, z: point.z };
+
+    if (distance(actor, floor) <= 0.4) {
+      actor.moving = false;
+      actor.path = [];
+      actor.target = null;
+
+      return true;
+    }
+
+    if (!actor.target || distance(actor.target, floor) > 0.01 || !actor.path?.length)
+      this.game._go(actor, floor);
+
+    const before = { x: actor.x, z: actor.z };
+
+    this.game._walk(actor, dt, actor.speed ?? this.game.config.customerSpeed ?? 9);
+    actor.moving = distance(before, actor) > 0.001;
+
+    return distance(actor, floor) <= 0.4;
+  }
+
+  /** 每间床只有自己建设完成后才营业，反复读档不重置已治疗或待清理状态。 */
+  private syncBuiltRooms(): void {
+    const state = this.state!;
+
+    for (const definition of this.definition!.rooms) {
+      const room = state.rooms.find(
+        /** 房间建设与床位状态通过稳定房号绑定。 */
+        (entry) => entry.id === definition.id,
+      )!;
+
+      if (room.built || !this.game.station(definition.stationId)?.active) continue;
+
+      room.built = true;
+      room.linen = 'clean';
+    }
+  }
+
+  /** 入院容量只按已建房和真实候诊位计算，不把锁定房位当成免费床位。 */
+  private spawn(dt: number): void {
+    const definition = this.definition!;
+    const state = this.state!;
+    const open = state.rooms.filter(/** 首房营业前不生成就诊顾客。 */ (room) => room.built);
+
+    if (!open.length) return;
+
+    state.spawnClock += dt;
+    const patients = this.patients();
+
+    const limit = Math.min(
+      definition.maxCustomers ?? 9,
+      open.length + definition.waitingPoints.length,
+    );
+
+    if (
+      state.spawnClock < (definition.spawnSeconds ?? 6) ||
+      patients.length >= limit ||
+      patients.filter(
+        /** 候诊人数不能超过保存的真实排队点。 */
+        (customer) => customer.phase === 'clinic-wait',
+      ).length >= definition.waitingPoints.length ||
+      patients.some(
+        /** 入口有人时延迟下一名入院，不让同帧角色叠在门口。 */
+        (customer) => distance(customer, definition.spawnPoint) < 3,
+      )
+    )
+      return;
+
+    state.spawnClock = 0;
+
+    const patient: Customer = {
+      id: `clinic-customer-${state.nextCustomer++}`,
+      ...copy(definition.spawnPoint),
+      y: 0,
+      yaw: 0,
+      phase: 'clinic-wait',
+      clinic: true,
+      clinicRoomId: null,
+      clinicPaymentCreated: false,
+      clinicPaymentProgress: 0,
+      clinicReceptionProgress: 0,
+      clinicLastServiceAt: -1,
+      clinicBill: definition.price ?? 30,
+      enteredAt: this.game.state.time,
+      wait: 0,
+      desired: 0,
+      demand: null,
+      basket: [],
+      inventory: [],
+      path: [],
+      target: null,
+    };
+
+    this.game.state.customers.push(patient);
+    this.game._emit('clinic-arrival', '顾客来到医馆候诊', { customerId: patient.id });
+  }
+
+  /** 空床按轮询选择，让后来建设的房间也能得到真实客流。 */
+  private emptyRoom(): ClinicRoomState | undefined {
+    const state = this.state!;
+
+    for (let offset = 0; offset < this.definition!.rooms.length; offset++) {
+      const index = (state.roomCursor + offset) % this.definition!.rooms.length;
+
+      const room = state.rooms.find(
+        /** 使用稳定房号而不是状态数组顺序。 */
+        (entry) => entry.id === this.definition!.rooms[index].id,
+      )!;
+
+      if (room.built && room.phase === 'empty' && !room.customerId && room.linen === 'clean') {
+        state.roomCursor = (index + 1) % this.definition!.rooms.length;
+
+        return room;
+      }
+    }
+
+    return undefined;
+  }
+
+  /** 收费队列与候诊队列各有独立作者点，队首之外的康复患者不能抢先付款。 */
+  private paymentPoints(): Point[] {
+    const definition = this.definition!;
+
+    const configured =
+      definition.paymentWaitingPoints || this.game.station(definition.cashStationId)?.customerSlots;
+
+    return configured?.length ? configured : [definition.depositPoint || definition.paymentPoint];
+  }
+
+  /** 在台工作进度只由一位操作者每帧推进一次，先收费再接新客。 */
+  private reception(actor: Actor, dt: number): boolean {
+    const definition = this.definition!;
+    const patients = this.patients();
+
+    const payable = patients.find(
+      /** 已康复且真实走到付款位的账单优先。 */
+      (customer) =>
+        customer.phase === 'clinic-pay' &&
+        customer.clinicAtPayment &&
+        !customer.clinicPaymentCreated,
+    );
+
+    if (payable && this.contact(actor, definition.paymentPoint)) {
+      if (payable.clinicLastServiceAt === this.game.state.time) return true;
+
+      payable.clinicLastServiceAt = this.game.state.time;
+      payable.clinicPaymentProgress += dt;
+      actor.working = true;
+
+      if (payable.clinicPaymentProgress + 1e-8 >= (definition.paymentSeconds ?? 1))
+        this.pay(payable, actor);
+
+      return true;
+    }
+
+    if (!this.contact(actor, definition.receptionPoint)) return false;
+
+    const patient = patients.find(
+      /** 接诊顺序由到院顺序决定，不跳过前面的候诊者。 */
+      (customer) => customer.phase === 'clinic-wait' && customer.clinicAtReception,
+    );
+
+    const committed = patients.filter(
+      /** 已预约、在床和康复患者共同预占离院队列，不让现金台满时继续过量接诊。 */
+      (customer) => ['clinic-room', 'clinic-treat', 'clinic-pay'].includes(customer.phase),
+    ).length;
+
+    if (
+      !patient ||
+      committed >= this.paymentPoints().length ||
+      !this.state!.rooms.some(
+        /** 无空床时不能先办手续预占锁定房。 */
+        (room) =>
+          room.built && room.phase === 'empty' && !room.customerId && room.linen === 'clean',
+      )
+    )
+      return false;
+
+    if (patient.clinicLastServiceAt === this.game.state.time) return true;
+
+    patient.clinicLastServiceAt = this.game.state.time;
+    patient.clinicReceptionProgress += dt;
+    actor.working = true;
+
+    if (patient.clinicReceptionProgress + 1e-8 < (definition.receptionSeconds ?? 2)) return true;
+
+    const room = this.emptyRoom();
+
+    if (!room) return true;
+
+    room.customerId = patient.id;
+    room.cycleNumber++;
+    patient.clinicRoomId = room.id;
+    patient.phase = 'clinic-room';
+    patient.path = [];
+    patient.target = null;
+
+    this.state!.records.push({
+      customerId: patient.id,
+      roomId: room.id,
+      paid: false,
+      cleaned: false,
+      completed: false,
+      amount: 0,
+    });
+
+    this.workerCycle(actor, `clinic:admit:${patient.id}`);
+
+    this.game._emit('clinic-admitted', '接诊完成，顾客前往疗愈房', {
+      customerId: patient.id,
+      roomId: room.id,
+      operatorId: actor.id,
+    });
+
+    return true;
+  }
+
+  /** 患者实际入床后才可以疗养；出床先释放脏房，再走前厅付款。 */
+  private customers(dt: number): void {
+    let waitingIndex = 0;
+    let paymentIndex = 0;
+
+    for (const patient of this.patients()) {
+      patient.moving = false;
+
+      if (patient.phase === 'clinic-exit') {
+        if (this.travel(patient, this.definition!.exitPoint, dt)) patient.remove = true;
+
+        continue;
+      }
+
+      if (patient.phase === 'clinic-wait') {
+        const point = this.definition!.waitingPoints[waitingIndex++] || this.definition!.spawnPoint;
+
+        patient.clinicAtReception = this.travel(patient, point, dt);
+        patient.wait += dt;
+
+        if (patient.wait >= (this.definition!.waitSeconds ?? 30)) {
+          patient.phase = 'clinic-exit';
+          patient.angry = true;
+          patient.path = [];
+          patient.target = null;
+          this.state!.angryLeft++;
+        }
+
+        continue;
+      }
+
+      if (patient.phase === 'clinic-pay') {
+        const index = paymentIndex++;
+        const deposit = this.paymentPoints()[index];
+
+        patient.clinicAtPayment = !!deposit && this.travel(patient, deposit, dt) && index === 0;
+
+        continue;
+      }
+
+      if (patient.phase !== 'clinic-room') continue;
+
+      const definition = this.roomDefinition(patient.clinicRoomId);
+
+      const room = this.state!.rooms.find(
+        /** 入房必须继续持有该房的独占预约。 */
+        (entry) => entry.id === patient.clinicRoomId && entry.customerId === patient.id,
+      );
+
+      if (!definition || !room) continue;
+
+      if (this.travel(patient, definition.servicePoint, dt)) {
+        patient.x = definition.bedPoint.x;
+        patient.z = definition.bedPoint.z;
+        patient.y = definition.bedPoint.y ?? 2.35;
+        patient.yaw = definition.bedYaw ?? 0;
+        patient.phase = 'clinic-treat';
+        room.phase = 'healing';
+        room.healingProgress = 0;
+
+        this.game._emit('clinic-entered-room', '顾客已入床，靠近开始疗养', {
+          customerId: patient.id,
+          roomId: room.id,
+        });
+      }
+    }
+
+    this.game.state.customers = this.game.state.customers.filter(
+      /** 医馆与餐馆都只在真正走到出口后移除角色。 */ (customer) => !customer.remove,
+    );
+  }
+
+  /** 玩家或护士必须一直在床侧，进度保留但远离时不再自行倒计时。 */
+  private heal(actor: Actor, definition: ClinicRoomDefinition, dt: number): boolean {
+    const room = this.state!.rooms.find(
+      /** 服务仅对本房当前患者生效。 */
+      (entry) => entry.id === definition.id,
+    )!;
+
+    const patient = this.patients().find(
+      /** 预约路上或离床后都不出现治疗进度。 */
+      (entry) => entry.id === room.customerId && entry.phase === 'clinic-treat',
+    );
+
+    if (!patient || room.phase !== 'healing' || !this.contact(actor, definition.servicePoint))
+      return false;
+
+    room.healingActive = true;
+    room.healingUpdatedAt = this.game.state.time;
+    room.operatorId = actor.id;
+    actor.working = true;
+
+    if (room.lastWorkAt === this.game.state.time) return true;
+
+    room.lastWorkAt = this.game.state.time;
+
+    room.healingProgress = Math.min(
+      1,
+      room.healingProgress + dt / (this.definition!.treatmentSeconds ?? 4),
+    );
+
+    if (room.healingProgress + 1e-8 >= 1) this.finishHealing(patient, room, actor);
+
+    return true;
+  }
+
+  /** 疗养完成后先释放脏房，患者真实离床前往医馆独立付款点。 */
+  private finishHealing(patient: Customer, room: ClinicRoomState, actor?: Actor): void {
+    room.healingProgress = 1;
+    room.healingActive = false;
+    room.phase = 'dirty';
+    room.linen = 'dirty';
+    room.cleaned = false;
+    room.cleanProgress = 0;
+    room.customerId = null;
+    room.dirtyCycle = patient.id;
+    patient.phase = 'clinic-pay';
+    const bedside = this.roomDefinition(room.id)!.servicePoint;
+
+    patient.x = bedside.x;
+    patient.z = bedside.z;
+    patient.y = 0;
+    patient.clinicAtPayment = false;
+    patient.path = [];
+    patient.target = null;
+
+    const operator = actor || this.actor(room.operatorId);
+
+    if (operator) this.workerCycle(operator, `clinic:heal:${patient.id}`);
+
+    this.game._emit('clinic-healed', '疗养完成，顾客前往前厅付款', {
+      customerId: patient.id,
+      roomId: room.id,
+      amount: patient.clinicBill,
+    });
+  }
+
+  /** 先提交付款幂等标记及收入，再向指定现金台生成真实金币。 */
+  private pay(patient: Customer, actor: Actor): void {
+    if (patient.clinicPaymentCreated) return;
+
+    const station = this.game.station(this.definition!.cashStationId);
+
+    if (!station?.active) return;
+
+    const state = this.state!;
+    const amount = patient.clinicBill;
+
+    patient.clinicPaymentCreated = true;
+    patient.phase = 'clinic-exit';
+    patient.path = [];
+    patient.target = null;
+    state.served++;
+    state.revenue += amount;
+
+    const record = state.records.find(
+      /** 付款和清洁通过同一患者账单合并周转。 */
+      (entry) => entry.customerId === patient.id,
+    );
+
+    if (record) {
+      record.paid = true;
+      record.amount = amount;
+    }
+
+    state.cashDeposits.push({ customerId: patient.id, remaining: amount });
+    const completed = this.commitTurnovers();
+
+    this.workerCycle(actor, `clinic:pay:${patient.id}`);
+    this.settleCash();
+
+    this.game._emit('clinic-paid', '顾客在医馆完成付款', {
+      customerId: patient.id,
+      roomId: patient.clinicRoomId,
+      amount,
+    });
+
+    if (completed) this.emitCompletion();
+  }
+
+  /** 先保存待出币余款再逐枚提交现金，任何落币事件内存档都能继续剩余金额。 */
+  private settleCash(): void {
+    const state = this.state!;
+    const station = this.game.station(this.definition!.cashStationId);
+
+    if (!station?.active) return;
+
+    for (const deposit of state.cashDeposits)
+      while (deposit.remaining > 0) {
+        deposit.remaining--;
+        this.game._spawnCash(1, station);
+      }
+
+    state.cashDeposits = state.cashDeposits.filter(
+      /** 只保留尚未在真实现金台生成的钱，已到账部分不因读档再生。 */
+      (deposit) => deposit.remaining > 0,
+    );
+  }
+
+  /** 清洁也要求床侧持续停留，完成后独立恢复这间房，不借用餐桌或外章补给。 */
+  private clean(actor: Actor, definition: ClinicRoomDefinition, dt: number): boolean {
+    const state = this.state!;
+
+    const room = state.rooms.find(
+      /** 只修改当前房间，不清理邻房或提前释放占用床。 */
+      (entry) => entry.id === definition.id,
+    )!;
+
+    if (room.phase !== 'dirty' || !this.contact(actor, definition.cleanPoint)) return false;
+
+    if (room.lastCleanAt === this.game.state.time) return true;
+
+    room.lastCleanAt = this.game.state.time;
+
+    room.cleanProgress = Math.min(
+      1,
+      room.cleanProgress + dt / (this.definition!.cleanSeconds ?? 2),
+    );
+
+    room.cleanerId = actor.id;
+    actor.working = true;
+
+    if (room.cleanProgress + 1e-8 < 1) return true;
+
+    room.cleaned = true;
+    room.linen = 'clean';
+    room.phase = 'empty';
+    room.healingProgress = 0;
+    room.healingActive = false;
+    room.cleanProgress = 0;
+    room.cleanerId = null;
+    room.operatorId = null;
+
+    const record = state.records.find(
+      /** 收费与清洁关联同一离床患者，顺序可交换。 */
+      (entry) => entry.customerId === room.dirtyCycle,
+    );
+
+    if (record) record.cleaned = true;
+
+    const cycle = room.dirtyCycle;
+
+    room.dirtyCycle = null;
+    const completed = this.commitTurnovers();
+
+    this.workerCycle(actor, `clinic:clean:${cycle}`);
+
+    this.game._emit('clinic-cleaned', '疗愈房清理完成，可以再次接客', {
+      roomId: room.id,
+      operatorId: actor.id,
+    });
+
+    if (completed) this.emitCompletion();
+
+    return true;
+  }
+
+  /** 只有同一轮账单和换床都已完成，才更新首房教学和章节目标。 */
+  private commitTurnovers(): boolean {
+    const state = this.state!;
+
+    for (const record of state.records) {
+      if (record.completed || !record.paid || !record.cleaned) continue;
+
+      record.completed = true;
+      state.turnovers++;
+      state.firstTurnover = true;
+
+      const room = state.rooms.find(
+        /** 周转归属回到稳定房号，不按当前在床患者计数。 */
+        (entry) => entry.id === record.roomId,
+      );
+
+      if (room) room.completedTurnovers++;
+    }
+
+    if (
+      !state.completed &&
+      state.turnovers >= 12 &&
+      state.rooms.every(
+        /** 每间房都必须真实营业，不能用单房重复刷满本章目标。 */
+        (room) => room.built && room.completedTurnovers > 0,
+      )
+    ) {
+      state.completed = true;
+
+      return true;
+    }
+
+    return false;
+  }
+
+  /** 先提交周转与员工完整任务，再发送章节反馈，事件内存档不会漏记疲劳。 */
+  private emitCompletion(): void {
+    this.game._emit('clinic-complete', '六房医馆经营目标完成，继续接待顾客', {
+      turnovers: this.state!.turnovers,
+    });
+  }
+
+  /** 玩家和员工由同一ID查找，临时任务只保存ID而不把角色对象复制进存档。 */
+  private actor(id?: string | null): Actor | undefined {
+    return this.game.state.player.id === id
+      ? this.game.state.player
+      : this.game.state.workers.find(
+          /** 员工对象始终取本局唯一实例。 */ (worker) => worker.id === id,
+        );
+  }
+
+  /** 三种岗位都按稳定服务事务计一次共享疲劳，休息员工不继续提交工作。 */
+  private workerCycle(actor: Actor, cycleId: string): void {
+    if (!actor.jobId) return;
+
+    const worker = actor as Worker;
+
+    if (this.game.workerFatigueSystem?.isResting(worker)) {
+      worker.clinicPendingCycles ??= [];
+
+      if (!worker.clinicPendingCycles.includes(cycleId)) worker.clinicPendingCycles.push(cycleId);
+
+      return;
+    }
+
+    this.game.workerFatigueSystem?.recordCycle(worker, cycleId);
+  }
+
+  /** 玩家靠近操作面即可显示并推进疗养或清理进度，不要求背负任何补给。 */
+  interact(dt: number): boolean {
+    if (!this.active || this.game.state.paused) return false;
+
+    const player = this.game.state.player;
+
+    if (this.reception(player, dt)) return true;
+
+    for (const room of this.definition!.rooms)
+      if (this.heal(player, room, dt) || this.clean(player, room, dt)) return true;
+
+    return false;
+  }
+
+  /** 护理员真实走到床侧持续治疗，患者、进度和疲劳均与玩家服务共用。 */
+  private nurse(worker: Worker, dt: number): void {
+    const patient = this.patients().find(
+      /** 优先服务最早入床且仍未完成疗养的患者。 */
+      (entry) => entry.phase === 'clinic-treat',
+    );
+
+    if (!patient) return;
+
+    const room = this.roomDefinition(patient.clinicRoomId)!;
+
+    if (this.travel(worker, room.servicePoint, dt)) this.heal(worker, room, dt);
+  }
+
+  /** 清洁员独立走到脏床旁完成整理，未到点或正在休息都不能远程翻房。 */
+  private housekeeper(worker: Worker, dt: number): void {
+    const room = this.state!.rooms.find(
+      /** 优先让最早可恢复的脏房重新接客。 */
+      (entry) => entry.built && entry.phase === 'dirty',
+    );
+
+    if (!room) return;
+
+    const definition = this.roomDefinition(room.id)!;
+
+    if (this.travel(worker, definition.cleanPoint, dt)) this.clean(worker, definition, dt);
+  }
+
+  /** 三个新增岗位全部接共享疲劳，休息时不移动或继续推进服务进度。 */
+  updateWorker(worker: Worker, dt: number): boolean {
+    if (!this.definition || !worker.role.startsWith('clinic-')) return false;
+
+    if (!this.active || this.game.workerFatigueSystem?.isResting(worker)) return true;
+
+    worker.moving = false;
+    worker.working = false;
+
+    if (worker.role === 'clinic-receptionist') {
+      const payable = this.patients().some(
+        /** 已到台的付款比新的接诊优先。 */
+        (entry) => entry.phase === 'clinic-pay' && entry.clinicAtPayment,
+      );
+
+      const point = payable ? this.definition.paymentPoint : this.definition.receptionPoint;
+
+      if (this.travel(worker, point, dt)) this.reception(worker, dt);
+    } else if (worker.role === 'clinic-nurse') this.nurse(worker, dt);
+    else if (worker.role === 'clinic-housekeeper') this.housekeeper(worker, dt);
+
+    return true;
+  }
+
+  /** 统一推进医馆独立客流，玩家治疗只能由床侧实际交互累计。 */
+  update(dt: number, _controlsLocked = false): void {
+    if (!this.definition || this.game.state.paused) return;
+
+    const state = this.state!;
+
+    for (const room of state.rooms)
+      if (room.healingUpdatedAt !== this.game.state.time) room.healingActive = false;
+
+    if (!this.active) return;
+
+    this.syncBuiltRooms();
+    this.settleCash();
+    this.customers(dt);
+    this.spawn(dt);
+
+    for (const worker of this.game.state.workers) {
+      if (this.game.workerFatigueSystem?.isResting(worker)) continue;
+
+      while (
+        worker.clinicPendingCycles?.length &&
+        !this.game.workerFatigueSystem?.isResting(worker)
+      )
+        this.workerCycle(worker, worker.clinicPendingCycles.shift());
+    }
+  }
+
+  /** 只在玩家身处医馆时接管前台提示，前两章继续经营但不互相覆盖目标。 */
+  updateObjective(): void {
+    if (!this.active) return;
+
+    const definition = this.definition!;
+    const player = this.game.state.player;
+    const bounds = definition.bounds;
+
+    const north =
+      Math.max(
+        ...definition.rooms.map(
+          /** 无边界旧作者配置用最北床位保守分章。 */
+          (room) => room.bedPoint.z,
+        ),
+        definition.receptionPoint.z,
+      ) + 12;
+
+    if (
+      bounds
+        ? player.x < bounds.minX ||
+          player.x > bounds.maxX ||
+          player.z < bounds.minZ ||
+          player.z > bounds.maxZ
+        : player.z > north
+    )
+      return;
+
+    const state = this.state!;
+
+    const paying = this.patients().some(
+      /** 医馆已形成的现金优先结算。 */
+      (patient) => patient.phase === 'clinic-pay',
+    );
+
+    const healing = state.rooms.find(
+      /** 需要玩家近身处理的病床给出明确操作。 */
+      (room) => room.phase === 'healing',
+    );
+
+    const dirty = state.rooms.find(
+      /** 有脏房时提示下一步真实布草操作。 */
+      (room) => room.phase === 'dirty',
+    );
+
+    this.game.state.objective = paying
+      ? '回医馆前厅接诊台，办理康复收费'
+      : healing
+        ? '靠近疗愈房床侧，停留填满进度条'
+        : dirty
+          ? '靠近待清理床位，停留整理恢复空房'
+          : this.patients().some(
+                /** 仅有候诊者时才提示接诊，不对空大厅误报。 */
+                (patient) => patient.phase === 'clinic-wait',
+              )
+            ? '到医馆接诊台，为候诊顾客分配房间'
+            : !state.rooms.some(/** 首房没有建成前不提示并不存在的患者。 */ (room) => room.built)
+              ? '建设01疗愈房，开始接待顾客'
+              : '继续建设疗愈房，接诊、疗养和清理';
+  }
+}

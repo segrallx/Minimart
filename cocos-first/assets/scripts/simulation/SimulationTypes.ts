@@ -179,6 +179,8 @@ export interface SimulationState {
   thief?: ThiefState;
   /** 第二章桌况与客流随同一存档保存，避免重载后重复发钱或清空脏桌。 */
   restaurant?: import('./RestaurantSystem.ts').RestaurantState;
+  /** 房间、布草和途中疗养服务归属随章节存档保存，不借用餐桌状态。 */
+  clinic?: import('./ClinicSystem.ts').ClinicState;
   player: Actor;
   stations: Station[];
   customers: Customer[];

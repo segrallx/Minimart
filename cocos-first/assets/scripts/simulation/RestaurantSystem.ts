@@ -405,7 +405,11 @@ export class RestaurantSystem {
     if (!openTables.length) return;
 
     state.spawnClock += dt;
-    const customers = this.game.state.customers;
+
+    const customers = this.game.state.customers.filter(
+      /** 餐馆名额和入口间距只统计本章客流，疗养患者不能挤占餐馆座位。 */
+      (customer) => customer.restaurant,
+    );
 
     const populationLimit = Math.min(
       definition.maxCustomers ?? 7,
@@ -458,7 +462,7 @@ export class RestaurantSystem {
       enteredAt: this.game.state.time,
     };
 
-    customers.push(customer);
+    this.game.state.customers.push(customer);
     this.game._emit('restaurant-arrival', '顾客来到餐馆', { customerId: customer.id });
   }
 

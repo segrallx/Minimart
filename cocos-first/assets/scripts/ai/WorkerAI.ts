@@ -179,6 +179,8 @@ export class WorkerAI {
       worker.moving = false;
       worker.working = false;
 
+      if (game.clinicSystem?.updateWorker(worker, dt)) continue;
+
       if (game.restaurantSystem?.updateWorker(worker, dt)) continue;
 
       if (worker.role === 'mower') {
