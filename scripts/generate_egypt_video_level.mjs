@@ -470,14 +470,14 @@ const definition = {
     entryPoint: { x: 16, y: 0, z: 36 },
     stealPoint: { x: 60, y: 0, z: 13 },
     patrolBounds: { minX: 0, maxX: 70, minZ: -2, maxZ: 35 },
-    requiredStageId: 'build-142',
+    requiredStageId: 'video-expansion',
     requiredJobId: 'worker-4',
   },
   ritual: {
     altarStationId: 'u145',
     supplyStationId: 'u11',
     product: 'cloth',
-    materialPerService: 1,
+    materialPerService: 2,
     cashCapacity: 300,
     bodySupply: { capacity: 3, initial: 2 },
     bodyDeliveryRoute: [

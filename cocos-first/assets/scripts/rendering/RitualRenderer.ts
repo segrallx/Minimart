@@ -74,7 +74,9 @@ export class RitualRenderer {
 
     for (const weed of author.uncultivatedWeeds) weed.active = !field?.active;
 
-    if (author.shortageMarker) author.shortageMarker.active = !supply?.stock && phase === 'idle';
+    if (author.shortageMarker)
+      author.shortageMarker.active =
+        (supply?.stock || 0) < (config.materialPerService ?? 1) && phase === 'idle';
 
     if (config.bodySupply) {
       const queued = Math.max(

@@ -1,3 +1,4 @@
+import { isCurrencyInventoryProduct } from './InventoryRules.ts';
 import { effectivePlayerSpeed } from '../BalanceRules.ts';
 import { MowingSystem } from './MowingSystem.ts';
 import type { Point, SimulationContext } from './SimulationTypes.ts';
@@ -647,9 +648,11 @@ export class PlayerInteractionSystem {
     const p = game.state.player,
       old = p.inventory.length;
 
-    p.inventory = product
-      ? p.inventory.filter(/** 保留不属于待丢弃品类的商品，维持其原有顺序。 */ (x) => x !== product)
-      : [];
+    p.inventory = p.inventory.filter(
+      /** 货币物件与钱包一样不参与清理；指定商品时只丢匹配货物且保留其余顺序。 */
+      (entry) =>
+        isCurrencyInventoryProduct(entry, game.products) || (!!product && entry !== product),
+    );
 
     const removed = old - p.inventory.length;
 

@@ -214,7 +214,7 @@ test('实际末币到账才触发员工原位金色反馈，途中读档守恒�
   const initial = fixture();
   const worker = initial.game.state.workers[0];
 
-  for (let cycle = 0; cycle < 5; cycle++) initial.game.workerFatigueSystem.recordCycle(worker);
+  for (let cycle = 0; cycle < 10; cycle++) initial.game.workerFatigueSystem.recordCycle(worker);
 
   for (let frame = 0; frame < 100 && worker.fatigue.paid < 20; frame++) initial.tick();
 

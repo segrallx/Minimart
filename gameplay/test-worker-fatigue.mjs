@@ -55,41 +55,103 @@ function tick(game, seconds, locked = false) {
   }
 }
 
-/** 完成五个明确不同的循环，模仿未来角色通过同一通用接口提交实际完成。 */
+/** 完成十个明确不同的循环，模仿未来角色通过同一通用接口提交实际完成。 */
 function exhaust(game, worker, start = 0) {
-  for (let index = 1; index <= 5; index++)
+  for (let index = 1; index <= 10; index++)
     assert(game.workerFatigueSystem.recordCycle(worker, `${worker.id}:test-${start + index}`));
 }
 
-/** 四轮照常工作，第五轮结束立即停在原位置，停工不删除任何可能保留的物料。 */
-test('所有角色共用五轮疲劳，原地停工且不会清空背包', () => {
+/** 九轮照常工作，第十轮结束立即停在原位置，停工不删除任何可能保留的物料。 */
+test('所有角色共用十轮疲劳，原地停工且不会清空背包', () => {
   const { game } = fixture();
   const worker = employee(game, 'future-worker', 10, 10, 'future-role');
 
-  for (let index = 1; index <= 4; index++)
+  for (let index = 1; index <= 9; index++)
     game.workerFatigueSystem.recordCycle(worker, `future-${index}`);
 
   assert.equal(game.workerFatigueSystem.isResting(worker), false);
   worker.path = [{ x: 20, z: 20 }];
   worker.target = { x: 20, z: 20 };
   worker.inventory = ['cotton'];
-  game.workerFatigueSystem.recordCycle(worker, 'future-5');
+  game.workerFatigueSystem.recordCycle(worker, 'future-10');
   const state = game.workerFatigueSystem.state(worker);
 
-  assert.equal(state.cycles, 5);
-  assert.equal(state.totalCycles, 5);
+  assert.equal(state.cycles, 10);
+  assert.equal(state.totalCycles, 10);
   assert.equal(state.resting, true);
   assert.equal(worker.x, 10);
   assert.equal(worker.z, 10);
   assert.deepEqual(worker.path, []);
   assert.equal(worker.target, null);
   assert.deepEqual(worker.inventory, ['cotton']);
-  assert.equal(game.workerFatigueSystem.recordCycle(worker, 'future-6'), false);
-  assert.equal(state.totalCycles, 5);
+  assert.equal(game.workerFatigueSystem.recordCycle(worker, 'future-11'), false);
+  assert.equal(state.totalCycles, 10);
 });
 
-/** 工资逐枚扣背包，二十枚已扣仍需等待最后一枚抵达，不提前跑第六轮。 */
-test('二十工资逐枚交易且最后一枚抵达后才恢复五轮', () => {
+/** 第九轮存档保持可工作，第十轮完成后才出现二十金币欠薪，不能因读档提前停工。 */
+test('默认第九轮读档继续工作，第十轮才停工讨薪', () => {
+  const original = fixture();
+  const worker = employee(original.game);
+
+  for (let cycle = 1; cycle <= 9; cycle++)
+    assert(original.game.workerFatigueSystem.recordCycle(worker, `prior-${cycle}`));
+
+  const restored = fixture();
+
+  assert(restored.game.load(original.game.serialize()));
+  const loaded = restored.game.state.workers[0];
+
+  assert.equal(loaded.fatigue.cycles, 9);
+  assert.equal(loaded.fatigue.resting, false);
+  restored.game.state.money = 20;
+  Object.assign(restored.game.state.player, { x: loaded.x, y: loaded.y, z: loaded.z });
+  tick(restored.game, 1);
+  assert.equal(restored.game.state.money, 20);
+  assert(restored.game.workerFatigueSystem.recordCycle(loaded, 'tenth'));
+  assert.equal(loaded.fatigue.cycles, 10);
+  assert.equal(loaded.fatigue.resting, true);
+  assert.equal(loaded.fatigue.wage, 20);
+});
+
+/** 老阈值已产生的部分工资不作废，补清二十枚后按新的十轮周期工作。 */
+test('旧五轮欠薪迁移不退款或免薪，结清后接十轮新周期', () => {
+  const original = fixture({ cyclesPerPayment: 5 });
+  const worker = employee(original.game);
+
+  for (let cycle = 1; cycle <= 5; cycle++)
+    original.game.workerFatigueSystem.recordCycle(worker, `old-${cycle}`);
+
+  Object.assign(original.game.state.player, { x: worker.x, y: worker.y, z: worker.z });
+  original.game.state.money = 7;
+  tick(original.game, 3);
+  assert.equal(worker.fatigue.paid, 7);
+  assert.equal(worker.fatigue.arrived, 7);
+  const restored = fixture();
+
+  assert(restored.game.load(original.game.serialize()));
+  const loaded = restored.game.state.workers[0];
+
+  assert.equal(loaded.fatigue.resting, true);
+  assert.equal(loaded.fatigue.cycles, 5);
+  assert.equal(loaded.fatigue.paid, 7);
+  restored.game.state.money = 13;
+  tick(restored.game, 2);
+  assert.equal(restored.game.state.money, 0);
+  assert.equal(restored.game.state.stats.workerWages, 20);
+  assert.equal(loaded.fatigue.resting, false);
+  assert.equal(loaded.fatigue.cycles, 0);
+
+  for (let cycle = 1; cycle <= 9; cycle++)
+    assert(restored.game.workerFatigueSystem.recordCycle(loaded, `new-${cycle}`));
+
+  assert.equal(loaded.fatigue.resting, false);
+  assert(restored.game.workerFatigueSystem.recordCycle(loaded, 'new-10'));
+  assert.equal(loaded.fatigue.resting, true);
+  assert.equal(loaded.fatigue.totalCycles, 15);
+});
+
+/** 工资逐枚扣背包，二十枚已扣仍需等待最后一枚抵达，不提前跑第十一轮。 */
+test('二十工资逐枚交易且最后一枚抵达后才恢复十轮', () => {
   const { game, events } = fixture();
   const worker = employee(game);
 
@@ -139,7 +201,7 @@ test('二十工资逐枚交易且最后一枚抵达后才恢复五轮', () => {
   assert.equal(state.arrived, 20);
   assert.equal(state.resting, false);
   assert.equal(state.cycles, 0);
-  assert.equal(state.totalCycles, 5);
+  assert.equal(state.totalCycles, 10);
   assert.equal(state.payments.length, 0);
   assert(game.workerFatigueSystem.recordCycle(worker, 'paid-next-cycle'));
   assert.equal(state.cycles, 1);
@@ -341,11 +403,11 @@ test('完整周期ID持久去重，新员工与未来角色自动初始化', () 
 });
 
 /** 最后棉花input回调中的存档保留待完成交易，读档后只补计一次完整批次。 */
-test('已交出最后物料但尚未计循环的中断能恢复，不丢第五轮停工', () => {
+test('已交出最后物料但尚未计循环的中断能恢复，不丢第十轮停工', () => {
   const { game } = fixture();
   const worker = employee(game, 'mower-interrupted', 10, 10, 'mower');
 
-  for (let i = 0; i < 4; i++) game.workerFatigueSystem.recordCycle(worker, `prior-${i}`);
+  for (let i = 0; i < 9; i++) game.workerFatigueSystem.recordCycle(worker, `prior-${i}`);
 
   worker.inventory = ['cotton'];
   game.workerFatigueSystem.beginCycle(worker);
@@ -357,12 +419,12 @@ test('已交出最后物料但尚未计循环的中断能恢复，不丢第五�
   tick(loaded.game, 0.05);
   const restored = loaded.game.state.workers[0];
 
-  assert.equal(restored.fatigue.cycles, 5);
-  assert.equal(restored.fatigue.totalCycles, 5);
+  assert.equal(restored.fatigue.cycles, 10);
+  assert.equal(restored.fatigue.totalCycles, 10);
   assert.equal(restored.fatigue.resting, true);
   assert.equal(restored.fatigue.pendingCycleCompletion, false);
   tick(loaded.game, 3);
-  assert.equal(restored.fatigue.totalCycles, 5);
+  assert.equal(restored.fatigue.totalCycles, 10);
 });
 
 /** 独立章节继承同一工资定义，旧APK默认和显式false均不创建或推进疲劳状态。 */
@@ -381,6 +443,8 @@ test('视频派生章节默认继承，旧关和显式false完全隔离', () => 
   const derived = new Game({ levelDefinition: video });
 
   assert.deepEqual(derived.workerFatigueSystem.definition, WORKER_FATIGUE_DEFAULTS);
+  assert.equal(derived.workerFatigueSystem.definition.cyclesPerPayment, 10);
+  assert.equal(derived.workerFatigueSystem.definition.wage, 20);
 
   for (const game of [new Game(), fixture(false).game]) {
     const worker = employee(game);

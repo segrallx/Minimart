@@ -78,6 +78,7 @@ export interface RestaurantInteractionHint {
   id: string;
   x: number;
   y: number;
+  groundY: number;
   z: number;
   product: string;
   text: string;
@@ -91,19 +92,19 @@ export function restaurantInteractionHints(
   state: {
     stations?: Station[];
     unlockedStages?: string[];
-    cashPickups?: Array<{ cashierId?: string; value: number; source?: string }>;
   },
   definition?: {
     requiresStage?: string;
     kitchenStationId: string;
     cashStationId?: string;
     trashBin?: { point: Point };
+    trashBins?: Array<{ id: string; point: Point; requiresStage?: string }>;
   },
 ): RestaurantInteractionHint[] {
   if (!definition) return [];
 
-  if (definition.requiresStage && !state.unlockedStages?.includes(definition.requiresStage))
-    return [];
+  const expanded =
+    !definition.requiresStage || state.unlockedStages?.includes(definition.requiresStage);
 
   const hints: RestaurantInteractionHint[] = [];
 
@@ -120,6 +121,7 @@ export function restaurantInteractionHints(
       id,
       x: point.x,
       y: (point.y || 0) + 1.5,
+      groundY: point.y || 0,
       z: point.z,
       product,
       text,
@@ -129,29 +131,20 @@ export function restaurantInteractionHints(
     });
   };
 
-  if (kitchen) {
+  if (expanded && kitchen) {
     for (const [product, name] of [
       ['tomato', '番茄'],
       ['egg', '鸡蛋'],
     ]) {
-      const count = kitchen.inputs?.[product] || 0;
-      const capacity = kitchen.inputCapacity || 12;
-      const required = kitchen.recipe?.[product] || 0;
-
       add(
         `restaurant-${product}-input`,
         kitchen.restaurantInputPoints?.[product],
         product,
-        `交${name} ${count}/${capacity} · 每餐${required}`,
+        `交${name}`,
       );
     }
 
-    add(
-      'restaurant-meal-output',
-      kitchen.outputPoint,
-      'meal',
-      `领取大餐 · ${kitchen.stock || 0}份`,
-    );
+    add('restaurant-meal-output', kitchen.outputPoint, 'meal', '领取大餐');
 
     add('restaurant-cook', kitchen.staffPoint || kitchen.usePoint, 'meal', '加工大餐');
   }
@@ -161,29 +154,23 @@ export function restaurantInteractionHints(
     (station) => station.id === definition.cashStationId && station.active,
   );
 
-  if (cash) {
-    const amount = (state.cashPickups || []).reduce(
-      /** 只累计入口台已落地的餐费，小偷沿途散币及尚未交付的餐费不在台面余额内。 */
-      (total, coin) =>
-        total + (coin.cashierId === cash.id && coin.source !== 'thief-drop' ? coin.value : 0),
-      0,
-    );
-
-    add(
-      'restaurant-cash',
-      cash.cashApproachPoint || cash.cashPoint,
-      'cash',
-      amount > 0 ? `入口领金币 · ${amount}` : '入口领金币 · 暂无',
-    );
+  if (expanded && cash) {
+    add('restaurant-cash', cash.cashApproachPoint || cash.cashPoint, 'cash', '入口领金币');
   }
 
-  if (definition.trashBin)
+  if (expanded && definition.trashBin)
     add(
       'restaurant-trash-bin',
       definition.trashBin.point,
       'restaurant-clean',
       '丢弃物品（不含金币）',
     );
+
+  for (const bin of definition.trashBins || []) {
+    if (bin.requiresStage && !state.unlockedStages?.includes(bin.requiresStage)) continue;
+
+    add(bin.id, bin.point, 'restaurant-clean', '丢弃物品（不含金币）');
+  }
 
   return hints;
 }
@@ -255,7 +242,7 @@ export function restaurantCustomerPresentation(
   };
 }
 
-/** 已投影的餐馆标签保留真实世界坐标，只允许顾客气泡在屏幕上避让固定操作牌。 */
+/** 已投影的餐馆标签保留真实世界坐标，操作牌与顾客气泡均只在屏幕上避让。 */
 export interface RestaurantProjectedLabel {
   id: string;
   kind?: string;
@@ -265,9 +252,10 @@ export interface RestaurantProjectedLabel {
   text?: string;
   product?: string;
   restaurantTone?: string;
+  screenScale?: number;
 }
 
-/** 顾客气泡向上错开操作牌及相邻顾客，地面框与六处操作提示始终留在真实投影点。 */
+/** 顾客气泡向上错开已排布的操作牌和相邻顾客，不改变真实地面框或业务站位。 */
 export function separateRestaurantCustomerLabels(
   labels: RestaurantProjectedLabel[],
   uiScale: number,
@@ -282,8 +270,9 @@ export function separateRestaurantCustomerLabels(
     for (const character of label.text || '')
       textWidth += character.charCodeAt(0) > 255 ? font : font * 0.62;
 
-    const width = (textWidth + icon + 24) * uiScale;
-    const height = (Math.max(font, icon) + 13) * uiScale;
+    const scale = label.screenScale || uiScale;
+    const width = (textWidth + icon + 24) * scale;
+    const height = (Math.max(font, icon) + 13) * scale;
 
     return {
       left: label.screenX - width / 2,

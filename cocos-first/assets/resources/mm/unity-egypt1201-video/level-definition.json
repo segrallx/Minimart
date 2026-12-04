@@ -9535,7 +9535,7 @@
     "altarStationId": "u145",
     "supplyStationId": "u11",
     "product": "cloth",
-    "materialPerService": 1,
+    "materialPerService": 2,
     "cashCapacity": 300,
     "reward": 20,
     "firstReward": 20,
@@ -9631,7 +9631,7 @@
     "pickupInterval": 0.1,
     "pickupRadius": 3,
     "requiredJobId": "worker-4",
-    "requiredStageId": "build-142",
+    "requiredStageId": "video-expansion",
     "respawnMaxSeconds": 65,
     "respawnMinSeconds": 45,
     "spawnPoint": {
@@ -9651,7 +9651,7 @@
   },
   "workerFatigue": {
     "arrivalSeconds": 0.35,
-    "cyclesPerPayment": 5,
+    "cyclesPerPayment": 10,
     "payDwell": 0.45,
     "payInterval": 0.1,
     "payRadius": 3,
@@ -9804,6 +9804,43 @@
     "spawnSeconds": 5,
     "maxCustomers": 7,
     "mealPrice": 20,
+    "trashBins": [
+      {
+        "id": "video-opening-trash-bin",
+        "point": {
+          "x": 0,
+          "y": 0,
+          "z": 36
+        },
+        "area": [
+          {
+            "x": -1.5,
+            "y": 0,
+            "z": 34.5
+          },
+          {
+            "x": 1.5,
+            "y": 0,
+            "z": 34.5
+          },
+          {
+            "x": 1.5,
+            "y": 0,
+            "z": 37.5
+          },
+          {
+            "x": -1.5,
+            "y": 0,
+            "z": 37.5
+          }
+        ],
+        "dropPoint": {
+          "x": -3.5,
+          "y": 2.4,
+          "z": 36
+        }
+      }
+    ],
     "trashBin": {
       "point": {
         "x": -65.5,

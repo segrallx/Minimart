@@ -28,7 +28,7 @@ export class GameplayHazardsAuthoring extends Component {
   @property({ displayName: '启用员工疲劳与工资' })
   workerFatigueEnabled = true;
   @property({ min: 1, step: 1, displayName: '工作几轮后休息' })
-  workerCyclesPerPayment = 5;
+  workerCyclesPerPayment = 10;
   @property({ min: 1, step: 1, displayName: '每次复工金币' })
   workerWage = 20;
   @property({ min: 0.1, displayName: '付工资半径' })

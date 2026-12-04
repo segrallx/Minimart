@@ -109,13 +109,7 @@ test('餐馆五处操作提示读取保存后的独立作者点并只有入口�
       /** 五个短牌各自说明真实用途，不把成品取餐当成原料库存。 */
       (hint) => hint.text,
     ),
-    [
-      '交番茄 7/12 · 每餐4',
-      '交鸡蛋 4/12 · 每餐4',
-      '领取大餐 · 2份',
-      '加工大餐',
-      '入口领金币 · 暂无',
-    ],
+    ['交番茄', '交鸡蛋', '领取大餐', '加工大餐', '入口领金币'],
   );
 
   assert.deepEqual(
@@ -138,8 +132,8 @@ test('餐馆五处操作提示读取保存后的独立作者点并只有入口�
   assert.equal(restaurantInteractionHints({ ...state, unlockedStages: [] }, definition).length, 0);
 });
 
-/** 入口余额只反映真实存放台现金，其他柜台与追贼散币不能误导玩家到空台领钱。 */
-test('餐馆入口余额累计落地餐费并排除其他柜台和小偷散币', () => {
+/** 收入、钱包和追贼散币变化不会把具体金额重新塞回入口操作提示。 */
+test('餐馆入口只显示领币动作且不展示各来源金额', () => {
   const state = {
     stations: [{ id: 'restaurant-cash', active: true, cashApproachPoint: { x: -5, z: 2 } }],
     cashPickups: [
@@ -154,9 +148,9 @@ test('餐馆入口余额累计落地餐费并排除其他柜台和小偷散币',
 
   const definition = { kitchenStationId: 'kitchen', cashStationId: 'restaurant-cash' };
 
-  assert.equal(restaurantInteractionHints(state, definition)[0].text, '入口领金币 · 20');
+  assert.equal(restaurantInteractionHints(state, definition)[0].text, '入口领金币');
   state.cashPickups.splice(0, 2);
-  assert.equal(restaurantInteractionHints(state, definition)[0].text, '入口领金币 · 暂无');
+  assert.equal(restaurantInteractionHints(state, definition)[0].text, '入口领金币');
 });
 
 /** 缺少独立原生投料点时不回退到共用入口，以免画出不存在的交货区域。 */
@@ -322,4 +316,38 @@ test('餐馆候位气泡避开入口领币操作牌并彼此错开', () => {
   assert(Math.abs(first.screenY - second.screenY) > 37);
   assert.equal(first.x, -68);
   assert.equal(first.z, 6);
+});
+
+/** 首章桶操作牌从开局显示，餐馆桶和后续章节桶仍各自遵守保存的开放阶段。 */
+test('附加垃圾桶提示独立于餐馆阶段，保留真实地面高度与稳定ID', () => {
+  const definition = {
+    requiresStage: 'video-expansion',
+    kitchenStationId: 'video-kitchen',
+    trashBin: { point: { x: -65.5, y: 0, z: 30 } },
+    trashBins: [
+      { id: 'opening', point: { x: 0, y: 0, z: 36 } },
+      { id: 'upper', requiresStage: 'upper-open', point: { x: 5, y: 2.5, z: 10 } },
+    ],
+  };
+
+  const initial = restaurantInteractionHints({ stations: [], unlockedStages: [] }, definition);
+
+  assert.deepEqual(
+    initial.map(/** 开局只有第一章自己的桶。 */ (hint) => hint.id),
+    ['opening'],
+  );
+
+  assert.equal(initial[0].groundY, 0);
+
+  const later = restaurantInteractionHints(
+    { stations: [], unlockedStages: ['upper-open'] },
+    definition,
+  );
+
+  assert.deepEqual(
+    later.map(/** 额外章节独立开放，不需西扩餐馆。 */ (hint) => hint.id),
+    ['opening', 'upper'],
+  );
+
+  assert.equal(later[1].groundY, 2.5);
 });

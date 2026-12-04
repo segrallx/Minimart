@@ -588,9 +588,9 @@ m.simulation.state.stations = [
 
 m.simulation.state.player.inventory = ['cotton', 'cloth'];
 m.lateUpdate();
-assert.equal(m.labelNodes.get('interaction-cue:loom-cloth-output').text.nodeValue, '取布 · 7卷');
-assert.equal(m.labelNodes.get('interaction-cue:loom-cotton-input').text.nodeValue, '投棉 · 背上1');
-assert.equal(m.labelNodes.get('interaction-cue:altar-cloth-input').text.nodeValue, '放布 · 带1卷');
+assert.equal(m.labelNodes.get('interaction-cue:loom-cloth-output').text.nodeValue, '取布');
+assert.equal(m.labelNodes.get('interaction-cue:loom-cotton-input').text.nodeValue, '投棉');
+assert.equal(m.labelNodes.get('interaction-cue:altar-cloth-input').text.nodeValue, '放布');
 assert.equal(m.labelNodes.get('interaction-cue:altar-service').text.nodeValue, '祭祀处理');
 assert(m.labelNodes.has('interaction-cue:altar-coin-pickup'));
 const cueCreates = creates;
@@ -602,8 +602,10 @@ const previousUnlocks = m.simulation.unlocks;
 const previousEarned = m.simulation.state.earned;
 const previousRitual = m.simulation.state.ritual;
 const previousUnlockedStages = m.simulation.state.unlockedStages;
+const previousRitualDefinition = m.simulation.levelDefinition.ritual;
 
 m.simulation.unlocks = [{ id: 'build-142', available: true, cost: 20, x: 31, z: -11 }];
+m.simulation.levelDefinition.ritual = { materialPerService: 2 };
 m.simulation.state.earned = 0;
 m.simulation.state.ritual = { sequence: 0, completed: 0 };
 m.simulation.state.unlockedStages = [];
@@ -617,6 +619,15 @@ assert(m.labelNodes.get('build:guide:video-opening-stock-cloth').showArrow);
 assert(!m.labelNodes.has('build:guide:video-opening-take-cloth'));
 m.simulation.state.player.inventory = [];
 m.simulation.state.stations[1].stock = 1;
+m.lateUpdate();
+assert(m.labelNodes.get('build:guide:video-opening-take-cloth').showArrow);
+assert(!m.labelNodes.has('build:guide:video-opening-ritual'));
+m.simulation.state.player.inventory = ['cloth'];
+m.lateUpdate();
+assert(m.labelNodes.get('build:guide:video-opening-stock-cloth').showArrow);
+assert(!m.labelNodes.has('build:guide:video-opening-ritual'));
+m.simulation.state.player.inventory = [];
+m.simulation.state.stations[1].stock = 2;
 m.lateUpdate();
 assert(m.labelNodes.get('build:guide:video-opening-ritual').showArrow);
 m.simulation.state.stations[1].stock = 0;
@@ -674,6 +685,7 @@ m.simulation.unlocks = previousUnlocks;
 m.simulation.state.earned = previousEarned;
 m.simulation.state.ritual = previousRitual;
 m.simulation.state.unlockedStages = previousUnlockedStages;
+m.simulation.levelDefinition.ritual = previousRitualDefinition;
 m.simulation.state.stations = previousStations;
 m.simulation.state.player.inventory = previousInventory;
 m.simulation.state.player.x = previousPlayerX;
@@ -810,28 +822,27 @@ m.worldUiAnchors.inputs['video-kitchen'] = { tomato: { x: 500, y: 500, z: 500 } 
 m.lateUpdate();
 const restaurantInput = m.labelNodes.get('interaction-cue:restaurant-tomato-input');
 
-assert.equal(restaurantInput.text.nodeValue, '交番茄 5/12 · 每餐1');
+assert(restaurantInput.connector);
+assert(restaurantInput.endpoint);
+assert.match(restaurantInput.connector.style.cssText, /pointer-events:none/);
+assert.match(restaurantInput.endpoint.style.cssText, /pointer-events:none/);
+assert.equal(restaurantInput.endpointTransform, 'translate3d(595px,320px,0) translate(-50%,-50%)');
 
-assert.equal(
-  m.labelNodes.get('interaction-cue:restaurant-egg-input').text.nodeValue,
-  '交鸡蛋 2/12 · 每餐1',
-);
+assert.equal(restaurantInput.text.nodeValue, '交番茄');
 
-assert.equal(
-  m.labelNodes.get('interaction-cue:restaurant-meal-output').text.nodeValue,
-  '领取大餐 · 0份',
-);
+assert.equal(m.labelNodes.get('interaction-cue:restaurant-egg-input').text.nodeValue, '交鸡蛋');
+
+assert.equal(m.labelNodes.get('interaction-cue:restaurant-meal-output').text.nodeValue, '领取大餐');
 
 assert.equal(m.labelNodes.get('interaction-cue:restaurant-cook').text.nodeValue, '加工大餐');
 
-assert.equal(
-  m.labelNodes.get('interaction-cue:restaurant-cash').text.nodeValue,
-  '入口领金币 · 暂无',
-);
+assert.equal(m.labelNodes.get('interaction-cue:restaurant-cash').text.nodeValue, '入口领金币');
 
 assert(!m.labelNodes.has('input:video-kitchen:tomato'));
 const restaurantCreates = creates;
 const restaurantInputTransform = restaurantInput.el.style.transform;
+const restaurantConnector = restaurantInput.connector;
+const restaurantEndpoint = restaurantInput.endpoint;
 
 styleWrites = 0;
 m.lateUpdate();
@@ -841,10 +852,28 @@ restaurantKitchen.restaurantInputPoints.tomato.x = -7;
 m.lateUpdate();
 assert.equal(m.labelNodes.get('interaction-cue:restaurant-tomato-input'), restaurantInput);
 assert.notEqual(restaurantInput.el.style.transform, restaurantInputTransform);
+assert.equal(restaurantInput.connector, restaurantConnector);
+assert.equal(restaurantInput.endpoint, restaurantEndpoint);
+assert.equal(restaurantInput.endpointTransform, 'translate3d(593px,320px,0) translate(-50%,-50%)');
+
+const originalProjection = m.camera.worldToScreen;
+
+/** 用改变投影的相机夹具模拟转镜，连接线末端应跟随真实地面点而非文字避让位置。 */
+m.camera.worldToScreen = function (point, output) {
+  const projected = originalProjection.call(this, point, output);
+
+  return projected.set(projected.x + 80, projected.y - 40, 0);
+};
+
+m.lateUpdate();
+assert.equal(restaurantInput.endpointTransform, 'translate3d(673px,360px,0) translate(-50%,-50%)');
+m.camera.worldToScreen = originalProjection;
 m.simulation.state.unlockedStages = [];
 m.lateUpdate();
 assert(!m.labelNodes.has('interaction-cue:restaurant-tomato-input'));
 assert(!m.labelNodes.has('interaction-cue:restaurant-cash'));
+assert(!m.labels.children.includes(restaurantConnector));
+assert(!m.labels.children.includes(restaurantEndpoint));
 
 m.simulation.state.unlockedStages = ['video-expansion'];
 

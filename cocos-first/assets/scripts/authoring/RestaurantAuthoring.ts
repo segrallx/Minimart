@@ -10,7 +10,8 @@ import {
   Vec3,
 } from 'cc';
 import { EDITOR } from 'cc/env';
-import type { RestaurantDefinition } from '../simulation/RestaurantSystem';
+import { TrashBinAuthoring } from './TrashBinAuthoring';
+import type { TrashBinDefinition, RestaurantDefinition } from '../simulation/RestaurantSystem';
 import type { Point, SimulationState } from '../simulation/SimulationTypes';
 import { FacilityAuthoring } from './FacilityAuthoring';
 import { InteractionPointAuthoring } from './InteractionPointAuthoring';
@@ -65,6 +66,8 @@ export class RestaurantAuthoring extends Component {
   cashNode: Node | null = null;
   @property({ type: [Node], displayName: '餐馆真实操作地面框与箭头' })
   interactionCues: Node[] = [];
+  @property({ type: [TrashBinAuthoring], displayName: '各章附加垃圾桶（独立开放阶段）' })
+  additionalTrashBins: TrashBinAuthoring[] = [];
   @property({ type: Node, displayName: '餐馆边侧垃圾桶' })
   trashBinNode: Node | null = null;
   @property({ type: Node, displayName: '逐件丢弃非金币物品站位' })
@@ -114,9 +117,16 @@ export class RestaurantAuthoring extends Component {
     if (base.trashBin && (!this.discardPoint || !this.discardDropPoint || !this.discardArea))
       throw new Error('餐馆缺少已保存的垃圾桶站位或范围');
 
+    if ((base.trashBins?.length || 0) !== this.additionalTrashBins.length)
+      throw new Error('附加垃圾桶数量与原生作者引用不一致，请在Creator补建并保存');
+
     return {
       ...base,
       mealWaitSeconds: this.mealWaitSeconds,
+      trashBins: this.additionalTrashBins.map(
+        /** 附加桶只编译原生引用，开局可用性来自各自保存的阶段字段。 */
+        (bin) => bin.getDefinition(),
+      ),
       ...(this.discardPoint && this.discardDropPoint && this.discardArea
         ? {
             trashBin: {
@@ -177,6 +187,8 @@ export class RestaurantAuthoring extends Component {
     if (this.entranceNode) this.entranceNode.active = expanded;
 
     if (this.trashBinNode) this.trashBinNode.active = expanded;
+
+    for (const bin of this.additionalTrashBins) bin.updateVisibility(state.unlockedStages);
 
     for (const root of [
       this.kitchenNode,
@@ -470,7 +482,7 @@ export class RestaurantAuthoring extends Component {
     };
   }
 
-  /** 新增可逐件丢弃非金币物品的原生垃圾桶，扩张前隐藏且不新增存档设施身份。 */
+  /** 新增第二章旧单桶时复用同一作者装配，保留原字段与扩张门控以兼容已有场景。 */
   async ensureTrashBin(configJson: string) {
     if (!EDITOR) throw new Error('只能在 Creator 补建餐馆垃圾桶');
 
@@ -482,13 +494,87 @@ export class RestaurantAuthoring extends Component {
 
     if (!definition) throw new Error('缺少餐馆垃圾桶规则定义');
 
-    const root = new Node('边侧垃圾桶 · 丢弃物品不含金币');
+    const bin = await this.buildTrashBin(
+      { id: 'restaurant-trash-bin', requiresStage: 'video-expansion', ...definition },
+      config.trashMeshes,
+      '边侧垃圾桶 · 丢弃物品不含金币',
+    );
+
+    this.trashBinNode = bin.node;
+    this.discardPoint = bin.interactionPoint;
+    this.discardDropPoint = bin.dropPoint;
+    this.discardArea = bin.area;
+
+    return { native: true, ...bin.getDefinition(), stationAdded: false };
+  }
+
+  /** 在第一章角落补建已配置垃圾桶，复用原模型与逐件丢弃业务，不迁移或覆盖第二章旧桶。 */
+  async ensureOpeningTrashBin(configJson: string) {
+    if (!EDITOR) throw new Error('只能在 Creator 补建第一章垃圾桶');
+
+    const config = JSON.parse(configJson);
+    const id = config.id || 'video-opening-trash-bin';
+
+    const existing = this.additionalTrashBins.find(
+      /** 同ID重跑只保留作者已调整的节点，不重复建桶或重置位置。 */
+      (bin) => bin.binId === id,
+    );
+
+    if (
+      !config.materials?.blue ||
+      !config.materials?.white ||
+      !config.materials?.gold ||
+      !config.materials?.red
+    )
+      throw new Error('补建垃圾桶操作框需要既有蓝、白、金、红材质UUID');
+
+    if (existing) {
+      await this.ensureRestaurantInteractionCues(configJson);
+
+      return { preserved: true, native: true, ...existing.getDefinition() };
+    }
+
+    const defaults = this.node.parent?.getComponent(LevelAuthoring)?.getDefaultDefinition();
+
+    const definition = defaults?.restaurant?.trashBins?.find(
+      /** 定义与作者保存使用同一稳定ID，不凭调用顺序混淆两个章节的桶。 */
+      (bin) => bin.id === id,
+    );
+
+    if (!definition) throw new Error('缺少第一章垃圾桶规则定义：' + id);
+
+    const bin = await this.buildTrashBin(definition, config.trashMeshes, '第一章角落垃圾桶');
+
+    this.additionalTrashBins.push(bin);
+    await this.ensureRestaurantInteractionCues(configJson);
+
+    return { native: true, ...bin.getDefinition(), stationAdded: false };
+  }
+
+  /** 各章垃圾桶共用原生装配：真实模型、可编辑站位/桶口/多边形及同阶段实体碰撞。 */
+  private async buildTrashBin(
+    definition: TrashBinDefinition,
+    trashMeshes: Array<{
+      sourcePath: string;
+      meshUuid: string;
+      materialUuids: string[];
+      rotation?: number[];
+    }>,
+    name: string,
+  ): Promise<TrashBinAuthoring> {
+    if (!Array.isArray(trashMeshes) || !trashMeshes.length)
+      throw new Error('垃圾桶必须绑定已导入的原模型网格和材质');
+
+    const root = new Node(name);
 
     this.node.addChild(root);
-    root.setPosition(definition.dropPoint.x, 0, -definition.dropPoint.z);
-    this.trashBinNode = root;
+    root.setWorldPosition(definition.dropPoint.x, definition.point.y || 0, -definition.dropPoint.z);
+    const bin = root.addComponent(TrashBinAuthoring);
 
-    for (const binding of config.trashMeshes) {
+    bin.binId = definition.id;
+    bin.requiresStage = definition.requiresStage || '';
+
+    for (const binding of trashMeshes) {
       const node = new Node(binding.sourcePath.split('/').pop());
 
       root.addChild(node);
@@ -503,15 +589,15 @@ export class RestaurantAuthoring extends Component {
 
       renderer.sharedMaterials = await Promise.all(
         binding.materialUuids.map(
-          /** 垃圾桶模型及桶口沿用原MiniMart多材质，不重新生成外观贴图。 */
-          (uuid: string) => persistent<Material>(uuid),
+          /** 垃圾桶及桶口沿用已导入的原MiniMart材质，不生成替代外观。 */
+          (uuid) => persistent<Material>(uuid),
         ),
       );
     }
 
-    /** 原生操作点与范围顶点独立可拖动，运行只编译当前保存结果。 */
-    const marker = (name: string, position: Point, parent = root) => {
-      const node = new Node(name);
+    /** 原生站位和范围顶点独立可拖动，运行只读取保存后的世界坐标。 */
+    const marker = (label: string, position: Point, parent = root) => {
+      const node = new Node(label);
 
       parent.addChild(node);
       node.setWorldPosition(position.x, position.y || 0, -position.z);
@@ -519,8 +605,8 @@ export class RestaurantAuthoring extends Component {
       return node;
     };
 
-    this.discardPoint = marker('丢弃非金币物品站位', definition.point);
-    this.discardDropPoint = marker('桶内物品落点', definition.dropPoint);
+    bin.interactionPoint = marker('丢弃非金币物品站位', definition.point);
+    bin.dropPoint = marker('桶内物品落点', definition.dropPoint);
     const areaNode = marker('丢弃物品真实范围', definition.point);
     const area = areaNode.addComponent(InteractionAreaAuthoring);
 
@@ -528,32 +614,27 @@ export class RestaurantAuthoring extends Component {
     area.product = '';
 
     area.sourceJson = JSON.stringify({
-      contactId: 'video-restaurant:trash-bin',
+      contactId: definition.id,
       product: '',
       corners: definition.area,
     });
 
     area.vertices = definition.area.map(
-      /** 每个实际判定顶点均保存为原生节点，不用装饰框冒充另一套大范围。 */
+      /** 判定顶点与可见框共用同一组原生节点，不额外扩大操作范围。 */
       (value, index) => marker('丢弃范围顶点 ' + (index + 1), value, areaNode),
     );
 
-    this.discardArea = area;
+    bin.area = area;
     const collision = new Node('碰撞 · 原MiniMart垃圾桶实体');
 
     root.addChild(collision);
     const obstacle = collision.addComponent(ObstacleAuthoring);
 
-    obstacle.obstacleId = 'restaurant-trash-bin';
-    obstacle.enabledAfterStage = 'video-expansion';
-    obstacle.size.set(3.4, 1, 3.45);
+    obstacle.obstacleId = definition.id;
+    obstacle.enabledAfterStage = definition.requiresStage || '';
+    obstacle.size.set(3.41, 1, 3.45);
 
-    return {
-      native: true,
-      point: point(this.discardPoint),
-      dropPoint: point(this.discardDropPoint),
-      stationAdded: false,
-    };
+    return bin;
   }
 
   /** 将本轮逐级递增的建设招聘费用同步到现有作者地贴，不改运行存档的已付款或已解锁状态。 */
@@ -956,6 +1037,16 @@ export class RestaurantAuthoring extends Component {
         direction: new Vec3(-1, 0, 0),
       });
 
+    for (const bin of this.additionalTrashBins)
+      plans.push({
+        root: bin.node,
+        side: 'discard',
+        index: 0,
+        point: bin.interactionPoint,
+        caption: '丢弃物品（不含金币）',
+        direction: new Vec3(-1, 0, 0),
+      });
+
     /** 同一原生线段保留蓝底白边，不能靠渲染时虚构另一套更大的操作框。 */
     const stroke = (name: string, root: Node, material: Material, width: number) => {
       let parent = root.getChildByName(name);
@@ -1062,6 +1153,10 @@ export class RestaurantAuthoring extends Component {
       this.discardPoint,
       this.discardDropPoint,
       this.discardArea?.node || null,
+      ...this.additionalTrashBins.flatMap(
+        /** 附加桶必须同时保存根和全部业务引用，防止只交付装饰空桶。 */
+        (bin) => [bin.node, bin.interactionPoint, bin.dropPoint, bin.area?.node || null],
+      ),
       ...this.interactionCues,
       ...this.waitingPoints,
       ...this.coopNodes,

@@ -3,7 +3,13 @@ import assert from 'node:assert/strict';
 import { Game } from './Game.ts';
 
 /** 扩展功能用一桌和两个真实候位点开局，避免依赖作者场景或写入顾客阶段。 */
-function fixture({ escapeChance = 0, maxCustomers = 3, wall = false } = {}) {
+function fixture({
+  escapeChance = 0,
+  maxCustomers = 3,
+  wall = false,
+  trashBins = [],
+  expanded = true,
+} = {}) {
   const table = {
     id: 'extension-table',
     stationId: 'extension-table',
@@ -71,7 +77,7 @@ function fixture({ escapeChance = 0, maxCustomers = 3, wall = false } = {}) {
     startingMoney: 3,
     playerSpawn: { x: 65, z: -55 },
     initialCash: [],
-    initialUnlockedStages: ['extension-open'],
+    initialUnlockedStages: expanded ? ['extension-open'] : [],
     stages: [
       {
         id: 'extension-open',
@@ -158,6 +164,7 @@ function fixture({ escapeChance = 0, maxCustomers = 3, wall = false } = {}) {
       mealPrice: 20,
       escapeChance,
       escapeSpeedMultiplier: 2.2,
+      trashBins,
       trashBin: {
         point: { x: -15, z: 30 },
         area: [
@@ -738,4 +745,94 @@ test('厨师原料工服务员休息时全部停工，恢复后按真实完成�
       (_, index) => index,
     ),
   );
+});
+
+/** 独立垃圾桶夹具只定义真实多边形，各章开放条件仍由正式规则判断。 */
+function extraBin(id, x, requiresStage) {
+  return {
+    id,
+    point: { x, y: 0, z: 0 },
+    dropPoint: { x: x - 3.5, y: 2.4, z: 0 },
+    area: [
+      { x: x - 1.5, y: 0, z: -1.5 },
+      { x: x + 1.5, y: 0, z: -1.5 },
+      { x: x + 1.5, y: 0, z: 1.5 },
+      { x: x - 1.5, y: 0, z: 1.5 },
+    ],
+    ...(requiresStage ? { requiresStage } : {}),
+  };
+}
+
+/** 第一章桶无需餐馆扩张，另一章未开放的桶则不工作；切桶不能继承别处积累的计时。 */
+test('附加垃圾桶独立阶段、切桶和连续重入正确且空背包不积攒丢弃额度', () => {
+  const { game, events } = fixture({
+    maxCustomers: 0,
+    expanded: false,
+    trashBins: [extraBin('opening', -10), extraBin('later', 10, 'extension-open')],
+  });
+
+  game.state.player.inventory = ['cotton', 'cloth'];
+  stand(game, { x: 10, z: 0 });
+  tick(game, 1);
+  assert.equal(game.state.player.inventory.length, 2);
+  stand(game, { x: -10, z: 0 });
+  tick(game, 0.15);
+  assert.equal(game.state.player.inventory.length, 2);
+  stand(game, { x: -7, z: 0 });
+  tick(game, 0.05);
+  stand(game, { x: -10, z: 0 });
+  tick(game, 0.15);
+  assert.equal(game.state.player.inventory.length, 2, '重入后重新连续计满0.2秒');
+  tick(game, 0.05);
+  assert.deepEqual(game.state.player.inventory, ['cotton']);
+  tick(game, 0.2);
+  assert.deepEqual(game.state.player.inventory, []);
+  tick(game, 2);
+  game.state.player.inventory.push('egg');
+  tick(game, 0.05);
+  assert.deepEqual(game.state.player.inventory, ['egg'], '空包停留不能攒额度瞬间丢掉新货');
+  tick(game, 0.15);
+  assert.deepEqual(game.state.player.inventory, []);
+
+  assert.equal(
+    events.filter(/** 新桶统一走原丢弃事件。 */ (event) => event.type === 'restaurant-discard')
+      .length,
+    3,
+  );
+
+  game.state.unlockedStages.push('extension-open');
+  game.state.player.inventory.push('tomato');
+  tick(game, 0.15);
+  stand(game, { x: 10, z: 0 });
+  tick(game, 0.05);
+  assert.deepEqual(game.state.player.inventory, ['tomato'], '跨桶切换也必须重计驻留');
+  tick(game, 0.15);
+  assert.deepEqual(game.state.player.inventory, []);
+});
+
+/** 钱包、各种旧货币物件及元数据货币都不能丢，高台与地面同投影时不能跨层丢弃。 */
+test('垃圾桶保留所有货币、阻止隔层误触，手动清包同样保留货币物件', () => {
+  const { game } = fixture({ maxCustomers: 0, trashBins: [extraBin('opening', -10)] });
+  const coins = ['coin', 'COINS', 'Cash', 'money', 'gold', 'voucher', 'token'];
+
+  game.products.voucher = { name: '券', price: 1, color: '#fff', isCurrency: true };
+  game.products.token = { name: '币', price: 1, color: '#fff', currency: true };
+  game.state.money = 37;
+  game.state.player.inventory = [...coins, 'cotton', 'cloth'];
+  stand(game, { x: -10, z: 0 });
+  game.state.player.y = 2.5;
+  assert.equal(game.restaurantSystem.interact(1), false);
+  assert.equal(game.state.player.inventory.length, coins.length + 2);
+  game.state.player.y = 0;
+  tick(game, 0.4);
+  assert.deepEqual(game.state.player.inventory, coins);
+  assert.equal(game.state.money, 37);
+  tick(game, 0.05);
+  assert.equal(game.interaction.blocked, true);
+  game.state.player.inventory.push('tomato', 'egg');
+  assert.equal(game.discardInventory('gold'), 0);
+  assert.equal(game.discardInventory('tomato'), 1);
+  assert.equal(game.discardInventory(), 1);
+  assert.deepEqual(game.state.player.inventory, coins);
+  assert.equal(game.state.money, 37);
 });
