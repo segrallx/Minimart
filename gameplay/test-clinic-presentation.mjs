@@ -101,6 +101,94 @@ test('医馆床侧三维进度条以左端为锚且重返后延续持久进度',
   assert.equal(dirty.active, false);
 });
 
+/** 清扫条跟随当帧真实操作者，高背币与作者父变换不遮条，离开只隐藏并保留持久进度。 */
+test('清扫原生头顶条支持玩家高币柱、保洁换人和暂停续扫', () => {
+  const parent = new Node('作者房间');
+  const root = new Node('清扫条');
+  const fill = new Node('清扫满条');
+  const playerNode = new Node('玩家');
+  const walletCoins = new Node('背币');
+  const highestCoin = new Node('最高金币');
+  const workerNode = new Node('保洁');
+
+  parent.setPosition(20, 0, -10);
+  parent.addChild(root);
+  root.addChild(fill);
+  fill.setScale(5, 0.45, 0.08);
+  playerNode.setPosition(12, 0, 75);
+  playerNode.addChild(walletCoins);
+  walletCoins.addChild(highestCoin);
+  highestCoin.setPosition(0, 12, -1.45);
+  workerNode.setPosition(16, 0, 73);
+
+  const renderer = new ClinicRenderer(
+    {
+      roomIds: ['room'],
+      progressRoots: [],
+      progressFills: [],
+      cleanProgressRoots: [root],
+      cleanProgressFills: [fill],
+      dirtyNodes: [],
+      /** 作者总显隐由实际渲染器管理，此处保留业务数据不做额外造景。 */
+      updateVisibility() {},
+    },
+    new Map([
+      ['player', { node: playerNode, clinicHeadHeight: 6, walletCoins }],
+      ['housekeeper', { node: workerNode, clinicHeadHeight: 7 }],
+    ]),
+  );
+
+  const room = {
+    id: 'room',
+    phase: 'dirty',
+    cleanerId: 'player',
+    cleaningActive: true,
+    cleanProgress: 0.25,
+  };
+
+  const state = { clinic: { rooms: [room] }, unlockedStages: ['built'] };
+  const game = { levelDefinition: { clinic: { rooms: [{ id: 'room', stageId: 'built' }] } } };
+
+  renderer.sync(state, game);
+  assert.equal(root.active, true);
+  assert.equal(root.worldPosition.x, playerNode.worldPosition.x);
+  assert.equal(root.worldPosition.z, playerNode.worldPosition.z);
+  assert(root.worldPosition.y > highestCoin.worldPosition.y + 3);
+  assert.equal(fill.scale.x, 1.25);
+  assert.equal(fill.position.x - fill.scale.x / 2, -2.5);
+
+  room.cleaningActive = false;
+  renderer.sync(state, game);
+  assert.equal(root.active, false);
+  assert.equal(fill.active, false);
+  assert.equal(room.cleanProgress, 0.25);
+
+  room.cleaningActive = true;
+  room.cleanerId = 'housekeeper';
+  room.cleanProgress = 0.75;
+  renderer.sync(state, game);
+  assert.equal(root.active, true);
+  assert.equal(root.worldPosition.x, workerNode.worldPosition.x);
+  assert.equal(root.worldPosition.z, workerNode.worldPosition.z);
+  assert.equal(root.worldPosition.y, 9.5);
+  assert.equal(fill.scale.x, 3.75);
+  assert.equal(fill.position.x - fill.scale.x / 2, -2.5);
+
+  room.phase = 'empty';
+  room.cleaningActive = false;
+  room.cleanProgress = 0;
+  renderer.sync(state, game);
+  assert.equal(root.active, false);
+  assert.equal(fill.active, false);
+
+  room.phase = 'dirty';
+  room.cleaningActive = true;
+  room.cleanProgress = 0.5;
+  room.cleanerId = '离场员工';
+  renderer.sync(state, game);
+  assert.equal(root.active, false, '缺少真实操作者时不得把清扫条挂回床或原清扫位置');
+});
+
 /** 未开放区或未建房不泄露操作，房号按稳定ID显示，不受作者数组排列影响。 */
 test('医馆房态只读取已建房作者点且不会混入购物需求或餐费', () => {
   const room = {
@@ -185,11 +273,42 @@ test('医馆房态只读取已建房作者点且不会混入购物需求或餐�
     !dirtyHints.some(/** 脏房不再同时显示另一块房态牌。 */ (entry) => entry.kind === 'clinic-room'),
   );
 
+  room.cleaningActive = true;
+
+  assert(
+    !clinicInteractionHints(state, definition).some(
+      /** 实际工作时让头顶原生条独占反馈，操作牌不能盖住填充。 */
+      (entry) => entry.text === '打扫垃圾',
+    ),
+  );
+
+  room.cleaningActive = false;
   assert.equal(clinicInteractionHints({ ...state, unlockedStages: [] }, definition).length, 0);
   assert.equal(clinicInteractionHints(state).length, 0);
   assert.equal(clinicCustomerPresentation({ phase: 'clinic-wait' }).text, '候诊');
   assert.equal(clinicCustomerPresentation({ phase: 'clinic-pay' }).text, '康复 · 离院');
   assert.equal(clinicCustomerPresentation({ phase: 'clinic-exit' }).text, '');
+});
+
+/** 疗法名称使用短房态文字，选择仅展示正式持久值，不在呈现层改变接诊或疗养行为。 */
+test('针灸与木乃伊房态读持久选项且待选房明确等待选择', () => {
+  const room = {
+    id: 'room',
+    phase: 'healing',
+    therapy: 'acupuncture',
+    healingProgress: 0.25,
+    healingActive: true,
+  };
+
+  assert.equal(clinicRoomText(room, '01房'), '01房 · 针灸 25%');
+  room.therapy = 'mummy';
+  assert.equal(clinicRoomText(room, '01房'), '01房 · 木乃伊 25%');
+  room.healingActive = false;
+  assert.equal(clinicRoomText(room, '01房'), '01房 · 靠近木乃伊 25%');
+  room.phase = 'empty';
+  assert.equal(clinicRoomText(room, '01房'), '01房 · 木乃伊空闲');
+  room.therapyChoicePending = true;
+  assert.equal(clinicRoomText(room, '01房'), '01房 · 待选疗法');
 });
 
 /** 顾客仅在实际治疗阶段躺到床面，康复付款和普通餐馆顾客都恢复既有直立角色变换。 */

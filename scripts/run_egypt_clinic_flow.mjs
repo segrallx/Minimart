@@ -49,6 +49,8 @@ function snapshot(current) {
         healingProgress: room.healingProgress,
         cleanProgress: room.cleanProgress,
         hasTrash: room.hasTrash,
+        therapy: room.therapy,
+        therapyChoicePending: room.therapyChoicePending,
         completedTurnovers: room.completedTurnovers,
       }),
     ),
@@ -115,6 +117,15 @@ try {
   assert(game.state.clinic.turnovers >= 12, '必须实际完成十二次收费和清洁周转');
   assert.equal(driver.completedRooms.size, 6, '每间房都必须真实完成至少一次疗养周转');
   assert(report.healingPause, '自然流程必须实际观察近身进度和离开暂停');
+  assert.equal(driver.therapyChoices.length, 6, '六间新房都必须通过正式接口选择一次疗法');
+
+  for (const [index, room] of game.state.clinic.rooms.entries()) {
+    assert.equal(room.therapy, index % 2 === 0 ? 'acupuncture' : 'mummy');
+    assert.equal(room.therapyChoicePending, false);
+    assert.deepEqual(driver.therapyChoices[index].before, driver.therapyChoices[index].after);
+  }
+
+  report.therapyChoices = driver.therapyChoices;
 
   assert.equal(
     game.state.clinic.revenue,

@@ -1,0 +1,3543 @@
+{
+  "capturedAt": "2026-12-04T12:08:36.302983+08:00",
+  "baselineMain": "702c12f",
+  "integratedCommit": "03fe144",
+  "scene": "cocos-first/assets/scenes/Store1201_Video.scene",
+  "baselineSceneSha256": "b7523b8917f9153d51e8b83cbc06bb46ac64eb3735598ebd61414e35368e3a47",
+  "integratedSceneSha256": "7b33ffc1b5adceca0e82111724fbd65fea11c1e1decc8a0063861570b16f9a5d",
+  "workingSceneMatchesIntegratedCommit": false,
+  "comparison": {
+    "numericTolerance": 1e-08,
+    "serializedReferences": "normalized by stable node identity; rebuilt opening trash by semantic path",
+    "sourcePreservationAudit": "chapter12-preservation.json"
+  },
+  "counts": {
+    "mainNodes": 2383,
+    "integratedNodes": 3320,
+    "retainedOriginalNodeIds": 2260,
+    "recreatedOpeningTrashNodes": 33,
+    "retainedOrSemanticallyRestoredOriginalNodes": 2293,
+    "removedOldSouthBoundaryNodes": 90,
+    "newChapter3Nodes": 1027,
+    "addedNodeIdsIncludingRecreatedTrash": 1060,
+    "sharedFunctionalComponents": 1919
+  },
+  "functionalComponentsByType": {
+    "FacilityAuthoring": 14,
+    "GameplayHazardsAuthoring": 1,
+    "InteractionAreaAuthoring": 26,
+    "InteractionCueAuthoring": 13,
+    "InteractionPointAuthoring": 325,
+    "LevelAuthoring": 1,
+    "ObstacleAuthoring": 52,
+    "RestaurantAuthoring": 1,
+    "RitualAuthoring": 1,
+    "SpawnMarker": 9,
+    "StaticSourceAuthoring": 38,
+    "TrashBinAuthoring": 1,
+    "UnlockPadAuthoring": 20,
+    "VideoCourtyardAuthoring": 1,
+    "VideoFieldBoundaryAuthoring": 1,
+    "WalkableSurfaceAuthoring": 5,
+    "b9127RQSG5FY48TVVJoE+mH": 1,
+    "cc.Camera": 2,
+    "cc.Canvas": 1,
+    "cc.DirectionalLight": 1,
+    "cc.MeshRenderer": 1403,
+    "cc.UITransform": 1,
+    "cc.Widget": 1
+  },
+  "approvedDecorationRelocations": [
+    {
+      "id": "55RJUcl2xDJpN3/Du0uiBX",
+      "name": "院外棕榈占位 4（复用原树） · 复用1201",
+      "field": "_lpos",
+      "before": {
+        "__type__": "cc.Vec3",
+        "x": 52,
+        "y": 6.5,
+        "z": 59
+      },
+      "after": {
+        "__type__": "cc.Vec3",
+        "x": -91,
+        "y": 6.5,
+        "z": 59
+      }
+    },
+    {
+      "id": "0dO1TQ5LFLjqf3Wj/r+ffv",
+      "name": "院外营火 · 简易占位",
+      "field": "_lpos",
+      "before": {
+        "__type__": "cc.Vec3",
+        "x": -51,
+        "y": 0,
+        "z": 58
+      },
+      "after": {
+        "__type__": "cc.Vec3",
+        "x": -91,
+        "y": 0,
+        "z": 58
+      }
+    },
+    {
+      "id": "3eV4mMe85C874vLA0nXHw5",
+      "name": "院外运输车 · 位置与体量占位",
+      "field": "_lpos",
+      "before": {
+        "__type__": "cc.Vec3",
+        "x": -30,
+        "y": 0,
+        "z": 57
+      },
+      "after": {
+        "__type__": "cc.Vec3",
+        "x": -91,
+        "y": 0,
+        "z": 57
+      }
+    },
+    {
+      "id": "cbb80REf5JGaZMkAMAP6GJ",
+      "name": "院外棕榈占位 3（复用原树） · 复用1201",
+      "field": "_lpos",
+      "before": {
+        "__type__": "cc.Vec3",
+        "x": -64,
+        "y": 6.5,
+        "z": 58
+      },
+      "after": {
+        "__type__": "cc.Vec3",
+        "x": -91,
+        "y": 6.5,
+        "z": 58
+      }
+    }
+  ],
+  "approvedNavigationExtension": {
+    "minZBefore": -42,
+    "minZAfter": -120
+  },
+  "approvedExistingAuthorReferenceChanges": [
+    {
+      "key": "node:62Fv7UpptAnJ0O71RPpwQK:component:0af03c/gl5AVbPwyFi87KfJ:0",
+      "path": "Store1201_Video/MiniMartEntry/关卡编辑 · Level/10 广告露天院落与标志建筑占位",
+      "type": "0af03c/gl5AVbPwyFi87KfJ",
+      "changes": {
+        "blockerNodes": {
+          "before": [
+            {
+              "ref": "node:9aaHJG/BpMWqmDAMHMgEwj"
+            },
+            {
+              "ref": "node:fd1vzn6dNH25jvV4YoDjXb"
+            },
+            {
+              "ref": "node:1f0C8YWR5NSbcgpc9+toIu"
+            },
+            {
+              "ref": "node:b2b2/2c3lAGYm2LiwF3/DK"
+            },
+            {
+              "ref": "node:76BhSDPKpBELIaAsorl0zv"
+            },
+            {
+              "ref": "node:dcQ2wVIkpIgqJCLcqJhmaN"
+            },
+            {
+              "ref": "node:0chpTEKbJLCKWQo6GVebe4"
+            },
+            {
+              "ref": "node:a9rSoY3ltBrIskP/aaiJUI"
+            },
+            {
+              "ref": "node:70V1Wk7dlLjYwX8lW99apt"
+            },
+            {
+              "ref": "node:c62k5pSoBJ3qi6gg3B8vlO"
+            },
+            {
+              "ref": "node:67lgXh24ZI5KHcgDjoHkqm"
+            },
+            {
+              "ref": "node:21xDcpmzREzICKZyZWTkKe"
+            },
+            {
+              "ref": "node:22i/hhpX5AO5D6mj/mvVYr"
+            },
+            {
+              "ref": "node:5bmDpA18lPaqkSGR9xMxb5"
+            },
+            {
+              "ref": "node:a66nG/qGNMcY5gzpX18mTD"
+            },
+            {
+              "ref": "node:33ZbDo5pVH3KCM/DaeSSlJ"
+            },
+            {
+              "ref": "node:a1VeAUKvZM/rieSZ7npNKz"
+            },
+            {
+              "ref": "node:d87UMWySxNa7Cz9DweFGdW"
+            },
+            {
+              "ref": "node:d8V8h+JPRFoLDoZ3QpOs4P"
+            },
+            {
+              "ref": "node:ffLRHGxshMBqSUCoN7EJ/g"
+            },
+            {
+              "ref": "node:6d+UkYsjpHh6bAVZ7Xy58H"
+            },
+            {
+              "ref": "node:48pGp7eo5CTqiRzk+HzL4L"
+            },
+            {
+              "ref": "node:ccMK1Ra2lAzqL5BEjcD/3c"
+            },
+            {
+              "ref": "node:331ua6t25OlZv2t34glkkz"
+            },
+            {
+              "ref": "node:d4rkaS3ZdHCaviglXAJHjg"
+            },
+            {
+              "ref": "node:dboAgOWBFJLr/lkuU/y0K4"
+            },
+            {
+              "ref": "node:b6cIuKbEpC+IOLP2wQX+lB"
+            },
+            {
+              "ref": "node:99uhudRGlDC56j5UA7445m"
+            },
+            {
+              "ref": "node:9bqEh0uxxNa7jYVlBTZcU3"
+            },
+            {
+              "ref": "node:a0zWDUdXNCm6Mv5cQHy0x/"
+            },
+            {
+              "ref": "node:d3OAMXbcJFS7GKpI4ztGiL"
+            },
+            {
+              "ref": "node:5dr3vEQF5K760vxO7wjnfA"
+            },
+            {
+              "ref": "node:1cB6YiM+JBHLtswAJBBzaU"
+            },
+            {
+              "ref": "node:2ebrs7U/pK4KBIbTxI6eXD"
+            }
+          ],
+          "after": [
+            {
+              "ref": "node:9aaHJG/BpMWqmDAMHMgEwj"
+            },
+            {
+              "ref": "node:fd1vzn6dNH25jvV4YoDjXb"
+            },
+            {
+              "ref": "node:76BhSDPKpBELIaAsorl0zv"
+            },
+            {
+              "ref": "node:dcQ2wVIkpIgqJCLcqJhmaN"
+            },
+            {
+              "ref": "node:0chpTEKbJLCKWQo6GVebe4"
+            },
+            {
+              "ref": "node:a9rSoY3ltBrIskP/aaiJUI"
+            },
+            {
+              "ref": "node:70V1Wk7dlLjYwX8lW99apt"
+            },
+            {
+              "ref": "node:c62k5pSoBJ3qi6gg3B8vlO"
+            },
+            {
+              "ref": "node:67lgXh24ZI5KHcgDjoHkqm"
+            },
+            {
+              "ref": "node:21xDcpmzREzICKZyZWTkKe"
+            },
+            {
+              "ref": "node:22i/hhpX5AO5D6mj/mvVYr"
+            },
+            {
+              "ref": "node:5bmDpA18lPaqkSGR9xMxb5"
+            },
+            {
+              "ref": "node:a66nG/qGNMcY5gzpX18mTD"
+            },
+            {
+              "ref": "node:33ZbDo5pVH3KCM/DaeSSlJ"
+            },
+            {
+              "ref": "node:a1VeAUKvZM/rieSZ7npNKz"
+            },
+            {
+              "ref": "node:d87UMWySxNa7Cz9DweFGdW"
+            },
+            {
+              "ref": "node:d8V8h+JPRFoLDoZ3QpOs4P"
+            },
+            {
+              "ref": "node:ffLRHGxshMBqSUCoN7EJ/g"
+            },
+            {
+              "ref": "node:6d+UkYsjpHh6bAVZ7Xy58H"
+            },
+            {
+              "ref": "node:48pGp7eo5CTqiRzk+HzL4L"
+            },
+            {
+              "ref": "node:ccMK1Ra2lAzqL5BEjcD/3c"
+            },
+            {
+              "ref": "node:331ua6t25OlZv2t34glkkz"
+            },
+            {
+              "ref": "node:d4rkaS3ZdHCaviglXAJHjg"
+            },
+            {
+              "ref": "node:dboAgOWBFJLr/lkuU/y0K4"
+            },
+            {
+              "ref": "node:b6cIuKbEpC+IOLP2wQX+lB"
+            },
+            {
+              "ref": "node:99uhudRGlDC56j5UA7445m"
+            },
+            {
+              "ref": "node:9bqEh0uxxNa7jYVlBTZcU3"
+            },
+            {
+              "ref": "node:a0zWDUdXNCm6Mv5cQHy0x/"
+            },
+            {
+              "ref": "node:d3OAMXbcJFS7GKpI4ztGiL"
+            },
+            {
+              "ref": "node:5dr3vEQF5K760vxO7wjnfA"
+            },
+            {
+              "ref": "node:1cB6YiM+JBHLtswAJBBzaU"
+            },
+            {
+              "ref": "node:2ebrs7U/pK4KBIbTxI6eXD"
+            }
+          ]
+        },
+        "walls": {
+          "before": [
+            {
+              "ref": "node:fcvrfE0P9DnYx3lmK/ZE/u"
+            },
+            {
+              "ref": "node:b9cf+/ScRPB6ZuXE3FpkJr"
+            },
+            {
+              "ref": "node:c7FxkUf4ZF8bceGBlD+Rcg"
+            },
+            {
+              "ref": "node:5a4H/sR6BNsp5JaFMX7ZEX"
+            },
+            {
+              "ref": "node:20nDM5795FFJQoU0IqgqE6"
+            },
+            {
+              "ref": "node:a5hBh4u25AVqBMFrTm5MPk"
+            },
+            {
+              "ref": "node:38cKJLKyhESamIL0nQXPjB"
+            },
+            {
+              "ref": "node:f2yH2H7LlFgYtsAopiv6fj"
+            }
+          ],
+          "after": [
+            {
+              "ref": "node:fcvrfE0P9DnYx3lmK/ZE/u"
+            },
+            {
+              "ref": "node:b9cf+/ScRPB6ZuXE3FpkJr"
+            },
+            {
+              "ref": "node:20nDM5795FFJQoU0IqgqE6"
+            },
+            {
+              "ref": "node:a5hBh4u25AVqBMFrTm5MPk"
+            },
+            {
+              "ref": "node:38cKJLKyhESamIL0nQXPjB"
+            },
+            {
+              "ref": "node:f2yH2H7LlFgYtsAopiv6fj"
+            }
+          ]
+        },
+        "landmarks": {
+          "before": [
+            {
+              "ref": "node:18zWPZcU9Pa6m2tCXmt3J1"
+            },
+            {
+              "ref": "node:66Svgm9J9A/7Ubjdr3+58o"
+            },
+            {
+              "ref": "node:3fClq84ZJNeILHMztEfwBy"
+            },
+            {
+              "ref": "node:b95ME05AhASYaNcDdRlTlm"
+            },
+            {
+              "ref": "node:7eDO41CoVLypKUcMdWdNqA"
+            },
+            {
+              "ref": "node:969ru8QSdLGZyVcV4IHgAE"
+            },
+            {
+              "ref": "node:d1YY26viRKKbT4wI20nukU"
+            },
+            {
+              "ref": "node:19LD68GPVBx6F6HIbmWUlo"
+            },
+            {
+              "ref": "node:b4MA27R/BEZJeRqwEfiuEa"
+            }
+          ],
+          "after": [
+            {
+              "ref": "node:18zWPZcU9Pa6m2tCXmt3J1"
+            },
+            {
+              "ref": "node:66Svgm9J9A/7Ubjdr3+58o"
+            },
+            {
+              "ref": "node:3fClq84ZJNeILHMztEfwBy"
+            },
+            {
+              "ref": "node:b95ME05AhASYaNcDdRlTlm"
+            },
+            {
+              "ref": "node:7eDO41CoVLypKUcMdWdNqA"
+            },
+            {
+              "ref": "node:969ru8QSdLGZyVcV4IHgAE"
+            },
+            {
+              "ref": "node:d1YY26viRKKbT4wI20nukU"
+            },
+            {
+              "ref": "node:19LD68GPVBx6F6HIbmWUlo"
+            }
+          ]
+        },
+        "gatehouses": {
+          "before": [
+            {
+              "ref": "node:19LD68GPVBx6F6HIbmWUlo"
+            },
+            {
+              "ref": "node:b4MA27R/BEZJeRqwEfiuEa"
+            }
+          ],
+          "after": [
+            {
+              "ref": "node:19LD68GPVBx6F6HIbmWUlo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "node:45tZgwm/pGebxWG5frqj9S:component:1b31fhGIglOz5jU2wFBbsK7:0",
+      "path": "Store1201_Video/MiniMartEntry/关卡编辑 · Level",
+      "type": "1b31fhGIglOz5jU2wFBbsK7",
+      "changes": {
+        "minZ": {
+          "before": -42,
+          "after": -120
+        },
+        "editorOnlyNodes": {
+          "before": [
+            {
+              "ref": "node:12NPR1WmtGGYVRS3GH40mb"
+            },
+            {
+              "ref": "node:f7Bq1PgpFDPo/RDEaQXz7R"
+            },
+            {
+              "ref": "node:ecyotm5RpMZ5AgrHh5IWWX"
+            },
+            {
+              "ref": "node:05QSh241hJqbErCk9TK2dK"
+            },
+            {
+              "ref": "node:d7ZzzzkL9C2I/JvWS8FYD8"
+            },
+            {
+              "ref": "node:57nQAe+7ZNYYojbphdkrcJ"
+            },
+            {
+              "ref": "node:3dUffzEXpBQLG1sqFk6I6V"
+            },
+            {
+              "ref": "node:89oNVapkZP6LaO5oEwlBGX"
+            },
+            {
+              "ref": "node:a2kQCVxUtLgZ98zzIFUlpD"
+            },
+            {
+              "ref": "node:12QF46n89KD5/sgFuer29E"
+            },
+            {
+              "ref": "node:0fk/FsPzNJ04FVn9dOF31O"
+            },
+            {
+              "ref": "node:bebaM2TgBPBJlGXQY1/vYu"
+            },
+            {
+              "ref": "node:71FncL035HL7YCY24xmRJH"
+            },
+            {
+              "ref": "node:37E0WbqjdD1YgUhL0vYWgj"
+            },
+            {
+              "ref": "node:bf+8HYFlhLQJ/3f7VoX5RT"
+            },
+            {
+              "ref": "node:83SzbFAy1KjLebxMyUufqb"
+            },
+            {
+              "ref": "node:f9kGDkMMpAOLcIkotlThiv"
+            },
+            {
+              "ref": "node:eefaXWb6dEX7K/sAm4Nsh9"
+            },
+            {
+              "ref": "node:b5QFMMhQpHO4bA7SfNVXDk"
+            },
+            {
+              "ref": "node:ad0Dd2JL9EZrCIBZjg5uRK"
+            },
+            {
+              "ref": "node:93gihHoJROCoRU6NZ4KJfJ"
+            },
+            {
+              "ref": "node:47gO6v93hNqbmqognbNe0J"
+            },
+            {
+              "ref": "node:92TYtW8IZJeLz2VsQ3Zinp"
+            },
+            {
+              "ref": "node:dbN8qCdwtEgL+9wLRd8Mi+"
+            },
+            {
+              "ref": "node:f5+qez8JtJuIF+GUXxRZs1"
+            },
+            {
+              "ref": "node:a6UUBuF9lN64kZBtCb40Lb"
+            },
+            {
+              "ref": "node:7ejaHiYf9FOpdTRccrRBiF"
+            },
+            {
+              "ref": "node:00fkwMQaFIwJikLUAyzGGH"
+            },
+            {
+              "ref": "node:0ejluqVX1PVorYaWk6kA6f"
+            },
+            {
+              "ref": "node:7f/KoQOwtJCaxR9SxVEVjf"
+            },
+            {
+              "ref": "node:61vbtrs25FOozQgfna4sf1"
+            },
+            {
+              "ref": "node:42aIQMaVRICK9VBAPLsFvH"
+            },
+            {
+              "ref": "node:e1rBc6U89B8YAmdXkAIclc"
+            },
+            {
+              "ref": "node:1064vssNJPwIUiY1Mk1qrC"
+            },
+            {
+              "ref": "node:65wTSh5XJD44ynwb2uqVh6"
+            },
+            {
+              "ref": "node:d4XzmYLulG0boX9ZWUs1PW"
+            },
+            {
+              "ref": "node:3dC6Rpw4ZNS6BSGJF57TbS"
+            },
+            {
+              "ref": "node:353cOyLMxGHr5sZmuB33Ar"
+            },
+            {
+              "ref": "node:8cw9q+yo5FWp3xhqUSRmK0"
+            },
+            {
+              "ref": "node:75P4bq1klJkJ9x+3ojDgdh"
+            },
+            {
+              "ref": "node:e00Otk1CZP6ZcPWmnzAj1M"
+            },
+            {
+              "ref": "node:adFkL6fddGXIi/v5qxIVWb"
+            },
+            {
+              "ref": "node:03Xzg2xVxBbZKUsN+1AVF1"
+            },
+            {
+              "ref": "node:f7ycAoWq5IRZIyrE8+2DWm"
+            },
+            {
+              "ref": "node:c0SKqU61tBH56O4LW8SNDE"
+            },
+            {
+              "ref": "node:92d7CzidRI74pUNucG7Ebw"
+            },
+            {
+              "ref": "node:26J9Ks6YFE1of4xHzeyie2"
+            },
+            {
+              "ref": "node:67exps3B9BsKGWRQ1u6p0X"
+            },
+            {
+              "ref": "node:b0hkWpnzdI0654ih1NaW7N"
+            },
+            {
+              "ref": "node:43h2gro3JMg4UnJsNdpNuc"
+            },
+            {
+              "ref": "node:b9kz41C+NAa4P2jcQhQ8CK"
+            },
+            {
+              "ref": "node:14Cxv+KCNCmo1nBV4fR+LY"
+            },
+            {
+              "ref": "node:92BTDBViJFLYRGgxjnI+19"
+            },
+            {
+              "ref": "node:8aKOnSPmVANqAWi3bbXBOm"
+            },
+            {
+              "ref": "node:f0dBLLlrBJ4b6dE1iI0a9G"
+            },
+            {
+              "ref": "node:bc8OTQkVpNwr43k+nYdY7Z"
+            },
+            {
+              "ref": "node:668YVL/ApOJIMSsHpBwk6l"
+            },
+            {
+              "ref": "node:4eOPiCIHZP37bIUPFui4YK"
+            },
+            {
+              "ref": "node:ccJhONOz1KZ7YZMPbPQ/7k"
+            },
+            {
+              "ref": "node:38hMC0QvNMe67LM0ZxQPot"
+            },
+            {
+              "ref": "node:d97tj8ia1LEbCvlzzBTBcv"
+            },
+            {
+              "ref": "node:d41nuhDD5HRbzremenmIJz"
+            },
+            {
+              "ref": "node:5e/jhut9pEuZjVPm2W0gqb"
+            },
+            {
+              "ref": "node:1cmf/SI9BFj5Z1Vaj9z8Z3"
+            },
+            {
+              "ref": "node:70QE0wOtBHEpmEmnmAvV+0"
+            },
+            {
+              "ref": "node:6fSuSFZBJIRpeKL3oCntUq"
+            },
+            {
+              "ref": "node:f0LgmaqYFDYJnzOqK6EfQE"
+            },
+            {
+              "ref": "node:b1YAbk4cVDZ4Aqw8o2vVtP"
+            },
+            {
+              "ref": "node:33cwuTODlESqKRlmOWJMo0"
+            },
+            {
+              "ref": "node:49186Iwk5AJ73gAdVopTGC"
+            },
+            {
+              "ref": "node:613Uo2sNVN26+rsI6GoLyS"
+            },
+            {
+              "ref": "node:0f84logqhEOId44BKGsCNA"
+            },
+            {
+              "ref": "node:74MPoa31xIZbIu5Fkym7eY"
+            },
+            {
+              "ref": "node:64f6JtRTpIGK1LD4TJZdqs"
+            },
+            {
+              "ref": "node:deDkrxPIZKebKMfBpENCMl"
+            },
+            {
+              "ref": "node:97GxQeEDVEHa/dtU7h0ldH"
+            },
+            {
+              "ref": "node:abjESorWBHO7q56DXZUi90"
+            },
+            {
+              "ref": "node:8830kkk1NB+qnkVHvTpkXH"
+            },
+            {
+              "ref": "node:61aFXW9K1CurDGHvWc1x42"
+            },
+            {
+              "ref": "node:12cZLtxGZH2bTzbS65TPz6"
+            },
+            {
+              "ref": "node:8az3EqikhKZ4pUTNjnbqP/"
+            },
+            {
+              "ref": "node:409zGQHVdJW566HhVi0+Sb"
+            },
+            {
+              "ref": "node:b0W73V0K9KyZyiTgm5RWDn"
+            },
+            {
+              "ref": "node:47xNyyN8tBjq1lzZzEw2Ck"
+            },
+            {
+              "ref": "node:bfvQFLF7pBrYipERzW5I7a"
+            },
+            {
+              "ref": "node:8bfFwqM5dBKo0Sw1tvF1Oa"
+            },
+            {
+              "ref": "node:c4ScCDrQRIeIH5D9Zon5yF"
+            },
+            {
+              "ref": "node:1dw02q7hZMe6Z6D9PFcVkH"
+            },
+            {
+              "ref": "node:55VnauZN9A57YiwkdigQib"
+            },
+            {
+              "ref": "node:1fvhyZ+s1Mc7rB2X7KJCAc"
+            },
+            {
+              "ref": "node:bcLDZOtO5DxZBeX/JnUVJ+"
+            },
+            {
+              "ref": "node:11IwixKP9CK5sQc9mYGdUl"
+            },
+            {
+              "ref": "node:76M1orqatJyamAiwS+rgZG"
+            },
+            {
+              "ref": "node:b2HmqraYpGV4guEeDlHHKM"
+            },
+            {
+              "ref": "node:caXnVtFjxNqa8BrXX7/4oD"
+            },
+            {
+              "ref": "node:855arg4U1Dd5475H7VFzYS"
+            },
+            {
+              "ref": "node:e9E8mlOYRKfrdb37jpdydo"
+            },
+            {
+              "ref": "node:22RCye8zlO+rutEp/Y2pIl"
+            },
+            {
+              "ref": "node:desNlxJalHiLbf0MEWBDxC"
+            },
+            {
+              "ref": "node:380g7oYDVNsqtYxo1mk4CH"
+            },
+            {
+              "ref": "node:d8wxp9CmxBqod2MGMyGPVM"
+            },
+            {
+              "ref": "node:6cp8HAMYdLrahgPMkNvc/a"
+            },
+            {
+              "ref": "node:b6rVRDYyZM+44vWOLT4OnJ"
+            },
+            {
+              "ref": "node:0e09jaDmFFErziFTMKbFq1"
+            },
+            {
+              "ref": "node:6f1QrNqWJKEoYpuQyVIuWf"
+            },
+            {
+              "ref": "node:01z/LPXxlON678RQ9vM4pM"
+            },
+            {
+              "ref": "node:09BmXaYZBMxqfkUbfub8hz"
+            },
+            {
+              "ref": "node:a3PnV/25VOy4UgiRhBS0XS"
+            },
+            {
+              "ref": "node:255uow1ohPQIPy5MltgYEa"
+            },
+            {
+              "ref": "node:86oatRgQtCKoVObDbOFMUc"
+            },
+            {
+              "ref": "node:7dZzVEau5GILy9k9M9Ldsl"
+            },
+            {
+              "ref": "node:25M8W8tCJI17HMZCl1EVds"
+            },
+            {
+              "ref": "node:e0ghZ40p1GYJWjWN+0tJFF"
+            },
+            {
+              "ref": "node:87UfXKDDtFH72uOE3AX8A3"
+            },
+            {
+              "ref": "node:47hkbvED9Pz5KmMN53VMZ7"
+            },
+            {
+              "ref": "node:1cYmeuculHZ6xV/zLJaRbj"
+            },
+            {
+              "ref": "node:9dC9hezEJHlLLNh//GebMs"
+            },
+            {
+              "ref": "node:1d1PpBLG5NHrypBpoufmW8"
+            },
+            {
+              "ref": "node:0dl+NHHc5IP6lhaDlFnv0x"
+            },
+            {
+              "ref": "node:0dRWjBgSRBKbI3+i1NIhk3"
+            },
+            {
+              "ref": "node:e8Iiovz7FMurk2XMPymr+P"
+            },
+            {
+              "ref": "node:1bVDYAHN5MGrE0ukrnERxt"
+            },
+            {
+              "ref": "node:faxy8HOWxDrqteEgbU+LH2"
+            },
+            {
+              "ref": "node:a4uCmHKFNMoLkSKhoYZ8zM"
+            },
+            {
+              "ref": "node:321JilVkdPzoPFA9yifILJ"
+            },
+            {
+              "ref": "node:bbGmEEqmxDJ4lVdPOkjUUy"
+            },
+            {
+              "ref": "node:fc/y0XYIVHfrzASlSGhaWy"
+            },
+            {
+              "ref": "node:fc+BF2U5lPALz+6TNH/SnM"
+            },
+            {
+              "ref": "node:cbBkloN91L36zSJBkPn0qX"
+            },
+            {
+              "ref": "node:39q6xBI9JFRKEZrs+ayGIQ"
+            },
+            {
+              "ref": "node:7bPcwImDBGzrF1OIh0JE/J"
+            },
+            {
+              "ref": "node:97exQw93FF16VL/pReAiph"
+            },
+            {
+              "ref": "node:b9Cw7o4A5NHoloLAW3LepQ"
+            },
+            {
+              "ref": "node:55hVnQ38hJM7skOLL45eLa"
+            },
+            {
+              "ref": "node:5cLB6OpRdCP4rIRcTn2ki4"
+            },
+            {
+              "ref": "node:78wuPkKPBJo7QiXhG6Cr53"
+            },
+            {
+              "ref": "node:1dO0xvjmpNsK/p0tbFgJ4/"
+            },
+            {
+              "ref": "node:0fl0mxKF5Gl5HnTzdwVYDi"
+            },
+            {
+              "ref": "node:47OSjWfTBEFrGTsEGVYdaU"
+            },
+            {
+              "ref": "node:ecy5zOVF9BRpJruYeOSc5U"
+            },
+            {
+              "ref": "node:aeOz1y0+NOTr7Op7nhcpwU"
+            },
+            {
+              "ref": "node:32/WQQztlELq8nVVMi+B5Y"
+            },
+            {
+              "ref": "node:2cNuqyc5tKcI58Z2vWfgx8"
+            },
+            {
+              "ref": "node:23vcLipz9OnJjpaz+vOt2I"
+            },
+            {
+              "ref": "node:31D+iKmx9E9aeD69SIN0EK"
+            },
+            {
+              "ref": "node:22T5AiZaZJJJJvHk2l9n0s"
+            },
+            {
+              "ref": "node:fbsFkCGctMEqVdfZd+gqJc"
+            },
+            {
+              "ref": "node:05rp/4+iREyohastoSY+Sd"
+            },
+            {
+              "ref": "node:f4TyQwyYNOupgsQG+wm2ou"
+            },
+            {
+              "ref": "node:d1CidrRAVLTY4QhMbMhv9A"
+            },
+            {
+              "ref": "node:01Mz9JOthKBIs6f6c/v31f"
+            },
+            {
+              "ref": "node:a1u59p4k9K0rh+EcNAHgi8"
+            },
+            {
+              "ref": "node:2aA0SCGztOZJHhuNEBY5cM"
+            },
+            {
+              "ref": "node:f8IAUOjiBJaaUPKfXjyf58"
+            },
+            {
+              "ref": "node:850VNpzxFG+odNDLzDkkiM"
+            },
+            {
+              "ref": "node:e2R2Q4TaxFb61klvZWaan7"
+            },
+            {
+              "ref": "node:15s3iv60hJ5pnOpqSMsyO+"
+            },
+            {
+              "ref": "node:a74mPxtsZDDrfLbqharchy"
+            },
+            {
+              "ref": "node:5fMd0FEXdP35lLt5Qb8FCm"
+            },
+            {
+              "ref": "node:29WRTFOZZDdqxV891lYMtQ"
+            },
+            {
+              "ref": "node:714WjLlA9MC5q9huQXucWk"
+            },
+            {
+              "ref": "node:38w1FnqtxBXqv+wDtaMfGH"
+            },
+            {
+              "ref": "node:84aL5npypOXoYzDT/xAq9k"
+            },
+            {
+              "ref": "node:0cy6HpjA5GwK/lGNuJP7XT"
+            },
+            {
+              "ref": "node:0dltuNgnBJ15BYU8ZrWU1n"
+            },
+            {
+              "ref": "node:c9mbZvQJRPW4S9nlHeuMbM"
+            },
+            {
+              "ref": "node:43XKIpVzpL3JtDwcpUZxGi"
+            },
+            {
+              "ref": "node:d3ZUka1SNDa5XGCttfkrm2"
+            },
+            {
+              "ref": "node:75d4ceBABIJ4hh4plzsrG+"
+            },
+            {
+              "ref": "node:c8+HAUFuVFap5q5AwRqBH2"
+            },
+            {
+              "ref": "node:8daZkttC5HzYqsAfvSffE5"
+            },
+            {
+              "ref": "node:fc6I3mG+1Ot6oKBI+z5eOg"
+            },
+            {
+              "ref": "node:b8oin6jchJRLfWu18KYLfy"
+            },
+            {
+              "ref": "node:77fQkn5k9GL5Vp7bNFRiyH"
+            },
+            {
+              "ref": "node:c5bd6vkM1AjrtB/qS0FFuR"
+            },
+            {
+              "ref": "node:7f8pKIisNJuYMd6pjkWQgw"
+            },
+            {
+              "ref": "node:1dsIpZ/SNL2rp90bACja28"
+            },
+            {
+              "ref": "node:5ep+KPgYVALK76rEcrAhz7"
+            },
+            {
+              "ref": "node:5eFH3Mu71FsbISHxlneG3F"
+            },
+            {
+              "ref": "node:b99FxvCQdJMIN9W9Zy2ao1"
+            },
+            {
+              "ref": "node:10HJ3hRsJMPJFlcthW9IMR"
+            },
+            {
+              "ref": "node:89MsLW4t5A+5nMh5LY9u0m"
+            },
+            {
+              "ref": "node:04MCE7TZ5Hc4tftAAZAP/x"
+            },
+            {
+              "ref": "node:68zyIaMaxCHYA8AZ1JmVmM"
+            },
+            {
+              "ref": "node:9cAd1rAOZI1LpoHEoJ/wL0"
+            },
+            {
+              "ref": "node:da4OUOIE1OpJ8DVb47/5Gd"
+            },
+            {
+              "ref": "node:dfi38352pP04f9jZsGeNq8"
+            },
+            {
+              "ref": "node:37LQ8UyE1B3bK0X2W6SgbH"
+            },
+            {
+              "ref": "node:daBFUdlnlOZLRh3HRi9cE8"
+            },
+            {
+              "ref": "node:8ePc7PsW5IqLFr4kajI96U"
+            },
+            {
+              "ref": "node:acoOS2/LRISLT5DaWYZIqi"
+            },
+            {
+              "ref": "node:9bVmrSM4NJKrIuwJv6Ay9X"
+            },
+            {
+              "ref": "node:b4Uoa+VNRD9KWLmLwmg2de"
+            },
+            {
+              "ref": "node:15Uoan31VK14uexRM0p8rB"
+            },
+            {
+              "ref": "node:a7O9ejKoxCrYTD+Veb9j1E"
+            },
+            {
+              "ref": "node:d2yunWQlRJnaYUucyJsVlU"
+            },
+            {
+              "ref": "node:d26aPRz45OtrtOSszcWzRw"
+            },
+            {
+              "ref": "node:bdaZbBbL5LC4flRtaCAway"
+            },
+            {
+              "ref": "node:dfP5EgdeBFhJEBPok2KRMI"
+            },
+            {
+              "ref": "node:9019WKi8tMzYI9JtFDTzyb"
+            },
+            {
+              "ref": "node:2fwweAOrRLwq/xPkgPcIEn"
+            },
+            {
+              "ref": "node:86objXOT9MkqHJBiNhmgXs"
+            },
+            {
+              "ref": "node:48Cm06+xZP/6Wl5rKXu5IO"
+            },
+            {
+              "ref": "node:a3iE6TJv9Cio/s/8uG4nhx"
+            },
+            {
+              "ref": "node:c2j3uoa3NFN7Xz0cNpck6a"
+            },
+            {
+              "ref": "node:e6tlu09XxJELz9Rp+a6KxK"
+            },
+            {
+              "ref": "node:062tYG3khDIYtU5lkkMrcE"
+            },
+            {
+              "ref": "node:ddL2oD1qFDWY8Lrv3Jh0K3"
+            },
+            {
+              "ref": "node:373jMzzDNFtYjwSYyFcSjd"
+            },
+            {
+              "ref": "node:04Z4CdYgxK+oHdz0JAfjEw"
+            },
+            {
+              "ref": "node:92Dnnj6nxCTbguNryitI3K"
+            },
+            {
+              "ref": "node:cfHiQnWdVNUYp7czioe1ke"
+            },
+            {
+              "ref": "node:31PXqhV3lEqqYyKjXsgnZ5"
+            },
+            {
+              "ref": "node:bbGFtRy/tGrK3UcO7Ll7MR"
+            },
+            {
+              "ref": "node:15Lt+gHNtAy6oy5ZCO/VX9"
+            },
+            {
+              "ref": "node:b4xH4q5rtJoaXm09dNZoLi"
+            },
+            {
+              "ref": "node:e5DegJ7CNPDpe0vlihgRZT"
+            },
+            {
+              "ref": "node:01th0jLAJEObIBS+wyfd/0"
+            },
+            {
+              "ref": "node:8cOgGAPzJD3I1fqB13TncY"
+            },
+            {
+              "ref": "node:21W11Ln8FEd5IErFVcEb1Q"
+            },
+            {
+              "ref": "node:c5q15kHmNIxZ2Df8S7zUpO"
+            },
+            {
+              "ref": "node:f5AOah8zdEdJTC2FWwB+HW"
+            },
+            {
+              "ref": "node:70A309j11LeJVz0yXy2U9/"
+            },
+            {
+              "ref": "node:a6jpyeOmlMaKWXaF15G1As"
+            },
+            {
+              "ref": "node:b3n+igutRDTLwzAIpRdcpe"
+            },
+            {
+              "ref": "node:45FwsHgBtCQ65bHB8CyHQT"
+            },
+            {
+              "ref": "node:edKLDTE1tMoJ3+NBGrcl/4"
+            },
+            {
+              "ref": "node:32VSnESwBBWYDs575uYO0q"
+            },
+            {
+              "ref": "node:52sWATNktGRpELul+l4rzo"
+            },
+            {
+              "ref": "node:57lPspYYhN4YSjJjwQu+3h"
+            },
+            {
+              "ref": "node:bdmeQ5uWRNt5QvbXL5tqn+"
+            },
+            {
+              "ref": "node:a9X2GBQC9Jray0odDC4ws7"
+            },
+            {
+              "ref": "node:e9wtbvwbFAeLY/GtuW3bHP"
+            },
+            {
+              "ref": "node:c9HuduYAROrLMeiYR4shi0"
+            },
+            {
+              "ref": "node:5cr9nxMgtATqZpXBqcbgbF"
+            },
+            {
+              "ref": "node:0eVnuglWNDRqhW1x5rXqFY"
+            },
+            {
+              "ref": "node:03MjsD9pJOa7eRsvgsRkCC"
+            },
+            {
+              "ref": "node:f8pzmHu+9L37YEoBEH6XrN"
+            },
+            {
+              "ref": "node:062Cp3s8xMRpBWoqy2MS7u"
+            },
+            {
+              "ref": "node:20MAX/pHxEJaWT4YVLXJEJ"
+            },
+            {
+              "ref": "node:d3GIm/UCtMi5SDQNL+Cfpc"
+            },
+            {
+              "ref": "node:19nO1hqGNNxLG5iXpNxoDu"
+            },
+            {
+              "ref": "node:4bUa0ncG9Jaqf84DEo/IiX"
+            },
+            {
+              "ref": "node:ebsEg1rwtOTZa2da/d3y3Z"
+            },
+            {
+              "ref": "node:7aEkDiCVdDa4bA+KrKeH4h"
+            },
+            {
+              "ref": "node:88Vus+PGFBTqpCzpDnbRKh"
+            },
+            {
+              "ref": "node:9cKXvjqvtNIozZovLabxSM"
+            },
+            {
+              "ref": "node:24B7LQwPtCCqzn7TyAHUb6"
+            },
+            {
+              "ref": "node:76SHkrpW9P6YHNZDkcPGXo"
+            },
+            {
+              "ref": "node:2174R7tVlDE6/enzOF+Y8Z"
+            },
+            {
+              "ref": "node:ccnQaCZDtO/KwdPYDoqDnn"
+            },
+            {
+              "ref": "node:3a/JQ0gJ1LXIxauiBuua1x"
+            },
+            {
+              "ref": "node:00L7I3pZZOlq5hxtyWenWs"
+            },
+            {
+              "ref": "node:beH6LpsxFDEroa7Fk83jYo"
+            },
+            {
+              "ref": "node:5dUCFf639AuLQGIB2z1vqw"
+            },
+            {
+              "ref": "node:11Ik3fWwFIKLPp7Vxehqn8"
+            },
+            {
+              "ref": "node:efF1qZj9FKJKpgVaxuKlRU"
+            },
+            {
+              "ref": "node:f6I1M+/QpI6qEW/uwjj3Vp"
+            },
+            {
+              "ref": "node:355d0jC2REpYxsMLi3UJPB"
+            },
+            {
+              "ref": "node:461z8me/FK96ltnIa8Pnw1"
+            },
+            {
+              "ref": "node:ecoIUmL9tK3JvnrzLMZmWh"
+            },
+            {
+              "ref": "node:92tRLyrQJHjaA3zbpa83iY"
+            },
+            {
+              "ref": "node:98Zh/J3+JDwKxeBr+Hfhc3"
+            },
+            {
+              "ref": "node:a9Hot3+YxEeK3g8oluM/fj"
+            },
+            {
+              "ref": "node:cbA6qBi6lC+IpdzKAkYfNY"
+            },
+            {
+              "ref": "node:4eAfbe4jNPtZVwLZq3ATiy"
+            },
+            {
+              "ref": "node:57IAWK6rZGwLw5t0nvb/d2"
+            },
+            {
+              "ref": "node:67MMqgUIZPAbYRJXRx2GtY"
+            },
+            {
+              "ref": "node:53iqiMUnZE7pBCwFf0XLWw"
+            },
+            {
+              "ref": "node:51PouGOIlB/qKUt6NIoTSe"
+            },
+            {
+              "ref": "node:98Iw/JvxlLwZVAkc1JCpJL"
+            },
+            {
+              "ref": "node:c3jvC9HL5Me57SHC4mVxlA"
+            },
+            {
+              "ref": "node:3cO0Zgp+JKE7qVcKRTjwAm"
+            },
+            {
+              "ref": "node:51fKlD7i9AmoeucStxXW1Z"
+            },
+            {
+              "ref": "node:678CcRzARFTreTAuImDgzt"
+            },
+            {
+              "ref": "node:597AQNVwFH84yEOPoH/+P2"
+            },
+            {
+              "ref": "node:ecuhrIrZFHN6udlLK7CSzk"
+            },
+            {
+              "ref": "node:e5he0+frtP2q6Mdqs4oLkq"
+            },
+            {
+              "ref": "node:cc4c+1pa5L5bVJ8lg67wRB"
+            },
+            {
+              "ref": "node:12cV6FxchMV5rkukq4R9ZJ"
+            },
+            {
+              "ref": "node:3aqa8iRl5LkaChFK0+WSbO"
+            },
+            {
+              "ref": "node:34ANOrdNxE9ql//qyhnEG+"
+            },
+            {
+              "ref": "node:84AhEZsipALLhgg/x/CNdt"
+            },
+            {
+              "ref": "node:ccq8+XJHNEm6gMeOTOPRN0"
+            },
+            {
+              "ref": "node:82CPm/n8NIv5a2kgPCLrTu"
+            },
+            {
+              "ref": "node:36DtgGicpK55EbED0dcAQW"
+            },
+            {
+              "ref": "node:28zsUQIT9PrKZdhaBckSMD"
+            },
+            {
+              "ref": "node:daHYK+1oZGs4IGWKHVYkOn"
+            },
+            {
+              "ref": "node:c8dQIUuxdAGrC+0NVZCPt4"
+            },
+            {
+              "ref": "node:bd4R2awz9MCItCVkjf868o"
+            },
+            {
+              "ref": "node:0bRX4JcEJIOLirE1fScYCw"
+            },
+            {
+              "ref": "node:63+yKNjSBNq4mIxgMwDaP8"
+            },
+            {
+              "ref": "node:13qwhoML9DBrAemTf0x6gl"
+            },
+            {
+              "ref": "node:77se+848lC0rgUi5I3vLjN"
+            },
+            {
+              "ref": "node:73233Q2NFLN4tLklQ18CfZ"
+            },
+            {
+              "ref": "node:e1SxPDoMNPP5fYnZTD9yZS"
+            },
+            {
+              "ref": "node:3aJbzDHpZD2bC+gzARnM4G"
+            },
+            {
+              "ref": "node:cbIotaPBlJHp+MAphs8dn8"
+            },
+            {
+              "ref": "node:80eHf0tjJIS44/q5JozCbP"
+            },
+            {
+              "ref": "node:98fa/wH81LfJG1UF76UrlX"
+            },
+            {
+              "ref": "node:44vA+QZ4xMTo/jbFoaq0jZ"
+            },
+            {
+              "ref": "node:91MLn63+BBxoW6Gi31sVJD"
+            },
+            {
+              "ref": "node:82R4wHq69Lz6BHR4dmzFXV"
+            },
+            {
+              "ref": "node:83eY/2EttNwY2Xe0L6tkff"
+            },
+            {
+              "ref": "node:4eFzOHETNDs52KqV5sNSM6"
+            },
+            {
+              "ref": "node:38iGkrqk5KJ483AIsQ8Pf9"
+            },
+            {
+              "ref": "node:44uyqtw9xJLrjnufCxidNu"
+            },
+            {
+              "ref": "node:8cmp/RCtRPiqXFlFHJasK1"
+            },
+            {
+              "ref": "node:76cXu55xZIOJxemo7Xk/iT"
+            },
+            {
+              "ref": "node:47faX+NQBAZrD/d1wqgTJI"
+            },
+            {
+              "ref": "node:82lJxrsDBGCKGIlfw88ccG"
+            },
+            {
+              "ref": "node:54WC+sX/tGVIoV3XEBabGj"
+            },
+            {
+              "ref": "node:03kA0cyx5M0b/588cSsE9q"
+            },
+            {
+              "ref": "node:4eOpZUvoNLi5nU6L0ZEbQg"
+            },
+            {
+              "ref": "node:4aqumN+JtE64LyLfKgW6CV"
+            },
+            {
+              "ref": "node:4eyasOa9JFyafAWgnKpV5Z"
+            },
+            {
+              "ref": "node:d3WYY4ujlJ+anysO6ErtwN"
+            },
+            {
+              "ref": "node:d5LPetniNJgKHO1iKLtk0H"
+            },
+            {
+              "ref": "node:57EFuXGsxLQqK/nW25L3xG"
+            },
+            {
+              "ref": "node:522T1VxWZIAb42dHEl2MXF"
+            },
+            {
+              "ref": "node:f9bfZt23xE0YKShFgpZFCN"
+            },
+            {
+              "ref": "node:21Htur8ZZGy4BuT9viOiA/"
+            },
+            {
+              "ref": "node:e2qWXkI4NNfIqVWvZcCfyn"
+            },
+            {
+              "ref": "node:0fZZYGjNpPHptGU9Vok6sp"
+            },
+            {
+              "ref": "node:37TAbjS31DW4Aqm/JNiwni"
+            },
+            {
+              "ref": "node:67ShFIPlFHJJpmSVSMpgDy"
+            },
+            {
+              "ref": "node:79tBbGTKlJU6urQb2lh0dD"
+            },
+            {
+              "ref": "node:52c64RJwhHk5qv8/WhMgYS"
+            },
+            {
+              "ref": "node:c9SPaLKPdG/LOM907OMU/Y"
+            },
+            {
+              "ref": "node:5b6IiELjFPyalqNv8LM6TN"
+            },
+            {
+              "ref": "node:99HcxLLnpBDIqP8tJ3RiON"
+            },
+            {
+              "ref": "node:9cj8vX46ZGoImBacK1/Vt3"
+            },
+            {
+              "ref": "node:7b6cXPUkpLFolJq0lHrQJN"
+            },
+            {
+              "ref": "node:540rcOoqFN+bzZPLY5Mje/"
+            },
+            {
+              "ref": "node:34+lCE8U1HxKDnmJ9cnr+2"
+            },
+            {
+              "ref": "node:52c3e1ERRJ9oXenKhoqCNr"
+            },
+            {
+              "ref": "node:c2g0tQEbZI67+F9jHMb1M7"
+            },
+            {
+              "ref": "node:25S+8UtN1D7YJ+96WHPmHh"
+            },
+            {
+              "ref": "node:424jUwvL9MD59QHkUhsLEm"
+            },
+            {
+              "ref": "node:5clCQtmpBDqbdn+WulQz6/"
+            },
+            {
+              "ref": "node:5dMCOE7TJBLYUNusHFmj9Y"
+            },
+            {
+              "ref": "node:4bTnCjsjRNdIdsAkFqudhq"
+            },
+            {
+              "ref": "node:fal0yvQYBCNq3cBWdswB9m"
+            },
+            {
+              "ref": "node:15wmpEcy1LN6ZH52rZvEb+"
+            },
+            {
+              "ref": "node:81KxCBi3FPw5DFHWrYJTt+"
+            },
+            {
+              "ref": "node:45uAfMGwtFBaaZ59L6x+y2"
+            },
+            {
+              "ref": "node:b9pajvObZJK439ZxZ45R+2"
+            },
+            {
+              "ref": "node:e4JpDey0tBi6Zo9jI0flEJ"
+            },
+            {
+              "ref": "node:df9UUB8yVOeZS+Icbbx5LG"
+            },
+            {
+              "ref": "node:67i3kgL21NsqjPEMf0erzi"
+            },
+            {
+              "ref": "node:00QAQn9PpDL7gDKdsijdMb"
+            },
+            {
+              "ref": "node:01bHBzu+FEerZdmMJ5TbM4"
+            },
+            {
+              "ref": "node:41nYvtY4NEIqqCUjmAr16w"
+            },
+            {
+              "ref": "node:2eSyGYG8FFU6o2UegqZvQ5"
+            },
+            {
+              "ref": "node:21pbyczDRCNaKmMvkCYdZd"
+            },
+            {
+              "ref": "node:0b49VZPY5Eu4+y5Jvzoe/N"
+            },
+            {
+              "ref": "node:b8MAo/x4xLDIwOCecPJeyY"
+            },
+            {
+              "ref": "node:641HvJ+/NAupYIybuHHQaO"
+            },
+            {
+              "ref": "node:90n2Iez21LLrsU5YF5URVq"
+            },
+            {
+              "ref": "node:41GkuHy7FOd43f2fHjbImg"
+            },
+            {
+              "ref": "node:8epTsOUIdM9oLWA6pZy9YQ"
+            },
+            {
+              "ref": "node:2bxnEL0RtDVrC6m2h3+5i/"
+            },
+            {
+              "ref": "node:dfyISTLStO772cxm6sxzsB"
+            },
+            {
+              "ref": "node:2b4nhFGilLSJooqUEm6Qge"
+            },
+            {
+              "ref": "node:42Axdyh/RCLao2CKry9/Ss"
+            },
+            {
+              "ref": "node:2dHciTBjxIoYEvFLmsinSt"
+            },
+            {
+              "ref": "node:06ngVXHRBFUbg+K7I5E5o6"
+            },
+            {
+              "ref": "node:02s7TOBBNMc7OLDwo356xK"
+            },
+            {
+              "ref": "node:4cU81lBdZM/75cSWHr7rcE"
+            },
+            {
+              "ref": "node:b0KNvk4oNB8aVlTs0SytMb"
+            },
+            {
+              "ref": "node:44MdITNn5Ga7V6fWKNybp4"
+            },
+            {
+              "ref": "node:5dnyFPlXNIspxfPYQxMjTj"
+            },
+            {
+              "ref": "node:32ALfy9EBHUa9JkDzRnNgx"
+            },
+            {
+              "ref": "node:46AYzPX6NA6I9TNA/QSplQ"
+            },
+            {
+              "ref": "node:d0XsUcyWFKyLhaEH0ZhYWw"
+            },
+            {
+              "ref": "node:68jyBGIw1DpoI20UwhqjZZ"
+            },
+            {
+              "ref": "node:camme4sfNGZ72hi/SVuEtY"
+            },
+            {
+              "ref": "node:6c7hxuIjtHhpdXR/dcotL5"
+            },
+            {
+              "ref": "node:4dofm86CRLg5q6BUIkROjv"
+            },
+            {
+              "ref": "node:ddeofKzbdNfbmmjVd+zDbw"
+            },
+            {
+              "ref": "node:36ADjyYZ9ErqUDkYxv4tw6"
+            },
+            {
+              "ref": "node:605rvZ6OFJc4M/iZJ7jAa3"
+            },
+            {
+              "ref": "node:aeNd8LYCxDrau9GdoWK5Vy"
+            },
+            {
+              "ref": "node:5ea6uFOX5GTJr2gljsh+NC"
+            },
+            {
+              "ref": "node:c1D6AoZqtMh5WaK3KT4cOE"
+            },
+            {
+              "ref": "node:339HoOyYBLgZLg8LwtLGcb"
+            },
+            {
+              "ref": "node:d30yuAl2FHWrLS7wn/9kie"
+            },
+            {
+              "ref": "node:52XSQGoX1M2IebThdj58RW"
+            },
+            {
+              "ref": "node:e3/ChpqIVFXL2kAjphcDPQ"
+            },
+            {
+              "ref": "node:1bokV08X1Lu5y3DapBCyZ+"
+            },
+            {
+              "ref": "node:87aq1PXxNFLbDvoCe68rSH"
+            },
+            {
+              "ref": "node:bayX2MK71P8LPAaD7Htd8B"
+            },
+            {
+              "ref": "node:acZaDdVwBDbYp70asKb0jU"
+            },
+            {
+              "ref": "node:4bOupZPvJC6Y832wPMstBJ"
+            },
+            {
+              "ref": "node:35ajcld0BJ+aq2LpOgY5z1"
+            },
+            {
+              "ref": "node:fawAkgEPNLzKKu8vnm5EdX"
+            },
+            {
+              "ref": "node:31GEYfhadEs5NH5v2BpduF"
+            },
+            {
+              "ref": "node:47+s+MsoFHgojfW3s3uaJl"
+            },
+            {
+              "ref": "node:b6ZKwWEpVIFIuSSvJHEB9w"
+            },
+            {
+              "ref": "node:e8oYRLTzNLLJxqz1x2fkot"
+            },
+            {
+              "ref": "node:20plYDB4dD9YZg8p2f0dkG"
+            },
+            {
+              "ref": "node:2bP9DgM4FEx5iN2J2Y++Qo"
+            },
+            {
+              "ref": "node:0fsfYtAGNIpqcadChPWxJL"
+            },
+            {
+              "ref": "node:9bXVq8j5VFkYtcCRAvxjK0"
+            },
+            {
+              "ref": "node:da6iXSxkpBTaXe1PfHCKMQ"
+            },
+            {
+              "ref": "node:dcUfQoqOpKAYaIsGTCcd1/"
+            },
+            {
+              "ref": "node:22CTJ5kzpJDaesBTuVzo0g"
+            },
+            {
+              "ref": "node:2f23J0i4BCXaq1NDMAeBnC"
+            },
+            {
+              "ref": "node:7cJi0zW+ZHB5+azDUSFNmX"
+            },
+            {
+              "ref": "node:dbLIigy1pAJoon06f8f8ps"
+            },
+            {
+              "ref": "node:84CDhpgLxHnaqZQx+srDIm"
+            },
+            {
+              "ref": "node:56ov7NR5BKN59CeoEWJ69g"
+            },
+            {
+              "ref": "node:2ePt+OT3RAb5TQKEc4Rj5x"
+            },
+            {
+              "ref": "node:a5+88v+w1N07Inf7rUHMEO"
+            },
+            {
+              "ref": "node:0eKTJmKaFISpbN0urNDsrJ"
+            },
+            {
+              "ref": "node:c07W+t4rVLu4RW2Q3NGwPS"
+            },
+            {
+              "ref": "node:1eNrcGzQ9J1qOs1e206NfL"
+            },
+            {
+              "ref": "node:c8Eg2GOzVC6Kvi9a9xwgKa"
+            },
+            {
+              "ref": "node:74vKGad5dNpJ9tqxmIojda"
+            },
+            {
+              "ref": "node:d1QBmD3VBHNJAJMgaZ6Tin"
+            },
+            {
+              "ref": "node:2arlcXrktMMbRRL7pnqnYt"
+            },
+            {
+              "ref": "node:0469hyfFpHPKRhi7RnpE/Z"
+            },
+            {
+              "ref": "node:c1d6g//6lNu6PBXcts3KHm"
+            },
+            {
+              "ref": "node:083nbNIqxNBZDzCrjRXus1"
+            },
+            {
+              "ref": "node:29Y+bhNINDlbLCbfM0Sc5R"
+            },
+            {
+              "ref": "node:beSyf1LE1DVYYxFA7ACMzh"
+            },
+            {
+              "ref": "node:28k/QyWZZJ268i57mBdXCl"
+            },
+            {
+              "ref": "node:55AKlCw09HCq83dyvel2cT"
+            },
+            {
+              "ref": "node:f2GGJKHGRLZrJksmXTTv0/"
+            },
+            {
+              "ref": "node:11A02sJDNGn6MppuWy9WYX"
+            },
+            {
+              "ref": "node:f9LYIjQNBO15HUj6oayip6"
+            },
+            {
+              "ref": "node:47cm4cj71GKKNOio7asDOv"
+            },
+            {
+              "ref": "node:65IzgcK8VK1Lvj7RY3kGUB"
+            },
+            {
+              "ref": "node:41fJAiypVAoq6PbI5rj1rl"
+            },
+            {
+              "ref": "node:63iwWmey5KmY/OxqoJVDZS"
+            },
+            {
+              "ref": "node:afBB5hBaFIl677VWQAjU5q"
+            },
+            {
+              "ref": "node:b24LiXZiJGI5nNRy0CY7FN"
+            },
+            {
+              "ref": "node:56098K7LVH775Gp48jG70x"
+            },
+            {
+              "ref": "node:73TgcpZRhNU4GW89+YSXFp"
+            },
+            {
+              "ref": "node:91K/QC1dBFxKfm8GTZ3lHU"
+            },
+            {
+              "ref": "node:fbBDz7B9FHs5H5TE+2zSRn"
+            },
+            {
+              "ref": "node:f0hHF/yzxBTr5wOPaopWKB"
+            },
+            {
+              "ref": "node:44cNJ+dOFJfKDm3QIT5xVi"
+            },
+            {
+              "ref": "node:dffbBiWwFDqrm+NMhrBTNs"
+            },
+            {
+              "ref": "node:52ZydCLn9CM4GDlFNxuX3H"
+            },
+            {
+              "ref": "node:ee15fPeB1Nwa4i+Hkxf4B/"
+            },
+            {
+              "ref": "node:ae4T91afRCGIg9H2SssH8O"
+            },
+            {
+              "ref": "node:4f2FwXx3JA5a+Aqomx5NCa"
+            },
+            {
+              "ref": "node:9c3g7f1ktLFY2jjdO0bDxF"
+            },
+            {
+              "ref": "node:b4jHT9ZnpDypGs7Ke3C+kF"
+            },
+            {
+              "ref": "node:e4rKwUYKxLLK28mpFUb800"
+            },
+            {
+              "ref": "node:ea3q8j2ZZAu6IcEv5euT47"
+            },
+            {
+              "ref": "node:dbfjyVl/hFwbykzWkuWdFq"
+            },
+            {
+              "ref": "node:aahIsxL0xG4admVMTztv0c"
+            },
+            {
+              "ref": "node:c1VAoEZJNNHYbshxWicLqg"
+            },
+            {
+              "ref": "node:308Zwx+i5P15amtwqlCPqd"
+            },
+            {
+              "ref": "node:9dHAjstYZAc54+TZVwqjyD"
+            },
+            {
+              "ref": "node:baapG83dBPcayhQ5MiJ8Lb"
+            },
+            {
+              "ref": "node:34HgXNcCJCl6JNJxW9ANky"
+            },
+            {
+              "ref": "node:86taj5nQ1BbpbSYCdtdbb9"
+            },
+            {
+              "ref": "node:7b8ntM9k9J5J3CaWJK1pZA"
+            },
+            {
+              "ref": "node:aeq9Op9mBGPoW5RjfAJhzI"
+            },
+            {
+              "ref": "node:45o6nQ15VBArkLkfLpmP7H"
+            },
+            {
+              "ref": "node:37JUNhHz9NspExJezGaet/"
+            },
+            {
+              "ref": "node:16SgNpD3BJZYGua8STZDZb"
+            },
+            {
+              "ref": "node:5dkiLa8HFCxK+uKmg3qFbu"
+            },
+            {
+              "ref": "node:520JzimP9CcIS5HiZ7SVD4"
+            },
+            {
+              "ref": "node:39BLsR9gRIWoOUJZA/J5ix"
+            },
+            {
+              "ref": "node:9dgMPc/LpFII5sExQ7vH2C"
+            },
+            {
+              "ref": "node:a4a0XXcn1HQ5okJ0E6cA61"
+            },
+            {
+              "ref": "node:c9HDiVIAlC341biB+giQgu"
+            },
+            {
+              "ref": "node:3adWYsI9JOoogoRQuWMqP0"
+            },
+            {
+              "ref": "node:cax+MIzDtENKT1xHiUKurY"
+            },
+            {
+              "ref": "node:07/zW4McNJlbkconH2+VW+"
+            },
+            {
+              "ref": "node:054z9zCU5AMKsSbDdNiYNX"
+            },
+            {
+              "ref": "node:31/j5pzI5JFIZRd40D4Am1"
+            },
+            {
+              "ref": "node:c49fMbRHxKfp0ZBTXUi7eF"
+            },
+            {
+              "ref": "node:27Cba8DhRMmree0cZrYtk1"
+            },
+            {
+              "ref": "node:34i+ZGbUhDjq9VUFRGn0t5"
+            },
+            {
+              "ref": "node:96CDRhvSZP9ouj7tE/3onl"
+            },
+            {
+              "ref": "node:62V4FOwwdLIKprxBm5psT6"
+            },
+            {
+              "ref": "node:e3Ya4JJ1xC5rW/nig/EBcF"
+            },
+            {
+              "ref": "node:7aHTRUzuxKB4ow2iB1hoWe"
+            },
+            {
+              "ref": "node:18r4V9NSdGuK8qKbqJaoN/"
+            },
+            {
+              "ref": "node:f7WEzvfr5K5qV8rLob3pOY"
+            },
+            {
+              "ref": "node:34JfyywxJLWpAnGXL7qahR"
+            },
+            {
+              "ref": "node:54YTvh/SlIr4Z5Xl6uBa78"
+            },
+            {
+              "ref": "node:f0zJWXsMFJjJr+UCOiYdH1"
+            },
+            {
+              "ref": "node:cdXkk9Kn5JUIkdBkuPkONQ"
+            },
+            {
+              "ref": "node:15Gcoh/4BCcqhWIsLJY6/9"
+            }
+          ],
+          "after": [
+            {
+              "ref": "node:12NPR1WmtGGYVRS3GH40mb"
+            },
+            {
+              "ref": "node:f7Bq1PgpFDPo/RDEaQXz7R"
+            },
+            {
+              "ref": "node:ecyotm5RpMZ5AgrHh5IWWX"
+            },
+            {
+              "ref": "node:05QSh241hJqbErCk9TK2dK"
+            },
+            {
+              "ref": "node:d7ZzzzkL9C2I/JvWS8FYD8"
+            },
+            {
+              "ref": "node:57nQAe+7ZNYYojbphdkrcJ"
+            },
+            {
+              "ref": "node:3dUffzEXpBQLG1sqFk6I6V"
+            },
+            {
+              "ref": "node:89oNVapkZP6LaO5oEwlBGX"
+            },
+            {
+              "ref": "node:a2kQCVxUtLgZ98zzIFUlpD"
+            },
+            {
+              "ref": "node:12QF46n89KD5/sgFuer29E"
+            },
+            {
+              "ref": "node:0fk/FsPzNJ04FVn9dOF31O"
+            },
+            {
+              "ref": "node:bebaM2TgBPBJlGXQY1/vYu"
+            },
+            {
+              "ref": "node:71FncL035HL7YCY24xmRJH"
+            },
+            {
+              "ref": "node:37E0WbqjdD1YgUhL0vYWgj"
+            },
+            {
+              "ref": "node:bf+8HYFlhLQJ/3f7VoX5RT"
+            },
+            {
+              "ref": "node:83SzbFAy1KjLebxMyUufqb"
+            },
+            {
+              "ref": "node:f9kGDkMMpAOLcIkotlThiv"
+            },
+            {
+              "ref": "node:eefaXWb6dEX7K/sAm4Nsh9"
+            },
+            {
+              "ref": "node:b5QFMMhQpHO4bA7SfNVXDk"
+            },
+            {
+              "ref": "node:ad0Dd2JL9EZrCIBZjg5uRK"
+            },
+            {
+              "ref": "node:93gihHoJROCoRU6NZ4KJfJ"
+            },
+            {
+              "ref": "node:47gO6v93hNqbmqognbNe0J"
+            },
+            {
+              "ref": "node:92TYtW8IZJeLz2VsQ3Zinp"
+            },
+            {
+              "ref": "node:dbN8qCdwtEgL+9wLRd8Mi+"
+            },
+            {
+              "ref": "node:f5+qez8JtJuIF+GUXxRZs1"
+            },
+            {
+              "ref": "node:a6UUBuF9lN64kZBtCb40Lb"
+            },
+            {
+              "ref": "node:7ejaHiYf9FOpdTRccrRBiF"
+            },
+            {
+              "ref": "node:00fkwMQaFIwJikLUAyzGGH"
+            },
+            {
+              "ref": "node:0ejluqVX1PVorYaWk6kA6f"
+            },
+            {
+              "ref": "node:7f/KoQOwtJCaxR9SxVEVjf"
+            },
+            {
+              "ref": "node:61vbtrs25FOozQgfna4sf1"
+            },
+            {
+              "ref": "node:42aIQMaVRICK9VBAPLsFvH"
+            },
+            {
+              "ref": "node:e1rBc6U89B8YAmdXkAIclc"
+            },
+            {
+              "ref": "node:1064vssNJPwIUiY1Mk1qrC"
+            },
+            {
+              "ref": "node:65wTSh5XJD44ynwb2uqVh6"
+            },
+            {
+              "ref": "node:d4XzmYLulG0boX9ZWUs1PW"
+            },
+            {
+              "ref": "node:3dC6Rpw4ZNS6BSGJF57TbS"
+            },
+            {
+              "ref": "node:353cOyLMxGHr5sZmuB33Ar"
+            },
+            {
+              "ref": "node:8cw9q+yo5FWp3xhqUSRmK0"
+            },
+            {
+              "ref": "node:75P4bq1klJkJ9x+3ojDgdh"
+            },
+            {
+              "ref": "node:e00Otk1CZP6ZcPWmnzAj1M"
+            },
+            {
+              "ref": "node:adFkL6fddGXIi/v5qxIVWb"
+            },
+            {
+              "ref": "node:03Xzg2xVxBbZKUsN+1AVF1"
+            },
+            {
+              "ref": "node:f7ycAoWq5IRZIyrE8+2DWm"
+            },
+            {
+              "ref": "node:c0SKqU61tBH56O4LW8SNDE"
+            },
+            {
+              "ref": "node:92d7CzidRI74pUNucG7Ebw"
+            },
+            {
+              "ref": "node:26J9Ks6YFE1of4xHzeyie2"
+            },
+            {
+              "ref": "node:67exps3B9BsKGWRQ1u6p0X"
+            },
+            {
+              "ref": "node:b0hkWpnzdI0654ih1NaW7N"
+            },
+            {
+              "ref": "node:43h2gro3JMg4UnJsNdpNuc"
+            },
+            {
+              "ref": "node:b9kz41C+NAa4P2jcQhQ8CK"
+            },
+            {
+              "ref": "node:14Cxv+KCNCmo1nBV4fR+LY"
+            },
+            {
+              "ref": "node:92BTDBViJFLYRGgxjnI+19"
+            },
+            {
+              "ref": "node:8aKOnSPmVANqAWi3bbXBOm"
+            },
+            {
+              "ref": "node:f0dBLLlrBJ4b6dE1iI0a9G"
+            },
+            {
+              "ref": "node:bc8OTQkVpNwr43k+nYdY7Z"
+            },
+            {
+              "ref": "node:668YVL/ApOJIMSsHpBwk6l"
+            },
+            {
+              "ref": "node:4eOPiCIHZP37bIUPFui4YK"
+            },
+            {
+              "ref": "node:ccJhONOz1KZ7YZMPbPQ/7k"
+            },
+            {
+              "ref": "node:38hMC0QvNMe67LM0ZxQPot"
+            },
+            {
+              "ref": "node:d97tj8ia1LEbCvlzzBTBcv"
+            },
+            {
+              "ref": "node:d41nuhDD5HRbzremenmIJz"
+            },
+            {
+              "ref": "node:5e/jhut9pEuZjVPm2W0gqb"
+            },
+            {
+              "ref": "node:1cmf/SI9BFj5Z1Vaj9z8Z3"
+            },
+            {
+              "ref": "node:70QE0wOtBHEpmEmnmAvV+0"
+            },
+            {
+              "ref": "node:6fSuSFZBJIRpeKL3oCntUq"
+            },
+            {
+              "ref": "node:f0LgmaqYFDYJnzOqK6EfQE"
+            },
+            {
+              "ref": "node:b1YAbk4cVDZ4Aqw8o2vVtP"
+            },
+            {
+              "ref": "node:33cwuTODlESqKRlmOWJMo0"
+            },
+            {
+              "ref": "node:49186Iwk5AJ73gAdVopTGC"
+            },
+            {
+              "ref": "node:613Uo2sNVN26+rsI6GoLyS"
+            },
+            {
+              "ref": "node:0f84logqhEOId44BKGsCNA"
+            },
+            {
+              "ref": "node:74MPoa31xIZbIu5Fkym7eY"
+            },
+            {
+              "ref": "node:64f6JtRTpIGK1LD4TJZdqs"
+            },
+            {
+              "ref": "node:deDkrxPIZKebKMfBpENCMl"
+            },
+            {
+              "ref": "node:97GxQeEDVEHa/dtU7h0ldH"
+            },
+            {
+              "ref": "node:abjESorWBHO7q56DXZUi90"
+            },
+            {
+              "ref": "node:8830kkk1NB+qnkVHvTpkXH"
+            },
+            {
+              "ref": "node:61aFXW9K1CurDGHvWc1x42"
+            },
+            {
+              "ref": "node:12cZLtxGZH2bTzbS65TPz6"
+            },
+            {
+              "ref": "node:8az3EqikhKZ4pUTNjnbqP/"
+            },
+            {
+              "ref": "node:409zGQHVdJW566HhVi0+Sb"
+            },
+            {
+              "ref": "node:b0W73V0K9KyZyiTgm5RWDn"
+            },
+            {
+              "ref": "node:47xNyyN8tBjq1lzZzEw2Ck"
+            },
+            {
+              "ref": "node:bfvQFLF7pBrYipERzW5I7a"
+            },
+            {
+              "ref": "node:8bfFwqM5dBKo0Sw1tvF1Oa"
+            },
+            {
+              "ref": "node:c4ScCDrQRIeIH5D9Zon5yF"
+            },
+            {
+              "ref": "node:1dw02q7hZMe6Z6D9PFcVkH"
+            },
+            {
+              "ref": "node:55VnauZN9A57YiwkdigQib"
+            },
+            {
+              "ref": "node:1fvhyZ+s1Mc7rB2X7KJCAc"
+            },
+            {
+              "ref": "node:bcLDZOtO5DxZBeX/JnUVJ+"
+            },
+            {
+              "ref": "node:11IwixKP9CK5sQc9mYGdUl"
+            },
+            {
+              "ref": "node:76M1orqatJyamAiwS+rgZG"
+            },
+            {
+              "ref": "node:b2HmqraYpGV4guEeDlHHKM"
+            },
+            {
+              "ref": "node:caXnVtFjxNqa8BrXX7/4oD"
+            },
+            {
+              "ref": "node:855arg4U1Dd5475H7VFzYS"
+            },
+            {
+              "ref": "node:e9E8mlOYRKfrdb37jpdydo"
+            },
+            {
+              "ref": "node:22RCye8zlO+rutEp/Y2pIl"
+            },
+            {
+              "ref": "node:desNlxJalHiLbf0MEWBDxC"
+            },
+            {
+              "ref": "node:380g7oYDVNsqtYxo1mk4CH"
+            },
+            {
+              "ref": "node:d8wxp9CmxBqod2MGMyGPVM"
+            },
+            {
+              "ref": "node:6cp8HAMYdLrahgPMkNvc/a"
+            },
+            {
+              "ref": "node:b6rVRDYyZM+44vWOLT4OnJ"
+            },
+            {
+              "ref": "node:0e09jaDmFFErziFTMKbFq1"
+            },
+            {
+              "ref": "node:6f1QrNqWJKEoYpuQyVIuWf"
+            },
+            {
+              "ref": "node:01z/LPXxlON678RQ9vM4pM"
+            },
+            {
+              "ref": "node:09BmXaYZBMxqfkUbfub8hz"
+            },
+            {
+              "ref": "node:a3PnV/25VOy4UgiRhBS0XS"
+            },
+            {
+              "ref": "node:255uow1ohPQIPy5MltgYEa"
+            },
+            {
+              "ref": "node:86oatRgQtCKoVObDbOFMUc"
+            },
+            {
+              "ref": "node:7dZzVEau5GILy9k9M9Ldsl"
+            },
+            {
+              "ref": "node:25M8W8tCJI17HMZCl1EVds"
+            },
+            {
+              "ref": "node:e0ghZ40p1GYJWjWN+0tJFF"
+            },
+            {
+              "ref": "node:87UfXKDDtFH72uOE3AX8A3"
+            },
+            {
+              "ref": "node:47hkbvED9Pz5KmMN53VMZ7"
+            },
+            {
+              "ref": "node:1cYmeuculHZ6xV/zLJaRbj"
+            },
+            {
+              "ref": "node:9dC9hezEJHlLLNh//GebMs"
+            },
+            {
+              "ref": "node:1d1PpBLG5NHrypBpoufmW8"
+            },
+            {
+              "ref": "node:0dl+NHHc5IP6lhaDlFnv0x"
+            },
+            {
+              "ref": "node:0dRWjBgSRBKbI3+i1NIhk3"
+            },
+            {
+              "ref": "node:e8Iiovz7FMurk2XMPymr+P"
+            },
+            {
+              "ref": "node:1bVDYAHN5MGrE0ukrnERxt"
+            },
+            {
+              "ref": "node:faxy8HOWxDrqteEgbU+LH2"
+            },
+            {
+              "ref": "node:a4uCmHKFNMoLkSKhoYZ8zM"
+            },
+            {
+              "ref": "node:321JilVkdPzoPFA9yifILJ"
+            },
+            {
+              "ref": "node:bbGmEEqmxDJ4lVdPOkjUUy"
+            },
+            {
+              "ref": "node:fc/y0XYIVHfrzASlSGhaWy"
+            },
+            {
+              "ref": "node:fc+BF2U5lPALz+6TNH/SnM"
+            },
+            {
+              "ref": "node:cbBkloN91L36zSJBkPn0qX"
+            },
+            {
+              "ref": "node:39q6xBI9JFRKEZrs+ayGIQ"
+            },
+            {
+              "ref": "node:7bPcwImDBGzrF1OIh0JE/J"
+            },
+            {
+              "ref": "node:97exQw93FF16VL/pReAiph"
+            },
+            {
+              "ref": "node:b9Cw7o4A5NHoloLAW3LepQ"
+            },
+            {
+              "ref": "node:55hVnQ38hJM7skOLL45eLa"
+            },
+            {
+              "ref": "node:5cLB6OpRdCP4rIRcTn2ki4"
+            },
+            {
+              "ref": "node:78wuPkKPBJo7QiXhG6Cr53"
+            },
+            {
+              "ref": "node:1dO0xvjmpNsK/p0tbFgJ4/"
+            },
+            {
+              "ref": "node:0fl0mxKF5Gl5HnTzdwVYDi"
+            },
+            {
+              "ref": "node:47OSjWfTBEFrGTsEGVYdaU"
+            },
+            {
+              "ref": "node:ecy5zOVF9BRpJruYeOSc5U"
+            },
+            {
+              "ref": "node:aeOz1y0+NOTr7Op7nhcpwU"
+            },
+            {
+              "ref": "node:32/WQQztlELq8nVVMi+B5Y"
+            },
+            {
+              "ref": "node:2cNuqyc5tKcI58Z2vWfgx8"
+            },
+            {
+              "ref": "node:23vcLipz9OnJjpaz+vOt2I"
+            },
+            {
+              "ref": "node:31D+iKmx9E9aeD69SIN0EK"
+            },
+            {
+              "ref": "node:22T5AiZaZJJJJvHk2l9n0s"
+            },
+            {
+              "ref": "node:fbsFkCGctMEqVdfZd+gqJc"
+            },
+            {
+              "ref": "node:05rp/4+iREyohastoSY+Sd"
+            },
+            {
+              "ref": "node:f4TyQwyYNOupgsQG+wm2ou"
+            },
+            {
+              "ref": "node:d1CidrRAVLTY4QhMbMhv9A"
+            },
+            {
+              "ref": "node:01Mz9JOthKBIs6f6c/v31f"
+            },
+            {
+              "ref": "node:a1u59p4k9K0rh+EcNAHgi8"
+            },
+            {
+              "ref": "node:2aA0SCGztOZJHhuNEBY5cM"
+            },
+            {
+              "ref": "node:f8IAUOjiBJaaUPKfXjyf58"
+            },
+            {
+              "ref": "node:850VNpzxFG+odNDLzDkkiM"
+            },
+            {
+              "ref": "node:e2R2Q4TaxFb61klvZWaan7"
+            },
+            {
+              "ref": "node:15s3iv60hJ5pnOpqSMsyO+"
+            },
+            {
+              "ref": "node:a74mPxtsZDDrfLbqharchy"
+            },
+            {
+              "ref": "node:5fMd0FEXdP35lLt5Qb8FCm"
+            },
+            {
+              "ref": "node:29WRTFOZZDdqxV891lYMtQ"
+            },
+            {
+              "ref": "node:714WjLlA9MC5q9huQXucWk"
+            },
+            {
+              "ref": "node:38w1FnqtxBXqv+wDtaMfGH"
+            },
+            {
+              "ref": "node:84aL5npypOXoYzDT/xAq9k"
+            },
+            {
+              "ref": "node:0cy6HpjA5GwK/lGNuJP7XT"
+            },
+            {
+              "ref": "node:0dltuNgnBJ15BYU8ZrWU1n"
+            },
+            {
+              "ref": "node:c9mbZvQJRPW4S9nlHeuMbM"
+            },
+            {
+              "ref": "node:43XKIpVzpL3JtDwcpUZxGi"
+            },
+            {
+              "ref": "node:d3ZUka1SNDa5XGCttfkrm2"
+            },
+            {
+              "ref": "node:75d4ceBABIJ4hh4plzsrG+"
+            },
+            {
+              "ref": "node:c8+HAUFuVFap5q5AwRqBH2"
+            },
+            {
+              "ref": "node:8daZkttC5HzYqsAfvSffE5"
+            },
+            {
+              "ref": "node:fc6I3mG+1Ot6oKBI+z5eOg"
+            },
+            {
+              "ref": "node:b8oin6jchJRLfWu18KYLfy"
+            },
+            {
+              "ref": "node:77fQkn5k9GL5Vp7bNFRiyH"
+            },
+            {
+              "ref": "node:c5bd6vkM1AjrtB/qS0FFuR"
+            },
+            {
+              "ref": "node:7f8pKIisNJuYMd6pjkWQgw"
+            },
+            {
+              "ref": "node:1dsIpZ/SNL2rp90bACja28"
+            },
+            {
+              "ref": "node:5ep+KPgYVALK76rEcrAhz7"
+            },
+            {
+              "ref": "node:5eFH3Mu71FsbISHxlneG3F"
+            },
+            {
+              "ref": "node:b99FxvCQdJMIN9W9Zy2ao1"
+            },
+            {
+              "ref": "node:10HJ3hRsJMPJFlcthW9IMR"
+            },
+            {
+              "ref": "node:89MsLW4t5A+5nMh5LY9u0m"
+            },
+            {
+              "ref": "node:04MCE7TZ5Hc4tftAAZAP/x"
+            },
+            {
+              "ref": "node:68zyIaMaxCHYA8AZ1JmVmM"
+            },
+            {
+              "ref": "node:9cAd1rAOZI1LpoHEoJ/wL0"
+            },
+            {
+              "ref": "node:da4OUOIE1OpJ8DVb47/5Gd"
+            },
+            {
+              "ref": "node:dfi38352pP04f9jZsGeNq8"
+            },
+            {
+              "ref": "node:37LQ8UyE1B3bK0X2W6SgbH"
+            },
+            {
+              "ref": "node:daBFUdlnlOZLRh3HRi9cE8"
+            },
+            {
+              "ref": "node:8ePc7PsW5IqLFr4kajI96U"
+            },
+            {
+              "ref": "node:acoOS2/LRISLT5DaWYZIqi"
+            },
+            {
+              "ref": "node:9bVmrSM4NJKrIuwJv6Ay9X"
+            },
+            {
+              "ref": "node:b4Uoa+VNRD9KWLmLwmg2de"
+            },
+            {
+              "ref": "node:15Uoan31VK14uexRM0p8rB"
+            },
+            {
+              "ref": "node:a7O9ejKoxCrYTD+Veb9j1E"
+            },
+            {
+              "ref": "node:d2yunWQlRJnaYUucyJsVlU"
+            },
+            {
+              "ref": "node:d26aPRz45OtrtOSszcWzRw"
+            },
+            {
+              "ref": "node:bdaZbBbL5LC4flRtaCAway"
+            },
+            {
+              "ref": "node:dfP5EgdeBFhJEBPok2KRMI"
+            },
+            {
+              "ref": "node:9019WKi8tMzYI9JtFDTzyb"
+            },
+            {
+              "ref": "node:2fwweAOrRLwq/xPkgPcIEn"
+            },
+            {
+              "ref": "node:86objXOT9MkqHJBiNhmgXs"
+            },
+            {
+              "ref": "node:48Cm06+xZP/6Wl5rKXu5IO"
+            },
+            {
+              "ref": "node:a3iE6TJv9Cio/s/8uG4nhx"
+            },
+            {
+              "ref": "node:c2j3uoa3NFN7Xz0cNpck6a"
+            },
+            {
+              "ref": "node:e6tlu09XxJELz9Rp+a6KxK"
+            },
+            {
+              "ref": "node:062tYG3khDIYtU5lkkMrcE"
+            },
+            {
+              "ref": "node:ddL2oD1qFDWY8Lrv3Jh0K3"
+            },
+            {
+              "ref": "node:373jMzzDNFtYjwSYyFcSjd"
+            },
+            {
+              "ref": "node:04Z4CdYgxK+oHdz0JAfjEw"
+            },
+            {
+              "ref": "node:92Dnnj6nxCTbguNryitI3K"
+            },
+            {
+              "ref": "node:cfHiQnWdVNUYp7czioe1ke"
+            },
+            {
+              "ref": "node:31PXqhV3lEqqYyKjXsgnZ5"
+            },
+            {
+              "ref": "node:bbGFtRy/tGrK3UcO7Ll7MR"
+            },
+            {
+              "ref": "node:15Lt+gHNtAy6oy5ZCO/VX9"
+            },
+            {
+              "ref": "node:b4xH4q5rtJoaXm09dNZoLi"
+            },
+            {
+              "ref": "node:e5DegJ7CNPDpe0vlihgRZT"
+            },
+            {
+              "ref": "node:01th0jLAJEObIBS+wyfd/0"
+            },
+            {
+              "ref": "node:8cOgGAPzJD3I1fqB13TncY"
+            },
+            {
+              "ref": "node:21W11Ln8FEd5IErFVcEb1Q"
+            },
+            {
+              "ref": "node:c5q15kHmNIxZ2Df8S7zUpO"
+            },
+            {
+              "ref": "node:f5AOah8zdEdJTC2FWwB+HW"
+            },
+            {
+              "ref": "node:70A309j11LeJVz0yXy2U9/"
+            },
+            {
+              "ref": "node:a6jpyeOmlMaKWXaF15G1As"
+            },
+            {
+              "ref": "node:b3n+igutRDTLwzAIpRdcpe"
+            },
+            {
+              "ref": "node:45FwsHgBtCQ65bHB8CyHQT"
+            },
+            {
+              "ref": "node:edKLDTE1tMoJ3+NBGrcl/4"
+            },
+            {
+              "ref": "node:32VSnESwBBWYDs575uYO0q"
+            },
+            {
+              "ref": "node:52sWATNktGRpELul+l4rzo"
+            },
+            {
+              "ref": "node:57lPspYYhN4YSjJjwQu+3h"
+            },
+            {
+              "ref": "node:bdmeQ5uWRNt5QvbXL5tqn+"
+            },
+            {
+              "ref": "node:a9X2GBQC9Jray0odDC4ws7"
+            },
+            {
+              "ref": "node:e9wtbvwbFAeLY/GtuW3bHP"
+            },
+            {
+              "ref": "node:c9HuduYAROrLMeiYR4shi0"
+            },
+            {
+              "ref": "node:5cr9nxMgtATqZpXBqcbgbF"
+            },
+            {
+              "ref": "node:0eVnuglWNDRqhW1x5rXqFY"
+            },
+            {
+              "ref": "node:03MjsD9pJOa7eRsvgsRkCC"
+            },
+            {
+              "ref": "node:f8pzmHu+9L37YEoBEH6XrN"
+            },
+            {
+              "ref": "node:062Cp3s8xMRpBWoqy2MS7u"
+            },
+            {
+              "ref": "node:20MAX/pHxEJaWT4YVLXJEJ"
+            },
+            {
+              "ref": "node:d3GIm/UCtMi5SDQNL+Cfpc"
+            },
+            {
+              "ref": "node:19nO1hqGNNxLG5iXpNxoDu"
+            },
+            {
+              "ref": "node:4bUa0ncG9Jaqf84DEo/IiX"
+            },
+            {
+              "ref": "node:ebsEg1rwtOTZa2da/d3y3Z"
+            },
+            {
+              "ref": "node:7aEkDiCVdDa4bA+KrKeH4h"
+            },
+            {
+              "ref": "node:88Vus+PGFBTqpCzpDnbRKh"
+            },
+            {
+              "ref": "node:9cKXvjqvtNIozZovLabxSM"
+            },
+            {
+              "ref": "node:24B7LQwPtCCqzn7TyAHUb6"
+            },
+            {
+              "ref": "node:76SHkrpW9P6YHNZDkcPGXo"
+            },
+            {
+              "ref": "node:2174R7tVlDE6/enzOF+Y8Z"
+            },
+            {
+              "ref": "node:ccnQaCZDtO/KwdPYDoqDnn"
+            },
+            {
+              "ref": "node:3a/JQ0gJ1LXIxauiBuua1x"
+            },
+            {
+              "ref": "node:00L7I3pZZOlq5hxtyWenWs"
+            },
+            {
+              "ref": "node:beH6LpsxFDEroa7Fk83jYo"
+            },
+            {
+              "ref": "node:5dUCFf639AuLQGIB2z1vqw"
+            },
+            {
+              "ref": "node:11Ik3fWwFIKLPp7Vxehqn8"
+            },
+            {
+              "ref": "node:efF1qZj9FKJKpgVaxuKlRU"
+            },
+            {
+              "ref": "node:f6I1M+/QpI6qEW/uwjj3Vp"
+            },
+            {
+              "ref": "node:355d0jC2REpYxsMLi3UJPB"
+            },
+            {
+              "ref": "node:461z8me/FK96ltnIa8Pnw1"
+            },
+            {
+              "ref": "node:ecoIUmL9tK3JvnrzLMZmWh"
+            },
+            {
+              "ref": "node:92tRLyrQJHjaA3zbpa83iY"
+            },
+            {
+              "ref": "node:98Zh/J3+JDwKxeBr+Hfhc3"
+            },
+            {
+              "ref": "node:a9Hot3+YxEeK3g8oluM/fj"
+            },
+            {
+              "ref": "node:cbA6qBi6lC+IpdzKAkYfNY"
+            },
+            {
+              "ref": "node:4eAfbe4jNPtZVwLZq3ATiy"
+            },
+            {
+              "ref": "node:57IAWK6rZGwLw5t0nvb/d2"
+            },
+            {
+              "ref": "node:67MMqgUIZPAbYRJXRx2GtY"
+            },
+            {
+              "ref": "node:53iqiMUnZE7pBCwFf0XLWw"
+            },
+            {
+              "ref": "node:51PouGOIlB/qKUt6NIoTSe"
+            },
+            {
+              "ref": "node:98Iw/JvxlLwZVAkc1JCpJL"
+            },
+            {
+              "ref": "node:c3jvC9HL5Me57SHC4mVxlA"
+            },
+            {
+              "ref": "node:3cO0Zgp+JKE7qVcKRTjwAm"
+            },
+            {
+              "ref": "node:51fKlD7i9AmoeucStxXW1Z"
+            },
+            {
+              "ref": "node:678CcRzARFTreTAuImDgzt"
+            },
+            {
+              "ref": "node:597AQNVwFH84yEOPoH/+P2"
+            },
+            {
+              "ref": "node:ecuhrIrZFHN6udlLK7CSzk"
+            },
+            {
+              "ref": "node:e5he0+frtP2q6Mdqs4oLkq"
+            },
+            {
+              "ref": "node:cc4c+1pa5L5bVJ8lg67wRB"
+            },
+            {
+              "ref": "node:12cV6FxchMV5rkukq4R9ZJ"
+            },
+            {
+              "ref": "node:3aqa8iRl5LkaChFK0+WSbO"
+            },
+            {
+              "ref": "node:34ANOrdNxE9ql//qyhnEG+"
+            },
+            {
+              "ref": "node:84AhEZsipALLhgg/x/CNdt"
+            },
+            {
+              "ref": "node:ccq8+XJHNEm6gMeOTOPRN0"
+            },
+            {
+              "ref": "node:82CPm/n8NIv5a2kgPCLrTu"
+            },
+            {
+              "ref": "node:36DtgGicpK55EbED0dcAQW"
+            },
+            {
+              "ref": "node:28zsUQIT9PrKZdhaBckSMD"
+            },
+            {
+              "ref": "node:daHYK+1oZGs4IGWKHVYkOn"
+            },
+            {
+              "ref": "node:c8dQIUuxdAGrC+0NVZCPt4"
+            },
+            {
+              "ref": "node:bd4R2awz9MCItCVkjf868o"
+            },
+            {
+              "ref": "node:0bRX4JcEJIOLirE1fScYCw"
+            },
+            {
+              "ref": "node:63+yKNjSBNq4mIxgMwDaP8"
+            },
+            {
+              "ref": "node:13qwhoML9DBrAemTf0x6gl"
+            },
+            {
+              "ref": "node:77se+848lC0rgUi5I3vLjN"
+            },
+            {
+              "ref": "node:73233Q2NFLN4tLklQ18CfZ"
+            },
+            {
+              "ref": "node:e1SxPDoMNPP5fYnZTD9yZS"
+            },
+            {
+              "ref": "node:3aJbzDHpZD2bC+gzARnM4G"
+            },
+            {
+              "ref": "node:cbIotaPBlJHp+MAphs8dn8"
+            },
+            {
+              "ref": "node:80eHf0tjJIS44/q5JozCbP"
+            },
+            {
+              "ref": "node:98fa/wH81LfJG1UF76UrlX"
+            },
+            {
+              "ref": "node:44vA+QZ4xMTo/jbFoaq0jZ"
+            },
+            {
+              "ref": "node:91MLn63+BBxoW6Gi31sVJD"
+            },
+            {
+              "ref": "node:82R4wHq69Lz6BHR4dmzFXV"
+            },
+            {
+              "ref": "node:83eY/2EttNwY2Xe0L6tkff"
+            },
+            {
+              "ref": "node:4eFzOHETNDs52KqV5sNSM6"
+            },
+            {
+              "ref": "node:38iGkrqk5KJ483AIsQ8Pf9"
+            },
+            {
+              "ref": "node:44uyqtw9xJLrjnufCxidNu"
+            },
+            {
+              "ref": "node:8cmp/RCtRPiqXFlFHJasK1"
+            },
+            {
+              "ref": "node:76cXu55xZIOJxemo7Xk/iT"
+            },
+            {
+              "ref": "node:47faX+NQBAZrD/d1wqgTJI"
+            },
+            {
+              "ref": "node:82lJxrsDBGCKGIlfw88ccG"
+            },
+            {
+              "ref": "node:54WC+sX/tGVIoV3XEBabGj"
+            },
+            {
+              "ref": "node:03kA0cyx5M0b/588cSsE9q"
+            },
+            {
+              "ref": "node:4eOpZUvoNLi5nU6L0ZEbQg"
+            },
+            {
+              "ref": "node:4aqumN+JtE64LyLfKgW6CV"
+            },
+            {
+              "ref": "node:4eyasOa9JFyafAWgnKpV5Z"
+            },
+            {
+              "ref": "node:d3WYY4ujlJ+anysO6ErtwN"
+            },
+            {
+              "ref": "node:d5LPetniNJgKHO1iKLtk0H"
+            },
+            {
+              "ref": "node:57EFuXGsxLQqK/nW25L3xG"
+            },
+            {
+              "ref": "node:522T1VxWZIAb42dHEl2MXF"
+            },
+            {
+              "ref": "node:f9bfZt23xE0YKShFgpZFCN"
+            },
+            {
+              "ref": "node:21Htur8ZZGy4BuT9viOiA/"
+            },
+            {
+              "ref": "node:e2qWXkI4NNfIqVWvZcCfyn"
+            },
+            {
+              "ref": "node:0fZZYGjNpPHptGU9Vok6sp"
+            },
+            {
+              "ref": "node:37TAbjS31DW4Aqm/JNiwni"
+            },
+            {
+              "ref": "node:67ShFIPlFHJJpmSVSMpgDy"
+            },
+            {
+              "ref": "node:79tBbGTKlJU6urQb2lh0dD"
+            },
+            {
+              "ref": "node:52c64RJwhHk5qv8/WhMgYS"
+            },
+            {
+              "ref": "node:c9SPaLKPdG/LOM907OMU/Y"
+            },
+            {
+              "ref": "node:5b6IiELjFPyalqNv8LM6TN"
+            },
+            {
+              "ref": "node:99HcxLLnpBDIqP8tJ3RiON"
+            },
+            {
+              "ref": "node:9cj8vX46ZGoImBacK1/Vt3"
+            },
+            {
+              "ref": "node:7b6cXPUkpLFolJq0lHrQJN"
+            },
+            {
+              "ref": "node:540rcOoqFN+bzZPLY5Mje/"
+            },
+            {
+              "ref": "node:34+lCE8U1HxKDnmJ9cnr+2"
+            },
+            {
+              "ref": "node:52c3e1ERRJ9oXenKhoqCNr"
+            },
+            {
+              "ref": "node:c2g0tQEbZI67+F9jHMb1M7"
+            },
+            {
+              "ref": "node:25S+8UtN1D7YJ+96WHPmHh"
+            },
+            {
+              "ref": "node:424jUwvL9MD59QHkUhsLEm"
+            },
+            {
+              "ref": "node:5clCQtmpBDqbdn+WulQz6/"
+            },
+            {
+              "ref": "node:5dMCOE7TJBLYUNusHFmj9Y"
+            },
+            {
+              "ref": "node:4bTnCjsjRNdIdsAkFqudhq"
+            },
+            {
+              "ref": "node:fal0yvQYBCNq3cBWdswB9m"
+            },
+            {
+              "ref": "node:15wmpEcy1LN6ZH52rZvEb+"
+            },
+            {
+              "ref": "node:81KxCBi3FPw5DFHWrYJTt+"
+            },
+            {
+              "ref": "node:45uAfMGwtFBaaZ59L6x+y2"
+            },
+            {
+              "ref": "node:b9pajvObZJK439ZxZ45R+2"
+            },
+            {
+              "ref": "node:e4JpDey0tBi6Zo9jI0flEJ"
+            },
+            {
+              "ref": "node:df9UUB8yVOeZS+Icbbx5LG"
+            },
+            {
+              "ref": "node:67i3kgL21NsqjPEMf0erzi"
+            },
+            {
+              "ref": "node:00QAQn9PpDL7gDKdsijdMb"
+            },
+            {
+              "ref": "node:01bHBzu+FEerZdmMJ5TbM4"
+            },
+            {
+              "ref": "node:41nYvtY4NEIqqCUjmAr16w"
+            },
+            {
+              "ref": "node:2eSyGYG8FFU6o2UegqZvQ5"
+            },
+            {
+              "ref": "node:21pbyczDRCNaKmMvkCYdZd"
+            },
+            {
+              "ref": "node:0b49VZPY5Eu4+y5Jvzoe/N"
+            },
+            {
+              "ref": "node:b8MAo/x4xLDIwOCecPJeyY"
+            },
+            {
+              "ref": "node:641HvJ+/NAupYIybuHHQaO"
+            },
+            {
+              "ref": "node:90n2Iez21LLrsU5YF5URVq"
+            },
+            {
+              "ref": "node:41GkuHy7FOd43f2fHjbImg"
+            },
+            {
+              "ref": "node:8epTsOUIdM9oLWA6pZy9YQ"
+            },
+            {
+              "ref": "node:2bxnEL0RtDVrC6m2h3+5i/"
+            },
+            {
+              "ref": "node:dfyISTLStO772cxm6sxzsB"
+            },
+            {
+              "ref": "node:2b4nhFGilLSJooqUEm6Qge"
+            },
+            {
+              "ref": "node:42Axdyh/RCLao2CKry9/Ss"
+            },
+            {
+              "ref": "node:2dHciTBjxIoYEvFLmsinSt"
+            },
+            {
+              "ref": "node:06ngVXHRBFUbg+K7I5E5o6"
+            },
+            {
+              "ref": "node:02s7TOBBNMc7OLDwo356xK"
+            },
+            {
+              "ref": "node:4cU81lBdZM/75cSWHr7rcE"
+            },
+            {
+              "ref": "node:b0KNvk4oNB8aVlTs0SytMb"
+            },
+            {
+              "ref": "node:44MdITNn5Ga7V6fWKNybp4"
+            },
+            {
+              "ref": "node:5dnyFPlXNIspxfPYQxMjTj"
+            },
+            {
+              "ref": "node:32ALfy9EBHUa9JkDzRnNgx"
+            },
+            {
+              "ref": "node:46AYzPX6NA6I9TNA/QSplQ"
+            },
+            {
+              "ref": "node:d0XsUcyWFKyLhaEH0ZhYWw"
+            },
+            {
+              "ref": "node:68jyBGIw1DpoI20UwhqjZZ"
+            },
+            {
+              "ref": "node:camme4sfNGZ72hi/SVuEtY"
+            },
+            {
+              "ref": "node:6c7hxuIjtHhpdXR/dcotL5"
+            },
+            {
+              "ref": "node:4dofm86CRLg5q6BUIkROjv"
+            },
+            {
+              "ref": "node:ddeofKzbdNfbmmjVd+zDbw"
+            },
+            {
+              "ref": "node:36ADjyYZ9ErqUDkYxv4tw6"
+            },
+            {
+              "ref": "node:605rvZ6OFJc4M/iZJ7jAa3"
+            },
+            {
+              "ref": "node:aeNd8LYCxDrau9GdoWK5Vy"
+            },
+            {
+              "ref": "node:5ea6uFOX5GTJr2gljsh+NC"
+            },
+            {
+              "ref": "node:c1D6AoZqtMh5WaK3KT4cOE"
+            },
+            {
+              "ref": "node:339HoOyYBLgZLg8LwtLGcb"
+            },
+            {
+              "ref": "node:d30yuAl2FHWrLS7wn/9kie"
+            },
+            {
+              "ref": "node:52XSQGoX1M2IebThdj58RW"
+            },
+            {
+              "ref": "node:e3/ChpqIVFXL2kAjphcDPQ"
+            },
+            {
+              "ref": "node:1bokV08X1Lu5y3DapBCyZ+"
+            },
+            {
+              "ref": "node:87aq1PXxNFLbDvoCe68rSH"
+            },
+            {
+              "ref": "node:bayX2MK71P8LPAaD7Htd8B"
+            },
+            {
+              "ref": "node:acZaDdVwBDbYp70asKb0jU"
+            },
+            {
+              "ref": "node:4bOupZPvJC6Y832wPMstBJ"
+            },
+            {
+              "ref": "node:35ajcld0BJ+aq2LpOgY5z1"
+            },
+            {
+              "ref": "node:fawAkgEPNLzKKu8vnm5EdX"
+            },
+            {
+              "ref": "node:31GEYfhadEs5NH5v2BpduF"
+            },
+            {
+              "ref": "node:47+s+MsoFHgojfW3s3uaJl"
+            },
+            {
+              "ref": "node:b6ZKwWEpVIFIuSSvJHEB9w"
+            },
+            {
+              "ref": "node:e8oYRLTzNLLJxqz1x2fkot"
+            },
+            {
+              "ref": "node:20plYDB4dD9YZg8p2f0dkG"
+            },
+            {
+              "ref": "node:2bP9DgM4FEx5iN2J2Y++Qo"
+            },
+            {
+              "ref": "node:0fsfYtAGNIpqcadChPWxJL"
+            },
+            {
+              "ref": "node:9bXVq8j5VFkYtcCRAvxjK0"
+            },
+            {
+              "ref": "node:da6iXSxkpBTaXe1PfHCKMQ"
+            },
+            {
+              "ref": "node:dcUfQoqOpKAYaIsGTCcd1/"
+            },
+            {
+              "ref": "node:22CTJ5kzpJDaesBTuVzo0g"
+            },
+            {
+              "ref": "node:2f23J0i4BCXaq1NDMAeBnC"
+            },
+            {
+              "ref": "node:7cJi0zW+ZHB5+azDUSFNmX"
+            },
+            {
+              "ref": "node:dbLIigy1pAJoon06f8f8ps"
+            },
+            {
+              "ref": "node:84CDhpgLxHnaqZQx+srDIm"
+            },
+            {
+              "ref": "node:56ov7NR5BKN59CeoEWJ69g"
+            },
+            {
+              "ref": "node:2ePt+OT3RAb5TQKEc4Rj5x"
+            },
+            {
+              "ref": "node:a5+88v+w1N07Inf7rUHMEO"
+            },
+            {
+              "ref": "node:0eKTJmKaFISpbN0urNDsrJ"
+            },
+            {
+              "ref": "node:c07W+t4rVLu4RW2Q3NGwPS"
+            },
+            {
+              "ref": "node:1eNrcGzQ9J1qOs1e206NfL"
+            },
+            {
+              "ref": "node:c8Eg2GOzVC6Kvi9a9xwgKa"
+            },
+            {
+              "ref": "node:74vKGad5dNpJ9tqxmIojda"
+            },
+            {
+              "ref": "node:d1QBmD3VBHNJAJMgaZ6Tin"
+            },
+            {
+              "ref": "node:2arlcXrktMMbRRL7pnqnYt"
+            },
+            {
+              "ref": "node:0469hyfFpHPKRhi7RnpE/Z"
+            },
+            {
+              "ref": "node:c1d6g//6lNu6PBXcts3KHm"
+            },
+            {
+              "ref": "node:083nbNIqxNBZDzCrjRXus1"
+            },
+            {
+              "ref": "node:29Y+bhNINDlbLCbfM0Sc5R"
+            },
+            {
+              "ref": "node:beSyf1LE1DVYYxFA7ACMzh"
+            },
+            {
+              "ref": "node:28k/QyWZZJ268i57mBdXCl"
+            },
+            {
+              "ref": "node:55AKlCw09HCq83dyvel2cT"
+            },
+            {
+              "ref": "node:f2GGJKHGRLZrJksmXTTv0/"
+            },
+            {
+              "ref": "node:11A02sJDNGn6MppuWy9WYX"
+            },
+            {
+              "ref": "node:f9LYIjQNBO15HUj6oayip6"
+            },
+            {
+              "ref": "node:47cm4cj71GKKNOio7asDOv"
+            },
+            {
+              "ref": "node:65IzgcK8VK1Lvj7RY3kGUB"
+            },
+            {
+              "ref": "node:41fJAiypVAoq6PbI5rj1rl"
+            },
+            {
+              "ref": "node:63iwWmey5KmY/OxqoJVDZS"
+            },
+            {
+              "ref": "node:afBB5hBaFIl677VWQAjU5q"
+            },
+            {
+              "ref": "node:b24LiXZiJGI5nNRy0CY7FN"
+            },
+            {
+              "ref": "node:56098K7LVH775Gp48jG70x"
+            },
+            {
+              "ref": "node:73TgcpZRhNU4GW89+YSXFp"
+            },
+            {
+              "ref": "node:91K/QC1dBFxKfm8GTZ3lHU"
+            },
+            {
+              "ref": "node:fbBDz7B9FHs5H5TE+2zSRn"
+            },
+            {
+              "ref": "node:f0hHF/yzxBTr5wOPaopWKB"
+            },
+            {
+              "ref": "node:44cNJ+dOFJfKDm3QIT5xVi"
+            },
+            {
+              "ref": "node:dffbBiWwFDqrm+NMhrBTNs"
+            },
+            {
+              "ref": "node:52ZydCLn9CM4GDlFNxuX3H"
+            },
+            {
+              "ref": "node:ee15fPeB1Nwa4i+Hkxf4B/"
+            },
+            {
+              "ref": "node:ae4T91afRCGIg9H2SssH8O"
+            },
+            {
+              "ref": "node:4f2FwXx3JA5a+Aqomx5NCa"
+            },
+            {
+              "ref": "node:9c3g7f1ktLFY2jjdO0bDxF"
+            },
+            {
+              "ref": "node:b4jHT9ZnpDypGs7Ke3C+kF"
+            },
+            {
+              "ref": "node:e4rKwUYKxLLK28mpFUb800"
+            },
+            {
+              "ref": "node:ea3q8j2ZZAu6IcEv5euT47"
+            },
+            {
+              "ref": "node:dbfjyVl/hFwbykzWkuWdFq"
+            },
+            {
+              "ref": "node:aahIsxL0xG4admVMTztv0c"
+            },
+            {
+              "ref": "node:c1VAoEZJNNHYbshxWicLqg"
+            },
+            {
+              "ref": "node:308Zwx+i5P15amtwqlCPqd"
+            },
+            {
+              "ref": "node:9dHAjstYZAc54+TZVwqjyD"
+            },
+            {
+              "ref": "node:baapG83dBPcayhQ5MiJ8Lb"
+            },
+            {
+              "ref": "node:34HgXNcCJCl6JNJxW9ANky"
+            },
+            {
+              "ref": "node:86taj5nQ1BbpbSYCdtdbb9"
+            },
+            {
+              "ref": "node:7b8ntM9k9J5J3CaWJK1pZA"
+            },
+            {
+              "ref": "node:aeq9Op9mBGPoW5RjfAJhzI"
+            },
+            {
+              "ref": "node:45o6nQ15VBArkLkfLpmP7H"
+            },
+            {
+              "ref": "node:37JUNhHz9NspExJezGaet/"
+            },
+            {
+              "ref": "node:16SgNpD3BJZYGua8STZDZb"
+            },
+            {
+              "ref": "node:5dkiLa8HFCxK+uKmg3qFbu"
+            },
+            {
+              "ref": "node:520JzimP9CcIS5HiZ7SVD4"
+            },
+            {
+              "ref": "node:39BLsR9gRIWoOUJZA/J5ix"
+            },
+            {
+              "ref": "node:9dgMPc/LpFII5sExQ7vH2C"
+            },
+            {
+              "ref": "node:a4a0XXcn1HQ5okJ0E6cA61"
+            },
+            {
+              "ref": "node:c9HDiVIAlC341biB+giQgu"
+            },
+            {
+              "ref": "node:3adWYsI9JOoogoRQuWMqP0"
+            },
+            {
+              "ref": "node:cax+MIzDtENKT1xHiUKurY"
+            },
+            {
+              "ref": "node:07/zW4McNJlbkconH2+VW+"
+            },
+            {
+              "ref": "node:054z9zCU5AMKsSbDdNiYNX"
+            },
+            {
+              "ref": "node:31/j5pzI5JFIZRd40D4Am1"
+            },
+            {
+              "ref": "node:c49fMbRHxKfp0ZBTXUi7eF"
+            },
+            {
+              "ref": "node:27Cba8DhRMmree0cZrYtk1"
+            },
+            {
+              "ref": "node:34i+ZGbUhDjq9VUFRGn0t5"
+            },
+            {
+              "ref": "node:96CDRhvSZP9ouj7tE/3onl"
+            },
+            {
+              "ref": "node:62V4FOwwdLIKprxBm5psT6"
+            },
+            {
+              "ref": "node:e3Ya4JJ1xC5rW/nig/EBcF"
+            },
+            {
+              "ref": "node:7aHTRUzuxKB4ow2iB1hoWe"
+            },
+            {
+              "ref": "node:18r4V9NSdGuK8qKbqJaoN/"
+            },
+            {
+              "ref": "node:f7WEzvfr5K5qV8rLob3pOY"
+            },
+            {
+              "ref": "node:34JfyywxJLWpAnGXL7qahR"
+            },
+            {
+              "ref": "node:54YTvh/SlIr4Z5Xl6uBa78"
+            },
+            {
+              "ref": "node:f0zJWXsMFJjJr+UCOiYdH1"
+            },
+            {
+              "ref": "node:cdXkk9Kn5JUIkdBkuPkONQ"
+            },
+            {
+              "ref": "node:15Gcoh/4BCcqhWIsLJY6/9"
+            },
+            {
+              "ref": "node:21h0OFUddLd7xLgcMpdcbi"
+            },
+            {
+              "ref": "node:0c53sbXP1AybLrTlsuY4lX"
+            },
+            {
+              "ref": "node:1bD4MIcb5OOIoLnoLry/UN"
+            },
+            {
+              "ref": "node:7bczJ/3IdPaLFO3d3yJthe"
+            },
+            {
+              "ref": "node:felZIpYF9ETKMhVAJF0lcA"
+            },
+            {
+              "ref": "node:f6WWTlx29EDJOswCaVFmn/"
+            },
+            {
+              "ref": "node:36ZsEYM2ZK1q60GcOW8wM3"
+            },
+            {
+              "ref": "node:a30kKGzoVCf6YbGqpmugGF"
+            },
+            {
+              "ref": "node:893KmgjZBHuarAuMsjLL09"
+            },
+            {
+              "ref": "node:dcRXE4OKlED4aZuadZCWuT"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "openingTrashBin": {
+    "mainNodeCount": 33,
+    "integratedNodeCount": 33,
+    "allNativeNodesAndComponentsSemanticallyEqual": true,
+    "id": "video-opening-trash-bin",
+    "requiresStage": "",
+    "point": {
+      "x": 0,
+      "y": 0,
+      "z": 36
+    },
+    "dropPoint": {
+      "x": -3.5,
+      "y": 2.4,
+      "z": 36
+    }
+  },
+  "hazards": {
+    "cyclesPerPayment": 10,
+    "thiefRequiredStageId": "video-expansion",
+    "matchesMainAuthorComponent": true
+  },
+  "unexpectedDrift": [],
+  "passed": true,
+  "integrationMergeCommit": "03fe144",
+  "snapshot": "Creator-saved working scene after roundtrip, null south-gate landmark cleanup, and six native cleaning progress bars",
+  "integrationCommitSceneSha256": "405aeaaabd00e3c996248433ce075b6c54de2350d9519206c9e5e3f5fc8421e1",
+  "workingSceneHasOnlyApprovedCleanupSinceIntegratedCommit": false,
+  "approvedRoundtripReferenceCleanup": {
+    "property": "VideoCourtyardAuthoring.landmarks",
+    "beforeCount": 9,
+    "afterCount": 8,
+    "remainingNonNull": 8,
+    "removedSlot": "null placeholder of replaced original south gate",
+    "otherSemanticChanges": false,
+    "numericTolerance": 1e-08,
+    "businessDefinitionRoundtripEvidence": "editor-roundtrip.json"
+  },
+  "workingSceneHasOnlyApprovedChangesSinceIntegratedCommit": true,
+  "approvedCleaningProgressBars": {
+    "additionalNodes": 18,
+    "rootCount": 6,
+    "fillCount": 6,
+    "nativeNodeNames": {
+      "清扫者头顶进度条": 6,
+      "清扫进度条底框": 6,
+      "清扫进度条填充": 6
+    },
+    "referencesAndRoomChildListsChangedOnly": true,
+    "originalNodeTransformsAndFunctionalReferencesUnchanged": true,
+    "comparedToMergeCommit": "03fe144",
+    "approvedSemanticDeltas": [
+      {
+        "key": "node:farx9QMZtLmqUQ/4slWamZ",
+        "field": "_children",
+        "reason": "append one native cleaning progress root to existing chapter-three room"
+      },
+      {
+        "key": "node:bd14EArmxBoqsZAkXHAnvZ",
+        "field": "_children",
+        "reason": "append one native cleaning progress root to existing chapter-three room"
+      },
+      {
+        "key": "node:21hyrpzzFA/YtnL7FzytDc",
+        "field": "_children",
+        "reason": "append one native cleaning progress root to existing chapter-three room"
+      },
+      {
+        "key": "node:1ex16BQNxMIbHUyhnUofPb",
+        "field": "_children",
+        "reason": "append one native cleaning progress root to existing chapter-three room"
+      },
+      {
+        "key": "node:b9IJV2l09KVqvIPEybe6ig",
+        "field": "_children",
+        "reason": "append one native cleaning progress root to existing chapter-three room"
+      },
+      {
+        "key": "node:672M6KAeRGu4iABUuYj2pD",
+        "field": "_children",
+        "reason": "append one native cleaning progress root to existing chapter-three room"
+      },
+      {
+        "key": "node:62Fv7UpptAnJ0O71RPpwQK:0af03c/gl5AVbPwyFi87KfJ:0",
+        "field": "landmarks",
+        "reason": "approved removed south-gate null reference cleanup"
+      },
+      {
+        "key": "node:d7Ows5rp1GN7Y6WC3kzw5D:f6322T9UuJIz7L2G/KPO/hl:0",
+        "field": "cleanProgressFills",
+        "reason": "save six cleaning bar references"
+      },
+      {
+        "key": "node:d7Ows5rp1GN7Y6WC3kzw5D:f6322T9UuJIz7L2G/KPO/hl:0",
+        "field": "cleanProgressRoots",
+        "reason": "save six cleaning bar references"
+      }
+    ]
+  }
+}

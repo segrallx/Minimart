@@ -487,6 +487,30 @@ export const HUD_CSS = `
   background: #b83c43;
   color: #ffffff;
 }
+.mm-overlay[data-kind="clinic-therapy"] .mm-dialog {
+  border-color: #c9aa63;
+}
+.mm-clinic-therapy-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.mm-clinic-therapy-options button {
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 18px;
+  border: 2px solid #92af72 !important;
+  border-radius: 12px;
+  background: #e3edcb;
+  color: #344c2a !important;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.mm-clinic-therapy-options button:focus-visible {
+  outline-color: #486c31 !important;
+}
 .mm-settings-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

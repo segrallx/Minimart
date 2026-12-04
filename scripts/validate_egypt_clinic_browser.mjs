@@ -176,6 +176,7 @@ async function authoredState() {
         beds: nodes(author.bedPoints),
         gates: nodes(author.gateClosures),
         progress: nodes(author.progressRoots),
+        cleaningProgress: nodes(author.cleanProgressRoots),
         whitePaths,
         camera: {
           width: innerWidth,
@@ -223,6 +224,13 @@ async function bedside(roomId) {
         dirtyVisible: a.dirtyNodes[index].activeInHierarchy,
         hasTrash: room.hasTrash,
         cleanProgress: room.cleanProgress,
+        cleaningActive: room.cleaningActive,
+        cleanerId: room.cleanerId,
+        cleanRootVisible: a.cleanProgressRoots[index]?.activeInHierarchy,
+        cleanFillVisible: a.cleanProgressFills[index]?.activeInHierarchy,
+        cleanFillWidth: a.cleanProgressFills[index]?.scale.x,
+        cleanRootPosition: a.cleanProgressRoots[index]?.worldPosition,
+        cleanerPosition: c.sceneView.actors.get(room.cleanerId)?.node.worldPosition,
         patientId: patient?.id,
         patientPhase: patient?.phase,
         patientClinic: patient?.clinic,
@@ -276,6 +284,83 @@ async function progressProjection(roomId) {
         native,
         plaque: { left: plaque.left, right: plaque.right, top: plaque.top, bottom: plaque.bottom },
         overlapArea: Math.max(0, width) * Math.max(0, height),
+      };
+    },
+    roomId,
+  );
+}
+
+/** 把头顶清扫条、背币顶端与全部可见文字投影到同一屏幕，证明原生填充没有被遮住。 */
+async function cleaningProjection(roomId) {
+  return page.evaluate(
+    /** 检查的是当前WebGL作者节点和真实DOM边框，摄影不改钱或工作进度。 */
+    (id) => {
+      const c = window.__mm;
+      const author = c.levelAuthoring.getClinicAuthoring();
+      const index = author.roomIds.indexOf(id);
+      const root = author.cleanProgressRoots[index];
+
+      const box = root.children.find(
+        /** 黑色底框必须是作者保存的完整宽条。 */ (entry) => /底框/.test(entry.name),
+      );
+
+      const Vector = c.labelWorld.constructor;
+      const canvas = document.querySelector('canvas');
+      const rect = canvas.getBoundingClientRect();
+      const points = [];
+
+      /** 同步Cocos物理画布与CSS坐标，横竖屏使用各自真实分辨率。 */
+      const project = (point) => {
+        const projected = c.camera.worldToScreen(point);
+
+        return {
+          x: rect.left + (projected.x / canvas.width) * rect.width,
+          y: rect.bottom - (projected.y / canvas.height) * rect.height,
+        };
+      };
+
+      for (const x of [-0.5, 0.5])
+        for (const y of [-0.5, 0.5])
+          points.push(
+            project(Vector.transformMat4(new Vector(), new Vector(x, y, 0), box.worldMatrix)),
+          );
+
+      const native = {
+        left: Math.min(...points.map(/** 条的屏幕左端。 */ (point) => point.x)),
+        right: Math.max(...points.map(/** 条的屏幕右端。 */ (point) => point.x)),
+        top: Math.min(...points.map(/** 条的屏幕上沿。 */ (point) => point.y)),
+        bottom: Math.max(...points.map(/** 条的屏幕下沿。 */ (point) => point.y)),
+      };
+
+      let overlapArea = 0;
+      let coinTop = Infinity;
+
+      for (const entry of c.labelNodes.values()) {
+        if (!entry.visible || entry.el.style.display === 'none') continue;
+
+        const plaque = entry.el.getBoundingClientRect();
+        const width = Math.min(native.right, plaque.right) - Math.max(native.left, plaque.left);
+        const height = Math.min(native.bottom, plaque.bottom) - Math.max(native.top, plaque.top);
+
+        overlapArea += Math.max(0, width) * Math.max(0, height);
+      }
+
+      const room = c.simulation.state.clinic.rooms.find(
+        /** 只读当前房实际工作者。 */ (entry) => entry.id === id,
+      );
+
+      const actor = c.sceneView.actors.get(room.cleanerId);
+
+      for (const coin of actor.walletCoins?.children || []) {
+        const p = coin.worldPosition;
+
+        coinTop = Math.min(coinTop, project(new Vector(p.x, p.y + 1.25, p.z)).y);
+      }
+
+      return {
+        native,
+        overlapArea,
+        coinClearance: Number.isFinite(coinTop) ? coinTop - native.bottom : 999,
       };
     },
     roomId,
@@ -340,9 +425,11 @@ async function act(point, condition, options = {}) {
                             /** 只等待本房门口的现金被实际领取。 */
                             (coin) => coin.cashierId === cashSource,
                           )
-                        : test === 'cleaned'
-                          ? room?.phase === 'empty'
-                          : frame === maxFrames - 1;
+                        : test === 'clean-progress'
+                          ? room?.cleaningActive && room.cleanProgress >= threshold
+                          : test === 'cleaned'
+                            ? room?.phase === 'empty'
+                            : frame === maxFrames - 1;
 
         if (done) {
           c.sceneView.sync(g.state, g);
@@ -525,6 +612,7 @@ try {
   await ready();
   report.cold = await authoredState();
   assert.equal(report.cold.roomIds.length, 6);
+  assert.equal(report.cold.cleaningProgress.length, 6);
   assert.equal(report.cold.areaVisible, false);
   assert(report.cold.rooms.every(/** 开局六张床都应在锁区隐藏。 */ (entry) => !entry.visible));
   assert.equal(report.cold.whitePaths.length, 3);
@@ -619,6 +707,12 @@ try {
   }
 
   await act(report.loaded.definition.receptionPoint, 'healing');
+
+  await screenshot(
+    'browser-08-reception-long-desk.png',
+    report.loaded.definition.receptionPoint,
+    27,
+  );
 
   const room = await page.evaluate(
     /** 选择正式接诊分配后已经入床的患者，不在验收脚本中指定分房或生成顾客。 */
@@ -728,9 +822,45 @@ try {
   assert.equal(report.roomCash.frontCash.length, 0, '医馆前台不再代收本房费用');
   await screenshot('browser-06-room-door-coins.png', room.doorCashPoint || room.doorPoint, 25);
   await act(report.roomCash.point, 'cash-collected', { cashSource: report.roomCash.source });
-  await act(room.cleanPoint, 'cleaned', { roomId: room.id });
+  await act(room.cleanPoint, 'clean-progress', { roomId: room.id, threshold: 0.25 });
+  report.cleaning = await bedside(room.id);
+  assert(report.cleaning.cleanRootVisible && report.cleaning.cleanFillVisible);
+  assert(report.cleaning.cleaningActive && report.cleaning.hasTrash);
+  assert.equal(report.cleaning.cleanerId, 'player');
+  assert(Math.abs(report.cleaning.cleanFillWidth - 5 * report.cleaning.cleanProgress) < 0.001);
+  assert(Math.abs(report.cleaning.cleanRootPosition.x - report.cleaning.cleanerPosition.x) < 0.1);
+  assert(Math.abs(report.cleaning.cleanRootPosition.z - report.cleaning.cleanerPosition.z) < 0.1);
+  await screenshot('browser-09-cleaning-head-progress.png', room.cleanPoint, 24);
+  report.cleaningProjection = await cleaningProjection(room.id);
+  assert.equal(report.cleaningProjection.overlapArea, 0, '清扫条不能被任何可见文字牌遮挡');
+  assert(report.cleaningProjection.coinClearance > 0, '清扫头顶条必须高于背币的屏幕顶端');
+
+  await act(room.servicePoint, 'arrived');
+  report.cleaningLeft = await bedside(room.id);
+  assert.equal(report.cleaningLeft.cleanRootVisible, false);
+  assert.equal(report.cleaningLeft.cleaningActive, false);
+  await act(null, 'wait', { maxFrames: 40 });
+  report.cleaningPaused = await bedside(room.id);
+  assert.equal(report.cleaningPaused.cleanProgress, report.cleaningLeft.cleanProgress);
+  assert(report.cleaningPaused.hasTrash && report.cleaningPaused.dirtyVisible);
+  await screenshot('browser-10-cleaning-left-hidden.png', room.cleanPoint, 24);
+  await act(room.cleanPoint, 'clean-progress', { roomId: room.id, threshold: 0.75 });
+  report.cleaningResumed = await bedside(room.id);
+  assert(report.cleaningResumed.cleanRootVisible && report.cleaningResumed.cleanFillVisible);
+  assert(report.cleaningResumed.cleanProgress > report.cleaningPaused.cleanProgress);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(300);
+  await screenshot('browser-11-cleaning-progress-portrait.png', room.cleanPoint, 24);
+  report.cleaningPortraitProjection = await cleaningProjection(room.id);
+  assert.equal(report.cleaningPortraitProjection.overlapArea, 0);
+  assert(report.cleaningPortraitProjection.coinClearance > 0);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.waitForTimeout(300);
+  await act(null, 'cleaned', { roomId: room.id });
   report.cleaned = await bedside(room.id);
   assert.equal(report.cleaned.phase, 'empty');
+  assert.equal(report.cleaned.cleanRootVisible, false);
+  assert.equal(report.cleaned.cleanFillVisible, false);
   assert.equal(report.cleaned.dirtyVisible, false);
   assert.equal(report.cleaned.hasTrash, false);
   await screenshot('browser-07-cleaned-room.png', room.bedPoint, 26);

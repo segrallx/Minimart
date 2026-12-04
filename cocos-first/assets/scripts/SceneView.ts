@@ -88,7 +88,7 @@ export class SceneView {
     this.cashierZones = new CashierZoneRenderer(this.assets, this.space);
     this.ritual = new RitualRenderer(bindings?.getRitualAuthoring?.());
     this.restaurant = new RestaurantRenderer(bindings?.getRestaurantAuthoring?.());
-    this.clinic = new ClinicRenderer(bindings?.getClinicAuthoring?.());
+    this.clinic = new ClinicRenderer(bindings?.getClinicAuthoring?.(), this.actorRenderer.actors);
     this.courtyard = bindings?.getVideoCourtyard?.() || null;
     this.crops = new CropCutRenderer(this.assets, this.staticRenderer);
 

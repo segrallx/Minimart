@@ -8,15 +8,18 @@
     "trial-01-area-unlock-pad.png",
     "trial-02-first-room-build-pad.png",
     "trial-03-first-bedside-progress.png",
-    "trial-04-reentered-progress.png"
+    "trial-04-reentered-progress.png",
+    "trial-05-garbage-and-door-coins.png",
+    "trial-06-room-cleaned.png"
   ],
+  "seedMoney": 436,
   "initial": {
     "sceneId": "unity-egypt1201-video",
     "saveKey": "mm-unity-egypt1201-video-v1:unlock-editor:clinic:chapter3-trial-v1",
     "officialValue": null,
     "trialExists": true,
-    "money": 420,
-    "time": 1061.116599999547,
+    "money": 436,
+    "time": 794.3672999998372,
     "player": {
       "x": -44.99268446787082,
       "z": -30.99692415126387
@@ -51,6 +54,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -70,6 +74,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -89,6 +94,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -108,6 +114,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -127,6 +134,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -146,6 +154,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -208,8 +217,8 @@
     "colors": 1000
   },
   "areaPayment": {
-    "before": 420,
-    "after": 160,
+    "before": 436,
+    "after": 176,
     "player": {
       "id": "player",
       "x": -55,
@@ -245,8 +254,8 @@
     "colors": 900
   },
   "firstRoom": {
-    "before": 160,
-    "after": 0,
+    "before": 176,
+    "after": 16,
     "patientId": "clinic-customer-1",
     "restaurant": false
   },
@@ -268,8 +277,8 @@
     "saveKey": "mm-unity-egypt1201-video-v1:unlock-editor:clinic:chapter3-trial-v1",
     "officialValue": null,
     "trialExists": true,
-    "money": 0,
-    "time": 1083.3165999995267,
+    "money": 16,
+    "time": 816.2172999998173,
     "player": {
       "x": -19.5,
       "z": -62
@@ -302,16 +311,17 @@
           "customerId": "clinic-customer-1",
           "healingProgress": 0.45000000000000023,
           "healingActive": true,
-          "healingUpdatedAt": 1083.3165999995267,
+          "healingUpdatedAt": 816.2172999998173,
           "cleanProgress": 0,
           "linen": "clean",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": "player",
           "cleanerId": null,
           "cycleNumber": 1,
           "dirtyCycle": null,
           "completedTurnovers": 0,
-          "lastWorkAt": 1083.3165999995267,
+          "lastWorkAt": 816.2172999998173,
           "lastCleanAt": -1
         },
         {
@@ -325,6 +335,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -344,6 +355,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -363,6 +375,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -382,6 +395,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -401,6 +415,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -411,7 +426,7 @@
         }
       ],
       "nextCustomer": 4,
-      "spawnClock": 1.3000000000000005,
+      "spawnClock": 0.9500000000000003,
       "roomCursor": 1,
       "served": 0,
       "revenue": 0,
@@ -463,8 +478,8 @@
     "saveKey": "mm-unity-egypt1201-video-v1:unlock-editor:clinic:chapter3-trial-v1",
     "officialValue": null,
     "trialExists": true,
-    "money": 0,
-    "time": 1083.3832999995147,
+    "money": 16,
+    "time": 816.2839999998054,
     "player": {
       "x": -19.5,
       "z": -62
@@ -497,16 +512,17 @@
           "customerId": "clinic-customer-1",
           "healingProgress": 0.46667499999702,
           "healingActive": true,
-          "healingUpdatedAt": 1083.3832999995147,
+          "healingUpdatedAt": 816.2839999998054,
           "cleanProgress": 0,
           "linen": "clean",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": "player",
           "cleanerId": null,
           "cycleNumber": 1,
           "dirtyCycle": null,
           "completedTurnovers": 0,
-          "lastWorkAt": 1083.3832999995147,
+          "lastWorkAt": 816.2839999998054,
           "lastCleanAt": -1
         },
         {
@@ -520,6 +536,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -539,6 +556,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -558,6 +576,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -577,6 +596,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -596,6 +616,7 @@
           "cleanProgress": 0,
           "linen": "none",
           "cleaned": true,
+          "hasTrash": false,
           "operatorId": null,
           "cleanerId": null,
           "cycleNumber": 0,
@@ -606,7 +627,7 @@
         }
       ],
       "nextCustomer": 4,
-      "spawnClock": 1.3666999999880796,
+      "spawnClock": 1.0166999999880793,
       "roomCursor": 1,
       "served": 0,
       "revenue": 0,
@@ -652,5 +673,58 @@
       "visibleRemaining": 0,
       "complete": true
     }
+  },
+  "doorCash": {
+    "roomId": "clinic-room-01",
+    "cashSource": "clinic-room-01",
+    "before": {
+      "money": 16,
+      "revenue": 0
+    },
+    "after": {
+      "money": 16,
+      "revenue": 30
+    },
+    "phase": "dirty",
+    "hasTrash": true,
+    "cleanProgress": 0,
+    "dirtyNodeActive": true,
+    "coins": 30,
+    "doctorPoint": {
+      "x": -19.5,
+      "z": -62
+    },
+    "cleanPoint": {
+      "x": -19.5,
+      "y": 0,
+      "z": -68
+    },
+    "cashPoint": {
+      "x": -26.7,
+      "y": 0,
+      "z": -77.5
+    },
+    "pickupPoint": {
+      "x": -23,
+      "y": 0,
+      "z": -77.5
+    }
+  },
+  "cleanup": {
+    "before": 16,
+    "afterPickup": 46,
+    "partial": {
+      "phase": "dirty",
+      "hasTrash": true,
+      "progress": 0.4000000000000001
+    },
+    "afterPhase": "empty",
+    "afterHasTrash": false,
+    "dirtyNodeActive": false,
+    "cleaningSecondsAtPoint": 1.6999999999984539,
+    "previousCleaningProgress": 0.15,
+    "totalAccumulatedCleaningSeconds": 1.999999999998454,
+    "turnovers": 1,
+    "officialValue": null
   }
 }

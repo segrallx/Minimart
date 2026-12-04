@@ -49,10 +49,14 @@ export function clinicProgress(value?: number): number {
 export interface ClinicRoomPresentationState {
   id: string;
   phase: string;
+  therapy?: 'acupuncture' | 'mummy' | null;
+  therapyChoicePending?: boolean;
   customerId?: string | null;
   healingProgress?: number;
   healingActive?: boolean;
   cleanProgress?: number;
+  cleaningActive?: boolean;
+  cleanerId?: string | null;
   linen?: string;
   cleaned?: boolean;
   hasTrash?: boolean;
@@ -103,15 +107,24 @@ export function clinicRoomVisible(
 
 /** 治疗中的房间保留百分比，离开护理范围时提示继续靠近，脏房则明确需要打扫垃圾。 */
 export function clinicRoomText(room: ClinicRoomPresentationState, name: string): string {
+  const therapy =
+    room.therapy === 'acupuncture' ? '针灸' : room.therapy === 'mummy' ? '木乃伊' : '疗养';
+
+  if (room.therapyChoicePending) return `${name} · 待选疗法`;
+
   if (room.phase === 'healing') {
     const progress = Math.round(clinicProgress(room.healingProgress) * 100);
 
-    return room.healingActive ? `${name} · 疗养 ${progress}%` : `${name} · 靠近疗养 ${progress}%`;
+    return room.healingActive
+      ? `${name} · ${therapy} ${progress}%`
+      : `${name} · 靠近${therapy} ${progress}%`;
   }
 
   if (room.phase === 'dirty') return `${name} · 待打扫`;
 
-  return room.customerId ? `${name} · 已预约` : `${name} · 空闲`;
+  const status = room.customerId ? '已预约' : '空闲';
+
+  return room.therapy ? `${name} · ${therapy}${status}` : `${name} · ${status}`;
 }
 
 /** 房态短牌与接诊、收款指示读同一份作者数据，普通商店没有医馆定义时输出为空。 */
@@ -181,7 +194,7 @@ export function clinicInteractionHints(
       add(`clinic-cash:${room.id}`, cash?.cashApproachPoint || cash?.cashPoint, '领取金币', true);
 
     if (current.phase === 'dirty') {
-      if ((current.hasTrash ?? true) && room.cleanPoint)
+      if ((current.hasTrash ?? true) && !current.cleaningActive && room.cleanPoint)
         hints.push({
           ...room.cleanPoint,
           y: (room.cleanPoint.y || 0) + 2,

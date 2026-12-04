@@ -1,6 +1,8 @@
 import type { Actor, Customer, Point, SimulationContext, Worker } from './SimulationTypes.ts';
 import { copy, distance } from './SimulationMath.ts';
 
+export type ClinicTherapy = 'acupuncture' | 'mummy';
+
 /** 六间房分别保存作者点位，床面与玩家操作面不得混用。 */
 export interface ClinicRoomDefinition {
   id: string;
@@ -56,12 +58,16 @@ export interface ClinicDefinition {
 export interface ClinicRoomState {
   id: string;
   built: boolean;
+  therapy: ClinicTherapy | null;
+  therapyChoicePending: boolean;
   phase: 'empty' | 'healing' | 'dirty';
   customerId: string | null;
   healingProgress: number;
   healingActive: boolean;
   healingUpdatedAt: number;
   cleanProgress: number;
+  cleaningActive: boolean;
+  cleaningUpdatedAt: number;
   linen: 'clean' | 'dirty' | 'none';
   cleaned: boolean;
   hasTrash: boolean;
@@ -231,12 +237,16 @@ export class ClinicSystem {
         state.rooms.push({
           id: room.id,
           built: false,
+          therapy: null,
+          therapyChoicePending: false,
           phase: 'empty',
           customerId: null,
           healingProgress: 0,
           healingActive: false,
           healingUpdatedAt: -1,
           cleanProgress: 0,
+          cleaningActive: false,
+          cleaningUpdatedAt: -1,
           linen: 'none',
           cleaned: true,
           hasTrash: false,
@@ -249,7 +259,68 @@ export class ClinicSystem {
           lastCleanAt: -1,
         });
 
+    for (const room of state.rooms) {
+      if (room.therapy === undefined && room.therapyChoicePending === undefined) {
+        const definition = this.roomDefinition(room.id);
+        const previouslyBuilt = room.built || !!this.game.station(definition?.stationId)?.active;
+
+        room.therapy = previouslyBuilt ? 'acupuncture' : null;
+        room.therapyChoicePending = false;
+      } else {
+        room.therapy ??= null;
+        room.therapyChoicePending ??= false;
+      }
+    }
+
     return state;
+  }
+
+  /** 每次返回房号顺序中首个已建待选房，刷新页面仍沿用存档中的待选状态。 */
+  get pendingTherapyChoice(): ClinicRoomDefinition | null {
+    if (!this.active) return null;
+
+    return (
+      this.definition!.rooms.find(
+        /** 只有真实付清建设且尚未选择名称的房间才进入弹层。 */
+        (definition) =>
+          this.state!.rooms.some(
+            /** 独立房态防止一房的选择误覆盖其它房间。 */
+            (room) => room.id === definition.id && room.built && room.therapyChoicePending,
+          ),
+      ) || null
+    );
+  }
+
+  /** 选择只保存疗法名称，不扣款或改治疗时长；锁房、重复选择和未知名称全部拒绝。 */
+  chooseTherapy(roomId: string, therapy: ClinicTherapy): boolean {
+    if (!this.active || !['acupuncture', 'mummy'].includes(therapy)) return false;
+
+    const definition = this.roomDefinition(roomId);
+
+    const room = this.state!.rooms.find(
+      /** 查找当前房间自己的待选记录，不能把选项应用到最近房间。 */
+      (entry) => entry.id === roomId,
+    );
+
+    if (
+      !definition ||
+      !room?.built ||
+      !room.therapyChoicePending ||
+      room.therapy ||
+      !this.game.station(definition.stationId)?.active
+    )
+      return false;
+
+    room.therapy = therapy;
+    room.therapyChoicePending = false;
+
+    this.game._emit(
+      'clinic-therapy-chosen',
+      therapy === 'acupuncture' ? '已选择针灸疗法' : '已选择木乃伊疗法',
+      { roomId, therapy },
+    );
+
+    return true;
   }
 
   /** 只有同一个真实区域建设阶段完成后，才允许客流、后勤和房间营业。 */
@@ -285,7 +356,11 @@ export class ClinicSystem {
   resetInteraction(): void {
     if (!this.game.state) return;
 
-    for (const room of this.state?.rooms || []) room.healingActive = false;
+    for (const room of this.state?.rooms || []) {
+      room.healingActive = false;
+      room.cleaningActive = false;
+      room.cleaningUpdatedAt = -1;
+    }
   }
 
   /** 对编辑后失效的房间预约保守释放，在途服务与已发生收费仍按各自唯一归属恢复。 */
@@ -298,6 +373,8 @@ export class ClinicSystem {
 
     for (const room of state.rooms) {
       room.healingActive = false;
+      room.cleaningActive = false;
+      room.cleaningUpdatedAt = -1;
       room.hasTrash = room.phase === 'dirty';
       room.healingUpdatedAt = -1;
       room.lastWorkAt = -1;
@@ -474,6 +551,25 @@ export class ClinicSystem {
 
       room.built = true;
       room.linen = 'clean';
+
+      const owner =
+        definition.stageId ||
+        this.game.levelDefinition.stages.find(
+          /** 兼容旧作者未保存stageId时的真实设施建设归属。 */
+          (stage) => stage.stations.includes(definition.stationId),
+        )?.id;
+
+      const initial = owner
+        ? this.game.levelDefinition.initialUnlockedStages.includes(owner)
+        : !!this.game.levelDefinition.stations.find(
+            /** 无独立建设阶段的初始化床位沿用其初始开放状态。 */
+            (station) => station.id === definition.stationId,
+          )?.active;
+
+      if (initial || room.therapy) {
+        room.therapy ??= 'acupuncture';
+        room.therapyChoicePending = false;
+      } else room.therapyChoicePending = true;
     }
   }
 
@@ -548,7 +644,14 @@ export class ClinicSystem {
         (entry) => entry.id === this.definition!.rooms[index].id,
       )!;
 
-      if (room.built && room.phase === 'empty' && !room.customerId && room.linen === 'clean') {
+      if (
+        room.built &&
+        !room.therapyChoicePending &&
+        room.therapy &&
+        room.phase === 'empty' &&
+        !room.customerId &&
+        room.linen === 'clean'
+      ) {
         state.roomCursor = (index + 1) % this.definition!.rooms.length;
 
         return room;
@@ -575,7 +678,12 @@ export class ClinicSystem {
       !this.state!.rooms.some(
         /** 无空床时不能先办手续预占锁定房。 */
         (room) =>
-          room.built && room.phase === 'empty' && !room.customerId && room.linen === 'clean',
+          room.built &&
+          !room.therapyChoicePending &&
+          !!room.therapy &&
+          room.phase === 'empty' &&
+          !room.customerId &&
+          room.linen === 'clean',
       )
     )
       return false;
@@ -745,6 +853,8 @@ export class ClinicSystem {
     room.cleaned = false;
     room.hasTrash = true;
     room.cleanProgress = 0;
+    room.cleaningActive = false;
+    room.cleaningUpdatedAt = -1;
     room.customerId = null;
     room.dirtyCycle = patient.id;
     patient.phase = 'clinic-pay';
@@ -873,6 +983,9 @@ export class ClinicSystem {
     if (room.phase !== 'dirty' || !this.contact(actor, definition.cleanPoint, definition.cleanArea))
       return false;
 
+    room.cleaningActive = true;
+    room.cleaningUpdatedAt = this.game.state.time;
+
     if (room.lastCleanAt === this.game.state.time) return true;
 
     room.lastCleanAt = this.game.state.time;
@@ -894,6 +1007,7 @@ export class ClinicSystem {
     room.healingProgress = 0;
     room.healingActive = false;
     room.cleanProgress = 0;
+    room.cleaningActive = false;
     room.cleanerId = null;
     room.operatorId = null;
 
@@ -1083,8 +1197,11 @@ export class ClinicSystem {
 
     const state = this.state!;
 
-    for (const room of state.rooms)
+    for (const room of state.rooms) {
       if (room.healingUpdatedAt !== this.game.state.time) room.healingActive = false;
+
+      if (room.cleaningUpdatedAt !== this.game.state.time) room.cleaningActive = false;
+    }
 
     if (!this.active) return;
 

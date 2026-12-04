@@ -75,6 +75,10 @@ export class ClinicAuthoring extends Component {
   progressRoots: Node[] = [];
   @property({ type: [Node], displayName: '疗养进度条填充（中心枢轴）' })
   progressFills: Node[] = [];
+  @property({ type: [Node], displayName: '清扫者头顶进度条父节点' })
+  cleanProgressRoots: Node[] = [];
+  @property({ type: [Node], displayName: '清扫进度条填充（中心枢轴）' })
+  cleanProgressFills: Node[] = [];
   @property({ type: [Node], displayName: '房号编辑标记（游玩隐藏）' })
   roomLabelNodes: Node[] = [];
   @property({ type: [Node], displayName: '每房门口顾客放币点' })
@@ -262,6 +266,11 @@ export class ClinicAuthoring extends Component {
       /** 北门高门楼仍保留原状。 */ (node) => !removed.has(node),
     );
 
+    courtyard.landmarks = courtyard.landmarks.filter(
+      /** 南门替换后同步移除地标引用，避免保存重开留下失效空槽。 */
+      (node) => !!node && !removed.has(node),
+    );
+
     for (const node of removed) {
       node.removeFromParent();
       node.destroy();
@@ -365,6 +374,79 @@ export class ClinicAuthoring extends Component {
     }
 
     return { positions, servicePointsChanged: false };
+  }
+
+  /** 为每房补一条持久清扫进度条，运行只跟随实际清扫者并读取清扫进度，不改疗养条或工作点。 */
+  ensureCleaningProgressBars() {
+    if (!EDITOR) throw new Error('只能在Creator中保存清扫头顶进度条');
+
+    const background = this.progressRoots[0]
+      ?.getChildByName('进度条底框')
+      ?.getComponent(MeshRenderer);
+
+    const mesh = background?.mesh;
+    const dark = background?.sharedMaterials[0];
+
+    const amber = this.gateClosures[0]?.getChildByName('门叶金币横梁')?.getComponent(MeshRenderer)
+      ?.sharedMaterials[0];
+
+    if (!mesh || !dark || !amber || this.roomNodes.length !== 6 || this.cleanPoints.length !== 6)
+      throw new Error('六房或持久进度条资源缺失，不能补建清扫进度条');
+
+    let created = 0;
+
+    for (const [index, parent] of this.roomNodes.entries()) {
+      let root = this.cleanProgressRoots[index];
+
+      if (!root?.isValid) root = parent.getChildByName('清扫者头顶进度条') || undefined;
+
+      if (!root) {
+        root = new Node('清扫者头顶进度条');
+        parent.addChild(root);
+
+        root.setWorldPosition(
+          this.cleanPoints[index].worldPosition.x,
+          6,
+          this.cleanPoints[index].worldPosition.z,
+        );
+
+        const back = new Node('清扫进度条底框');
+
+        root.addChild(back);
+        back.setScale(5.4, 0.7, 0.35);
+        const backRenderer = back.addComponent(MeshRenderer);
+
+        backRenderer.mesh = mesh;
+        backRenderer.sharedMaterials = [dark];
+        created++;
+      }
+
+      let fill = this.cleanProgressFills[index];
+
+      if (!fill?.isValid) fill = root.getChildByName('清扫进度条填充') || undefined;
+
+      if (!fill) {
+        fill = new Node('清扫进度条填充');
+        root.addChild(fill);
+        fill.setPosition(0, 0, 0.26);
+        fill.setScale(5, 0.45, 0.08);
+        const renderer = fill.addComponent(MeshRenderer);
+
+        renderer.mesh = mesh;
+        renderer.sharedMaterials = [amber];
+      }
+
+      this.cleanProgressRoots[index] = root;
+      this.cleanProgressFills[index] = fill;
+    }
+
+    return {
+      created,
+      cleaningProgressBars: this.cleanProgressRoots.length,
+      cleaningProgressFills: this.cleanProgressFills.length,
+      existingTreatmentBarsChanged: false,
+      servicePointsChanged: false,
+    };
   }
 
   /** 静态房号只保留Editor作者语义；运行房名由建设地贴及已建房动态状态提供，避免遮住价格。 */
@@ -1273,6 +1355,7 @@ export class ClinicAuthoring extends Component {
     this.hidePathFloors();
     this.hideStaticRoomLabels();
     await this.reconfigureReceptionLayout();
+    this.ensureCleaningProgressBars();
 
     return {
       preserved: false,
@@ -1308,6 +1391,8 @@ export class ClinicAuthoring extends Component {
       ...this.doorPoints,
       ...this.progressRoots,
       ...this.progressFills,
+      ...this.cleanProgressRoots,
+      ...this.cleanProgressFills,
       ...this.roomLabelNodes,
       ...this.doorCashPoints,
       ...this.roomServiceAreas.map(/** 每房服务范围必须实际保存。 */ (area) => area.node),
@@ -1324,6 +1409,8 @@ export class ClinicAuthoring extends Component {
       rooms: this.roomNodes.length,
       gates: this.gatePoints.length,
       progressBars: this.progressFills.length,
+      cleaningProgressBars: this.cleanProgressRoots.length,
+      cleaningProgressFills: this.cleanProgressFills.length,
       paymentQueueSlots: this.paymentWaitingPoints.length,
       receptionPoint: this.receptionPoint && point(this.receptionPoint),
       receptionAreaVertices: this.receptionArea?.vertices.length || 0,

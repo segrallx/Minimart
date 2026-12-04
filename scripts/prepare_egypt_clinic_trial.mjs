@@ -33,6 +33,12 @@ assert(
 
 game.cancelMove();
 
+assert.equal(
+  game.clinicSystem.pendingTherapyChoice,
+  null,
+  '未建房的自然试玩起点不提前触发疗法选择',
+);
+
 const web = new URL('cocos-first/build/web-desktop/', root);
 const output = new URL('temp/egypt-clinic/', root);
 
@@ -65,7 +71,7 @@ const html = [
   'background:#e5e7d7;color:#28433b;font:18px/1.7 system-ui;text-align:center}',
   'main{padding:28px}h1{font-size:26px}a{color:#174f7c}</style>',
   '<main><h1>正在进入第3章…</h1>',
-  '<p>餐厅已发展完成。踩地贴开放疗养区，建房后靠近床侧完成疗养。</p>',
+  '<p>餐厅已发展完成。踩地贴开放疗养区，建房选择疗法后靠近床侧完成疗养。</p>',
   '<p>顾客会到房门口放金币并离院；走近领取，再到清扫框打扫房间。</p>',
   '<a href="/?scene=unity-egypt1201-video">从第一章开始</a></main>',
   '<script>',

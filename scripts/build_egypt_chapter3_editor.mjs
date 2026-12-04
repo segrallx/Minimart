@@ -155,6 +155,14 @@ if (process.argv.includes('--reception-layout'))
     args: [],
   });
 
+if (process.argv.includes('--cleaning-progress'))
+  await call('cocos_scene', {
+    action: 'execute_method',
+    uuid: clinic.properties.uuid.value,
+    name: 'ensureCleaningProgressBars',
+    args: [],
+  });
+
 await call('cocos_scene', { action: 'save' });
 
 const compiled = await call('cocos_scene', {
@@ -177,6 +185,8 @@ if (
   audit.rooms !== 6 ||
   audit.gates !== 2 ||
   audit.progressBars !== 6 ||
+  audit.cleaningProgressBars !== 6 ||
+  audit.cleaningProgressFills !== 6 ||
   audit.paymentQueueSlots !== 6 ||
   audit.references !== audit.validReferences ||
   audit.missingMeshes ||

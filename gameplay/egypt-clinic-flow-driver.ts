@@ -11,6 +11,7 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
   restaurantReady = false;
   completedRooms = new Set<string>();
   observedGame: any = null;
+  therapyChoices: any[] = [];
 
   /** 试玩起点模式只在自然建齐餐厅并挣足首房费用后停止，医馆区域仍需玩家亲自付费。 */
   constructor(options: { stopBeforeClinic?: boolean } = {}) {
@@ -35,6 +36,7 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
       amount: event.amount,
       cashSource: event.cashSource,
       operatorId: event.operatorId,
+      therapy: event.therapy,
       position: patient ? { x: patient.x, y: patient.y || 0, z: patient.z } : null,
     });
 
@@ -294,13 +296,44 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
     return state.time - mission.started >= 0.5;
   }
 
-  /** 每帧只发送普通移动，长时间无进展时保留任务和床况诊断，不用传送修复路线。 */
+  /** 只发送普通移动与正式疗法选择，长时间无进展时保留诊断，不用传送修复路线。 */
   override update(game: any, dt: number): void {
     if (this.done) return;
 
     this.observedGame = game;
     this.attach(game);
     this.firstChapter.attach(game);
+
+    const pending = game.clinicSystem.pendingTherapyChoice;
+
+    if (pending) {
+      const index = game.levelDefinition.clinic.rooms.findIndex(
+        /** 疗法按稳定房号交替，不依赖getter是否复制了房间定义对象。 */
+        (room: any) => room.id === pending.id,
+      );
+
+      const therapy = index % 2 === 0 ? 'acupuncture' : 'mummy';
+      const before = { money: game.state.money, revenue: game.state.clinic.revenue };
+
+      if (!game.clinicSystem.chooseTherapy(pending.id, therapy))
+        throw new Error('正常选择已付费房间的疗法失败：' + pending.id);
+
+      const choice = {
+        roomId: pending.id,
+        therapy,
+        before,
+        after: { money: game.state.money, revenue: game.state.clinic.revenue },
+      };
+
+      if (
+        choice.before.money !== choice.after.money ||
+        choice.before.revenue !== choice.after.revenue
+      )
+        throw new Error('疗法名称选择不能改变钱包或疗养收入');
+
+      this.therapyChoices.push(choice);
+      this.log(game, 'therapy-choice', choice);
+    }
 
     if (!game.state.unlockedStages.includes('video-expansion')) {
       this.firstChapter.update(game, dt);

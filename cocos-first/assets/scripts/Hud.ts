@@ -163,6 +163,8 @@ export class Hud {
     this.root.addEventListener(
       'keydown',
       /* 升级面板打开时约束焦点和分类切换，并阻止方向键传到角色移动输入。 */ (event) => {
+        if (this.handleClinicTherapyKeydown(event)) return;
+
         if (!this.upgradesOpen) return;
 
         event.stopPropagation();
@@ -239,6 +241,13 @@ export class Hud {
       if (this.upgradeCameraHidden) return;
 
       if (e.code === 'Escape') {
+        if (this.q('.mm-overlay').dataset.kind === 'clinic-therapy') {
+          e.preventDefault();
+          e.stopPropagation();
+
+          return;
+        }
+
         if (this.upgradesOpen) this.hideUpgrades();
         else if (this.menuOpen) this.setMenu(false);
         else if (!this.q('.mm-overlay').hidden) {
@@ -332,6 +341,23 @@ export class Hud {
     const b = (e.target as HTMLElement).closest('button') as HTMLButtonElement;
 
     if (!b || b.disabled) return;
+
+    if (this.game?.clinicSystem?.pendingTherapyChoice) {
+      const room = this.game?.clinicSystem?.pendingTherapyChoice;
+      const therapy = b.dataset.therapy;
+
+      if (
+        room &&
+        b.dataset.clinicRoom === room.id &&
+        (therapy === 'acupuncture' || therapy === 'mummy')
+      ) {
+        this.handlers.tap?.();
+        this.handlers.action('clinic-therapy', { roomId: room.id, therapy });
+        this.syncClinicTherapyChoice();
+      }
+
+      return;
+    }
 
     this.handlers.tap?.();
 
@@ -1492,6 +1518,8 @@ export class Hud {
 
     const overlay = this.q('.mm-overlay');
 
+    if (this.syncClinicTherapyChoice()) return;
+
     if (state.paused && overlay.hidden) {
       this.axis.x = this.axis.z = 0;
 
@@ -1535,6 +1563,75 @@ export class Hud {
     }
   }
 
+  /** 新房付清后必须先选疗法；仅在待选房变化时重建弹窗，保留连续帧的键盘焦点。 */
+  private syncClinicTherapyChoice(): boolean {
+    const room = this.game?.clinicSystem?.pendingTherapyChoice;
+    const overlay = this.q('.mm-overlay');
+
+    if (!room) {
+      if (overlay.dataset.kind === 'clinic-therapy') this.closeOverlay();
+
+      return false;
+    }
+
+    if (overlay.dataset.kind === 'clinic-therapy' && overlay.dataset.clinicRoom === room.id)
+      return true;
+
+    this.hideUpgrades();
+    this.setMenu(false);
+    const roomNumber = this.esc(String(room.id).match(/\d+$/)?.[0] || room.id);
+    const roomId = this.esc(room.id);
+
+    this.showDialog(
+      [
+        `<h2 id="mm-clinic-therapy-title">为${roomNumber}房选择疗法</h2>`,
+        '<div class="mm-clinic-therapy-options">',
+        `<button type="button" data-clinic-room="${roomId}" data-therapy="acupuncture">`,
+        '针灸疗法</button>',
+        `<button type="button" data-clinic-room="${roomId}" data-therapy="mummy">`,
+        '木乃伊疗法</button></div>',
+      ].join(''),
+    );
+
+    overlay.dataset.kind = 'clinic-therapy';
+    overlay.dataset.clinicRoom = room.id;
+    this.q('.mm-dialog').setAttribute('aria-labelledby', 'mm-clinic-therapy-title');
+
+    return true;
+  }
+
+  /** 选择疗法时封住键盘冒泡和退出，并将 Tab 焦点循环限制在两个同等选项内。 */
+  private handleClinicTherapyKeydown(event: KeyboardEvent): boolean {
+    if (this.q('.mm-overlay').dataset.kind !== 'clinic-therapy') return false;
+
+    event.stopPropagation();
+
+    if (event.key === 'Escape') event.preventDefault();
+
+    if (event.key === 'Tab') {
+      const buttons = Array.from(
+        this.q('.mm-dialog').querySelectorAll<HTMLButtonElement>('button:not(:disabled)'),
+      );
+
+      const first = buttons[0],
+        last = buttons[buttons.length - 1],
+        target = event.target;
+
+      if (event.shiftKey && (target === first || !buttons.includes(target as HTMLButtonElement))) {
+        event.preventDefault();
+        last?.focus();
+      } else if (
+        !event.shiftKey &&
+        (target === last || !buttons.includes(target as HTMLButtonElement))
+      ) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+
+    return true;
+  }
+
   /** 显示通用弹窗并清空手势轴，将焦点交给弹窗按钮而不修改经营参数。 */
   private showDialog(content: string) {
     const overlay = this.q('.mm-overlay');
@@ -1542,6 +1639,8 @@ export class Hud {
     this.resetConfirmationStep = 0;
     overlay.hidden = false;
     delete overlay.dataset.kind;
+    delete overlay.dataset.clinicRoom;
+    this.q('.mm-dialog')?.removeAttribute?.('aria-labelledby');
     this.q('.mm-dialog-content').innerHTML = content;
     this.axis.x = this.axis.z = 0;
 
@@ -1555,11 +1654,17 @@ export class Hud {
   /** 隐藏通用弹窗并清除类型标记，避免后续状态误判为暂停弹窗。 */
   private closeOverlay() {
     const overlay = this.q('.mm-overlay');
+
+    if (overlay.dataset.kind === 'clinic-therapy' && this.game?.clinicSystem?.pendingTherapyChoice)
+      return;
+
     const fromScenePicker = overlay.dataset.kind === 'scene-picker';
 
     this.resetConfirmationStep = 0;
     overlay.hidden = true;
     delete overlay.dataset.kind;
+    delete overlay.dataset.clinicRoom;
+    this.q('.mm-dialog')?.removeAttribute?.('aria-labelledby');
 
     if (fromScenePicker) this.q('.mm-scene-launch')?.focus();
   }

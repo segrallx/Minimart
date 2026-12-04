@@ -125,6 +125,44 @@ async function snapshot() {
   );
 }
 
+/** 清扫条必须跟随实际清扫者，并与同一房间的模拟进度和垃圾显隐保持一致。 */
+async function cleaningSnapshot() {
+  return page.evaluate(
+    /** 读取真实作者条的满宽缓存，不能只凭界面文字存在就认定进度正确。 */
+    () => {
+      const component = window.__mm;
+      const game = component.simulation;
+      const room = game.state.clinic.rooms[0];
+
+      component.sceneView.sync(game.state, game);
+      const author = component.levelAuthoring.getClinicAuthoring();
+      const index = author.roomIds.indexOf(room.id);
+      const root = author.cleanProgressRoots[index];
+      const fill = author.cleanProgressFills[index];
+      const pose = component.sceneView.clinic.progressPoses.get(fill);
+      const cleaner = component.sceneView.actorRenderer.actors.get(room.cleanerId || 'player');
+
+      return {
+        phase: room.phase,
+        hasTrash: room.hasTrash,
+        dirtyNodeActive: author.dirtyNodes[index].activeInHierarchy,
+        progress: room.cleanProgress,
+        active: room.cleaningActive,
+        cleanerId: room.cleanerId,
+        worldProgressActive: root.activeInHierarchy,
+        fillActive: fill.activeInHierarchy,
+        fillFraction: fill.scale.x / pose.scale[0],
+        barPosition: { x: root.worldPosition.x, y: root.worldPosition.y, z: root.worldPosition.z },
+        actorPosition: {
+          x: cleaner.node.worldPosition.x,
+          y: cleaner.node.worldPosition.y,
+          z: cleaner.node.worldPosition.z,
+        },
+      };
+    },
+  );
+}
+
 /** 摄影只调整已有镜头，真实世界节点、玩家位置与经营结果保持不变。 */
 async function screenshot(name, target, height = 34) {
   await page.evaluate(
@@ -218,6 +256,13 @@ async function padTexture(id) {
 }
 
 try {
+  const seedResponse = await context.request.get(origin + '/clinic-trial-save.json');
+
+  assert.equal(seedResponse.status(), 200);
+  const seed = await seedResponse.json();
+
+  report.seedMoney = seed.state.money;
+  assert(report.seedMoney >= 420, '自然起点必须已挣够区域260与首房160的费用');
   await page.goto(report.url, { waitUntil: 'domcontentloaded' });
   await ready();
   assert(new URL(page.url()).searchParams.get('scene') === 'unity-egypt1201-video');
@@ -225,7 +270,7 @@ try {
   assert.equal(report.initial.saveKey, trialKey);
   assert.equal(report.initial.officialValue, null, '首次进入不能创建或写入正式档');
   assert(report.initial.trialExists);
-  assert.equal(report.initial.money, 420, '自然起点须保留实际挣出的420金币');
+  assert.equal(report.initial.money, report.seedMoney, '入口须保留当前基线自然挣出的真实金额');
   assert(report.initial.pad.visible && report.initial.pad.available);
   assert(!report.initial.stages.includes('clinic-expansion'));
 
@@ -303,7 +348,7 @@ try {
   await screenshot('trial-02-first-room-build-pad.png', { x: -25, y: 0, z: -76 }, 34);
 
   report.firstRoom = await page.evaluate(
-    /** 从已开南门进入医馆，正常付160建首房并在独立接诊台接待真实患者。 */
+    /** 从已开南门进入医馆，正常付160建首房，保留正式疗法选择等待状态。 */
     () => {
       const component = window.__mm;
       const game = component.simulation;
@@ -325,6 +370,73 @@ try {
       if (!game.station(room.stationId).active) throw new Error('实际支付160后首房仍未营业');
 
       const after = game.state.money;
+
+      for (let frame = 0; frame < 60; frame++) game.update(0.05);
+
+      const pending = game.clinicSystem.pendingTherapyChoice;
+      const current = game.state.clinic.rooms[0];
+
+      component.sceneView.sync(game.state, game);
+      component.hud.update(game.state, game);
+
+      return {
+        before,
+        after,
+        pendingRoomId: pending?.id,
+        therapy: current.therapy,
+        therapyChoicePending: current.therapyChoicePending,
+        customerId: current.customerId,
+        served: game.state.clinic.served,
+      };
+    },
+  );
+
+  assert.equal(report.firstRoom.before - report.firstRoom.after, 160);
+  assert.equal(report.firstRoom.pendingRoomId, 'clinic-room-01');
+  assert.equal(report.firstRoom.therapy, null);
+  assert(report.firstRoom.therapyChoicePending);
+  assert.equal(report.firstRoom.customerId, null, '未选疗法的新房不能自动分配患者');
+  assert.equal(report.firstRoom.served, 0);
+  await screenshot('trial-10-room-therapy-choice.png', { x: -25, y: 0, z: -76 }, 34);
+
+  const acupuncture = page.getByRole('button', { name: '针灸疗法', exact: true });
+  const mummy = page.getByRole('button', { name: '木乃伊疗法', exact: true });
+
+  await acupuncture.waitFor({ state: 'visible' });
+  await mummy.waitFor({ state: 'visible' });
+  assert(await acupuncture.isEnabled());
+  assert(await mummy.isEnabled());
+  const beforeChoice = await snapshot();
+
+  await mummy.click();
+  report.therapyChoice = await snapshot();
+  assert.equal(report.therapyChoice.clinic.rooms[0].therapy, 'mummy');
+  assert.equal(report.therapyChoice.clinic.rooms[0].therapyChoicePending, false);
+  assert.equal(report.therapyChoice.money, beforeChoice.money);
+  assert.equal(report.therapyChoice.clinic.revenue, beforeChoice.clinic.revenue);
+
+  await page.evaluate(
+    /** 正式保存并重复进入，验证已选疗法不被入口种子覆盖或再次要求选择。 */
+    () => window.__mm.save(),
+  );
+
+  await page.goto(report.url, { waitUntil: 'domcontentloaded' });
+  await ready();
+  report.therapyReentered = await snapshot();
+  assert.equal(report.therapyReentered.clinic.rooms[0].therapy, 'mummy');
+  assert.equal(report.therapyReentered.clinic.rooms[0].therapyChoicePending, false);
+  assert.equal(report.therapyReentered.money, beforeChoice.money);
+  assert.equal(report.therapyReentered.officialValue, null);
+  assert(!(await acupuncture.isVisible()), '已选房间读档后不能重复弹疗法选择');
+  assert(!(await mummy.isVisible()));
+
+  report.firstAdmission = await page.evaluate(
+    /** 已选疗法的首房通过正常候诊接待和步行入床，不能由选择动作直接生成患者。 */
+    () => {
+      const component = window.__mm;
+      const game = component.simulation;
+      const definition = game.levelDefinition.clinic;
+      const room = definition.rooms[0];
 
       if (!game.moveTo(definition.receptionPoint.x, definition.receptionPoint.z))
         throw new Error('首房到医馆独立接诊点没有路径');
@@ -354,12 +466,11 @@ try {
 
       component.sceneView.sync(game.state, game);
 
-      return { before, after, patientId: patient.id, restaurant: !!patient.restaurant };
+      return { patientId: patient.id, restaurant: !!patient.restaurant };
     },
   );
 
-  assert.equal(report.firstRoom.before - report.firstRoom.after, 160);
-  assert.equal(report.firstRoom.restaurant, false);
+  assert.equal(report.firstAdmission.restaurant, false);
 
   report.healing = await page.evaluate(
     /** 玩家正常靠近床侧，停在半程拍摄真实原生疗养条。 */
@@ -490,7 +601,7 @@ try {
   await screenshot('trial-05-garbage-and-door-coins.png', { x: -25, y: 0, z: -70 }, 32);
 
   report.cleanup = await page.evaluate(
-    /** 玩家先实际到本房门口领钱，再到独立清扫点持续工作，垃圾清除后才空房。 */
+    /** 玩家先实际到本房门口领钱，再到独立清扫点，停在半程检查真实头顶进度条。 */
     () => {
       const component = window.__mm;
       const game = component.simulation;
@@ -543,28 +654,20 @@ try {
       }
 
       const cleaningStarted = game.state.time;
+      const progressAtPoint = room.cleanProgress;
 
-      for (let frame = 0; frame < 10; frame++) game.update(0.05);
+      for (let frame = 0; frame < 40 && room.cleanProgress < 0.4; frame++) game.update(0.05);
 
       const partial = { phase: room.phase, hasTrash: room.hasTrash, progress: room.cleanProgress };
 
-      for (let frame = 0; frame < 120 && room.phase === 'dirty'; frame++) game.update(0.05);
-
       component.sceneView.sync(game.state, game);
-      const author = component.levelAuthoring.getClinicAuthoring();
-
-      component.save();
 
       return {
         before,
         afterPickup,
         partial,
-        afterPhase: room.phase,
-        afterHasTrash: room.hasTrash,
-        dirtyNodeActive: author.dirtyNodes[0].activeInHierarchy,
         cleaningSecondsAtPoint: game.state.time - cleaningStarted,
-        turnovers: room.completedTurnovers,
-        officialValue: localStorage.getItem('mm-unity-egypt1201-video-v1'),
+        previousCleaningProgress: progressAtPoint,
       };
     },
   );
@@ -572,10 +675,113 @@ try {
   assert.equal(report.cleanup.afterPickup - report.cleanup.before, 30);
   assert.equal(report.cleanup.partial.phase, 'dirty');
   assert(report.cleanup.partial.hasTrash && report.cleanup.partial.progress > 0);
-  assert.equal(report.cleanup.afterPhase, 'empty');
-  assert(!report.cleanup.afterHasTrash && !report.cleanup.dirtyNodeActive);
-  assert(report.cleanup.turnovers >= 1);
-  assert.equal(report.cleanup.officialValue, null);
+  report.cleaningHalfway = await cleaningSnapshot();
+  assert(report.cleaningHalfway.active && report.cleaningHalfway.worldProgressActive);
+  assert(report.cleaningHalfway.fillActive && report.cleaningHalfway.dirtyNodeActive);
+  assert.equal(report.cleaningHalfway.cleanerId, 'player');
+  assert(Math.abs(report.cleaningHalfway.fillFraction - report.cleaningHalfway.progress) < 1e-6);
+  assert(report.cleaningHalfway.progress >= 0.4 && report.cleaningHalfway.progress < 0.8);
+  assert(report.cleaningHalfway.barPosition.y > report.cleaningHalfway.actorPosition.y + 5);
+
+  assert(
+    Math.hypot(
+      report.cleaningHalfway.barPosition.x - report.cleaningHalfway.actorPosition.x,
+      report.cleaningHalfway.barPosition.z - report.cleaningHalfway.actorPosition.z,
+    ) < 0.1,
+    '清扫进度条须位于实际工作玩家的头顶，不能固定留在地面清扫点上',
+  );
+
+  await screenshot('trial-07-cleaning-head-progress.png', { x: -23, y: 0, z: -67 }, 25);
+
+  report.cleaningPause = await page.evaluate(
+    /** 真实走回分离的疗养位，离开清扫范围后驻留两秒，不改房态或玩家坐标。 */
+    () => {
+      const component = window.__mm;
+      const game = component.simulation;
+      const authored = game.levelDefinition.clinic.rooms[0];
+      const room = game.state.clinic.rooms[0];
+
+      if (!game.moveTo(authored.servicePoint.x, authored.servicePoint.z))
+        throw new Error('清扫中途离开操作区没有连续路径');
+
+      for (let frame = 0; frame < 800; frame++) {
+        game.update(0.05);
+
+        if (
+          Math.hypot(
+            game.state.player.x - authored.servicePoint.x,
+            game.state.player.z - authored.servicePoint.z,
+          ) < 0.35
+        )
+          break;
+      }
+
+      const before = room.cleanProgress;
+
+      for (let frame = 0; frame < 40; frame++) game.update(0.05);
+
+      return { before, after: room.cleanProgress, phase: room.phase, hasTrash: room.hasTrash };
+    },
+  );
+
+  report.cleaningPausedBar = await cleaningSnapshot();
+  assert.equal(report.cleaningPause.before, report.cleaningPause.after);
+  assert.equal(report.cleaningPause.phase, 'dirty');
+  assert(report.cleaningPause.hasTrash && report.cleaningPausedBar.dirtyNodeActive);
+  assert(!report.cleaningPausedBar.active && !report.cleaningPausedBar.worldProgressActive);
+  await screenshot('trial-08-left-cleaning-progress-hidden.png', { x: -23, y: 0, z: -65 }, 27);
+
+  await page.evaluate(
+    /** 正常走回清扫点使累计进度续跑，仍在完成前保留一帧真实工作状态。 */
+    () => {
+      const game = window.__mm.simulation;
+      const authored = game.levelDefinition.clinic.rooms[0];
+      const room = game.state.clinic.rooms[0];
+
+      if (!game.moveTo(authored.cleanPoint.x, authored.cleanPoint.z))
+        throw new Error('中断后返回清扫点没有连续路径');
+
+      for (let frame = 0; frame < 800 && !room.cleaningActive; frame++) game.update(0.05);
+    },
+  );
+
+  report.cleaningResumed = await cleaningSnapshot();
+  assert(report.cleaningResumed.active && report.cleaningResumed.worldProgressActive);
+  assert(report.cleaningResumed.progress > report.cleaningPause.after);
+  assert(Math.abs(report.cleaningResumed.fillFraction - report.cleaningResumed.progress) < 1e-6);
+  await screenshot('trial-09-returned-cleaning-progress.png', { x: -23, y: 0, z: -67 }, 25);
+
+  report.cleaningComplete = await page.evaluate(
+    /** 累计真实清扫达到两秒后保存，条和垃圾都必须由业务完成自行隐藏。 */
+    () => {
+      const component = window.__mm;
+      const game = component.simulation;
+      const room = game.state.clinic.rooms[0];
+      const started = game.state.time;
+      const previous = room.cleanProgress;
+
+      for (let frame = 0; frame < 160 && room.phase === 'dirty'; frame++) game.update(0.05);
+
+      component.sceneView.sync(game.state, game);
+      component.save();
+
+      return {
+        totalAccumulatedCleaningSeconds:
+          previous * (game.levelDefinition.clinic.cleanSeconds || 2) + game.state.time - started,
+        turnovers: room.completedTurnovers,
+        officialValue: localStorage.getItem('mm-unity-egypt1201-video-v1'),
+      };
+    },
+  );
+
+  report.cleaningComplete.bar = await cleaningSnapshot();
+  assert.equal(report.cleaningComplete.bar.phase, 'empty');
+  assert(!report.cleaningComplete.bar.hasTrash && !report.cleaningComplete.bar.dirtyNodeActive);
+  assert(!report.cleaningComplete.bar.active && !report.cleaningComplete.bar.worldProgressActive);
+  assert(!report.cleaningComplete.bar.fillActive);
+  assert(report.cleaningComplete.totalAccumulatedCleaningSeconds >= 2 - 1e-6);
+  assert(report.cleaningComplete.turnovers >= 1);
+  assert.equal(report.cleaningComplete.officialValue, null);
   await screenshot('trial-06-room-cleaned.png', { x: -23, y: 0, z: -65 }, 27);
   assert.deepEqual(report.errors, []);
   assert.deepEqual(report.network, []);

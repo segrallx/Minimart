@@ -691,7 +691,7 @@ export class MiniMart extends Component {
     }
   }
 
-  /** 处理菜单、手动补款、暂停和重开并刷新存档；补款不计经营收入，也不代付地贴。 */
+  /** 处理菜单、疗法选择、手动补款与重开并存档；疗法只记房间偏好，补款不计收入。 */
   action(name: string, payload: any) {
     if (!this.simulation || this.resetting) return;
 
@@ -719,6 +719,13 @@ export class MiniMart extends Component {
     } else if (name === 'discard') {
       this.simulation.discardInventory();
       this.hud.toast('已清空背包');
+    } else if (name === 'clinic-therapy') {
+      const selected = this.simulation.clinicSystem?.chooseTherapy(
+        payload?.roomId,
+        payload?.therapy,
+      );
+
+      if (selected) this.inputController?.cancel();
     } else if (name === 'sound') {
       this.audio.toggle('sound');
     } else if (name === 'music') {

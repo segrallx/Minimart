@@ -12,14 +12,14 @@
     {
       "name": "clinic-trial.html",
       "status": 200,
-      "bytes": 1540,
+      "bytes": 1635,
       "contentType": "text/html",
       "url": "http://127.0.0.1:8511/clinic-trial.html"
     },
     {
       "name": "clinic-trial-save.json",
       "status": 200,
-      "bytes": 68264,
+      "bytes": 73024,
       "contentType": "application/json",
       "url": "http://127.0.0.1:8511/clinic-trial-save.json"
     }
@@ -27,16 +27,17 @@
   "formalSaveKey": "mm-unity-egypt1201-video-v1",
   "trialSaveKey": "mm-unity-egypt1201-video-v1:unlock-editor:clinic:chapter3-trial-v1",
   "automaticRun": false,
-  "saveMoney": 420,
+  "saveMoney": 436,
   "clinicUnlocked": false,
   "roomsBuilt": 0,
   "clinicServed": 0,
   "clinicRevenue": 0,
-  "simulatedSeconds": 1061.0499999995827,
+  "simulatedSeconds": 794.2999999998253,
   "repeatedEntry": "localStorage已有独立试玩档时不覆写，继续该档",
   "startPosition": {
     "x": -44.99268446787082,
     "z": -30.99692415126387
   },
-  "browserRegression": "trial-browser.json"
+  "browserRegression": "trial-browser.json",
+  "paymentMode": "顾客实际到所属房门口自动放币，各房stationId独立归属；前台只接诊"
 }

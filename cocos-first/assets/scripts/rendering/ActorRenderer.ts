@@ -244,6 +244,7 @@ export class ActorRenderer {
         }
 
       a.clinicHalfHeight = Number.isFinite(lower + upper) ? (lower + upper) / 2 : 3;
+      a.clinicHeadHeight = Number.isFinite(upper) ? upper : 6;
 
       this.actors.set(id, a);
 

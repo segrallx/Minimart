@@ -268,6 +268,179 @@ test('近身治疗累计四秒，离开隐藏并暂停原有进度', () => {
   assert.equal(game.state.clinic.revenue, 0);
 });
 
+/** 付费建房后必须先选名称，非法选项、锁房和重复选择都不能改变经营资金。 */
+test('新付费房等待疗法选择，选完才分房且不能重复或选择锁房', () => {
+  const { definition, rooms } = fixture({ roomCount: 0 });
+  const events = [];
+
+  const game = new Game({
+    levelDefinition: { ...definition, startingMoney: 5 },
+    /** 选择事件只记录通知，不能回调修改房间或金钱。 */
+    onEvent: (event) => events.push(event),
+  });
+
+  assert.equal(game.unlock(rooms[0].stageId), true);
+  tick(game, 0.05);
+  const room = game.state.clinic.rooms[0];
+  const wallet = game.state.money;
+
+  assert.equal(wallet, 4);
+  assert.equal(room.built, true);
+  assert.equal(room.therapy, null);
+  assert.equal(room.therapyChoicePending, true);
+  assert.equal(game.clinicSystem.pendingTherapyChoice.id, rooms[0].id);
+  stand(game, definition.clinic.receptionPoint);
+  tick(game, 10);
+  assert.equal(room.customerId, null);
+  assert.equal(room.cycleNumber, 0);
+  assert.equal(game.clinicSystem.chooseTherapy(rooms[1].id, 'mummy'), false);
+  assert.equal(game.clinicSystem.chooseTherapy(rooms[0].id, 'unknown'), false);
+  assert.equal(game.clinicSystem.chooseTherapy('unknown-room', 'acupuncture'), false);
+  assert.equal(game.clinicSystem.chooseTherapy(rooms[0].id, 'acupuncture'), true);
+  assert.equal(room.therapy, 'acupuncture');
+  assert.equal(room.therapyChoicePending, false);
+  assert.equal(game.clinicSystem.pendingTherapyChoice, null);
+  assert.equal(game.clinicSystem.chooseTherapy(rooms[0].id, 'mummy'), false);
+  assert.equal(room.therapy, 'acupuncture');
+  assert.equal(game.state.money, wallet);
+  assert.equal(game.state.clinic.revenue, 0);
+  assert.equal(game.levelDefinition.clinic.treatmentSeconds, 4);
+
+  assert.equal(
+    events.filter(
+      /** 只有成功选择一次才发送一次事件。 */ (event) => event.type === 'clinic-therapy-chosen',
+    ).length,
+    1,
+  );
+
+  until(
+    game,
+    /** 真正选择后才允许接诊员或玩家把患者分配进本房。 */
+    () =>
+      game.state.customers.some(
+        /** 仍由正式接诊与导航进入床位。 */ (customer) => customer.phase === 'clinic-treat',
+      ),
+  );
+});
+
+/** 两种疗法只改变持久名称，完整疗养、放币和清洁流程的时间与收益一致。 */
+test('针灸和木乃伊疗法的四秒疗养及三十金币收益完全等价', () => {
+  const outcomes = [];
+
+  for (const therapy of ['acupuncture', 'mummy']) {
+    const { definition, rooms } = fixture({ roomCount: 0 });
+    const game = new Game({ levelDefinition: { ...definition, startingMoney: 5 } });
+
+    assert.equal(game.unlock(rooms[0].stageId), true);
+    tick(game, 0.05);
+    const wallet = game.state.money;
+
+    assert.equal(game.clinicSystem.chooseTherapy(rooms[0].id, therapy), true);
+    assert.equal(game.state.money, wallet);
+    const patient = admitFirst(game);
+
+    stand(game, rooms[0].servicePoint);
+    tick(game, 2);
+    assert(Math.abs(game.state.clinic.rooms[0].healingProgress - 0.5) < 1e-6);
+    tick(game, 2);
+    assert.equal(patient.phase, 'clinic-pay');
+    assert.equal(game.state.clinic.rooms[0].hasTrash, true);
+    stand(game, { x: 90, z: -60 });
+
+    until(
+      game,
+      /** 两个名称都由患者实际到房门放下相同金额，不另加疗法费。 */
+      () => patient.clinicPaymentCreated,
+    );
+
+    stand(game, rooms[0].cleanPoint);
+    tick(game, 2);
+
+    outcomes.push({
+      served: game.state.clinic.served,
+      revenue: game.state.clinic.revenue,
+      turnovers: game.state.clinic.turnovers,
+      treatmentSeconds: game.levelDefinition.clinic.treatmentSeconds,
+      remainingMoney: game.state.money,
+    });
+
+    assert.equal(game.state.clinic.rooms[0].therapy, therapy);
+  }
+
+  assert.deepEqual(outcomes[0], outcomes[1]);
+  assert.equal(outcomes[0].revenue, 30);
+  assert.equal(outcomes[0].treatmentSeconds, 4);
+});
+
+/** 在付清房费的事件边界刷新也必须保留待选，选完后再次刷新保留原选择。 */
+test('付费房待选和已选状态独立保存，刷新不能绕过或重选', () => {
+  const { definition, rooms } = fixture({ roomCount: 0 });
+  const configured = { ...definition, startingMoney: 5 };
+  const game = new Game({ levelDefinition: configured });
+
+  assert.equal(game.unlock(rooms[0].stageId), true);
+  const restored = new Game({ levelDefinition: configured });
+
+  assert.equal(restored.load(game.serialize()), true);
+  tick(restored, 0.05);
+  assert.equal(restored.clinicSystem.pendingTherapyChoice.id, rooms[0].id);
+  assert.equal(restored.state.clinic.rooms[0].therapy, null);
+  assert.equal(restored.state.clinic.rooms[0].therapyChoicePending, true);
+  const pendingAgain = new Game({ levelDefinition: configured });
+
+  assert.equal(pendingAgain.load(restored.serialize()), true);
+  stand(pendingAgain, definition.clinic.receptionPoint);
+  tick(pendingAgain, 5);
+  assert.equal(pendingAgain.clinicSystem.pendingTherapyChoice.id, rooms[0].id);
+  assert.equal(pendingAgain.state.clinic.rooms[0].customerId, null);
+  assert.equal(pendingAgain.clinicSystem.chooseTherapy(rooms[0].id, 'mummy'), true);
+  const selected = new Game({ levelDefinition: configured });
+
+  assert.equal(selected.load(pendingAgain.serialize()), true);
+  assert.equal(selected.state.clinic.rooms[0].therapy, 'mummy');
+  assert.equal(selected.state.clinic.rooms[0].therapyChoicePending, false);
+  assert.equal(selected.clinicSystem.pendingTherapyChoice, null);
+  assert.equal(selected.clinicSystem.chooseTherapy(rooms[0].id, 'acupuncture'), false);
+  assert.equal(selected.state.money, 4);
+});
+
+/** 初始预开与旧存档的已建房默认针灸，不能突然弹出六个历史房间的补选。 */
+test('初始开放及旧已建六房默认针灸，不补弹历史选择或重置进度', () => {
+  const { game, definition } = fixture({ roomCount: 6, maxCustomers: 0 });
+
+  tick(game, 0.05);
+  assert.equal(game.clinicSystem.pendingTherapyChoice, null);
+
+  assert(
+    game.state.clinic.rooms.every(
+      /** 初始化床位拥有兼容名称，但没有新增待选任务。 */
+      (room) => room.therapy === 'acupuncture' && !room.therapyChoicePending,
+    ),
+  );
+
+  const legacy = JSON.parse(game.serialize());
+
+  for (const room of legacy.state.clinic.rooms) {
+    delete room.therapy;
+    delete room.therapyChoicePending;
+  }
+
+  const restored = new Game({ levelDefinition: definition });
+
+  assert.equal(restored.load(legacy), true);
+  assert.equal(restored.clinicSystem.pendingTherapyChoice, null);
+
+  assert(
+    restored.state.clinic.rooms.every(
+      /** 历史已建房不因加入显示名称而被暂停或要求再付款。 */
+      (room) => room.built && room.therapy === 'acupuncture' && !room.therapyChoicePending,
+    ),
+  );
+
+  assert.equal(restored.state.money, legacy.state.money);
+  assert.equal(restored.state.clinic.revenue, legacy.state.clinic.revenue);
+});
+
 /** 入章提示按真实地贴门槛与距离出现，未完成餐厅或仍在远处时保留原章目标。 */
 test('第3章地贴可用且三十单位内才提示整区解锁', () => {
   const { definition } = fixture({ region: false });
@@ -517,6 +690,146 @@ test('第一枚门口金币事件内存档仍能恢复整单及本房归属', ()
   );
 });
 
+/** 玩家清扫有自己的实时动作标记，离开和读档只隐藏进度显示，不丢失已完成时长。 */
+test('玩家清扫半程离开暂停，返回继续，读档先隐藏直到再次真实清扫', () => {
+  const { game, rooms } = fixture();
+
+  admitFirst(game);
+  stand(game, rooms[0].servicePoint);
+  tick(game, 4);
+  stand(game, rooms[0].cleanPoint);
+  tick(game, 1);
+  const room = game.state.clinic.rooms[0];
+
+  assert.equal(room.cleaningActive, true);
+  assert.equal(room.cleanerId, 'player');
+  assert.equal(room.cleaningUpdatedAt, game.state.time);
+  assert(Math.abs(room.cleanProgress - 0.5) < 1e-6);
+  stand(game, rooms[0].servicePoint);
+  tick(game, 2);
+  assert.equal(room.cleaningActive, false);
+  assert(Math.abs(room.cleanProgress - 0.5) < 1e-6);
+  stand(game, rooms[0].cleanPoint);
+  tick(game, 0.2);
+  assert.equal(room.cleaningActive, true);
+  assert(Math.abs(room.cleanProgress - 0.6) < 1e-6);
+  const restored = fixture().game;
+
+  assert.equal(restored.load(game.serialize()), true);
+  const recovered = restored.state.clinic.rooms[0];
+
+  assert.equal(recovered.cleaningActive, false);
+  assert.equal(recovered.cleaningUpdatedAt, -1);
+  assert(Math.abs(recovered.cleanProgress - 0.6) < 1e-6);
+  stand(restored, rooms[0].servicePoint);
+  tick(restored, 1);
+  assert.equal(recovered.cleaningActive, false);
+  assert(Math.abs(recovered.cleanProgress - 0.6) < 1e-6);
+  stand(restored, rooms[0].cleanPoint);
+  tick(restored, 0.1);
+  assert.equal(recovered.cleaningActive, true);
+  const beforeReset = recovered.cleanProgress;
+
+  restored.clinicSystem.resetInteraction();
+  assert.equal(recovered.cleaningActive, false);
+  assert.equal(recovered.cleanProgress, beforeReset);
+  tick(restored, 0.7);
+  assert.equal(recovered.phase, 'empty');
+  assert.equal(recovered.cleaningActive, false);
+  assert.equal(recovered.cleanerId, null);
+  assert.equal(recovered.cleanProgress, 0);
+  assert.equal(recovered.hasTrash, false);
+});
+
+/** 保洁只有走到清洁位才显示自己的清扫进度，离开工作位时使用相同暂停规则。 */
+test('保洁头顶清扫状态绑定员工，走开暂停且返回完成后隐藏', () => {
+  const { game, rooms } = fixture();
+
+  admitFirst(game);
+  stand(game, rooms[0].servicePoint);
+  tick(game, 4);
+  stand(game, { x: 90, z: -60 });
+  game._applyHire('clinic-housekeeper');
+
+  const housekeeper = game.state.workers.find(
+    /** 使用真实招聘角色验证工作帧，而不注入清扫进度。 */
+    (worker) => worker.role === 'clinic-housekeeper',
+  );
+
+  const room = game.state.clinic.rooms[0];
+
+  tick(game, 0.1);
+  assert.equal(room.cleaningActive, false);
+  assert.equal(room.cleanProgress, 0);
+
+  until(
+    game,
+    /** 保洁到位后通过正式工作入口产生可见的部分进度。 */
+    () => room.cleaningActive && room.cleanProgress >= 0.2,
+  );
+
+  assert.equal(room.cleanerId, housekeeper.id);
+  assert.equal(room.cleaningUpdatedAt, game.state.time);
+  const progress = room.cleanProgress;
+
+  // 定位只用于中断接触的站位单测，保留正式进度和任务以验证重新行走。
+  Object.assign(housekeeper, game.levelDefinition.clinic.housekeeperIdlePoint, {
+    path: [],
+    target: null,
+  });
+
+  tick(game, 0.1);
+  assert.equal(room.cleaningActive, false);
+  assert.equal(room.cleanProgress, progress);
+
+  until(
+    game,
+    /** 保洁重新走回真实工作点后才恢复本人的清扫动作。 */
+    () => room.cleaningActive,
+  );
+
+  assert.equal(room.cleanerId, housekeeper.id);
+
+  until(
+    game,
+    /** 余下清扫时长由同一保洁实际完成，不能在路上倒计时。 */
+    () => room.phase === 'empty',
+  );
+
+  assert.equal(room.cleaningActive, false);
+  assert.equal(room.cleanerId, null);
+  assert.equal(game.workerFatigueSystem.state(housekeeper).totalCycles, 1);
+});
+
+/** 玩家和保洁同帧位于同一操作框时仍只推进一次，头顶归属锁定实际首个操作者。 */
+test('玩家与保洁同帧清扫不重复推进，完成只记一次保洁疲劳', () => {
+  const { game, rooms } = fixture();
+
+  admitFirst(game);
+  stand(game, rooms[0].servicePoint);
+  tick(game, 4);
+  game._applyHire('clinic-housekeeper');
+
+  const housekeeper = game.state.workers.find(
+    /** 将正式招聘员工定位到操作框验证同帧争用，不修改其疲劳状态。 */
+    (worker) => worker.role === 'clinic-housekeeper',
+  );
+
+  Object.assign(housekeeper, rooms[0].cleanPoint, { path: [], target: null });
+  stand(game, rooms[0].cleanPoint);
+  tick(game, 1);
+  const room = game.state.clinic.rooms[0];
+
+  assert.equal(room.cleaningActive, true);
+  assert.equal(room.cleanerId, housekeeper.id);
+  assert(Math.abs(room.cleanProgress - 0.5) < 1e-6);
+  stand(game, rooms[0].servicePoint);
+  tick(game, 1);
+  assert.equal(room.phase, 'empty');
+  assert.equal(room.cleaningActive, false);
+  assert.equal(game.workerFatigueSystem.state(housekeeper).totalCycles, 1);
+});
+
 /** 治疗中途存档保留进度，恢复后远离床侧不会偷偷完成，也不会重新生成患者。 */
 test('中途读档继续同一床患者的疗养进度', () => {
   const { game, rooms } = fixture();
@@ -744,8 +1057,8 @@ test('候诊点编辑后读档清到位标记且不丢已完成的接诊进度',
   assert.equal(restored.state.clinic.rooms[0].customerId, patient.id);
 });
 
-/** 护理员完成五位真实患者后，使用共享疲劳原地停止，工资最后到账才复工。 */
-test('新增护理员按五次完整疗养接共享疲劳', () => {
+/** 第五轮仍正常工作，第十轮共享疲劳停工，付清二十金币并到账后才能继续服务。 */
+test('新增护理员按十次完整疗养休息，工资到账后复工', () => {
   const { game, rooms } = fixture();
 
   game._applyHire('clinic-nurse');
@@ -757,7 +1070,7 @@ test('新增护理员按五次完整疗养接共享疲劳', () => {
 
   assert(nurse);
 
-  for (let cycle = 0; cycle < 5; cycle++) {
+  for (let cycle = 0; cycle < 10; cycle++) {
     stand(game, game.levelDefinition.clinic.receptionPoint);
 
     until(
@@ -776,17 +1089,23 @@ test('新增护理员按五次完整疗养接共享疲劳', () => {
       /** 每轮顾客自己门口付款，玩家只打扫并领取真实金币。 */
       () => game.state.clinic.turnovers >= cycle + 1,
     );
+
+    if (cycle === 4) {
+      assert.equal(game.workerFatigueSystem.state(nurse).totalCycles, 5);
+      assert.equal(game.workerFatigueSystem.state(nurse).cycles, 5);
+      assert.equal(game.workerFatigueSystem.state(nurse).resting, false);
+    }
   }
 
   assert.equal(game.workerFatigueSystem.state(nurse).resting, true);
-  assert.equal(game.workerFatigueSystem.state(nurse).totalCycles, 5);
+  assert.equal(game.workerFatigueSystem.state(nurse).totalCycles, 10);
   const position = { x: nurse.x, z: nurse.z };
 
   stand(game, { x: 90, z: -60 });
   tick(game, 2);
   assert.equal(nurse.x, position.x);
   assert.equal(nurse.z, position.z);
-  assert.equal(game.workerFatigueSystem.state(nurse).totalCycles, 5);
+  assert.equal(game.workerFatigueSystem.state(nurse).totalCycles, 10);
 
   const moneyBeforeWage = game.state.money;
   const alreadyPaid = game.workerFatigueSystem.state(nurse).paid;
@@ -803,6 +1122,17 @@ test('新增护理员按五次完整疗养接共享疲劳', () => {
 
   assert.equal(moneyBeforeWage - game.state.money, 20 - alreadyPaid);
   assert.equal(game.state.stats.workerWages, 20);
+  assert.equal(game.workerFatigueSystem.state(nurse).cycles, 0);
+  stand(game, game.levelDefinition.clinic.receptionPoint);
+
+  until(
+    game,
+    /** 实际再完成一名患者，证明工资到账后员工继续工作且新周期从一开始。 */
+    () => game.workerFatigueSystem.state(nurse).totalCycles === 11,
+  );
+
+  assert.equal(game.workerFatigueSystem.state(nurse).cycles, 1);
+  assert.equal(game.workerFatigueSystem.state(nurse).resting, false);
 });
 
 /** 接诊和清洁员工使用独立职责，但任务完成后都计入同一个疲劳实现。 */
