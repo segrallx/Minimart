@@ -4,6 +4,7 @@ import {
   videoInteractionHints,
   videoOpeningArrowPlacement,
   videoOpeningGuide,
+  layoutInteractionCueLabels,
 } from '../cocos-first/assets/scripts/InteractionCuePresentation.ts';
 
 /** 夹具只声明实际工作点与库存，不注入额外动作或更大的交互距离。 */
@@ -33,7 +34,7 @@ function stateFixture() {
 }
 
 /** 同一台机器的输入、输出和台上三个操作必须各有持续可读标牌。 */
-test('视频五处标牌对应真实业务点和实际物料数量', () => {
+test('视频五处标牌对应真实业务点且只显示动作', () => {
   const state = stateFixture();
   const before = structuredClone(state);
   const hints = videoInteractionHints(state, 'mm/unity-egypt1201-video');
@@ -51,15 +52,114 @@ test('视频五处标牌对应真实业务点和实际物料数量', () => {
     ],
   );
 
-  assert.equal(hints[0].text, '投棉 · 背上2');
-  assert.equal(hints[1].text, '取布 · 6卷');
-  assert.equal(hints[2].text, '放布 · 带1卷');
+  assert.equal(hints[0].text, '投棉');
+  assert.equal(hints[1].text, '取布');
+  assert.equal(hints[2].text, '放布');
   assert.equal(hints[3].text, '祭祀处理');
-  assert.equal(hints[4].text, '领金币 · 3/300');
+  assert.equal(hints[4].text, '领金币');
   assert.equal(hints[0].y, 1.5);
   assert.equal(hints[2].y, 4);
   assert.equal(hints[4].y, 1.5);
   assert.deepEqual(state, before);
+});
+
+/** 厨房邻近操作牌抬离地面并在窄屏和缩放后避让，连接线末端保持原投影坐标。 */
+test('操作标注抬高避让且保持真实地面锚点', () => {
+  for (const scale of [0.3, 1, 2.5]) {
+    const labels = [
+      {
+        id: 'tomato',
+        kind: 'interaction-cue',
+        product: 'tomato',
+        text: '交番茄',
+        anchorX: 140,
+        anchorY: 520,
+      },
+      {
+        id: 'egg',
+        kind: 'interaction-cue',
+        product: 'egg',
+        text: '交鸡蛋',
+        anchorX: 220,
+        anchorY: 520,
+      },
+      {
+        id: 'cook',
+        kind: 'interaction-cue',
+        product: 'meal',
+        text: '加工大餐',
+        anchorX: 180,
+        anchorY: 470,
+      },
+      {
+        id: 'meal',
+        kind: 'interaction-cue',
+        product: 'meal',
+        text: '领取大餐',
+        anchorX: 180,
+        anchorY: 565,
+      },
+    ].map(
+      /** 夹具只给相机投影位置，不把最终文字坐标提前摆好。 */
+      (label) => ({ ...label, visible: true, screenX: label.anchorX, screenY: label.anchorY }),
+    );
+
+    const wage = {
+      id: 'worker',
+      kind: 'worker-wage',
+      visible: true,
+      screenX: 180,
+      screenY: 400,
+      text: '20',
+    };
+
+    const before = labels.map(
+      /** 真实落点和世界交互独立保存，排版不得改变它们。 */
+      (label) => [label.anchorX, label.anchorY],
+    );
+
+    layoutInteractionCueLabels([...labels, wage], scale, {
+      left: 0,
+      top: 48,
+      right: 390,
+      bottom: 784,
+    });
+
+    assert.equal(wage.screenY, 400);
+
+    for (const [index, label] of labels.entries()) {
+      assert.deepEqual([label.anchorX, label.anchorY], before[index]);
+      assert(label.screenY + label.cueHeight / 2 <= label.anchorY - 35);
+      assert(label.screenX > 0 && label.screenX < 390);
+
+      for (const other of labels.slice(index + 1))
+        assert(
+          Math.abs(label.screenY - other.screenY) > (label.cueHeight + other.cueHeight) / 2 ||
+            Math.abs(label.screenX - other.screenX) >
+              (((label.text.length + other.text.length) * 17 + 94) * label.screenScale) / 2,
+        );
+    }
+
+    const first = labels.map(
+      /** 稳定帧重新排版应保持完全相同的位置，避免相邻文字每帧交换。 */
+      (label) => [label.screenX, label.screenY],
+    );
+
+    layoutInteractionCueLabels([...labels, wage], scale, {
+      left: 0,
+      top: 48,
+      right: 390,
+      bottom: 784,
+    });
+
+    assert.deepEqual(
+      labels.map(
+        /** 不读取DOM也可验证静止相机下的确定性排位。 */
+        (label) => [label.screenX, label.screenY],
+      ),
+      first,
+    );
+  }
 });
 
 /** 作者移动工作点时标牌必须跟随新保存点，不引用旧图上的固定位置。 */
@@ -100,18 +200,18 @@ test('台下主领币提示与台上保留工作区互不覆盖', () => {
   assert.deepEqual([hint.x, hint.z, hint.y], [60, 14.5, 4]);
 });
 
-/** 满300只改变视频金币牌，不重复计算钱包、在途币或另一祭台的现金。 */
-test('祭祀金币牌未满显示N/300，满300显示MAX，领取后恢复余量', () => {
+/** 无论现金为空、接近满台还是已经领走，操作牌始终只说明领取动作。 */
+test('祭祀领币提示不显示现金数量或容量', () => {
   const state = stateFixture();
 
   state.ritual.cashCapacity = 300;
   state.stations[2].cashApproachPoint.z = 13;
 
   for (const [pending, expected] of [
-    [0, '领金币 · 暂无'],
-    [299, '领金币 · 299/300'],
-    [300, '金币 MAX · 300'],
-    [280, '领金币 · 280/300'],
+    [0, '领金币'],
+    [299, '领金币'],
+    [300, '领金币'],
+    [280, '领金币'],
   ]) {
     state.cashPickups = [
       { cashierId: 'u145', value: pending },
@@ -181,6 +281,31 @@ test('开局箭头按取布、放布、祭祀与领取、开田四步推进', ()
   assert.deepEqual([guide.x, guide.z], [31, -11]);
   state.unlockedStages = ['build-142'];
   assert.equal(videoOpeningGuide(state, datasetRoot, unlocks), null);
+});
+
+/** 每单两布必须足量才指向祭台，旧版缺省成本和已开始的首单仍兼容。 */
+test('双布首单不足两卷时继续指引取布或放布，开工后不倒退', () => {
+  const state = stateFixture();
+  const datasetRoot = 'mm/unity-egypt1201-video';
+
+  state.cashPickups = [];
+  state.stations[1].stock = 1;
+  state.player.inventory = ['cloth'];
+  assert.equal(videoOpeningGuide(state, datasetRoot, [], 2).id, 'guide:video-opening-stock-cloth');
+  state.player.inventory = [];
+  assert.equal(videoOpeningGuide(state, datasetRoot, [], 2).id, 'guide:video-opening-take-cloth');
+  assert.equal(videoOpeningGuide(state, datasetRoot).id, 'guide:video-opening-ritual');
+  state.stations[1].stock = 2;
+  assert.equal(videoOpeningGuide(state, datasetRoot, [], 2).id, 'guide:video-opening-ritual');
+  state.stations[1].stock = 0;
+  state.ritual.sequence = 1;
+  assert.equal(videoOpeningGuide(state, datasetRoot, [], 2).id, 'guide:video-opening-ritual');
+  state.ritual.completed = 1;
+
+  assert.equal(
+    videoOpeningGuide(state, datasetRoot, [], 2).id,
+    'guide:video-opening-collect-revenue',
+  );
 });
 
 /** 读档以祭祀和领取记录恢复进度，移动作者点及时跟随，旧店无四步引导。 */

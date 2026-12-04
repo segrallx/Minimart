@@ -166,7 +166,7 @@ test('四套员工均使用原生坐地骨骼片段，部分工资及飞币中�
 
     const standing = top(render(game).pose.positions);
 
-    for (let cycle = 0; cycle < 5; cycle++) game.workerFatigueSystem.recordCycle(worker);
+    for (let cycle = 0; cycle < 10; cycle++) game.workerFatigueSystem.recordCycle(worker);
 
     let actor = render(game);
 

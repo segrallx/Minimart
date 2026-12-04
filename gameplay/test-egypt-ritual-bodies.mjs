@@ -70,7 +70,7 @@ function conserved(game) {
 
 /** 首具预载对象算一次真实消费但不占队列，下一单必须从队列中明确减去一具。 */
 test('预载尸体与真实队列分别消费，棺材离场不会把库存重置成三', () => {
-  const { game } = fixture({ stock: 2, operator: true });
+  const { game } = fixture({ stock: 4, operator: true });
   const state = game.ritualSystem.state;
 
   assert.equal(state.queuedBodies, 2);
@@ -79,7 +79,7 @@ test('预载尸体与真实队列分别消费，棺材离场不会把库存重�
   assert.equal(state.bodyConsumed, 1);
   assert.equal(state.bodyPreloadedAvailable, false);
   assert.equal(state.queuedBodies, 2);
-  assert.equal(game.station('u11').stock, 1);
+  assert.equal(game.station('u11').stock, 2);
 
   for (let frame = 0; frame < 200 && !state.dispatched; frame++) tick(game, 0.05);
 
@@ -111,7 +111,7 @@ test('空仓暂停服务，单车按常规5.2秒到货后才扣尸体和布', ()
   assert.equal(state.bodyDelivered, 1);
   assert.equal(state.bodyConsumed, 1);
   assert.equal(state.queuedBodies, 0);
-  assert.equal(game.station('u11').stock, 4);
+  assert.equal(game.station('u11').stock, 3);
   assert.equal(state.phase, 'load-body');
 
   const departure = events.find(
@@ -217,6 +217,7 @@ test('常规配送匹配员工持续消费，没有队列负数或无限补满',
   assert(state.bodyDelivered >= 30);
   assert.equal(state.bodyConsumed, state.sequence);
   assert(state.dispatched >= 30);
+  assert.equal(game.station('u11').stock, 100 - state.sequence * 2, '每具实际开单尸体都消耗两卷布');
 
   for (let index = 1; index < arrivals.length; index++)
     assert(arrivals[index].time - arrivals[index - 1].time >= 5.2 - 1e-8);

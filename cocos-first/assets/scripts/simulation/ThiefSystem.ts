@@ -441,23 +441,25 @@ export class ThiefSystem {
     return events;
   }
 
-  /** 清背币、掉币归属、角色移除和下一次入场先原子提交，任何事件回调存档都不能重复结算。 */
-  private remove(thief: ThiefActor, caught: boolean): void {
+  /** 原子结算离场；未解锁旧档只归还实偷金币，不冒充抓获、逃单损失或重新赠币。 */
+  private remove(thief: ThiefActor, caught: boolean, stageLocked = false): void {
     const game = this.game;
     const state = this.state!;
     const index = game.state.thieves.indexOf(thief);
 
     if (index < 0) return;
 
-    const loss = caught ? 0 : thief.money;
+    const loss = caught || stageLocked ? 0 : thief.money;
     const from = { ...thief };
-    const drops = caught ? this.drop(thief, thief.money, false) : [];
+    const drops = caught || stageLocked ? this.drop(thief, thief.money, false) : [];
 
-    if (caught) {
-      state.caught++;
-    } else {
-      state.escaped++;
-      state.escapedLoss += loss;
+    // 未解锁旧档不篡改历史抓获或逃走账目，返还币仍须玩家实际拾取。
+    if (!stageLocked) {
+      if (caught) state.caught++;
+      else {
+        state.escaped++;
+        state.escapedLoss += loss;
+      }
     }
 
     thief.money = 0;
@@ -470,19 +472,23 @@ export class ThiefSystem {
     for (const event of drops) game._emit('thief-drop', '小偷慌张地掉下一枚金币', event);
 
     if (caught) game._emit('thief-caught', '抓到小偷了！剩余金币全部掉落', { thiefId: thief.id });
-    else {
+    else if (!stageLocked) {
       game._emit('thief-smoke', '小偷扔下烟雾弹', { thiefId: thief.id, from });
       game._emit('thief-escaped', '小偷带着剩余金币逃走了', { thiefId: thief.id, amount: loss });
     }
 
-    game._emit('thief-disappeared', caught ? '小偷被抓住' : '烟雾散去，小偷消失', {
-      thiefId: thief.id,
-      id: thief.id,
-      from: { x: from.x, y: from.y || 0, z: from.z },
-      smoke: !caught,
-      reason: caught ? 'caught' : 'escaped',
-      amount: loss,
-    });
+    game._emit(
+      'thief-disappeared',
+      stageLocked ? '小偷暂时离开了' : caught ? '小偷被抓住' : '烟雾散去，小偷消失',
+      {
+        thiefId: thief.id,
+        id: thief.id,
+        from: { x: from.x, y: from.y || 0, z: from.z },
+        smoke: !caught && !stageLocked,
+        reason: stageLocked ? 'stage-locked' : caught ? 'caught' : 'escaped',
+        amount: loss,
+      },
+    );
   }
 
   /** 掉币按自己的落地位置、地面高度和节拍领取，不借用远处祭台的收钱触发区。 */
@@ -530,6 +536,9 @@ export class ThiefSystem {
 
     const game = this.game;
     const state = this.state!;
+
+    if (!this.readyToSpawn())
+      for (const thief of [...game.state.thieves] as ThiefActor[]) this.remove(thief, false, true);
 
     if (controlsLocked) {
       const elapsed = Math.max(0, dt);

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from './Game.ts';
 
-/** 沿用餐馆扩展夹具的一桌坐标、双料配方和三岗，只增大有限料仓以容纳五轮工作。 */
+/** 沿用餐馆扩展夹具的一桌与三岗，显式五轮诊断阈值只检验完整业务闭环。 */
 function fixture(maxCustomers = 0) {
   const table = {
     id: 'fatigue-table',
@@ -46,7 +46,7 @@ function fixture(maxCustomers = 0) {
     datasetRoot: 'restaurant-fatigue-unit',
     continuousOperation: true,
     startingMoney: 21,
-    workerFatigue: {},
+    workerFatigue: { cyclesPerPayment: 5 },
     carryDecay: false,
     thief: false,
     playerSpawn: { x: 65, z: -55 },

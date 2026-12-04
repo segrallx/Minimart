@@ -10,6 +10,7 @@ import {
   videoInteractionHints,
   videoOpeningArrowPlacement,
   videoOpeningGuide,
+  layoutInteractionCueLabels,
 } from '../InteractionCuePresentation';
 import type { Camera } from 'cc';
 import { createCustomerBubble, syncCustomerBubble } from './CustomerBubblePresentation';
@@ -36,6 +37,10 @@ export interface WorldLabelEntry {
   restaurantMood?: string;
   wageSpeech?: HTMLSpanElement;
   speech?: string;
+  connector?: HTMLSpanElement;
+  endpoint?: HTMLSpanElement;
+  connectorTransform?: string;
+  endpointTransform?: string;
 }
 
 /** MiniMart 保留这些公开字段，以兼容现有运行诊断入口。 */
@@ -47,7 +52,11 @@ export interface WorldLabelHost {
   allMap: boolean;
   simulation: {
     state: any;
-    levelDefinition?: { datasetRoot?: string; restaurant?: any };
+    levelDefinition?: {
+      datasetRoot?: string;
+      restaurant?: any;
+      ritual?: { materialPerService?: number };
+    };
     unlocks?: any[];
     jobs?: any[];
     deliveryTasks?: any[];
@@ -70,7 +79,11 @@ const padLabelId = /* 给招聘垫增加岗位前缀，避免同名建设设施�
 
 /** 移除所有已缓存的世界提示节点，供重开和组件销毁复用。 */
 export function clearWorldLabels(host: WorldLabelHost): void {
-  for (const entry of host.labelNodes.values()) entry.el.remove();
+  for (const entry of host.labelNodes.values()) {
+    entry.el.remove();
+    entry.connector?.remove();
+    entry.endpoint?.remove();
+  }
 
   host.labelNodes.clear();
 }
@@ -279,6 +292,7 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     state,
     host.simulation.levelDefinition?.datasetRoot,
     host.simulation.unlocks,
+    host.simulation.levelDefinition?.ritual?.materialPerService,
   );
 
   if (openingGuide) {
@@ -460,12 +474,22 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         host.labelWorld.set(label.localSlot[0], label.localSlot[1], label.localSlot[2]);
         Vec3.transformMat4(host.labelWorld, host.labelWorld, actor.node.worldMatrix);
       } else host.labelWorld.set(position.x, position.y + label.y, position.z);
-    } else host.labelWorld.set(label.x, label.y, -label.z);
+    } else
+      host.labelWorld.set(
+        label.x,
+        label.kind === 'interaction-cue' ? (label.groundY ?? label.y - 1.5) : label.y,
+        -label.z,
+      );
 
     const projected = host.camera.worldToScreen(host.labelWorld, host.labelScreen);
 
     label.screenX = rect.left + (projected.x / canvas.width) * rect.width;
     label.screenY = rect.bottom - (projected.y / canvas.height) * rect.height;
+
+    if (label.kind === 'interaction-cue') {
+      label.anchorX = label.screenX;
+      label.anchorY = label.screenY;
+    }
 
     if (label.screenEdgeGuide && !host.allMap) {
       const placement = videoOpeningArrowPlacement(
@@ -501,11 +525,20 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       label.screenY <= innerHeight - 15;
   }
 
+  layoutInteractionCueLabels(labels, uiScale, {
+    left: Math.max(0, rect.left) + 12,
+    top: Math.max(0, rect.bottom - rect.height) + 48,
+    right: Math.min(innerWidth, rect.left + rect.width) - 12,
+    bottom: Math.min(innerHeight, rect.bottom) - 60,
+  });
+
   separateRestaurantCustomerLabels(labels, uiScale);
 
   for (const [key, entry] of host.labelNodes) {
     if (!live.has(key)) {
       entry.el.remove();
+      entry.connector?.remove();
+      entry.endpoint?.remove();
       host.labelNodes.delete(key);
     }
   }
@@ -566,6 +599,9 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         entry.tail.hidden = true;
       } else if (label.kind === 'interaction-cue') {
         entry.el.dataset.kind = 'interaction-cue';
+        entry.el.style.zIndex = '1';
+        entry.el.style.transformOrigin = '50% 50%';
+        entry.el.style.pointerEvents = 'none';
         entry.el.style.background = '#fff5d7f2';
         entry.el.style.color = '#3b2e18';
         entry.el.style.border = '1.5px solid #ac8541';
@@ -575,6 +611,27 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         entry.icon.style.height = label.product === 'cash' ? '33px' : '23px';
         entry.tail.hidden = true;
         entry.bar.hidden = true;
+        const connector = document.createElement('span');
+        const endpoint = document.createElement('span');
+
+        connector.ariaHidden = endpoint.ariaHidden = 'true';
+        connector.dataset.kind = 'interaction-cue-line';
+        endpoint.dataset.kind = 'interaction-cue-endpoint';
+
+        connector.style.cssText = [
+          'position:absolute;left:0;top:0;width:1px;height:1.3px;pointer-events:none;',
+          'transform-origin:0 50%;background:#71572dbd;z-index:0',
+        ].join('');
+
+        endpoint.style.cssText = [
+          'position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;',
+          'pointer-events:none;background:#fff7d6;border:1px solid #71572d;z-index:0',
+        ].join('');
+
+        host.labels.insertBefore(connector, entry.el);
+        host.labels.insertBefore(endpoint, entry.el);
+        entry.connector = connector;
+        entry.endpoint = endpoint;
       } else if (label.kind === 'restaurant-customer') {
         entry.el.style.color = '#5b462d';
         entry.el.style.webkitTextStroke = '0';
@@ -598,6 +655,11 @@ export function syncWorldLabels(host: WorldLabelHost): void {
 
     if (entry.visible !== label.visible) {
       entry.el.style.display = label.visible ? 'flex' : 'none';
+
+      if (entry.connector) entry.connector.style.display = label.visible ? 'block' : 'none';
+
+      if (entry.endpoint) entry.endpoint.style.display = label.visible ? 'block' : 'none';
+
       entry.visible = label.visible;
     }
 
@@ -622,12 +684,36 @@ export function syncWorldLabels(host: WorldLabelHost): void {
     const transform = [
       `translate3d(${label.screenX}px,${label.screenY}px,0)`,
       ` translate(-50%,${translateY})`,
-      ` scale(${uiScale})`,
+      ` scale(${label.screenScale || uiScale})`,
     ].join('');
 
     if (entry.transform !== transform) {
       entry.el.style.transform = transform;
       entry.transform = transform;
+    }
+
+    if (entry.connector && entry.endpoint) {
+      const startY = label.screenY + label.cueHeight / 2;
+      const dx = label.anchorX - label.screenX;
+      const dy = label.anchorY - startY;
+      const angle = Math.atan2(dy, dx);
+      const length = Math.hypot(dx, dy);
+
+      const connectorTransform =
+        `translate3d(${label.screenX}px,${startY}px,0)` + ` rotate(${angle}rad) scaleX(${length})`;
+
+      const endpointTransform =
+        `translate3d(${label.anchorX}px,${label.anchorY}px,0)` + ' translate(-50%,-50%)';
+
+      if (entry.connectorTransform !== connectorTransform) {
+        entry.connector.style.transform = connectorTransform;
+        entry.connectorTransform = connectorTransform;
+      }
+
+      if (entry.endpointTransform !== endpointTransform) {
+        entry.endpoint.style.transform = endpointTransform;
+        entry.endpointTransform = endpointTransform;
+      }
     }
 
     if (!label.build && !label.kind) {

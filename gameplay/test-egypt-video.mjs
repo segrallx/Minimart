@@ -17,7 +17,7 @@ const source = JSON.parse(
   ),
 );
 
-/** 系统级夹具保留原1201真实设施与交互，仅开放本轮需要的链路并关闭普通顾客。 */
+/** 旧1201兼容夹具刻意省略每单用布字段，保留缺省一卷规则；正式视频双卷另有独立专项。 */
 function fixture({ stock = 0, reward = 20 } = {}) {
   const definition = structuredClone(source);
 
@@ -81,6 +81,13 @@ test(
   'video ritual consumes supplied cloth, dispatches a coffin and leaves collectible cash',
   /** 启动物料从原机器库存经真实补货动作到服务台，祭台不能无料出钱。 */ () => {
     const { game, ritual, events } = fixture();
+
+    assert.equal(
+      game.levelDefinition.ritual.materialPerService,
+      undefined,
+      '旧夹具必须实际覆盖缺省一卷',
+    );
+
     const driver = new Unity1201FlowDriver();
     const machine = game.station('u140');
     const supply = game.station('u11');

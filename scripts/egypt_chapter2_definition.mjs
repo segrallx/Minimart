@@ -454,6 +454,20 @@ export function appendRestaurantDefinition(definition) {
     mealPrice: 20,
     escapeChance: 0.15,
     escapeSpeedMultiplier: 2.2,
+    // 第一章西北内角的常开桶与餐馆桶共用逐件丢弃规则，不随西扩隐藏。
+    trashBins: [
+      {
+        id: 'video-opening-trash-bin',
+        point: { x: 0, y: 0, z: 36 },
+        area: [
+          { x: -1.5, y: 0, z: 34.5 },
+          { x: 1.5, y: 0, z: 34.5 },
+          { x: 1.5, y: 0, z: 37.5 },
+          { x: -1.5, y: 0, z: 37.5 },
+        ],
+        dropPoint: { x: -3.5, y: 2.4, z: 36 },
+      },
+    ],
     trashBin: {
       point: { x: -65.5, y: 0, z: 30 },
       area: [

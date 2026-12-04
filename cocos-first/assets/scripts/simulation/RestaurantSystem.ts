@@ -7,6 +7,7 @@ import type {
   Worker,
 } from './SimulationTypes.ts';
 import { copy, distance } from './SimulationMath.ts';
+import { isCurrencyInventoryProduct } from './InventoryRules.ts';
 
 /** 餐桌的业务点由 Creator 原生作者节点保存，现金与服务位置互相独立。 */
 export interface RestaurantTableDefinition {
@@ -16,6 +17,15 @@ export interface RestaurantTableDefinition {
   servicePoint: Point;
   cleanPoint: Point;
   cashPoint: Point;
+}
+
+/** 每个垃圾桶独立保存输入范围和开放阶段，可在餐馆尚未扩张时用于第一章。 */
+export interface TrashBinDefinition {
+  id: string;
+  requiresStage?: string;
+  point: Point;
+  area: Point[];
+  dropPoint: Point;
 }
 
 /** 第二章显式启用双原料餐馆，未声明该配置的旧店不执行新规则。 */
@@ -45,6 +55,8 @@ export interface RestaurantDefinition {
   escapeSpeedMultiplier?: number;
   /** 玩家垃圾桶输入区由作者逐点保存，丢弃站位和桶内落点各自独立。 */
   trashBin?: { point: Point; area: Point[]; dropPoint: Point };
+  /** 附加桶不继承餐馆门控，只遵守自身阶段，兼容旧单桶配置与存档。 */
+  trashBins?: TrashBinDefinition[];
 }
 
 /** 一桌一次只容纳一个订单，垃圾和清理进度始终与现金独立保存。 */
@@ -139,21 +151,30 @@ export function validateRestaurantDefinition(definition: RestaurantDefinition): 
   )
     throw new Error('餐馆 escapeSpeedMultiplier 必须为有限正数');
 
-  if (
-    definition.trashBin &&
-    (definition.trashBin.area.length < 3 ||
-      !definition.trashBin.point ||
-      !definition.trashBin.dropPoint)
-  )
-    throw new Error('餐馆垃圾桶必须有独立站位、落点和至少三个区域顶点');
+  const trashBins = [
+    ...(definition.trashBin ? [{ id: 'restaurant-trash-bin', ...definition.trashBin }] : []),
+    ...(definition.trashBins || []),
+  ];
+
+  const trashIds = new Set<string>();
+
+  for (const bin of trashBins) {
+    if (!bin.id || trashIds.has(bin.id)) throw new Error('垃圾桶ID必须非空且不重复');
+
+    trashIds.add(bin.id);
+
+    if (!Array.isArray(bin.area) || bin.area.length < 3 || !bin.point || !bin.dropPoint)
+      throw new Error('垃圾桶必须有独立站位、落点和至少三个区域顶点');
+  }
 
   for (const point of [
     definition.spawnPoint,
     definition.exitPoint,
     ...definition.waitingPoints,
-    ...(definition.trashBin
-      ? [definition.trashBin.point, definition.trashBin.dropPoint, ...definition.trashBin.area]
-      : []),
+    ...trashBins.flatMap(
+      /** 各章垃圾桶均需真实作者坐标，不允许缺失坐标静默变成地图原点。 */
+      (bin) => [bin.point, bin.dropPoint, ...bin.area],
+    ),
     ...definition.tables.flatMap(
       /** 所有业务点都来自作者场景，非法坐标不可静默投影到地图外。 */
       (table) => [table.seatPoint, table.servicePoint, table.cleanPoint, table.cashPoint],
@@ -168,6 +189,7 @@ export function validateRestaurantDefinition(definition: RestaurantDefinition): 
 export class RestaurantSystem {
   readonly game: SimulationContext;
   private discardClock = 0;
+  private discardBinId: string | null = null;
 
   /** 持有同一经营上下文，避免另建背包、计时或钱币实现。 */
   constructor(game: SimulationContext) {
@@ -888,10 +910,8 @@ export class RestaurantSystem {
   }
 
   /** 以作者多边形精确判定丢弃输入区，包含边界但不额外扩大到桶后方或隔墙。 */
-  private insideTrash(point: Point): boolean {
-    const bin = this.definition!.trashBin;
-
-    if (!bin) return false;
+  private insideTrash(point: Point, bin: TrashBinDefinition): boolean {
+    if (Math.abs((point.y || 0) - (bin.point.y || 0)) > 0.5) return false;
 
     let inside = false;
 
@@ -918,15 +938,41 @@ export class RestaurantSystem {
     return inside && this.game._clearLine(point, bin.point, 0.05);
   }
 
+  /** 各桶独立检查开放阶段，旧单桶维持餐馆门控，附加桶可在第一章开局使用。 */
+  private availableTrashBins(): TrashBinDefinition[] {
+    const definition = this.definition;
+
+    if (!definition) return [];
+
+    return [
+      ...(this.active && definition.trashBin
+        ? [{ id: 'restaurant-trash-bin', ...definition.trashBin }]
+        : []),
+      ...(definition.trashBins || []).filter(
+        /** 没有前置阶段的作者桶从开局开放，不以最近桶或餐馆状态代替独立规则。 */
+        (bin) => !bin.requiresStage || this.game.state.unlockedStages.includes(bin.requiresStage),
+      ),
+    ];
+  }
+
   /** 垃圾桶只逐件清理玩家非货币商品，钱包和地上金币始终由现金系统独立保存。 */
   private discard(dt: number): boolean {
-    const bin = this.definition!.trashBin;
     const player = this.game.state.player;
 
-    if (!bin || !this.insideTrash(player)) {
-      this.discardClock = 0;
+    const bin = this.availableTrashBins().find(
+      /** 同层且进入真实多边形才允许丢弃，不从墙外或高台上下远程清背包。 */
+      (entry) => this.insideTrash(player, entry),
+    );
+
+    if (!bin) {
+      this.resetInteraction();
 
       return false;
+    }
+
+    if (this.discardBinId !== bin.id) {
+      this.discardClock = 0;
+      this.discardBinId = bin.id;
     }
 
     this.discardClock += dt;
@@ -937,12 +983,7 @@ export class RestaurantSystem {
     for (let position = player.inventory.length - 1; position >= 0; position--) {
       const product = player.inventory[position];
 
-      if (
-        ['coin', 'coins', 'cash', 'money', 'gold'].includes(product.toLowerCase()) ||
-        this.game.products[product]?.isCurrency === true ||
-        this.game.products[product]?.currency === true
-      )
-        continue;
+      if (isCurrencyInventoryProduct(product, this.game.products)) continue;
 
       index = position;
       break;
@@ -956,6 +997,7 @@ export class RestaurantSystem {
       this.game._emit('restaurant-discard', '物品丢入垃圾桶，金币保留', {
         product,
         amount: 1,
+        binId: bin.id,
         from: player,
         to: bin.dropPoint,
       });
@@ -976,16 +1018,17 @@ export class RestaurantSystem {
   /** 重开或读档时只清理瞬时丢弃计时，不改变已经提交的实物和账目。 */
   resetInteraction(): void {
     this.discardClock = 0;
+    this.discardBinId = null;
   }
 
   /** 玩家餐桌和厨位操作先于通用拾取，避免清理腾位后顺手拿走厨房成品。 */
   interact(dt: number): boolean {
+    if (this.discard(dt)) return true;
+
     if (!this.active) return false;
 
     const player = this.game.state.player;
     const definition = this.definition!;
-
-    if (this.discard(dt)) return true;
 
     const serving = this.servingTable(player);
     const takeaway = !serving && definition.cashStationId ? this.takeawayCustomer() : undefined;

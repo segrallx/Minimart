@@ -148,7 +148,7 @@ test(
 
     assert.deepEqual(result.thief.spawnPoint, { x: 17.5, y: 0.2, z: 39 });
     assert.deepEqual(result.thief.stealPoint, { x: 65, y: 2, z: 6 });
-    assert.equal(result.workerFatigue.cyclesPerPayment, 5);
+    assert.equal(result.workerFatigue.cyclesPerPayment, 10);
     assert.equal(result.workerFatigue.wage, 20);
 
     assert.deepEqual(result.carryDecay, {

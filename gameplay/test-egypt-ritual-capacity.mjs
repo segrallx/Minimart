@@ -27,7 +27,7 @@ function fixture(capacity = 300) {
 
   const game = new Game({ levelDefinition: definition });
 
-  game.station(definition.ritual.supplyStationId).stock = 30;
+  game.station(definition.ritual.supplyStationId).stock = 60;
   stand(game);
 
   return game;
@@ -72,7 +72,7 @@ function untilPhase(game, phase) {
   assert.equal(game.ritualSystem.state.phase, phase);
 }
 
-/** 十五单二十金币真实落地到300后停，不再消耗第十六份布，收20后恰好再产一单。 */
+/** 提供三十单的六十卷布，十五单到MAX后仍有余料却停工，收20后恰好再产一单。 */
 test('cashCapacity300在真实20乘15后暂停，领取后恢复且钱布守恒', () => {
   const game = fixture();
   const supply = game.station(game.levelDefinition.ritual.supplyStationId);
@@ -83,12 +83,12 @@ test('cashCapacity300在真实20乘15后暂停，领取后恢复且钱布守恒'
   assert.equal(game.ritualSystem.state.completed, 15);
   assert.equal(game.ritualSystem.state.dispatched, 15);
   assert.equal(game.ritualSystem.state.phase, 'idle');
-  assert.equal(supply.stock, 15);
+  assert.equal(supply.stock, 30);
   assert.equal(game.state.money, 0);
   assert.equal(game.ritualSystem.cashBlocked, true);
   assert.equal(game.ritualSystem.state.cashCapacity, 300);
   tick(game, 60);
-  assert.equal(supply.stock, 15);
+  assert.equal(supply.stock, 30);
   assert.equal(game.ritualSystem.state.sequence, 15);
   collect(game, 20);
   assert.equal(game.ritualSystem.pendingCash, 280);
@@ -96,7 +96,7 @@ test('cashCapacity300在真实20乘15后暂停，领取后恢复且钱布守恒'
   tick(game, 8);
   assert.equal(game.ritualSystem.pendingCash, 300);
   assert.equal(game.ritualSystem.state.dispatched, 16);
-  assert.equal(supply.stock, 14);
+  assert.equal(supply.stock, 28);
   assert.equal(game.state.money + game.ritualSystem.pendingCash, 320);
 });
 
@@ -109,7 +109,7 @@ test('不足一单空间时预检阻止扣料，只计算本祭台落地金额',
   game._spawnCash(100, { ...altar, id: 'other-cashier' });
   tick(game, 20);
   assert.equal(game.ritualSystem.state.sequence, 0);
-  assert.equal(game.station('u11').stock, 30);
+  assert.equal(game.station('u11').stock, 60);
   assert.equal(game.ritualSystem.pendingCash, 290);
   assert.equal(game.state.cashPickups.length, 390);
   collect(game, 10);
@@ -117,7 +117,7 @@ test('不足一单空间时预检阻止扣料，只计算本祭台落地金额',
   tick(game, 9);
   assert.equal(game.ritualSystem.pendingCash, 300);
   assert.equal(game.ritualSystem.state.completed, 1);
-  assert.equal(game.station('u11').stock, 29);
+  assert.equal(game.station('u11').stock, 58);
 });
 
 /** 三个已扣料中间阶段都要保留本单等待空位，存档重载及长等待不累加后续运送时间。 */
@@ -147,7 +147,7 @@ test('已满旧档在各加工阶段等待，读档和释放后不重复扣料�
     tick(loaded, 60);
     assert.equal(loaded.ritualSystem.state.phase, phase);
     assert.equal(loaded.ritualSystem.pendingCash, 300);
-    assert.equal(loaded.station('u11').stock, 29);
+    assert.equal(loaded.station('u11').stock, 58);
     assert.equal(loaded.ritualSystem.state.rewardCreated, false);
     collect(loaded, 20);
     stand(loaded);
@@ -159,7 +159,7 @@ test('已满旧档在各加工阶段等待，读档和释放后不重复扣料�
     assert.equal(loaded.ritualSystem.state.dispatched, 0, 'MAX等待不累计成瞬间运送');
     tick(loaded, 1);
     assert.equal(loaded.ritualSystem.state.dispatched, 1);
-    assert.equal(loaded.station('u11').stock, 29);
+    assert.equal(loaded.station('u11').stock, 58);
     assert.equal(loaded.ritualSystem.pendingCash, 300);
   }
 });
@@ -177,14 +177,14 @@ test('满额已发币运输读档仍送走，超容量旧存档不会截断金�
   tick(loaded, 4);
   assert.equal(loaded.ritualSystem.state.dispatched, 1);
   assert.equal(loaded.ritualSystem.pendingCash, 300);
-  assert.equal(loaded.station('u11').stock, 29);
+  assert.equal(loaded.station('u11').stock, 58);
   const over = fixture();
 
   over._spawnCash(320, over.station('u145'));
   tick(over, 30);
   assert.equal(over.ritualSystem.pendingCash, 320);
   assert.equal(over.ritualSystem.state.sequence, 0);
-  assert.equal(over.station('u11').stock, 30);
+  assert.equal(over.station('u11').stock, 60);
   collect(over, 40);
   stand(over);
   tick(over, 9);

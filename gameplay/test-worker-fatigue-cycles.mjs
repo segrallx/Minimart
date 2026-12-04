@@ -12,22 +12,22 @@ const videoSource = JSON.parse(
   ),
 );
 
-/** 视频夹具仅配置被测疲劳，关闭掉落和小偷以隔离完整工作交易。 */
+/** 视频夹具显式保留五轮诊断阈值，隔离完整工作交易；正式默认十轮由共享疲劳专项覆盖。 */
 function videoGame() {
   const definition = structuredClone(videoSource);
 
-  definition.workerFatigue = {};
+  definition.workerFatigue = { cyclesPerPayment: 5 };
   definition.carryDecay = false;
   definition.thief = false;
 
   return new Game({ levelDefinition: definition });
 }
 
-/** 普通店显式开启相同规则，按原版正式开局完成收银所需设施。 */
+/** 普通店显式启用五轮诊断阈值，按原版正式开局完成收银所需设施。 */
 function checkoutGame() {
   const game = new Game({
     config: { maxCustomers: 0 },
-    levelDefinition: { workerFatigue: {}, carryDecay: false, thief: false },
+    levelDefinition: { workerFatigue: { cyclesPerPayment: 5 }, carryDecay: false, thief: false },
   });
 
   game.teleport(5, -23.45);

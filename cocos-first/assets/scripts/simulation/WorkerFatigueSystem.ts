@@ -14,7 +14,7 @@ export interface WorkerFatigueDefinition {
 }
 
 export const WORKER_FATIGUE_DEFAULTS: Required<WorkerFatigueDefinition> = Object.freeze({
-  cyclesPerPayment: 5,
+  cyclesPerPayment: 10,
   wage: 20,
   payRadius: 3,
   speechRadius: 6,
@@ -185,7 +185,7 @@ export class WorkerFatigueSystem {
     state.pendingProduct = product || null;
   }
 
-  /** 持久化去重后只计一次完整循环，第五轮在完成位置清移动而不删除随身物料。 */
+  /** 持久化去重后只计一次完整循环，达到配置轮数后在完成位置清移动而不删除随身物料。 */
   recordCycle(worker: Worker, cycleId?: string): boolean {
     const state = this.state(worker);
     const definition = this.definition;

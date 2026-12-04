@@ -166,17 +166,19 @@ test(
     const startupStock = machine.stock;
     const take = driver.contactPoint(game, machine, 'output');
 
-    assert(startupStock > 0, '首单只能使用场景正式提供的有限启动布');
+    assert.equal(startupStock, 2, '开局保留正式两卷布，不因每单改两卷而补赠启动库存');
+    assert.equal(definition.ritual.materialPerService, 2);
     game.teleport(take.x, take.z);
 
     advanceUntil(
       game,
-      /** 必须从机器真实取到成品，不把布料直接塞进背包。 */ () =>
-        game.state.player.inventory.includes('cloth'),
-      '启动布卷应可实际取走',
+      /** 必须从机器真实取足两卷，不把首件已入包误当作完整配方。 */ () =>
+        game.state.player.inventory.filter(/** 只累计正式取走的布卷。 */ (item) => item === 'cloth')
+          .length === 2,
+      '两卷启动布应可全部实际取走',
     );
 
-    assert(machine.stock < startupStock);
+    assert.equal(machine.stock, 0);
     const supply = game.station(definition.ritual.supplyStationId);
     const drop = driver.contactPoint(game, supply, 'input');
 
@@ -184,8 +186,8 @@ test(
 
     advanceUntil(
       game,
-      /** 真实投布会增加供布台库存，不能直接改库存触发祭祀。 */ () => supply.stock > 0,
-      '启动布卷应可实际送入供布台',
+      /** 两卷必须分别真实进入供布台，不能在第一卷交付时提前开单。 */ () => supply.stock === 2,
+      '两卷启动布应可实际送入供布台',
     );
 
     const supplied = supply.stock;
@@ -197,7 +199,7 @@ test(
     game.groundSurfaces.update();
     game.ritualSystem.update(0.05);
     assert.equal(game.ritualSystem.state.phase, 'wrapping');
-    assert.equal(supply.stock, supplied - 1);
+    assert.equal(supply.stock, supplied - 2);
     advanceRitual(game, 1.15);
     assert.equal(game.ritualSystem.state.phase, 'wrapping');
     assert.equal(game.ritualSystem.pendingCash, 0);
@@ -209,6 +211,12 @@ test(
     assert.equal(game.state.checkoutRevenue, 20);
     assert.equal(game.state.money, 0, '金币未领取时不能提前进钱包');
     assert.equal(game.unlock('build-142'), false, '落地收益不能绕过实际领取直接支付');
+    advanceRitual(game, definition.ritual.transportSeconds + 10);
+    assert.equal(game.ritualSystem.state.completed, 1, '两卷启动布只够首单，等再久也不能包第二具');
+    assert.equal(game.ritualSystem.state.dispatched, 1);
+    assert.equal(game.ritualSystem.state.sequence, 1);
+    assert.equal(supply.stock, 0);
+    assert.equal(machine.stock, 0);
 
     const collect = driver.contactPoint(game, altar, 'cash');
 
