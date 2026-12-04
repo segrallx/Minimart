@@ -15,7 +15,11 @@ import {
 import type { Camera } from 'cc';
 import { createCustomerBubble, syncCustomerBubble } from './CustomerBubblePresentation';
 import { dynamicActorHints } from '../DynamicActorPresentation';
-import { clinicCustomerPresentation, clinicInteractionHints } from '../ClinicPresentation';
+import {
+  clinicCustomerPresentation,
+  clinicInteractionHints,
+  clinicWaitingPatience,
+} from '../ClinicPresentation';
 
 /** 缓存单个世界锚点的 DOM 与已显示值，避免每帧重建图标。 */
 export interface WorldLabelEntry {
@@ -36,6 +40,7 @@ export interface WorldLabelEntry {
   arrowTransform?: string;
   patience?: number | null;
   restaurantMood?: string;
+  clinicAngry?: boolean;
   wageSpeech?: HTMLSpanElement;
   speech?: string;
   connector?: HTMLSpanElement;
@@ -331,7 +336,8 @@ export function syncWorldLabels(host: WorldLabelHost): void {
   for (const customer of state.customers || []) {
     if (customer.phase === 'entering') continue;
 
-    if (customer.phase === 'clinic-treat' || customer.phase === 'clinic-exit') continue;
+    if (customer.phase === 'clinic-treat' || (customer.phase === 'clinic-exit' && !customer.angry))
+      continue;
 
     const clinic = customer.phase?.startsWith('clinic-');
     const restaurant = customer.phase?.startsWith('restaurant-');
@@ -372,7 +378,7 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       angry: customer.angry,
       neutral: !!customer.demandChanged,
       patience: clinic
-        ? null
+        ? clinicWaitingPatience(customer, host.simulation.levelDefinition.clinic)
         : restaurant && customer.phase === 'restaurant-wait'
           ? 1 -
             (customer.wait || 0) / (host.simulation.levelDefinition.restaurant.waitSeconds || 20)
@@ -669,7 +675,11 @@ export function syncWorldLabels(host: WorldLabelHost): void {
         entry.el.style.webkitTextStroke = '0';
         entry.icon.style.width = entry.icon.style.height = '24px';
         entry.tail.hidden = label.kind === 'clinic-room';
-        entry.bar.hidden = true;
+        entry.bar.hidden = false;
+        entry.bar.style.width = '48px';
+        entry.bar.style.height = '5px';
+        entry.bar.title = '等候耐心';
+        entry.bar.dataset.kind = 'clinic-patience';
       } else if (label.kind === 'input') {
         entry.el.style.background = '#30342c90';
         entry.tail.hidden = true;
@@ -701,6 +711,13 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       entry.el.style.background = label.restaurantTone === 'escape' ? '#ffe0d9f2' : '#fff5e4ed';
       entry.el.style.color = label.restaurantTone === 'escape' ? '#a33325' : '#5b462d';
       entry.el.style.border = label.restaurantTone === 'escape' ? '1.5px solid #c64b3b' : 'none';
+    }
+
+    if (label.kind === 'clinic-customer' && entry.clinicAngry !== !!label.angry) {
+      entry.clinicAngry = !!label.angry;
+      entry.el.style.background = label.angry ? '#ffe0d9f2' : '#edf8eaf2';
+      entry.el.style.color = label.angry ? '#a33325' : '#285c4d';
+      entry.el.style.border = label.angry ? '1.5px solid #c64b3b' : 'none';
     }
 
     const translateY =
@@ -775,7 +792,10 @@ export function syncWorldLabels(host: WorldLabelHost): void {
       entry.src = src;
     }
 
-    const value = !label.build && label.angry && !label.escaped ? '' : label.text;
+    const value =
+      !label.build && label.angry && !label.escaped && label.kind !== 'clinic-customer'
+        ? ''
+        : label.text;
 
     if (entry.value !== value) {
       entry.text.nodeValue = value;

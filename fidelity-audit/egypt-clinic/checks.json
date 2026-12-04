@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-12-04T04:21:02.841Z",
+  "branch": "codex/egypt-chapter3-playable",
+  "mainBaseline": "0ab5fff",
+  "fullVerify": {
+    "command": "npm run verify",
+    "passed": 824,
+    "failed": 0,
+    "scope": "合入前两章基础规则后完成全量；后续清扫、疗法、耐心及主线增量另跑最新回归"
+  },
+  "latestRegression": {
+    "passed": 849,
+    "failed": 0,
+    "scope": "全部当前测试，复用本轮已经通过的未改动大店完整经营长流程",
+    "unchangedBigStoreFullPlaythroughPassed": true,
+    "totalCurrentCoverage": 850
+  },
+  "staticChecks": {
+    "format": true,
+    "pythonFormat": true,
+    "chineseComments": true,
+    "types": true,
+    "physicalLines": true,
+    "diffWhitespace": true
+  },
+  "native": {
+    "rooms": 6,
+    "treatmentBars": 6,
+    "cleaningBars": 6,
+    "references": 120,
+    "validReferences": 120,
+    "reopenPreservesDefinition": true,
+    "editorClosed": true
+  },
+  "natural": {
+    "ordinaryCommandsOnly": true,
+    "browserFreshFullRun": false,
+    "simulatedSeconds": 1801.9999999989088,
+    "paid": 51,
+    "revenue": 1530,
+    "turnovers": [
+      20,
+      13,
+      9,
+      6,
+      2,
+      1
+    ],
+    "therapyChoices": [
+      "acupuncture",
+      "mummy",
+      "acupuncture",
+      "mummy",
+      "acupuncture",
+      "mummy"
+    ],
+    "angryLeft": 57
+  },
+  "browser": {
+    "passed": true,
+    "errors": [],
+    "network": []
+  },
+  "trial": {
+    "passed": true,
+    "errors": [],
+    "network": [],
+    "officialSaveUntouched": true
+  },
+  "localUrl": "http://127.0.0.1:8511/clinic-trial.html",
+  "dp5Published": false
+}

@@ -783,6 +783,251 @@ try {
   assert(report.cleaningComplete.turnovers >= 1);
   assert.equal(report.cleaningComplete.officialValue, null);
   await screenshot('trial-06-room-cleaned.png', { x: -23, y: 0, z: -65 }, 27);
+
+  report.bedTimeout = await page.evaluate(
+    /** 再正常接诊一人后不靠床服务，等待真实怒离并沿原出口行走，绝不直接移除患者。 */
+    () => {
+      const component = window.__mm;
+      const game = component.simulation;
+      const definition = game.levelDefinition.clinic;
+      const authored = definition.rooms[0];
+      const room = game.state.clinic.rooms[0];
+      const original = game.onEvent;
+      const events = [];
+
+      game.onEvent =
+        /** 原表现照常接收事件，旁路只读记录怒离原因与实际业务时间。 */
+        (event) => {
+          original.call(game, event);
+
+          if (event.type === 'clinic-angry') events.push(JSON.parse(JSON.stringify(event)));
+        };
+
+      if (!game.moveTo(definition.receptionPoint.x, definition.receptionPoint.z))
+        throw new Error('清扫后返回前台再次接诊没有路径');
+
+      let patient;
+
+      for (let frame = 0; frame < 1600; frame++) {
+        game.update(0.05);
+
+        patient = game.state.customers.find(
+          /** 第二轮仍必须实际接诊、步行入床，不以首轮已离院角色冒充待服务者。 */
+          (entry) =>
+            entry.clinic && entry.clinicRoomId === room.id && entry.phase === 'clinic-treat',
+        );
+
+        if (patient) break;
+      }
+
+      if (!patient) throw new Error('清扫空房后没有正常接诊到第二位卧床患者');
+
+      if (!game.moveTo(authored.doorPoint.x, authored.doorPoint.z))
+        throw new Error('等待怒离时无法正常离开接诊区到房门外');
+
+      for (let frame = 0; frame < 800; frame++) {
+        game.update(0.05);
+
+        if (
+          Math.hypot(
+            game.state.player.x - authored.doorPoint.x,
+            game.state.player.z - authored.doorPoint.z,
+          ) < 0.35
+        )
+          break;
+      }
+
+      const before = {
+        money: game.state.money,
+        revenue: game.state.clinic.revenue,
+        served: game.state.clinic.served,
+      };
+
+      const patientId = patient.id;
+      let previous = { x: patient.x, z: patient.z };
+      let exitWalkingDistance = 0;
+      let exitingFrames = 0;
+
+      for (let frame = 0; frame < 1800; frame++) {
+        const exiting = patient.phase === 'clinic-exit';
+
+        game.update(0.05);
+
+        if (exiting) {
+          exitWalkingDistance += Math.hypot(patient.x - previous.x, patient.z - previous.z);
+          exitingFrames++;
+        }
+
+        previous = { x: patient.x, z: patient.z };
+
+        if (patient.angry && patient.phase === 'clinic-exit') break;
+      }
+
+      game.onEvent = original;
+      component.sceneView.sync(game.state, game);
+
+      return {
+        patientId,
+        angry: patient.angry,
+        event: events.find(
+          /** 同时等位怒离的其他患者不能代替本次卧床超时证据。 */
+          (entry) => entry.customerId === patientId && entry.reason === 'bed-timeout',
+        ),
+        before,
+        after: {
+          money: game.state.money,
+          revenue: game.state.clinic.revenue,
+          served: game.state.clinic.served,
+        },
+        removed: !game.state.customers.some(
+          /** 最终实体消失需要与可见行走距离及出口实际位置共同验证。 */
+          (entry) => entry.id === patientId,
+        ),
+        phase: room.phase,
+        hasTrash: room.hasTrash,
+        cleanProgress: room.cleanProgress,
+        healingActive: room.healingActive,
+        cleaningActive: room.cleaningActive,
+        dirtyNodeActive:
+          component.levelAuthoring.getClinicAuthoring().dirtyNodes[0].activeInHierarchy,
+        exitWalkingDistance,
+        exitingFrames,
+        exitDistance: Math.hypot(
+          patient.x - definition.exitPoint.x,
+          patient.z - definition.exitPoint.z,
+        ),
+        roomCoins: game.state.cashPickups.filter(
+          /** 逾时患者不生成房门金币，也不借助其它章节现金掩盖零收入。 */
+          (coin) => coin.cashierId === authored.stationId,
+        ).length,
+      };
+    },
+  );
+
+  assert(report.bedTimeout.event && report.bedTimeout.angry);
+  assert(report.bedTimeout.event.waited >= report.bedTimeout.event.limit);
+  assert.deepEqual(report.bedTimeout.before, report.bedTimeout.after);
+  assert.equal(report.bedTimeout.phase, 'dirty');
+  assert(report.bedTimeout.hasTrash && report.bedTimeout.dirtyNodeActive);
+  assert.equal(report.bedTimeout.cleanProgress, 0);
+  assert(!report.bedTimeout.healingActive && !report.bedTimeout.cleaningActive);
+  assert.equal(report.bedTimeout.roomCoins, 0);
+  await screenshot('trial-11-bed-timeout-dirty-room.png', { x: -23, y: 0, z: -65 }, 27);
+
+  report.bedTimeout.departure = await page.evaluate(
+    /** 拍到生气起身后继续普通模拟，核对同一顾客沿本章出口实际走完离院路径。 */
+    (patientId) => {
+      const game = window.__mm.simulation;
+      const definition = game.levelDefinition.clinic;
+
+      const patient = game.state.customers.find(
+        /** 只追踪刚刚触发床超时的那一位，后续候诊怒离不计入行程。 */
+        (entry) => entry.id === patientId,
+      );
+
+      if (!patient || patient.phase !== 'clinic-exit' || !patient.angry)
+        throw new Error('截图时床超时患者已消失或没有进入生气离院');
+
+      let previous = { x: patient.x, z: patient.z };
+      let exitWalkingDistance = 0;
+      let exitingFrames = 0;
+
+      for (let frame = 0; frame < 1600; frame++) {
+        game.update(0.05);
+        exitWalkingDistance += Math.hypot(patient.x - previous.x, patient.z - previous.z);
+        exitingFrames++;
+        previous = { x: patient.x, z: patient.z };
+
+        if (
+          !game.state.customers.some(
+            /** 等到正式客流移除实体，不能在靠近出口但仍在行走时提前判成功。 */
+            (entry) => entry.id === patientId,
+          )
+        )
+          break;
+      }
+
+      return {
+        removed: !game.state.customers.some(
+          /** 患者完成实际出口路径后才允许检查不存在于实体列表。 */
+          (entry) => entry.id === patientId,
+        ),
+        exitWalkingDistance,
+        exitingFrames,
+        exitDistance: Math.hypot(
+          patient.x - definition.exitPoint.x,
+          patient.z - definition.exitPoint.z,
+        ),
+        after: {
+          money: game.state.money,
+          revenue: game.state.clinic.revenue,
+          served: game.state.clinic.served,
+        },
+      };
+    },
+    report.bedTimeout.patientId,
+  );
+
+  Object.assign(report.bedTimeout, report.bedTimeout.departure);
+  assert(report.bedTimeout.removed);
+  assert.deepEqual(report.bedTimeout.before, report.bedTimeout.after);
+  assert(report.bedTimeout.exitWalkingDistance > 10 && report.bedTimeout.exitingFrames > 5);
+  assert(report.bedTimeout.exitDistance <= 0.45);
+
+  report.timeoutRoomReuse = await page.evaluate(
+    /** 怒离后的脏房仍由玩家走到清扫点清空，再通过正常接诊验证床位可复用。 */
+    () => {
+      const component = window.__mm;
+      const game = component.simulation;
+      const definition = game.levelDefinition.clinic;
+      const authored = definition.rooms[0];
+      const room = game.state.clinic.rooms[0];
+
+      if (!game.moveTo(authored.cleanPoint.x, authored.cleanPoint.z))
+        throw new Error('怒离后脏床的清扫点不可达');
+
+      for (let frame = 0; frame < 1600 && room.phase === 'dirty'; frame++) game.update(0.05);
+
+      const cleaned = room.phase === 'empty' && !room.hasTrash;
+
+      if (!cleaned) throw new Error('怒离留下的脏床不能通过正常清扫恢复');
+
+      if (!game.moveTo(definition.receptionPoint.x, definition.receptionPoint.z))
+        throw new Error('怒离脏床清扫后无法返回前台');
+
+      let patient;
+
+      for (let frame = 0; frame < 1600; frame++) {
+        game.update(0.05);
+
+        patient = game.state.customers.find(
+          /** 新的入床患者必须来自正常候诊队列，且沿用之前保存的疗法选择。 */
+          (entry) =>
+            entry.clinic && entry.clinicRoomId === room.id && entry.phase === 'clinic-treat',
+        );
+
+        if (patient) break;
+      }
+
+      component.sceneView.sync(game.state, game);
+
+      return {
+        cleaned,
+        newPatientId: patient?.id,
+        phase: room.phase,
+        hasTrash: room.hasTrash,
+        therapy: room.therapy,
+        officialValue: localStorage.getItem('mm-unity-egypt1201-video-v1'),
+      };
+    },
+  );
+
+  assert(report.timeoutRoomReuse.cleaned && report.timeoutRoomReuse.newPatientId);
+  assert.notEqual(report.timeoutRoomReuse.newPatientId, report.bedTimeout.patientId);
+  assert.equal(report.timeoutRoomReuse.phase, 'healing');
+  assert.equal(report.timeoutRoomReuse.hasTrash, false);
+  assert.equal(report.timeoutRoomReuse.therapy, 'mummy');
+  assert.equal(report.timeoutRoomReuse.officialValue, null);
   assert.deepEqual(report.errors, []);
   assert.deepEqual(report.network, []);
   report.passed = true;

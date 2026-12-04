@@ -969,6 +969,63 @@ m.lateUpdate();
 assert.equal(missingIconEntry.icon.src, 'milk');
 assert.equal(missingIconEntry.icon.hidden, false, '资源恢复后同一图片节点重新显示');
 
+// 医馆卧床耐心留在高房态牌，超时客人的生气离开气泡不能被通用退出过滤吞掉。
+m.clearLabels();
+
+m.simulation.levelDefinition = {
+  clinic: {
+    requiresStage: 'clinic-open',
+    waitSeconds: 30,
+    bedWaitSeconds: 40,
+    rooms: [{ id: 'clinic-01', stageId: 'clinic-built', servicePoint: { x: 1, z: 1 } }],
+  },
+};
+
+const clinicPatient = {
+  id: 'clinic-patient',
+  x: 1,
+  z: 1,
+  phase: 'clinic-wait',
+  wait: 15,
+  clinicBedWait: 10,
+};
+
+const clinicRoom = { id: 'clinic-01', phase: 'empty', customerId: null };
+
+m.simulation.state.clinic = { rooms: [clinicRoom] };
+m.simulation.state.unlockedStages = ['clinic-open', 'clinic-built'];
+m.simulation.state.customers = [clinicPatient];
+m.lateUpdate();
+const clinicWaitEntry = m.labelNodes.get('clinic-customer:clinic-patient');
+
+assert.equal(clinicWaitEntry.text.nodeValue, '候诊');
+assert.equal(clinicWaitEntry.bar.hidden, false);
+assert.equal(clinicWaitEntry.bar.style.display, 'block');
+assert.equal(clinicWaitEntry.fill.style.transform, 'scaleX(0.5)');
+clinicPatient.phase = 'clinic-treat';
+clinicRoom.phase = 'healing';
+clinicRoom.customerId = clinicPatient.id;
+m.lateUpdate();
+assert.equal(m.labelNodes.has('clinic-customer:clinic-patient'), false, '床上不能再叠一块客人牌');
+const clinicBedEntry = m.labelNodes.get('clinic-room:clinic-room:clinic-01');
+
+assert.equal(clinicBedEntry.fill.style.transform, 'scaleX(0.75)');
+assert.equal(clinicBedEntry.bar.hidden, false);
+clinicPatient.phase = 'clinic-exit';
+clinicPatient.angry = true;
+clinicRoom.phase = 'dirty';
+clinicRoom.hasTrash = true;
+m.lateUpdate();
+const clinicAngryEntry = m.labelNodes.get('clinic-customer:clinic-patient');
+
+assert.equal(clinicAngryEntry.text.nodeValue, '生气离开');
+assert.equal(clinicAngryEntry.icon.src, 'angry');
+assert.equal(clinicAngryEntry.el.style.color, '#a33325');
+assert.equal(clinicAngryEntry.bar.style.display, 'none');
+clinicPatient.angry = false;
+m.lateUpdate();
+assert.equal(m.labelNodes.has('clinic-customer:clinic-patient'), false, '正常康复离院不留怒离牌');
+
 m.clearLabels();
 assert.equal(m.labelNodes.size, 0);
 assert.equal(m.labels.children.length, 0);

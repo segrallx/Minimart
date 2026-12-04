@@ -405,8 +405,24 @@ async function act(point, condition, options = {}) {
         const arrived =
           target && Math.hypot(g.state.player.x - target.x, g.state.player.z - target.z) < 0.4;
 
+        const patienceDone =
+          test === 'patience'
+            ? !!patient &&
+              (patient.phase === 'clinic-treat' ? patient.clinicBedWait : patient.wait) >= threshold
+            : test === 'angry'
+              ? patient?.phase === 'clinic-exit' && patient.angry
+              : test === 'exited'
+                ? !patient
+                : test === 'waiting-patient'
+                  ? g.state.customers.some(
+                      /** 自然生成新候诊者，给现场耐心截图留出足够时间。 */
+                      (entry) => entry.phase === 'clinic-wait' && entry.wait > 1 && entry.wait < 15,
+                    )
+                  : undefined;
+
         const done =
-          test === 'arrived'
+          patienceDone ??
+          (test === 'arrived'
             ? arrived
             : test === 'healing'
               ? g.state.clinic.rooms.some(
@@ -429,7 +445,7 @@ async function act(point, condition, options = {}) {
                           ? room?.cleaningActive && room.cleanProgress >= threshold
                           : test === 'cleaned'
                             ? room?.phase === 'empty'
-                            : frame === maxFrames - 1;
+                            : frame === maxFrames - 1);
 
         if (done) {
           c.sceneView.sync(g.state, g);
@@ -481,6 +497,150 @@ async function screenshot(name, target, zoom = 26) {
 
   await page.screenshot({ path: new URL(name, output).pathname });
   report.screenshots.push(name);
+}
+
+/** 按真实患者ID读取耐心条与怒离气泡，表情、站姿和未付钱均需来自当前运行实例。 */
+async function patientPresentation(patientId) {
+  return page.evaluate(
+    /** 仅检索正式房间、客人和DOM，不改候诊或床上等待计时。 */
+    (id) => {
+      const c = window.__mm;
+
+      const patient = c.simulation.state.customers.find(
+        /** 身份关联使用真实接诊ID。 */ (entry) => entry.id === id,
+      );
+
+      const actor = c.sceneView.actors.get(id);
+
+      const key =
+        patient.phase === 'clinic-treat'
+          ? 'clinic-room:clinic-room:' + patient.clinicRoomId
+          : 'clinic-customer:' + id;
+
+      const label = c.labelNodes.get(key);
+
+      return {
+        patient: {
+          id,
+          phase: patient.phase,
+          angry: patient.angry,
+          wait: patient.wait,
+          clinicBedWait: patient.clinicBedWait,
+          x: patient.x,
+          z: patient.z,
+        },
+        label: label && {
+          text: label.text.nodeValue,
+          visible: label.visible,
+          patience: label.patience,
+          barVisible: !label.bar.hidden && label.bar.style.display !== 'none',
+          fill: label.fill.style.transform,
+          color: label.el.style.color,
+          icon: label.src,
+        },
+        lying: actor?.clinicLying,
+        actorY: actor?.node.position.y,
+        playerDistance: Math.hypot(
+          patient.x - c.simulation.state.player.x,
+          patient.z - c.simulation.state.player.z,
+        ),
+        paid: window.__clinicBrowserEvents.some(
+          /** 怒离客人不能有任何正常收费事件。 */
+          (event) => event.type === 'clinic-paid' && event.customerId === id,
+        ),
+      };
+    },
+    patientId,
+  );
+}
+
+/** 现场自然等候超时，分别核对卧床和候诊怒离，不直接调用超时或切换客人阶段。 */
+async function validateAngryDepartures() {
+  const definition = report.loaded.definition;
+
+  await act(definition.receptionPoint, 'healing');
+
+  const patient = await page.evaluate(
+    /** 正常接诊后选一名实际在床患者。 */
+    () => {
+      const g = window.__mm.simulation;
+
+      const patient = g.state.customers.find(
+        /** 只选仍有足够自然等待时间的真实患者。 */
+        (entry) => entry.phase === 'clinic-treat' && (entry.clinicBedWait || 0) < 20,
+      );
+
+      return { id: patient.id, roomId: patient.clinicRoomId };
+    },
+  );
+
+  const room = definition.rooms.find(
+    /** 原生摄影与工作点均取同一房间。 */ (entry) => entry.id === patient.roomId,
+  );
+
+  await act(room.doorPoint, 'arrived');
+  await act(null, 'patience', { patientId: patient.id, threshold: 15 });
+  await screenshot('browser-12-bed-wait-patience.png', room.bedPoint, 26);
+  const bedWaiting = await patientPresentation(patient.id);
+
+  assert.equal(bedWaiting.patient.phase, 'clinic-treat');
+  assert(bedWaiting.label.visible && bedWaiting.label.barVisible);
+  assert(bedWaiting.label.patience > 0 && bedWaiting.label.patience <= 0.5);
+  assert.equal(bedWaiting.lying, true);
+  await act(null, 'angry', { patientId: patient.id });
+  await screenshot('browser-13-bed-timeout-angry.png', room.bedPoint, 26);
+  const bedAngry = await patientPresentation(patient.id);
+
+  report.bedAngryDiagnostic = bedAngry;
+  const dirty = await bedside(room.id);
+
+  assert.equal(bedAngry.label.text, '生气离开');
+  assert.equal(bedAngry.lying, false);
+  assert.equal(bedAngry.actorY, 0);
+  assert.equal(bedAngry.paid, false);
+  assert(dirty.hasTrash && dirty.dirtyVisible);
+  assert.equal(dirty.rootVisible, false);
+  await act(null, 'exited', { patientId: patient.id });
+  await act(definition.waitingPoints[0], 'arrived');
+  await act(null, 'waiting-patient');
+
+  const waitingId = await page.evaluate(
+    /** 从自然客流中选择新候诊者，绝不造人或重置其等待值。 */
+    () =>
+      window.__mm.simulation.state.customers.find(
+        /** 留出至少半段耐心供正常推进。 */
+        (entry) => entry.phase === 'clinic-wait' && entry.wait < 15,
+      ).id,
+  );
+
+  await act(null, 'patience', { patientId: waitingId, threshold: 15 });
+  const waitingTarget = await patientPresentation(waitingId);
+
+  await screenshot('browser-14-reception-wait-patience.png', waitingTarget.patient, 28);
+  const waiting = await patientPresentation(waitingId);
+
+  assert(waiting.label.visible && waiting.label.barVisible);
+  assert(waiting.label.patience > 0 && waiting.label.patience <= 0.5);
+  await act(null, 'angry', { patientId: waitingId });
+  const angryTarget = await patientPresentation(waitingId);
+
+  await screenshot('browser-15-reception-timeout-angry.png', angryTarget.patient, 28);
+  const waitingAngry = await patientPresentation(waitingId);
+
+  assert.equal(waitingAngry.label.text, '生气离开');
+  assert.equal(waitingAngry.paid, false);
+  await act(null, 'exited', { patientId: waitingId });
+
+  return {
+    bedWaiting,
+    bedAngry,
+    dirty,
+    waiting,
+    waitingAngry,
+    bedExited: true,
+    waitingExited: true,
+    naturalWaitingOnly: true,
+  };
 }
 
 /** 对已保存的蓝饰条读取真实厚度，再以玩家连续行走和跟随相机拍多帧，核验移动时没有共面花纹。 */
@@ -925,6 +1085,7 @@ try {
   );
 
   assert(report.officialSavesUntouched);
+  report.angryDepartures = await validateAngryDepartures();
   report.wallMotion = await validateWallMotion();
   assert.deepEqual(report.errors, []);
   assert.deepEqual(report.network, []);

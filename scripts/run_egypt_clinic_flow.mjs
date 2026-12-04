@@ -38,6 +38,9 @@ function snapshot(current) {
           roomId: customer.clinicRoomId,
           bill: customer.clinicBill,
           paid: customer.clinicPaymentCreated,
+          bedWait: customer.clinicBedWait,
+          abandoned: customer.clinicAbandoned,
+          abandonReason: customer.clinicAbandonReason,
         }),
       ),
     rooms: current.state.clinic.rooms.map(
@@ -165,6 +168,23 @@ try {
   );
 
   report.doorPayments = payments;
+
+  const angryPatients = new Set(
+    driver.events
+      .filter(
+        /** 候诊或卧床怒离都属于失败接待，不能混进任何付费账单。 */
+        (event) => event.type === 'clinic-angry',
+      )
+      .map(/** 按患者稳定编号核对，不能只靠总人数抵消错误付费。 */ (event) => event.customerId),
+  );
+
+  assert(
+    payments.every(
+      /** 每条门口收入都必须属于正常完成疗养的患者。 */
+      (payment) => !angryPatients.has(payment.customerId),
+    ),
+    '怒离的患者不能产生任何疗养收入',
+  );
 
   assert(
     game.state.customers

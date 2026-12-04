@@ -7,7 +7,7 @@
   "integratedSceneSha256": "7b33ffc1b5adceca0e82111724fbd65fea11c1e1decc8a0063861570b16f9a5d",
   "workingSceneMatchesIntegratedCommit": false,
   "comparison": {
-    "numericTolerance": 1e-08,
+    "numericTolerance": 1e-8,
     "serializedReferences": "normalized by stable node identity; rebuilt opening trash by semantic path",
     "sourcePreservationAudit": "chapter12-preservation.json"
   },
@@ -3476,7 +3476,7 @@
     "remainingNonNull": 8,
     "removedSlot": "null placeholder of replaced original south gate",
     "otherSemanticChanges": false,
-    "numericTolerance": 1e-08,
+    "numericTolerance": 1e-8,
     "businessDefinitionRoundtripEvidence": "editor-roundtrip.json"
   },
   "workingSceneHasOnlyApprovedChangesSinceIntegratedCommit": true,
@@ -3539,5 +3539,8 @@
         "reason": "save six cleaning bar references"
       }
     ]
-  }
+  },
+  "finalSceneSha256": "0862a216e7348b76b737fbfdb85ea1c45ced57b3bf5c2f89817245b921653586",
+  "finalSourceMain": "0ab5fff",
+  "finalEditorRoundtrip": "editor-roundtrip.json"
 }

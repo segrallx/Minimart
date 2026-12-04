@@ -45,6 +45,23 @@ export function clinicProgress(value?: number): number {
   return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
 }
 
+/** 医馆候诊与卧床等待使用各自真实持久秒数，治疗帧冻结由模拟负责，界面不另走时钟。 */
+export function clinicWaitingPatience(
+  customer: { phase?: string; wait?: number; clinicBedWait?: number },
+  definition?: { waitSeconds?: number; bedWaitSeconds?: number },
+): number | null {
+  if (customer.phase !== 'clinic-wait' && customer.phase !== 'clinic-treat') return null;
+
+  const waiting = customer.phase === 'clinic-wait';
+  const elapsed = waiting ? customer.wait || 0 : customer.clinicBedWait || 0;
+
+  const limit = waiting
+    ? (definition?.waitSeconds ?? 30)
+    : (definition?.bedWaitSeconds ?? definition?.waitSeconds ?? 30);
+
+  return clinicProgress(1 - elapsed / Math.max(0.01, limit));
+}
+
 /** 每房界面只读取这一组持久业务字段，不以墙体或床模型显隐猜测服务状态。 */
 export interface ClinicRoomPresentationState {
   id: string;
@@ -81,7 +98,7 @@ export interface ClinicWorldHint extends Point {
   text: string;
   icon?: string;
   product?: string;
-  patience: null;
+  patience: number | null;
 }
 
 /** 医馆现金牌只认本区独立设施的真实领币点，不从前两章现金台挑最近目标。 */
@@ -134,11 +151,14 @@ export function clinicInteractionHints(
     stations?: ClinicHintStation[];
     unlockedStages?: string[];
     cashPickups?: { cashierId?: string; value?: number }[];
+    customers?: { id: string; phase?: string; wait?: number; clinicBedWait?: number }[];
   },
   definition?: {
     requiresStage?: string;
     rooms?: ClinicRoomPresentationDefinition[];
     receptionPoint?: Point;
+    waitSeconds?: number;
+    bedWaitSeconds?: number;
   },
 ): ClinicWorldHint[] {
   if (!definition || !state.clinic) return [];
@@ -211,6 +231,11 @@ export function clinicInteractionHints(
     const number = room.id.match(/(\d+)$/)?.[1] || String(index + 1);
     const name = room.name || `${number.padStart(2, '0')}房`;
 
+    const patient = state.customers?.find(
+      /** 房态耐心只取这一床的患者，不使用相邻候诊客人或渲染帧计时。 */
+      (entry) => entry.id === current.customerId,
+    );
+
     hints.push({
       ...point,
       // 疗养时为床侧高度5的原生进度条留出投影空间，房态文字不能遮住实际填充。
@@ -219,7 +244,7 @@ export function clinicInteractionHints(
       kind: 'clinic-room',
       text: clinicRoomText(current, name),
       icon: CLINIC_CARE_ICON,
-      patience: null,
+      patience: patient ? clinicWaitingPatience(patient, definition) : null,
     });
   }
 
@@ -227,10 +252,16 @@ export function clinicInteractionHints(
 }
 
 /** 医馆客人只显示当前接诊流程，不沿用购物需求数字或餐馆等餐耐心。 */
-export function clinicCustomerPresentation(customer: { phase?: string; clinicRoomId?: string }): {
+export function clinicCustomerPresentation(customer: {
+  phase?: string;
+  clinicRoomId?: string;
+  angry?: boolean;
+}): {
   text: string;
   icon: string;
 } {
+  if (customer.angry && customer.phase === 'clinic-exit') return { text: '生气离开', icon: '' };
+
   const text =
     customer.phase === 'clinic-wait'
       ? '候诊'

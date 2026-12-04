@@ -6,6 +6,7 @@ import {
   clinicInteractionHints,
   clinicLying,
   clinicRoomText,
+  clinicWaitingPatience,
 } from '../cocos-first/assets/scripts/ClinicPresentation.ts';
 
 const require = createRequire(import.meta.url);
@@ -288,6 +289,8 @@ test('医馆房态只读取已建房作者点且不会混入购物需求或餐�
   assert.equal(clinicCustomerPresentation({ phase: 'clinic-wait' }).text, '候诊');
   assert.equal(clinicCustomerPresentation({ phase: 'clinic-pay' }).text, '康复 · 离院');
   assert.equal(clinicCustomerPresentation({ phase: 'clinic-exit' }).text, '');
+  assert.equal(clinicCustomerPresentation({ phase: 'clinic-exit', angry: true }).text, '生气离开');
+  assert.equal(clinicCustomerPresentation({ phase: 'clinic-exit', angry: true }).icon, '');
 });
 
 /** 疗法名称使用短房态文字，选择仅展示正式持久值，不在呈现层改变接诊或疗养行为。 */
@@ -309,6 +312,35 @@ test('针灸与木乃伊房态读持久选项且待选房明确等待选择', ()
   assert.equal(clinicRoomText(room, '01房'), '01房 · 木乃伊空闲');
   room.therapyChoicePending = true;
   assert.equal(clinicRoomText(room, '01房'), '01房 · 待选疗法');
+});
+
+/** 候诊和卧床等待使用各自持久时钟，冻结、读档及怒离均不由表现层计时或发放收入。 */
+test('医馆耐心条区分候诊与卧床并沿用真实暂停的累计秒数', () => {
+  const definition = { waitSeconds: 30, bedWaitSeconds: 40 };
+  const patient = { id: 'patient', phase: 'clinic-wait', wait: 15, clinicBedWait: 10 };
+
+  assert.equal(clinicWaitingPatience(patient, definition), 0.5);
+  patient.phase = 'clinic-treat';
+  assert.equal(clinicWaitingPatience(patient, definition), 0.75);
+  assert.equal(clinicWaitingPatience(patient, definition), 0.75, '重绘不会偷走治疗暂停期间的耐心');
+  assert.equal(clinicWaitingPatience({ phase: 'clinic-treat' }), 1, '缺失旧字段以零秒等待兼容');
+  assert.equal(clinicWaitingPatience({ phase: 'clinic-treat', clinicBedWait: 30 }), 0);
+
+  assert.equal(
+    clinicWaitingPatience({ phase: 'clinic-exit', clinicBedWait: 40 }, definition),
+    null,
+  );
+
+  const hints = clinicInteractionHints(
+    {
+      unlockedStages: ['built'],
+      clinic: { rooms: [{ id: 'room', phase: 'healing', customerId: patient.id }] },
+      customers: [patient],
+    },
+    { ...definition, rooms: [{ id: 'room', stageId: 'built', servicePoint: { x: 1, z: 2 } }] },
+  );
+
+  assert.equal(hints[0].patience, 0.75, '卧床耐心留在既有高房态牌，避免另造床上叠牌');
 });
 
 /** 顾客仅在实际治疗阶段躺到床面，康复付款和普通餐馆顾客都恢复既有直立角色变换。 */
@@ -366,6 +398,12 @@ test('疗养客身体中心对准床位且离床后恢复站姿和地面影子',
   assert.equal(actor.shadow.active, true);
   assert.equal(actor.node.position.y, 0);
   assert(Math.abs(up.y - 1) < 1e-6);
+  actors.syncActor(patient, 0.2, 0.05);
+  assert.equal(actor.clinicLying, true);
+  actors.syncActor({ ...patient, phase: 'clinic-exit', angry: true, y: 0 }, 0.3, 0.05);
+  assert.equal(actor.clinicLying, false, '床上超时怒离须恢复直立，而不是躺着滑出房间');
+  assert.equal(actor.node.position.y, 0);
+  assert.equal(actor.shadow.active, true);
   assert.equal(clinicLying('restaurant-food'), false);
   assert.equal(clinicLying('clinic-room'), false);
 });

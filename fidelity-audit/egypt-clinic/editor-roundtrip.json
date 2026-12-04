@@ -10,44 +10,135 @@
   },
   "workerCycles": 10,
   "materialPerService": 2,
-  "trashBins": [
-    {
-      "area": [
-        {
-          "x": -1.5,
-          "y": 0,
-          "z": 34.5
-        },
-        {
-          "x": 1.5,
-          "y": 0,
-          "z": 34.5
-        },
-        {
-          "x": 1.5,
-          "y": 0,
-          "z": 37.5
-        },
-        {
-          "x": -1.5,
-          "y": 0,
-          "z": 37.5
-        }
-      ],
-      "dropPoint": {
-        "x": -3.5,
-        "y": 2.4,
-        "z": 36
-      },
-      "id": "video-opening-trash-bin",
-      "point": {
-        "x": 0,
-        "y": 0,
-        "z": 36
-      }
-    }
-  ],
   "compiledUnchanged": true,
+  "audit": {
+    "cleanPoints": [
+      {
+        "x": -19.5,
+        "y": 0,
+        "z": -68
+      },
+      {
+        "x": 15.5,
+        "y": 0,
+        "z": -68
+      },
+      {
+        "x": 50.5,
+        "y": 0,
+        "z": -68
+      },
+      {
+        "x": -19.5,
+        "y": 0,
+        "z": -95
+      },
+      {
+        "x": 15.5,
+        "y": 0,
+        "z": -95
+      },
+      {
+        "x": 50.5,
+        "y": 0,
+        "z": -95
+      }
+    ],
+    "cleaningProgressBars": 6,
+    "cleaningProgressFills": 6,
+    "depositPoint": {
+      "x": -65,
+      "y": 0,
+      "z": -77
+    },
+    "doorCashPoints": [
+      {
+        "x": -26.7,
+        "y": 0,
+        "z": -77.5
+      },
+      {
+        "x": 8.3,
+        "y": 0,
+        "z": -77.5
+      },
+      {
+        "x": 43.3,
+        "y": 0,
+        "z": -77.5
+      },
+      {
+        "x": -26.7,
+        "y": 0,
+        "z": -84.5
+      },
+      {
+        "x": 8.3,
+        "y": 0,
+        "z": -84.5
+      },
+      {
+        "x": 43.3,
+        "y": 0,
+        "z": -84.5
+      }
+    ],
+    "gates": 2,
+    "missingMaterials": 0,
+    "missingMeshes": 0,
+    "paymentQueueSlots": 6,
+    "persistentRenderers": 486,
+    "points": [
+      {
+        "x": -19.5,
+        "y": 0,
+        "z": -62
+      },
+      {
+        "x": 15.5,
+        "y": 0,
+        "z": -62
+      },
+      {
+        "x": 50.5,
+        "y": 0,
+        "z": -62
+      },
+      {
+        "x": -19.5,
+        "y": 0,
+        "z": -101
+      },
+      {
+        "x": 15.5,
+        "y": 0,
+        "z": -101
+      },
+      {
+        "x": 50.5,
+        "y": 0,
+        "z": -101
+      }
+    ],
+    "progressBars": 6,
+    "receptionAreaVertices": 4,
+    "receptionPoint": {
+      "x": -52,
+      "y": 0,
+      "z": -74
+    },
+    "references": 120,
+    "rooms": 6,
+    "trashParts": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "validReferences": 120
+  },
   "dirty": {
     "isDirty": false
   }

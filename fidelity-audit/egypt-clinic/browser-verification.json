@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "url": "http://127.0.0.1:8511/?scene=unity-egypt1201-video&qaSlot=unlock-editor&run=clinic-browser-1796356545120",
+  "url": "http://127.0.0.1:8511/?scene=unity-egypt1201-video&qaSlot=unlock-editor&run=clinic-browser-1796357938704",
   "errors": [],
   "network": [],
   "screenshots": [
@@ -11,7 +11,14 @@
     "browser-04-bedside-progress-portrait.png",
     "browser-05-healed-room-trash.png",
     "browser-06-room-door-coins.png",
+    "browser-09-cleaning-head-progress.png",
+    "browser-10-cleaning-left-hidden.png",
+    "browser-11-cleaning-progress-portrait.png",
     "browser-07-cleaned-room.png",
+    "browser-12-bed-wait-patience.png",
+    "browser-13-bed-timeout-angry.png",
+    "browser-14-reception-wait-patience.png",
+    "browser-15-reception-timeout-angry.png",
     "wall-room-corner-00.png",
     "wall-room-corner-04.png",
     "wall-room-corner-08.png",
@@ -27,9 +34,9 @@
     "naturalCommandsOnly": true,
     "fullFlowReport": "temp/egypt-clinic/natural-flow.json",
     "fullFlowPassed": true,
-    "fullFlowSeconds": 1798.0999999989124,
-    "fullFlowPaid": 52,
-    "saveSha256": "f74a38d4b6951fdf98a6b2da74ef1f7af856de0c456472c41d1484609130e862"
+    "fullFlowSeconds": 1801.9999999989088,
+    "fullFlowPaid": 51,
+    "saveSha256": "9022929b8d1afbed396428f79be0479e005b51e4b66f1991c3031ae4bc70bd63"
   },
   "cold": {
     "areaVisible": false,
@@ -46,37 +53,37 @@
         "name": "设施 · clinic-room-01",
         "active": false,
         "visible": false,
-        "meshes": 59
+        "meshes": 61
       },
       {
         "name": "设施 · clinic-room-02",
         "active": false,
         "visible": false,
-        "meshes": 59
+        "meshes": 61
       },
       {
         "name": "设施 · clinic-room-03",
         "active": false,
         "visible": false,
-        "meshes": 59
+        "meshes": 61
       },
       {
         "name": "设施 · clinic-room-04",
         "active": false,
         "visible": false,
-        "meshes": 59
+        "meshes": 61
       },
       {
         "name": "设施 · clinic-room-05",
         "active": false,
         "visible": false,
-        "meshes": 59
+        "meshes": 61
       },
       {
         "name": "设施 · clinic-room-06",
         "active": false,
         "visible": false,
-        "meshes": 59
+        "meshes": 61
       }
     ],
     "beds": [
@@ -169,6 +176,44 @@
         "meshes": 2
       }
     ],
+    "cleaningProgress": [
+      {
+        "name": "清扫者头顶进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "清扫者头顶进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "清扫者头顶进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "清扫者头顶进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "清扫者头顶进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "清扫者头顶进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      }
+    ],
     "whitePaths": [
       {
         "name": "中央走廊",
@@ -197,8 +242,8 @@
   },
   "loaded": {
     "loaded": true,
-    "served": 52,
-    "revenue": 1560,
+    "served": 51,
+    "revenue": 1530,
     "roomCount": 6,
     "hired": [
       "worker-4",
@@ -1050,37 +1095,37 @@
         "name": "设施 · clinic-room-01",
         "active": true,
         "visible": true,
-        "meshes": 59
+        "meshes": 61
       },
       {
         "name": "设施 · clinic-room-02",
         "active": true,
         "visible": true,
-        "meshes": 59
+        "meshes": 61
       },
       {
         "name": "设施 · clinic-room-03",
         "active": true,
         "visible": true,
-        "meshes": 59
+        "meshes": 61
       },
       {
         "name": "设施 · clinic-room-04",
         "active": true,
         "visible": true,
-        "meshes": 59
+        "meshes": 61
       },
       {
         "name": "设施 · clinic-room-05",
         "active": true,
         "visible": true,
-        "meshes": 59
+        "meshes": 61
       },
       {
         "name": "设施 · clinic-room-06",
         "active": true,
         "visible": true,
-        "meshes": 59
+        "meshes": 61
       }
     ],
     "beds": [
@@ -1173,6 +1218,44 @@
         "meshes": 2
       }
     ],
+    "cleaningProgress": [
+      {
+        "name": "清扫者头顶进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "清扫者头顶进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "清扫者头顶进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "清扫者头顶进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "清扫者头顶进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      },
+      {
+        "name": "清扫者头顶进度条",
+        "active": false,
+        "visible": false,
+        "meshes": 2
+      }
+    ],
     "whitePaths": [
       {
         "name": "中央走廊",
@@ -1225,7 +1308,17 @@
     "dirtyVisible": false,
     "hasTrash": false,
     "cleanProgress": 0,
-    "patientId": "clinic-customer-111",
+    "cleaningActive": false,
+    "cleanerId": null,
+    "cleanRootVisible": false,
+    "cleanFillVisible": false,
+    "cleanFillWidth": 0,
+    "cleanRootPosition": {
+      "x": 15.5,
+      "y": 6,
+      "z": 68
+    },
+    "patientId": "clinic-customer-112",
     "patientPhase": "clinic-treat",
     "patientClinic": true,
     "lying": true,
@@ -1242,10 +1335,10 @@
       "bottom": 346.0434069610266
     },
     "plaque": {
-      "left": 648.3854370117188,
-      "right": 809.510986328125,
-      "top": 263.4686584472656,
-      "bottom": 300.1970520019531
+      "left": 639.7434692382812,
+      "right": 818.1530151367188,
+      "top": 259.40692138671875,
+      "bottom": 303.6970520019531
     },
     "overlapArea": 0
   },
@@ -1261,7 +1354,17 @@
     "dirtyVisible": false,
     "hasTrash": false,
     "cleanProgress": 0,
-    "patientId": "clinic-customer-111",
+    "cleaningActive": false,
+    "cleanerId": null,
+    "cleanRootVisible": false,
+    "cleanFillVisible": false,
+    "cleanFillWidth": 0,
+    "cleanRootPosition": {
+      "x": 15.5,
+      "y": 6,
+      "z": 68
+    },
+    "patientId": "clinic-customer-112",
     "patientPhase": "clinic-treat",
     "patientClinic": true,
     "lying": true,
@@ -1282,7 +1385,17 @@
     "dirtyVisible": false,
     "hasTrash": false,
     "cleanProgress": 0,
-    "patientId": "clinic-customer-111",
+    "cleaningActive": false,
+    "cleanerId": null,
+    "cleanRootVisible": false,
+    "cleanFillVisible": false,
+    "cleanFillWidth": 0,
+    "cleanRootPosition": {
+      "x": 15.5,
+      "y": 6,
+      "z": 68
+    },
+    "patientId": "clinic-customer-112",
     "patientPhase": "clinic-treat",
     "patientClinic": true,
     "lying": true,
@@ -1303,7 +1416,17 @@
     "dirtyVisible": false,
     "hasTrash": false,
     "cleanProgress": 0,
-    "patientId": "clinic-customer-111",
+    "cleaningActive": false,
+    "cleanerId": null,
+    "cleanRootVisible": false,
+    "cleanFillVisible": false,
+    "cleanFillWidth": 0,
+    "cleanRootPosition": {
+      "x": 15.5,
+      "y": 6,
+      "z": 68
+    },
+    "patientId": "clinic-customer-112",
     "patientPhase": "clinic-treat",
     "patientClinic": true,
     "lying": true,
@@ -1320,10 +1443,10 @@
       "bottom": 365.0757943438831
     },
     "plaque": {
-      "left": 204.04254150390625,
-      "right": 373.63824462890625,
-      "top": 277.0244445800781,
-      "bottom": 315.77288818359375
+      "left": 194.9252471923828,
+      "right": 382.75555419921875,
+      "top": 272.54681396484375,
+      "bottom": 319.27288818359375
     },
     "overlapArea": 0
   },
@@ -1347,6 +1470,16 @@
     "dirtyVisible": true,
     "hasTrash": true,
     "cleanProgress": 0,
+    "cleaningActive": false,
+    "cleanerId": null,
+    "cleanRootVisible": false,
+    "cleanFillVisible": false,
+    "cleanFillWidth": 0,
+    "cleanRootPosition": {
+      "x": 15.5,
+      "y": 6,
+      "z": 68
+    },
     "player": {
       "x": 15.5,
       "z": -62
@@ -1364,6 +1497,16 @@
     "dirtyVisible": true,
     "hasTrash": true,
     "cleanProgress": 0,
+    "cleaningActive": false,
+    "cleanerId": null,
+    "cleanRootVisible": false,
+    "cleanFillVisible": false,
+    "cleanFillWidth": 0,
+    "cleanRootPosition": {
+      "x": 15.5,
+      "y": 6,
+      "z": 68
+    },
     "player": {
       "x": 15.5,
       "z": -62
@@ -1378,7 +1521,7 @@
     },
     "coins": [
       {
-        "id": "coin4501",
+        "id": "coin4471",
         "x": 7.500000000000001,
         "y": 0.25,
         "z": -77.5,
@@ -1390,7 +1533,7 @@
         "stackIndex": 0
       },
       {
-        "id": "coin4502",
+        "id": "coin4472",
         "x": 8.3,
         "y": 0.25,
         "z": -77.5,
@@ -1402,7 +1545,7 @@
         "stackIndex": 0
       },
       {
-        "id": "coin4503",
+        "id": "coin4473",
         "x": 9.100000000000001,
         "y": 0.25,
         "z": -77.5,
@@ -1414,7 +1557,7 @@
         "stackIndex": 0
       },
       {
-        "id": "coin4504",
+        "id": "coin4474",
         "x": 7.500000000000001,
         "y": 0.25,
         "z": -76.85,
@@ -1426,7 +1569,7 @@
         "stackIndex": 0
       },
       {
-        "id": "coin4505",
+        "id": "coin4475",
         "x": 8.3,
         "y": 0.25,
         "z": -76.85,
@@ -1438,7 +1581,7 @@
         "stackIndex": 0
       },
       {
-        "id": "coin4506",
+        "id": "coin4476",
         "x": 9.100000000000001,
         "y": 0.25,
         "z": -76.85,
@@ -1450,7 +1593,7 @@
         "stackIndex": 0
       },
       {
-        "id": "coin4507",
+        "id": "coin4477",
         "x": 7.500000000000001,
         "y": 0.43,
         "z": -77.5,
@@ -1462,7 +1605,7 @@
         "stackIndex": 0
       },
       {
-        "id": "coin4508",
+        "id": "coin4478",
         "x": 8.3,
         "y": 0.43,
         "z": -77.5,
@@ -1474,7 +1617,7 @@
         "stackIndex": 0
       },
       {
-        "id": "coin4509",
+        "id": "coin4479",
         "x": 9.100000000000001,
         "y": 0.43,
         "z": -77.5,
@@ -1486,7 +1629,7 @@
         "stackIndex": 0
       },
       {
-        "id": "coin4510",
+        "id": "coin4480",
         "x": 7.500000000000001,
         "y": 0.43,
         "z": -76.85,
@@ -1498,7 +1641,7 @@
         "stackIndex": 0
       },
       {
-        "id": "coin4511",
+        "id": "coin4481",
         "x": 8.3,
         "y": 0.43,
         "z": -76.85,
@@ -1510,7 +1653,7 @@
         "stackIndex": 0
       },
       {
-        "id": "coin4512",
+        "id": "coin4482",
         "x": 9.100000000000001,
         "y": 0.43,
         "z": -76.85,
@@ -1522,7 +1665,7 @@
         "stackIndex": 0
       },
       {
-        "id": "coin4513",
+        "id": "coin4483",
         "x": 7.500000000000001,
         "y": 0.43,
         "z": -77.5,
@@ -1534,7 +1677,7 @@
         "stackIndex": 1
       },
       {
-        "id": "coin4514",
+        "id": "coin4484",
         "x": 8.3,
         "y": 0.43,
         "z": -77.5,
@@ -1546,7 +1689,7 @@
         "stackIndex": 1
       },
       {
-        "id": "coin4515",
+        "id": "coin4485",
         "x": 9.100000000000001,
         "y": 0.43,
         "z": -77.5,
@@ -1558,7 +1701,7 @@
         "stackIndex": 1
       },
       {
-        "id": "coin4516",
+        "id": "coin4486",
         "x": 7.500000000000001,
         "y": 0.43,
         "z": -76.85,
@@ -1570,7 +1713,7 @@
         "stackIndex": 1
       },
       {
-        "id": "coin4517",
+        "id": "coin4487",
         "x": 8.3,
         "y": 0.43,
         "z": -76.85,
@@ -1582,7 +1725,7 @@
         "stackIndex": 1
       },
       {
-        "id": "coin4518",
+        "id": "coin4488",
         "x": 9.100000000000001,
         "y": 0.43,
         "z": -76.85,
@@ -1594,7 +1737,7 @@
         "stackIndex": 1
       },
       {
-        "id": "coin4519",
+        "id": "coin4489",
         "x": 7.500000000000001,
         "y": 0.61,
         "z": -77.5,
@@ -1606,7 +1749,7 @@
         "stackIndex": 1
       },
       {
-        "id": "coin4520",
+        "id": "coin4490",
         "x": 8.3,
         "y": 0.61,
         "z": -77.5,
@@ -1618,7 +1761,7 @@
         "stackIndex": 1
       },
       {
-        "id": "coin4521",
+        "id": "coin4491",
         "x": 9.100000000000001,
         "y": 0.61,
         "z": -77.5,
@@ -1630,7 +1773,7 @@
         "stackIndex": 1
       },
       {
-        "id": "coin4522",
+        "id": "coin4492",
         "x": 7.500000000000001,
         "y": 0.61,
         "z": -76.85,
@@ -1642,7 +1785,7 @@
         "stackIndex": 1
       },
       {
-        "id": "coin4523",
+        "id": "coin4493",
         "x": 8.3,
         "y": 0.61,
         "z": -76.85,
@@ -1654,7 +1797,7 @@
         "stackIndex": 1
       },
       {
-        "id": "coin4524",
+        "id": "coin4494",
         "x": 9.100000000000001,
         "y": 0.61,
         "z": -76.85,
@@ -1666,7 +1809,7 @@
         "stackIndex": 1
       },
       {
-        "id": "coin4525",
+        "id": "coin4495",
         "x": 7.500000000000001,
         "y": 0.61,
         "z": -77.5,
@@ -1678,7 +1821,7 @@
         "stackIndex": 2
       },
       {
-        "id": "coin4526",
+        "id": "coin4496",
         "x": 8.3,
         "y": 0.61,
         "z": -77.5,
@@ -1690,7 +1833,7 @@
         "stackIndex": 2
       },
       {
-        "id": "coin4527",
+        "id": "coin4497",
         "x": 9.100000000000001,
         "y": 0.61,
         "z": -77.5,
@@ -1702,7 +1845,7 @@
         "stackIndex": 2
       },
       {
-        "id": "coin4528",
+        "id": "coin4498",
         "x": 7.500000000000001,
         "y": 0.61,
         "z": -76.85,
@@ -1714,7 +1857,7 @@
         "stackIndex": 2
       },
       {
-        "id": "coin4529",
+        "id": "coin4499",
         "x": 8.3,
         "y": 0.61,
         "z": -76.85,
@@ -1726,7 +1869,7 @@
         "stackIndex": 2
       },
       {
-        "id": "coin4530",
+        "id": "coin4500",
         "x": 9.100000000000001,
         "y": 0.61,
         "z": -76.85,
@@ -1740,6 +1883,154 @@
     ],
     "frontCash": []
   },
+  "cleaning": {
+    "roomId": "clinic-room-02",
+    "phase": "dirty",
+    "progress": 1,
+    "active": false,
+    "rootVisible": false,
+    "fillVisible": false,
+    "fillScaleX": 5,
+    "fillX": 0,
+    "dirtyVisible": true,
+    "hasTrash": true,
+    "cleanProgress": 0.27499999999999997,
+    "cleaningActive": true,
+    "cleanerId": "player",
+    "cleanRootVisible": true,
+    "cleanFillVisible": true,
+    "cleanFillWidth": 1.3749999999999998,
+    "cleanRootPosition": {
+      "x": 15.5,
+      "y": 12.67601620140661,
+      "z": 68
+    },
+    "cleanerPosition": {
+      "x": 15.5,
+      "y": 0,
+      "z": 68
+    },
+    "player": {
+      "x": 15.5,
+      "z": -68
+    }
+  },
+  "cleaningProjection": {
+    "native": {
+      "left": 596.3345065505874,
+      "right": 683.6654934510176,
+      "top": 223.15450993803893,
+      "bottom": 245.81491039159482
+    },
+    "overlapArea": 0,
+    "coinClearance": 30.775777335827115
+  },
+  "cleaningLeft": {
+    "roomId": "clinic-room-02",
+    "phase": "dirty",
+    "progress": 1,
+    "active": false,
+    "rootVisible": false,
+    "fillVisible": false,
+    "fillScaleX": 5,
+    "fillX": 0,
+    "dirtyVisible": true,
+    "hasTrash": true,
+    "cleanProgress": 0.3,
+    "cleaningActive": false,
+    "cleanerId": "player",
+    "cleanRootVisible": false,
+    "cleanFillVisible": false,
+    "cleanFillWidth": 1.5,
+    "cleanRootPosition": {
+      "x": 15.5,
+      "y": 12.67601620140661,
+      "z": 66.83
+    },
+    "cleanerPosition": {
+      "x": 15.5,
+      "y": 0,
+      "z": 62.14999999999999
+    },
+    "player": {
+      "x": 15.5,
+      "z": -62.14999999999999
+    }
+  },
+  "cleaningPaused": {
+    "roomId": "clinic-room-02",
+    "phase": "dirty",
+    "progress": 1,
+    "active": false,
+    "rootVisible": false,
+    "fillVisible": false,
+    "fillScaleX": 5,
+    "fillX": 0,
+    "dirtyVisible": true,
+    "hasTrash": true,
+    "cleanProgress": 0.3,
+    "cleaningActive": false,
+    "cleanerId": "player",
+    "cleanRootVisible": false,
+    "cleanFillVisible": false,
+    "cleanFillWidth": 1.5,
+    "cleanRootPosition": {
+      "x": 15.5,
+      "y": 12.67601620140661,
+      "z": 66.83
+    },
+    "cleanerPosition": {
+      "x": 15.5,
+      "y": 0,
+      "z": 62
+    },
+    "player": {
+      "x": 15.5,
+      "z": -62
+    }
+  },
+  "cleaningResumed": {
+    "roomId": "clinic-room-02",
+    "phase": "dirty",
+    "progress": 1,
+    "active": false,
+    "rootVisible": false,
+    "fillVisible": false,
+    "fillScaleX": 5,
+    "fillX": 0,
+    "dirtyVisible": true,
+    "hasTrash": true,
+    "cleanProgress": 0.7500000000000003,
+    "cleaningActive": true,
+    "cleanerId": "player",
+    "cleanRootVisible": true,
+    "cleanFillVisible": true,
+    "cleanFillWidth": 3.7500000000000018,
+    "cleanRootPosition": {
+      "x": 15.5,
+      "y": 12.67601620140661,
+      "z": 68
+    },
+    "cleanerPosition": {
+      "x": 15.5,
+      "y": 0,
+      "z": 68
+    },
+    "player": {
+      "x": 15.5,
+      "z": -68
+    }
+  },
+  "cleaningPortraitProjection": {
+    "native": {
+      "left": 148.93290441086967,
+      "right": 241.06709559082347,
+      "top": 235.428007984631,
+      "bottom": 259.3347304631326
+    },
+    "overlapArea": 0,
+    "coinClearance": 3.772959546938864
+  },
   "cleaned": {
     "roomId": "clinic-room-02",
     "phase": "empty",
@@ -1752,14 +2043,24 @@
     "dirtyVisible": false,
     "hasTrash": false,
     "cleanProgress": 0,
+    "cleaningActive": false,
+    "cleanerId": null,
+    "cleanRootVisible": false,
+    "cleanFillVisible": false,
+    "cleanFillWidth": 0,
+    "cleanRootPosition": {
+      "x": 15.5,
+      "y": 12.67601620140661,
+      "z": 68
+    },
     "player": {
       "x": 15.5,
       "z": -68
     }
   },
   "final": {
-    "served": 53,
-    "revenue": 1590,
+    "served": 52,
+    "revenue": 1560,
     "cash": [
       {
         "id": "thief-drop-66",
@@ -1944,13 +2245,8 @@
     ],
     "patients": [
       {
-        "id": "clinic-customer-111",
-        "phase": "clinic-exit",
-        "restaurant": false
-      },
-      {
         "id": "clinic-customer-112",
-        "phase": "clinic-treat",
+        "phase": "clinic-exit",
         "restaurant": false
       },
       {
@@ -1965,7 +2261,7 @@
       },
       {
         "id": "clinic-customer-115",
-        "phase": "clinic-wait",
+        "phase": "clinic-treat",
         "restaurant": false
       },
       {
@@ -1977,105 +2273,130 @@
         "id": "clinic-customer-117",
         "phase": "clinic-wait",
         "restaurant": false
+      },
+      {
+        "id": "clinic-customer-118",
+        "phase": "clinic-wait",
+        "restaurant": false
       }
     ],
     "events": [
       {
+        "type": "clinic-angry",
+        "time": 1802.1999999989087,
+        "customerId": "clinic-customer-109"
+      },
+      {
         "type": "clinic-arrival",
-        "time": 1799.1999999989114,
+        "time": 1802.1999999989087,
         "customerId": "clinic-customer-112"
       },
       {
+        "type": "clinic-angry",
+        "time": 1808.2499999989031,
+        "customerId": "clinic-customer-110"
+      },
+      {
         "type": "clinic-arrival",
-        "time": 1805.2499999989059,
+        "time": 1808.2499999989031,
         "customerId": "clinic-customer-113"
       },
       {
-        "type": "clinic-admitted",
-        "time": 1818.6499999988937,
-        "customerId": "clinic-customer-111",
-        "roomId": "clinic-room-02"
+        "type": "clinic-angry",
+        "time": 1814.2999999988976,
+        "customerId": "clinic-customer-111"
       },
       {
         "type": "clinic-arrival",
-        "time": 1818.6999999988936,
+        "time": 1814.2999999988976,
         "customerId": "clinic-customer-114"
       },
       {
         "type": "clinic-admitted",
-        "time": 1821.1499999988914,
+        "time": 1822.5499999988901,
         "customerId": "clinic-customer-112",
-        "roomId": "clinic-room-03"
-      },
-      {
-        "type": "clinic-admitted",
-        "time": 1823.5999999988892,
-        "customerId": "clinic-customer-113",
-        "roomId": "clinic-room-04"
+        "roomId": "clinic-room-02"
       },
       {
         "type": "clinic-arrival",
-        "time": 1824.7499999988881,
+        "time": 1822.59999999889,
         "customerId": "clinic-customer-115"
       },
       {
         "type": "clinic-admitted",
-        "time": 1826.049999998887,
-        "customerId": "clinic-customer-114",
-        "roomId": "clinic-room-05"
-      },
-      {
-        "type": "clinic-entered-room",
-        "time": 1827.7999999988854,
-        "customerId": "clinic-customer-111",
-        "roomId": "clinic-room-02"
-      },
-      {
-        "type": "clinic-entered-room",
-        "time": 1829.5999999988837,
+        "time": 1825.0499999988879,
         "customerId": "clinic-customer-113",
+        "roomId": "clinic-room-03"
+      },
+      {
+        "type": "clinic-admitted",
+        "time": 1827.4999999988856,
+        "customerId": "clinic-customer-114",
         "roomId": "clinic-room-04"
       },
       {
         "type": "clinic-arrival",
-        "time": 1830.7999999988826,
+        "time": 1828.6499999988846,
         "customerId": "clinic-customer-116"
       },
       {
+        "type": "clinic-admitted",
+        "time": 1829.9499999988834,
+        "customerId": "clinic-customer-115",
+        "roomId": "clinic-room-05"
+      },
+      {
         "type": "clinic-entered-room",
-        "time": 1833.74999999888,
+        "time": 1831.6999999988818,
         "customerId": "clinic-customer-112",
+        "roomId": "clinic-room-02"
+      },
+      {
+        "type": "clinic-entered-room",
+        "time": 1833.4999999988802,
+        "customerId": "clinic-customer-114",
+        "roomId": "clinic-room-04"
+      },
+      {
+        "type": "clinic-arrival",
+        "time": 1834.699999998879,
+        "customerId": "clinic-customer-117"
+      },
+      {
+        "type": "clinic-entered-room",
+        "time": 1837.6499999988764,
+        "customerId": "clinic-customer-113",
         "roomId": "clinic-room-03"
       },
       {
         "type": "clinic-entered-room",
-        "time": 1835.2999999988785,
-        "customerId": "clinic-customer-114",
+        "time": 1839.199999998875,
+        "customerId": "clinic-customer-115",
         "roomId": "clinic-room-05"
       },
       {
         "type": "clinic-arrival",
-        "time": 1836.8499999988771,
-        "customerId": "clinic-customer-117"
+        "time": 1840.7499999988736,
+        "customerId": "clinic-customer-118"
       },
       {
         "type": "clinic-healed",
-        "time": 1838.049999998876,
-        "customerId": "clinic-customer-111",
+        "time": 1841.9499999988725,
+        "customerId": "clinic-customer-112",
         "roomId": "clinic-room-02",
         "amount": 30
       },
       {
         "type": "clinic-paid",
-        "time": 1839.7999999988745,
-        "customerId": "clinic-customer-111",
+        "time": 1843.699999998871,
+        "customerId": "clinic-customer-112",
         "roomId": "clinic-room-02",
         "amount": 30,
         "cashSource": "clinic-room-02"
       },
       {
         "type": "clinic-cleaned",
-        "time": 1846.0999999988687,
+        "time": 1852.349999998863,
         "roomId": "clinic-room-02"
       }
     ]
@@ -2089,6 +2410,156 @@
     "aspect": 1.6
   },
   "officialSavesUntouched": true,
+  "bedAngryDiagnostic": {
+    "patient": {
+      "id": "clinic-customer-113",
+      "phase": "clinic-exit",
+      "angry": true,
+      "wait": 16.800000000000104,
+      "clinicBedWait": 30.00000000000029,
+      "x": 50.5,
+      "z": -62
+    },
+    "label": {
+      "text": "生气离开",
+      "visible": true,
+      "patience": null,
+      "barVisible": false,
+      "fill": "",
+      "color": "rgb(163, 51, 37)",
+      "icon": "data:image/png;base64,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"
+    },
+    "lying": false,
+    "actorY": 0,
+    "playerDistance": 14.115594213493106,
+    "paid": false
+  },
+  "angryDepartures": {
+    "bedWaiting": {
+      "patient": {
+        "id": "clinic-customer-113",
+        "phase": "clinic-treat",
+        "wait": 16.800000000000104,
+        "clinicBedWait": 16.5500000000001,
+        "x": 45,
+        "z": -62
+      },
+      "label": {
+        "text": "03房 · 靠近针灸 0%",
+        "visible": true,
+        "patience": 0.44833333333333003,
+        "barVisible": true,
+        "fill": "scaleX(0.448333)",
+        "color": "rgb(40, 92, 77)",
+        "icon": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2252%22%20rx%3D%2214%22%20fill%3D%22%23dff3d7%22%20stroke%3D%22%233e8268%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M25%2015h14v10h10v14H39v10H25V39H15V25h10z%22%20fill%3D%22%233e9b72%22%2F%3E%3C%2Fsvg%3E"
+      },
+      "lying": true,
+      "actorY": 2.35,
+      "playerDistance": 13,
+      "paid": false
+    },
+    "bedAngry": {
+      "patient": {
+        "id": "clinic-customer-113",
+        "phase": "clinic-exit",
+        "angry": true,
+        "wait": 16.800000000000104,
+        "clinicBedWait": 30.00000000000029,
+        "x": 50.5,
+        "z": -62
+      },
+      "label": {
+        "text": "生气离开",
+        "visible": true,
+        "patience": null,
+        "barVisible": false,
+        "fill": "",
+        "color": "rgb(163, 51, 37)",
+        "icon": "data:image/png;base64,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"
+      },
+      "lying": false,
+      "actorY": 0,
+      "playerDistance": 14.115594213493106,
+      "paid": false
+    },
+    "dirty": {
+      "roomId": "clinic-room-03",
+      "phase": "dirty",
+      "progress": 0,
+      "active": false,
+      "rootVisible": false,
+      "fillVisible": false,
+      "fillScaleX": 0,
+      "fillX": -2.5,
+      "dirtyVisible": true,
+      "hasTrash": true,
+      "cleanProgress": 0,
+      "cleaningActive": false,
+      "cleanerId": null,
+      "cleanRootVisible": false,
+      "cleanFillVisible": false,
+      "cleanFillWidth": 0,
+      "cleanRootPosition": {
+        "x": 50.5,
+        "y": 6,
+        "z": 68
+      },
+      "player": {
+        "x": 45,
+        "z": -75
+      }
+    },
+    "waiting": {
+      "patient": {
+        "id": "clinic-customer-122",
+        "phase": "clinic-wait",
+        "wait": 15.000000000000078,
+        "clinicBedWait": 0,
+        "x": -64.07258995215767,
+        "z": -73.97126126282667
+      },
+      "label": {
+        "text": "候诊",
+        "visible": true,
+        "patience": 0.49999999999999745,
+        "barVisible": true,
+        "fill": "scaleX(0.5)",
+        "color": "rgb(40, 92, 77)",
+        "icon": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2252%22%20rx%3D%2214%22%20fill%3D%22%23dff3d7%22%20stroke%3D%22%233e8268%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M25%2015h14v10h10v14H39v10H25V39H15V25h10z%22%20fill%3D%22%233e9b72%22%2F%3E%3C%2Fsvg%3E"
+      },
+      "lying": false,
+      "actorY": 0,
+      "playerDistance": 0.0780718654098294,
+      "paid": false
+    },
+    "waitingAngry": {
+      "patient": {
+        "id": "clinic-customer-122",
+        "phase": "clinic-exit",
+        "angry": true,
+        "wait": 30.00000000000029,
+        "clinicBedWait": 0,
+        "x": -64.07258995215767,
+        "z": -73.97126126282667
+      },
+      "label": {
+        "text": "生气离开",
+        "visible": true,
+        "patience": null,
+        "barVisible": false,
+        "fill": "scaleX(0.5)",
+        "color": "rgb(163, 51, 37)",
+        "icon": "data:image/png;base64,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"
+      },
+      "lying": false,
+      "actorY": 0,
+      "playerDistance": 0.0780718654098294,
+      "paid": false
+    },
+    "bedExited": true,
+    "waitingExited": true,
+    "naturalWaitingOnly": true
+  },
   "wallMotion": {
     "geometry": [
       {
@@ -2392,127 +2863,127 @@
       {
         "route": "room-corner",
         "frame": 0,
-        "time": 1847.2999999988676,
+        "time": 1923.4499999987984,
         "player": {
-          "x": -8.302344922048931,
-          "z": -80.93077043593387
+          "x": -8.811082137827338,
+          "z": -80.96848689171179
         },
         "raw": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-chapter3-playable/temp/egypt-clinic/wall-motion/wall-room-corner-00.png"
       },
       {
         "route": "room-corner",
         "frame": 1,
-        "time": 1847.4499999988675,
+        "time": 1923.5999999987982,
         "player": {
-          "x": -11.812339305235822,
-          "z": -80.93704976682699
+          "x": -12.321080942781185,
+          "z": -80.97138330718056
         },
         "raw": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-chapter3-playable/temp/egypt-clinic/wall-motion/wall-room-corner-01.png"
       },
       {
         "route": "room-corner",
         "frame": 2,
-        "time": 1847.5999999988674,
+        "time": 1923.749999998798,
         "player": {
-          "x": -15.322333688422717,
-          "z": -80.94332909772011
+          "x": -15.831079747735032,
+          "z": -80.97427972264933
         },
         "raw": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-chapter3-playable/temp/egypt-clinic/wall-motion/wall-room-corner-02.png"
       },
       {
         "route": "room-corner",
         "frame": 3,
-        "time": 1847.7499999988672,
+        "time": 1923.899999998798,
         "player": {
-          "x": -18.832328071609606,
-          "z": -80.94960842861323
+          "x": -19.341078552688884,
+          "z": -80.9771761381181
         },
         "raw": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-chapter3-playable/temp/egypt-clinic/wall-motion/wall-room-corner-03.png"
       },
       {
         "route": "room-corner",
         "frame": 4,
-        "time": 1847.899999998867,
+        "time": 1924.0499999987978,
         "player": {
-          "x": -22.342322454796495,
-          "z": -80.95588775950635
+          "x": -22.851077357642737,
+          "z": -80.98007255358687
         },
         "raw": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-chapter3-playable/temp/egypt-clinic/wall-motion/wall-room-corner-04.png"
       },
       {
         "route": "room-corner",
         "frame": 5,
-        "time": 1848.049999998867,
+        "time": 1924.1999999987977,
         "player": {
-          "x": -25.852316837983384,
-          "z": -80.96216709039948
+          "x": -26.36107616259659,
+          "z": -80.98296896905565
         },
         "raw": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-chapter3-playable/temp/egypt-clinic/wall-motion/wall-room-corner-05.png"
       },
       {
         "route": "room-corner",
         "frame": 6,
-        "time": 1848.1999999988668,
+        "time": 1924.3499999987976,
         "player": {
-          "x": -29.362311221170273,
-          "z": -80.9684464212926
+          "x": -29.87107496755044,
+          "z": -80.98586538452443
         },
         "raw": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-chapter3-playable/temp/egypt-clinic/wall-motion/wall-room-corner-06.png"
       },
       {
         "route": "room-corner",
         "frame": 7,
-        "time": 1848.3499999988667,
+        "time": 1924.4999999987974,
         "player": {
-          "x": -32.872305604357166,
-          "z": -80.97472575218572
+          "x": -33.381073772504294,
+          "z": -80.98876179999323
         },
         "raw": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-chapter3-playable/temp/egypt-clinic/wall-motion/wall-room-corner-07.png"
       },
       {
         "route": "room-corner",
         "frame": 8,
-        "time": 1848.4999999988665,
+        "time": 1924.6499999987973,
         "player": {
-          "x": -36.382299987544066,
-          "z": -80.98100508307886
+          "x": -36.89107257745815,
+          "z": -80.99165821546201
         },
         "raw": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-chapter3-playable/temp/egypt-clinic/wall-motion/wall-room-corner-08.png"
       },
       {
         "route": "room-corner",
         "frame": 9,
-        "time": 1848.6499999988664,
+        "time": 1924.7999999987971,
         "player": {
-          "x": -39.892294370730966,
-          "z": -80.98728441397199
+          "x": -40.401071382412,
+          "z": -80.9945546309308
         },
         "raw": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-chapter3-playable/temp/egypt-clinic/wall-motion/wall-room-corner-09.png"
       },
       {
         "route": "room-corner",
         "frame": 10,
-        "time": 1848.7999999988663,
+        "time": 1924.949999998797,
         "player": {
-          "x": -43.402288753917865,
-          "z": -80.99356374486514
+          "x": -43.91107018736585,
+          "z": -80.99745104639959
         },
         "raw": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-chapter3-playable/temp/egypt-clinic/wall-motion/wall-room-corner-10.png"
       },
       {
         "route": "room-corner",
         "frame": 11,
-        "time": 1848.9499999988661,
+        "time": 1925.0999999987969,
         "player": {
-          "x": -46.912283137104765,
-          "z": -80.99984307575828
+          "x": -47,
+          "z": -81
         },
         "raw": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/egypt-chapter3-playable/temp/egypt-clinic/wall-motion/wall-room-corner-11.png"
       },
       {
         "route": "south-boundary",
         "frame": 0,
-        "time": 1850.8499999988644,
+        "time": 1926.9999999987951,
         "player": {
           "x": -31.49397283658723,
           "z": -46.16695367444822
@@ -2522,7 +2993,7 @@
       {
         "route": "south-boundary",
         "frame": 1,
-        "time": 1850.9999999988643,
+        "time": 1927.149999998795,
         "player": {
           "x": -27.98794567317445,
           "z": -46.333907348896446
@@ -2532,7 +3003,7 @@
       {
         "route": "south-boundary",
         "frame": 2,
-        "time": 1851.1499999988641,
+        "time": 1927.2999999987949,
         "player": {
           "x": -24.481918509761673,
           "z": -46.50086102334467
@@ -2542,7 +3013,7 @@
       {
         "route": "south-boundary",
         "frame": 3,
-        "time": 1851.299999998864,
+        "time": 1927.4499999987947,
         "player": {
           "x": -20.975891346348895,
           "z": -46.6678146977929
@@ -2552,7 +3023,7 @@
       {
         "route": "south-boundary",
         "frame": 4,
-        "time": 1851.4499999988639,
+        "time": 1927.5999999987946,
         "player": {
           "x": -17.469864182936117,
           "z": -46.83476837224113
@@ -2562,7 +3033,7 @@
       {
         "route": "south-boundary",
         "frame": 5,
-        "time": 1851.5999999988637,
+        "time": 1927.7499999987945,
         "player": {
           "x": -13.963807937130309,
           "z": -46.999071998387954
@@ -2572,7 +3043,7 @@
       {
         "route": "south-boundary",
         "frame": 6,
-        "time": 1851.7499999988636,
+        "time": 1927.8999999987943,
         "player": {
           "x": -10.45496121463803,
           "z": -46.90910156960611
@@ -2582,7 +3053,7 @@
       {
         "route": "south-boundary",
         "frame": 7,
-        "time": 1851.8999999988634,
+        "time": 1928.0499999987942,
         "player": {
           "x": -6.946114492145753,
           "z": -46.81913114082426
@@ -2592,7 +3063,7 @@
       {
         "route": "south-boundary",
         "frame": 8,
-        "time": 1852.0499999988633,
+        "time": 1928.199999998794,
         "player": {
           "x": -3.437267769653475,
           "z": -46.729160712042415
@@ -2602,7 +3073,7 @@
       {
         "route": "south-boundary",
         "frame": 9,
-        "time": 1852.1999999988632,
+        "time": 1928.349999998794,
         "player": {
           "x": 0.071578952838804,
           "z": -46.63919028326057
@@ -2612,7 +3083,7 @@
       {
         "route": "south-boundary",
         "frame": 10,
-        "time": 1852.349999998863,
+        "time": 1928.4999999987938,
         "player": {
           "x": 3.580425675331083,
           "z": -46.549219854478714
@@ -2622,7 +3093,7 @@
       {
         "route": "south-boundary",
         "frame": 11,
-        "time": 1852.499999998863,
+        "time": 1928.6499999987936,
         "player": {
           "x": 7.089272397823361,
           "z": -46.459249425696854

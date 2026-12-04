@@ -49,6 +49,7 @@ export interface ClinicDefinition {
   cleanSeconds?: number;
   spawnSeconds?: number;
   waitSeconds?: number;
+  bedWaitSeconds?: number;
   maxCustomers?: number;
   interactionRadius?: number;
   price?: number;
@@ -88,6 +89,7 @@ export interface ClinicTurnover {
   cleaned: boolean;
   completed: boolean;
   amount: number;
+  abandoned?: boolean;
 }
 
 /** 医馆独立保存六房、患者账单和收入，外章客流与结算不进入本账本。 */
@@ -146,6 +148,7 @@ export function validateClinicDefinition(definition: ClinicDefinition): void {
     'cleanSeconds',
     'spawnSeconds',
     'waitSeconds',
+    'bedWaitSeconds',
     'interactionRadius',
   ] as const) {
     const value = definition[key];
@@ -403,11 +406,16 @@ export class ClinicSystem {
       customer.clinicAtPayment = false;
       customer.clinicAtReception = false;
 
+      customer.clinicBedWait = Number.isFinite(customer.clinicBedWait)
+        ? Math.max(0, customer.clinicBedWait)
+        : 0;
+
       if (customer.phase === 'clinic-pay') {
         customer.path = [];
         customer.target = null;
 
-        if (customer.clinicPaymentCreated) customer.phase = 'clinic-exit';
+        if (customer.clinicPaymentCreated || customer.clinicAbandoned || customer.angry)
+          customer.phase = 'clinic-exit';
       }
 
       if (customer.phase === 'clinic-treat') {
@@ -577,7 +585,11 @@ export class ClinicSystem {
   private spawn(dt: number): void {
     const definition = this.definition!;
     const state = this.state!;
-    const open = state.rooms.filter(/** 首房营业前不生成就诊顾客。 */ (room) => room.built);
+
+    const open = state.rooms.filter(
+      /** 付清房费但尚未选疗法不算营业，不能让弹窗期间的顾客白等生气。 */
+      (room) => room.built && !room.therapyChoicePending && !!room.therapy,
+    );
 
     if (!open.length) return;
 
@@ -617,6 +629,7 @@ export class ClinicSystem {
       clinicPaymentProgress: 0,
       clinicReceptionProgress: 0,
       clinicLastServiceAt: -1,
+      clinicBedWait: 0,
       clinicBill: definition.price ?? 30,
       enteredAt: this.game.state.time,
       wait: 0,
@@ -728,7 +741,7 @@ export class ClinicSystem {
   }
 
   /** 患者实际入床后才疗养，离床到本房门口自动放币，再从本章出口离开。 */
-  private customers(dt: number): void {
+  private customers(dt: number, controlsLocked: boolean): void {
     let waitingIndex = 0;
 
     for (const patient of this.patients()) {
@@ -746,19 +759,43 @@ export class ClinicSystem {
         patient.clinicAtReception = this.travel(patient, point, dt);
         patient.wait += dt;
 
-        if (patient.wait >= (this.definition!.waitSeconds ?? 30)) {
-          patient.phase = 'clinic-exit';
-          patient.angry = true;
-          patient.path = [];
-          patient.target = null;
-          this.state!.angryLeft++;
-        }
+        if (patient.wait + 1e-8 >= (this.definition!.waitSeconds ?? 30))
+          this.abandon(patient, 'waiting-timeout');
+
+        continue;
+      }
+
+      if (patient.phase === 'clinic-treat') {
+        const definition = this.roomDefinition(patient.clinicRoomId);
+
+        const room = this.state!.rooms.find(
+          /** 卧床耐心只属于当前床上的真实患者，不能跨房复用其它人的治疗标记。 */
+          (entry) => entry.id === patient.clinicRoomId && entry.customerId === patient.id,
+        );
+
+        if (!definition || !room || room.phase !== 'healing') continue;
+
+        patient.clinicBedWait ??= 0;
+        const nurseWorked = room.healingUpdatedAt === this.game.state.time;
+
+        const playerWillWork =
+          !controlsLocked &&
+          this.contact(this.game.state.player, definition.servicePoint, definition.serviceArea);
+
+        // 玩家交互在本系统之后执行，因此使用同一真实操作框判断本帧是否会获得疗养。
+        if (!nurseWorked && !playerWillWork) patient.clinicBedWait += dt;
+
+        if (
+          patient.clinicBedWait + 1e-8 >=
+          (this.definition!.bedWaitSeconds ?? this.definition!.waitSeconds ?? 30)
+        )
+          this.abandon(patient, 'bed-timeout', room);
 
         continue;
       }
 
       if (patient.phase === 'clinic-pay') {
-        if (patient.clinicPaymentCreated) {
+        if (patient.clinicPaymentCreated || patient.clinicAbandoned || patient.angry) {
           patient.phase = 'clinic-exit';
           patient.path = [];
           patient.target = null;
@@ -791,6 +828,7 @@ export class ClinicSystem {
         patient.y = definition.bedPoint.y ?? 2.35;
         patient.yaw = definition.bedYaw ?? 0;
         patient.phase = 'clinic-treat';
+        patient.clinicBedWait ??= 0;
         room.phase = 'healing';
         room.healingProgress = 0;
 
@@ -803,6 +841,68 @@ export class ClinicSystem {
 
     this.game.state.customers = this.game.state.customers.filter(
       /** 医馆与餐馆都只在真正走到出口后移除角色。 */ (customer) => !customer.remove,
+    );
+  }
+
+  /** 候诊与床上断疗超时都真实离院，躺过的床留下垃圾且不产生收入或成功周转。 */
+  private abandon(
+    patient: Customer,
+    reason: 'waiting-timeout' | 'bed-timeout',
+    room?: ClinicRoomState,
+  ): void {
+    if (patient.clinicAbandoned) return;
+
+    patient.angry = true;
+    patient.clinicAbandoned = true;
+    patient.clinicAbandonReason = reason;
+    patient.phase = 'clinic-exit';
+    patient.path = [];
+    patient.target = null;
+    patient.clinicAtReception = false;
+    patient.clinicAtPayment = false;
+    this.state!.angryLeft++;
+
+    if (room) {
+      const definition = this.roomDefinition(room.id)!;
+
+      patient.x = definition.servicePoint.x;
+      patient.z = definition.servicePoint.z;
+      patient.y = 0;
+      room.customerId = null;
+      room.phase = 'dirty';
+      room.cleaned = false;
+      room.hasTrash = true;
+      room.linen = 'dirty';
+      room.cleanProgress = 0;
+      room.cleaningActive = false;
+      room.cleaningUpdatedAt = -1;
+      room.healingActive = false;
+      room.healingUpdatedAt = -1;
+      room.operatorId = null;
+      room.cleanerId = null;
+      room.dirtyCycle = patient.id;
+
+      const record = this.state!.records.find(
+        /** 未完成的账单保留放弃标记，清扫不能把这次失败服务补成成功收入。 */
+        (entry) => entry.customerId === patient.id,
+      );
+
+      if (record) record.abandoned = true;
+    }
+
+    this.game._emit(
+      'clinic-angry',
+      room ? '患者等候疗养太久，生气离院' : '候诊太久，顾客生气离开',
+      {
+        customerId: patient.id,
+        roomId: room?.id,
+        reason,
+        waited: room ? patient.clinicBedWait : patient.wait,
+        limit: room
+          ? (this.definition!.bedWaitSeconds ?? this.definition!.waitSeconds ?? 30)
+          : (this.definition!.waitSeconds ?? 30),
+        from: { id: patient.id, x: patient.x, y: patient.y || 0, z: patient.z },
+      },
     );
   }
 
@@ -880,7 +980,7 @@ export class ClinicSystem {
 
   /** 顾客实际走到所属房门后自动放币，先提交幂等账单再生成本房金币。 */
   private pay(patient: Customer): void {
-    if (patient.clinicPaymentCreated) return;
+    if (patient.clinicPaymentCreated || patient.clinicAbandoned || patient.angry) return;
 
     const room = this.roomDefinition(patient.clinicRoomId);
     const station = room && this.game.station(room.stationId);
@@ -1040,7 +1140,7 @@ export class ClinicSystem {
     const state = this.state!;
 
     for (const record of state.records) {
-      if (record.completed || !record.paid || !record.cleaned) continue;
+      if (record.completed || record.abandoned || !record.paid || !record.cleaned) continue;
 
       record.completed = true;
       state.turnovers++;
@@ -1192,7 +1292,7 @@ export class ClinicSystem {
   }
 
   /** 统一推进医馆独立客流，玩家治疗只能由床侧实际交互累计。 */
-  update(dt: number, _controlsLocked = false): void {
+  update(dt: number, controlsLocked = false): void {
     if (!this.definition || this.game.state.paused) return;
 
     const state = this.state!;
@@ -1207,7 +1307,7 @@ export class ClinicSystem {
 
     this.syncBuiltRooms();
     this.settleCash();
-    this.customers(dt);
+    this.customers(dt, controlsLocked);
     this.spawn(dt);
 
     for (const worker of this.game.state.workers) {

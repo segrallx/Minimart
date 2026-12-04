@@ -37,6 +37,9 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
       cashSource: event.cashSource,
       operatorId: event.operatorId,
       therapy: event.therapy,
+      reason: event.reason,
+      waited: event.waited,
+      limit: event.limit,
       position: patient ? { x: patient.x, y: patient.y || 0, z: patient.z } : null,
     });
 
@@ -215,10 +218,27 @@ export class EgyptClinicFlowDriver extends YiquanFlowDriver {
       if (pad && pad.remaining <= state.money) return { kind: 'pad', key: pad.id, point: pad };
     }
 
-    const healing = clinic.rooms.find(
-      /** 床侧进度由真实患者和近身服务产生，预约路上可正常等待进入。 */
-      (entry: any) => entry.phase === 'healing',
-    );
+    const healing = clinic.rooms
+      .filter(
+        /** 床侧进度由真实患者和近身服务产生，预约路上可正常等待进入。 */
+        (entry: any) => entry.phase === 'healing',
+      )
+      .sort(
+        /** 优先照顾卧床无人治疗时间最长者，避免前号房反复插队使后号房饥饿。 */
+        (a: any, b: any) => {
+          const patientA = state.customers.find(
+            /** 房间预约独占的患者才提供本房的待疗时长。 */
+            (patient: any) => patient.id === a.customerId,
+          );
+
+          const patientB = state.customers.find(
+            /** 路上尚未卧床的患者计零，不把候诊时长重复算入床等待。 */
+            (patient: any) => patient.id === b.customerId,
+          );
+
+          return (patientB?.clinicBedWait || 0) - (patientA?.clinicBedWait || 0);
+        },
+      )[0];
 
     if (healing) {
       const room = definition.rooms.find(

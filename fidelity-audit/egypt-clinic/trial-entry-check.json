@@ -12,14 +12,14 @@
     {
       "name": "clinic-trial.html",
       "status": 200,
-      "bytes": 1635,
+      "bytes": 1647,
       "contentType": "text/html",
       "url": "http://127.0.0.1:8511/clinic-trial.html"
     },
     {
       "name": "clinic-trial-save.json",
       "status": 200,
-      "bytes": 73024,
+      "bytes": 73612,
       "contentType": "application/json",
       "url": "http://127.0.0.1:8511/clinic-trial-save.json"
     }
@@ -39,5 +39,8 @@
     "z": -30.99692415126387
   },
   "browserRegression": "trial-browser.json",
-  "paymentMode": "顾客实际到所属房门口自动放币，各房stationId独立归属；前台只接诊"
+  "paymentMode": "顾客实际到所属房门口自动放币，各房stationId独立归属；前台只接诊",
+  "therapySelection": "建成逐房选择针灸或木乃伊；选项不扣钱，选前不接客，选择独立保存",
+  "cleaningProgress": "实际清扫者头顶原生进度条，离开暂停隐藏，返回续扫，完成与垃圾共同隐藏",
+  "bedTimeout": "无人治疗累计30秒生气离院，实际走到出口，不付钱，房间留下垃圾待清扫"
 }

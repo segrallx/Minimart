@@ -290,7 +290,9 @@ test('新付费房等待疗法选择，选完才分房且不能重复或选择�
   assert.equal(room.therapyChoicePending, true);
   assert.equal(game.clinicSystem.pendingTherapyChoice.id, rooms[0].id);
   stand(game, definition.clinic.receptionPoint);
-  tick(game, 10);
+  tick(game, 31);
+  assert.equal(game.state.customers.length, 0);
+  assert.equal(game.state.clinic.angryLeft, 0);
   assert.equal(room.customerId, null);
   assert.equal(room.cycleNumber, 0);
   assert.equal(game.clinicSystem.chooseTherapy(rooms[1].id, 'mummy'), false);
@@ -1453,4 +1455,229 @@ test('接诊按作者多边形含边界判断，仍保留高度约束', () => {
       game.state.customers[0].phase === 'clinic-room' ||
       game.state.customers[0].phase === 'clinic-treat',
   );
+});
+
+/** 候诊三十秒未办手续要显示生气并自己走出医馆，不凭空消失或产生收入。 */
+test('候诊超时生气沿独立出口离开且不收费', () => {
+  const { game, events } = fixture();
+
+  until(
+    game,
+    /** 使用正式系统到院的第一位患者，不写入业务阶段或等待时长。 */
+    () => game.state.customers.length > 0,
+  );
+
+  const patient = game.state.customers[0];
+
+  until(
+    game,
+    /** 玩家始终远离接诊台，等待达到默认三十秒门槛。 */
+    () => patient.angry,
+  );
+
+  assert.equal(patient.phase, 'clinic-exit');
+  assert.equal(patient.clinicAbandoned, true);
+  assert(patient.wait >= 30 - 1e-6);
+  assert.equal(game.state.clinic.angryLeft, 1);
+  assert.equal(game.state.clinic.served, 0);
+  assert.equal(game.state.clinic.revenue, 0);
+  assert.equal(game.state.cashPickups.length, 0);
+  assert.equal(game.state.clinic.rooms[0].phase, 'empty');
+  assert.equal(game.state.clinic.rooms[0].hasTrash, false);
+
+  assert(
+    game.state.customers.some(
+      /** 触发愤怒时角色仍存在，随后必须真实走到独立出口。 */
+      (entry) => entry.id === patient.id,
+    ),
+  );
+
+  until(
+    game,
+    /** 只有走完离院路径后，系统才从本章移除该患者。 */
+    () =>
+      !game.state.customers.some(
+        /** 按原身份核对离院，后来的新客不影响结果。 */
+        (entry) => entry.id === patient.id,
+      ),
+  );
+
+  assert.equal(
+    events.filter(
+      /** 同一候诊超时只反馈一次。 */
+      (event) =>
+        event.type === 'clinic-angry' &&
+        event.customerId === patient.id &&
+        event.reason === 'waiting-timeout',
+    ).length,
+    1,
+  );
+});
+
+/** 部分治疗暂停扣耐心但不重置已等时间，累计断疗超时后留下垃圾且不能算首周转。 */
+test('卧床断疗耐心累计，实际治疗暂停扣除，超时起身留垃圾且不付钱', () => {
+  const { definition, rooms } = fixture();
+
+  definition.clinic.bedWaitSeconds = 3;
+  const events = [];
+
+  const game = new Game({
+    levelDefinition: definition,
+    /** 只观察正式超时事件，不通过回调替患者推进。 */
+    onEvent: (event) => events.push(event),
+  });
+
+  const patient = admitFirst(game);
+
+  tick(game, 1);
+  assert(Math.abs(patient.clinicBedWait - 1) < 1e-6);
+  stand(game, rooms[0].servicePoint);
+  tick(game, 1);
+  assert(Math.abs(patient.clinicBedWait - 1) < 1e-6);
+  assert(Math.abs(game.state.clinic.rooms[0].healingProgress - 0.25) < 1e-6);
+  stand(game, { x: 90, z: -60 });
+  tick(game, 1);
+  assert(Math.abs(patient.clinicBedWait - 2) < 1e-6);
+  stand(game, rooms[0].servicePoint);
+  tick(game, 0.5);
+  assert(Math.abs(patient.clinicBedWait - 2) < 1e-6);
+  stand(game, { x: 90, z: -60 });
+  tick(game, 1);
+  const room = game.state.clinic.rooms[0];
+
+  assert.equal(patient.angry, true);
+  assert.equal(patient.phase, 'clinic-exit');
+  assert.equal(patient.y, 0);
+  assert.equal(patient.clinicPaymentCreated, false);
+  assert.equal(room.customerId, null);
+  assert.equal(room.phase, 'dirty');
+  assert.equal(room.hasTrash, true);
+  assert.equal(room.healingActive, false);
+  assert.equal(room.cleaningActive, false);
+  assert.equal(game.state.clinic.revenue, 0);
+  assert.equal(game.state.clinic.served, 0);
+  assert.equal(game.state.cashPickups.length, 0);
+  assert.equal(game.state.clinic.records[0].abandoned, true);
+
+  assert.equal(
+    events.filter(
+      /** 卧床断疗触发独立原因，前台等待的怒离不混入本断言。 */
+      (event) =>
+        event.type === 'clinic-angry' &&
+        event.customerId === patient.id &&
+        event.reason === 'bed-timeout',
+    ).length,
+    1,
+  );
+
+  until(
+    game,
+    /** 愤怒起身后仍沿医馆真实路径离开，不直接删除患者。 */
+    () =>
+      !game.state.customers.some(
+        /** 确认原患者已经到达出口。 */ (entry) => entry.id === patient.id,
+      ),
+  );
+
+  stand(game, rooms[0].cleanPoint);
+  tick(game, 2);
+  assert.equal(room.phase, 'empty');
+  assert.equal(room.hasTrash, false);
+  assert.equal(game.state.clinic.turnovers, 0);
+  assert.equal(game.state.clinic.firstTurnover, false);
+});
+
+/** 床上最大耐心即使短于治疗时长，持续接受玩家或护士治疗也不能扣耐心怒离。 */
+test('玩家与护士实际持续治疗时不扣卧床耐心，治好去门口后也不再超时', () => {
+  for (const operator of ['player', 'nurse']) {
+    const { definition, rooms } = fixture();
+
+    definition.clinic.bedWaitSeconds = 1;
+    const game = new Game({ levelDefinition: definition });
+    const patient = admitFirst(game);
+
+    if (operator === 'player') stand(game, rooms[0].servicePoint);
+    else {
+      game._applyHire('clinic-nurse');
+
+      const nurse = game.state.workers.find(
+        /** 正式招聘员工仅定位到工作点以验证实际治疗帧，不注入治疗或耐心进度。 */
+        (worker) => worker.role === 'clinic-nurse',
+      );
+
+      Object.assign(nurse, rooms[0].servicePoint, { path: [], target: null });
+      stand(game, { x: 90, z: -60 });
+    }
+
+    tick(game, 3);
+    assert.equal(patient.phase, 'clinic-treat');
+    assert.equal(patient.angry, undefined);
+    assert.equal(patient.clinicBedWait, 0);
+    tick(game, 1);
+    assert.equal(patient.phase, 'clinic-pay');
+    stand(game, { x: 90, z: -60 });
+    tick(game, 2);
+    assert.equal(patient.clinicPaymentCreated, true);
+    assert.equal(patient.angry, undefined);
+    assert.equal(game.state.clinic.angryLeft, 0);
+    assert.equal(game.state.clinic.revenue, 30);
+  }
+});
+
+/** 卧床累计耐心随档保存，缺失字段的旧档从零补齐，怒离后的重载不能补发金币。 */
+test('卧床断疗累计读档续计，旧字段缺失补零，怒离重载不收费', () => {
+  const { definition, rooms } = fixture();
+
+  definition.clinic.bedWaitSeconds = 3;
+  const game = new Game({ levelDefinition: definition });
+  const patient = admitFirst(game);
+
+  tick(game, 1.5);
+  stand(game, rooms[0].servicePoint);
+  tick(game, 0.5);
+  const save = game.serialize();
+  const restored = new Game({ levelDefinition: definition });
+
+  assert.equal(restored.load(save), true);
+
+  const recovered = restored.state.customers.find(
+    /** 同一患者继续原有断疗时长，不能通过刷新获得全新耐心。 */
+    (entry) => entry.id === patient.id,
+  );
+
+  assert(Math.abs(recovered.clinicBedWait - 1.5) < 1e-6);
+  stand(restored, { x: 90, z: -60 });
+  tick(restored, 1);
+  assert.equal(recovered.angry, undefined);
+  tick(restored, 0.5);
+  assert.equal(recovered.angry, true);
+  const angryRestored = new Game({ levelDefinition: definition });
+
+  assert.equal(angryRestored.load(restored.serialize()), true);
+  tick(angryRestored, 2);
+  assert.equal(angryRestored.state.clinic.revenue, 0);
+  assert.equal(angryRestored.state.clinic.served, 0);
+  assert.equal(angryRestored.state.cashPickups.length, 0);
+  assert.equal(angryRestored.state.clinic.angryLeft, 1);
+  const legacy = JSON.parse(save);
+
+  const oldPatient = legacy.state.customers.find(
+    /** 模拟加入床上耐心之前的实际卧床存档。 */ (entry) => entry.id === patient.id,
+  );
+
+  delete oldPatient.clinicBedWait;
+  const oldRestored = new Game({ levelDefinition: definition });
+
+  assert.equal(oldRestored.load(legacy), true);
+
+  const restoredOldPatient = oldRestored.state.customers.find(
+    /** 缺字段只补零，不重建另一位病人或重置已有治疗进度。 */
+    (entry) => entry.id === patient.id,
+  );
+
+  assert.equal(restoredOldPatient.clinicBedWait, 0);
+  stand(oldRestored, { x: 90, z: -60 });
+  tick(oldRestored, 1);
+  assert.equal(restoredOldPatient.angry, undefined);
+  assert(Math.abs(restoredOldPatient.clinicBedWait - 1) < 1e-6);
 });
