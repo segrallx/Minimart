@@ -12,15 +12,23 @@ CCEffect %{
 CCProgram video-vs %{
   precision highp float;
   #include <builtin/uniforms/cc-global>
-  #include <builtin/uniforms/cc-local>
+  #if USE_INSTANCING
+    in vec4 a_matWorld0;
+    in vec4 a_matWorld1;
+    in vec4 a_matWorld2;
+  #endif
+  #include <builtin/functionalities/world-transform>
   in vec3 a_position;
   in vec3 a_normal;
   out vec3 v_normal;
 
   // 将原生盒体与球体法线转换到世界空间，让占位建筑保留可辨认的立面。
   vec4 vert () {
-    v_normal = normalize(mat3(cc_matWorldIT) * a_normal);
-    return cc_matViewProj * cc_matWorld * vec4(a_position, 1.0);
+    mat4 matWorld;
+    mat4 matWorldIT;
+    CCGetWorldMatrixFull(matWorld, matWorldIT);
+    v_normal = normalize(mat3(matWorldIT) * a_normal);
+    return cc_matViewProj * matWorld * vec4(a_position, 1.0);
   }
 }%
 

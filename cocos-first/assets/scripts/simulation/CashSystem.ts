@@ -185,12 +185,19 @@ export class CashSystem {
     for (const coin of game.state.cashPickups) coin.age += dt;
 
     const player = game.state.player;
+    const contacts = new Map<string, boolean>();
 
     const eligible = game.state.cashPickups
       .filter(
-        /** 筛出已过落地延迟且玩家进入对应柜台触发区的钞票。 */ (coin) =>
-          coin.age >= game.config.coinPickupDelay &&
-          game._insideCashPickupTrigger(player, coin.cashierId),
+        /** 同一轮只按柜台检测一次接触；每枚仍独立判断成熟时间，下一轮立即重查玩家位置。 */
+        (coin) => {
+          if (!(coin.age >= game.config.coinPickupDelay)) return false;
+
+          if (!contacts.has(coin.cashierId))
+            contacts.set(coin.cashierId, game._insideCashPickupTrigger(player, coin.cashierId));
+
+          return contacts.get(coin.cashierId)!;
+        },
       )
       .sort(
         /** 优先处理距离玩家较近的钞票所属柜台，不改变柜台内部的后进先出顺序。 */ (a, b) =>

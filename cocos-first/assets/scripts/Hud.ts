@@ -1507,9 +1507,9 @@ export class Hud {
 
     for (const item of this.state.player?.inventory || []) counts[item] = (counts[item] || 0) + 1;
 
-    label.hidden = !Object.keys(counts).length;
+    const hidden = !Object.keys(counts).length;
 
-    label.textContent =
+    const text =
       '背篓 ' +
       Object.entries(counts)
         .map(
@@ -1517,6 +1517,11 @@ export class Hud {
           ([id, count]) => `${this.game.product(id)?.name || id} ${count}`,
         )
         .join(' · ');
+
+    // 保持实时库存与显隐，但同值帧不重写文本节点，避免后续世界标签投影触发重复布局。
+    if (label.hidden !== hidden) label.hidden = hidden;
+
+    if (label.textContent !== text) label.textContent = text;
   }
 
   /** 把当前经营状态同步到钱数、菜单和弹层，重复帧只更新必要内容。 */

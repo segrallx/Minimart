@@ -1,0 +1,587 @@
+{
+  "date": "2026-12-04",
+  "baselineRuntimeCommit": "d7591c8",
+  "baselineMainCommit": "4060024",
+  "baselineUrl": "http://10.10.128.109:8787/previews/mummy-video/releases/20261204T082637Z-80b1bd36c5fc/",
+  "candidateUrl": "http://10.10.129.241:8897/mummy-fps/releases/20261204T085906Z-20f6ab59c57d/",
+  "measurement": "Chrome前台，原生引擎before-update到after-draw记录主线程工作段及游戏帧间隔；每场8秒；临时计时包装退出时恢复；CPU限速恢复1",
+  "fixture": "原真实贯通存档的独立副本：撤销最终区域4完成/付款并解除结束暂停，stage与解锁数组保持一致；三个机位只改测试副本玩家位置；原存档不变。用于性能压力测试，不宣称再次自然通关。",
+  "independentSlots": true,
+  "viewport": [
+    2560,
+    1267
+  ],
+  "dpr": 1,
+  "materialsQualityReduced": false,
+  "simulationFrequencyChanged": false,
+  "verificationTestsPausedDuringNativeComparison": true,
+  "cases": [
+    {
+      "chapter": "chapter1",
+      "before": {
+        "sampleMilliseconds": 8000.899999976158,
+        "gameFrames": 478,
+        "fps": 59.909509067982775,
+        "frameMs": {
+          "mean": 16.691841004159162,
+          "p95": 17.30000001192093,
+          "p99": 17.69999998807907,
+          "max": 40.70000004768371
+        },
+        "mainThreadFrameMs": {
+          "mean": 5.672651356719979,
+          "p95": 6.200000047683716,
+          "p99": 7
+        },
+        "drawCallsMean": 2663.926931106472,
+        "canvas": [
+          2560,
+          1267
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+        "actors": 19,
+        "groundCoins": 488,
+        "completed": false,
+        "meters": {
+          "actorRenderer": {
+            "calls": 479,
+            "max": 1.0999999642372131,
+            "ms": 255.10000014305115
+          },
+          "cashRenderer": {
+            "calls": 479,
+            "max": 0.19999998807907104,
+            "ms": 8.999999940395355
+          },
+          "clinic": {
+            "calls": 479,
+            "max": 0.10000002384185792,
+            "ms": 7.400000274181366
+          },
+          "hud": {
+            "calls": 479,
+            "max": 0.30000001192092896,
+            "ms": 63.30000102519989
+          },
+          "labels": {
+            "calls": 479,
+            "max": 0.5999999642372131,
+            "ms": 115.39999955892564
+          },
+          "restaurant": {
+            "calls": 479,
+            "max": 0.19999998807907104,
+            "ms": 13.399999618530272
+          },
+          "sceneView": {
+            "calls": 479,
+            "max": 1.300000011920929,
+            "ms": 362.19999957084656
+          },
+          "simulation": {
+            "calls": 479,
+            "max": 34.89999997615814,
+            "ms": 191.5999990701675
+          }
+        }
+      },
+      "after": {
+        "sampleMilliseconds": 8000.699999988079,
+        "gameFrames": 478,
+        "fps": 59.8749890395308,
+        "frameMs": {
+          "mean": 16.70146443517138,
+          "p95": 16.899999976158142,
+          "p99": 17.69999998807907,
+          "max": 37
+        },
+        "mainThreadFrameMs": {
+          "mean": 4.007515657296509,
+          "p95": 4.5,
+          "p99": 5.5
+        },
+        "drawCallsMean": 1077.9060542797495,
+        "canvas": [
+          2560,
+          1267
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+        "actors": 19,
+        "groundCoins": 488,
+        "completed": false,
+        "meters": {
+          "actorRenderer": {
+            "calls": 479,
+            "max": 1.199999988079071,
+            "ms": 249.59999990463257
+          },
+          "cashRenderer": {
+            "calls": 479,
+            "max": 0.19999998807907104,
+            "ms": 9.500000536441805
+          },
+          "clinic": {
+            "calls": 479,
+            "max": 0.19999998807907104,
+            "ms": 5.700000047683716
+          },
+          "hud": {
+            "calls": 479,
+            "max": 0.30000001192092896,
+            "ms": 46.199998795986176
+          },
+          "labels": {
+            "calls": 479,
+            "max": 0.5999999642372131,
+            "ms": 107.80000048875807
+          },
+          "restaurant": {
+            "calls": 479,
+            "max": 0.19999998807907104,
+            "ms": 9.099999368190764
+          },
+          "sceneView": {
+            "calls": 479,
+            "max": 1.4000000357627869,
+            "ms": 343.7000012397766
+          },
+          "simulation": {
+            "calls": 479,
+            "max": 33,
+            "ms": 169.99999898672104
+          }
+        }
+      },
+      "drawCallReductionPercent": 59.5369511943769,
+      "mainThreadReductionPercent": 29.353746506047894
+    },
+    {
+      "chapter": "chapter2",
+      "before": {
+        "sampleMilliseconds": 8000.5,
+        "gameFrames": 479,
+        "fps": 59.94543588698856,
+        "frameMs": {
+          "mean": 16.68183716080134,
+          "p95": 17.19999998807907,
+          "p99": 17.69999998807907,
+          "max": 40.69999998807907
+        },
+        "mainThreadFrameMs": {
+          "mean": 5.466666668405136,
+          "p95": 6.199999988079071,
+          "p99": 7.199999988079071
+        },
+        "drawCallsMean": 2425.1,
+        "canvas": [
+          2560,
+          1267
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+        "actors": 19,
+        "groundCoins": 488,
+        "completed": false,
+        "meters": {
+          "actorRenderer": {
+            "calls": 480,
+            "max": 7.400000035762787,
+            "ms": 261.49999964237213
+          },
+          "cashRenderer": {
+            "calls": 480,
+            "max": 0.10000002384185792,
+            "ms": 8.899999737739563
+          },
+          "clinic": {
+            "calls": 480,
+            "max": 0.10000002384185792,
+            "ms": 6.899999797344208
+          },
+          "hud": {
+            "calls": 480,
+            "max": 0.5,
+            "ms": 70.29999965429306
+          },
+          "labels": {
+            "calls": 480,
+            "max": 0.800000011920929,
+            "ms": 178.20000010728836
+          },
+          "restaurant": {
+            "calls": 480,
+            "max": 0.19999998807907104,
+            "ms": 11.599999725818634
+          },
+          "sceneView": {
+            "calls": 480,
+            "max": 8.5,
+            "ms": 366.40000039339066
+          },
+          "simulation": {
+            "calls": 480,
+            "max": 34.89999997615814,
+            "ms": 195.29999977350235
+          }
+        }
+      },
+      "after": {
+        "sampleMilliseconds": 8000.900000035763,
+        "gameFrames": 475,
+        "fps": 59.4992045894919,
+        "frameMs": {
+          "mean": 16.80694736844615,
+          "p95": 17.30000001192093,
+          "p99": 25.5,
+          "max": 37.39999997615814
+        },
+        "mainThreadFrameMs": {
+          "mean": 4.389705880850303,
+          "p95": 6.600000023841858,
+          "p99": 11.900000035762789
+        },
+        "drawCallsMean": 973.0882352941177,
+        "canvas": [
+          2560,
+          1267
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+        "actors": 19,
+        "groundCoins": 488,
+        "completed": false,
+        "meters": {
+          "actorRenderer": {
+            "calls": 476,
+            "max": 1.600000023841858,
+            "ms": 273.3000002503395
+          },
+          "cashRenderer": {
+            "calls": 476,
+            "max": 0.19999998807907104,
+            "ms": 8.399999618530273
+          },
+          "clinic": {
+            "calls": 476,
+            "max": 0.19999998807907104,
+            "ms": 7.000000357627869
+          },
+          "hud": {
+            "calls": 476,
+            "max": 0.5999999642372131,
+            "ms": 62.30000048875809
+          },
+          "labels": {
+            "calls": 476,
+            "max": 1.399999976158142,
+            "ms": 149.30000042915344
+          },
+          "restaurant": {
+            "calls": 476,
+            "max": 0.19999998807907104,
+            "ms": 9.399999916553496
+          },
+          "sceneView": {
+            "calls": 476,
+            "max": 2.300000011920929,
+            "ms": 384.69999980926514
+          },
+          "simulation": {
+            "calls": 476,
+            "max": 33.80000001192093,
+            "ms": 187.79999893903732
+          }
+        }
+      },
+      "drawCallReductionPercent": 59.87430475880922,
+      "mainThreadReductionPercent": 19.700502205103877
+    },
+    {
+      "chapter": "chapter3",
+      "before": {
+        "sampleMilliseconds": 8000.099999964237,
+        "gameFrames": 478,
+        "fps": 59.895245971301904,
+        "frameMs": {
+          "mean": 16.69581589963147,
+          "p95": 17.399999976158142,
+          "p99": 17.69999998807907,
+          "max": 39.90000003576279
+        },
+        "mainThreadFrameMs": {
+          "mean": 5.174112732201379,
+          "p95": 5.800000011920929,
+          "p99": 6.399999976158142
+        },
+        "drawCallsMean": 2135.7098121085596,
+        "canvas": [
+          2560,
+          1267
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+        "actors": 19,
+        "groundCoins": 488,
+        "completed": false,
+        "meters": {
+          "actorRenderer": {
+            "calls": 479,
+            "max": 1.300000011920929,
+            "ms": 263.60000002384186
+          },
+          "cashRenderer": {
+            "calls": 479,
+            "max": 0.19999998807907104,
+            "ms": 10.499999940395355
+          },
+          "clinic": {
+            "calls": 479,
+            "max": 0.10000002384185792,
+            "ms": 8.70000046491623
+          },
+          "hud": {
+            "calls": 479,
+            "max": 0.30000001192092896,
+            "ms": 62.80000001192093
+          },
+          "labels": {
+            "calls": 479,
+            "max": 0.40000003576278687,
+            "ms": 99.1000000834465
+          },
+          "restaurant": {
+            "calls": 479,
+            "max": 0.19999998807907104,
+            "ms": 10.69999986886978
+          },
+          "sceneView": {
+            "calls": 479,
+            "max": 1.4000000357627869,
+            "ms": 364.6000004410744
+          },
+          "simulation": {
+            "calls": 479,
+            "max": 34.69999998807907,
+            "ms": 189.89999914169312
+          }
+        }
+      },
+      "after": {
+        "sampleMilliseconds": 8000.599999964237,
+        "gameFrames": 478,
+        "fps": 59.87573905209862,
+        "frameMs": {
+          "mean": 16.701255230100585,
+          "p95": 17.099999964237213,
+          "p99": 17.69999998807907,
+          "max": 36.80000001192093
+        },
+        "mainThreadFrameMs": {
+          "mean": 3.447807930954314,
+          "p95": 3.900000035762787,
+          "p99": 4.600000023841858
+        },
+        "drawCallsMean": 728.7098121085595,
+        "canvas": [
+          2560,
+          1267
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+        "actors": 19,
+        "groundCoins": 488,
+        "completed": false,
+        "meters": {
+          "actorRenderer": {
+            "calls": 479,
+            "max": 1.199999988079071,
+            "ms": 246.4999994635582
+          },
+          "cashRenderer": {
+            "calls": 479,
+            "max": 0.10000002384185792,
+            "ms": 7.5000001192092896
+          },
+          "clinic": {
+            "calls": 479,
+            "max": 0.10000002384185792,
+            "ms": 6.300000190734863
+          },
+          "hud": {
+            "calls": 479,
+            "max": 0.20000004768371585,
+            "ms": 43.39999997615814
+          },
+          "labels": {
+            "calls": 479,
+            "max": 0.5,
+            "ms": 91.299999833107
+          },
+          "restaurant": {
+            "calls": 479,
+            "max": 0.19999998807907104,
+            "ms": 8.299999833106995
+          },
+          "sceneView": {
+            "calls": 479,
+            "max": 1.300000011920929,
+            "ms": 332.30000001192093
+          },
+          "simulation": {
+            "calls": 479,
+            "max": 33.19999998807907,
+            "ms": 168.29999828338623
+          }
+        }
+      },
+      "drawCallReductionPercent": 65.8797366581786,
+      "mainThreadReductionPercent": 33.36426727820039
+    }
+  ],
+  "limitedCpu": {
+    "cpuThrottle": 4,
+    "before": {
+      "sampleMilliseconds": 8036.600000023842,
+      "gameFrames": 305,
+      "fps": 38.095476006152,
+      "frameMs": {
+        "mean": 26.249836065534687,
+        "p95": 29.30000001192093,
+        "p99": 32.09999996423721,
+        "max": 33.19999998807907
+      },
+      "mainThreadFrameMs": {
+        "mean": 25.179084968138365,
+        "p95": 27.899999976158146,
+        "p99": 29.900000035762787
+      },
+      "drawCallsMean": 2127.8333333333335,
+      "canvas": [
+        2560,
+        1267
+      ],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+      "actors": 19,
+      "groundCoins": 488,
+      "completed": false,
+      "meters": {
+        "actorRenderer": {
+          "calls": 306,
+          "max": 5.800000011920929,
+          "ms": 756.9999999403954
+        },
+        "cashRenderer": {
+          "calls": 306,
+          "max": 0.9000000357627869,
+          "ms": 32.399999260902405
+        },
+        "clinic": {
+          "calls": 306,
+          "max": 0.8999999761581421,
+          "ms": 27.80000042915344
+        },
+        "hud": {
+          "calls": 306,
+          "max": 2.899999976158142,
+          "ms": 162.299999833107
+        },
+        "labels": {
+          "calls": 306,
+          "max": 2.5,
+          "ms": 300.1999992132187
+        },
+        "restaurant": {
+          "calls": 306,
+          "max": 0.9000000357627869,
+          "ms": 26.500000059604645
+        },
+        "sceneView": {
+          "calls": 306,
+          "max": 7.199999988079071,
+          "ms": 1079.6000001430511
+        },
+        "simulation": {
+          "calls": 306,
+          "max": 4.100000023841858,
+          "ms": 391.0999999642372
+        }
+      }
+    },
+    "after": {
+      "sampleMilliseconds": 8023.699999988079,
+      "gameFrames": 480,
+      "fps": 59.94230553101572,
+      "frameMs": {
+        "mean": 16.682708333308497,
+        "p95": 18.399999976158146,
+        "p99": 24.400000035762787,
+        "max": 25.100000023841854
+      },
+      "mainThreadFrameMs": {
+        "mean": 14.809979209780941,
+        "p95": 16.69999998807907,
+        "p99": 18.69999998807907
+      },
+      "drawCallsMean": 721.1476091476092,
+      "canvas": [
+        2560,
+        1267
+      ],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+      "actors": 19,
+      "groundCoins": 488,
+      "completed": false,
+      "meters": {
+        "actorRenderer": {
+          "calls": 481,
+          "max": 5.300000011920929,
+          "ms": 1046.2999995350838
+        },
+        "cashRenderer": {
+          "calls": 481,
+          "max": 0.800000011920929,
+          "ms": 30.70000022649765
+        },
+        "clinic": {
+          "calls": 481,
+          "max": 0.800000011920929,
+          "ms": 28.3000003695488
+        },
+        "hud": {
+          "calls": 481,
+          "max": 1.399999976158142,
+          "ms": 203.1999989748001
+        },
+        "labels": {
+          "calls": 481,
+          "max": 3.899999976158142,
+          "ms": 411.0999992489815
+        },
+        "restaurant": {
+          "calls": 481,
+          "max": 0.800000011920929,
+          "ms": 39.299999833106995
+        },
+        "sceneView": {
+          "calls": 481,
+          "max": 6.300000011920929,
+          "ms": 1428.2000004649162
+        },
+        "simulation": {
+          "calls": 481,
+          "max": 3.800000011920929,
+          "ms": 499.8000001311302
+        }
+      }
+    }
+  },
+  "openingDrawCalls": {
+    "before": 941,
+    "after": 63
+  },
+  "instancing": {
+    "materialCopies": 28,
+    "nativeRenderers": 1442,
+    "scope": "仅mm/unity-egypt1201-video；明确支持实例矩阵的不透明VideoToon/builtin-unlit首通道"
+  },
+  "phoneHardwareMeasured": false,
+  "originalGameSavesModified": false,
+  "sceneAssetBytesChanged": false,
+  "verification": "完整npm run verify运行中，发布前补最终结果"
+}

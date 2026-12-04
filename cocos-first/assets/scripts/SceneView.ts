@@ -1,3 +1,4 @@
+import { VideoMeshInstancing } from './rendering/VideoMeshInstancing';
 import { RestaurantRenderer } from './rendering/RestaurantRenderer';
 import { ClinicRenderer } from './rendering/ClinicRenderer';
 import type { VideoCourtyardAuthoring } from './authoring/VideoCourtyardAuthoring';
@@ -27,6 +28,7 @@ export type { RenderSceneBindings } from './rendering/RenderBindings';
 /** 组织独立渲染模块与帧同步顺序；规则和关卡数据由 Game 与 LevelAuthoring 维护。 */
 export class SceneView {
   readonly assets: RenderAssets;
+  readonly meshInstancing: VideoMeshInstancing;
   readonly space: RenderSpace;
   readonly factory: RenderableFactory;
   readonly staticRenderer: StaticSceneRenderer;
@@ -56,6 +58,7 @@ export class SceneView {
   ) {
     this.assets = new RenderAssets(datasetRoot, 1, archiveLayout);
     this.space = new RenderSpace(parent, bindings);
+    this.meshInstancing = new VideoMeshInstancing(datasetRoot);
     this.factory = new RenderableFactory(this.assets);
     this.staticRenderer = new StaticSceneRenderer(this.assets, this.space);
     this.propRenderer = new PropRenderer(this.assets, this.space);
@@ -112,6 +115,7 @@ export class SceneView {
   async load(): Promise<void> {
     await this.assets.loadWorld();
     this.staticRenderer.initialize();
+    this.meshInstancing.initialize(this.space.root.scene || this.space.root);
   }
 
   /** 载入角色资源后建立烟雾池，确保反馈使用有效共享网格。 */
@@ -462,6 +466,7 @@ export class SceneView {
     this.cashierZones.destroy();
     this.puffRenderer.destroy();
     this.crops.destroy();
+    this.meshInstancing.destroy();
     this.staticRenderer.destroy();
     this.space.root.destroy();
     this.assets.destroy();
