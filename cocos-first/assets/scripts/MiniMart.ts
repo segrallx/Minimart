@@ -691,7 +691,7 @@ export class MiniMart extends Component {
     }
   }
 
-  /** 处理菜单、疗法选择、手动补款与重开并存档；疗法只记房间偏好，补款不计收入。 */
+  /** 处理菜单及经营操作并存档；清包保留保护货物并反馈实数，补款不计收入。 */
   action(name: string, payload: any) {
     if (!this.simulation || this.resetting) return;
 
@@ -717,8 +717,21 @@ export class MiniMart extends Component {
         amount > 0 ? `现金 +${amount.toLocaleString()}（当前地贴余款）` : '当前没有待解锁地贴',
       );
     } else if (name === 'discard') {
-      this.simulation.discardInventory();
-      this.hud.toast('已清空背包');
+      const removed = this.simulation.discardInventory();
+
+      const protectedCloth =
+        s.player.inventory.includes('cloth') &&
+        this.simulation.carryDecaySystem.preservesProduct('cloth');
+
+      this.hud.toast(
+        protectedCloth
+          ? removed > 0
+            ? `已丢弃${removed}件商品 · 保留启动布，先开棉田`
+            : '先开棉田，保留启动布'
+          : removed > 0
+            ? `已丢弃${removed}件商品`
+            : '背包没有可丢弃货物',
+      );
     } else if (name === 'clinic-therapy') {
       const selected = this.simulation.clinicSystem?.chooseTherapy(
         payload?.roomId,

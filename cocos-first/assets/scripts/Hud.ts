@@ -51,6 +51,7 @@ export class Hud {
   private lastUpgradeRefresh = 0;
   private productIcons: Record<string, string> = {};
   private lastDeliveryTaskMarkup = '';
+  private lastClinicGoalMarkup = '';
   private toastTimer: any;
   private joystickPointer: number | null = null;
   private joystickCenter = { x: 0, y: 0 };
@@ -101,6 +102,8 @@ export class Hud {
       `</div>`,
       `<section class="mm-delivery-tasks" hidden aria-label="关卡目标">`,
       `<strong>关卡目标</strong><div class="mm-delivery-task-list"></div></section>`,
+      `<section class="mm-clinic-goal" hidden role="status" aria-live="polite" `,
+      `aria-atomic="true" aria-label="第三章医馆目标"></section>`,
       `<button class="mm-camera-task" data-cmd="focus-task" hidden `,
       `aria-label="查看当前任务目标"></button>
    <div class="mm-toast" role="status" `,
@@ -1354,6 +1357,64 @@ export class Hud {
     this.q('.mm-delivery-task-list').innerHTML = markup;
   }
 
+  /** 常驻显示真实成功周转与各房营业记录，完成状态直接续用存档，不依赖易被覆盖的提示。 */
+  private renderClinicGoal(): void {
+    const panel = this.q('.mm-clinic-goal');
+    const definition = this.game?.levelDefinition?.clinic;
+    const clinic = this.state?.clinic;
+
+    const visible =
+      !!definition && !!clinic && this.state.unlockedStages?.includes(definition.requiresStage);
+
+    panel.hidden = !visible;
+
+    if (!visible) return;
+
+    const rooms = definition.rooms.map(
+      /** 按正式房号查询独立记录，旧档数组顺序不影响房间成功数。 */
+      (room: any) =>
+        clinic.rooms?.find(
+          /** 只读取当前房间，不用总治疗或护理员疲劳轮数代替成功营业。 */
+          (entry: any) => entry.id === room.id,
+        ),
+    );
+
+    const built = rooms.filter(
+      /** 支付完成的房间才计入已建数。 */ (room: any) => room?.built,
+    ).length;
+
+    const successful = rooms.filter(
+      /** 同房至少一次真实收费加清扫后才有成功周转，治疗完成本身不算。 */
+      (room: any) => room?.built && room.completedTurnovers > 0,
+    ).length;
+
+    const turnovers = Number.isFinite(clinic.turnovers)
+      ? Math.max(0, Math.floor(clinic.turnovers))
+      : 0;
+
+    const complete = clinic.completed === true;
+    const title = complete ? '第3章目标完成' : '第3章 · 医馆目标';
+
+    const detail = complete
+      ? '可继续接诊经营'
+      : built < rooms.length
+        ? `已建${built}/${rooms.length}房 · 每房需完成周转`
+        : '每房收费并清扫后计入周转';
+
+    const markup = [
+      `<strong class="mm-clinic-goal-title">${title}</strong>`,
+      `<div class="mm-clinic-goal-counts"><span>成功周转<b>${turnovers}/12</b></span>`,
+      `<span>成功营业房间<b>${successful}/${rooms.length}</b></span></div>`,
+      `<small>${detail}</small>`,
+    ].join('');
+
+    if (markup === this.lastClinicGoalMarkup) return;
+
+    this.lastClinicGoalMarkup = markup;
+    panel.dataset.complete = String(complete);
+    panel.innerHTML = markup;
+  }
+
   /** 玩家看到的金额单位随场景选择，旧店仍使用原有现金文案。 */
   private get currencyName(): string {
     return this.videoEconomy ? '金币' : '现金';
@@ -1403,6 +1464,7 @@ export class Hud {
     if (!state) return;
 
     this.renderDeliveryTasks();
+    this.renderClinicGoal();
     this.updateVideoBag();
 
     const money = Math.floor(state.money || 0);

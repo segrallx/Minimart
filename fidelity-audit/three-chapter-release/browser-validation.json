@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-04",
+  "scene": "Store1201_Video",
+  "sceneUuid": "47fc49fd-c89c-4ddb-8d07-a415f1a7395e",
+  "creatorProject": "/Users/yikangzhuo/Source/MyMinimart/.worktrees/restaurant-feedback/cocos-first",
+  "singleSave": {
+    "origin": "http://127.0.0.1:7456",
+    "qaSlot": "unlock-editor",
+    "plan": "three-chapter-release",
+    "run": "20261204-one-session",
+    "reloadedForFixes": true,
+    "reset": false,
+    "debugProgressInjection": false
+  },
+  "normalPlayerInputThroughChapters": [
+    1,
+    2,
+    3
+  ],
+  "boundaries": [
+    {
+      "from": 1,
+      "to": 2,
+      "lastAction": "支付西扩200",
+      "moneyBefore": 200,
+      "moneyAfter": 0,
+      "firstNextGoal": "番茄田80"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "lastConstruction": "第三鸡舍240",
+      "moneyBeforeLastConstruction": 708,
+      "moneyAfterLastConstruction": 468,
+      "lastAction": "医馆扩建260",
+      "moneyBefore": 468,
+      "moneyAfter": 208,
+      "firstNextGoal": "01疗愈房160"
+    }
+  ],
+  "restaurant": {
+    "workerTomatoBatchObserved": 4,
+    "recipe": {
+      "tomato": 4,
+      "egg": 4
+    },
+    "insufficientIngredientsPreventedMeal": true,
+    "shortageMessageObserved": true,
+    "cookSeconds": 6,
+    "cookTimeEvidence": "../restaurant-feedback/six-second-cook-timing.json",
+    "cookProgressObserved": true,
+    "diningProgressObserved": true,
+    "waitingTimeoutObserved": true
+  },
+  "clinicCompletion": {
+    "uiTitle": "第3章目标完成",
+    "successfulTurnovers": 17,
+    "requiredTurnovers": 12,
+    "successfullyOperatedRooms": 6,
+    "rooms": 6,
+    "persistentAfterReload": true,
+    "evidence": "chapter3-completed.png"
+  },
+  "lastFixBrowserRecheck": {
+    "kind": "已开田后的正常垃圾桶丢货",
+    "goods": "egg",
+    "goodsCleared": true,
+    "moneyBefore": 132,
+    "moneyAfter": 132,
+    "evidence": "post-fix-trash.png",
+    "openingProtectionBrowserRetest": false,
+    "openingProtectionVerification": "正式配置真实首单、开田前后、菜单/桶、读档与混包专项测试；未回退唯一通关档"
+  },
+  "responsiveGoalUi": {
+    "portrait": [
+      390,
+      844
+    ],
+    "landscape": [
+      844,
+      390
+    ],
+    "viewportRestored": true
+  },
+  "browserScriptErrors": [],
+  "secondFullBrowserRun": false,
+  "dp5SecondFullPlaythrough": false
+}

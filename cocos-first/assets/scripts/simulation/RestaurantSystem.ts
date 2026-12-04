@@ -1014,7 +1014,7 @@ export class RestaurantSystem {
     ];
   }
 
-  /** 垃圾桶只逐件清理玩家非货币商品，钱包和地上金币始终由现金系统独立保存。 */
+  /** 垃圾桶逐件清理可丢货物，复用背负保护保留开田前启动布，现金仍独立保存。 */
   private discard(dt: number): boolean {
     const player = this.game.state.player;
 
@@ -1038,11 +1038,15 @@ export class RestaurantSystem {
 
     let index = -1;
 
-    // 从背包末尾逐件投弃，兼容旧货币标识和显式货币元数据，避免把金币误当普通货物。
+    // 从背包末尾找可丢物，保护货物不阻塞其他商品，也不能通过垃圾桶绕过启动布保护。
     for (let position = player.inventory.length - 1; position >= 0; position--) {
       const product = player.inventory[position];
 
-      if (isCurrencyInventoryProduct(product, this.game.products)) continue;
+      if (
+        isCurrencyInventoryProduct(product, this.game.products) ||
+        this.game.carryDecaySystem?.preservesProduct(product)
+      )
+        continue;
 
       index = position;
       break;
@@ -1062,10 +1066,19 @@ export class RestaurantSystem {
       });
     }
 
+    const protectedOnly =
+      index < 0 &&
+      player.inventory.some(
+        /** 只有保护布被阻止时解释开田前提，空包或纯金币不显示无关的启动教学。 */
+        (product) =>
+          !isCurrencyInventoryProduct(product, this.game.products) &&
+          this.game.carryDecaySystem?.preservesProduct(product),
+      );
+
     this.game.interaction = {
       kind: 'restaurant-discard',
-      name: '丢弃物品（保留金币）',
-      description: '每0.2秒丢弃一件背包物品，金币不会丢弃',
+      name: protectedOnly ? '先开棉田，保留启动布' : '丢弃物品（保留金币）',
+      description: protectedOnly ? '开田前不能丢弃启动布' : '每0.2秒丢弃一件背包物品，金币不会丢弃',
       progress: Math.min(1, this.discardClock / 0.2),
       blocked: index < 0,
       ...bin.point,

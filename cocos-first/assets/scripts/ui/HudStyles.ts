@@ -216,6 +216,48 @@ export const HUD_CSS = `
   font-size: 15px;
   white-space: nowrap;
 }
+/* 医馆目标沿用现金下方的状态区，不接收指针，保留场景点击和移动操作。 */
+.mm-clinic-goal {
+  position: absolute;
+  top: max(68px, calc(env(safe-area-inset-top) + 58px));
+  right: max(12px, env(safe-area-inset-right));
+  width: min(220px, calc(100vw - 96px));
+  padding: 9px 11px;
+  border: 2px solid #b8ceb2;
+  border-radius: 12px;
+  background: #f3faedee;
+  color: #254a39;
+  pointer-events: none;
+  line-height: 1.35;
+}
+.mm-clinic-goal-title {
+  display: block;
+  font-size: 14px;
+}
+.mm-clinic-goal-counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 5px;
+}
+.mm-clinic-goal-counts span {
+  font-size: 12px;
+}
+.mm-clinic-goal-counts b {
+  display: block;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.mm-clinic-goal small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.mm-clinic-goal[data-complete="true"] {
+  border-color: #75a34c;
+  background: #f1f8dcee;
+}
 .mm-toast {
   position: absolute;
   left: 50%;

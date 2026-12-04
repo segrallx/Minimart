@@ -649,9 +649,11 @@ export class PlayerInteractionSystem {
       old = p.inventory.length;
 
     p.inventory = p.inventory.filter(
-      /** 货币物件与钱包一样不参与清理；指定商品时只丢匹配货物且保留其余顺序。 */
+      /** 货币与开田前启动布共用保护规则；指定商品也不能绕过，其他货物保持原顺序。 */
       (entry) =>
-        isCurrencyInventoryProduct(entry, game.products) || (!!product && entry !== product),
+        isCurrencyInventoryProduct(entry, game.products) ||
+        game.carryDecaySystem?.preservesProduct(entry) ||
+        (!!product && entry !== product),
     );
 
     const removed = old - p.inventory.length;

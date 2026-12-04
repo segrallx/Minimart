@@ -108,8 +108,8 @@ export class CarryDecaySystem {
     return stored;
   }
 
-  /** 正式首章未开棉田时保护启动布；只移除计龄资格，不补发实物或改变其他关卡。 */
-  private preservesProduct(product: string): boolean {
+  /** 超时与主动丢弃共用货物保护查询；金币及正式首章开田前启动布不可移除，不补发实物。 */
+  preservesProduct(product: string): boolean {
     return (
       isCurrencyInventoryProduct(product, this.game.products || {}) ||
       (product === 'cloth' &&

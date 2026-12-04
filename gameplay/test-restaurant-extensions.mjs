@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { Game } from './Game.ts';
 
 /** 扩展功能用一桌和两个真实候位点开局，避免依赖作者场景或写入顾客阶段。 */
@@ -835,4 +836,171 @@ test('垃圾桶保留所有货币、阻止隔层误触，手动清包同样保�
   assert.equal(game.discardInventory(), 1);
   assert.deepEqual(game.state.player.inventory, coins);
   assert.equal(game.state.money, 37);
+});
+
+/** 用正式关配置及真实取餐入口取得仅有两卷启动布，不靠增加库存或余额验证保护。 */
+function openingTrashFixture() {
+  const definition = JSON.parse(
+    readFileSync(
+      new URL(
+        '../cocos-first/assets/resources/mm/unity-egypt1201-video/level-definition.json',
+        import.meta.url,
+      ),
+    ),
+  );
+
+  const events = [];
+
+  const game = new Game({
+    levelDefinition: definition,
+    /** 只记录正式丢弃或开工事件，不能在保护失败后替测试补回布料。 */
+    onEvent: (event) => events.push(event),
+  });
+
+  const loom = game.station('u140');
+
+  assert.equal(game.state.money, 0);
+  assert.equal(loom.stock, 2);
+  assert.equal(game.state.unlockedStages.includes('build-142'), false);
+  stand(game, loom.outputPoint);
+
+  until(
+    game,
+    /** 两卷都须由正式拾取动作进入背包，垃圾桶保护不能凭空生成新布。 */
+    () => game.state.player.inventory.length === 2,
+    3,
+  );
+
+  assert.deepEqual(game.state.player.inventory, ['cloth', 'cloth']);
+  assert.equal(loom.stock, 0);
+
+  return { game, definition, events, bin: definition.restaurant.trashBins[0] };
+}
+
+/** 正常进入开局角落桶不会损失有限启动布，离开、重入和存档恢复也不得补货或吞料。 */
+test('正式首章开田前垃圾桶保留真实两卷启动布并明确提示', () => {
+  const { game, definition, events, bin } = openingTrashFixture();
+
+  stand(game, bin.point);
+  tick(game, 2);
+  assert.deepEqual(game.state.player.inventory, ['cloth', 'cloth']);
+  assert.equal(game.station('u140').stock, 0);
+  assert.equal(game.state.money, 0);
+  assert.equal(game.interaction.blocked, true);
+  assert.equal(game.interaction.progress, 0);
+  assert.equal(game.interaction.name, '先开棉田，保留启动布');
+  stand(game, { x: bin.point.x + 4, z: bin.point.z });
+  tick(game, 0.1);
+  stand(game, bin.point);
+  tick(game, 0.4);
+  const loaded = new Game({ levelDefinition: definition });
+
+  assert(loaded.load(game.serialize()));
+  tick(loaded, 0.4);
+  assert.deepEqual(loaded.state.player.inventory, ['cloth', 'cloth']);
+  assert.equal(loaded.state.money, 0);
+  assert.equal(loaded.interaction.name, '先开棉田，保留启动布');
+
+  assert.equal(
+    events.filter(
+      /** 被保护的布没有真实丢弃，不能发出误导的垃圾表现事件。 */ (event) =>
+        event.type === 'restaurant-discard',
+    ).length,
+    0,
+  );
+});
+
+/** 混合旧档可能带其他货物；保护布不阻挡正常清理，金币及已有损失账目保持原样。 */
+test('正式首章开田前混合背包只丢其他货物，保留启动布与货币', () => {
+  const { game, events, bin } = openingTrashFixture();
+
+  game.state.player.inventory.splice(1, 0, 'cotton', 'coin', 'egg');
+  game.state.player.inventory.push('gold');
+  game._emit('pickup', '诊断旧档混合货物');
+  game.carryDecaySystem.state.lostProducts.cloth = 3;
+  const lost = structuredClone(game.carryDecaySystem.state.lostProducts);
+
+  stand(game, bin.point);
+  tick(game, 0.4);
+  tick(game, 0.05);
+  assert.deepEqual(game.state.player.inventory, ['cloth', 'coin', 'cloth', 'gold']);
+  assert.equal(game.state.money, 0);
+  assert.equal(game.station('u140').stock, 0);
+  assert.deepEqual(game.carryDecaySystem.state.lostProducts, lost);
+  assert.equal(game.interaction.name, '先开棉田，保留启动布');
+
+  const discarded = events.filter(
+    /** 只统计桶实际移除的商品，其他业务事件不能当作垃圾桶损失。 */
+    (event) => event.type === 'restaurant-discard',
+  );
+
+  assert.deepEqual(
+    discarded.map(/** 保留从包尾向前的既有逐件顺序。 */ (event) => event.product),
+    ['egg', 'cotton'],
+  );
+
+  tick(game, 2);
+  assert.deepEqual(game.state.player.inventory, ['cloth', 'coin', 'cloth', 'gold']);
+});
+
+/** 首单真实祭祀赚得二十金币并开田后，留包中的布重新成为可丢商品，不永久豁免。 */
+test('正式首章真实首单收入开田后垃圾桶恢复正常丢布', () => {
+  const { game, definition, events, bin } = openingTrashFixture();
+  const supply = game.station(definition.ritual.supplyStationId);
+  const altar = game.station(definition.ritual.altarStationId);
+
+  stand(game, supply.inputPoint);
+  until(game, /** 正式投料将启动布交到祭台供布库存。 */ () => supply.stock === 2, 3);
+  stand(game, altar.staffPoint);
+
+  until(
+    game,
+    /** 首单实际完成才产生可收取的二十枚金币。 */ () => game.ritualSystem.state.completed === 1,
+    5,
+  );
+
+  stand(game, altar.cashApproachPoint);
+  until(game, /** 从地面真实拾币，不能直接给钱绕过有限开局。 */ () => game.state.money === 20, 5);
+  assert(game.unlock('build-142'));
+  assert.equal(game.state.money, 0);
+  assert.equal(game.state.unlockedStages.includes('build-142'), true);
+
+  // 此处只构造一卷开田后正常库存，前面的解锁必须经过真实首单和收币。
+  game.state.player.inventory.push('cloth', 'coin');
+  game._emit('pickup', '诊断开田后普通布料');
+  stand(game, bin.point);
+  tick(game, 0.2);
+  tick(game, 0.05);
+  assert.deepEqual(game.state.player.inventory, ['coin']);
+  assert.equal(game.state.money, 0);
+  assert.equal(game.interaction.name, '丢弃物品（保留金币）');
+  game.state.player.inventory.push('cloth');
+  game._emit('pickup', '诊断开田后的菜单丢布');
+  assert.equal(game.discardInventory('cloth'), 1);
+  assert.deepEqual(game.state.player.inventory, ['coin']);
+
+  assert.equal(
+    events.filter(
+      /** 仅开田后的普通布料实际被垃圾桶扣除一次。 */ (event) =>
+        event.type === 'restaurant-discard' && event.product === 'cloth',
+    ).length,
+    1,
+  );
+});
+
+/** 菜单清空背包和指定商品丢弃必须共享保护，不能从另一正常输入绕过垃圾桶防软锁。 */
+test('正式首章开田前菜单清包和指定布均保留启动布，其他货物仍能清理', () => {
+  const { game } = openingTrashFixture();
+
+  game.state.player.inventory.splice(1, 0, 'egg', 'coin', 'tomato');
+  game._emit('pickup', '诊断菜单混合背包');
+  assert.equal(game.discardInventory('cloth'), 0);
+  assert.deepEqual(game.state.player.inventory, ['cloth', 'egg', 'coin', 'tomato', 'cloth']);
+  assert.equal(game.discardInventory(), 2);
+  assert.deepEqual(game.state.player.inventory, ['cloth', 'coin', 'cloth']);
+  assert.equal(game.discardInventory(), 0);
+  assert.deepEqual(game.state.player.inventory, ['cloth', 'coin', 'cloth']);
+  assert.equal(game.state.money, 0);
+  assert.equal(game.station('u140').stock, 0);
+  assert.deepEqual(game.carryDecaySystem.state.lostProducts, {});
 });
