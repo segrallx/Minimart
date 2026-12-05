@@ -1695,7 +1695,7 @@ export class Hud {
     }
   }
 
-  /** 区域四付满后每次载入只自动提示一次，取消重开不会重弹，也不撤销通关或恢复经营。 */
+  /** 区域四付满后每次载入只自动提示一次，取消重开恢复经营并保留通关记录。 */
   private syncVideoFinaleDialog(): boolean {
     const definition = this.game?.levelDefinition;
 
@@ -1823,7 +1823,7 @@ export class Hud {
     );
   }
 
-  /** 隐藏通用弹窗并清除类型标记，避免后续状态误判为暂停弹窗。 */
+  /** 取消终点重开时恢复经营；按钮与Esc共用关闭入口，真正重置已先清除提示标记。 */
   private closeOverlay() {
     const overlay = this.q('.mm-overlay');
 
@@ -1831,6 +1831,12 @@ export class Hud {
       return;
 
     const fromScenePicker = overlay.dataset.kind === 'scene-picker';
+
+    if (
+      this.completedShown &&
+      (this.resetConfirmationStep > 0 || overlay.dataset.kind === 'video-finale')
+    )
+      this.game?.resumeVideoFinale?.();
 
     this.resetConfirmationStep = 0;
     overlay.hidden = true;

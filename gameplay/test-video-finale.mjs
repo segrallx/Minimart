@@ -52,7 +52,7 @@ function until(game, condition) {
 }
 
 /** 部分付款、途中金币和最终落地均走同一账本，只有最后一笔落地才结束且不重复收费。 */
-test('区域四逐笔实付三百、部分续档、落地后结束且永久停止经营', () => {
+test('区域四实付三百后先停止，取消重开可恢复移动和生产且不撤销通关', () => {
   const { game, definition, events } = fixture();
 
   const pad = game.unlocks.find(
@@ -102,6 +102,38 @@ test('区域四逐笔实付三百、部分续档、落地后结束且永久停�
   restored.update(0.1);
   assert.equal(restored.state.time, restoredTime);
   assert.equal(restored.state.stats.upgradeSpent, 300);
+
+  const beforeResume = restored.serialize();
+
+  restored.resumeVideoFinale();
+  restored.resumeVideoFinale();
+  assert.equal(restored.serialize(), beforeResume, '恢复经营不改余额、库存或通关账本');
+  restored.state.paused = true;
+  restored.update(0.1, { x: 1 });
+  assert.equal(restored.state.time, restoredTime, '原有主动暂停继续有效');
+  restored.state.paused = false;
+  restored.teleport(31, -25);
+  const startX = restored.state.player.x;
+  const loom = restored.station('u140');
+
+  loom.stock = 0;
+  loom.inputs.cotton = 10;
+
+  for (let frame = 0; frame < 40; frame++) restored.update(0.05, { x: 1 });
+
+  assert(restored.state.time > restoredTime + 1.9);
+  assert.notEqual(restored.state.player.x, startX, '正常方向输入确实移动玩家');
+  assert(loom.stock > 0, '继续后织布机真实生产');
+  assert.equal(restored.state.completed, true);
+  assert.equal(restored.state.expansionPaid['video-finale'], 300);
+  assert.equal(restored.unlock('video-finale'), false);
+  assert.equal(restored.state.stats.upgradeSpent, 300);
+  const continuedSave = restored.serialize();
+
+  assert(restored.load(continuedSave));
+  assert.equal(restored.videoFinaleStopped, true, '重新读档仍先显示结束提示，继续选择不入档');
+  restored.reset();
+  assert.equal(restored.videoFinaleStopped, false);
 
   assert.equal(
     events.filter(/** 重载与继续帧不能重发奖励或完成事务。 */ (event) => event.type === 'complete')

@@ -72,6 +72,7 @@ export class Game implements SimulationContext {
   deliveryTaskSystem: DeliveryTaskSystem;
   customerAI: CustomerAI;
   workerAI: WorkerAI;
+  private videoFinaleContinued = false;
 
   /** 绑定关卡配置与独立业务系统，并建立可直接开局的模拟状态。 */
   constructor({
@@ -136,6 +137,7 @@ export class Game implements SimulationContext {
 
   /** 清空路径、交互焦点和节流时钟，防止重开或读档沿用上一局的临时任务。 */
   _resetTransientState() {
+    this.videoFinaleContinued = false;
     this._playerPath = [];
     this._workerClock = 0;
     this._helperClock = 0;
@@ -353,7 +355,23 @@ export class Game implements SimulationContext {
     return definition;
   }
 
-  /** 固定顺序推进经营；镜头锁控只跳过玩家 Update 交互，AI、生产和既有结算继续。 */
+  /** 结束提示未取消前冻结视频关；继续经营只作用于本次载入，不撤销通关记录。 */
+  get videoFinaleStopped(): boolean {
+    return (
+      !!this.state.completed && !!this.unlockSystem.videoFinaleStageId && !this.videoFinaleContinued
+    );
+  }
+
+  /** 取消通关后的重开确认时恢复经营；保留主动暂停、终点付款及已完成标记。 */
+  resumeVideoFinale(): void {
+    const finale = this.unlockSystem.videoFinaleStageId;
+
+    if (!this.state.completed || !finale || !this.state.unlockedStages.includes(finale)) return;
+
+    this.videoFinaleContinued = true;
+  }
+
+  /** 固定顺序推进经营；结束确认前暂停，取消后照常调度移动、AI、生产和结算。 */
   update(
     dt: number,
     input: {
@@ -362,13 +380,13 @@ export class Game implements SimulationContext {
       controlsLocked?: boolean;
     } = { x: 0, z: 0 },
   ) {
-    if (this.state.paused || (this.state.completed && this.unlockSystem.videoFinaleStageId)) return;
+    if (this.state.paused || this.videoFinaleStopped) return;
 
     dt = clamp(Number.isFinite(dt) ? dt : 0, 0, 0.1);
     this.state.time += dt;
     this.unlockSystem.settlePadCash();
 
-    if (this.state.completed && this.unlockSystem.videoFinaleStageId) return;
+    if (this.videoFinaleStopped) return;
 
     const controlsLocked = !!input.controlsLocked;
 
@@ -383,7 +401,7 @@ export class Game implements SimulationContext {
 
     if (!controlsLocked) this._updateExpansionPads(dt);
 
-    if (this.state.completed && this.unlockSystem.videoFinaleStageId) return;
+    if (this.videoFinaleStopped) return;
 
     this._updateProduction(dt);
     this._updateCheckouts(dt);

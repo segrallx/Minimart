@@ -83,6 +83,10 @@ function finaleFixture() {
   const f = hudFixture();
 
   f.hud.game = {
+    /** 只记录恢复请求；实际运行、移动和生产由真实Game专项覆盖。 */
+    resumeVideoFinale() {
+      this.resumeRequests = (this.resumeRequests || 0) + 1;
+    },
     levelDefinition: {
       datasetRoot: 'mm/unity-egypt1201-video',
       completionStageId: 'video-finale',
@@ -119,12 +123,18 @@ test(
       for (let frame = 0; frame < 120; frame++) assert.equal(f.hud.syncVideoFinaleDialog(), false);
 
       assert.equal(f.overlay.hidden, true);
+      assert.equal(f.hud.game.resumeRequests, 1, '两步任一步取消都必须向模拟请求继续经营');
       assert.equal(JSON.stringify(f.hud.state), progress);
       assert.deepEqual(f.actions, []);
       f.hud.showSettings();
       assert.equal(f.hud.syncVideoFinaleDialog(), false);
       assert.match(f.content.innerHTML, /<h2>设置<\/h2>/);
       assert.equal(f.overlay.hidden, false);
+
+      f.hud.closeOverlay();
+      f.click('ask-reset');
+      f.hud.closeOverlay();
+      assert.equal(f.hud.game.resumeRequests, 2, 'Esc等通用关闭方式与取消按钮一致');
     }
   },
 );
