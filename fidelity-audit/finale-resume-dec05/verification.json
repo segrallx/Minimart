@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "1ddc9e4",
+  "verify": {
+    "exitCode": 0,
+    "tests": 912,
+    "pass": 912,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 1272496.024792
+  },
+  "targeted": {
+    "tests": 11,
+    "pass": 11
+  },
+  "finalStaticChecks": [
+    "format",
+    "typecheck",
+    "check:comments"
+  ],
+  "fullRunBoundary": "完整回归期间仅完善HUD共用关闭入口；最终相关专项和全部静态检查重跑通过，Game调度未再改变。",
+  "authorSceneUnchanged": true,
+  "taskCreatorClosed": true,
+  "sourceSha256": {
+    "cocos-first/assets/scripts/Game.ts": "c3b3a6d96cdd300d30cbc88583eba570e10d2b7c58cbe38624f681d32d4b4995",
+    "cocos-first/assets/scripts/Hud.ts": "ba773e2820d31cb1036b5fd8021ffc25f57d1493c15a819e0b4b6cb08e89253c",
+    "cocos-first/assets/scenes/Store1201_Video.scene": "b014b9b56f646a00a7ce9bf1bd2427146e6e148ddb319679a862f404fca1162c"
+  }
+}
